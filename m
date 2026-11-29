@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795899191;
-	b=a6gO9QcV/BXjz0TgewJuPGTehAJIjxToA9AUKU+COqxRCuOqTq4mWXk9/oiiB2h0Wrwo
-	 A2bBWGWjsVCgjpCJnFxGEXCdeuLgk3sptFmZSkp6CcDQ4R7WRFiajeZa+BYx3NAfLdkIu
-	 bZ341hy+gQvyGCSeHU5f/GmCgqk/Q01xsIUf7lrUDkAwn7nax5uqeBbM7UvXtoT/yZa+e
-	 PW8NGcCIT3HVr0tZAUFgni1R28+bsEvLRWeKhPm4f+Qj1KPsoDtYUgThRqdZ3OQMymFam
-	 fodlNxuXrzhIHi5aEdWWWKQEV1fjUzbR6pYy+7PYfOuxI2Egg3jg5yoKk/Ps6FOFRbA==
+	t=1795913415;
+	b=fbt+lKrFthmhT9tNck/Xxgr2HHkCJd/RqhTqDxvuGmdWDkEDlKZnt9DLTwbLGl+8cSRw
+	 9OSNvkiWyGP2c90KIWY1n/U8qr/nV3TyoDUjuzkLN2h6bTVBaV+RDl7JVUTWVfw687ayD
+	 ab1z3/qITMjhhpgezb86giLRuY5PpPOdAZvbe3+gnvVUVFjXY+h7bUPIYWQfcoTM4GAWm
+	 AF7pu7NdwMH4Ylm0CCGMolEw0lKCKDDBvYXiiCBKHzTBHYy1E7sYxYemA8o0sbSjLWeJk
+	 HuXp697GHYRpIROENqU9G3W5bawk5vUGKoMadCCYq40VwnGBvwX+c9cozvbqarGisew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795899191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795913415;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JHWunCFh0Qshr5rAdVnc7/5pFj1Yiw51PeIAnEYl7zs=;
-	b=i9IpZy3xcV6RFZZjQcdoW+kxsE8EyCOmfxuPzA8jEcydWlL7zwmCyMBhxFO1fCbQtT9L
-	 G8rKolUtTtU79uobwnHChnF5YivC5NzoTMbFAg8SvQ3xtYEVUYSdON3GvKPbxgXOzx6Vm
-	 9xnB+pKB/tTUXtpJ9NiXkFobIqbgSNJWt5cjXpeJrgi8oB+lgVLjW/yqkPeTrCCeIuRcz
-	 KOwRF2Cv7zgvP6JpQuawvr+N4zDsVB8IvLTLT4cLTBjz7ZzzmSVUs9r7g4/dJkF8CuFl6
-	 +UwOaIlXXpXUZ498ZU8yyRhd+SQamD3hvbaJL55+LVVnKypXHEtFSj3dtE5sUkajkIw==
+	bh=SJUiIiIIzyS8rdkl+ioEYj1I3WEakK9t42/uK3fP7ZA=;
+	b=yy+NaQPuZA8IULLc4PNUmwREoS+UIzpDXA2mzk2LOkA4ntF6OEOfLaU+LqcKdtYhA6pG
+	 Qd3U7+255KgvNxVyVbPAR/AtIacjVcICJi4nDrKxnofxyXop6gNeeUWUyJ1s5ctH3mQ+J
+	 BLZDYQ78E9JiF6n/1aJam2aw0Ged4hhPMTzS42bcmVPRhCtiXojlhekElGcNKxQm7QOkF
+	 5+bduankJUVwFujXEcuJbmAlqLQgCXn7+123JRg5FfKc1WEn2hT4lh80TwSeD8f6InTc/
+	 uNl8anO+XmxSfQDTlgLflQtFOVfvufZ5sQhZBXWNvoVQhsa7KcmyNMNf4HHdJ0XGcwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAtx1H2i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhQJX3Ok;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D7E606A31C;
-	Sat, 28 Nov 2026 20:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78ED606A31C;
+	Sun, 29 Nov 2026 00:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAtx1H2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D82E1F000C1;
-	Sat, 28 Nov 2026 20:53:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhQJX3Ok
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D6E1F00896;
+	Sun, 29 Nov 2026 00:50:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795899190;
-	bh=JHWunCFh0Qshr5rAdVnc7/5pFj1Yiw51PeIAnEYl7zs=;
+	s=k20260515; t=1795913415;
+	bh=SJUiIiIIzyS8rdkl+ioEYj1I3WEakK9t42/uK3fP7ZA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MAtx1H2ibPo6LnL3fqqO43EzwYZA8UwqMF6Ah43ltkz91vKUqdAU5iYaB0XJPEw7r
-	 h91S4npyMlE8N2vGO2SU1atDno+y8CUOsrQr4o19tV/bTgt0wkTGuPrCbxgFTKCzle
-	 6XY3BP+JMrd+Rk32UZtSJGDiIW9lLJTjWgwZvDf+tHIhc4H3x+Z1hUXKFa2K7ycrY8
-	 AAobwZdsf8XQev1W+lM8XX9ra+lNmlA3BRul5DL9FoFD5G5DMxFyqhlGWWwyHsTrCd
-	 1m7sRb2EtH2uwx99LwY/8/QLj70Clc0dxQ1mR/jv15rb9WtR+WvqtNCjcr+tCo0wd7
-	 UjPmAjcsyPtlA==
-Date: Sat, 28 Nov 2026 20:53:00 +0000
+	b=PhQJX3OkCATJ2KKZAj4LzkH6NLrPSX82MVFs6KIwUO5QRvuFbPKJDABfojMiX6XVu
+	 hOXvcmF3+LuQKei8ihLQ+hweyY5TMQmDCFSVlBiashb1MKTDLrHK5ZIQiKEpBrg59x
+	 mi81zvA+pCFzbJunnRb/9kNvcJjPW6Uqi8husiVbH9IX2RVR9qphZcVyDa6E7iQb8h
+	 N+XiQs0aQgMl4iaUgtSwZA+EVCTIC0T53tPoZ9TG0Z4qeuCuJLI133YiP+FdFHWUIW
+	 JJG5V/5TpcnD/un+pnlDJkjtJ4sQf/I51hk5r+JgugE2+8w8rwnWPficigGCeLnV9M
+	 R7xbqZ0+agdlg==
+Date: Sun, 29 Nov 2026 00:50:10 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-iio@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v3 3/4] iio: adc: Add support for MAX8907 ADC cell
-Message-ID: <20261128205300.5361ccb0@jic23-hlaptop>
-In-Reply-To: <awSaBqLabqZ68ak9@ashevche-desk.local>
-References: <20261123150725.212836-1-clamor95@gmail.com>
-	<20261123150725.212836-4-clamor95@gmail.com>
-	<awSNc2piI26LgyAU@ashevche-desk.local>
-	<CAPVz0n2yBtFh-TJ13cH8WXtiyzR3tOrbhACyq8MThi_6+7DOYg@mail.gmail.com>
-	<awSaBqLabqZ68ak9@ashevche-desk.local>
+To: Fabio Estevam <festevam@gmail.com>
+Cc: lee@kernel.org, maz@kernel.org, andy@kernel.org,
+ dmitry.torokhov@gmail.com, linux-input@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, crofts@kernel.org,
+ devicetree@vger.kernel.org, imx@lists.linux.dev, Krzysztof Kozlowski
+ <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v5 1/4] dt-bindings: mfd: mxs-lradc: Fix interrupt order
+Message-ID: <20261129005010.6379977d@jic23-hlaptop>
+In-Reply-To: <CAOMZO5Dp6KYkd6=hsK366x_83ji9tdumq9k5tWXJGvW0EeRpDg@mail.gmail.com>
+References: <20261119134041.16611-1-festevam@gmail.com>
+	<20261121231726.71aa1aba@jic23-hlaptop>
+	<CAOMZO5Dp6KYkd6=hsK366x_83ji9tdumq9k5tWXJGvW0EeRpDg@mail.gmail.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
@@ -68,64 +65,22 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+On Sun, 22 Nov 2026 08:30:41 -0300
+Fabio Estevam <festevam@gmail.com> wrote:
 
-> ...
-> 
-> > > > +     ret = regmap_read_poll_timeout(regmap, MAX8907_REG_TSC_STA_INT, value,
-> > > > +                                    !(value & MAX8907_MASK_NREF_OK), 10, 1000);  
-> > >
-> > >         ret = regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT, value,
-> > >                                        !(value & MAX8907_MASK_NREF_OK),
-> > >                                        10, 1 * USEC_PER_MSEC);
-> > >  
-> > 
-> > hmm, replace 1000 (4 chars, pretty readable) with USEC_PER_MSEC (12
-> > chars and twice wrapped line and needs tinkering or looking into
-> > units.h), I don't think so.  
-> 
-> Because the point is missed? We have tons of much longer multipliers that kill
-> two birds with one stone:
-> - avoiding possible typos when many 0:s are in them (one can be missed or too many)
-> - hinting reader of the units of the used values without even looking into the docs
-> - (and reading 1...MSEC is quite natural, without counting 0:s and thinking how
->    many of them and what 1000 microseconds, after spending time on the
->    documentation, means in practice)
-> 
-> Please, use multipliers where it's makes code better to understand for
-> unprepared reader.
-> 
-> ...
-> 
-> > I would like to hear what Jonathan has to say.  
-> 
-> OK.
+> Hi Jonathan,
+>=20
+> On Sat, Nov 21, 2026 at 8:17=E2=80=AFPM Jonathan Cameron <jic23@kernel.or=
+g> wrote:
+>=20
+> > This bit belongs below the --- with the change log.
+> > I'll fix up if you don't have to do a v6 for other reasons. =20
+>=20
+> Please fix it up. For now, I don't plan to do a v6.
+I'm assuming there will be a v6 given other feedback.
+>=20
+> Thanks
 
-So a mixed reply.  In majority of cases I'd agree with Andy that the documentation
-value would make it a good idea, but let us look at the code in question. 
-
-        ret = regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT, value,
-                                        !(value & MAX8907_MASK_NREF_OK),
-                                       10, 1 * USEC_PER_MSEC);
-
-So the reason I don't like it here is that 10 and the result that we represent
-them in different ways.  So I do slightly prefer the 1000 here as then we can
-see immediately that we have a reasonable ratio of poll to timeout.
-
-These are subtle so there is often no perfect answer particularly when
-like this we have timeout and timing related functions with no great consistency
-on timebase.
-
-It could be made explicit.
-
-	timeout_usecs = 1 * USEC_PER_MSEC;
-
-        ret = regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT, value,
-                                        !(value & MAX8907_MASK_NREF_OK),
-                                       timeout_usecs / 100, timeout_usecs);
-Which I think is the clearest of all options for this - but at cost of
-a local variable - hence not perfect either!
-
-Jonathan
