@@ -1,56 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055103;
-	b=l6CY1iVNNTiNXWPLkjFWULXaQbSvNMDsKGzQ8Kj3uX42jqqXVvY7GHWNVZFArNGJkeYT
-	 VzH1lnq27DcoTrOBSrQRneBOm2JP1WoyBj6QsQ9fL4TJrDUDrwGAXRTEilZ0g5QCw6Kyj
-	 jJENDQjWxVdR0o/Sj5lAjdChO/V5XZ/PIyjTv3YgiNSErN3DDvBVNjaSZcRsnJWs57oaz
-	 m+TEY/FwRn30XKCV25rKI5cXQxf8VrfVSzHaOirzyN8S7NXbEMVJ5/0CISvBwo8IAuADE
-	 CMcLcSu5Tvd1zGbBydVNEx2y/iYrELnBRvk+PeGqwqmeX9FVJNtlrPcp4nlH+wrGXCA==
+	t=1796055412;
+	b=L5YHnRQ2eiZyAra7G6pM6XJf9l2E7kupdhqRusm/qkttciHP5n0oQ4clGNZWhQHMXHGG
+	 sbZ5MGaU9zxqaDY7ofuen6wNCH9mxU0oXUv1k2iNTiQ4/GXkfbnjFZZoe2ZaqMtPgUILS
+	 ppZuDzFiwSx/kDp0yU3pzsd1WCUrtGCHdINMDE6uKpIjKgJ6OtmeqcLmrUDnzlYJU3RoG
+	 TDLxTamJnoxD5NJRH+ZjSp9u1UFcad3oUEGNv5t9cfdM9zMFfG7NX+lAoo9rVs/dkRE+9
+	 mvnnRiNJ3bqtjPxW5hLnpHpz7JLKXndabfW0gkKr2PnrBKFajXP8bvS6Kilef8mvgzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055103;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=tISYw7BPu09cK+UeL4im9X0jE2p71ToyXYqfHa7Eark=;
-	b=Kvc1M2kT5tHm54cMvPTJCItriS9RYqzB67451/1G1ufhdA/TgJ7UOSqnm9YSZ9rN/fUM
-	 ahZlt/YLPGJWcpahHWfB6HIQjmYN6/uZfABZ/jjFx7bn5cwlXo/IP1tRB2iF3mR45wG98
-	 eMm80MCDnDO9s0KmOYuVOPaD+mI4F9o7ww7tLJl/J11EgGU+3exgd2VYpwJW1adZnfjQF
-	 JNgLNSNe7Gbi3zpAtC+iIy7gLwUlv9MJFjLvHhxFkjKKqG2WME8ndKqhCNxvPHnpVGOj1
-	 Q8ezdhpAH3k7D3OhGmRiSq+3zYa47sTXAmKnrEjBFK/hIYxB8DbHVFPRv7H/shM0G+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055412;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=29CJMrYZRBrVsogBplkp2mtw1xpXkKC871auUc1x37Y=;
+	b=GC4UzLLHQCd+QK4AAYCU+i9dwpNdBqHR4clvIobRGRjwFGC6WLLkHhVNeD3jbZ/Q+pAJ
+	 +iBkOWB81unGf8cToJhjnG0awX9W08vnLWV7gg9mW2jvLwBzatgj6viYbsmi6b+zUn5je
+	 cQ1gPQV3F1l5odvihZDKVFavre50g8EQfcoJxOklKXu7grucVgmLtT6KpXRX5TfXHrxS2
+	 tTgeq+qNKnvRpPLciSVYBfdYA0BnvA3w/YVDbC+8IArQl7/v+dYhMGWQZfW1ur6O5nosV
+	 IXVOBNJuUBHEmypRnXFpx3GbWBEGxBG2WnO3DszUfl1fpeehYj5IH363qI4fH1thO8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="hJ4326p/";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxvFEJLu;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A11606A327
-	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 16:11:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A11606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E62606A32A
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 16:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E62606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hJ4326p/
-Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 0A270534013C;
-	Mon, 30 Nov 2026 17:11:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796055094;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=tISYw7BPu09cK+UeL4im9X0jE2p71ToyXYqfHa7Eark=;
-	b=hJ4326p/UnN088Bd6bC6Ey2Xzw0JYVNGSNz2pgMMYCkKfxT/TkmsMTsA2NTH/rkHyp9LRV
-	pwQeYvjDSBo608FqsTakVT98F0VOneletQlgDtJr52bX/AEY2yKZa1X5JrYUDRchGOMdK2
-	63XRyDEhgn/U/7HzLwsqNChurtuxn3A=
-Message-ID: <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz>
-Date: Mon, 30 Nov 2026 17:11:33 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxvFEJLu
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ace304021eso104787411fa.2
+        for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 08:16:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796055410; x=1796660210; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=29CJMrYZRBrVsogBplkp2mtw1xpXkKC871auUc1x37Y=;
+        b=bxvFEJLuTJ/IaYzaxGDNpG/6+obyYgPeu38R1d3pmx1GyoeX/+XQKcxZZ1ZpSMmY3u
+         Xq2jVEStSoNZ3nLQGmZWUuQGpNBGdp1nzFa+5+NuQHOTlS1BavHz9h2++AZ1FA80YQpv
+         UeRNnB1/PNHuIpolw6Clb5qCXDoLmKAqFW9VSsbXyVozXPEny5Cd7VBskmxaqFi0JbW8
+         5Zhb9uI/bQzrjyYxvx1+YqYIwphkCKy5HRI2HIHuIZLrLZ+3CNhQRcHCWKmMHSBIJ6d4
+         sAk6kanMSOuiDoUNcsz7z3S0JUsaQPzmEw3efVTno6V9hP7K/GOAFHWn8LJtcgQ0DhQX
+         Wnxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796055410; x=1796660210;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=29CJMrYZRBrVsogBplkp2mtw1xpXkKC871auUc1x37Y=;
+        b=lszMLp/gFfhaqGLR4QMFlvNKf5InzR/J6gBrCXrWV9/0v29yqjxu3/S9e0r0eJwlKZ
+         aIOzxPLu7SAxwxD02+jBHYDrXoSjy5XErVvHttyy26VofDpFZeAoKNaYSwGAx6slWe0Q
+         uPiXSgmlzrvmPqxrHz7TNcO3PVO0qMCdA+axMR2j9ZwzIqAhIyVL0pkmetWi2w62OVpq
+         QdY0iTILVf1YCe/8SVe0PUOcXr5o6MuqbvmLVgdlgzUXlrbgO9UIS2dP+tvQAqkdSgri
+         FsQCjbKoG+LTzyZdHSzHcQBvojc9ZxHg+b+usjwBkEGDU/fTE2dgHLMKy1wKFpfViith
+         vihw==
+X-Forwarded-Encrypted: i=1; AL+hErGqos0/p7U2/eXcoGMwlzu2Qe8f0arZ8QHsLJsreqHagU2du45X8rAw8mJTPDrhpAskMlg=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+PXD3IX1lg6ovB9v13ICRRm/5d2YQqco7PJSWBZhsciYKM0ODW
+	f+kfpUCjy/2y69nUMZcjmU/0+NuZwOZCq9VAkzo6sdSK437+FoevSVlm
+X-Gm-Gg: AZFdTZeA3pOjBYt4YFeN/KMYXerRxF7RgfezuZFFAy08Oh/sa2SkI1PXUapueKc+Bhl
+	0kpKMUqBVcK0QlTrmTN6PhYn4UK9pFNUQScpFtB1G53vAslTVOLQCHQn/OvsTuGea+oUiUnljLm
+	CRVUVTWNNB23zSbCXv+bmC+O1ZKruEBOsXaEMNUOmw77RZYfWNPzoSNRixSuPdX/FkJStlXfo5M
+	uGj5ChBXobSHoj497DkgR0cR8BKr2ayAo+yFBYI5Adc0ztHoCnUDHxx+lSvsvWlVLuLKW349eXZ
+	jpDUmGqZRnthgyw8KjcEBvbCnQZBqycz0YdYtnzC+A2W97Lr5dbnVISasWg3udDcxD9nUzU9IdJ
+	PKmk/HJakhGjaGV5QecxCqp3nW1+3OkuwTSlXFRjPXPKar/28mJ4vX2AeG8IWcMf2hYpyJ7M3BH
+	7z6a1O5O2tlME1UiryKOZRLvftx0U6vwqZiTtWnIn1+M/4yB5wAbWqeI9tOGYVuBmj7GbyZZPb1
+	Fpzt9rdwzt2ut6kL81CGMgET5DQ2iGlPhSN83v+lCFspxIwmsSPzz3itN/EOhdUi5i1rr9y22p0
+	zOfVSZGYeQUksvHSX9ddc6Qid530zFB15PbtTDgL44cYXdwosvQMIQbJzg0CGOe8QdrTxdLJnRA
+	JfFRvTkGOpzQBu9596ul5RXGQIrhGpC54nSsEZTLWrN3KrVhLYh8MJXyPqLVBbR0GVO+y1zIp7N
+	QOdJmuDwUZNFZIBlsRTs+B4wic72kqDfs=
+X-Received: by 2002:a05:651c:a1ab:b0:3ab:2a19:8624 with SMTP id 38308e7fff4ca-3ae7f9b1f9emr83739731fa.5.1796055410290;
+        Mon, 30 Nov 2026 08:16:50 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae804ee572sm85462171fa.10.2026.11.30.08.16.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:16:49 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+	Casey Connolly <casey@connolly.tech>,
+	linux-arm-msm@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
+Date: Mon, 30 Nov 2026 18:16:34 +0200
+Message-ID: <20261130161634.1162156-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz>
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz> <20261130152157.1120287-1-gabin278@gmail.com> <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,105 +116,14 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
- haptics driver
-To: Andrey Derkach <gabin278@gmail.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
- <20261130152157.1120287-1-gabin278@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261130152157.1120287-1-gabin278@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 30/11/2026 16:21, Andrey Derkach wrote:
-> On Mon, 30 Nov 2026 01:13:50 +0100, David Heidelberg wrote:
->> +	return pmi8998_haptics_write_masked(haptics, HAP_ILIM_CFG_REG,
->> +					    HAP_ILIM_SEL_MASK, HAP_ILIM_SEL_1000_MA);
-> 
-> On PM660 only bit 0 of this register sticks: writing 2 reads back 0,
-> writing 3 reads back 1. So on PM660 this sets 400 mA. The downstream
-> qpnp-haptic driver also allows only 400 or 800 mA here (ILIM mask
-> BIT(0)). The stock DT of my phone uses 800 mA, which feels a bit
-> stronger.
+On Mon, 30 Nov 2026 17:11:33 +0100, David Heidelberg wrote:
+> but maybe that applies only to the pmi8998? [1]
 
-Hello Andrey,
+On PM660 that bit does not exist. The driver writes 2, but the
+register reads back 0. When I write 3, it reads back 1. So PM660 can
+only do 400 or 800 mA.
 
-originally I had this in-place, but then I looked at the Fenglin Wu Android 
-downstream change which dropped setting 400/800 mA and kept 1000 mA, but maybe 
-that applies only to the pmi8998? [1]
-
-+Fenglin
-Do you know if the current setting is correct?
-
-Thanks for testing!
-David
-
-[1] 
-https://github.com/MiCode/Xiaomi_Kernel_OpenSource/commit/f2ac9205dc572be8f0daea7ba7285e65201522e9 
-(for example)
-
-> 
-> Other than that it works on a Lenovo S5 Pro (PM660, ERM motor) with the
-> 8/9 node: rumble, constant, sine and custom effects, gain, and unloading
-> the module while it plays.
-> 
-> Tested-by: Andrey Derkach <gabin278@gmail.com> # on PM660 (Lenovo S5 Pro, ERM)
-
+I don't have a PMI8998 phone. Someone with one can check it by reading
+0xc052 after the driver loads.
