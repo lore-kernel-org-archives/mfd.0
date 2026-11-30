@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033296;
-	b=itzDysnXMvgF2dqYV98mgr22w2Ldn8UCnCXkuY65e73+f2rO0AY7EwtyZdO22FuDEAzH
-	 OI5h4PixG8B93HoAnir300d0lHfkcjDU+5mqL3owSdoJPBke8jvP0KYd9i3pEncesr0EM
-	 OcKedoA+PH20dfP/SYH1XX4x4wyQvnr4LkDG3FkLc1rtmB9wQM86IIXp5uhMQGnWJxjz2
-	 6OjE3M3TIK9cUHqIe1CCsmzQpYGUyxzf2afJiiv4bNh2LXbKKKzapTGV+j3/1LzIYRtin
-	 op5jNpdoGTKgzqpIaxgZj24bZrzCLIy9VPstwX0J/oY3oBgEfJWK/QLWWSgZO/uVecA==
+	t=1796033466;
+	b=Qk798o5ScCwY+4sy2zz41inBmEDitszjGwvexuSm08k8O/b+OOXU8pHYB4Q/Ip1vtUB/
+	 gFDuMOfI/P2fBGXPtHIvxP+OaYZAj7W7PdyVUpP8zMb/QCXzkC1UDCnX0LQILgXoYz/5X
+	 rIIyTd94iaxMdrX81umWHHzvlo77ezHy09t4gwAchXyu9LF+MSrag4QH+EaPoCdaLmM/i
+	 Y5r5BSOc4chxXrb7CRgFS2oQq2lix8sEY54OUf5lecCqdS9GoyFP8P6bI5uao62ccVqJy
+	 jL+L8/JgaVLNicL8U03srnmGLtq0QfErRcY6pCMIzyDRPqYvJO/J0XidkrRwTuvJE1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033296;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=DqE3bNvBm42Q4p161F193P8Q12q99I+pTah1bUOXJ0k=;
-	b=0gRCuXhMCCYjlJlMAti5nvOFkXPQvRRiETzgsN6WzxSfgdvZiAC+IXaGEkxKu4Wfsw87
-	 /DX0XI8VjbsbZeT1tDwrSp/aOQ9pqAtloT/uzRguD5pTjFpr7Jpr/8jMytnFNR2UQdeJ0
-	 FCGyUzE2Id4uKqZIN/yNpfJ7r4W2XGPtw53R4O1DA2kTqt3+1fsq+2xfunSdhTu7MoNFF
-	 EftA28S8n6GWzJPnKlSPj59evVmxSFAHQ5zwl1UuqApmEA72vQOjEdKiqGp1EprYxzVXa
-	 2uo+ZbDo1fVnEiUEgMZC+vEgCHHLOsY1VudCRnAAYUiueqpn+xHY/iwGMNFyGNGltuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033466;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=vpmeluHdaPw3AQLzQ64wgrYDMPNMHGq8uEzpuwbY7iI=;
+	b=V3wBJboYcu1aNlZxEr416p7Rwk3yz0cI0D3yooXjWHZ6V0MKFruV8k1doo8paY9HmFRi
+	 wtjIDRN1x/dHx6SHGi7FXj9QbQdotKAVVSLCd3khXP5cOmMp4AqwUPWdIFmY3XgkC5y5j
+	 Tx4bl556bKasLoTDSO1Y4mrYp9YKUL3M4YRArpUB/+rYSJl7vRjXvBtzRGR2luh5ZiJTI
+	 OtpuQn0iv1ebT9Jr2bTdLSfnW67F3TInpJPLi4XdMvikLWSaIbgyVdWiZ6Slcn+KfZ+Xr
+	 cX0Q0slkwWZvj7m/0LkbGy6k4s1F1simm6zCbeyFe3kaLDUi+xDS4X3IwIsHY1drJIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EoGwsalo;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W4OEI/kW";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA180606A325
-	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 10:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA180606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F63B606A320
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 10:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EoGwsalo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 20F701A187E;
-	Mon, 30 Nov 2026 10:08:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E281E6007C;
-	Mon, 30 Nov 2026 10:08:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D484411EA125F;
-	Mon, 30 Nov 2026 11:08:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796033293; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=DqE3bNvBm42Q4p161F193P8Q12q99I+pTah1bUOXJ0k=;
-	b=EoGwsaloBf1+pXRv+mj1WnsHfwaYjwn/3c8q8AN6Sqvc34hyN9L0nFwP/u+mqo7uiQ8Bg3
-	diR9sMdo2uS3NE9U/ETaJBT17RM4lEUbEikFh2JPXo7gTYVAUm5zqgIQB6g1bMs7o704vF
-	70XH1WT8W0Bd9pDrhrxSITmZTHFH3o1BX8XXr2SINKzbKkcch+JzJqC6iwYXQwmxdjNnv+
-	SBySl+mWtmLD0HbGb6GlvLVPynpixVn+gc0EKQvxo/hVrnd0XGW4Aqx4mbwlraG2tRSjia
-	7kfdKv/S2YCmFm3yknjkmf7MyMIOhap7YSesMjVIdBK2Pd/ZnekxxKHue7cUJA==
-From: Romain Gantois <romain.gantois@bootlin.com>
-Date: Mon, 30 Nov 2026 11:08:03 +0100
-Subject: [PATCH] mfd: stpmic1: Do not ignore main IRQ mapping failure
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4OEI/kW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 616151F00897;
+	Mon, 30 Nov 2026 10:11:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033465;
+	bh=vpmeluHdaPw3AQLzQ64wgrYDMPNMHGq8uEzpuwbY7iI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W4OEI/kWoVacdd4Kr/d6rFG2Q9I2hEAS424ZHuXRA4igUdoL2O+z5KafxRHlD1S1B
+	 4R7TC0p/oaUOeDHewQUua4r9YoXrF0J36ApOiqE5O0yfWYakSWfg2NJ3uo2SKJ3FVJ
+	 94YCKhiUlxVvfS0KSwW9BTcu8jSHEmnMkxPU0gxLxncbseXlwlA4HlekIia8yhBekt
+	 ddx5ii1Y7a0+E0mLONRxIscD2aeZDL00C19KhwIHwI0CYQNVw/sqyShqhH0rmEPhyC
+	 CtphByaiBtLuPq++rjcCI1MQpQLrKNqcqGmB3L6RGE+yZxa+axqE9dnvWB2ovH1Q2l
+	 VP8Msg/if/GRw==
+Message-ID: <sashiko-outbox-240831@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mfd: stpmic1: Do not ignore main IRQ mapping failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Romain Gantois" <romain.gantois@bootlin.com>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com>
+References: <20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 10:11:04 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,58 +58,20 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAyA4VeRnA00CiJ7lbFDl6YzAzvXqAjiu
- 9vN43f4/x1MsorBrdohy6qmn1RAdQU8+PQS1FAMjWs6otahzdOoTDh6Taj5i5F96HqKoWUHJZu
- yRN3+y/vjsi3Pt/D8+8BxnJv23Bd0AAAA
-X-Change-ID: 20261130-stpmic1-main-irq-fcad681fd3c0
-To: Lee Jones <lee@kernel.org>, Pascal PAILLET-LME <p.paillet@st.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, mfd@lists.linux.dev, 
- stable@vger.kernel.org, Romain Gantois <romain.gantois@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Last-TLS-Session-Version: TLSv1.3
 
-The PMIC's main IRQ is found and mapped with of_irq_get(). The driver only
-errors out if this function returns a negative error code. However, a
-return code of 0 indicates an IRQ mapping failure, as indicated by this
-function's documentation.
+> The PMIC's main IRQ is found and mapped with of_irq_get(). The driver only
+> errors out if this function returns a negative error code. However, a
+> return code of 0 indicates an IRQ mapping failure, as indicated by this
+> function's documentation.
+>=20
+> Treat a return value of 0 as an error case, when calling of_irq_get().
+>=20
+> Fixes: 51908d2e9b7c7 ("mfd: stpmic1: Add STPMIC1 driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Romain Gantois <romain.gantois@bootlin.com>
 
-Treat a return value of 0 as an error case, when calling of_irq_get().
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 51908d2e9b7c7 ("mfd: stpmic1: Add STPMIC1 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Romain Gantois <romain.gantois@bootlin.com>
----
- drivers/mfd/stpmic1.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/mfd/stpmic1.c b/drivers/mfd/stpmic1.c
-index 7904f4d5b2b49..0120059125b1e 100644
---- a/drivers/mfd/stpmic1.c
-+++ b/drivers/mfd/stpmic1.c
-@@ -164,9 +164,10 @@ static int stpmic1_probe(struct i2c_client *i2c)
- 		return PTR_ERR(ddata->regmap);
- 
- 	ddata->irq = of_irq_get(np, STPMIC1_MAIN_IRQ);
--	if (ddata->irq < 0) {
--		dev_err(dev, "Failed to get main IRQ: %d\n", ddata->irq);
--		return ddata->irq;
-+	if (ddata->irq <= 0) {
-+		ret = ddata->irq ? ddata->irq : -EINVAL;
-+		dev_err(dev, "Failed to get main IRQ: %d\n", ret);
-+		return ret;
- 	}
- 
- 	ret = regmap_read(ddata->regmap, VERSION_SR, &reg);
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261130-stpmic1-main-irq-fcad681fd3c0
-
-Best regards,
---  
-Romain Gantois <romain.gantois@bootlin.com>
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-stpmic1-ma=
+in-irq-v1-1-a3b05b289abc@bootlin.com?part=3D1
