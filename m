@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052126;
-	b=SXIjgg+LzWMI24Z8SW3mFyXV0DzdoQlkSnp56jf3TSQxeGkhkI/0yjJMEOdK/7ijaqSO
-	 ZMOqxCQBSsRedZ4NiO9W6jUPxpOGBxd1xDLqbMREEHe6QhSFNBvLpDhbbyQQaGfG+N3KF
-	 49MWi68Z0twgYCVqbZ7c10LOGEvSCknKKZ1V9O6AePSa0lf+zNKQdMxXREGQP0QUQN+pJ
-	 2/6NRbXIDnrHlRCo9Lgz0CkIQpq/11rsNWzO/Pzb8ukNonHM/YIji8I/sL/OUwa6nSlef
-	 Y45k2xAmwgpJwd8cYkCyjeBCgPkXu1ehp/azaypr0PNeKL6iVyNr82JN1BY/YE1/o0g==
+	t=1796055103;
+	b=l6CY1iVNNTiNXWPLkjFWULXaQbSvNMDsKGzQ8Kj3uX42jqqXVvY7GHWNVZFArNGJkeYT
+	 VzH1lnq27DcoTrOBSrQRneBOm2JP1WoyBj6QsQ9fL4TJrDUDrwGAXRTEilZ0g5QCw6Kyj
+	 jJENDQjWxVdR0o/Sj5lAjdChO/V5XZ/PIyjTv3YgiNSErN3DDvBVNjaSZcRsnJWs57oaz
+	 m+TEY/FwRn30XKCV25rKI5cXQxf8VrfVSzHaOirzyN8S7NXbEMVJ5/0CISvBwo8IAuADE
+	 CMcLcSu5Tvd1zGbBydVNEx2y/iYrELnBRvk+PeGqwqmeX9FVJNtlrPcp4nlH+wrGXCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GXrX4Pjlyn7d9Hwm9BeDEwYvxTzmp9qXRVS7qs1m0ec=;
-	b=Z8wNhxhYAmhtQt/9k/skHlLg1r854/smnrFjOJXldQbBtYuzWQPvn2ycn8TUf/470lB9
-	 ZUiA2rOEQJoNJmeeEbM4ZRfVzB8VwGpIFYIXkUwJLgpanDIUebv90nY8Wn4KdcCACuenI
-	 B/uvHzaI1OqEPdFGcV0LWRpDn8+ZXKmJRY/PELcDkpb7atYXTJOUsMhDtZtOanbFHj+4l
-	 dqh37mayXaaJs0qYS5V7npY0EMLs7n/gE8LCnbTGIbne+jh2V5PE6gUkG8bmCfiwTHE+6
-	 czC/IYs9KJgfeXC5Bb37+coUGtMf3AqPi0nME+xVwkb3zx7Tx4yKDXxkN1v0s9qJdXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055103;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=tISYw7BPu09cK+UeL4im9X0jE2p71ToyXYqfHa7Eark=;
+	b=Kvc1M2kT5tHm54cMvPTJCItriS9RYqzB67451/1G1ufhdA/TgJ7UOSqnm9YSZ9rN/fUM
+	 ahZlt/YLPGJWcpahHWfB6HIQjmYN6/uZfABZ/jjFx7bn5cwlXo/IP1tRB2iF3mR45wG98
+	 eMm80MCDnDO9s0KmOYuVOPaD+mI4F9o7ww7tLJl/J11EgGU+3exgd2VYpwJW1adZnfjQF
+	 JNgLNSNe7Gbi3zpAtC+iIy7gLwUlv9MJFjLvHhxFkjKKqG2WME8ndKqhCNxvPHnpVGOj1
+	 Q8ezdhpAH3k7D3OhGmRiSq+3zYa47sTXAmKnrEjBFK/hIYxB8DbHVFPRv7H/shM0G+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzc9pleX;
-	arc=none smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="hJ4326p/";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A2E606A6A8
-	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 15:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A2E606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A11606A327
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 16:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A11606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzc9pleX
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c1b8120565so6731046e87.3
-        for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 07:22:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796052124; x=1796656924; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GXrX4Pjlyn7d9Hwm9BeDEwYvxTzmp9qXRVS7qs1m0ec=;
-        b=dzc9pleXOFFbPi+BxZ0HY8vK6qZF4yrLxplBBd3Pte3Rr5t9z3cejxeC4MuffGte04
-         K57MfE2z1RNORtX/C0Z0GYFQ9csUxSTXHOPhNdmFmV58m/SRODyxEb83z2OFBWyofZGD
-         C/8I3JG3UspXRllaYqBrkVF+Pc3K3MXFsvkKE7vCf68uedGla2sso3DahKQyE1rKVgsE
-         DZi+CcO9peST3GJnvWsesFPRRzmliOIV5PD4Rf8jT6fzJRqs0Q0TY/rEXM1K7ec2J+57
-         5gv9TNKTeMUbRb3l9km4sOV6sOZqRFRdthpUzylGXvCffpSFuW36dsGhTJD2QaXeidsu
-         vjCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052124; x=1796656924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GXrX4Pjlyn7d9Hwm9BeDEwYvxTzmp9qXRVS7qs1m0ec=;
-        b=ST5H651ikELwFVHZ+pI0XJmMMot1lPGnT0OyQ42N6u0PgffobD4BCGWm0UVQ/uiTCg
-         RUUPDxTY5TjHeurgE9XLtGdpCE0qOi6xGx16CCRgCP7bTYoAgLSQOlmwaCzZho3kEsn7
-         T/cgpa1YppmqoSj76lu+Qk6PGWZYaqoNmNMHwT3oHmA1Hqtw0axMnTjrb/aF+Mc7ZM/0
-         RBqUrVv/axY/JWTPATZJMAdCZf6QnIcNwRFvjEE8u2bexUW8jg1XtFoFwsazaeEfQ65J
-         PAOYJeD8N6mnPT5VoK7bjnivJsVPir0wAzfja4tCsxe4Wv5xe9w4CgyoLOpCcubesX8X
-         ZJwA==
-X-Forwarded-Encrypted: i=1; AL+hErHrrk5OUL203xP4GccfTybRqAfLNLQCU6TSIHwNOXpV1E04IGaeDDzLWNx9eVMudIepEcE=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/cDW+iDH8Qz+BvyTELPam4vR8HQEtihXR3lneqlLP2C1+F0LIk
-	Pott7eguvk5dH+fM6b6i/ixtekaghokgXhtQRHXX1Cydh+7LVHAE6dIj
-X-Gm-Gg: AZFdTZfzEGZBZfJ24vuzoYLQoHRIwK+bBsFH8ND4cMlktBTZhEqJxyk9Z9lcolO4kZW
-	ZVcpYbOJ2M0YDe2LCKC6Ch3PwleweeAqX6Mc1ah/H79jFJ1nrhyBBk4VKSYC+43MV/o6e+QB44W
-	QP/UuMu1WmMb487hQXBKDdxd0RLqUim98qoAJEM5sZAgxRm+DWMIGP4eAHEKRgAgK74vXl10XVT
-	kfbl0+6sc0lqIHTFbpO3exVnNyDYeEN3vcIP6r1wqmptPA6PlsOAhhC57HAgdeimClhgq2GjL/w
-	ztWAc1Xod+w7KW6alRy37pSskZOx/gobAfeGCoVz1YBW7DiTnYWE8uHImw1id1LVtz9JAhNnFEg
-	Jr9L31yaPc1h9CNKNRGYkda2JndVinB2xedfZT+P5x2U15xpQwWykItPEtparPMdy99KNXlIBGv
-	faX7Jr2rc6j2jQ4Q1Fj5yTT1iSAWj2hz2p5rzmoljK4Yx6CzXXcmXiq+h9S7tzMmbKXYXPbbNrP
-	5LY4XA0wZu9FjHhvtW07b5yTD27zoyyZBfWe8bjKK+AhXLgfOypjDSSvTubFmpvjjV+xHSnHvmu
-	OhKd2RQGHevviHXg91nN06b1bJ4OGMZMZVmaS0jyjIlggts048+QwEvRqzv0bDeofyBdSapY2tb
-	db+p0Z3fk8L3Lg5X6G581tzMAaP6vvG9O+YKsfQgayMDmsGs5yaTlRB9nuV2aKkBx0PR91MeN8o
-	FyggwlXRIXeVdYfwT9QvKv/TPHh9Qo3Dx1C+y1Fj4ol9E47aERXMR+
-X-Received: by 2002:a05:6512:31c8:b0:5c3:3ec5:8edf with SMTP id 2adb3069b0e04-5c33ec5910dmr4202843e87.56.1796052123758;
-        Mon, 30 Nov 2026 07:22:03 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff86c4sm8221636e87.22.2026.11.30.07.22.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:22:03 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 8/9] arm64: dts: qcom: pm660: Add haptics node
-Date: Mon, 30 Nov 2026 17:21:57 +0200
-Message-ID: <20261130152157.1120287-2-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-8-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-8-a64ecd72d3bb@ixit.cz>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=hJ4326p/
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 0A270534013C;
+	Mon, 30 Nov 2026 17:11:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796055094;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=tISYw7BPu09cK+UeL4im9X0jE2p71ToyXYqfHa7Eark=;
+	b=hJ4326p/UnN088Bd6bC6Ey2Xzw0JYVNGSNz2pgMMYCkKfxT/TkmsMTsA2NTH/rkHyp9LRV
+	pwQeYvjDSBo608FqsTakVT98F0VOneletQlgDtJr52bX/AEY2yKZa1X5JrYUDRchGOMdK2
+	63XRyDEhgn/U/7HzLwsqNChurtuxn3A=
+Message-ID: <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz>
+Date: Mon, 30 Nov 2026 17:11:33 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -116,12 +60,105 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
+ haptics driver
+To: Andrey Derkach <gabin278@gmail.com>,
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+ <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+ <20261130152157.1120287-1-gabin278@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261130152157.1120287-1-gabin278@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, 30 Nov 2026 01:13:55 +0100, David Heidelberg wrote:
-> Add the haptics module of the PM660 PMIC at 0xc000 on USID 1. It stays
-> disabled until a board configures its actuator.
+On 30/11/2026 16:21, Andrey Derkach wrote:
+> On Mon, 30 Nov 2026 01:13:50 +0100, David Heidelberg wrote:
+>> +	return pmi8998_haptics_write_masked(haptics, HAP_ILIM_CFG_REG,
+>> +					    HAP_ILIM_SEL_MASK, HAP_ILIM_SEL_1000_MA);
+> 
+> On PM660 only bit 0 of this register sticks: writing 2 reads back 0,
+> writing 3 reads back 1. So on PM660 this sets 400 mA. The downstream
+> qpnp-haptic driver also allows only 400 or 800 mA here (ILIM mask
+> BIT(0)). The stock DT of my phone uses 800 mA, which feels a bit
+> stronger.
 
-Works with this node enabled on a Lenovo S5 Pro (ERM motor).
+Hello Andrey,
 
-Tested-by: Andrey Derkach <gabin278@gmail.com> # on PM660 (Lenovo S5 Pro, ERM)
+originally I had this in-place, but then I looked at the Fenglin Wu Android 
+downstream change which dropped setting 400/800 mA and kept 1000 mA, but maybe 
+that applies only to the pmi8998? [1]
+
++Fenglin
+Do you know if the current setting is correct?
+
+Thanks for testing!
+David
+
+[1] 
+https://github.com/MiCode/Xiaomi_Kernel_OpenSource/commit/f2ac9205dc572be8f0daea7ba7285e65201522e9 
+(for example)
+
+> 
+> Other than that it works on a Lenovo S5 Pro (PM660, ERM motor) with the
+> 8/9 node: rumble, constant, sine and custom effects, gain, and unloading
+> the module while it plays.
+> 
+> Tested-by: Andrey Derkach <gabin278@gmail.com> # on PM660 (Lenovo S5 Pro, ERM)
+
