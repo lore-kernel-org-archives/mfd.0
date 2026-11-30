@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998376;
-	b=vZqs6uGfJH4doTqj9g9oY9PAvM731cqcUAgDSQLq+iYPh2jqZqCqDlENcYB5BiG3CsY1
-	 l9OEiwo2SzExYuFtQbaklB9WetM4VHvasDPf9M3gPf1dLC3xRfNpiTsygovp5ar2ylqVz
-	 8pSiNVMwODSAJ73+HQAnMfn7zSRdqdq0yUJbN8amoauW5la2EPT1L63NYSSaSjllDz90N
-	 0kFg+CBaN6UHo05RmA2HrqI/YtbFNdbDucrg77oqKK1Km5Gm+/7JG+TOAB7+jFOEQfxQE
-	 Ece1M1IFEUn7TcV9JunrBGWhCt5iiUfsBRaqyYTjUWwgGQhcsyDPDAyGSbtAkR7J1rQ==
+	t=1796016301;
+	b=4lGepfr57PMzcIeoX6ZsbZFp81xzBNEdZoYcAAFFi3TN31cVwqbyYpM8H+zzAPWUddcu
+	 avCuAr+VAUiXgz3e4MGzxucKUViYl2Kw1bBTDqfkUNtIDxLUtiOcOwdKz4x0cSKWlUAo+
+	 T8+6qHMvwVQbd8MrGYiGAdcTqMfCLHEuWgc3ig5YRxA21G8p9aQCLr1K1yFhFUu4yzxkM
+	 l39t7azTZdu8W8nRD2dYEao1WrZkK7QKX2E8ElniWCTPJu4LRpn87ESCGhyfc4714F6is
+	 0k7DRBAUyGBoIwUBGH7KRdzqL2P2l4VoD1v2Te431XNKbBiaWstqjGHWvBYGoO8QU0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998376;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xfRLrrvbK4qjKWiah5EZRBo7bJp9iVY1Yhe7V6mSCYQ=;
-	b=IuWOfFrPo46O6597p2rjxOXFVbBNvj+gv8mMoCSEuBdMjdXiIrAmnZNsnly2+P29Srs9
-	 DdX5NVjRMCaIASYvTKbxLsOBgDY38nybUafRaeQ+zaND4OcFYqV1Gr/swgczeOFh6EdJJ
-	 7t5YyaabLiY9LjX4pXhHVTUcCfy7QwetaJPJyWNEsg9tZ19YfDXQHdsoPl7fZ6mpIrEXe
-	 EYRn4nf4RIf9rXdsgqXUq1d+JEoT7MI/3PGpkTyBWo4qgo9WCztl+qrghaOWaLH5p0hP+
-	 cfzCa9YYgrkIg4cLrgYbOZcFZ0Lx6DxY6J7h+kAZEevq4KD3dDa8NocX6vNQNW1Cusw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=7pBLsvmBD8o0izWrQTmYkFxkwUYlJGByLWXIVZ3MBu0=;
+	b=KUbMvwXJC/dJj6O7Da7oqAzQJz489uw5T3ibn8L5c9eb1WuqIzkRjmVieuMQzBTrGR1R
+	 i1a3eME9ggnWXdsQb8Vd1etCNjjRyR6MSVruPBVCrn/QN+aTxzj8U5L22QNkgjVB4Miox
+	 3tp4sOYO7vMUuFdIolIv1tL6A508ihhH3NJ3n3Uv2uEZjXBzbsSktimGTrpg1gUOyqeaC
+	 a9cKwX7nJwBvZOjKXX8+SVvM9fKqoAqsZMd0ZtSpVqAtFEXpSHI+ADss6kpqMYGmu9hzW
+	 pQjkUhA0QbGBVHL5Jv/4cKk7sSKlrbguNlw9V1HUPlOlE56MBltW3Dj+1TkEJJnKp/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hd3wocPY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=K7vEfOlz;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C491606A31C
-	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 00:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EF9606A31C;
+	Mon, 30 Nov 2026 05:25:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2EF9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hd3wocPY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04CB31F000C1;
-	Mon, 30 Nov 2026 00:26:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998376;
-	bh=xfRLrrvbK4qjKWiah5EZRBo7bJp9iVY1Yhe7V6mSCYQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hd3wocPYw7uPv/rKn21VKYjRSTFtMFMDSL22ymyNXxAuDi8+jPbKWi37qap+/+HFS
-	 euQ8oHnUIbPf0V1/Bgx45sBtOqFty5ygnx+3s+4CdNWmLP2Oj31HdRY0/L0hb3buiF
-	 /4ckOl7qlnh+6iZ0lxc+/hc6kNX3+Ccrbzhz3DCiqB7ncOoVHtCwKtwzgtPuLZHOQY
-	 /Zsr1Y3lH30pTuYpFif/2Q/agTHEhr18fGM+5Ag06BFya5Pa1Hd60FQ22UdhW3dakm
-	 wW9e7GBH1tNx5u14xcjrq16FAX311fOYNxzekkTxaly0NqVYvsjoNRV5uyvrhbxuzL
-	 TvufGK1SnNQCg==
-Message-ID: <sashiko-outbox-240155@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 0/9] input: Add support for the Qualcomm PMI8998 and
- PM660 haptics
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 00:26:15 +0000
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=K7vEfOlz
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 2B41C411A9;
+	Mon, 30 Nov 2026 16:24:50 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796016290;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7pBLsvmBD8o0izWrQTmYkFxkwUYlJGByLWXIVZ3MBu0=;
+	b=K7vEfOlzy2MAjbBrw6tGDKwDj7fbVHDaJ53YA54ZglijTB/ne2jNMjQpRcmm5bmKKJQN0x
+	7Vu8UHGiIZFoflQEaQJPDCKMuZQ1xn2iK5Sxc6F18Zgwj4//1yQYRRDU5sjqjUEmac21Aw
+	pPsrZlb90vFPTsYEVeEpEpmZ014o8NeTZBD/vIQuuf2lab7XPpZ3TLrn1bK73mw0krvV7B
+	ql1ZYUIPvC4iY3jxuFuGmsIsCRnLNdpsbmRq4JSiajq3k5yJGzvAtrpXz3092VK9iaQQrf
+	2AtcoBiup89oX71Q5IYYkYUgvW9tBlRXI4Hi3/hE7L9pU55k15arej8CIhd8Hg==
+X-GPT-Reason: legitimate; the email is a technical software patch
+	for the Linux kernel, which aligns with the expected content for
+	a technical/personal mailbox; the sender's domain (d-silva.org)
+	matches the "From" header; the URLs provided (lore.kernel.org)
+	are legitimate technical infrastructure domains; there are no signs
+	of urgency, phishing, or unsolicited marketing.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	devicetree@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 0/9] Add Allwinner A733 (sun60i) PCIe and Combo PHY support
+Date: Mon, 30 Nov 2026 16:24:41 +1100
+Message-ID: <20261130052450.177136-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,17 +89,95 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 9-patch series:
+Add Devicetree bindings, drivers, SoC nodes, and board enablement for
+the Allwinner A733 (sun60i) Cadence Combo PHY 1 and DesignWare PCIe
+Root Complex controller.
 
-- Patches 2 and 4-9: no issues found.
-- Patch 1 ("dt-bindings: input: Add Qualcomm PMI8998 / PM660 hap..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 3 ("Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 h..."): 3
-  potential issues (2 Medium, 1 Low)
+Tested on Orange Pi 4 Pro with a Micron NVMe SSD (1344:5410) on cold
+boot and warm boot (after U-Boot pci enum):
+- PCIe Gen3 x1 (8.0 GT/s) link up
+- 9 MSI-X queues and Root Port PME/AER on legacy INTx
+- Uncached direct read (476 MB/s) and write with SHA-256 verification
+- Root filesystem booted from /dev/nvme0n1p1
 
-Detailed reviews have been sent as separate replies to patches 1 and 3.
+Radxa Cubie A7A, A7S, and A7Z board nodes match their published
+schematics and compile cleanly; they are not yet hardware-tested.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-qcom-pmi89=
-98-haptics-v8-0-a64ecd72d3bb@ixit.cz
+Patches 5-9 depend on:
+- "[PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support"
+  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+- "[PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support"
+  https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
+- "[PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller"
+  https://lore.kernel.org/r/20261130005242.3366676-1-alastair@d-silva.org
+
+Changes since v1:
+- Rebase onto linux-next (next-20261127) and update renamed DesignWare
+  PCIe DBI register macros.
+- Drop unused phy.h include from allwinner,sun60i-a733-combophy.yaml.
+- Depend on standalone PCK-600 power domain controller patch.
+- Enable PCIe on Orange Pi 4 Pro, Radxa Cubie A7A, A7S, and A7Z.
+- Drop deprecated Assisted-by tags.
+- Add base-commit and prerequisite-patch-id metadata.
+
+Alastair D'Silva (9):
+  dt-bindings: phy: allwinner,sun60i-a733-combophy: Add binding
+  phy: allwinner: Add Allwinner A733 Cadence Combo PHY driver
+  dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add binding
+  PCI: sunxi: Add Allwinner A733 DesignWare PCIe host controller driver
+  arm64: dts: allwinner: sun60i-a733: Add PCIe and Combo PHY nodes
+  arm64: dts: allwinner: orangepi-4-pro: Enable PCIe
+  arm64: dts: allwinner: cubie-a7a: Enable PCIe
+  arm64: dts: allwinner: cubie-a7s: Enable PCIe
+  arm64: dts: allwinner: cubie-a7z: Enable PCIe
+
+ .../devicetree/bindings/mfd/syscon.yaml       |   1 +
+ .../pci/allwinner,sun60i-a733-pcie.yaml       | 187 +++++++
+ .../phy/allwinner,sun60i-a733-combophy.yaml   |  84 +++
+ MAINTAINERS                                   |  16 +
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  21 +
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |  21 +
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  21 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  26 +
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  76 +++
+ drivers/pci/controller/dwc/Kconfig            |  15 +
+ drivers/pci/controller/dwc/Makefile           |   1 +
+ drivers/pci/controller/dwc/pcie-sunxi.c       | 505 ++++++++++++++++++
+ drivers/phy/allwinner/Kconfig                 |  13 +
+ drivers/phy/allwinner/Makefile                |   1 +
+ drivers/phy/allwinner/phy-sun60i-combophy.c   | 372 +++++++++++++
+ 15 files changed, 1360 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/pci/allwinner,sun60i-a733-pcie.yaml
+ create mode 100644 Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
+ create mode 100644 drivers/pci/controller/dwc/pcie-sunxi.c
+ create mode 100644 drivers/phy/allwinner/phy-sun60i-combophy.c
+
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: cdfb39a40db2a16f92458a1b49ad6192e8aa69d6
+prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: b5871e4b44b9b1eb7304601cf984a646bbdbbb86
+prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: b27be6461a0725baf9c6accc3815859e4e485f17
+prerequisite-patch-id: b302709123a938272f5ddc8f88e269c0ef3e7cf3
+-- 
+2.53.0
+
