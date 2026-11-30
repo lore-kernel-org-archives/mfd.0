@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047154;
-	b=Xhx/YSOM6NEx5bxxMFVeDlD1YWRdLuod8hS54CirZnz/fL98oeEyhgL3ajy9ilLe4bxU
-	 KVxAmGPlb3+c+IAcb1+tx89uUnWuovQP+BBOaCDCvarI7dSXZfjTPgzBGA1hqbYJ6KEZs
-	 TODSkdIZOyW4bzfj0qPaKJIZ1ZsWvweDK0aBSBU+bVnnKK6os6JEyMWiy7OHytdBSCR/K
-	 cIHVlyoddY6vcC6yiR+Pj6FY0aqeGqkexTrd0xdu7x8xbTUUbvmjLGasMnEjMhV5S6V9Y
-	 R7FFaAWYLKSmLVm8byEOOt4b5ERiWUYuQniJONtnBvsAZLBUQFwFItIZU6+E1IMP31g==
+	t=1796048901;
+	b=f0ZcDxw3DHyuAlVVVHauSXjBnwbZo78/yPaZIxbC0zCNZsGq0nR5S38wtLRDG0n/GaYI
+	 opNEXsWoaD4NNkfh8pg3DBclbQUU1F683gY9VKncDg1lak95NHiFb1HmYn2RidqWmopbX
+	 ALVWLhnoC3QYzbBnsVywFxiov/qd08KJS4002sbHXgWkneUdTl0ILQUkugk/wX0UfgfVn
+	 2GkMhUT2/7BhYx6Cqp4KZ9Bs8wM2/cx500pSWvviefO3yFzLg/tyTU87iaeac+osvy9FD
+	 XimaT8bFWj3+mpLzdOXuvLov7WXiB/qNxCrNAU6dj9Xpk/q8l1YJ/KcSLw043qDy3Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047154;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=qm162tp/BY4IQFHztYgbMQ86cToDjBHz8gukvZ5vz0Q=;
-	b=2BqkETZj47AM2q1PMzYan3UwxS+G0O6NnnHbmH4BzBQKzynEWx5j3PwFUzMa0ZKuQuVl
-	 eBRECqBtC+rvc0EDzV8gvnAR0zncseHQtH20U/BR6UWhnr08xyPyynymTJQ6VRGWcFeYG
-	 Ek3hnMyjQWcHBAAbgrC5b71g8aB9LaPATwrE2MmlFg0G5NfXvcAdfOtIfXg7tLWPZQxl2
-	 NyJKENWRFn1JA61f2B+LnVOSjZTbusc2axfW+45Zhs8/rOsAsO1ga/WPXInkjjcl/I19r
-	 OnIT3ctCVEonnFHM62O0wcyUePzLqaNqcafkgW7nMDsXO5wA4sFK0co00ObSoCet04w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048901;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=lXwOCw1CrnTini5ZAZoAIyJF0XCxr7TGai8VtWViuJA=;
+	b=YEjvYKc7VSBsT6MRw1H9hMpuE6dMudQMhhH9m8rWdpuXhB/lBMH+edfhWa7nifdoq6X1
+	 uCoaySEGFsVctZcHku1AhOn+DtPmhvrbwyD+k1cMqaG5dsmYH8YPaACct2DuxwBH9bRma
+	 NzB0OcLkSdcXGJNsDWrFcHe04jNrrGPGoMDlV2lLy2ujfgQNqolIIfsfo7LgepQn4VjVN
+	 ncNGSGOHUqtiKoE6ZR7MUqwEDDWXouQ2a+xmSen7Rp7gPHnU0yZDRLycK5Yer7M/vSoue
+	 NAwyZPkb6FGMGoLUb8jRTzyhmEk8rU+MvtQxFVd1U2wKm5+/iRFupOljVK6j8PR2xNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C57APfYj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KEvfV77e;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D57606A6A1;
-	Mon, 30 Nov 2026 13:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3F2606A329
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 14:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD3F2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C57APfYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DDC01F00A25;
-	Mon, 30 Nov 2026 13:59:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047153;
-	bh=qm162tp/BY4IQFHztYgbMQ86cToDjBHz8gukvZ5vz0Q=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=C57APfYjG1OPMiXgfXhHuIKm9bb1ywBSaV2DjqmKhtPuIsooXfWiLlE4PIOBn3Q0d
-	 MLFUtKHqn5jDPCYCjmd+mTn1WkciEuOkIQlFsM3r1lihCETOG3UHvj2M/E2xNTfW/J
-	 wZmRVSM6Z3UeduEmPKPszEOzN7Ymupg6GJo92Mgi6gkrknNupCBcAEaTUUoWIYxJ3a
-	 A9w8xEvRLnZuOQPHoUr9EztOuNfj//xKLvyxrFlNjVRYPbfS4xgWNJNNgf7Nb612+j
-	 D1mNLbE4L5xnkWJhEcp/G4qATAuhWiGDR0HaZS3e4eBR7wmxYFZuByUeyS4Fzhffki
-	 aB1CPTerd1WUQ==
-Date: Mon, 30 Nov 2026 07:59:12 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KEvfV77e
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 1B4D41A1888;
+	Mon, 30 Nov 2026 14:28:19 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DA6466007C;
+	Mon, 30 Nov 2026 14:28:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4C6AF11EA02D8;
+	Mon, 30 Nov 2026 15:28:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796048897; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=lXwOCw1CrnTini5ZAZoAIyJF0XCxr7TGai8VtWViuJA=;
+	b=KEvfV77eJM2n/ttldgvj+ila7qD/fW7Ef35b1lO8T4STCDSZWLzF6KQfDpDxTw6qiGQASE
+	jjs5skohQisk7s9V2QYrmkWNw4QeSj+Blwpp0dQ7Ur/yXM0eB/+7m2VF/K7yG3cyGliya8
+	UlmMCzCXZPSvYq+PN7c01OnhjtbUZfJ6OWVojAksK7X907Tdf8PWgL/jOoyO3E+j0Tc5XP
+	UQfF8NakD0ktu/ZwsYA3krv4AXgMxRctI+b2GKA5L28TXg7wwyIghqQPj56I/C0+IIYD3r
+	H3pXRbcO+2lSMyE60m28OatkkrBIx7WHneREEmx8Pyy4l5h6spU14dzA1j0Zdw==
+From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+Subject: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
+ support
+Date: Mon, 30 Nov 2026 15:28:08 +0100
+Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -51,114 +63,112 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
- phone-devel@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org, 
- Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey@connolly.tech>, 
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
- Lee Jones <lee@kernel.org>, David Collins <david.collins@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, mfd@lists.linux.dev, 
- linux-input@vger.kernel.org, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, 
- Konrad Dybcio <konradybcio@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-1-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-1-a64ecd72d3bb@ixit.cz>
-Message-Id: <179604700310.3823132.1468565406284915392.robh@kernel.org>
-Subject: Re: [PATCH v8 1/9] dt-bindings: input: Add Qualcomm PMI8998 /
- PM660 haptics
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43S3UrEMBAF4FdZcm1kJmma1ivfQ7zIz2Q3oJvad
+ ouy9N1Nd8EWK5jLMyHfyUCubKA+0sCeDlfW0xSHmM45NA8H5k7mfCQefc5MgKhBo+buaB2PwvF
+ hTL3J5z7fcjTw4dJ1qR+5lUTakZFSAMtM11OIn7eKl9d77unjkpvGdXiKC/d1e8aEy/Te2ED1f
+ +OEHHggLxuFUGt0zzal8S2eH116Zws/iQ2JWECKTEoKpm0bAgpqT8qVbItImUnVVlbJYJ0isye
+ rHxIBRAFZZZJsJQgC+qDaPalWEkEWkCqTxiEGIYMhhXuy3pAlH2KqM2ktaDBeUmv+WFxvSFFC6
+ kx6IA3BKd3oX4vP8/wNEMOFx9kCAAA=
+X-Change-ID: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
+To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
+ "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>, 
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ Markus Haberlander <markus.haberlander@rosenberger.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
+This is the 8th version. I just fixed a Sashiko's comment in PATCH 7.
+Instead of checking if data returned by the Board Controller is zero, we
+check if the computed frequency is zero to prevent a division by zero.
 
-On Mon, 30 Nov 2026 01:13:48 +0100, David Heidelberg wrote:
-> Document the haptics module found in the Qualcomm PMI8998 PMIC. It drives
-> an LRA or ERM actuator from an 8-sample waveform buffer, a fixed voltage,
-> an audio stream or a PWM input, and reports short circuits and buffer
-> completion through two interrupts.
-> 
-> The module predates the HAP530 design covered by qcom,spmi-haptics.yaml
-> and has a different register layout, so it gets its own schema and no
-> qcom,spmi-haptics fallback compatible. The resonance period and maximum
-> drive voltage properties reuse the qcom,lra-period-us and
-> qcom,vmax-microvolt names from that binding.
-> 
-> Add the shared constants header include/dt-bindings/input/qcom,haptics.h
-> for the actuator type, auto-resonance detection mode, play mode, waveform
-> shape and high-impedance options, along with properties for ERM sample
-> duration, repeat counts, brake pattern and accepted auto-resonance drive
-> period variation. LRA-only properties are required for LRA actuators (the
-> default) and disallowed for ERM actuators.
-> 
-> Based on work of Casey Connolly.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->  .../bindings/input/qcom,pmi8998-haptics.yaml       | 256 +++++++++++++++++++++
->  MAINTAINERS                                        |   8 +
->  include/dt-bindings/input/qcom,haptics.h           |  46 ++++
->  3 files changed, 310 insertions(+)
-> 
+Best Regards,
+Thomas
 
-My bot found errors running 'make dt_binding_check' on your patch:
+Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+---
+Changes in v8:
+- PATCH 7: check if bus_frequency (instead of data) is zero. 
+- Link to v7: https://patch.msgid.link/20261127-cgbc-i2c-storage-devices-support-v7-0-d0e70fc57879@bootlin.com
 
-yamllint warnings/errors:
+Changes in v7:
+- Rebased on top of for-mfd-next.
+- PATCH 2: add Andi's RB tag.
+- PATCH 3: add Andi's AB tag, also remove Cc and Fixes tags.
+- PATCH 7: initialize data to '0' and prevent potential division by '0'.
+- PATCH 10: make the I2C bus probe fail if device instantiation fails.
+- PATCH 11: add Markus' patch.
+- Link to v6: https://patch.msgid.link/20261117-cgbc-i2c-storage-devices-support-v6-0-bb070ad3e9aa@bootlin.com
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000: "reg-names" is a required property
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:compatible: ["qcom,pmi8998-haptics"] has less than 2 items
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:compatible:0: "qcom,pmih0108-haptics" was expected
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:interrupt-names: ["short","play"] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:interrupt-names:0: "fifo-empty" was expected
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:interrupts: [[3,192,0,3],[3,192,1,3]] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:qcom,vmax-microvolt:0:0: 2088000 is not a multiple of 50000
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000:reg: [[49152]] has less than 2 items
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@3 (qcom,pmi8998): haptics@c000: Additional properties are not allowed ('qcom,lra-auto-res-mode', 'qcom,lra-high-z', 'qcom,lra-res-cal-period', 'qcom,play-mode', 'qcom,wave-shape' were unexpected)
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000: "reg-names" is a required property
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000: "qcom,lra-period-us" is a required property
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:compatible: ["qcom,pm660-haptics"] has less than 2 items
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:compatible:0: "qcom,pmih0108-haptics" was expected
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:interrupt-names: ["short","play"] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:interrupt-names:0: "fifo-empty" was expected
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:interrupts: [[1,192,0,3],[1,192,1,3]] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:qcom,vmax-microvolt:0:0: 3132000 is not a multiple of 50000
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000:reg: [[49152]] has less than 2 items
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-Documentation/devicetree/bindings/input/qcom,pmi8998-haptics.example.dtb: pmic@1 (qcom,pm660): haptics@c000: Additional properties are not allowed ('qcom,actuator-type', 'qcom,play-mode', 'qcom,play-rate-us' were unexpected)
-	from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
+Changes in v6:
+- rebased on top of next-20261116.
+- add Lee's I2C patch (PATCH 2).
+- Link to v5: https://patch.msgid.link/20261103-cgbc-i2c-storage-devices-support-v5-0-ac11f23fae51@bootlin.com
 
-doc reference errors (make refcheckdocs):
+Changes in v5:
+- mfd: fix error message in case we fail to get session handle.
+- fix I2C bus names earlier in the series.
+- Link to v4: https://patch.msgid.link/20261002-cgbc-i2c-storage-devices-support-v4-0-eb42e0f1df59@bootlin.com
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261130-qcom-pmi8998-haptics-v8-1-a64ecd72d3bb@ixit.cz
+Changes in v4:
+- Fix struct cgbc_i2c_platform_data comment (kernel-doc warning)
+- Move struct cgbc_i2c_platform_data from linux/platform_data/i2c-cgbc.h to
+  linux/mfd/cgbc.h
+- Use MFD_CELL_NAME macros.
+- Link to v3: https://patch.msgid.link/20260911-cgbc-i2c-storage-devices-support-v3-0-594b53fbc5ea@bootlin.com
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+Changes in v3:
+- rebased on v7.3-rc2
+- use PLATFORM_DEVID_AUTO for child devices
+- move I2C bus and I2C device definition in the MFD driver
+- Link to v2: https://patch.msgid.link/20260811-cgbc-i2c-storage-devices-support-v2-0-3efa998e0ef5@bootlin.com
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
+Changes in v2:
+- i2c: fix typo in CGBC BIOS EEPROM label.
+- mfd: make cgbc_devs const
+- Link to v1: https://patch.msgid.link/20260804-cgbc-i2c-storage-devices-support-v1-0-fed38510671c@bootlin.com
 
-pip3 install dtschema --upgrade
+To: Thomas Richard <thomas.richard@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: Werner Gartner <Werner.Gartner@congatec.com>
+Cc: mfd@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
 
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+---
+Lee Jones (1):
+      i2c: cgbc: Propagate hardware errors when polling read status
+
+Markus Haberlander (1):
+      i2c: cgbc: Fetch the status of a write transfer
+
+Thomas Richard (congatec GmbH) (9):
+      mfd: cgbc: Fix use of negative error code as valid session handle
+      i2c: cgbc: Use real I2C bus names
+      mfd: cgbc: Add I2C platform data
+      i2c: cgbc: Use plateform data to get bus ID and adapter name
+      mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+      i2c: cgbc: Add support for fixed frequency buses
+      mfd: cgbc: Add virtual I2C bus support
+      mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+      i2c: cgbc: Register known I2C devices on the bus
+
+ drivers/i2c/busses/i2c-cgbc.c | 164 ++++++++++++++++++++++--------------
+ drivers/mfd/cgbc-core.c       | 187 +++++++++++++++++++++++++++++++++++++++---
+ include/linux/mfd/cgbc.h      |  16 ++++
+ 3 files changed, 294 insertions(+), 73 deletions(-)
+---
+base-commit: 5a8fc2b762fdd22698dc10449a960a892e43192e
+change-id: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
+
+Best regards,
+--  
+Best Regards,
+Thomas Richard
 
