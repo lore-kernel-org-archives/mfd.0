@@ -1,72 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796069803;
-	b=hP6RSf1l9+8X4RuVz/qf1mygO7ojopr/1sNVKXFRhE9E3vLbC6E9UBnprFX3c4tePQRC
-	 skR0ucxFEWmbeYy54bI07zF6g+eK5P4+jSFyq9t6FEmaJLSiWCIAbpQYMaRWnGDZtM1LN
-	 bcCXFHZ4moeJ5Bhiwd8M0Vz7fdLKnim8fOQqwNJCqLAXx9loJCJDfc0OZTNGj0tAIfYwJ
-	 UrA9aEkqLeltDLi+nXfzqtN4amG+AhQ4Q4TGYBx5ClzIlrr0qNeWtxvScvm9c5UopVy0d
-	 chfhXCO+byewtNfXotbO7deDN/+I4V+2K3zXgfImDv5nhcL+wg65X4F38lTclsI8l8A==
+	b=HoHOVgbyspy3vcGuT5khmrXFWJB6S4klF/AbooL7F1lATilWYoBtNoLr4dSe7cj0Ip6G
+	 cwpz/ZX0vnAAhu2hARrFJm9NAHiVpoJzGrAWVE3oqLIZBfM+zlkbZSM6WRlzvW6WSxQ+d
+	 g+OKWY9Re3wr18sYpwCrEwkvSt3mL2ZDzNhMyJucKiKjuFoaWqCaainQ4vkXuG/Te9jQb
+	 ZWoQ40CvXQkQvbm/irQMkPxrYxMVsLfYLlcAQma3hch6XTwIjFlj+tSh6cY5MV9hzQt8F
+	 kKBqHlOu6WlK2WannOtoSvMmvzpv68mmYljuKAFJWk+HyXLWD5guL15QbEOcI7bwjPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796069803;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=RE3JaBNA6euA2xjF+6yNecZQIXYQzlOqwTl60BOvXAc=;
-	b=pu/7RjQgOCDoNc5BVTsLloIjOZltQSJczqK5hVadajMg1l9UlAfn4H4kEvBQ/2SgzjCQ
-	 MwTVDH0CD0twdE0Brod96X4b/9eAeAbQ3vWoNXzewGNelCb3FtjREQu6/WD2JMOb2mMFe
-	 xDm7qvNLiJf63c5Q2Te1Rmv/RvjrMmmvDvjgYLngh4w0g4FghE9GdWMLBWmLoJ7+8C/sr
-	 gNbURcQVBIUssKQM1nBV8XFEKmGq4mxp7avQxEt0GH8NL1YE3PmqgvxBjz2E670UQyTJ9
-	 sEZaUe/9V3jyzFIvMb9oSQT7wXwaQXn9drdlZeKdH4KlwbaUplQC1xAOl7sphatRRcg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Jx9AmSHox/NIC+YUiI/c3q1znuNERJFyzYho7S0HZfo=;
+	b=yAEHdQC/qTD+uqW2llDWy7zwTDodyZ0AY4JZzIL/QOURCuinD+qCVE0IfyEkmd7isHPP
+	 QirrvW1OX9DOOYsLnsv5phQVDo5bDMM/pNtFzq7qaw51dFVuu1iA53RjIOoeZz3vUhJkz
+	 06Y3z5ueXARcqs6BXnRlSg8KMBQpZnFZXGpYj8/2CZ90bss1BEhD9hZvputXkT4Lu0hAC
+	 onC7wK4yIPR6oQJ+mWexefkMkL0BrUnVkpB9FNvk9u0I9p4GWiEHo/OzzYOc89njBDYII
+	 VxP1IxNqWkgfBNLXXuiCBxtExPvmf464rRbOBE7fEbs2PqtgplRlOXg7XZ7xmsPHueQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="j+77gh/a";
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gh0puYaD;
 	arc=none smtp.remote-ip=209.85.167.69
 Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com [209.85.167.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635E1606A325
-	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 20:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635E1606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6911A606A331
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 20:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6911A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j+77gh/a
-Received: by mail-lf1-f69.google.com with SMTP id 2adb3069b0e04-5c324fb5155so3108694e87.2
-        for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 12:16:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Gh0puYaD
+Received: by mail-lf1-f69.google.com with SMTP id 2adb3069b0e04-5c3556f1470so706572e87.2
+        for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 12:16:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796069801; x=1796674601; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RE3JaBNA6euA2xjF+6yNecZQIXYQzlOqwTl60BOvXAc=;
-        b=j+77gh/apc8FPC6gq6kwFW4DIoKVDoyRKcnGNLMHlD39Sf0L8WT/DdOX1vsI8tgEVU
-         zymGdsIoV3UoVhmTnLTDu6FeHf11Wq5Cj2IUpL1E4Y6lMlQsV1dIlBMrL29nzXwfaDL2
-         1SXaYiSWLpzPXZ3WuVdhPk4kIWXcEKR5I4hfhuJ8fJp2IlTLZ/nQa9/0jx1DCuhQ6aGH
-         hLgaqmCKZrU8Bz0VE3+4ahejfZlG2W4kEZ5mQofWyO+8/q/LwSrj+BkYI66UR6wbctss
-         YmG4ITC+dez8RhIYJ4msLRmjhuGMPzfFaNG/Tj/uVCq4kjQttcsBF+NFCER0LxUdxENO
-         loRg==
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Jx9AmSHox/NIC+YUiI/c3q1znuNERJFyzYho7S0HZfo=;
+        b=Gh0puYaDS5QMxBWAMu85nRMjE7kNWEjwS6QkG2UxdBIkbaNv/0mKom0cMJd4pX26WX
+         Wv0MaVvpbgEaw8C2MjXu1bWHONlFecPB+Dqu/hl6iP+8Cced2xHB99BigzlAvxttY6dS
+         LVrfgdVu3Eh60GmFt48tT7RdLGX3CPSqbg2uQAu9QA6hF/frnoZX2k5mB7x5IM+Wj0Pc
+         ckp1F31qi3X1w0o9VB7K3TG8rwZom3VQYPldTpX77rmn6lkeXpgi9FxE9NF6vY0xwqdG
+         rZgM9RhZakWlQ2uxkm5z/9OFb9asp8EOTkvnVLhlEUQxonylKMn+iRVS/q/YecnvS53K
+         pAag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796069801; x=1796674601;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RE3JaBNA6euA2xjF+6yNecZQIXYQzlOqwTl60BOvXAc=;
-        b=EVc79gllCeELIlhZzBZGGaEMHO2Z0NGUcY6wDBcES99CYm1rgw3dVupCF2HIXH+DYM
-         UaVzFTrCRMEoE445l3Xej04uA4R2Myly8Ku7MTK1wTDo3ADdcDvGCrHJ/7rYiFrUSlTY
-         eSf2h4SyARyuqhktAhKh7NXzfgnQJvH2n+hrKuiTfIRqHLw9pROVMGuKjFTl6rjiWvCl
-         kuEt1D7aNxukHqmYgxxurD5sx20iQ1EY6rvGseozgjs3rxdUPxcJhi0f1vIxXzXC534h
-         G/Pg0TQltJAIdIIbMMOf15Lpw5hDIkOh76mhSI8Hegxm4yqBGF2Q9AmgVUQZnbvXB2tx
-         6Pjg==
-X-Forwarded-Encrypted: i=1; AL+hErFp06PHEBrVTLMANNGdHbzRqV+iUJ6DQCEx14KVgibjrnxwl7lJ6phZ8Aw8PMAZUwSwcoQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/EJFme3aVYiJskYZERWdycrtY+rip+o8n8mXzviCzP82iMkTRZ
-	DSViwAiGG2Lb3Ir7uynhMShI/JvN126nnC+JbyQm7YKRSChfueEFJkP3nMHUhr9OfVBXXh8aSSp
-	PrUyOSzYu7g==
-X-Received: from lft23.prod.google.com ([2002:ac2:4837:0:b0:5c3:5ca7:a53d])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:2312:b0:5c1:4fda:a97a
- with SMTP id 2adb3069b0e04-5c1bc7cf9d7mr9577771e87.24.1796069800426; Mon, 30
- Nov 2026 12:16:40 -0800 (PST)
-Date: Mon, 30 Nov 2026 20:16:33 +0000
+        bh=Jx9AmSHox/NIC+YUiI/c3q1znuNERJFyzYho7S0HZfo=;
+        b=ic/bJKr1Lqnz8v8ZlPbj9cDm4JbKur/CjiUAeqHZb/vjExjzB1odIHXnc0GsqVbDZ1
+         9SPOaFooQnYtT0MdzqRpJyxBxcE67JRsuM1ci48FxE6k3Cqyd5GfPCI1LPIizwQNKn+A
+         fiovDGWip/ty1NoU5fDxzhQTL+3M1OrMKnbB8ZnO80AUk98ZDsIiifjMDUlbIVXLjCUp
+         fe/2jTIQfYDmJ2a94dICK4nd6ZnOm1+sJM0B8veGjzKGXT/32rxnc2Zsk5WRnxVHt38/
+         owlL/KBlhkwARsKPJNxeU0uvuU7zmlbv9TGtFgcV97JW2N9uaFrVvUuPq6WeJlurq638
+         buwg==
+X-Forwarded-Encrypted: i=1; AL+hErFht3Wbuo/7YLVpV7Kc7b6OBb1Bpyq50kTM2YmK7vRKR/DUxhqftXTCSPNyE6yJVHPrlvU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/79ZK2l529inxLJJkzwX2DI8X1DwQvt9knXnQfAwEkiW8M+GPJ
+	yw6SgYoKvBfP1NFH+MSOqU7n7/PFEWvuncAzjAsYRM2gAW1DRJ96BUbWk8n019/SJm2g26ezPtz
+	HwPwqy4XPDg==
+X-Received: from lfdv6.prod.google.com ([2002:ac2:5606:0:b0:5c1:a87c:20b3])
+ (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:ac2:4c49:0:b0:5c3:3d4d:430b
+ with SMTP id 2adb3069b0e04-5c33d4d43f0mr4667773e87.9.1796069801503; Mon, 30
+ Nov 2026 12:16:41 -0800 (PST)
+Date: Mon, 30 Nov 2026 20:16:34 +0000
+In-Reply-To: <20261130201635.3600292-1-dbalint@google.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -76,9 +80,10 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
+References: <20261130201635.3600292-1-dbalint@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261130201635.3600292-1-dbalint@google.com>
-Subject: [PATCH v3 0/2] Introduce cros_ec power monitoring
+Message-ID: <20261130201635.3600292-2-dbalint@google.com>
+Subject: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
 From: Daniel Balint <dbalint@google.com>
 To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>
 Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
@@ -87,212 +92,469 @@ Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
 	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Daniel Balint <dbalint@google.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This series adds the ChromeOS EC On-Device Power Monitoring
-(cros_ec_pwrmon) driver to read onboard power-monitoring ADCs, such as
-PAC194x, wired through the embedded controller (EC).
+Add the ChromeOS EC On-Device Power Monitoring (ODPM) driver to read
+onboard power-monitoring ADCs (such as PAC194x) wired through the EC.
 
-Several ChromeOS platforms are equipped with onboard ADCs connected to
-the EC via I2C. The driver interfaces with the EC via the existing
-EC_CMD_PWRMON host command API and EC_MKBP_EVENT_PWRMON events to manage
-ADC accumulation and expose per-rail accumulated energy through IIO
-energy channels and a triggered buffer. The driver is only loaded when
-EC_FEATURE_PWRMON is advertised by the EC.
+The driver interfaces with the EC via the existing EC_CMD_PWRMON host
+command API and EC_MKBP_EVENT_PWRMON events to start/stop accumulation,
+latch ADC accumulators, and expose cumulative per-rail energy through
+IIO energy channels and a triggered buffer.
 
-This is a borderline case between IIO and hwmon. IIO is used rather than
-hwmon [1] because userspace queries all rails (up to 64) together as a
-coherent frame -- for example, to compare per-rail drain contributions
-across device-state transitions (such as screen on/off triggering a
-snapshot) and to correlate fine-grained ODPM frames with other
-timestamped system diagnostics for off-device per-process, per-rail
-energy attribution, where relative deltas across channels are as
-important as absolute values. Since a single EC latch and MKBP delivery
-takes non-trivial bus time, latching per sysfs read across 64 files
-would introduce significant inter-channel skid and redundant EC work.
-While driver-side caching in hwmon could avoid per-read latching, hwmon
-has neither an on-demand trigger ABI to force a fresh latch nor a
-timestamp ABI to report the actual latch time (or expose whether a read
-hit cached data or crossed a mid-sweep cache expiry), making IIO's
-explicit trigger, latch timestamp, and single buffer read a cleaner fit.
+The driver is intentionally buffer-only (no single-shot RAW reads), as
+EC_PWRMON_LATCH snapshots all rails simultaneously into a timestamped
+frame.
 
-Reference to detailed v1 discussion:
-[1] https://lore.kernel.org/linux-iio/20261120091022.1459658-1-dbalint@google.com/
-
-Changes in v3:
-- Used IIO_DECLARE_BUFFER_WITH_TS() for the scan buffer in
-  struct cros_ec_pwrmon_state.
-- Replaced scoped_guard() with guard() in cros_ec_pwrmon_notify().
-- Switched devm_kcalloc() allocations to devm_kzalloc_objs().
-- Re-initialized struct ec_params_pwrmon and initialized
-  struct iio_chan_spec entries with compound literals in probe().
-
-Changes in v2:
-- Dropped v1 patch 1/3 ("platform/chrome: cros_ec: fix alignment of
-  ec_params_pwrmon"), already applied to chrome-platform/for-next
-  (346739bcdf65).
-- Replaced custom multi-value energy_value sysfs attribute and its ABI
-  doc with standard buffer-only IIO_ENERGY channels (.read_label, scale)
-  and an IIO triggered buffer with IIO_CHAN_SOFT_TIMESTAMP
-  (CLOCK_BOOTTIME); selected IIO_BUFFER and IIO_TRIGGERED_BUFFER in
-  Kconfig.
-- Replaced wait_queue_head_t with struct completion.
-- Grouped per-channel state into struct cros_ec_pwrmon_chan, and used
-  aligned_u64 scan buffer.
-- Switched EC host commands from legacy cros_ec_cmd_xfer_status() to
-  cros_ec_cmd(), which manages msg buffers and cleanup automatically.
-- Dropped redundant st->ec and st->msg fields, used local params/resp
-  variables instead of casts.
-- Added an event_size check in the MKBP notifier.
-- Fixed signed/unsigned energy integration and channel counting for
-  duplicate/out-of-range MKBP events; returned -EINVAL for missing
-  channel labels.
-- Switched probe error paths to dev_err_probe(), clamped channel count
-  with min(), hardcoded indio_dev->name to "cros-ec-pwrmon", switched to
-  devm_blocking_notifier_chain_register(), dropped direct
-  <linux/mod_devicetable.h> include, and used named initializer with
-  "{ }" sentinel in cros_ec_pwrmon_id[].
-- Capitalized "Load" in the mfd patch subject.
-
-Daniel Balint (2):
-  iio: adc: add cros_ec_pwrmon driver
-  mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-
+Signed-off-by: Daniel Balint <dbalint@google.com>
+---
  MAINTAINERS                      |   7 +
  drivers/iio/adc/Kconfig          |  13 ++
  drivers/iio/adc/Makefile         |   1 +
  drivers/iio/adc/cros_ec_pwrmon.c | 377 +++++++++++++++++++++++++++++++
- drivers/mfd/cros_ec_dev.c        |   9 +
- 5 files changed, 407 insertions(+)
+ 4 files changed, 398 insertions(+)
  create mode 100644 drivers/iio/adc/cros_ec_pwrmon.c
 
-Interdiff against v2:
-diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
-index 685a713dfee2..a477b1790394 100644
---- a/drivers/iio/adc/cros_ec_pwrmon.c
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..c58e3943cfdc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6335,6 +6335,13 @@ M:	Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+ S:	Maintained
+ F:	drivers/leds/leds-cros_ec.c
+=20
++CHROMEOS EC POWER MONITORING
++M:	Daniel Balint <dbalint@google.com>
++L:	chrome-platform@lists.linux.dev
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	drivers/iio/adc/cros_ec_pwrmon.c
++
+ CHROMEOS EC SUBDRIVERS
+ M:	Benson Leung <bleung@chromium.org>
+ R:	Guenter Roeck <groeck@chromium.org>
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index a802d8ee4dd9..9b98c28fe346 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -743,6 +743,19 @@ config CPCAP_ADC
+ 	  This driver can also be built as a module. If so, the module will be
+ 	  called cpcap-adc.
+=20
++config CROS_EC_PWRMON
++	tristate "ChromeOS EC Power Monitor Driver"
++	depends on MFD_CROS_EC_DEV
++	select IIO_BUFFER
++	select IIO_TRIGGERED_BUFFER
++	default MFD_CROS_EC_DEV
++	help
++	  Say yes here to build support for the ChromeOS EC On-Device Power
++	  Monitoring (ODPM) driver.
++
++	  To compile this driver as a module, choose M here: the module will be
++	  called cros_ec_pwrmon.
++
+ config DA9150_GPADC
+ 	tristate "Dialog DA9150 GPADC driver support"
+ 	depends on MFD_DA9150
+diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
+index 9e82c21dbd37..2f36a3c4a68f 100644
+--- a/drivers/iio/adc/Makefile
++++ b/drivers/iio/adc/Makefile
+@@ -63,6 +63,7 @@ obj-$(CONFIG_BCM_IPROC_ADC) +=3D bcm_iproc_adc.o
+ obj-$(CONFIG_BERLIN2_ADC) +=3D berlin2-adc.o
+ obj-$(CONFIG_CC10001_ADC) +=3D cc10001_adc.o
+ obj-$(CONFIG_CPCAP_ADC) +=3D cpcap-adc.o
++obj-$(CONFIG_CROS_EC_PWRMON) +=3D cros_ec_pwrmon.o
+ obj-$(CONFIG_DA9150_GPADC) +=3D da9150-gpadc.o
+ obj-$(CONFIG_DLN2_ADC) +=3D dln2-adc.o
+ obj-$(CONFIG_ENVELOPE_DETECTOR) +=3D envelope-detector.o
+diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwr=
+mon.c
+new file mode 100644
+index 000000000000..a477b1790394
+--- /dev/null
 +++ b/drivers/iio/adc/cros_ec_pwrmon.c
-@@ -53,8 +53,7 @@ struct cros_ec_pwrmon_state {
- 	unsigned int results_received;
- 	bool collecting;
- 	u64 last_time_ms;
--	/* Buffer for enabled channel energies plus 64-bit soft timestamp */
--	aligned_u64 scan[PWRMON_MAX_CHANNELS + 1];
+@@ -0,0 +1,377 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * ChromeOS EC Power Monitor Driver
++ *
++ * Copyright (c) 2026 Google Inc.
++ */
++
++#include <linux/cleanup.h>
++#include <linux/completion.h>
++#include <linux/device.h>
++#include <linux/iio/buffer.h>
++#include <linux/iio/iio.h>
++#include <linux/iio/trigger_consumer.h>
++#include <linux/iio/triggered_buffer.h>
++#include <linux/jiffies.h>
++#include <linux/ktime.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/notifier.h>
++#include <linux/platform_data/cros_ec_commands.h>
++#include <linux/platform_data/cros_ec_proto.h>
++#include <linux/platform_device.h>
++#include <linux/spinlock.h>
++#include <linux/stddef.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
++
++#define PWRMON_MAX_CHANNELS 64U
++#define PWRMON_MKBP_TIMEOUT_MS 1000
++
++struct cros_ec_pwrmon_chan {
++	u64 accumulated_energy;
++	s64 latched_power;
++	bool valid;
++	char name[sizeof_field(struct pwrmon_dump_info, channel_name)];
++};
++
++struct cros_ec_pwrmon_state {
++	struct device *dev;
++	struct cros_ec_dev *ec_dev;
++	/* Serializes EC host commands and energy accumulation state */
++	struct mutex lock;
++	/* Protects MKBP event results and collection state */
++	spinlock_t event_lock;
++	struct notifier_block notifier;
++	struct completion comp;
++	struct cros_ec_pwrmon_chan *chans;
++	unsigned int num_channels;
++	unsigned int results_received;
++	bool collecting;
++	u64 last_time_ms;
 +	IIO_DECLARE_BUFFER_WITH_TS(u64, scan, PWRMON_MAX_CHANNELS);
- };
- 
- /*
-@@ -79,17 +78,17 @@ static int cros_ec_pwrmon_notify(struct notifier_block *nb,
- 	ch = cros_ec->event_data.data.pwrmon_data.channel_id;
- 	val = get_unaligned_le64(&cros_ec->event_data.data.pwrmon_data.value);
- 
--	scoped_guard(spinlock, &st->event_lock) {
--		if (!st->collecting)
--			return NOTIFY_OK;
--
--		if (ch < st->num_channels && !st->chans[ch].valid) {
--			st->chans[ch].latched_power = val;
--			st->chans[ch].valid = true;
--			st->results_received++;
--			if (st->results_received == st->num_channels)
--				complete(&st->comp);
--		}
++};
++
++/*
++ * MKBP event handler -- called once per channel event from the EC.
++ */
++static int cros_ec_pwrmon_notify(struct notifier_block *nb,
++				 unsigned long queued_during_suspend,
++				 void *data)
++{
++	struct cros_ec_pwrmon_state *st =3D
++		container_of(nb, struct cros_ec_pwrmon_state, notifier);
++	struct cros_ec_device *cros_ec =3D st->ec_dev->ec_dev;
++	s64 val;
++	u8 ch;
++
++	if (cros_ec->event_data.event_type !=3D EC_MKBP_EVENT_PWRMON)
++		return NOTIFY_DONE;
++
++	if (cros_ec->event_size < sizeof(cros_ec->event_data.data.pwrmon_data))
++		return NOTIFY_OK;
++
++	ch =3D cros_ec->event_data.data.pwrmon_data.channel_id;
++	val =3D get_unaligned_le64(&cros_ec->event_data.data.pwrmon_data.value);
++
 +	guard(spinlock)(&st->event_lock);
 +
 +	if (!st->collecting)
 +		return NOTIFY_OK;
 +
 +	if (ch < st->num_channels && !st->chans[ch].valid) {
-+		st->chans[ch].latched_power = val;
-+		st->chans[ch].valid = true;
++		st->chans[ch].latched_power =3D val;
++		st->chans[ch].valid =3D true;
 +		st->results_received++;
-+		if (st->results_received == st->num_channels)
++		if (st->results_received =3D=3D st->num_channels)
 +			complete(&st->comp);
- 	}
- 
- 	return NOTIFY_OK;
-@@ -242,7 +241,7 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	struct cros_ec_dev *ec_dev = dev_get_drvdata(dev->parent);
- 	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
--	struct ec_params_pwrmon params = {};
++	}
++
++	return NOTIFY_OK;
++}
++
++static int cros_ec_pwrmon_latch(struct iio_dev *indio_dev, s64 *timestamp_=
+ns)
++{
++	struct cros_ec_pwrmon_state *st =3D iio_priv(indio_dev);
++	struct cros_ec_dev *ec_dev =3D st->ec_dev;
++	struct cros_ec_device *cros_ec =3D ec_dev->ec_dev;
++	const struct ec_params_pwrmon params =3D {
++		.cmd =3D EC_PWRMON_LATCH,
++	};
++	unsigned int received;
++	u64 current_time_ms;
++	u64 duration_ms;
++	int ret;
++
++	/* Reset results and prepare for MKBP events */
++	scoped_guard(spinlock, &st->event_lock) {
++		for (unsigned int i =3D 0; i < st->num_channels; i++)
++			st->chans[i].valid =3D false;
++		st->results_received =3D 0;
++		reinit_completion(&st->comp);
++		st->collecting =3D true;
++	}
++
++	/* Latch all PACs -- this also triggers async MKBP delivery. */
++	ret =3D cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
++			  &params, sizeof(params), NULL, 0);
++	if (ret < 0) {
++		scoped_guard(spinlock, &st->event_lock)
++			st->collecting =3D false;
++		dev_warn(st->dev, "Failed to latch PAC accumulators: %d\n", ret);
++		return ret;
++	}
++
++	current_time_ms =3D ktime_to_ms(ktime_get_boottime());
++	*timestamp_ns =3D iio_get_time_ns(indio_dev);
++
++	/* Wait for all MKBP events to arrive from the EC */
++	ret =3D wait_for_completion_timeout(&st->comp,
++					  msecs_to_jiffies(PWRMON_MKBP_TIMEOUT_MS));
++
++	scoped_guard(spinlock, &st->event_lock) {
++		st->collecting =3D false;
++		received =3D st->results_received;
++	}
++
++	duration_ms =3D current_time_ms - st->last_time_ms;
++	st->last_time_ms =3D current_time_ms;
++
++	if (!ret) {
++		dev_warn(st->dev,
++			 "Timed out waiting for PWRMON MKBP data (received %u/%u)\n",
++			 received, st->num_channels);
++		return -ETIMEDOUT;
++	}
++
++	for (unsigned int i =3D 0; i < st->num_channels; i++) {
++		/* The EC reports average power in microwatts over the latch window. */
++		if (st->chans[i].latched_power <=3D 0)
++			continue;
++
++		st->chans[i].accumulated_energy +=3D
++			div_u64((u64)st->chans[i].latched_power * duration_ms,
++				MSEC_PER_SEC);
++	}
++
++	return 0;
++}
++
++static irqreturn_t cros_ec_pwrmon_trigger_handler(int irq, void *p)
++{
++	struct iio_poll_func *pf =3D p;
++	struct iio_dev *indio_dev =3D pf->indio_dev;
++	struct cros_ec_pwrmon_state *st =3D iio_priv(indio_dev);
++	s64 timestamp_ns;
++
++	scoped_guard(mutex, &st->lock) {
++		unsigned int bit, j =3D 0;
++
++		if (!cros_ec_pwrmon_latch(indio_dev, &timestamp_ns)) {
++			iio_for_each_active_channel(indio_dev, bit)
++				st->scan[j++] =3D st->chans[bit].accumulated_energy;
++
++			iio_push_to_buffers_with_ts(indio_dev, st->scan,
++						    sizeof(st->scan),
++						    timestamp_ns);
++		}
++	}
++
++	iio_trigger_notify_done(indio_dev->trig);
++
++	return IRQ_HANDLED;
++}
++
++static int cros_ec_pwrmon_read_raw(struct iio_dev *indio_dev,
++				   struct iio_chan_spec const *chan,
++				   int *val, int *val2, long mask)
++{
++	switch (mask) {
++	case IIO_CHAN_INFO_SCALE:
++		/* Raw accumulated energy is in microjoules (1e-6 J). */
++		*val =3D 0;
++		*val2 =3D 1;
++		return IIO_VAL_INT_PLUS_MICRO;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int cros_ec_pwrmon_read_label(struct iio_dev *indio_dev,
++				     struct iio_chan_spec const *chan,
++				     char *label)
++{
++	struct cros_ec_pwrmon_state *st =3D iio_priv(indio_dev);
++
++	if (!st->chans[chan->channel].name[0])
++		return -EINVAL;
++
++	return sysfs_emit(label, "%s\n", st->chans[chan->channel].name);
++}
++
++static const struct iio_info cros_ec_pwrmon_info =3D {
++	.read_raw =3D cros_ec_pwrmon_read_raw,
++	.read_label =3D cros_ec_pwrmon_read_label,
++};
++
++static void cros_ec_pwrmon_stop(void *data)
++{
++	struct cros_ec_pwrmon_state *st =3D data;
++	struct cros_ec_dev *ec_dev =3D st->ec_dev;
++	struct cros_ec_device *cros_ec =3D ec_dev->ec_dev;
++	const struct ec_params_pwrmon params =3D {
++		.cmd =3D EC_PWRMON_STOP,
++	};
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	ret =3D cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
++			  &params, sizeof(params), NULL, 0);
++	if (ret < 0)
++		dev_warn(st->dev, "Failed to stop PACs: %d\n", ret);
++}
++
++static int cros_ec_pwrmon_probe(struct platform_device *pdev)
++{
++	struct device *dev =3D &pdev->dev;
++	struct cros_ec_dev *ec_dev =3D dev_get_drvdata(dev->parent);
++	struct cros_ec_device *cros_ec =3D ec_dev->ec_dev;
 +	struct ec_params_pwrmon params;
- 	struct ec_response_pwrmon resp;
- 	struct cros_ec_pwrmon_state *st;
- 	struct iio_chan_spec *iio_chans;
-@@ -265,7 +264,9 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	/* Start power accumulators */
--	params.cmd = EC_PWRMON_START;
-+	params = (struct ec_params_pwrmon) {
-+		.cmd = EC_PWRMON_START,
++	struct ec_response_pwrmon resp;
++	struct cros_ec_pwrmon_state *st;
++	struct iio_chan_spec *iio_chans;
++	struct iio_dev *indio_dev;
++	int ret;
++
++	indio_dev =3D devm_iio_device_alloc(dev, sizeof(*st));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	st =3D iio_priv(indio_dev);
++	st->dev =3D dev;
++	st->ec_dev =3D ec_dev;
++
++	spin_lock_init(&st->event_lock);
++	init_completion(&st->comp);
++
++	ret =3D devm_mutex_init(dev, &st->lock);
++	if (ret)
++		return ret;
++
++	/* Start power accumulators */
++	params =3D (struct ec_params_pwrmon) {
++		.cmd =3D EC_PWRMON_START,
 +	};
- 	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
- 			  &params, sizeof(params), NULL, 0);
- 	if (ret < 0)
-@@ -277,7 +278,9 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	/* Get Channel Count */
--	params.cmd = EC_PWRMON_GET_CHANNEL_COUNT;
-+	params = (struct ec_params_pwrmon) {
-+		.cmd = EC_PWRMON_GET_CHANNEL_COUNT,
++	ret =3D cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
++			  &params, sizeof(params), NULL, 0);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to start PACs\n");
++	st->last_time_ms =3D ktime_to_ms(ktime_get_boottime());
++
++	ret =3D devm_add_action_or_reset(dev, cros_ec_pwrmon_stop, st);
++	if (ret)
++		return ret;
++
++	/* Get Channel Count */
++	params =3D (struct ec_params_pwrmon) {
++		.cmd =3D EC_PWRMON_GET_CHANNEL_COUNT,
 +	};
- 	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
- 			  &params, sizeof(params), &resp, sizeof(resp));
- 	if (ret < 0)
-@@ -287,30 +290,34 @@ static int cros_ec_pwrmon_probe(struct platform_device *pdev)
- 	if (!st->num_channels)
- 		return dev_err_probe(dev, -ENODEV, "No power monitor channels\n");
- 
--	st->chans = devm_kcalloc(dev, st->num_channels, sizeof(*st->chans),
--				 GFP_KERNEL);
-+	st->chans = devm_kzalloc_objs(dev, *st->chans, st->num_channels);
- 	if (!st->chans)
- 		return -ENOMEM;
- 
--	iio_chans = devm_kcalloc(dev, st->num_channels + 1, sizeof(*iio_chans),
--				 GFP_KERNEL);
-+	iio_chans = devm_kzalloc_objs(dev, *iio_chans, st->num_channels + 1);
- 	if (!iio_chans)
- 		return -ENOMEM;
- 
- 	/* Get Dump Info (Names) */
- 	for (unsigned int i = 0; i < st->num_channels; i++) {
--		iio_chans[i].type = IIO_ENERGY;
--		iio_chans[i].indexed = 1;
--		iio_chans[i].channel = i;
--		iio_chans[i].info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE);
--		iio_chans[i].scan_index = i;
--		iio_chans[i].scan_type.sign = 'u';
--		iio_chans[i].scan_type.realbits = 64;
--		iio_chans[i].scan_type.storagebits = 64;
--		iio_chans[i].scan_type.endianness = IIO_CPU;
--
--		params.cmd = EC_PWRMON_DUMP_INFO;
--		params.channel_id = i;
-+		iio_chans[i] = (struct iio_chan_spec) {
-+			.type = IIO_ENERGY,
-+			.indexed = 1,
-+			.channel = i,
-+			.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),
-+			.scan_index = i,
-+			.scan_type = {
-+				.sign = 'u',
-+				.realbits = 64,
-+				.storagebits = 64,
-+				.endianness = IIO_CPU,
++	ret =3D cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
++			  &params, sizeof(params), &resp, sizeof(resp));
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to get channel count\n");
++
++	st->num_channels =3D min(resp.channel_count, PWRMON_MAX_CHANNELS);
++	if (!st->num_channels)
++		return dev_err_probe(dev, -ENODEV, "No power monitor channels\n");
++
++	st->chans =3D devm_kzalloc_objs(dev, *st->chans, st->num_channels);
++	if (!st->chans)
++		return -ENOMEM;
++
++	iio_chans =3D devm_kzalloc_objs(dev, *iio_chans, st->num_channels + 1);
++	if (!iio_chans)
++		return -ENOMEM;
++
++	/* Get Dump Info (Names) */
++	for (unsigned int i =3D 0; i < st->num_channels; i++) {
++		iio_chans[i] =3D (struct iio_chan_spec) {
++			.type =3D IIO_ENERGY,
++			.indexed =3D 1,
++			.channel =3D i,
++			.info_mask_shared_by_type =3D BIT(IIO_CHAN_INFO_SCALE),
++			.scan_index =3D i,
++			.scan_type =3D {
++				.sign =3D 'u',
++				.realbits =3D 64,
++				.storagebits =3D 64,
++				.endianness =3D IIO_CPU,
 +			},
 +		};
 +
-+		params = (struct ec_params_pwrmon) {
-+			.cmd = EC_PWRMON_DUMP_INFO,
-+			.channel_id = i,
++		params =3D (struct ec_params_pwrmon) {
++			.cmd =3D EC_PWRMON_DUMP_INFO,
++			.channel_id =3D i,
 +		};
- 		ret = cros_ec_cmd(cros_ec, 0,
- 				  EC_CMD_PWRMON + ec_dev->cmd_offset,
- 				  &params, sizeof(params), &resp, sizeof(resp));
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
--- 
++		ret =3D cros_ec_cmd(cros_ec, 0,
++				  EC_CMD_PWRMON + ec_dev->cmd_offset,
++				  &params, sizeof(params), &resp, sizeof(resp));
++		if (ret < 0) {
++			dev_warn(dev, "Failed to get dump info for channel %u: %d\n",
++				 i, ret);
++			continue;
++		}
++		strscpy(st->chans[i].name, resp.dump_info.channel_name,
++			sizeof(st->chans[i].name));
++	}
++	iio_chans[st->num_channels] =3D IIO_CHAN_SOFT_TIMESTAMP(st->num_channels)=
+;
++
++	indio_dev->name =3D "cros-ec-pwrmon";
++	indio_dev->info =3D &cros_ec_pwrmon_info;
++	indio_dev->channels =3D iio_chans;
++	indio_dev->num_channels =3D st->num_channels + 1;
++
++	ret =3D iio_device_set_clock(indio_dev, CLOCK_BOOTTIME);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to set timestamp clock\n");
++
++	/* Register MKBP event notifier */
++	st->notifier.notifier_call =3D cros_ec_pwrmon_notify;
++	ret =3D devm_blocking_notifier_chain_register(dev,
++						    &cros_ec->event_notifier,
++						    &st->notifier);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to register notifier\n");
++
++	ret =3D devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
++					      cros_ec_pwrmon_trigger_handler,
++					      NULL);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to setup triggered buffer\n");
++
++	return devm_iio_device_register(dev, indio_dev);
++}
++
++static const struct platform_device_id cros_ec_pwrmon_id[] =3D {
++	{ .name =3D "cros-ec-pwrmon" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, cros_ec_pwrmon_id);
++
++static struct platform_driver cros_ec_pwrmon_driver =3D {
++	.driver =3D {
++		.name =3D "cros-ec-pwrmon",
++	},
++	.probe =3D cros_ec_pwrmon_probe,
++	.id_table =3D cros_ec_pwrmon_id,
++};
++module_platform_driver(cros_ec_pwrmon_driver);
++
++MODULE_AUTHOR("Daniel Balint <dbalint@google.com>");
++MODULE_DESCRIPTION("ChromeOS EC Power Monitor Driver");
++MODULE_LICENSE("GPL");
+--=20
 2.56.1.911.g883d8bcb20-goog
 
