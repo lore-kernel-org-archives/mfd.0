@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048904;
-	b=jkSILJmZ4xkU/+iQSdPnPTvECtPDgiCtOG++IzM6TsGmFZN1078MCDAOMG196/YlyGbO
-	 Ap95hqXWxNcw6eTxW797+dROj4/rTeDz56cySJKn4jKxWWhkjpu0YGEIMi6OgdWgTLxpR
-	 o4xzqSIU1Ag0sAxFEWgN8eN+lcCe7oA8sgPRUi1OXCj3e4rLg6Lr3TDSOt2gHkInuFy5I
-	 I+5yqR4vhmDgwtB9QbbPSzdnWm77wlkERhfiBH7h2+4/VttiN/K8sEnezWYRsMimgd7wR
-	 KIvOK/OaKKCFTQhtzz2ssbTt/gHI9mMlqj3enbrvcD0efiFB6ey7WX+YZd1hklD4SOA==
+	t=1796048905;
+	b=S/DcSgcRDN7BH10KIt0xr6lY8dvnkmSl6JVGSUDvKoWkWzMxFqSuMpFUV4HPcLuiEf7u
+	 lyizbLlzTbhHSbn20B5Ht9U0fpOc9OVRrpbbJ+LCzUFFpHf4QFYFzqtz1VGUhEaAOeo/Y
+	 3MuV9Y6BXQo1CyqEq/I9tB5rckIX9bxFLPsz5MdHRY6RKUdYl9jVbAjPZohl7bx31n1nh
+	 HZ2ahhGFCR+eKLCva/PPhMwFaDI0Jh452Tlq3pt6yuSmHAZIDtJ/tqJF1f9zwPPvuPy+j
+	 W9GSU+vVcZcNnmNZ6QUHZXrwtqo9QZ0brHdi+PMEuHEZiLgWTxBXBXd5tJtn5pzzTAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048905;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=Dy2VYDzoRkKbm1vz4UiXP+HztkvxReubMR95SmgAJ5A=;
-	b=P7oK4aW2CUr1u9DDSEVB7/qQF0APOT2PWMStl6xdXM/hItN92ILys9Fvy8mzYaNJzrAR
-	 0qARsznEAV+dI5Qm+oZVqfuGhBsnY/OoEpUe2QYaqJQvnwAndjBtlRC3SxoX5BsKiJKsn
-	 6WMmNlQ1OueAchVOWAVBN9BrXpV/PaYb8mnSYzdXi1yBAgU5zMz+jLzSd8RsOfrURzezR
-	 4/W+updDdNDgIQn+2F29P58HdmAd+4slOfwJ88jMFt8gkz0rAxTpC30QkX9daUAIPiPk8
-	 c2py45jDy2fucQZmWNzHolyD4iqG/50zBdStWi9Oa8srOrfB3Az1pTot2RTKluxahmg==
+	bh=Z5tNyvrsvWQDj36l9ZXx0fUEovQVfoABaDt4gVc+4AI=;
+	b=FOp7TV0qRpDGY46xa/dnzg/u0nyHFXyzqzo4YCitfNDjMSbFv9MkVT0HtjnUz1maWV3g
+	 UXIE6/RwsXnE5jzqNsFB7z3g8JBqCRzt3x0U1dRsjM8zbzNsS8tlsiVfA/kmAKQsFUvnO
+	 dgBkg0pbPFiLSxk7o/TMB8K9SK0j7wEEsFvXB4fxyr21krqvKKLeW89CJ+ewEJpPgZrq7
+	 pAFSglzAv9CdqT/5sDZz1TVPiTM+YBPhDmbUr9GfCEAJXysHrLANtsZS1lmg9cqiw5kZH
+	 vWvjndU+kbocit27glz1jD3xoivZ2f0mHSJ5OZVTTjXbB/Q7WFQYEYqSGN4g45/ixsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Jti/6Wo7";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wOvMn4td;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9C5606A685
-	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 14:28:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9C5606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D218D606A331
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 14:28:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D218D606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Jti/6Wo7
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wOvMn4td
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 748161A188B;
-	Mon, 30 Nov 2026 14:28:22 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 89B0EC2AC6A
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 14:28:33 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 43B936007C;
-	Mon, 30 Nov 2026 14:28:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9F5FE11EA02E4;
-	Mon, 30 Nov 2026 15:28:19 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6FB2F6007C;
+	Mon, 30 Nov 2026 14:28:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8167C11EA03F7;
+	Mon, 30 Nov 2026 15:28:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796048901; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796048902; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Dy2VYDzoRkKbm1vz4UiXP+HztkvxReubMR95SmgAJ5A=;
-	b=Jti/6Wo77jTP9AQBDZT+rrPsxRy4dp8rwSOPb/T8VupqkZeiXS05UrzoRiFiUrdMHyxDcl
-	fi24tBbLx4Y9TADpN14GKrXSiIgNwA1TqJK6XqX0N9PAeOebXP4ECf6bWc59gtOGiY1/kr
-	B4fA61u8aROsw5REHlyUJFXAiuCS3D6rjC7BJ3VsbriYOSMUgfSuqaXPcmnKrTQWTmU1JM
-	QyhnrCN8BgFIIZjuuYa0nLwLi6G+1v2yozLQOCMJErM34eR708qEet5xDkLPJwR34Fh76a
-	IC6p8GC5w4kmbtaUN1iEw5v83Mdd1V0MspGuDuX6ZzpKiy3jC2wmohsqZYvr/A==
+	bh=Z5tNyvrsvWQDj36l9ZXx0fUEovQVfoABaDt4gVc+4AI=;
+	b=wOvMn4tdt4MnNWzgNV8h3TIqGmOItOE6voMSrU//KVRNI7806dP/HAxsKg31RmvY6fprpp
+	o2itgd/BzLRBHYgcFCssOz+vynP2YZwzAdSDZMg3gdYJTkuS42naUDWSeO+FxASMqmihpo
+	sFtrcusH+71VBtUFGBu97OlX1xZk7ImAnkd467+2Rub1tRdysdSMlx+UGupU9/ijwxQ1YL
+	/3lmpaol/ygdkSmaWzQvJdRIanYU4VqR7LyYTuXABcxpn2a1ibhZQD4kUqER4JUIIj1DYs
+	IYiDTChwBv3tPAptzPiT31vQ0sfpWZrbAvMf7cqjDZuODdQubeEak+oNTJ4g+A==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 30 Nov 2026 15:28:10 +0100
-Subject: [PATCH v8 02/11] i2c: cgbc: Propagate hardware errors when polling
- read status
+Date: Mon, 30 Nov 2026 15:28:11 +0100
+Subject: [PATCH v8 03/11] i2c: cgbc: Use real I2C bus names
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -66,98 +65,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-2-83734a668a98@bootlin.com>
+Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-3-83734a668a98@bootlin.com>
 References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
- "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>, 
- stable@vger.kernel.org
+ "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-From: Lee Jones <lee@kernel.org>
+The adapter names described the expected purpose of the buses ("General
+Purpose I2C adapter", "Power Management I2C adapter") on conga-sa7 board
+rather than their actual names on the Board Controller.
 
-In cgbc_i2c_xfer_msg(), read_poll_timeout() uses the same ret variable
-to store the polled return value of cgbc_i2c_get_status() and the
-timeout result of the macro itself.  When cgbc_i2c_get_status() returns
-a negative error code (such as -EIO on an I2C NACK), the loop condition
-ret != CGBC_I2C_STAT_BUSY evaluates to true and read_poll_timeout()
-overwrites ret with 0.  The driver then issues CGBC_I2C_CMD_DATA, which
-completes with CGBC_STATUS_CMD_READY without populating msg->buf,
-leaving uninitialised heap memory in the caller's read buffer.
+Rename them to the real bus names "cgbc-i2c0" and "cgbc-ddc0", matching
+the naming used by Congatec.
 
-Store the polled status in a separate variable, verify that it equals
-CGBC_I2C_STAT_DAT, and check that CGBC_I2C_CMD_DATA returns the expected
-number of bytes.
-
-Fixes: 6894f640b8f3 ("i2c: Congatec Board Controller i2c bus driver")
-Closes: https://sashiko.dev/#/bug/linux-66cbf4b1-a219-4012-969d-236417bf419a
-Cc: stable@vger.kernel.org
-Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
-Tested-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+Acked-by: Andi Shyti <andi.shyti@kernel.org>
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/i2c/busses/i2c-cgbc.c | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ drivers/i2c/busses/i2c-cgbc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
-index 164be9b99eb3..dfdb9ffc6447 100644
+index dfdb9ffc6447..baf02bfe090c 100644
 --- a/drivers/i2c/busses/i2c-cgbc.c
 +++ b/drivers/i2c/busses/i2c-cgbc.c
-@@ -205,9 +205,9 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 	struct cgbc_device_data *cgbc = i2c->cgbc;
- 	struct i2c_msg *msg = i2c->msg;
- 	u8 cmd[CGBC_I2C_CMD_SIZE];
--	int ret, max_len, len, i;
-+	int ret, status, max_len, len, i;
- 	unsigned int cmd_len;
--	u8 cmd_data;
-+	u8 cmd_data, data_len;
- 
- 	struct cgbc_i2c_transfer xfer = {
- 		.bus_id = algo_data->bus_id,
-@@ -266,17 +266,32 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 		if (ret)
- 			goto err;
- 
--		ret = read_poll_timeout(cgbc_i2c_get_status, ret,
--					ret != CGBC_I2C_STAT_BUSY, 0,
-+		ret = read_poll_timeout(cgbc_i2c_get_status, status,
-+					status != CGBC_I2C_STAT_BUSY, 0,
- 					2 * algo_data->read_maxtime_us, false, adap);
--		if (ret < 0)
-+		if (ret)
-+			goto err;
-+
-+		if (status < 0) {
-+			ret = status;
- 			goto err;
-+		}
-+
-+		if (status != CGBC_I2C_STAT_DAT) {
-+			ret = -EIO;
-+			goto err;
-+		}
- 
- 		cmd_data = CGBC_I2C_CMD_DATA | algo_data->bus_id;
- 		ret = cgbc_command(cgbc, &cmd_data, sizeof(cmd_data),
--				   msg->buf + i2c->pos, len, NULL);
-+				   msg->buf + i2c->pos, len, &data_len);
- 		if (ret)
- 			goto err;
-+
-+		if (data_len != len) {
-+			ret = -EIO;
-+			goto err;
-+		}
- 	}
- 
- 	if (len == (msg->len - i2c->pos)) {
+@@ -358,7 +358,7 @@ static struct i2c_algo_cgbc_data cgbc_i2c_algo_data[] = {
+ static const struct i2c_adapter cgbc_i2c_adapter[] = {
+ 	{
+ 		.owner		= THIS_MODULE,
+-		.name		= "Congatec General Purpose I2C adapter",
++		.name		= "cgbc-i2c0",
+ 		.class		= I2C_CLASS_DEPRECATED,
+ 		.algo		= &cgbc_i2c_algorithm,
+ 		.algo_data	= &cgbc_i2c_algo_data[0],
+@@ -366,7 +366,7 @@ static const struct i2c_adapter cgbc_i2c_adapter[] = {
+ 	},
+ 	{
+ 		.owner		= THIS_MODULE,
+-		.name		= "Congatec Power Management I2C adapter",
++		.name		= "cgbc-ddc0",
+ 		.class		= I2C_CLASS_DEPRECATED,
+ 		.algo		= &cgbc_i2c_algorithm,
+ 		.algo_data	= &cgbc_i2c_algo_data[1],
 
 -- 
 2.53.0
