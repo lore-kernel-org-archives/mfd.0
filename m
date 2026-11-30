@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016361;
-	b=SbgolLmXsdbZ9noUrodOYf/TI6cS/a+y4X9EevDkp6KyfqEgARMV91c8yyTMtGD4mH5Q
-	 PXcaWXLytnvtviPNGd2wpESS/w6ntuUp+KjJzPPCUfk4WcrtnjqVzR2kb34/mZlTpnS1b
-	 o1D5PgezGyRT3dMOpe2XrQLXlrCxwTp3lhI51nUfMsr6aoD4vg+lDjp0qLKqePzZ5lh2Z
-	 mNpLoryfaX1kVQ9DLgEuzPpsZP6pyEo64CZXBLnSEbaNi4hQOE0gC3GifhBEo3OXV7HrV
-	 1Zt2m0yeKBV4DqnaSLIUS0FDHUvQ8q2sx3cO1W7cxg7aEckfq9DvV4TGtuzq21gUAWg==
+	t=1796025742;
+	b=Uqn8ej1C2D1DXTuU9BGyaYGvwJgpzzLMfw7hzBiBxYTaBsnckDsulLWvt44YNCHUS6Et
+	 FxrG9db/T2XcemoSCM0XnM29Y7HjE/R271i4BbJA5Xr8kdrHzL4L3XcizzkOPZbvh9JMO
+	 pXMHQKZ3mZHTfu5mugEfIETiLwy0qS+qbJtTTP4rNhqj8rJucfQ+zRDXBIrSf+N/KOSHE
+	 UChL4s0CYcLXiSQWKgzhr5Azx5qRmdDhfCY5M5nrkamUClWoTmGo1VlbH+c4mC1yozUgs
+	 RFbZiUgs54/CdkHAEQPnP61sp1L0kH3jRHgVQEcasPCsB+R3I7L9W7giFvYegSQyJPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
-	b=iZuO7ARKCDIlN8wmOrBC6+kvEvryaScApnvJho2AuNUTqjCesJmgUgKDbzNRTNp51YzO
-	 VMZzdbx8CTyNvQSXqQby74bXbU+r3qp4BoszVqcQu/lzNiM7+trz2Gfeao9oFvFV7hU0y
-	 0KayCM6Rl3jmmJPtq1VmaognKGNOpz7MnaWbEYdwJmSnC2y8rKMSx9JnISpV2FX8SzM24
-	 E1UQWC7BMV8A8Srnwpj+kSf9u12m0Awj+kV8VI/7yUO7URgIwjT2q+re/XnvWshWARrqg
-	 aV083yJ3F1h+4ZdyWDy/HsCmSiA+TgeGj8OQTiT+o4Pq8n2TAWUi774/YsgTvaTzX8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025742;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=ayZNjsp7hJugRVpkZpS9OmMVD5ecgCg0bpiy3j2+xQo=;
+	b=t09yRyoq2IfPW54wLCmCjhM81iT5kgqovYWRLI59YnYfSHb8VD2OGcJXe3yXJBHzxxYU
+	 7wGNoQubHyIT/KR5rZPHOdUYHBCmERIRY0t8PBHdDZK/Z/hNVZmITWzdoo6Npifoj21xI
+	 G94URFiCg+cYGINyxlM8C74cvjZ4W+z+8QN5Z3YgH/VVBaIS540pISFNCAyKW3pX+r4UG
+	 L3xhlONKcUwkKwo0BlquA4cCbcVV+gTMsPoxTsv2CYrtGRlyptn34K7qlhoP6Qh9yQx+h
+	 EYu97N61BMJFd/p8PNNOJTMwKHbfX31vNoTHrmrz1mfIcCaDmSO7ZLQIfM5kM6osnQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q+C2TS4z;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EE9606A335;
-	Mon, 30 Nov 2026 05:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EE9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815CC606A686
+	for <mfd@lists.linux.dev>; Mon, 30 Nov 2026 08:02:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 815CC606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 2221745861;
-	Mon, 30 Nov 2026 16:25:53 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016353;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
-	b=n+BohfTryMwWYx8pwFeg8SHzdvYyrzfg4G4ph9c2+KzhOxwo5VedufmybulZIMo9Emjbx9
-	4zCxlzh0JVpnAK0W7GgNcFkpYs+zE1DWbZb7C88U7/tVC2F9OHQ/BvLahWo7LLaPKpCB+z
-	wKuKE/7e180DW8ZdAREB2MGgkQpF4dutWJENQ8T1p96xQONaqy9xr5l/FXz64aKn/DWHyC
-	gyd3ickvymcEk263mxYPMNIxlpjj1xYELToVOaqX24EK0P+ipR7hlTa7DlSjGAlXawE3qD
-	/4JTvB9+3y5qecfFC5Fj/hlfV1ykCdkPUAe0ABpKVy+z2nqRdmkCJOrz7Mdehg==
-X-GPT-Reason: This email is classified as legitimate personal/professional
-	correspondence. The sender identity (alastair@d-silva.org) perfectly
-	matches the intended mailbox (alastair@d-silva.org), and the content
-	describes a specific technical patch for hardware drivers (arm64/allwinner).
-	There are no indicators of phishing, no suspicious links, no urgency
-	or fear tactics, and the "Signed-off-by" line confirms a standard
-	developer workflow for open-source software.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 9/9] arm64: dts: allwinner: cubie-a7z: Enable PCIe
-Date: Mon, 30 Nov 2026 16:24:50 +1100
-Message-ID: <20261130052450.177136-10-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
-References: <20261130052450.177136-1-alastair@d-silva.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q+C2TS4z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ay
+	ZNjsp7hJugRVpkZpS9OmMVD5ecgCg0bpiy3j2+xQo=; b=Q+C2TS4zeQ87TN6kSd
+	LJSiKf3EbtRGAdHGAXJVET+BFlzWtA9fLZmBUyg6+IOjylPnPh5RGY9OEWkaXDAm
+	I/Zmhp7GSWqasqY5t9SjyzmM8JJyf4m3fj21bNLOqg2bHv/5E9vXcnsP/0+xhCV2
+	yeWhc+YE7cW8j7gBdwt2xvXSc=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXvYJrLQ1raNEvJA--.34865S2;
+	Mon, 30 Nov 2026 16:01:48 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: lee@kernel.org,
+	linusw@kernel.org,
+	sameo@linux.intel.com
+Cc: mfd@lists.linux.dev,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH] mfd: tc3589x: Fix IRQ resource leaks
+Date: Mon, 30 Nov 2026 16:01:46 +0800
+Message-Id: <20261130080146.2338022-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -96,64 +62,91 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBXvYJrLQ1raNEvJA--.34865S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw4UWr18ZFy3Ar1rXr45trb_yoW5Jr4kpF
+	4xWr15CF43Jr1ag3Wfta18ZFyrKw1xt34S9a12kw1xCwnFyrs5t3WUtF42yrW7ua97GF4U
+	Jr4xtFW8GrsYqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR7rcfUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7Q2EJGsNLW3YGwAA3l
 
-Enable the Cadence Combo PHY and PCIe Root Complex for the 16-pin FPC
-PCIe connector on the Radxa Cubie A7Z.
+tc3589x_irq_init() creates an IRQ domain that is never removed on
+subsequent probe failures or removal. The parent IRQ requested by
+request_threaded_irq() is also not released.
 
-Use CLDO5 for the 1.8V PHY supply, PD20 for PCIe power enable, and PD22
-for PERST# per the v1.10, v1.11, and v2.00 schematics.
+Additionally, mfd_add_devices() creates IRQ mappings that must be
+disposed of before removing the IRQ domain.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+Fix these issues by removing any registered child devices, freeing
+the parent IRQ, disposing of the IRQ mappings, and removing the
+IRQ domain in the appropriate cleanup paths.
+
+Fixes: 15e27b108824 ("mfd: Provide the tc3589x with its own IRQ domain")
+Link: https://lore.kernel.org/all/tencent_B020C4282210FCEB4C140D22B8A5E7C4C307@qq.com/
+Link: https://lore.kernel.org/all/20260921104730.354304-1-lgs201920130244@gmail.com/
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/mfd/tc3589x.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..48c09a00d126 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -60,6 +60,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
+diff --git a/drivers/mfd/tc3589x.c b/drivers/mfd/tc3589x.c
+index ca506c157bde..430c2fe63e57 100644
+--- a/drivers/mfd/tc3589x.c
++++ b/drivers/mfd/tc3589x.c
+@@ -246,6 +246,19 @@ static int tc3589x_irq_init(struct tc3589x *tc3589x, struct device_node *np)
+ 	return 0;
+ }
  
-+	reg_vcc3v3_pcie: regulator-vcc3v3-pcie {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3-pcie";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
++static void tc3589x_irq_exit(struct tc3589x *tc3589x)
++{
++	unsigned int i, virq;
 +
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +80,11 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
- };
++	for (i = 0; i < TC3589x_NR_INTERNAL_IRQS; i++) {
++		virq = irq_find_mapping(tc3589x->domain, i);
++		if (virq)
++			irq_dispose_mapping(virq);
++	}
++
++	irq_domain_remove(tc3589x->domain);
++}
++
+ static int tc3589x_chip_init(struct tc3589x *tc3589x)
+ {
+ 	int manf, ver, ret;
+@@ -414,16 +427,23 @@ static int tc3589x_probe(struct i2c_client *i2c)
+ 				   "tc3589x", tc3589x);
+ 	if (ret) {
+ 		dev_err(tc3589x->dev, "failed to request IRQ: %d\n", ret);
+-		return ret;
++		goto err_domain;
+ 	}
  
-+&combophy1 {
-+	phy-supply = <&reg_cldo5>;
-+	status = "okay";
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -117,6 +132,12 @@ &mmc0 {
- 	status = "okay";
- };
+ 	ret = tc3589x_device_init(tc3589x);
+ 	if (ret) {
+ 		dev_err(tc3589x->dev, "failed to add child devices\n");
+-		return ret;
++		goto err_irq;
+ 	}
  
-+&pcie {
-+	reset-gpios = <&pio 3 22 GPIO_ACTIVE_LOW>; /* PD22 */
-+	vpcie3v3-supply = <&reg_vcc3v3_pcie>;
-+	status = "okay";
-+};
+ 	return 0;
 +
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
++err_irq:
++	mfd_remove_devices(tc3589x->dev);
++	free_irq(i2c->irq, tc3589x);
++err_domain:
++	tc3589x_irq_exit(tc3589x);
++	return ret;
+ }
+ 
+ static void tc3589x_remove(struct i2c_client *client)
+@@ -431,6 +451,8 @@ static void tc3589x_remove(struct i2c_client *client)
+ 	struct tc3589x *tc3589x = i2c_get_clientdata(client);
+ 
+ 	mfd_remove_devices(tc3589x->dev);
++	free_irq(client->irq, tc3589x);
++	tc3589x_irq_exit(tc3589x);
+ }
+ 
+ static int tc3589x_suspend(struct device *dev)
 -- 
-2.53.0
+2.25.1
 
