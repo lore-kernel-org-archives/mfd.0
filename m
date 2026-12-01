@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144609;
-	b=Ad/tAfehxxBewzE3VxZeaiz4NrRMsyv3PBjINjpwyO1uFGDrLcB3MGkxBQFTEztu3OH5
-	 w/qfQTpagwWXeA8oP6h90q0TSyxPo3ivTPUvat9Kpf7FcNUjIq/yk05p05v+y5TnU5JOc
-	 vElSa3Y34bg685D24LupCVrseSVZ7AjhfBc2lgIjyIKIJTNIg4NeTCmnZlXVHgdlf15ZM
-	 gO9lc2LAOmnLETslX2vtGEyOngs7G3U8ZbSuxFptD6eHhF8+e2AiLB3LYKGLUqWsDp+al
-	 h5T41p3HNbjXf/8gJ2u99IgrPZHCho9oNzM3NqWIzTmeLsOeUFIlq86k20qwBYdECzQ==
+	t=1796151390;
+	b=hFfg0bQf8J60PwbzdhFL9EqymcogzzGWKDnyJLZhqyLpC5AJCEr3+fMeJcdciAGEqrfH
+	 1Jt5Qy3oY27VXFWy8VgXZy223UQKC4Z9GtgiXxOzPKai5hHqjxTp+HRHXryadjNBUaIRv
+	 s/uIv7OR3fkIfbxrHhIyPdJg0nZ9sGJC/+FHl8BGpAcBSQ6LI84fQaQ5Ex80GjOqnyR+C
+	 E2pZooWcy9meuFfL/08yTNaBnySMpVDgd+Q3itgXuir8jsXyKMAX7OHnjy2IGhpyRXbZp
+	 wmj0bac6lX/zDVOs9tZCyysScF8AgMJFSfR/RZ99Z9HYa39NFEHR68pXJJEDAGZmbjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144609;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2wT3UFAbN5GdwO+y2oEuV29mIf5yYpoy8mpFh5Ottm4=;
-	b=mIjN+15/LOsgg9eQt72ILuAPECXnpnZtiGXqqluoJtSfqi4YxBuOVWOC4dY+RP10fu2O
-	 6TOWgYRDg9AQ0cWWD5PSXmwHamaUy8VfKDWwzA7V1SU+cMFGGsvxTIAAuWD+JlghDwVVe
-	 JHm5XG5X9WlSDdhDpmUA7yi4P6tEPVvBnagWJdlpyZzRZ/bqhxvRVQplaKR9qP6cQCRfZ
-	 amikLtevFP1+dSqpCrmSugqezAHcPhXvuF6DEF9YXpYqhcSzbKp8G9ptc4KfZDbGK32tD
-	 asQ6XByaZdvIvRIEUy9g09A5iq9MvlgqilLf/UeJaOUn4FYvAMpVERtZpXm8bA1Cy0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151390;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7f/a4NYsy7fSAMwcEA0GV/Dti9aTnh78gEZ0vLUJSp8=;
+	b=bEsQ77jGIytbWTpMfl0iH+qHurGomdYirmJ3QKkt7KRy5R/UrI5j76DUworAMnDbdhE0
+	 COx3NqhdwLibG0AwwL9DET4kDMD7VVxULsIlZfJtvh9JUmRKmJVvtAAYifaiwe0E/w+fV
+	 RCw8eVf8ykKCo24RqaBHatn/whvblBvQQZsVpOmmrICQ170vABGXhBVfTtU/uSzq7CyEK
+	 3PlM8kVCJQqH3uBKTWYSgW3LufxW+XA3pwTJspf/23IjCPnFAf6+ag/RdNjLUD6v3UmKv
+	 FEiLS+7ItSzjwsymLr28sa0TNH91G6tiOZx8azGdyvVt/FLInAwfYjboeCW+Yc/Vi9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cThiVvTL;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F52C606A327;
-	Tue,  1 Dec 2026 17:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F52C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwrZRiq9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DF4606A31A
+	for <mfd@lists.linux.dev>; Tue,  1 Dec 2026 18:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cThiVvTL
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EFFE81516;
-	Tue,  1 Dec 2026 09:03:25 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 18BA83F7D8;
-	Tue,  1 Dec 2026 09:03:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144608; bh=YWlA2ly9I7sUpdKyIHr0BRIXNgSRGyCYP+PTIwUGZCk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cThiVvTLsCRGZ0v7RFzFOUkOR27JS6ZxwgXh5ZTKVTPlq9QqjinSAvfmaeuJauqr3
-	 v3QbAqxscDZhtBAbbVIUIKbWyK/oyVw4O1ma8suDkMZb6P6e5SwsI2Ou0cIcYxTgL6
-	 /mhL6LfsQunbrYvGIRQsPSEIoeXmzUSEbjdMX5Yg=
-Message-ID: <0052bbfe-4b40-4f61-a359-bc05228c1b7f@arm.com>
-Date: Tue, 1 Dec 2026 18:03:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwrZRiq9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C2E1F00897
+	for <mfd@lists.linux.dev>; Tue,  1 Dec 2026 18:56:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796151390;
+	bh=7f/a4NYsy7fSAMwcEA0GV/Dti9aTnh78gEZ0vLUJSp8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KwrZRiq9DK2l0S9I0LKUgoNV1WoQ4CcYNzj4xj1h63pC4SewTRK33/NHCj99nifAm
+	 HpkSewHcfYNLDx+wLz8Gsx4/6/rtUzX9ZqzurKbA3cs4GADctvXMija6g9kyIudXrg
+	 6EaBp2DIvbgDhh608uP6y9Q742gmWccS8lo3MEf1EOxtVDGkqs30r3YQLkw4KFWZ13
+	 RaNwYhTDuieeUJvfcarWsYXRS0Kob15WerYPGEV3t3tnOESGL6+tokY3LBLqa4K7a5
+	 MsRpK2SFnk7NboAwVIHwy4q8CNr1a6Tyijlk4e4V9h7qPYSNEUEahZLc06Yep+rHYi
+	 RH5ZQW5QDyW3w==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c1a3374400so9846017e87.2
+        for <mfd@lists.linux.dev>; Tue, 01 Dec 2026 10:56:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFA7ecv+z47p/qfw2CLaum5ZHJ1P7fAgQ+4erAeFh7Fp2XWRpk0bbegSD1o4+Xt7aPOL4M=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/qtrKwH9tM2VRNJg5CWgwCyF8kfDBOG0F95qQKYMclLnvFZiLv
+	w9NrA6y5IFO/a+X7ES8bxC2zcMzytCPD+uNx94s9vMAIV65mese0v/WxsqLB5+pVJLrZ5Ng3kLv
+	ezEPTGoR2vrQ6pqsUIRTj1icA33fVD7w=
+X-Received: by 2002:a05:6512:1102:b0:5c1:57c0:50a with SMTP id
+ 2adb3069b0e04-5c1bc6803a3mr12061816e87.6.1796151389097; Tue, 01 Dec 2026
+ 10:56:29 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -53,58 +59,67 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Lee Jones <lee@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
-References: <20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com>
- <20261119191607.GC70182@joneslee-macbookpro.roam.internal>
- <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
- <26ad8d62-502d-489b-ab97-8924035d4aff@arm.com>
- <20261201111801.GM90630@joneslee-mac.roam.internal>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261201111801.GM90630@joneslee-mac.roam.internal>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261130080146.2338022-1-fuwh1120@163.com>
+In-Reply-To: <20261130080146.2338022-1-fuwh1120@163.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 19:56:16 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=zLAsGM=jQPWF7botv44C4wX_nx2ruC6SJd91ULbFGJA@mail.gmail.com>
+X-Gm-Features: Aa3M54qv7lZ3_6-m46dHmQo1sddpoIOWQdBkUHR6xnsrwiFVe3Do5roI9JGpfAk
+Message-ID: <CAD++jL=zLAsGM=jQPWF7botv44C4wX_nx2ruC6SJd91ULbFGJA@mail.gmail.com>
+Subject: Re: [PATCH] mfd: tc3589x: Fix IRQ resource leaks
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: lee@kernel.org, sameo@linux.intel.com, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Lee,
+Hi Wanhui,
 
-On 12/1/26 12:18, Lee Jones wrote:
-> On Mon, 30 Nov 2026, Andre Przywara wrote:
-> 
->> Hi Broonie, Lee,
->>
->> On 11/19/26 20:27, Mark Brown wrote:
->>> On Thu, Nov 19, 2026 at 07:16:07PM +0000, Lee Jones wrote:
->>>>> This patch series adds support for the X-Powers AXP318W PMIC, which is
->>>>> used recently on new boards with Allwinner SoCs (the A733).
->>>>
->>>> Okay, this looks good enough.
->>>>
->>>> Mark, do you need a PR?
->>>
->>> Please.
->>
->> Is there anything we can help with to push this series forward?
->> This seems to be the sole remaining blocker for the basic Allwinner
->> A733+first boards DT series, and we need the PMIC bindings ( + driver
->> support) for that to merge.
-> 
-> Did you read my reply from this set from 3 days ago?
+thanks for your patch!
 
-Ah, no, sorry, I missed that in that flood of AI generated patches that 
-hit my inbox lately.
-It's all good then, hope that v9 looks good for you now.
+On Mon, Nov 30, 2026 at 9:02=E2=80=AFAM Wanhui Fu <fuwh1120@163.com> wrote:
 
-Apologies for the noise!
+> tc3589x_irq_init() creates an IRQ domain that is never removed on
+> subsequent probe failures or removal. The parent IRQ requested by
+> request_threaded_irq() is also not released.
+>
+> Additionally, mfd_add_devices() creates IRQ mappings that must be
+> disposed of before removing the IRQ domain.
+>
+> Fix these issues by removing any registered child devices, freeing
+> the parent IRQ, disposing of the IRQ mappings, and removing the
+> IRQ domain in the appropriate cleanup paths.
+>
+> Fixes: 15e27b108824 ("mfd: Provide the tc3589x with its own IRQ domain")
+> Link: https://lore.kernel.org/all/tencent_B020C4282210FCEB4C140D22B8A5E7C=
+4C307@qq.com/
+> Link: https://lore.kernel.org/all/20260921104730.354304-1-lgs201920130244=
+@gmail.com/
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 
-Cheers,
-Andre
+(...)
 
+> +static void tc3589x_irq_exit(struct tc3589x *tc3589x)
+> +{
+> +       unsigned int i, virq;
+> +
+> +       for (i =3D 0; i < TC3589x_NR_INTERNAL_IRQS; i++) {
+> +               virq =3D irq_find_mapping(tc3589x->domain, i);
+> +               if (virq)
+> +                       irq_dispose_mapping(virq);
+> +       }
+> +
+> +       irq_domain_remove(tc3589x->domain);
+> +}
+
+Call this using devm_add_action_or_reset()
+
+>         if (ret) {
+>                 dev_err(tc3589x->dev, "failed to request IRQ: %d\n", ret)=
+;
+> -               return ret;
+> +               goto err_domain;
+
+Because then you don't need to introduce gotos.
+
+Yours,
+Linus Walleij
