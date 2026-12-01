@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119071;
-	b=zlLwQ7PGUlTxP/K2rMQQkepWpc7czW8FNIw0KNeL+DyClAWMrkDIv6Cw1HyjuTM2qlYC
-	 oB73HMycO8bt+BGXHOOpGD9LFlqGJV7Z/fpaciyaDZqY6mlhATU26thIkiMMDfxLeA2nr
-	 wvSFvRC50wb0WkLstnPDP8WJNFslSKzv6svOtW8oGwYD9eyL3nYqXeSe4fhIUSTTv+zDB
-	 RSIh6p8iZfWNT2OuN0kgTWKJ06t3tnHWfRs1rYYTBaNVjFwmkDs2BrX6/mS5mDfHYRs1x
-	 bI++zJmz34E/POzSBp9U6/PXSPe6z5CBNfLh1hllM+mJjZ/VWaxqqltpalEAIg6GjOA==
+	t=1796119184;
+	b=pe0QR8FpQW7q97f5ZqB0xOZTxe5UDXTzmL7C/An9BbfUj0xpwoY7PhncdBoljKwJj3pc
+	 SlSCFTKEXjaFq/gV8UVdgFEVT6WvJTpGLRjYC7ivYGQo1JqicA6h89YWnHRbBVjys9dsv
+	 yrNc2ZFnpXmJnB0Wjew0jfiiZ5xSji/B58nyOZXWiMncAMD/KhDmElKwO6lcRY2QovKTD
+	 xfFa9E7SDOW8NJ64PQRECcmOb7etpGYJlPOxrpj/tPPFGWPvyUv6R0tH/vXYhksNxl4Ve
+	 9s03Y5gtefjq7BUYYSjNN/r00ThSjlVOveRst/1VmIitsFgM0CznHdqagLOvwEfqcFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119071;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
-	b=NzlUTs5D5lR9FUcN+rDvzTKDJfw/kDiJFHzOWsHVAwh4iJbVu45aUWHE73QUxVGI2/Al
-	 W6i4hY4LcAQVFIfqm0IW0bqSV9e8nUQkIHhsv8fR2OVFjwQBo5alYbxk6I4idy1kIxPgD
-	 wRr75QztxK/UMaL3cTZ5RBjjXRzA+HAJWBWbYP81HKUtkoDure3hPsuzqF9zwEZxhtCHJ
-	 wvAjhvoHd/8zovJNXxBHBshjuu5GpHVQ9MX/Tct+1NQ2X/Svloaiyg2rBTC43z/t4oGtA
-	 DUyEXc5y41s8ctret/z8NmkuIRUHdBbmxI2amTOMo2tR/jzhSGUuYV2yCnIoYf/G2+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119184;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=GrUspqiGQKg4F/M2bKP/+uvegTn5aHdj7ViLjBc8Dug=;
+	b=x6r2JvKfVbv1BKay0mzN5rtIzw1DOVdWebuHMUabvpM31KBgJSgRfqNALzCc087OO3DZ
+	 M3cElxAxaQxSJM3gimAi8NGbCEOxF7+OGkpMhfeAG4nR2LFx6Ik+Hvh13nSGHkVE3cSFH
+	 KMaCaLnR0L8717septHp9k4hKOcrI57omXwtyc/Ce52lGPgL+bPblr5F3cqAwt8qym2+P
+	 182xPqKW5Ki8I0EyrBr+g4EQ0MUNXSTHqWYbN2BHyuVNxcP6qV+ABgYupkMg754oF3VZm
+	 vYOKoR662vKmEMIpJfwX3YRUx9BMcXJ9nK6M5GwG2AndWA9KeiemNUY4Ulv6PgQg+ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rdmq9MIs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE1C606A320
-	for <mfd@lists.linux.dev>; Tue,  1 Dec 2026 09:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE1C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B982B606A31A
+	for <mfd@lists.linux.dev>; Tue,  1 Dec 2026 09:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8
-Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 9B01553403FE;
-	Tue, 01 Dec 2026 10:57:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796119067;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
-	b=aJE9bvK8EofNdzcAmEodJz21v015XYnOUv+Pjh/6ybdHrnPoh96j8IlSJrPznuftJVZI8m
-	hyWZd0XtH75Qu00R0R230OO9W3PKY5Bnl0AQ6SaI2WjNL/K28UUMi272EVxzRHhgCvNqGO
-	p7VD1MqLsVn7tQj8h8kDWoTxVFYnEp0=
-Message-ID: <fc9d0000-5a7f-4b1e-8ec9-3cefd185350f@ixit.cz>
-Date: Tue, 1 Dec 2026 10:57:47 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rdmq9MIs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7861F00897;
+	Tue,  1 Dec 2026 09:59:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119184;
+	bh=GrUspqiGQKg4F/M2bKP/+uvegTn5aHdj7ViLjBc8Dug=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Rdmq9MIsJiYzMEF0p82qSdJp5uIDqoisAPwtcL9C78SsyMUV7FVkHhcoehD0ywPed
+	 deN75LUyXfSLV30o9OP0QKdkSI/FaMadVOIL34lxnt9UztvxlT9jNouCxUUg/Ala8t
+	 +eNJVhNfDIcbqozxU54j23OfwzcWcNdja4M3xh9z0nvWFOTeVDaNee//1s6bwvGnbq
+	 UyyKTTu6EzyO/rwY1doLzAUijAoxO2KbI2amMJXawFIXxx/Y95BnOxttqHFf6BBUkw
+	 QJVf2YUWO6aL6j/l5xyK7rlY32zjhEoODavgLlHEyvdYdM56LnVbYyaM+RWqZr7czU
+	 GcbCXU85J98Og==
+Message-ID: <sashiko-outbox-243018@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] i2c: add subsys_i2c_driver() macro
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Peng Fan" <peng.fan@linux.dev>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
+References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
+ <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 09:59:43 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,137 +59,82 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
- haptics driver
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
- <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 01/12/2026 05:48, Dmitry Torokhov wrote:
-> Hi David,
-> 
-> On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
->> Add a driver for the haptics module in the Qualcomm PMI8998 PMIC, based
->> on the downstream qpnp-haptics driver and using the input force-feedback
->> framework.
->>
->> Both linear resonant actuators (LRA) and eccentric rotating mass (ERM)
->> motors are supported in direct and 8-sample buffer play modes.
->> FF_RUMBLE, FF_CONSTANT, FF_PERIODIC (FF_SINE and FF_CUSTOM) effects and
->> FF_GAIN master gain are supported, with requested strength scaled
->> linearly between 116 mV and the board's qcom,vmax-microvolt and timed
->> effects stopped automatically after replay.length ms. For LRA actuators,
->> the module's auto-resonance measurement is polled while driving to track
->> resonance drift within the configured variation bounds; ERM actuators
->> disable auto-resonance and use the configured sample play rate. Active
->> braking and short-circuit fault handling (which shuts down the module if
->> shorts persist) are supported. Audio and PWM waveform sources, overdrive
->> and multi-set waveforms are not implemented.
->>
->> PMI8941, PMI8994 and PMI8996 carry a similar block; they can be added
->> once tested.
->>
->> Based on work of Casey Connolly.
->>
->> Signed-off-by: David Heidelberg <david@ixit.cz>
-> 
-> Thank you for the driver. Please also mention PM660 in the commit
-> description since the driver adds support for qcom,pm660-haptics.
-> 
-> The biggest issue here is that the driver grew to over 2000 lines mostly
-> because it uses input_ff_create() and implements its own asynchronous FF
-> scheduler (effect array, request queue, spinlock, and multiple work
-> items). Since this hardware has no autonomous effect memory or replay
-> timer, please switch to input_ff_create_memless() like the other
-> vibrator drivers in drivers/input/misc/. That gives proper handling of
-> replay.delay, repeat counts, FF_GAIN, envelopes, and effect combining,
-> avoids hand-rolling partial FF_SINE and FF_CONSTANT support, and drops
-> the custom queue and work races (including the work()/erase() race
-> Sashiko pointed out).
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] i2c: misnamed and redundant subsys_i2c_driver_probe() macro
+- [Low] i2c: inconsistent placement and comment style for
+  subsys_i2c_driver()
+--
 
-Hi Dmitry.
+commit 740e2ad66bef9c533701a5564e85f3b5ba81bdf3
+Author: Peng Fan <peng.fan@nxp.com>
 
-What about our waveform buffer the HW has, I wouldn't be able to utilize it with 
-ff-memless, if I'm correct. While I currently dislike the extra complexity, the 
-problem why I went with this approach was mostly because ff-memless couldn't do 
-much.
+i2c: add subsys_i2c_driver() macro
 
-> 
-> As a heads up, I am looking into reworking the FF core and ff-memless to
-> better handle suspend, resume, and "slow" (sleepable) memoryless
-> devices. There is no need to wait on that work, though: a slim driver
-> built on the existing input_ff_create_memless() with a single
-> work_struct will be straightforward to adapt once those changes land.
+This commit adds the subsys_i2c_driver() and subsys_i2c_driver_probe()
+helper macros to register I2C drivers at the subsys_initcall() level.
 
-If I go for the memless, are there planned at least some changes to, f.e. use 
-the waveform buffers, e.g. opposite of memless?
+> diff --git a/include/linux/i2c.h b/include/linux/i2c.h
+> index 6a847fc88d259..f26bb2e0ba0db 100644
+> --- a/include/linux/i2c.h
+> +++ b/include/linux/i2c.h
+> @@ -915,6 +915,29 @@ void i2c_del_driver(struct i2c_driver *driver);
+>  #define i2c_add_driver(driver) \
+>  	i2c_register_driver(THIS_MODULE, driver)
+> =20
+> +/*
+> + * subsys_i2c_driver() - Helper macro for i2c drivers that don't do anyt=
+hing
+> + * special in module init/exit but need to register earlier, at
+> + * subsys_initcall level, when built in.  This eliminates a lot of
+> + * boilerplate.  Each driver may only use this macro once, and calling it
+> + * replaces subsys_initcall() and module_exit().
+> + */
+> +#define subsys_i2c_driver(__i2c_driver) \
+> +	subsys_driver(__i2c_driver, i2c_add_driver, i2c_del_driver)
 
-Thank you
-David
+[Severity: Low]
+This isn't a bug, but module_i2c_driver() and builtin_i2c_driver() are
+grouped together further down in include/linux/i2c.h with kernel-doc
+comments (including @__i2c_driver).  Could subsys_i2c_driver() be placed
+alongside them using the same kernel-doc format?
 
-P.S. I won't mind if you use your own wording instead of LLM replies, as I 
-remember these were historically just fine.
+> +
+> +/*
+> + * subsys_i2c_driver_probe() - Helper macro for drivers that don't do
+> + * anything special in driver register and have no exit, but need to reg=
+ister
+> + * earlier, at subsys_initcall level. This eliminates some boilerplate. =
+ Each
+> + * driver may only use this macro once, and using it replaces subsys_ini=
+tcall.
+> + */
+> +#define subsys_i2c_driver_probe(__i2c_driver)	\
+> +static int __init __i2c_driver##_init(void)	\
+> +{ \
+> +	return i2c_add_driver(&__i2c_driver);	\
+> +} \
+> +subsys_initcall(__i2c_driver##_init)
 
-[...]
+[Severity: Low]
+Is subsys_i2c_driver_probe() needed in addition to subsys_i2c_driver()?
+
+In platform_device.h, the _probe suffix in module_platform_driver_probe(),
+builtin_platform_driver_probe(), and subsys_platform_driver_probe() means
+the macro takes a separate probe function and calls
+platform_driver_probe().  I2C has no i2c_driver_probe() equivalent, and
+this macro takes a single struct i2c_driver argument and calls
+i2c_add_driver() just like subsys_i2c_driver().
+
+For built-in drivers without an exit callback, subsys_i2c_driver() already
+works because the __exit function generated by subsys_driver() is
+discarded at link time and i2c_del_driver() does not require a .remove
+callback.  For loadable modules, subsys_initcall() becomes module_init(),
+so using subsys_i2c_driver_probe() omits module_exit() and leaves the
+module permanently non-unloadable.  Could subsys_i2c_driver_probe() be
+dropped in favor of subsys_i2c_driver()?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-add-i2c-su=
+bsys-mfd-v1-0-e7b1db408abf@nxp.com?part=3D1
