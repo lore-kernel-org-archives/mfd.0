@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796116935;
-	b=GO8TLfS/aw1UFfdijds9dstbV1uekbeixUXnt5iSKrhqxXIZKiVbAs6t4HEr7lbXLEDz
-	 +ypLogEJ4t3m7Fni5CDNdnAxX/OTu2R9lQddPepFRVxfs/9BbhBWyCuutN+0H8lYUfL5s
-	 BE1AqhkNDFJlMUzX53y10po+jIUum5kJn62b3IW9ZQFKmd9OOZHNChKzPOdThxJqjHYSx
-	 l6KUOsT0lcCZO8Kzz0/LqkwynyuURY69SXH39hVkOujFCp+Fdr4XiJ0VTnNA2Pb4HVolZ
-	 sNZrtQXh/VDkPqT09Nl9JrrWJiWvWW8NGisaBxQ17jwtuU7DnssPOjoxn+754c+j7Rw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116935;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
-	b=0kVOf+0e6Nxt1eVn3+GfUh9vP75YxGsSF0X6cxAixBBxJb+i1upWBNn+Tx6B7QbZpr86
-	 XYWp9T/TCj2U4SvuNrAByx2l8ywN1+H3KDv3qq6APyw6Xg6pvTte/vgUEwT7vSR8a/X/L
-	 9ePEv2e1BzXzzgS3K1eotOm1r71EIMueAsj+5GPKN3KgiL5acLtiKXZQtQnsWFgcbkf71
-	 WFjrgVYNe+xo4ng6PkuVkrhqqBVc+dJf3Wb5UL4ElzQU1oSw/beX6BtujT+JPJaeMf94Q
-	 EAjBx+f32roZYyI13QThT0W6+L1mYtikgPD4YZXNBpPzazPHX+sEH5vfK7X/oQyyLbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QW4ppowV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796118367;
+	b=B4f3LvJ2RhfiwsUK8QyCYxo39KpRfQUrj2xquODb8ucKq+QN5VcQS9UWjF7sKu2RQZAp
+	 T6aVI0uo4Ez1eWpulCNvxBA4VYR4ajyWn5+trfN9RvmrVOKtz7Z9/2SMj6TKZTTR9A9q0
+	 GPKHTuxOfrxKMxeonegJQja98r3hQbhMs7acch48VMAmjlVCzJzxb2mFo8cnML7RgIWBQ
+	 IX0SW0X6TMAxeXpHxN25uqCSRJGmgmaRzEokAnOpRxFflvdK493/xzVRy4CjTmgD4zOfy
+	 +LHQcvaMGPTeveD49hhKjWMbYN9srmycZcC/9orBfdFR33Y0HXYaZvTs9O0nPVCDgrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118367;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=Z7h09IDA92VbWJY7QYmBlTKiJYJe5EWeQ829qkfLIE0=;
+	b=LkRrLWHB55Y3UdkEVkOpO44GN0coqaIPM9xKXj5gxGWrySeXCXWJVBg5oHkNJzdrLX3v
+	 Sv220guu12Wo0U8zmv+/oyOFh+zDYKBNZ7IkX6PLmLs2s5vVnT7NL1paLjskYO4WPs+lK
+	 fTcfwrGswcDxnPumcbMndK40/QPBiA8Vi1ErQK/xkCrJjXqKsSlEqa9OreRywHMPDH+t9
+	 ThHQGxAGNCz6yXSSlEo6kxNaiMsmh+FEvZOCmfxe/XqJu34FNNPprqg57IB/VClZ69fns
+	 FOBxzq7Lr4hx0kVjlGCDDmmKrtGdsY9KqAKST3pg54cIc5JfzKWHdc63kiR0vxqnAAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FV9LgLUG;
+	arc=none smtp.remote-ip=95.215.58.98
+Received: from mta1.migadu.com (out-98.mta1.migadu.com [95.215.58.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF56606A320;
-	Tue,  1 Dec 2026 09:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF56606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D48606A31A
+	for <mfd@lists.linux.dev>; Tue,  1 Dec 2026 09:46:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QW4ppowV
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D7B1E201BD1;
-	Tue, 01 Dec 2026 10:22:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796116931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
-	b=QW4ppowVFmTN624oYutKVdm7Qooq46Ykr4+zPFbuPo3/FzTq0gjhMwWyITU03/FpyN3HzI
-	PReJkn4ZzeUYXALjniMU6csGS3mwY1UgSvY1inDp2xxWQevf0CSRA3cBP5DQTC5emG0Q2r
-	HfqM2MMOBvoxMQPAoutvP8l63122F8WZrw2v7a/kxH419HEhV/4/7busLQCMuPWlv+CzEl
-	Y0+BTEuhOrKi3Mcv1krswEOvzm3hKEsc7dmc9Zw0DYpPjsS0JifgHXX39Lhila+v24xDZO
-	fnmZJf7rS/KM4WCtLTC+Dq2Owla46ltDWcvXHfbmwusKLn4KjqnrMHtKshofZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796116931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
-	b=Dv5iq+FkM5jdfHWLKBFyP9cslesorRa5erm5h68ODoTdOBXnBj31g2hE0HYPiA35FsqM9j
-	Pnpu2vrefwQ8QJgULo1OeYw/ctbRDcuswVXsmDC3WFSQpOp2xtByuDswZM3RkxMYR3dUKK
-	eLREFh6N/BuQdt1bOwt/ZpdAvF4uRqDozhxOAyPiXwqByrbW9pUY1xK+4+UfkOJKK1AqJx
-	VHuBEFCPGaZ/GdoVzLk8xGl+oF/m3Zf10l0qxGx4ws3HyBuKEsMbf3+LK3Km0/KEsK+5cN
-	ZYF1GzqpcDJy6JNjivVbWeN792bjLJfp04HYPpSSBH+VbxoL4kuTMB3DUnU26Q==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796116931; a=rsa-sha256;
-	cv=none;
-	b=g2Ts68AustpCC6KUDv+gWPIwebsiUEzPpK7B/nYT+iLoxIt/zuhcX0qQjZsXrVSbLEI60Q
-	uMI4e/xRkCcxvgW4YF8drqneauI73iRJ6y+C2ULSkBE+W1PU41WyIb+GaU6Ia8YMNjMs7r
-	MV9LK+F4JzVA4JWrzk7DEaykfMNCuY9FUu2TCtBELPhLRINWk79wbNyZVkH6/kj1dDmDll
-	zIstXuf/5p0pozJZ2+UZqh8WmBAxERkI/gLDfKRkKTfjD5mhS6hCIns0crD5y8xB14uvj1
-	uWzXZLzgtGnQkOLOnARXCLpHcX6+xOkIFRB5AaQvvYCJKEEd52ZeZGJZC9FX1g==
-Message-ID: <48a518516b379fccb771fb25fdd3a3d71ff8278d.camel@pengutronix.de>
-Subject: Re: [PATCH v2 2/9] phy: allwinner: Add Allwinner A733 Cadence Combo
- PHY driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Alastair D'Silva <alastair@d-silva.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Lorenzo Pieralisi	 <lpieralisi@kernel.org>,
- Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Manivannan
- Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Vinod
- Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,  Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Lee Jones
- <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org,
- linux-pci@vger.kernel.org, 	linux-phy@lists.infradead.org,
- linux-sunxi@lists.linux.dev, 	linux-arm-kernel@lists.infradead.org,
- mfd@lists.linux.dev, 	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:22:11 +0100
-In-Reply-To: <20261130052450.177136-3-alastair@d-silva.org>
-References: <20261130052450.177136-1-alastair@d-silva.org>
-	 <20261130052450.177136-3-alastair@d-silva.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FV9LgLUG
+X-Envelope-To: mfd@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=BqfYdE8WzhjFGAXqZj7owB1E7oHEd1e4XxlERPL3Ikk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118364; v=1; x=1796723164;
+ b=FV9LgLUGB5AQco0ZDP35fOmlspkgU9yHLG7ZFKmUgN8qJCBcSHu8LRbUW9f9iuEF2fiKwysl
+ KS3CC47Nt7gCoJn8Jqb3pWeUa0nAwYEHVRED35hIIlpdFLeOoSOMNONusfTcbvT8cWJzd/Osm43
+ mxvqkxnOOKxwFqmD74Nl39j0=
+X-Envelope-To: mfd@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id b3f2742f9960b128;
+	Tue, 01 Dec 2026 09:46:04 +0000
+X-Mizu-Trace-ID: b3f2742f9960b128
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Subject: [PATCH 0/2] Add subsys_i2c_driver() helpers and convert MFD I2C
+ drivers
+Date: Tue, 01 Dec 2026 17:45:50 +0800
+Message-Id: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -104,39 +61,99 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAMAzAviI9W9gGivgV8TDXTntwyoqiiH93e
+ EwgeUA5Cyv01QOZT1HZUgFbVxAWn2ZGocLgjGutMxY9EYoLqMekt+IaCYsPNDWx7byFEu6Zo1z
+ /dBjf9wPR5tfkZAAAAA==
+X-Change-ID: 20261201-add-i2c-subsys-mfd-120cdb5f68a1
+To: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Support Opensource <support.opensource@diasemi.com>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-i2c@vger.kernel.org, mfd@lists.linux.dev, 
+ patches@opensource.cirrus.com, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.14.3
 
-On Mo, 2026-11-30 at 16:24 +1100, Alastair D'Silva wrote:
-> Add a generic PHY driver for the Allwinner A733 (sun60i) Cadence Combo
-> PHY in PCIe Gen3 mode.
->=20
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  MAINTAINERS                                 |   8 +
->  drivers/phy/allwinner/Kconfig               |  13 +
->  drivers/phy/allwinner/Makefile              |   1 +
->  drivers/phy/allwinner/phy-sun60i-combophy.c | 372 ++++++++++++++++++++
->  4 files changed, 394 insertions(+)
->  create mode 100644 drivers/phy/allwinner/phy-sun60i-combophy.c
->=20
-[...]
-> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
-g
-> index fb584518b2d0..911d40d1e558 100644
-> --- a/drivers/phy/allwinner/Kconfig
-> +++ b/drivers/phy/allwinner/Kconfig
-> @@ -57,3 +57,16 @@ config PHY_SUN50I_USB3
->  	  part of Allwinner H6 SoC.
-> =20
->  	  This driver controls each individual USB 2+3 host PHY combo.
-> +
-> +config PHY_SUN60I_COMBOPHY
-> +	tristate "Allwinner A733 (sun60i) Cadence Combo PHY driver"
-> +	depends on ARCH_SUNXI || COMPILE_TEST
-> +	depends on HAS_IOMEM && OF
-> +	depends on RESET_CONTROLLER
+Many I2C drivers open-code their own init/exit functions because they need
+to be registered at the subsys_initcall() level when built in, which
+prevents them from using module_i2c_driver(). The recently added
+subsys_driver() and subsys_platform_driver() helpers address this for
+platform drivers; this series adds the I2C equivalents and converts the
+MFD users.
 
-Please drop, this is not a reset controller driver.
-The consumer API has stubs.
+Patch 1 adds two macros in <linux/i2c.h>:
 
-regards
-Philipp
+ - subsys_i2c_driver() for drivers that need an unregister path. It
+   replaces the subsys_initcall()/module_exit() pair.
+
+ - subsys_i2c_driver_probe() for drivers without an exit callback. It
+   replaces a bare subsys_initcall().
+
+Patch 2 converts 34 MFD driver files: some use subsys_i2c_driver() and
+some use subsys_i2c_driver_probe(). The error messages around i2c_add_driver()
+are dropped because registration failures are already reported by the
+driver core, and initcall_debug can be used to see initcall return values.
+No functional change is intended.
+
+Because patch 2 depends on patch 1, I can resend the conversion after the
+helper is merged, or the MFD maintainer can take both patches through an
+immutable branch.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+Peng Fan (2):
+      i2c: add subsys_i2c_driver() macro
+      mfd: Convert to subsys_i2c_driver()
+
+ drivers/mfd/88pm800.c       | 13 +------------
+ drivers/mfd/88pm805.c       | 13 +------------
+ drivers/mfd/88pm860x-core.c | 18 +-----------------
+ drivers/mfd/aat2870-core.c  |  7 +------
+ drivers/mfd/act8945a.c      | 13 +------------
+ drivers/mfd/as3711.c        |  7 +------
+ drivers/mfd/da903x.c        | 13 +------------
+ drivers/mfd/da9052-i2c.c    | 21 +--------------------
+ drivers/mfd/da9055-i2c.c    | 21 +--------------------
+ drivers/mfd/lm3533-core.c   | 13 +------------
+ drivers/mfd/lochnagar-i2c.c | 13 +------------
+ drivers/mfd/lp8788.c        | 13 +------------
+ drivers/mfd/max77843.c      |  7 +------
+ drivers/mfd/max8907.c       | 19 +------------------
+ drivers/mfd/max8925-i2c.c   | 13 +------------
+ drivers/mfd/max8997.c       |  7 +------
+ drivers/mfd/max8998.c       |  7 +------
+ drivers/mfd/mc13xxx-i2c.c   | 13 +------------
+ drivers/mfd/palmas.c        | 13 +------------
+ drivers/mfd/rc5t583.c       |  7 +------
+ drivers/mfd/rohm-bd718x7.c  | 13 +------------
+ drivers/mfd/rohm-bd96801.c  | 14 +-------------
+ drivers/mfd/rsmu_i2c.c      | 13 +------------
+ drivers/mfd/tc3589x.c       | 13 +------------
+ drivers/mfd/tps6105x.c      | 13 +------------
+ drivers/mfd/tps65010.c      | 15 +--------------
+ drivers/mfd/tps6507x.c      | 13 +------------
+ drivers/mfd/tps65090.c      |  7 +------
+ drivers/mfd/tps65217.c      | 13 +------------
+ drivers/mfd/tps6586x.c      | 13 +------------
+ drivers/mfd/tps65910.c      |  7 +------
+ drivers/mfd/wm831x-i2c.c    | 13 +------------
+ drivers/mfd/wm8350-i2c.c    |  7 +------
+ drivers/mfd/wm8400-core.c   | 15 +--------------
+ include/linux/i2c.h         | 23 +++++++++++++++++++++++
+ 35 files changed, 57 insertions(+), 386 deletions(-)
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261201-add-i2c-subsys-mfd-120cdb5f68a1
+
+Best regards,
+-- 
+Peng Fan <peng.fan@nxp.com>
+
