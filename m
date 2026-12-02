@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228087;
-	b=Jc93OYpA9IP5htlVhheU9Hzo/+6MtjC1FSD6e0Y2XliG5dnZCQxxwiLGw4VdDBZdBhcs
-	 J5/u+HmvE82KtgHd9GyEP6DAzOaPFlqkcxRdlWdnV+z7w4cK0RiIHxoNfOQLV25awDdZ1
-	 UuFuiu3okhgUZbLswQ7BqmX5Lv7VJU1iIbhbYARjKjewYIICxdpjpJpZK092JLgPxfTSH
-	 FkucjSpx8C8YQbTjlJiiV4zE4H5db3C5OtdDQ3RcIUMoGj5JWr8heEiwsJqfjVxOGluZk
-	 Se3pyYy3vukfq9lPI567Mn/jI9Se1AVQMQpY83CMWRQVkCOVsFHOM1hVQfH9x11oZEg==
+	t=1796228767;
+	b=SuptqL6LRZbq79Yw0uJSYbiG0jzbBouKsMkv83IA4sU8RPdozZcOk4e2GR3rfbf3h5zC
+	 XKxdQMVzAxRYnHkaoTZNerJq0xckQ04JlH2Ah41TSDXzdo2C4TxQdHhX+1xaywVwOCmQ/
+	 0pCEprvZ9QLzOAndVW24FY/lYtSKEpCq3kkdipepF7n5l5QJKCbz0UuFS9336/oWusVja
+	 aJeXxVPa66e7U9H/ChVZVPFiISOzHnW83Zl0IpTSnbBc/AHhcXcKalGrANOv7z1feRy7u
+	 hrUzfEMPFWvhwRSESx5fTLjnQsYz2p/bbVQ2WhaKT52/tNRLA5nMJYvg0mmbPasMM6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228087;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=utou6HMZ/TMQJhxeiWvu2EAq0oiVCHfn9qRi9yG9OxA=;
-	b=OaMH797CrB1SCMJFIbAnSXIvxnYLEEl2T81T1yTIQCgAtKSDcLn5Hjoo2aRf21dHT4Y5
-	 ncXLoKTWaecrHg7mZnNTD4GkACGn3Nk8ZxnMugIT0NLgcfR0YpD/j/j0ujTK3tIVIHWcf
-	 Dd1zIRugKHP/vDNaScQQ8ZoKtur1pq9avBYIw9BSGNqvSml+3dO9MdfmIdfm9Pu1Ygoa9
-	 vgHtqdyCfGRrIMUDR7n27UtTHMYtySG9wQ3tAeYMVogEV3SN9i/R8b4TzFqyjuX3cZL1p
-	 +WMNsZx0e68XT5TdyJuEq9V7kFsEqUau3Q+CEbi6vJLNkghz5xg3ICZbYymARaDZ44Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nLca/84HOt3A2d83qGJQs7yCJ9uu08jmk9f3Mn+i58I=;
+	b=4hyMOip3PItihBTdZfw5+Yg2CL5+dzjf5/+F9tEE0A48WGqC73MrhvTsofqSu6wIrioV
+	 ih+OXyD06zAa+DJ5PvOTcOy/0jS1cwlUNOyoY903Sej0aT2sCJQYK/DtoUc3Cp6l2GeL7
+	 PqES3ntoPTNRm/EOVTj7TKA+EI+LDh5bRSgtWgZWSSMFzPwAzpS/vjKvyF8VMOzjY+9Bz
+	 IKT3Uxu+obdzBEr6sOizax6J+YcyyFghJP4cBofNEYQZQNc1iHzc/9S96hfYWExlhduxv
+	 C1inEro2BSHG+qJYOOuKkMBosLenk3xjLfxqynZXtvD1w/1y37LEfQbosmkxhydIUnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dDDvM9Dt;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz5AsCnd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD00D606A322
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 16:14:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD00D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E27606A323;
+	Wed,  2 Dec 2026 16:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dDDvM9Dt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E0A66C01332;
-	Wed,  2 Dec 2026 16:14:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CD2786075F;
-	Wed,  2 Dec 2026 16:14:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 32BCA11EA1C62;
-	Wed, 02 Dec 2026 17:14:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796228080; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=utou6HMZ/TMQJhxeiWvu2EAq0oiVCHfn9qRi9yG9OxA=;
-	b=dDDvM9DtTgTbwbHMorZkTXDKEGcn2aRX8REFZEQeyo+So8xay8+2IqjAM1sI83NhmR8ZnT
-	umKsnuxpT0ctMGjCjHfTmStC9YNA2d72gwWaIjYz7ePIELpqBXfrwqfPAGof9MH0h/fh/E
-	eC4cOC4pLzpNrsoz2CG0B2QE9tNZlLCCTSWk394hD27qrPuc+nNv6PSksdpAp1x4bjkiMh
-	QuMQbZl4IGvoXimxdOnqK+EBAfQ/v6w6ffd+XHaNKLTrjkeKVEzrKR2qOp8zmNPscWZZVW
-	bhZ33nqkMfLI4Hhphs7pGHUkReAqrV81nsm1TkN5iBcQ7rc9A7i3zkYNEAXoSQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz5AsCnd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4C71F00899;
+	Wed,  2 Dec 2026 16:26:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228767;
+	bh=nLca/84HOt3A2d83qGJQs7yCJ9uu08jmk9f3Mn+i58I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Dz5AsCndMQ5qiXA3wLhGSxrLpiVRhVnCWYUp93+PnL6maq97q4tut4nD/3l9KNJUv
+	 p4n6Ra/aU8md9XYltEGLPzMjWRlxi3rN+G+JmOgu+u2NUH08mgvUbUg5w/KXaksNA0
+	 nKVXpKLzIFeg8S8yRmMshtmutdpgncWjDaVMQnOfh5MhvFOb0xwoNVBFpJGog+X+GG
+	 VXc4lin943ZrnLUS9B/VMiGE5f3EpXzJGL9fF8OAbEj6T8cm73cPpCPANkkjqr0mkH
+	 zL5oyNw1/meSSWYdlN9JV92gPDXfjHZNdfRt+SNGq1nTyW22ApH5lamxBeFeBrTqjW
+	 J5sJgK+KkMwTw==
+Date: Wed, 2 Dec 2026 16:26:02 +0000
+From: Lee Jones <lee@kernel.org>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: aaro.koskinen@iki.fi, andreas@kemnade.info, khilman@baylibre.com,
+	rogerq@kernel.org, tony@atomide.com, j-keerthy@ti.com,
+	mfd@lists.linux.dev, linux-omap@vger.kernel.org,
+	liguangshuo@mail.sdu.edu.cn
+Subject: Re: [PATCH 2/2] mfd: tps65218: Fix potential use-after-free by child
+ devices
+Message-ID: <20261202162602.GK43081@kernel.org>
+References: <20261126132803.4091137-1-202300460064@mail.sdu.edu.cn>
+ <20261126132803.4091137-3-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,37 +60,52 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3] mfd: cgbc-core: Add support for conga-PA7
-From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-To: Markus Haberlander <markus.haberlander@rosenberger.com>
-Cc: Thomas Richard <thomas.richard@bootlin.com>, Lee Jones <lee@kernel.org>, 
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-References: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-Date: Wed, 02 Dec 2026 17:14:19 +0100
-Message-Id: <179622805945.1166865.10523662665356196774.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126132803.4091137-3-202300460064@mail.sdu.edu.cn>
 
-> The conga-PA7 is a Pico-ITX board with an Intel Elkhart Lake SoC, like
-> the conga-SA7 SMARC module. Its board controller is of the same
-> generation and is accessed through the same I/O ports, so the existing
-> driver works with it once the board is matched.
-> 
-> Match the board vendor and name.
-> 
-> Tested on a conga-PA7 (board revision A.2, BIOS PA70R026): the core
-> driver loads through its DMI alias and adds its GPIO, I2C and hwmon
-> cells.
-> 
-> Cc: stable@vger.kernel.org # 6.13.x
-> Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
+On Thu, 26 Nov 2026, Tian Xuechen wrote:
 
-I don't see the RB tag I sent for your v2.
+> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> 
+> The MFD children are not removed on unbind, although the parent context
+> and IRQ chip are device-managed. The children can retain access to
+> released resources.
+> 
+> Use managed MFD registration to remove the children before the IRQ chip
+> and parent context are released.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 44b4dc616365 ("mfd: tps65218: Add driver for the TPS65218 PMIC")
+
+This is not correct.  It should be:
+
+4531156db726 ("mfd: tps65218: Use mfd_add_devices instead of of_platform_populate")
+
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> ---
+>  drivers/mfd/tps65218.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/mfd/tps65218.c b/drivers/mfd/tps65218.c
+> index 491c379a1a0f..12bef7a11471 100644
+> --- a/drivers/mfd/tps65218.c
+> +++ b/drivers/mfd/tps65218.c
+> @@ -328,9 +328,9 @@ static int tps65218_probe(struct i2c_client *client)
+>  	if (ret)
+>  		return ret;
+>  
+> -	ret = mfd_add_devices(tps->dev, PLATFORM_DEVID_AUTO, tps65218_cells,
+> -			      ARRAY_SIZE(tps65218_cells), NULL, 0,
+> -			      regmap_irq_get_domain(tps->irq_data));
+> +	ret = devm_mfd_add_devices(tps->dev, PLATFORM_DEVID_AUTO, tps65218_cells,
+> +				   ARRAY_SIZE(tps65218_cells), NULL, 0,
+> +				   regmap_irq_get_domain(tps->irq_data));
+>  
+>  	return ret;
+
+Why not return directly whilst you're at it?
 
 -- 
-Best Regards,
-Thomas Richard
-
+Lee Jones
