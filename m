@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.214
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204930;
-	b=d7/c6mAPEG3n31M8ZwI8LxMHlmTltWGLeJ/kxEGwtn4GtgJUFvs7CO3Yk/Nncd0r6+oI
-	 8RBGNdj276X9TK4L7IC2W5ElTNdc4SB/RA6UaCUnNPl6KwSjDwvO8gkOEYuNFJPPdxfYe
-	 CBqamd2BFhkZZUXw1g9V1ubiGFy7+hwY1bfvnqNWMy3EJq+9lAU7UeR72MOcdBrjxa0NP
-	 0fLr7TvcIPl9ZqqW++EFQR7+ZTR4eEn7UwSf8jQh+ll3+Csia/4ill0ibi4DreZSfpQMj
-	 R0TFNwXoTUVOXkwb8CuMUFZV+j8r09g5zwM2qKpHwjGxCM9spMSHHGU4eC32UWIAzeg==
+	t=1796205436;
+	b=4R2F9abwnqdEVPeIh3S/dLv6N6EaZg0guW7WXEhexl0/7o9h5M9dARE+OguHpDF7fqPQ
+	 vDO854UYYcbc8b1uccW0yeIpXmDSV1LoYeT5xZyfvViUYm4tdlFLZxbvTThzKkFAEqJ54
+	 O/osKY3QkXwgZDAmxR/JqZl8WS3zNQ689tbstZ27+wh9JopiSdE/TnbQnBDFdiR1LAv8I
+	 6aRKEFiB6Dam5tkyP0pqVb4Km/EzpcTkN78EzhYXTtxg+5WU80UmHFn7lcF3K+lf4KakJ
+	 1RlRjL77gllv0+fkq5ydysvJI4pJsoaRRQ4dOwlN9sJoTx53tkSjdqWKYEzc00Itp8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204930;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=t/lIAe1v89AjPxId6XusV2rxulXAKIoe9U7GpmBVipM=;
-	b=lWOlKptdqQh+DLC/LAOl28H0ZlB/9QWNk3nmRAgdV9ASvu6fj2obgGEfYvZjNc42hGrk
-	 Dfke9W6Px8qUxwp5OQW4VgxDRWGDDrqhwuIUjmmtAaOscb6DDU4Oeq11pPfJg5tfEdQgC
-	 8wbd+hGRm5+1NeFRmP0lvdDizzG9mnc7UfeuxWKm3CYzYwou9lFhK8sbf8+27bQVOGm7e
-	 bClrrxMtncpO/3yuPuMSMiGHuMDxAmAGimQKzO8fbaIgCaX3tf8Pjo7l9hsQUidKs/xyU
-	 9B6/1MFG4t1cF6BnMJdx7RiFVVuM2ChjZqj3R+PbYYetkt+9j6vB+6U9uJODvTjb23w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205436;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=u1ubLUQzDAmrCO6L/u7iQ0m0r9DflhNvMdpRSnCd3T0=;
+	b=EC8S5BvdwpM0ga2WP+dzXIhcqbRHSQ6M+I/FgJCiRrIffVsM1wvwl4a4XpOrpeRVH3Wb
+	 Kkwv16mEnwy7LdQUH+EsolBGCdXjd3nNLwWL2au4tdhBkjDBceVUX7RqzdNmzBzj2Dtin
+	 HnRqUzGAfn5FV/wCFOsRkOIsn+GeT8oyZDvYmxfkwNQXdeVAClxXh1/KZ1sj8v9EFBO4D
+	 HMz2BswlJiTE0jqQDXobgHX3/jCIzf79FZQb7OCUoYyQwX3UNjc8NiSI4ZtDfBZHrLvvE
+	 VAzViyLgIBXk2eySJ9Rhnemvx7NAxSbfFcFtuQQJMIabiVyziB0AZG292quVeF2DafA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e1+ANCL/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="lvY/dyco";
+	arc=none smtp.remote-ip=95.215.58.214
+Received: from mta1.migadu.com (out-214.mta1.migadu.com [95.215.58.214])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47B0606A31A
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 09:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CD5606A32D
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 09:57:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CD5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1+ANCL/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51EB61F00893;
-	Wed,  2 Dec 2026 09:48:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204930;
-	bh=t/lIAe1v89AjPxId6XusV2rxulXAKIoe9U7GpmBVipM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e1+ANCL/XGPUTWwnlXS1g9XgBDvjL3SdE/fpylEQVNLaoL5ES/56ldSPXuWOuInf5
-	 iMlZNutZ5X/kjknlMjrW+B2bGPacTVOG6cgOWhhYAgaZYNYOVCxgAvm6jQ/VlokTNQ
-	 eA2TiTGfP5GYyisqZUBCKkP1KMmIRGquVC1n5TQBSzu+ihBP0prZ/YEcX3h1vLcIvS
-	 1tYlXXfqETkVFyg4AFaYxgwg/CfDM2u8I5ADGozhVEsa3943mFtBEEYKW2DV78nT/Z
-	 tY0Y54x2/RAyr8VlugA7LHIOmnqIbNO/91z+YUBNvCtU9Lr2IQ7tz2/TjWx5qaRooM
-	 Td7+wX7RrLlag==
-Message-ID: <sashiko-outbox-245359@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] i2c: add subsys_i2c_driver() macro
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peng Fan" <peng.fan@linux.dev>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261202-add-i2c-subsys-mfd-v2-1-56f2cb2ac752@nxp.com>
-References: <20261202-add-i2c-subsys-mfd-v2-1-56f2cb2ac752@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:48:49 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lvY/dyco
+X-Envelope-To: mfd@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=u1ubLUQzDAmrCO6L/u7iQ0m0r9DflhNvMdpRSnCd3T0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796205432; v=1; x=1796810232;
+ b=lvY/dyco/+Vvic8ZGwrZ2pJEZ2lB/nhJjhQat4HbBSAbZeYxMjjKCa6bJ0y0m06nHfMQxQRe
+ tjmbbkxepbytke9sGKODVFUm0XKXU30HkwKH2uQIx2ltHIXi78yACCNI6i7Z0bKAjEtrlDyxccc
+ fZBuVzRo95VkB54k5hJA4Pfw=
+X-Envelope-To: mfd@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id b25cbf3d621ac4b9;
+	Wed, 02 Dec 2026 09:57:12 +0000
+X-Mizu-Trace-ID: b25cbf3d621ac4b9
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 17:56:59 +0800
+From: Peng Fan <peng.fan@linux.dev>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
+	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH 0/2] Add subsys_i2c_driver() helpers and convert MFD I2C
+ drivers
+Message-ID: <aw_raw2Ov4wYsp_y@fedora>
+References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
+ <aw9O-ewp8xc3IiKT@shikoro>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,19 +76,27 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw9O-ewp8xc3IiKT@shikoro>
 
-> From: Peng Fan <peng.fan@nxp.com>
->=20
-> Add subsys_i2c_driver() so that I2C drivers registered at the
-> subsys_initcall() level can avoid the open-coded init/exit boilerplate.
-> It replaces subsys_initcall() plus module_exit() and is a parallel of
-> module_i2c_driver() with the init call promoted to subsys_initcall() when
-> built in.
->=20
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+On Tue, Dec 01, 2026 at 11:49:29PM +0100, Wolfram Sang wrote:
+>
+>> Because patch 2 depends on patch 1, I can resend the conversion after the
+>> helper is merged, or the MFD maintainer can take both patches through an
+>> immutable branch.
+>
+>I'd prefer resending conversions once the helper is upstream. Do you
 
-Sashiko has reviewed this patch and found no issues.
+I just dropped the mfd patch in V2. Will repost mfd and other subsystems
+to use this helper after this patch land in upstream.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-add-i2c-su=
-bsys-mfd-v2-1-56f2cb2ac752@nxp.com?part=3D1
+>know other subsystems than MFD which could make use of this helper?
+
+Yes. At least some gpio and regulator drivers could also use this helper.
+
+Thanks
+Peng
+
+>
