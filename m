@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227315;
-	b=nrKDYm3LO8/J8WgCep8bFHtcOfS7Y/BjrS3GgVIzmLZuCs2HZDRUIwzwHhMCK8ulnM6B
-	 iFFz7QYW0qGKN+SPYI2bdsdhQrh7mZIivlaWQNJ6O7XCqRGJcYRm7+JrltyrYRgfkfV+D
-	 rtbLVKcY+/GDdw4l5ZrRIveU1KSXZZZA2El7PLxpb8F9QILblY0+aPWTd874wpRgIGFKs
-	 p98AkqCuWsLBQC5YwKclIRGhoIHEOYz/RtcQ39XF/klf1DmW4UlSGK9xdcpZGDIngkv0g
-	 uKOs15Vg4CyF2MBCaOjwmv7Cxynw4pIMCRpsJVJJi+fJhAvw6iuZ/Q0dn25eSQ6ynDg==
+	t=1796227583;
+	b=zJ3bk9Ud5RjwB5Ubz9qzCzXbHFncXovWubaAxYe5Mn62mbI75kUWTDf1kPQO4isPv4Tm
+	 PtEas5ACjNORuJcuhcZYf1EA2FdPPjhJ3NWD/pX+gg8T7BHwVPNr3fFe8Fgete5P27iPB
+	 aX2CzMWscrVBHqvZ3e8xy3UYHzkJ9iSLkcaW+8MLWU/uKFXYxuCTq+kj+FYckyk374aOT
+	 bYoulFUUL9dk1LpwhPWhr5E64sV2Vhn18/avygpt0G4iYquwxS8ws7ubpCXu3b2a7EQcv
+	 5phvj13RLEPZOP6Iqeta8aaCh54PRQZ5FN1rv/mSEJTzkMdHpPy6ZceqlxTeq8MYziQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227315;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3OvPEfzaXUefkwPwVgoIjOjiH0vZ+Cq6UmgkUCTXGkw=;
-	b=qVXhcS82AegptdVj8OO87CfB18Yybf4wci7LlmOITs2TU9MrUWf6jTFQdAWkM3nGNDIU
-	 Dti2Wb5LDRC9xqJWjaLRtUcZ23A0ZBeet8q1oYwSmkWND9C/2qsjZcYNxprVVrbLUCWro
-	 4DGgYD9Qnm8U6f5yIdmEq8nvmoMJKkcKSzTNyaLw0uVSmJwTmwAoWSOGzxeVmwgRTPikr
-	 Jt7qA9klXnLZFZniAuIy/KG8uIjqyMdi8WdFbe5xCtfctijZJmtCbNsrNol/MZjbpqpeW
-	 rs1bWKbC9EXlHzK3h2ejNOENAQMVJUrzfqfxlAyktOXHD3wD3jyAX4MkrwZKhcJfHiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227583;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=D0xrsT7p0ZDrE5EDuuPeDmtfrG5uriAvTYpF4Dh43LY=;
+	b=W2Wmbygn7ojQq8djc0bzg6qh9ccexwG1NHqHCEfKXQIyQEIFA0XRWd5ut1N2Ip1udNbt
+	 LlX9apUru8n+LBnShnUv+hs7z0TZOMTtIJWDnDZkNi1Dw+/KVbdXp+MF0501aaYnLjt43
+	 GyKmLi2sOz5oADtErKflwPfCcfwB7UGEcmjyK+o/pL2KCvwODCESvVtxOjI8sL8C7nwKx
+	 t3IWiwJKwsai1nPziT3TMbqGqaLyb3qUoEeHTg/jm3K+xeWZwmo3tBDVpYtOtB/vgVxFl
+	 Prm/XQDxqXHC+955TnPtbxmdbJuOwSFUY1hUMWeXQ0oV+IrXNHsxCGdOAeMiaQN++Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzld9k8M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swr6lBSd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2CB606A31A
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 16:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B82C606A331;
+	Wed,  2 Dec 2026 16:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzld9k8M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64CB01F000C1;
-	Wed,  2 Dec 2026 16:01:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Swr6lBSd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5DF1F0089A;
+	Wed,  2 Dec 2026 16:06:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227314;
-	bh=3OvPEfzaXUefkwPwVgoIjOjiH0vZ+Cq6UmgkUCTXGkw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dzld9k8MYuhRo2ZvjQuRwpo1pbPOTYC+4s3is690jaE6RJ3dyItRevrZt/qtowTMH
-	 PTLVzwotyvZ+r1muhZU9qeorNtUVpmtaBMHbU7Bm75bpdCsRydsAZMgaiCIkHm6oDs
-	 Hwph2Xn1z1lwF5vm+CBpt3cOuchNVk5OCexw/JAM9RqM/iwRwMTLbwGCzqewhLEoT7
-	 twR8AMRIZpBjbuXMZnPka9zgEDJPItF0WqFWiqcwCxCgGxWjACTCNr9zwPyWeaWqb/
-	 kWoCOvaX0Vw3YQuc6SQMr9BtmGs9oK8RLL9VSR+wbeWMUzUinBYpY+0WE8ioY5kcKJ
-	 UhuB8zjZTCDlw==
-Message-ID: <sashiko-outbox-246185@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mfd: tc3589x: Fix resource leaks on probe failure
- and unbind
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wanhui Fu" <fuwh1120@163.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261202155548.241950-1-fuwh1120@163.com>
-References: <20261202155548.241950-1-fuwh1120@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 16:01:53 +0000
+	s=k20260515; t=1796227582;
+	bh=D0xrsT7p0ZDrE5EDuuPeDmtfrG5uriAvTYpF4Dh43LY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Swr6lBSd8UvncW1WbmuMfakiXQnYAPFCpa8QKjwQ+yUZFbk2Bkw+PUhD78FrRd5ci
+	 dgMJ6EWMfWAe/8FFf4M8C/FxNxjU2QCy4y9OjSS/G95Mn7DkFdoHqdef7aTXd3ttS1
+	 oal/cI8m8KY6zBghNsg6ZWqpTIke1bZV3dsCdyjqs3LV+aUq14ugul8mzDPCyx4CoH
+	 EamIBf2t5kUz+8NMEa4yX3sVXxsfNo4t/3KTxTv+ooRg3Lnf7dPiTXddrlI2YKkdCz
+	 bnH/7wPYHEOngvgaVPqjZTRzkcDs+aHDX9g+WSMGMmxN5zmUtMQyuqIlZjGXFpk2z6
+	 Q4+s9CtIEi3UQ==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+In-Reply-To: <20261126-max77759-regcache-flat-s-v1-1-edfb4b93685f@linaro.org>
+References: <20261126-max77759-regcache-flat-s-v1-1-edfb4b93685f@linaro.org>
+Subject: Re: (subset) [PATCH] mfd: max77759: Use REGCACHE_FLAT_S regmap
+ caches
+Message-Id: <179622757936.86804.2815734289491508520.b4-ty@b4>
+Date: Wed, 02 Dec 2026 16:06:19 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,32 +60,26 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-> tc3589x_irq_init() creates an IRQ domain that is never removed on
-> subsequent probe failures or driver unbind. The parent IRQ is also
-> left registered if child device registration fails or the driver is
-> unbound. IRQ mappings created for the MFD children must be disposed
-> of before removing the domain.
->=20
-> Register a cleanup action with devm_add_action_or_reset() immediately
-> after creating the IRQ domain. Use devm_request_threaded_irq() for
-> the parent IRQ and devm_mfd_add_devices() for the child devices.
->=20
-> This ensures that devres unregisters the child devices and frees the
-> parent IRQ before disposing of the IRQ mappings and removing the
-> domain.
->=20
-> Fixes: 09c730a488c3 ("input/tc3589x: add tc3589x keypad support")
-> Fixes: 15e27b108824 ("mfd: Provide the tc3589x with its own IRQ domain")
-> Fixes: 1383e00f79a7 ("mfd: tc3589x: Use devm_*() functions")
-> Link: https://lore.kernel.org/all/tencent_B020C4282210FCEB4C140D22B8A5E7C=
-4C307@qq.com/
-> Link: https://lore.kernel.org/all/20260921104730.354304-1-lgs201920130244=
-@gmail.com/
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+On Thu, 26 Nov 2026 10:30:16 +0000, André Draszik wrote:
+> Reading /sys/kernel/debug/regmap/1-0066-charger/registers triggers a
+> regmap warning and prints fake zero values for unreadable register
+> addresses:
+> 
+>     max77759 1-0066: using zero-initialized flat cache, this may cause
+>     unexpected behavior
+> 
+> [...]
 
-Sashiko has reviewed this patch and found no issues.
+Applied, thanks!
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202155548.2419=
-50-1-fuwh1120@163.com?part=3D1
+[1/1] mfd: max77759: Use REGCACHE_FLAT_S regmap caches
+      https://git.kernel.org/lee/mfd/c/9cbb19b18437
+
+--
+Lee Jones [李琼斯]
+
