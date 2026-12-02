@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198539;
-	b=s/0ZQDNT7Mo1iUyJ93Hjkf8lZiDbY6Iut20fK/cD9I9IcczxS9jGzy8+Curx/sPas2QN
-	 5zb4btgxpSHcKLwMtwQhcxJt9mjJUzMNr7MFmtjHVSv9v7crA3HD8OjcOJQXpnQqUiqna
-	 SR4Qdzb+rh4IQuzkjQkgR+cY9zNkIRePUJ0LU6lkNi46Fh7gLrMSQ3/9C16nlymEfg6tj
-	 1clQaQUuEELLaDK2vpcpqGJi8mCxiJkSOSPdqxHGagzEa1L8WyZRUN/IJCD5cY5xFuvWV
-	 r7IQvEXRLhuvOls4KNGz72A+nEWu1pLlOPubvTsR/mXgRsCuGQhHb1FXmTIZ99dUtmA==
+	t=1796201470;
+	b=pEHQMSJdV+jvPWLvCdk2PuUn04S3cNjw96KXtu4sEvXNF6PupxLu7sQtgrJbsButoHZ1
+	 DjKw4zuIoobHMdfsKtkq9fix3UOWxZSwMHQO63yAiRfg585sxNAMRlQVw4+jBb8f5KDlp
+	 bG8S5Su0wanLUcZ++JjgKKYfg+DMnO0KzWAGu3eHBFn0V9Xr6aPn5hNSseYAsupGRqLnv
+	 aLqId5C2RLK/oe/93QfmNIlpxrWZI+U48/8U+Gd1yCcPNOZXgM00w/u0UMzyoF2p8Q/ao
+	 7x/BvLFmsLzji8nM4CX11H7p+I6xA5P9i0elQqjvSbt/lsJbnG5R87D8dzeOlEAFoTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198539;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ser7kFUjYBhJmXDIMFe6/zJCoLo/Us+AvmWb9ELohvA=;
-	b=sH+qZsfZx4yl3jrMXW6LR2IzZ4xt/Ej1pCgNlnhd7NoKqC0cbdoOP7HMVWwHK7/9MObw
-	 nagwWDqLY3SLoTjGNv4qXLgR+Y3C5kQEdz2hieECbXIFpdkRUxTcbteta6ZIy1LVhX+3v
-	 NlboW4kmRkVYF5+rJqKGtdPeXWkBbHzXU/XYwfoMlNggwsR6id2ASuiGSfjUkzDPXtScj
-	 LUyOa3dzXYYnrZHvHIYCl2UiWosA/dvevjvQUHpCGKSJ//Xu97zDOLubtwEp4wlxJgHNh
-	 axlcF0E42ggXlqqwrB/+Ab/3LcwXEJWsjzFS1m3XzXkFtlFe5KaFOWPh7A32hAuOKIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201470;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=gIwmff+T/qlrjPENM2SJwa/ALwAoZRwplFncVDilQkQ=;
+	b=jbCtB48AyyM5NlCf30NUUVMwwQqzgob8/kJuvxLojvUHvwULPXQfL86KeYaDvEi+lhiJ
+	 Pzb17aDUA3+KczU4eZP1q80Vr+Fd2JhvJf4fpQ4YWbKP7e1vVEUroVYO1c648bVFFDfnG
+	 oxrC7vGW70oILvqLg/Btbq8WR3ut+iyVBt7h1MYUrKzVxpP0aNp6Qp9L398LuFMBZYtmm
+	 /zhFE9b0kHtUVjSW0olL0d6aDxmszM1b6E15/VX6SjZoI9ac0bhQYGC9ffjKQseva6Nyv
+	 gUZLi9nOfXIOH6CzYcubzOX5IlM/W4ijM5+Ic8n8Nf5ek89LX7PY69+KR66ofgvy1zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=b6mbS5ta;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MazxDmS0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A0A606A33B
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 08:02:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4A0A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91AF606A6A1;
+	Wed,  2 Dec 2026 08:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=b6mbS5ta
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=Ser7
-	kFUjYBhJmXDIMFe6/zJCoLo/Us+AvmWb9ELohvA=; b=b6mbS5tacHs+4MtrnyTy
-	pndzFegMAJW6mLlyVSH5InE9lbQbR+1M7CpQ1ROXeTa820nWoBsDdIwhmN9xfOTz
-	SimjtJvbAXwQ3VFR5D/48SqRes3zEuP1bealDYzFQyeMLt1vWd9L+42cTcZ3iBVy
-	j7xkzJHKRHm3K6HyOgtJdknusVlZOjjyesvdajU9d9cx86sTjMy56YeoSk/cyrRf
-	kwW3HlMYpTHDjLwjWGn0ghnLG4LpQDlYGhCG0fQVTUrgV9GZ6fHKxaaLI9hefU1t
-	YikJzUFpkz0FEYxRBcqsCzKAUQxqRo927jbQto5oQ+YMenr/lGjgvJ3/pytgPWts
-	Dw==
-Received: (qmail 643810 invoked from network); 2 Dec 2026 09:02:11 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 09:02:11 +0100
-X-UD-Smtp-Session: l3s3148p1@bc9nD6Jh6rQujnvT
-Date: Wed, 2 Dec 2026 09:02:11 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Doug Berger <opendmb@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Lee Jones <lee@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>, brgl@kernel.org,
-	driver-core@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
-	iommu@lists.linux.dev, netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH 2/8] i2c: pxa-pci: use platform_device_set_fwnode()
-Message-ID: <aw_Qg_UBqjKAygvE@ninjato>
-References: <20260720-pdev-set-fwnode-instead-of-of-node-v1-0-2dee93f42c54@oss.qualcomm.com>
- <20260720-pdev-set-fwnode-instead-of-of-node-v1-2-2dee93f42c54@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MazxDmS0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7D641F00A26;
+	Wed,  2 Dec 2026 08:51:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201470;
+	bh=gIwmff+T/qlrjPENM2SJwa/ALwAoZRwplFncVDilQkQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=MazxDmS0o5a15pEyAwASIK6M2daG1S+wYFCp5CsBkX2rPHdXlzrMJ5WQghp4NhNxG
+	 ZJIHBdrDUmLZc2PgGJOcLIcxET53Bmi82pGV+L1wQLMNmEPHGEIsWvW08BCA8A+Izy
+	 3PCn+Y9pq0aq3uwsJbKpnbJ0Mw8lzQ6LTeaUdo6k0RQ6OWVSG49skFUKs6Uha1potK
+	 SofpVYpXbtyOvm7z+Zx/GSKz5pyEphLvZ568zFBCHKUJCdk7cuT0WrH5HpguwvM/P2
+	 IrLNmEqNodYY1LtZr+8TdQiuzqy6gSIkSiH/KEMowU71RZykCaSK+/c2sDrWcFfZXE
+	 zmaoDIa7R9OAA==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261120-ux500-mfd-ulp-pll-supply-binding-v1-1-2740b61bd839@kernel.org>
+References: <20261120-ux500-mfd-ulp-pll-supply-binding-v1-1-2740b61bd839@kernel.org>
+Subject: Re: (subset) [PATCH] dt-bindings: mfd: ab8500: Describe the ULP
+ PLL supply
+Message-Id: <179620146723.12839.1241065893790448258.b4-ty@b4>
+Date: Wed, 02 Dec 2026 08:51:07 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -92,16 +61,20 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260720-pdev-set-fwnode-instead-of-of-node-v1-2-2dee93f42c54@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Mon, Jul 20, 2026 at 11:24:49AM +0200, Bartosz Golaszewski wrote:
-> Prefer the higher-level platform_device_set_fwnode() over the
-> OF-specific platform_device_set_of_node() for dynamically allocated
-> platform devices.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+On Fri, 20 Nov 2026 09:42:53 +0100, Linus Walleij wrote:
+> VintCore12 supplies the internal ULP clock PLL on the AB8500.
+> Require the supply on its clock controller so the PLL can be powered
+> while in use. The AB8505 does not have this dependency.
 
-Applied to my for-andi branch, thanks!
+Applied, thanks!
+
+[1/1] dt-bindings: mfd: ab8500: Describe the ULP PLL supply
+      https://git.kernel.org/lee/mfd/c/eae47d029a19
+
+--
+Lee Jones [李琼斯]
 
