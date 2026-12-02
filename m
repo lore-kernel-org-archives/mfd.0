@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242394;
-	b=zUxevFbL5Nqv8k66gfDOaiWZZcpNfwcid4d3YGgOSBysSdqE1NocO/y45BPjQ6txyzBO
-	 Ge4BFH9P7XPXtb7tYzdYmseuDfm+TVlfPwqAnztc3yX86DdVFEbhNR61sdEdAAchT0etj
-	 Tbk1WguycWdYcXQzUJzRMHys9oJxKOFMYiaYXOUjeguDPDTuUwLzi08wHW+ACVst5z1sT
-	 ZVSHp+XvsUc2eVtTcx0+MWtzDc98Ooiw8fWJsO/lTJBzGfjrai8l1UBItJZiIFOhlMLGD
-	 RoKSNmaS0dH6JK5T6fsXdyft+0Zj4k0URjTjr88at/JpdzEH/w4+/oY8WxID/2vsddA==
+	t=1796242472;
+	b=T2CtvllPcqFTpk/xiGA06YZrXk/OwhKPB81kwqOVyR+qGz4zFvOI4YS0KRozARJWj9fT
+	 gsWKRlzf4VtZPGSwqczDE7r/F1U2gN10fO2LdGwr0z2NHlVl9pX9TXsKUJDtoq0AWkNQA
+	 Svc58CPrIiPZ+BWf6SZWjFSCWytxeGyzRaYFiqoqulGkZjgwYa8rD6LGdoYkZmAJ2Sutn
+	 p819rXpFCRDXUIdMHQKX4RsVwpBQUynteIE2sZYrq8FFHWLns7sn5YbGtt0evSv57rA2O
+	 Av+fYfkuT72rYs4q1Kd0uPhvmda8k6MP6JPX4azDDFT7wzOBAedFGTpO0pvGhGUijDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242472;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=wVY7un5IDH5HpmbLfMPEziDnLnm3L6pCi3CzvSpiWtg=;
-	b=tQ7WMUueXFLfd5DNG3m+kqKrqj6GbuEFfCnV3exxt9nW060xhhIzAJbyE0XtHRwinIip
-	 69ABTy17/sC+66E+XbADTfaNFBikWrDJFW3VMfoTLs8fndDERjHdDlDhKK/dqH8CZ4dAF
-	 XjUxORcllra5jcnOvHVrg9ulwcA78kAC2WTfWQfPL7S/158J08zjGg4A65h8pArPGHNhM
-	 mXr1Tv6QN0WpFUQgioAB8KM+I6MCQ7rrFxDmnz/hu3axqixxHB73Vvhwhi+K4roAZNOyk
-	 xpvkDTIkg8LXHCb02SHbx0xlE8iBVM2CZyA6S+v0l4dBCrDKllE2epgyUyDXnkkhARA==
+	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
+	b=BCyfh1Vxo6hJ4dCWCqXmJ1yq2ag6Ihr+9Eh2JoWVrrM+RAgP2Qk8bpjTS9tUZVDC2ibl
+	 T52T15w2fgnhHqbKD5Wy4tfliBffsM94n7elIdcFwsUFfy7LnjbEfatO2CsB9jR/8upUO
+	 C3Hqo1uOwyiWfuFnJa6A6ynlKg+rP6mERXV0sKrc51KrEkyQ8mPAO0+7zE/7TVQYoIE1U
+	 sI1mBlHS+SN9XyDljhOont6Gvw+24nDpFV/XH1k9xtARbMzx/N/E/evcja1lCKxbH998+
+	 +hCDwWW7KATAaPkbJ+PxD8BlIe8Dv8bpHVDLSnijdXGXi4qb/Z11xiMJgIlZxnZPZSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AdMZiif/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3349606A32C;
-	Wed,  2 Dec 2026 20:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810E4606A322;
+	Wed,  2 Dec 2026 20:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdMZiif/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4781F00896;
-	Wed,  2 Dec 2026 20:13:12 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A472F1F00893;
+	Wed,  2 Dec 2026 20:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242394;
-	bh=wVY7un5IDH5HpmbLfMPEziDnLnm3L6pCi3CzvSpiWtg=;
+	s=k20260515; t=1796242472;
+	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AdMZiif/gC6mC8gtjf1ua9vqBeUboIm6PUgpKXsww1ATrMKw8dgkG9JF3fMMs19se
-	 oqVwvhp9Z/i7NYC7+UF8l66a/syZdFtrJPt1Tjej9wwl9tf+VYgT6bDhgV7QGQ/ZoM
-	 ns87gsETKR2Q2xcJit3244XgxpnSkkqG8/PhzDpGKMA8Qtg/6Mmn2julO26Hb7XMwh
-	 HRfoFMItfSGDOpf34hf+HjGbOWk7njzjPJsytI+pvvoX8FWCJ9YIcy+5AzGrtBxMnj
-	 yXCfjGO31OL+V123sKsD9IUtt5Ok7inLObjoIUn33XH+AOlURdTcAh0RDsFSAJZyTv
-	 lpbrlQkMqvhuQ==
-Date: Wed, 2 Dec 2026 20:13:09 +0000
+	b=GsDBQOAcTruqaONz+MvfKKW7DFvtVbJUALbsgn3txaFl3IbqTsA7+vwLAoVhPOn+P
+	 lRDibmOMoBDaXRQGBNde1uFwenEtr0MiVR1Z2MLCfLHv//1LMN5J2X6nrMVIa5C3Kw
+	 Gmgk9l5VoCt7G2p36SCSQv3C8QsnpV6e8kjse19JSNZU5+xTc00EQE4lN3NLBsvjHC
+	 wksQhV5MYRD0kzStWNrfOWqabIBu+JVjfk0xZbEr72IdjvcBQA6V1dGHQOIpB8Kq4G
+	 ISg0W0p3yAHGWpcrQ6ZGsPUNn1cGNWrHusGpxqX9+asg0xSOwSRB+7aFbDMFLbVmRu
+	 MF/xiBfnR5fwA==
+Date: Wed, 2 Dec 2026 20:14:27 +0000
 From: Lee Jones <lee@kernel.org>
 To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v6 2/5] mfd: max8907: Remove platform_data based probing
-Message-ID: <20261202201309.GF98551@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
+ poweroff handler
+Message-ID: <20261202201427.GG98551@kernel.org>
 References: <20261123150224.199601-1-clamor95@gmail.com>
- <20261123150224.199601-3-clamor95@gmail.com>
- <179568533810.32537.9645200165381940400@kernel.org>
- <CAPVz0n1yq=vfEj2g0D3bMR1Y8viubphnEABJUiDD=xKMxjz0xA@mail.gmail.com>
- <CAPVz0n2yqS-UEzuMHDvxGeW+GBXhsHy603yaBEmQM0NkSZuTLg@mail.gmail.com>
+ <20261123150224.199601-5-clamor95@gmail.com>
+ <sashiko-outbox-229503@kernel.org>
+ <20261202164246.GN43081@kernel.org>
+ <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -67,90 +65,87 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n2yqS-UEzuMHDvxGeW+GBXhsHy603yaBEmQM0NkSZuTLg@mail.gmail.com>
+In-Reply-To: <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
 
 On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
 
-> ср, 2 груд. 2026 р. о 18:48 Svyatoslav Ryhel <clamor95@gmail.com> пише:
+> ср, 2 груд. 2026 р. о 18:42 Lee Jones <lee@kernel.org> пише:
 > >
-> > ср, 2 груд. 2026 р. о 18:44 Lee Jones <lee@kernel.org> пише:
+> > On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
+> >
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue to consider:
+> > > - [Medium] mfd: max8907: max8907_i2c_probe() drops
+> > >   maxim,system-power-controller check
+> > > --
 > > >
-> > > On Mon, 23 Nov 2026, Svyatoslav Ryhel wrote:
-> > > > There are no in-tree users of this driver, but it supports devicetree
-> > > > based probing, which means external dtb files may exist that work with
-> > > > this.
-> > > >
-> > > > Remove the unused legacy code and make this a DT-only driver.
-> > > >
-> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > ---
-> > > >  drivers/mfd/max8907.c                 | 8 +-------
-> > > >  drivers/regulator/max8907-regulator.c | 8 +++-----
-> > > >  include/linux/mfd/max8907.h           | 5 -----
-> > > >  3 files changed, 4 insertions(+), 17 deletions(-)
-> > > >
+> > > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
+> > > Author: Svyatoslav Ryhel <clamor95@gmail.com>
+> > >
+> > > mfd: max8907: Convert to use device managed poweroff handler
+> > >
+> > > This commit replaces devm_register_sys_off_handler() with
+> > > devm_register_power_off_handler() and switches the DT check from
+> > > maxim,system-power-controller to of_device_is_system_power_controller().
+> > >
 > > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > > > index 2f91791410538..a0e0c480ff43e 100644
+> > > > index f1cabb666d8ed..5d17971a8e9ab 100644
 > > > > --- a/drivers/mfd/max8907.c
 > > > > +++ b/drivers/mfd/max8907.c
-> > > > @@ -188,13 +188,7 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > >  {
-> > > >       struct max8907 *max8907;
-> > > >       int ret;
-> > > > -     struct max8907_platform_data *pdata = dev_get_platdata(&i2c->dev);
-> > > > -     bool pm_off = false;
-> > > > -
-> > > > -     if (pdata)
-> > > > -             pm_off = pdata->pm_off;
-> > > > -     else if (i2c->dev.of_node)
-> > > > -             pm_off = of_property_read_bool(i2c->dev.of_node,
-> > > > +     bool pm_off = of_property_read_bool(i2c->dev.of_node,
-> > > >                                       "maxim,system-power-controller");
+> > > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
+> > > >     struct device *dev = &i2c->dev;
+> > > >     struct max8907 *max8907;
+> > > >     int ret;
+> > > > -   bool pm_off = of_property_read_bool(dev->of_node,
+> > > > -                                   "maxim,system-power-controller");
 > > > >
-> > > >       max8907 = devm_kzalloc_obj(&i2c->dev, struct max8907);
-> > > > diff --git a/drivers/regulator/max8907-regulator.c b/drivers/regulator/max8907-regulator.c
-> > > > index fd227fd136121..84de0c443c945 100644
-> > > > --- a/drivers/regulator/max8907-regulator.c
-> > > > +++ b/drivers/regulator/max8907-regulator.c
-> > > > @@ -274,7 +274,6 @@ static inline struct device_node *match_of_node(int index)
-> > > >  static int max8907_regulator_probe(struct platform_device *pdev)
-> > > >  {
-> > > >       struct max8907 *max8907 = dev_get_drvdata(pdev->dev.parent);
-> > > > -     struct max8907_platform_data *pdata = dev_get_platdata(max8907->dev);
-> > > >       int ret;
-> > > >       struct max8907_regulator *pmic;
-> > > >       unsigned int val;
-> > > > @@ -312,10 +311,9 @@ static int max8907_regulator_probe(struct platform_device *pdev)
-> > > >               struct regulator_dev *rdev;
+> > > >     max8907 = devm_kzalloc_obj(dev, struct max8907);
+> > > >     if (!max8907)
+> > > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
+> > > >     if (ret)
+> > > >             return dev_err_probe(dev, ret, "Failed to add MFD devices\n");
 > > > >
-> > > >               config.dev = pdev->dev.parent;
-> > > > -             if (pdata)
-> > > > -                     idata = pdata->init_data[i];
-> > > > -             else
-> > > > -                     idata = match_init_data(i);
-> > > > +
-> > > > +             idata = match_init_data(i);
+> > > > -   if (pm_off) {
+> > > > -           ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF,
+> > > > -                                               SYS_OFF_PRIO_DEFAULT,
+> > > > -                                               max8907_power_off, max8907);
+> > > > +   if (of_device_is_system_power_controller(dev->of_node)) {
+> > > > +           ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
+> > > >             if (ret)
+> > > > -                   return dev_err_probe(dev, ret, "failed to register sys-off handler\n");
+> > > > +                   return dev_err_probe(dev, ret, "failed to register power-off handler\n");
+> > > >     }
+> > > >
+> > > >     return 0;
 > > >
-> > > In v3's changelog you noted:
+> > > [Severity: Medium]
+> > > Should max8907_i2c_probe() continue checking the legacy
+> > > maxim,system-power-controller property as a fallback alongside
+> > > of_device_is_system_power_controller()?
 > > >
-> > > "added idata check in max8907_regulator_probe() for BBAT/SDBY/VRTC"
-> > >
-> > > ... but that NULL guard around 'idata->supply_regulator' seems to have
-> > > been dropped here?  When a DT omits the 'bbat', 'sdby', or 'vrtc' child
-> > > node, match_init_data() returns NULL and it will dereference a NULL
-> > > pointer, no?
-> > >
+> > > of_device_is_system_power_controller() only checks the standard
+> > > system-power-controller property.  In commit "regulator: dt-bindings:
+> > > maxim,max8907: Convert to DT schema" earlier in this series,
+> > > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keeps
+> > > maxim,system-power-controller as a deprecated property rather than
+> > > removing it, and commit "mfd: max8907: Remove platform_data based probing"
+> > > notes that external DTBs may exist.  On a board booting with an existing
+> > > DTB that uses maxim,system-power-controller, max8907_i2c_probe() will now
+> > > skip registering the power-off handler, leaving the system unable to power
+> > > off via the PMIC.
 > >
-> > It was accidentally removed between v5 and v6.
+> > Do I assume that your silence means that you do not agree?
+> >
+> > I usually like submitters to at least acknowledge the warning.
 > >
 > 
-> LOOL, it was fixed BY YOU!
+> Literally in the commit message:
 > 
-> https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/drivers/regulator/max8907-regulator.c?id=8c7542439d56f734fb6598b141c14e69b705e2fc
+> "There are no in-kernel users of maxim,system-power-controller property and
+> all new users will use generic system-power-controller so check for the
+> legacy property can be removed."
 
-Ha ha!  That _is_ funny!  =:-D
-
-I won't be able to apply this without an immutable pull from Mark.
+Interesting that Sashiko didn't pick that up.
 
 -- 
 Lee Jones
