@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796231833;
-	b=pFGqffSD1fdQagh62vNb/JoEpoX0KUkHL2wJ3RDHEKY9Z/u3wZgqmYXGFgWcYxckFsJx
-	 v5PHmTO2et2bo03D9iP8tE1+w1htJhSg+vGBz76kHGld8XsSr+9oLjAZyqCd6ueXWZuz+
-	 7XLW5QFK43ly4q0pDHsOAo3eirPyE2KiU21xrmMbLbuY0/J/6uYGstHMpca2JhDAtxx6t
-	 6ElxOXTacO3pWuUAdxQIB4Qky/+B3hovq8gDwoh4RSE2QXy0bDEddcWLL93gAr5TfB9Wm
-	 k4CshLFMbsfUiOFuZQavwiyOzBJaxT9CKmP7tHT9DYYDdQ7p/gtLo/DYdJU9fAxfB1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231833;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=60egfN0tk74q+wEeLO2+goqrllFxJvvTdlodHUnd2ZM=;
-	b=wF4M0fVqMibmE21tDOgiF62M0DTb/e8+AfrZeMFTFGQylizJsZ1Dq+rYNNqPxw9kprcq
-	 QgKWMfHVN4m/k2J9nxaK2F9aGicA54LboSPIgv4gRe78pI95o/LcKwWbfdcJjUkA5wkw3
-	 PBi9jgq5CVsdczsVNq7Wnlbtt3w3rgkpIm8MniqBVpCnhN3fLue94J8gDS7Hudrshmr4X
-	 lza1BOYnyrb+kBj0NbUG+UAzZWZF4QHwaDdBw1HE3Nbr4cqTwL/aiXdN7wP5g1QXGK1Z5
-	 xqOIFlgpxWZzvfcm3jC5bHedq9NGAAQbAR+Z+Hhn8XCwmkiSlYECAE1auYnZuTxB51A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aqs5DUFn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796232028;
+	b=5ag4n/6FjkUikQmfHQq1FvTULr3M6Ya5fiJi3hcFWAMyvPmJD06yhdU3kxzm/HOiXn52
+	 DhWW6O0+3Z5VgKOqJ0e46Ag8lpgbEdQSne/zRNMj5DyWRNIX+xFtidavya3mQ+A/cw2CT
+	 rw+/undp8IJzwLCVuaQ006UdTA4dTLO/C5fVuuAIVpMqsLNGYpU3QVpZ4nNz6cVCT2RWj
+	 EQPt4llMce3tVTLg/EhfPj7/3FcCmQ9kgLBCxjSE7GHmjgBzS4Tply1FWw5ZAofsLP/1B
+	 eWv67nTVAopEBH74hJM3/xkcaj+cMfYhwUNZjA1DJ2HJvpLKBT3VjPcpjF8pTZV41CA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232028;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p8bx+AiwDblYvU85aKe1zBxuoKV3ozDq+HQkQM2ydag=;
+	b=iWNSW+wHn2dKnTatbeGVttAfs38V76LVdqvE6BoXQDQvT4pYfE6VzP/LxiC2vyPp9qt3
+	 JZSsDMSIvV0fpCbAIcJzKoJ1za0lJ7zUrATM1noEWT2YbkrvcZMk2VQTvMyPrbxkTg4h3
+	 wz97PFJuoZ4oz/xrJVd7igI6awMiqp5xfXHU2R+g9A49BPGxCcnTUXE4KwfZJb34ltbmV
+	 qnxxO9lxuyrpXs4VIKmV/72qjlksNIPgsZ+xa6cO1u0bV0yJFa+Qab88DeZW2hHrej9pb
+	 3GkFiVtSjgLBlHvP/RE/1f3nU9tJg5jMU/Hy6BDvAGbft9YZZM6sYsa1vjXv0341nqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gD/p4t66";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2608606A31A
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 17:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2608606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21049606A322;
+	Wed,  2 Dec 2026 17:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aqs5DUFn
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38692f62b22so3412590eec.0
-        for <mfd@lists.linux.dev>; Wed, 02 Dec 2026 09:17:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796231832; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FKZz7qA85CmiV8A+ZrWytdtkrhNKby8dyT2x9Z1wZ8pfSGfThfhxHMq5RKMkA/k99Z
-         WV7FIF0mrY3ZEtgGraHGqu0/HM2aS/oEeypHliXiD/CJ8cVXK4gm4v/swACieu//bQ5N
-         lvNqWsXamF9Sy0V5NxraiZYGzpJv89gNWY+eFPIXTIT4ve/+ZTSL6uk8BbPNtLSs3nc7
-         gwmKIFIv4efNJAqOR7w0Df2twth7Mf2WX5GsZbwjDeuAYvuBScfWFi7mMW2XmAWulEbq
-         FS/o/ZvpUkG8AP6/+m2vQiZPoqi6gzRsoy/iLp7LLWL4njxdnnxol+Lt72gIWxhAxf/x
-         Ammg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=60egfN0tk74q+wEeLO2+goqrllFxJvvTdlodHUnd2ZM=;
-        fh=CHgCeKBdJnJ8ovwbXACmvakWM2vxMvoFEAq+qFMncXc=;
-        b=Q9PCwBOeLRAaXc+7/Ygy+hncoCV5m/+3CrlES86gWPuntcBz1spBDLo/bdc+h3LOtg
-         ojwpV4Y5DYezaagc+W5VH8h7Qg50051WUPiUlrB9yKzEP+PAnD8GJdaAHOY16/K3VrKQ
-         dAZBRTCdp9KAr4Q0kAiP1IEOrAoJgGsbEPqlNyzwmtL0qe1i+GV5Jv/eRRiQ/qiDKL6Z
-         3UW7TZOtsRcdzvIBU6/mzDjdDLIMGx7awtmdrhOSo69YSSQhenCdOM2nhA+YbJIKSZ1t
-         IBX9dV6VUzxaKJP5r2vQ4Uq/BieDfIp6BCzqU7lonFE5T1RaqmGsYZkbrq6jIFh2DQXx
-         w1DA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796231832; x=1796836632; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=60egfN0tk74q+wEeLO2+goqrllFxJvvTdlodHUnd2ZM=;
-        b=aqs5DUFnhSVrS+cyuKHsVnw9hTUR5K1HV5E/+S4AJGpwqksQmuLRurzPBt8v3kE+jA
-         5lOYvfeXQ3o6jRlfrn1cUbK/TdF1nfgpSwaBA27T0eRCAogOSCP2PirDzCfhyGfdcM9D
-         xmrfMbG4VD9BV4dWNCc4shWDGEfGQvyjpvd18afiuZyh13yQ5G14STX894n0q4zETc1c
-         0k/imGO/LUE3MfIxkYcMRLuAf0lbnHwDLi4rkoDo0/Fe7uCh3ubx1XAw049qPrVSylXg
-         23NBKa1i+IG61VXqQ+FkSXeXouWyBnTIr936nF0PI2nGNFiU7VA19CbG73w84ufbcG5C
-         tGRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796231832; x=1796836632;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=60egfN0tk74q+wEeLO2+goqrllFxJvvTdlodHUnd2ZM=;
-        b=TwKsdxfNxajgD3QteNdu7khyELZ19HrqoFESDEiC9SdIOKtvUqqL8mj5QM6qdNRgDr
-         TrucCS9dJSwaUESFKPq/Qc7qeWvq6RVUEGOGuZrMwTx6t9+Z6a86Ox0CdEgYjJF2Pxsg
-         +hOi8jxCkWUjY9LX9to4ytLw+ZyKW/LTvDgIsiXcoW1QVtrHjsR1XVxHzS2GF2H5bWa4
-         xhFLNeFqFvO2GUmb3Clt9c1fSEsnLlyrwE+Ro6QaVKzeQXrSn7Win4tf6/NqdX3aXofh
-         /+y1NVd+Ft7Kxnf51U9ubO/l+GiGWOpNDLLISSbfBSVJPcTasJY+lhKO2WUFTUt2jxCZ
-         QaSA==
-X-Forwarded-Encrypted: i=1; AL+hErGWfQfe3GbWFct3deqROaKfSs3LLcgS+H0Ia7bW2o26owwblM7V50vlw9wEv75FiGvfLcI=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+bD++tmIH1D2+iOf4PYDE5uwhmBXbqpL0O9hSH7h7UpPimEL15
-	zQZWx0BfxsEsT2+lH0KtspY72S4FiTqHdOlRgTx6SteeHeTTy+Om0lv5XNeGbjFz9j2FgLA8xA7
-	VOMtiB1a7ku2UdAi4XzqqcNv3tJ/wFYo=
-X-Gm-Gg: AZFdTZd7D3O075xPU9t9zM3Y+On5n8JtDu+65MKBFp8amN7ZfFk1Bc1IzDiVKznSjgx
-	rnm4RSJGigoObi5ky3xBTqFhjF0PEcozJYG2jb3KE2y9ZY4MfkJaiujfklOfF95DHW6MnYbecXk
-	SVK4PNXTvOXzjUWrAZUYKnvtWyUgCjLEj3+YiGs28lST7uJmqETgvcNR5Iqmz7Xr1Yy8RQ6HqGN
-	xgeCOC/xiZyoKYG71T7awb+Cj3umazwUbnpUcweymmw6wgaAFea0+clHE71QpAehfDFLM+hFYJo
-	xikrzpvUmgn/2WEBRzusGqAkY+v5RXHDCB3jiBzgPriPlqfEM8h7JopjvUYkvB7TULyTHDphgjd
-	eOHG1JFZy1frTWsAVcCMwKvoulo0KoJQzBtGpEAllVZzXGlCJA91/kzblexDXs8qY+d7QsMaDAx
-	EmqkeVcVioMT7g0GjBMdbhPxFdnsq6A9oFhRl02S+xflZVVjCAe/g=
-X-Received: by 2002:a05:693c:8819:10b0:387:30df:333 with SMTP id
- 5a478bee46e88-38730df035fmr3362401eec.11.1796231831557; Wed, 02 Dec 2026
- 09:17:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD/p4t66
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1617A1F000C1;
+	Wed,  2 Dec 2026 17:20:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232027;
+	bh=p8bx+AiwDblYvU85aKe1zBxuoKV3ozDq+HQkQM2ydag=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gD/p4t66xI+k5Pc8VuCw9miTBJLZ4yv0CYGvnrsdu+AS1Qxf2+to5mVVM6h25HSu6
+	 gSV+rC+p9qOtwzLi/TNeaYn8j2++20+mLIwaa/qtnA6WCdjng63p9cPNJU4dVdhn9d
+	 V5EVyV5GwP+Jw3ouXPizRiRNJ49/EcUsjl06mG+5+LBJ3EdKxedhfXgI3Oj08wkmHO
+	 vaJrBIRkA19dsHsTCw+LgUK8apuqDz2q6p8rnu6JIdnQeDKBRrs19WjfR7CqZAdNlF
+	 JcOG7vQMtzKrCB5R5p5f1hwAtJzOK6buy0wzcQKNwaNercJmIzy4QQpQ6PF30hoeqO
+	 mIlVk/p19SxbQ==
+Date: Wed, 2 Dec 2026 17:20:21 +0000
+From: Lee Jones <lee@kernel.org>
+To: Vasilij Strassheim <v.strassheim@linutronix.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	mfd@lists.linux.dev, Martin Kaistra <martin.kaistra@linutronix.de>,
+	Benedikt Spranger <b.spranger@linutronix.de>
+Subject: Re: [PATCH net-next v5 7/9] mfd: soce: Add SWIP core driver
+Message-ID: <20261202172021.GC98551@kernel.org>
+References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
+ <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -105,133 +68,158 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123150224.199601-1-clamor95@gmail.com> <20261123150224.199601-3-clamor95@gmail.com>
- <179568533810.32537.9645200165381940400@kernel.org> <CAPVz0n1yq=vfEj2g0D3bMR1Y8viubphnEABJUiDD=xKMxjz0xA@mail.gmail.com>
-In-Reply-To: <CAPVz0n1yq=vfEj2g0D3bMR1Y8viubphnEABJUiDD=xKMxjz0xA@mail.gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Wed, 2 Dec 2026 19:16:59 +0200
-X-Gm-Features: Aa3M54piT_ahdwyhc7cFKhCG01skzpel4yy2CMkGrM_qpupUQ0ReBBlGdq3b7Sw
-Message-ID: <CAPVz0n2yqS-UEzuMHDvxGeW+GBXhsHy603yaBEmQM0NkSZuTLg@mail.gmail.com>
-Subject: Re: [PATCH v6 2/5] mfd: max8907: Remove platform_data based probing
-To: Lee Jones <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
 
-=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:48=
- Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> =D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:=
-44 Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
-> >
-> > On Mon, 23 Nov 2026, Svyatoslav Ryhel wrote:
-> > > There are no in-tree users of this driver, but it supports devicetree
-> > > based probing, which means external dtb files may exist that work wit=
-h
-> > > this.
-> > >
-> > > Remove the unused legacy code and make this a DT-only driver.
-> > >
-> > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > ---
-> > >  drivers/mfd/max8907.c                 | 8 +-------
-> > >  drivers/regulator/max8907-regulator.c | 8 +++-----
-> > >  include/linux/mfd/max8907.h           | 5 -----
-> > >  3 files changed, 4 insertions(+), 17 deletions(-)
-> > >
-> > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > > index 2f91791410538..a0e0c480ff43e 100644
-> > > --- a/drivers/mfd/max8907.c
-> > > +++ b/drivers/mfd/max8907.c
-> > > @@ -188,13 +188,7 @@ static int max8907_i2c_probe(struct i2c_client *=
-i2c)
-> > >  {
-> > >       struct max8907 *max8907;
-> > >       int ret;
-> > > -     struct max8907_platform_data *pdata =3D dev_get_platdata(&i2c->=
-dev);
-> > > -     bool pm_off =3D false;
-> > > -
-> > > -     if (pdata)
-> > > -             pm_off =3D pdata->pm_off;
-> > > -     else if (i2c->dev.of_node)
-> > > -             pm_off =3D of_property_read_bool(i2c->dev.of_node,
-> > > +     bool pm_off =3D of_property_read_bool(i2c->dev.of_node,
-> > >                                       "maxim,system-power-controller"=
-);
-> > >
-> > >       max8907 =3D devm_kzalloc_obj(&i2c->dev, struct max8907);
-> > > diff --git a/drivers/regulator/max8907-regulator.c b/drivers/regulato=
-r/max8907-regulator.c
-> > > index fd227fd136121..84de0c443c945 100644
-> > > --- a/drivers/regulator/max8907-regulator.c
-> > > +++ b/drivers/regulator/max8907-regulator.c
-> > > @@ -274,7 +274,6 @@ static inline struct device_node *match_of_node(i=
-nt index)
-> > >  static int max8907_regulator_probe(struct platform_device *pdev)
-> > >  {
-> > >       struct max8907 *max8907 =3D dev_get_drvdata(pdev->dev.parent);
-> > > -     struct max8907_platform_data *pdata =3D dev_get_platdata(max890=
-7->dev);
-> > >       int ret;
-> > >       struct max8907_regulator *pmic;
-> > >       unsigned int val;
-> > > @@ -312,10 +311,9 @@ static int max8907_regulator_probe(struct platfo=
-rm_device *pdev)
-> > >               struct regulator_dev *rdev;
-> > >
-> > >               config.dev =3D pdev->dev.parent;
-> > > -             if (pdata)
-> > > -                     idata =3D pdata->init_data[i];
-> > > -             else
-> > > -                     idata =3D match_init_data(i);
-> > > +
-> > > +             idata =3D match_init_data(i);
-> >
-> > In v3's changelog you noted:
-> >
-> > "added idata check in max8907_regulator_probe() for BBAT/SDBY/VRTC"
-> >
-> > ... but that NULL guard around 'idata->supply_regulator' seems to have
-> > been dropped here?  When a DT omits the 'bbat', 'sdby', or 'vrtc' child
-> > node, match_init_data() returns NULL and it will dereference a NULL
-> > pointer, no?
-> >
->
-> It was accidentally removed between v5 and v6.
->
+On Fri, 20 Nov 2026, Vasilij Strassheim wrote:
 
-LOOL, it was fixed BY YOU!
+> Add an MFD parent driver for SoC-e SWIP FPGA IP cores.
+> 
+> Validate the core version before populating the addressed switch, MDIO,
+> and MDIO mux child devices from Device Tree.
+> 
+> Signed-off-by: Vasilij Strassheim <v.strassheim@linutronix.de>
+> ---
+>  drivers/mfd/Kconfig          |  9 ++++++
+>  drivers/mfd/Makefile         |  2 ++
+>  drivers/mfd/soce-swip-core.c | 76 ++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 87 insertions(+)
+> 
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f0..ff3378e928fd 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -1291,6 +1291,15 @@ config MFD_QCOM_RPM
+>  	  Say M here if you want to include support for the Qualcomm RPM as a
+>  	  module. This will build a module called "qcom_rpm".
+>  
+> +config MFD_SOCE_SWIP
+> +	tristate
+> +	depends on OF
+> +	help
+> +	  Support for memory-mapped SoC-e Ethernet switch IP cores implemented
+> +	  in FPGAs. These devices integrate an Ethernet
+> +	  switch, an MDIO controller, and an MDIO bus selector.
+> +	  This is selected if Ethernet switch functionality is configured.
+> +
+>  config MFD_SPACEMIT_P1
+>  	tristate "SpacemiT P1 PMIC"
+>  	depends on ARCH_SPACEMIT || COMPILE_TEST
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index f8101d2a9ce9..9f4d2ccc3a24 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -302,6 +302,8 @@ obj-$(CONFIG_MFD_QNAP_MCU)	+= qnap-mcu.o
+>  obj-$(CONFIG_MFD_RSMU_I2C)	+= rsmu_i2c.o rsmu_core.o
+>  obj-$(CONFIG_MFD_RSMU_SPI)	+= rsmu_spi.o rsmu_core.o
+>  
+> +obj-$(CONFIG_MFD_SOCE_SWIP)	+= soce-swip-core.o
+> +
+>  obj-$(CONFIG_MFD_UPBOARD_FPGA)	+= upboard-fpga.o
+>  
+>  obj-$(CONFIG_MFD_LOONGSON_SE)	+= loongson-se.o
+> diff --git a/drivers/mfd/soce-swip-core.c b/drivers/mfd/soce-swip-core.c
+> new file mode 100644
+> index 000000000000..2f7d966eeab2
+> --- /dev/null
+> +++ b/drivers/mfd/soce-swip-core.c
+> @@ -0,0 +1,76 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/of_platform.h>
+> +#include <linux/platform_device.h>
+> +
+> +#define SWIP_CORE_VERSION_OFFSET		0x0000
+> +#define SWIP_CORE_VERSION_VERSION_MASK		GENMASK(31, 24)
+> +#define SWIP_CORE_VERSION_SUBVERSION_MASK	GENMASK(23, 16)
+> +#define SWIP_CORE_VERSION_REVISION_MASK		GENMASK(15, 0)
+> +#define SWIP_MIN_CORE_VERSION			0x24
+> +#define SWIP_MIN_CORE_SUBVERSION		0x01
+> +
+> +static int swip_check_version(struct device *dev, void __iomem *base)
+> +{
+> +	u8 subversion;
+> +	u16 revision;
+> +	u8 version;
+> +	u32 regval;
+> +
+> +	regval = readl(base + SWIP_CORE_VERSION_OFFSET);
+> +	version = FIELD_GET(SWIP_CORE_VERSION_VERSION_MASK, regval);
+> +	subversion = FIELD_GET(SWIP_CORE_VERSION_SUBVERSION_MASK, regval);
+> +	revision = FIELD_GET(SWIP_CORE_VERSION_REVISION_MASK, regval);
+> +	if (version < SWIP_MIN_CORE_VERSION ||
+> +	    (version == SWIP_MIN_CORE_VERSION &&
+> +	     subversion < SWIP_MIN_CORE_SUBVERSION))
+> +		return dev_err_probe(dev, -ENODEV,
+> +				     "unsupported core version %02x.%02x.%04x\n",
+> +				     version, subversion, revision);
+> +
+> +	dev_info(dev, "SoC-e IP core version %02x.%02x.%04x detected\n",
+> +		 version, subversion, revision);
 
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/=
-drivers/regulator/max8907-regulator.c?id=3D8c7542439d56f734fb6598b141c14e69=
-b705e2fc
+Please remove this noise.  Only log errors and warnings.
 
-> > >               config.init_data =3D idata;
-> > >               config.driver_data =3D pmic;
-> > >               config.regmap =3D max8907->regmap_gen;
-> > > diff --git a/include/linux/mfd/max8907.h b/include/linux/mfd/max8907.=
-h
-> > > index 4be3c2370e2a4..e222250f0cc1e 100644
-> > > --- a/include/linux/mfd/max8907.h
-> > > +++ b/include/linux/mfd/max8907.h
-> > > @@ -227,11 +227,6 @@ enum {
-> > >       MAX8907_IRQ_RTC_ALARM0,
-> > >  };
-> > >
-> > > -struct max8907_platform_data {
-> > > -     struct regulator_init_data *init_data[MAX8907_NUM_REGULATORS];
-> > > -     bool pm_off;
-> > > -};
-> > > -
-> > >  struct regmap_irq_chips_data;
-> > >
-> > >  struct max8907 {
-> > > --
-> > > 2.53.0
-> > >
-> >
-> > --
-> > Lee Jones
+> +
+> +	return 0;
+> +}
+> +
+> +static int swip_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct resource *res;
+> +	void __iomem *base;
+> +	int ret;
+> +
+> +	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+> +	if (!res || resource_size(res) < sizeof(u32))
+> +		return -EINVAL;
+> +	base = devm_ioremap(dev, res->start, sizeof(u32));
+
+This driver doesn't actually do anything.
+
+Have you investigated 'simple-mfd'?
+
+Doesn't of_default_bus_match_table already do what you need?
+
+Alternatively, since the DSA switch is the primary function of this IP
+block the switch node can simply be the top-level device and either call
+devm_of_platform_populate() itself, or have the MDIO and mux sub-blocks
+sit alongside it under a 'simple-mfd' parent.
+
+> +	if (!base)
+> +		return -ENOMEM;
+> +	ret = swip_check_version(dev, base);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return devm_of_platform_populate(dev);
+> +}
+> +
+> +static const struct of_device_id swip_of_match[] = {
+> +	{ .compatible = "soce,swip" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, swip_of_match);
+> +
+> +static struct platform_driver swip_driver = {
+> +	.probe = swip_probe,
+> +	.driver = {
+> +		.name = "soce-swip",
+> +		.of_match_table = swip_of_match,
+> +	},
+> +};
+> +module_platform_driver(swip_driver);
+> +
+> +MODULE_DESCRIPTION("SoC-e multifunction switch IP device driver");
+> +MODULE_LICENSE("GPL");
+> 
+> -- 
+> 2.39.5
+> 
+
+-- 
+Lee Jones
