@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225416;
-	b=bT07L/OJftLRh294zqnyIj/RmOD6pXVQb4JSbvntETlo3nFQT790gcn6IO11G1VXAC64
-	 sdJzxnlziLDRRhqV7KOLx7lYfSOz6UxkqKZj3VtpDRXPZUKZ+iTmDGB1iPdDDp+I6V09S
-	 D5S+ah0yit056+jU0YuP49dgk5EBXtuZqaQHDESOdPcrr0uiw+gG62lsZ3pNIA9S9r4GF
-	 3LdANvhTuw0lfJhdFmSUqHGts+sT2mfA3FdRiZDtSx3UffT6We6bpOmPa3sMpgg7fJCLA
-	 O/I0ggHXVydzw5qTz7LBvJO7ypsmk71wHphQbsxn0uGOizW0E5jM60hMjxqQb8Czz9g==
+	t=1796227013;
+	b=E5PfXytdBy0knOC/7gn/cuChenopb94DwGHHj5mJwY3pFmv6XCe5RDRgV76e/dK5cYoa
+	 KqIIruV+Nm5Gvjz4tSHwQTnLbwNgTtgdbbJ8tZC178j7AAWXagGlQj7reGc6mvzMhyW3q
+	 VCKw/kFeDDh3DyIaylhtAIcA1lDgj7nhuVvzAWaBIicGEVFzpH4zfUp/svGmDWi15UC6L
+	 8U/w8CVliMQaI+7YSJeHT7//qn/MeesPQwTkjBFCrvhZY+Sp2sEFor/ECNlNFVqY4UyCO
+	 QG6lBK3L2TW6iDTQW470iaw4R4QqQIvyloKedgw0GqZXJ3G36m8RoDmPxH5tcek+BAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225416;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=eXCNXruv2afbYXJuWtXnWzjbA76kWP2svc8mwzgD/pU=;
-	b=iJIZpJkIt/BQ4xJ5M8zBiDkyf3zKx+owmiIeUldY2dG9Ncv000AchLuxP97IwL3pjJZU
-	 BxGDG9uTMpfP9Rkgw3lPcJaxxmpO8on/5Zb+nIJ4thAGtSiuniKPkdbXVA+e7KDkcaDnU
-	 6EvJV+92gYLmULEiFGv7V2ARzmaNIWYiwP++0JfnvA6o9cHN35q+3pJ6PqwxzdpbCZRuo
-	 yg27Kd73VygF6luHuL/pOLuq36G7lcgGy+/DMyJ/gOmY9qOvzFkTOZrYL9y/n0Kz4JH10
-	 gLYPeq0RIus3kQPzda4OZ7miPI+4+7p/6H9+gIF2/Ro/e8DW1c1nWHUqBuQjpRAtgtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227013;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=nSbbI5B9aEz65SgGdRL/mzm7eeCMLWGb8wDENKRJF8M=;
+	b=WbFXUVxfbI+k4PI0tMMK2wamzvl4F2kUV7rqQD00jL2HujDUMS9h+NdVR+cTL3Mot+vV
+	 M7/dBVAG9ODG68JjOqwZWE+eqlPbNoGazdDMmVI//DxUD7wQT2T3kP64TpjTBzrdWMoSg
+	 /O1TABvrZPGS1EblSTroKmemzAlCRPatW+Kdp/wfWYGNCULsYG1Oqb7Df2viCZvvhlaTo
+	 Gl8ju+P2pudDhCXX8iWROqdsOStESC5QonThZKNCD/h0Ulq0LmRpbfZj1ptwe/Oa7jsqx
+	 07adUNL2PEDVj11IsgjLaPJoEqQ5eGVEBbAzsPjb/mO9HLuTvDeIdM6aUV68dOeJQeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FlotrXzP;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k4HDb6Px;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F40A606A32A
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 15:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F40A606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AC3606A31A
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 15:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AC3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FlotrXzP
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9713D1A1785;
-	Wed,  2 Dec 2026 15:30:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 635886075F;
-	Wed,  2 Dec 2026 15:30:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3497011EA1B92;
-	Wed, 02 Dec 2026 16:30:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796225412; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=eXCNXruv2afbYXJuWtXnWzjbA76kWP2svc8mwzgD/pU=;
-	b=FlotrXzP8mtzhUsBb3dIjuIPHJmUqOR3hy2euLMTK05yLt4Mu5kljgp/Iw4hVlzRsC2z5y
-	Th7Mt6BBVDSW1C3Xqy8pElA2ywMDsIJqLgzXeUEHGJyanyqhci0sOtURmUZjBOuZ4Spbr1
-	DJhT9cBN6pQfSYyujRVL08Zdow7FGgRJgnLJ9qbNHNo+nT6sUt5Awm3yyxi/91GvJROlYZ
-	V01BedKTNN7HeAk9WtrpZV/0NSA93jO32cVjmp8GPPiVeKIvC5vacT6PmpOfxxdSr0cx4t
-	+nKYk8rhLlJRivr71WMVERWaoBsayWI7txS5NRB+S9bMCeKafKgSXLDZMzIYWw==
-Message-ID: <1aca5233-ac0a-476b-8b4b-960919dd86a8@bootlin.com>
-Date: Wed, 2 Dec 2026 16:30:08 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k4HDb6Px
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=nS
+	bbI5B9aEz65SgGdRL/mzm7eeCMLWGb8wDENKRJF8M=; b=k4HDb6Px2lnU0r7ORr
+	NlIcRNg80l0CouXcShf3x+BX0LQKlpgO4YK4C+fhLHM+TCW+DNWlhf5R4MAfjPb5
+	DA3vs0r23FIxq9LB7bzv7rWyFa7c3qfjfgFiEjUj6eodGBKuV7LlwVPRWzNRljtG
+	A0rODh3sfIx4RNjm+gd04OwjY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDXH1CmPxBrcIK0Mg--.47582S2;
+	Wed, 02 Dec 2026 23:56:25 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: lee@kernel.org,
+	sundar.iyer@stericsson.com,
+	linusw@kernel.org,
+	dtor@mail.ru,
+	sameo@linux.intel.com,
+	jg1.han@samsung.com
+Cc: mfd@lists.linux.dev,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH v2] mfd: tc3589x: Fix resource leaks on probe failure and unbind
+Date: Wed,  2 Dec 2026 23:55:48 +0800
+Message-Id: <20261202155548.241950-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,62 +64,147 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
- support
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Lee Jones <lee@kernel.org>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
- Markus Haberlander <markus.haberlander@rosenberger.com>
-References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
- <axApzd_cVguO1VWn@zenone.zhora.eu>
- <a153e246-df84-43bf-b079-b9b28df77636@bootlin.com>
- <axA1iEruty8uQSYr@zenone.zhora.eu>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <axA1iEruty8uQSYr@zenone.zhora.eu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXH1CmPxBrcIK0Mg--.47582S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxurykAFy5GFyUtFy3uFyfWFg_yoWrtFyDpF
+	47GF15AFW7Xr1ag3W8Aw4jvFyrCr1xt34SyF43Kw1xCrn0yr4rta48XFy2yFyUZayxGF4U
+	Jr45tFW8Grs0vFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UxR6cUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7grYeGsQP6qr5wAA3m
 
-On 12/2/26 4:15 PM, Andi Shyti wrote:
-> On Wed, Dec 02, 2026 at 03:29:42PM +0100, Thomas Richard wrote:
->> On 12/2/26 3:25 PM, Andi Shyti wrote:
->>> Hi Thomas,
->>>
->>>> Lee Jones (1):
->>>>       i2c: cgbc: Propagate hardware errors when polling read status
->>>>
->>>> Markus Haberlander (1):
->>>>       i2c: cgbc: Fetch the status of a write transfer
->>>>
->>>> Thomas Richard (congatec GmbH) (9):
->>>>       mfd: cgbc: Fix use of negative error code as valid session handle
->>>>       i2c: cgbc: Use real I2C bus names
->>>>       mfd: cgbc: Add I2C platform data
->>>>       i2c: cgbc: Use plateform data to get bus ID and adapter name
->>>>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
->>>>       i2c: cgbc: Add support for fixed frequency buses
->>>>       mfd: cgbc: Add virtual I2C bus support
->>>>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
->>>>       i2c: cgbc: Register known I2C devices on the bus
->>>
->>> How are we going to merge this series?
->>>
->>> While we agree, can I take patch 2 and 11 through fixes? They
->>> look to me independent from the rest.
->> 11 is independent. But patch 5 depends on 2.
->> The read_poll_timeout which is modified in patch 2 is also modified in
->> patch 5.
-> 
-> If I take patch 2 now it would be merged in -rc6, so that you, or
-> whoever will take the patch, will just need to rebase on top of
-> mainline.
-I'm fine with both solutions (you pick 2 and 11, or Lee applies the
-whole series). It's up to you Lee.
+tc3589x_irq_init() creates an IRQ domain that is never removed on
+subsequent probe failures or driver unbind. The parent IRQ is also
+left registered if child device registration fails or the driver is
+unbound. IRQ mappings created for the MFD children must be disposed
+of before removing the domain.
 
-Best Regards,
-Thomas
+Register a cleanup action with devm_add_action_or_reset() immediately
+after creating the IRQ domain. Use devm_request_threaded_irq() for
+the parent IRQ and devm_mfd_add_devices() for the child devices.
+
+This ensures that devres unregisters the child devices and frees the
+parent IRQ before disposing of the IRQ mappings and removing the
+domain.
+
+Fixes: 09c730a488c3 ("input/tc3589x: add tc3589x keypad support")
+Fixes: 15e27b108824 ("mfd: Provide the tc3589x with its own IRQ domain")
+Fixes: 1383e00f79a7 ("mfd: tc3589x: Use devm_*() functions")
+Link: https://lore.kernel.org/all/tencent_B020C4282210FCEB4C140D22B8A5E7C4C307@qq.com/
+Link: https://lore.kernel.org/all/20260921104730.354304-1-lgs201920130244@gmail.com/
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+Changes in v2:
+ - Use devm_add_action_or_reset() to clean up the IRQ mappings
+   and domain. Thanks, Linus!
+ - Use devm_request_threaded_irq() for the parent IRQ.
+ - Use devm_mfd_add_devices() for the child devices.
+ - Remove the unnecessary remove callback.
+ - Change the commit message and Fixes tags.
+---
+ drivers/mfd/tc3589x.c | 47 ++++++++++++++++++++++++-------------------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/mfd/tc3589x.c b/drivers/mfd/tc3589x.c
+index ca506c157bde..05a3036dae78 100644
+--- a/drivers/mfd/tc3589x.c
++++ b/drivers/mfd/tc3589x.c
+@@ -232,6 +232,20 @@ static const struct irq_domain_ops tc3589x_irq_ops = {
+ 	.xlate  = irq_domain_xlate_onecell,
+ };
+ 
++static void tc3589x_irq_exit(void *data)
++{
++	struct irq_domain *domain = data;
++	unsigned int i, virq;
++
++	for (i = 0; i < TC3589x_NR_INTERNAL_IRQS; i++) {
++		virq = irq_find_mapping(domain, i);
++		if (virq)
++			irq_dispose_mapping(virq);
++	}
++
++	irq_domain_remove(domain);
++}
++
+ static int tc3589x_irq_init(struct tc3589x *tc3589x, struct device_node *np)
+ {
+ 	tc3589x->domain = irq_domain_create_simple(of_fwnode_handle(np),
+@@ -243,7 +257,8 @@ static int tc3589x_irq_init(struct tc3589x *tc3589x, struct device_node *np)
+ 		return -ENOSYS;
+ 	}
+ 
+-	return 0;
++	return devm_add_action_or_reset(tc3589x->dev, tc3589x_irq_exit,
++				       tc3589x->domain);
+ }
+ 
+ static int tc3589x_chip_init(struct tc3589x *tc3589x)
+@@ -287,9 +302,9 @@ static int tc3589x_device_init(struct tc3589x *tc3589x)
+ 	unsigned int blocks = tc3589x->pdata->block;
+ 
+ 	if (blocks & TC3589x_BLOCK_GPIO) {
+-		ret = mfd_add_devices(tc3589x->dev, -1, tc3589x_dev_gpio,
+-				      ARRAY_SIZE(tc3589x_dev_gpio), NULL,
+-				      0, tc3589x->domain);
++		ret = devm_mfd_add_devices(tc3589x->dev, -1, tc3589x_dev_gpio,
++					   ARRAY_SIZE(tc3589x_dev_gpio), NULL,
++					   0, tc3589x->domain);
+ 		if (ret) {
+ 			dev_err(tc3589x->dev, "failed to add gpio child\n");
+ 			return ret;
+@@ -298,9 +313,9 @@ static int tc3589x_device_init(struct tc3589x *tc3589x)
+ 	}
+ 
+ 	if (blocks & TC3589x_BLOCK_KEYPAD) {
+-		ret = mfd_add_devices(tc3589x->dev, -1, tc3589x_dev_keypad,
+-				      ARRAY_SIZE(tc3589x_dev_keypad), NULL,
+-				      0, tc3589x->domain);
++		ret = devm_mfd_add_devices(tc3589x->dev, -1, tc3589x_dev_keypad,
++					   ARRAY_SIZE(tc3589x_dev_keypad), NULL,
++					   0, tc3589x->domain);
+ 		if (ret) {
+ 			dev_err(tc3589x->dev, "failed to keypad child\n");
+ 			return ret;
+@@ -409,13 +424,11 @@ static int tc3589x_probe(struct i2c_client *i2c)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = request_threaded_irq(tc3589x->i2c->irq, NULL, tc3589x_irq,
+-				   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+-				   "tc3589x", tc3589x);
+-	if (ret) {
+-		dev_err(tc3589x->dev, "failed to request IRQ: %d\n", ret);
++	ret = devm_request_threaded_irq(tc3589x->dev, i2c->irq, NULL, tc3589x_irq,
++					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
++					"tc3589x", tc3589x);
++	if (ret)
+ 		return ret;
+-	}
+ 
+ 	ret = tc3589x_device_init(tc3589x);
+ 	if (ret) {
+@@ -426,13 +439,6 @@ static int tc3589x_probe(struct i2c_client *i2c)
+ 	return 0;
+ }
+ 
+-static void tc3589x_remove(struct i2c_client *client)
+-{
+-	struct tc3589x *tc3589x = i2c_get_clientdata(client);
+-
+-	mfd_remove_devices(tc3589x->dev);
+-}
+-
+ static int tc3589x_suspend(struct device *dev)
+ {
+ 	struct tc3589x *tc3589x = dev_get_drvdata(dev);
+@@ -483,7 +489,6 @@ static struct i2c_driver tc3589x_driver = {
+ 		.of_match_table = tc3589x_match,
+ 	},
+ 	.probe		= tc3589x_probe,
+-	.remove		= tc3589x_remove,
+ 	.id_table	= tc3589x_id,
+ };
+ 
+-- 
+2.25.1
+
