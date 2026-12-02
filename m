@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242472;
-	b=T2CtvllPcqFTpk/xiGA06YZrXk/OwhKPB81kwqOVyR+qGz4zFvOI4YS0KRozARJWj9fT
-	 gsWKRlzf4VtZPGSwqczDE7r/F1U2gN10fO2LdGwr0z2NHlVl9pX9TXsKUJDtoq0AWkNQA
-	 Svc58CPrIiPZ+BWf6SZWjFSCWytxeGyzRaYFiqoqulGkZjgwYa8rD6LGdoYkZmAJ2Sutn
-	 p819rXpFCRDXUIdMHQKX4RsVwpBQUynteIE2sZYrq8FFHWLns7sn5YbGtt0evSv57rA2O
-	 Av+fYfkuT72rYs4q1Kd0uPhvmda8k6MP6JPX4azDDFT7wzOBAedFGTpO0pvGhGUijDQ==
+	t=1796245273;
+	b=AJd00urpU2DASXq+2MmR20rGzzjdmfCm8aovy+qaPm+sFbtX1c+eYzBNlHhgAEC9nBon
+	 CK6/fgNuv02rvfXTCn8vXJwowHIvnQaiRIGdQnH9wBph8Lqp3xYOnaAa1KUED4lrVjMDB
+	 lMnGC+SOCkHRuOdgMJDiHwFfcrDvxbeDhJ+e99ab5bDXIOJfRSD3TLWZgfIEhqq4O1A3I
+	 NejPTlqUicDocqs6j6CGnT78lw4aybemcVsj/OaVCfw2GTL1URrLe1lDRbPoyLhafIRXQ
+	 86B9Uc4+YC+hb9sAYPDrERTvcpO/uP3l0YWEu9IJMwOLD2IGbmAJW6XeW3844bO3+dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242472;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
-	b=BCyfh1Vxo6hJ4dCWCqXmJ1yq2ag6Ihr+9Eh2JoWVrrM+RAgP2Qk8bpjTS9tUZVDC2ibl
-	 T52T15w2fgnhHqbKD5Wy4tfliBffsM94n7elIdcFwsUFfy7LnjbEfatO2CsB9jR/8upUO
-	 C3Hqo1uOwyiWfuFnJa6A6ynlKg+rP6mERXV0sKrc51KrEkyQ8mPAO0+7zE/7TVQYoIE1U
-	 sI1mBlHS+SN9XyDljhOont6Gvw+24nDpFV/XH1k9xtARbMzx/N/E/evcja1lCKxbH998+
-	 +hCDwWW7KATAaPkbJ+PxD8BlIe8Dv8bpHVDLSnijdXGXi4qb/Z11xiMJgIlZxnZPZSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245273;
+	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=5jPvRSmnwSRtpPi2qGfqKiYo40ae/JGJoIxSzpEC6a4=;
+	b=2l9w+4OcF7J31PqO5RVZe1LeB/63VKvKJ7/f9CTA/gQikBKaNi040Su3/UlO5cgC5abz
+	 9k/NvbfdXi1d/XeVXfe5kxLAV06qaWx96Nyhx6HDf5gjOu5UFF8Pnbqqt9AD+cZ8MaNMe
+	 BQTmf8eZBCmQPBAh3avV8X1Mq9VXSuA6NPrU1sBfhFHHim/iB+u7CGCTsQeqGZjId0U1e
+	 pSrZBiQkZJ3q7PmMVxI/zWiDk741o+UXwFe5DzTcEdvq0hleGRccRpgyWUEcszJKX7V9U
+	 9FFjd7QAOWcBM+HvzaUsD1NzyWxdaDOoE7aGuqI31jLcku47S+RHUe7IuM72Sb6/BTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=korsgaard.com;
+	spf=pass smtp.mailfrom=korsgaard.com;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=GJfbWbBU;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810E4606A322;
-	Wed,  2 Dec 2026 20:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD53606A322
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 21:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD53606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A472F1F00893;
-	Wed,  2 Dec 2026 20:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242472;
-	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GsDBQOAcTruqaONz+MvfKKW7DFvtVbJUALbsgn3txaFl3IbqTsA7+vwLAoVhPOn+P
-	 lRDibmOMoBDaXRQGBNde1uFwenEtr0MiVR1Z2MLCfLHv//1LMN5J2X6nrMVIa5C3Kw
-	 Gmgk9l5VoCt7G2p36SCSQv3C8QsnpV6e8kjse19JSNZU5+xTc00EQE4lN3NLBsvjHC
-	 wksQhV5MYRD0kzStWNrfOWqabIBu+JVjfk0xZbEr72IdjvcBQA6V1dGHQOIpB8Kq4G
-	 ISg0W0p3yAHGWpcrQ6ZGsPUNn1cGNWrHusGpxqX9+asg0xSOwSRB+7aFbDMFLbVmRu
-	 MF/xiBfnR5fwA==
-Date: Wed, 2 Dec 2026 20:14:27 +0000
-From: Lee Jones <lee@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
- poweroff handler
-Message-ID: <20261202201427.GG98551@kernel.org>
-References: <20261123150224.199601-1-clamor95@gmail.com>
- <20261123150224.199601-5-clamor95@gmail.com>
- <sashiko-outbox-229503@kernel.org>
- <20261202164246.GN43081@kernel.org>
- <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=GJfbWbBU
+DKIM-Signature: a=rsa-sha256; b=GJfbWbBUxSm7jfwYJHuZHkR4bOct0G2WD9sXLTzV/2YhXfFRmLVPdokHSmOGCR2ral7GwG00RZ7JhCIEr0f8HLF5gkfxc744m/1+8TUalcnA3Cddf7ldRK0/kjbKMt6inUXzCgK9r6JIiQ1SDSntFXJYpu/DsDPrTHPUVKTi/xKa4p6ZTA+oEUY38hdqW5/tVk7gEC7Cy9p/ekjuA1GAymC3pkKyhQ8shp65EDsa14+bUcowswwEQV6sEsN7NDyFnmhm6vPV44Cyh+ghZjwUKNDgj3wEzkZD4JvucOM954afpr40wRD7RyfYNBpLJ2xS9l0XeBUunwpK+t+DYKIS9w==; s=purelymail3; d=purelymail.com; v=1; bh=k7Z9+HbdA6rft2Nn7WwNxW6Y0VFlJhymDrGCCGj32WY=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: mfd@lists.linux.dev
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -678305924;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Wed, 02 Dec 2026 21:00:41 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+	(envelope-from <peter@korsgaard.com>)
+	id 1xYrRQ-00000005WJU-0Xs8;
+	Wed, 02 Dec 2026 22:00:40 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>,  Lee
+ Jones <lee@kernel.org>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+  Werner Gartner <Werner.Gartner@congatec.com>,  mfd@lists.linux.dev,
+  linux-kernel@vger.kernel.org,  linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v8 05/11] i2c: cgbc: Use plateform data to get bus ID
+ and adapter name
+In-Reply-To: <axAkO0pVqJYOlm5x@zenone.zhora.eu> (Andi Shyti's message of "Wed,
+	2 Dec 2026 14:59:40 +0100")
+References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
+	<20261130-cgbc-i2c-storage-devices-support-v8-5-83734a668a98@bootlin.com>
+	<axAkO0pVqJYOlm5x@zenone.zhora.eu>
+Date: Wed, 02 Dec 2026 22:00:40 +0100
+Message-ID: <87ld67v1mv.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,90 +69,19 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
+Content-Type: text/plain
 
-On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
+>>>>> "Andi" == Andi Shyti <andi.shyti@kernel.org> writes:
 
-> ср, 2 груд. 2026 р. о 18:42 Lee Jones <lee@kernel.org> пише:
-> >
-> > On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
-> >
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue to consider:
-> > > - [Medium] mfd: max8907: max8907_i2c_probe() drops
-> > >   maxim,system-power-controller check
-> > > --
-> > >
-> > > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
-> > > Author: Svyatoslav Ryhel <clamor95@gmail.com>
-> > >
-> > > mfd: max8907: Convert to use device managed poweroff handler
-> > >
-> > > This commit replaces devm_register_sys_off_handler() with
-> > > devm_register_power_off_handler() and switches the DT check from
-> > > maxim,system-power-controller to of_device_is_system_power_controller().
-> > >
-> > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > > > index f1cabb666d8ed..5d17971a8e9ab 100644
-> > > > --- a/drivers/mfd/max8907.c
-> > > > +++ b/drivers/mfd/max8907.c
-> > > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > >     struct device *dev = &i2c->dev;
-> > > >     struct max8907 *max8907;
-> > > >     int ret;
-> > > > -   bool pm_off = of_property_read_bool(dev->of_node,
-> > > > -                                   "maxim,system-power-controller");
-> > > >
-> > > >     max8907 = devm_kzalloc_obj(dev, struct max8907);
-> > > >     if (!max8907)
-> > > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > >     if (ret)
-> > > >             return dev_err_probe(dev, ret, "Failed to add MFD devices\n");
-> > > >
-> > > > -   if (pm_off) {
-> > > > -           ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF,
-> > > > -                                               SYS_OFF_PRIO_DEFAULT,
-> > > > -                                               max8907_power_off, max8907);
-> > > > +   if (of_device_is_system_power_controller(dev->of_node)) {
-> > > > +           ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
-> > > >             if (ret)
-> > > > -                   return dev_err_probe(dev, ret, "failed to register sys-off handler\n");
-> > > > +                   return dev_err_probe(dev, ret, "failed to register power-off handler\n");
-> > > >     }
-> > > >
-> > > >     return 0;
-> > >
-> > > [Severity: Medium]
-> > > Should max8907_i2c_probe() continue checking the legacy
-> > > maxim,system-power-controller property as a fallback alongside
-> > > of_device_is_system_power_controller()?
-> > >
-> > > of_device_is_system_power_controller() only checks the standard
-> > > system-power-controller property.  In commit "regulator: dt-bindings:
-> > > maxim,max8907: Convert to DT schema" earlier in this series,
-> > > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keeps
-> > > maxim,system-power-controller as a deprecated property rather than
-> > > removing it, and commit "mfd: max8907: Remove platform_data based probing"
-> > > notes that external DTBs may exist.  On a board booting with an existing
-> > > DTB that uses maxim,system-power-controller, max8907_i2c_probe() will now
-> > > skip registering the power-off handler, leaving the system unable to power
-> > > off via the PMIC.
-> >
-> > Do I assume that your silence means that you do not agree?
-> >
-> > I usually like submitters to at least acknowledge the warning.
-> >
-> 
-> Literally in the commit message:
-> 
-> "There are no in-kernel users of maxim,system-power-controller property and
-> all new users will use generic system-power-controller so check for the
-> legacy property can be removed."
+ > Hi Thomas,
+ > On Mon, Nov 30, 2026 at 03:28:13PM +0100, Thomas Richard (congatec GmbH) wrote:
+ >> Obtain the bus ID (from the BC point of view) and adapter name from
+ >> platform data. This allows the specific definitions to be removed, leaving
+ >> only a generic adapter definition.
+ >> 
+ >> Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 
-Interesting that Sashiko didn't pick that up.
+NIT: s/plateform/platform/ in the title.
 
 -- 
-Lee Jones
+Bye, Peter Korsgaard
