@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220348;
-	b=Qo4Q21VicGPOcX48BNRERgJyjveTsIDmEZkSf+74BeJQA4CKqOk6eWRBQO+9dqnlq44d
-	 IX9FF3rP5M7kI6daIkt+o5PKUFkxnuVJAdi8gcW3ES575uZyxCuguoF+w7eseFkobt7F3
-	 S8W7B5TUxK4CpFKteL46sU6IGEDYCJovz87RGYEOHCybWTzLeUZnYFUA1kiSuFalzfN8q
-	 nx+Xfedwj+US+i9ZYa/Gw/UK/kC44HniXltI4zuoohTAB7lOU3sNkaIGwyrNipwgEl2Da
-	 He0G/JmCRNbdI8xkLqabTUt56r2qc7TidQG6n9XTQwHO8z1oAKqDDKjgpVWTgCQSfnw==
+	t=1796220845;
+	b=ImWjD9xRR/ehB2KMxgM7lLnvhRp+mJgdjiN0f1fDCS1ePAeMpsKxEorUKxvtYDGXmbqo
+	 3r7+x+YE3k5ZXvptjJ4x6HMzSTfUVIYCnEDTam1Uerjn0Ar+qBPMojKfRUFKiBN8yEqhY
+	 LdPIzIHAdVTQiZMjlMRrbsLQAq+TowQeVSAjgcAIrRehor00SJE+FADW7xORJIXpuKVqM
+	 F3uixuvpA5QP8LKVFcaAv/Ir3NBsQzhkMh3E2KWEpCjy7sXLvW9hh+OqPCa14fqjPqJBL
+	 wv/jX9DHbsE0BNa6/rSBvCOdYfGFnq8gzQJKXMyGgUIJwROZ+R0eAYIvROZBjON69Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220348;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c1FwyAP77lf7tZCGXAKMBGTdVNIL3xSUJLGF9bX3vaM=;
-	b=iIgni6OMNLw/IqYGoWygKxUjzSTie/D2AjopEqxtHnvm4EE9/RJtqEsJiIhtS2lKM3PD
-	 76u00TnhSKBiy/yyn4AEGUSGzWHkALiDDi6l1Oqlar2UrQPRxacgsrt9k4cm4tLxfdnF1
-	 9W7+ZNJvN1qZNFcAt/5qMIMvQM7GQqx6JK22yBN6M0TFv7QqcpUaOk1z8ZZkO9keUX1KY
-	 f5QsBCHwYKGBYPGs+n6PiROmYn1Iu9bTE1Jy68SXaXSwFxCsVtA2r6Dq9I9vF43c7Du0V
-	 z+0Y9nbFaU91o0YbSaB/nO177BArEl1XImRItPqf0256j+Ik2bg7v6f73LaULTcj2ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220845;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=LOmA2GRSHDndYmgluNcofRww5Iyvk1d9Xs0K4gK7h9E=;
+	b=UhaA7mtgq77jEG4ylPbpFoV4j8c0p37sCt4Km44yYuh0xwlxdfy5sW2NnaCv5ie1CNW/
+	 dh/VHVIRk2j63Xe11TwA0WfFRN+U2dQ4uwS2tqMZmrYqTwpolhCaO/E+ynY4cekRIdG3a
+	 QvtNmiNs4cATASpmuFq+NqGF7HDe4WITaYZwxZMAXqjUeMACBE40N7jKqo+7uqNThlM+P
+	 VfHonQ36Kwtg7Dw5BfhfTiZ4Il/w93FdG4aeaG9hb2LI/guDQfnrBmwebWqbcCSQAkFAS
+	 fujscv64f4L+mneDgPkiU5xv6Rvp50tHuC/O89psdLHP0v+kP7/gQ5eAnkljLod60gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4hx2gOn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URvlpN0+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3DE606A323;
-	Wed,  2 Dec 2026 14:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EFC606A32E;
+	Wed,  2 Dec 2026 14:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4hx2gOn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D514D1F000C1;
-	Wed,  2 Dec 2026 14:05:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URvlpN0+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07681F0089A;
+	Wed,  2 Dec 2026 14:14:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220347;
-	bh=c1FwyAP77lf7tZCGXAKMBGTdVNIL3xSUJLGF9bX3vaM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S4hx2gOnJ105ihpo+HMI+Q4I4TsHj69J0mjN3nj0MfYAnu9jD1Ic0Tv79QvZOTofA
-	 IVkuWGy7S4quYzymfhuJzh5btmTzCP2j3AgIclghOeONC4tMv4GaBLtPCK3ZHt+/uS
-	 BRgff8/heev7Nfp8jHmVt1UMf4agXfJUYu6t0bpXb+6Dlmx2nb0KyOZ9t/Zun9dY5/
-	 lPPb+sY3syuYstQwrvFgZPJLMaPUtaLCwGUCK9DjR6EjMTICtAyRHuLe4bOjCM1K4q
-	 9RGSLsfmPnxBuEwIA5pEB5kH1YDDvpTwQ+WRf3od7U/tes8qw9quF0OlLcN/gaGREz
-	 YlYgRpT5JAQSQ==
-Date: Wed, 2 Dec 2026 15:05:44 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Cc: Lee Jones <lee@kernel.org>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH v8 07/11] i2c: cgbc: Add support for fixed frequency buses
-Message-ID: <axAlqHZ-9coHvtQv@zenone.zhora.eu>
-References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
- <20261130-cgbc-i2c-storage-devices-support-v8-7-83734a668a98@bootlin.com>
+	s=k20260515; t=1796220845;
+	bh=LOmA2GRSHDndYmgluNcofRww5Iyvk1d9Xs0K4gK7h9E=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=URvlpN0+6sopbIXGU8VwAYng4fuPUiizvYQTDgGSWKsNy3Haut6h8HzHIPqRxR76H
+	 AFqHe7kKH6rsti+fa/qKc8tgA2DeCeGS3XCGFIi0ZKsgW03K3hy/seMbhwFFUDDb9G
+	 FlHOZwrlCHw/Ymh8EixiPDwyCeDpUaBKxXLFYEJI/gRsyqi+iiBVEYPZQaaY1MKjFb
+	 MDU7iQPJG9Gtb75JS4ZS1x4iFr8lgtJ5n8Sma+LEZnR70JeSaqwe0HXjZpQv7yRshM
+	 cdb1Fa++vBeqkn6dYW8xf+Nqft6CNJiCzgkTd9J8PZALcgdmpUMByvECM2IlFfG0DK
+	 pGnxgCP5Oo5ZA==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ linux-omap@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261124135836.2275740-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261124135836.2275740-1-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: (subset) [PATCH v2] mfd: palmas: Fix potential IRQ action
+ leaks on removal
+Message-Id: <179622084103.65094.11926084451278397450.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:14:01 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,25 +62,26 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-7-83734a668a98@bootlin.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-Hi Thomas,
-
-On Mon, Nov 30, 2026 at 03:28:15PM +0100, Thomas Richard (congatec GmbH) wrote:
-> Some I2C buses run at a fixed frequency. Add a fixed_freq flag to struct
-> cgbc_i2c_platform_data to identify them. But the frequency is still needed
-> to compute read_maxtime_us, so split cgbc_i2c_set_frequency() into two
-> functions:
-> - cgbc_i2c_set_frequency(): sets the bus frequency (skipped for
->   fixed-frequency buses).
-> - cgbc_i2c_get_frequency(): reads the bus frequency and computes
->   read_maxtime_us.
+On Tue, 24 Nov 2026 21:58:36 +0800, Guangshuo Li wrote:
+> The remove callback deletes the IRQ chip before managed OF children
+> are removed. Their later free_irq() calls cannot find the disposed IRQ
+> descriptors, potentially leaking interrupt actions.
 > 
-> Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+> Use managed registration for the IRQ chip and auxiliary I2C clients so
+> the children are removed first. Manage the power-off handler cleanup
+> as well and drop the remove callback and explicit error unwinding.
+> 
+> [...]
 
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+Applied, thanks!
 
-Thanks,
-Andi
+[1/1] mfd: palmas: Fix potential IRQ action leaks on removal
+      https://git.kernel.org/lee/mfd/c/3fbd092f9da4
+
+--
+Lee Jones [李琼斯]
+
