@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211060;
-	b=T1yzX1twtYhBvsTqwAxgwhogj7ngTNrr2DGcrjfWl5DSIPRmZcsi0xc8hErbCQTPWELV
-	 1Yg+/8ao0zVEPhqAbhOUBH7kTI8TyD7PexY+DPvYSzEtFmP6Q06PYAgQqM34yAFsw4NqQ
-	 NTPK2gB+nICHBZtw+TP7SWKbAYLKoP7XwGMYVYV/CnbKI0XCQZ3VfcPO3m2upopHWm57I
-	 8wN4NXUuX1KanUIZeNWsKIOwIbbqMOt70Qn7VSEbFGx+gRcqlEMq5DCp3rBmqzJs05qBT
-	 nMolr2DWqFoaA8vj2+5goPSISCMxncPhX1xDmBHucZRmL5+YjcqFXeW2lRpfIZHPQgQ==
+	t=1796211624;
+	b=wLSyWIYuVpjdB0wrXfXFHWaNciOsx/FThPVslrZdkBV6MaqYeuk/iwthC05u+tS5mYB6
+	 23e5uWYy3uDeealFirNMZg9fr7RcbZiBtcOfot3Yd2Bj5/FFPF3w2Gx3zCaJygxUbcHqn
+	 E1MsxPtLpA5c54DiC12lo6aYMcBxl+HYfkwRhXaU1wQPNK5IgeZoq4dcbJxFwbQA9o6rP
+	 IETQuaACQaBM6vgLNLBMjUQHd6T5fYoyz5ILW5rn+ZD5FtcFwfGATGB9qOQqoEs8ns+P/
+	 xrCN54cEZ3yvE+RZHmfdVhM0lBPUXNw1WmbObfm2EZcM8Mv0vNp9olHKUvJcRtISLrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211060;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Oe7IJock2CNGeaNpjuti+BHwWSVaY7B9vvzLH2kXYAQ=;
-	b=aS5Dug4sVA3Ty8fqVGGdYSibEOF1BI9fZT2S2wMmiIzP+JKeYp0aQzCa/3YsfK/BE2Sw
-	 vsvja/Ekx0+JtBPvZBuNI0PtOBdugHwrOK3bb1kM0c47LcADNFm2pVeEEURxJjmqrjAK5
-	 c9b63YZ7p+4RBW1gu+rF4D/rATRVWmNGRgqTlcXejDklfUg5EicYfnSVzb2gvv50xLLgr
-	 Tz30v1iEEKddSIZbhOQPW8OvJ/npYqyeySz0NEj/hM8zi0Enm7ofOl0NOQ7N1TbQf4DWb
-	 +kkJ34e38Z4vz1CSl1XRLQP+nSVebFpTK0IuXVJnDbnEJSklJzoN6RenFDLrRosxLJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211624;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=3uVDD02vdhqSMp6LjOF+ZCRhv7LWEoaBEfsMv8L9beQ=;
+	b=fqD1KeDdSbhsKhV1HI9au2QCnTxEqvf2GCNRsMk2zelcGw93wdwongOQPjiRSZY3gArM
+	 M0OeGIS9N5LUvA1Zg7Mnkxq9dEICYB4U2KeLebPGBVLPIQeiq+P+I4cUUxgtDwne8GyIq
+	 30nPSEUxzGlUFBfsy6LucLlnPR5DBBKPOlbUob43vvPHeDofVUps0Ds2XMR7FgsaaXCmn
+	 rYadqlHTGLxm/B0c0XyWCnBmzCWoV7Mrt47Xp8xWSuoBjMeM/coPtxNrL0RjC6KMf9Shh
+	 YIwPVo3FXijGUA6SzENGpz/+HSjKtqcW3E83bugoQsqQcv+kE+NyB2BflBWCTTrbjHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=dREJtIKC;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/QtzHEd";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9937D606A31A
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 11:30:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9937D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD85606A32D
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 11:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=dREJtIKC
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56d4c059b;
-	Wed, 2 Dec 2026 19:30:55 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: aaro.koskinen@iki.fi,
-	andreas@kemnade.info,
-	khilman@baylibre.com,
-	rogerq@kernel.org,
-	tony@atomide.com,
-	lee@kernel.org
-Cc: gg@slimlogic.co.uk,
-	sameo@linux.intel.com,
-	grygorii.strashko@ti.com,
-	linux-omap@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH] mfd: twl6030: Fix potential stale IRQ data on removal
-Date: Wed,  2 Dec 2026 19:30:55 +0800
-Message-ID: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/QtzHEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898501F00919;
+	Wed,  2 Dec 2026 11:40:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211623;
+	bh=3uVDD02vdhqSMp6LjOF+ZCRhv7LWEoaBEfsMv8L9beQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=F/QtzHEdcDzuSQx+J0IeoQ7SrhzHP/n+q9lSZ9inIKU4rqxffP09tqFEgUhVmw002
+	 PDoKdAJuDXYHgqNX7YtGaOuWSArwko7lsym8S+E9vsQuBkph4tIq1epCBmhlhVhYHB
+	 yFQXh+VJ9ptdFaQaJPlZznDT3g7WWjWXzPiZ4m4C2kt2u+GxRfpm2P2GwqNhTUa4+V
+	 OJ3BtN9NPZI/2xWJB84yNOiNdJcHRHLm36bjemLxycfpDcJvsRUfKEZ97ZUln5Kaqb
+	 xjC2TOHHBRFtyJFnz6SRIGaFllNbhvgLer+BKauLr6GIrv04GQozjVjPo2dGCh2Jbb
+	 g9qQDKUxssbvw==
+Message-ID: <sashiko-outbox-245619@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mfd: twl6030: Fix potential stale IRQ data on removal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
+References: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 11:40:21 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,63 +58,69 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa236859cfc03a1kunm353a386a57fc5c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0xDVkMYQ0sfQkpLThpOS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=dREJtIKCA3Z8DK6mpLyr7wZToNn9JLEspHuJx+DFUAhqyR2MkmuwFuttwYs5vEyJpX8E1SqgBYWZSZ4OUCKG6q5X5vA7JQkrnhNuIo1hxmxy9k/S2PvivDXJzwYuit/fnglNe54YHdvwhL2oAxt6gwXMHRwIzyc2tsSElJjEulY=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=Oe7IJock2CNGeaNpjuti+BHwWSVaY7B9vvzLH2kXYAQ=;
-	h=date:mime-version:subject:message-id:from;
 
-The TWL6030 IRQ domain remains registered after its managed data is
-freed. The parent IRQ is also freed with a different dev_id from the one
-used at registration, leaving its handler installed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mfd: twl6030: dangling twl6030_irq pointer on
+  twl6030_init_irq() error
+--
 
-Free the parent handler with the matching dev_id, dispose of the child
-IRQ mappings, and remove the domain after the children have been removed.
+commit 0d54badd08eaf7b8fa7c297b5af3cca90b1459d8
+Author: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-This issue was found by our static analysis tool under development.
+mfd: twl6030: Fix potential stale IRQ data on removal
 
-Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/mfd/twl6030-irq.c | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+This commit frees the parent IRQ with the matching dev_id, disposes of
+child IRQ mappings, removes the IRQ domain, and clears the global
+twl6030_irq pointer in twl6030_exit_irq().
 
-diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
-index 502b1542186b..ffe1b5d750e9 100644
---- a/drivers/mfd/twl6030-irq.c
-+++ b/drivers/mfd/twl6030-irq.c
-@@ -364,18 +364,15 @@ int twl6030_init_irq(struct device *dev, int irq_num)
- 
- void twl6030_exit_irq(void)
- {
-+	unsigned int i;
-+
- 	if (twl6030_irq && twl6030_irq->twl_irq) {
- 		unregister_pm_notifier(&twl6030_irq->pm_nb);
--		free_irq(twl6030_irq->twl_irq, NULL);
--		/*
--		 * TODO: IRQ domain and allocated nested IRQ descriptors
--		 * should be freed somehow here. Now It can't be done, because
--		 * child devices will not be deleted during removing of
--		 * TWL Core driver and they will still contain allocated
--		 * virt IRQs in their Resources tables.
--		 * The same prevents us from using devm_request_threaded_irq()
--		 * in this module.
--		 */
-+		free_irq(twl6030_irq->twl_irq, twl6030_irq);
-+		for (i = 0; i < TWL6030_NR_IRQS; i++)
-+			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
-+		irq_domain_remove(twl6030_irq->irq_domain);
-+		twl6030_irq = NULL;
- 	}
- }
- 
+> diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
+> index 502b1542186be..ffe1b5d750e91 100644
+> --- a/drivers/mfd/twl6030-irq.c
+> +++ b/drivers/mfd/twl6030-irq.c
+> @@ -364,18 +364,15 @@ int twl6030_init_irq(struct device *dev, int irq_nu=
+m)
+> =20
+>  void twl6030_exit_irq(void)
+>  {
+> +	unsigned int i;
+> +
+>  	if (twl6030_irq && twl6030_irq->twl_irq) {
+>  		unregister_pm_notifier(&twl6030_irq->pm_nb);
+> -		free_irq(twl6030_irq->twl_irq, NULL);
+> -		/*
+> -		 * TODO: IRQ domain and allocated nested IRQ descriptors
+> -		 * should be freed somehow here. Now It can't be done, because
+> -		 * child devices will not be deleted during removing of
+> -		 * TWL Core driver and they will still contain allocated
+> -		 * virt IRQs in their Resources tables.
+> -		 * The same prevents us from using devm_request_threaded_irq()
+> -		 * in this module.
+> -		 */
+> +		free_irq(twl6030_irq->twl_irq, twl6030_irq);
+> +		for (i =3D 0; i < TWL6030_NR_IRQS; i++)
+> +			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
+> +		irq_domain_remove(twl6030_irq->irq_domain);
+> +		twl6030_irq =3D NULL;
+>  	}
+>  }
 
-base-commit: c787bea172f881c6589d61671840bafee8738488
+[Severity: Medium]
+Does clearing twl6030_irq only when twl6030_irq->twl_irq is set leave
+twl6030_irq dangling after a twl6030_init_irq() error?
+
+twl6030_init_irq() assigns twl6030_irq with devm_kzalloc_obj(), but does
+not set twl6030_irq->twl_irq until request_threaded_irq() succeeds or clear
+twl6030_irq on its error paths.  When twl6030_init_irq() fails, twl_probe()
+calls twl_remove() -> twl6030_exit_irq(), which skips twl6030_irq =3D NULL
+because twl_irq is 0.  Once devres frees the buffer on probe failure, a
+later probe failure before twl6030_init_irq() reallocates twl6030_irq will
+call twl6030_exit_irq() and dereference the freed twl6030_irq pointer.
+
+Resetting twl6030_irq =3D NULL unconditionally at the end of
+twl6030_exit_irq() (or on the error paths of twl6030_init_irq()) would
+avoid the use-after-free.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-561e10a4ba=
+-mfd-twl6030@mail.sdu.edu.cn?part=3D1
