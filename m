@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232669;
-	b=0f5DGlNoHrAp1hDbdfIliOZv9caVC3b4SCRU2Y64LTFeRb1L/wqzjfRG+jbsGCyYabMM
-	 BNPs8OyJHqFzN8ddaaKQsLbAMX6mZIpDcZqNQH9mWYDQd/kQhdcwbwjyExXES81eukyfn
-	 RCzGyzZrIk4nd/wInlADYnXjqfP169r3mGkIxVvJ6y5mHASa15YgcA8sL4qWM72nZTydY
-	 x3idh4AyP7aTuIdjHY3lFJGAusZAo0YOR6vaq6/9IcRS0w1LBUVqUI3yjUUV1shdB4wpJ
-	 WKIAuP5ByrtZwqXIFsFgNamsEWYeq9nBRPTndm9afT7WOP/hvh0uYKLDu9U81YUD8CQ==
+	t=1796232832;
+	b=YcUz5uzaUhUYfUT623gwVrVSv7vazNrnI//K/2OAq0S6A/zQNzmt4sJ/pKh5qmV8qK6Y
+	 lybaa7KUOzi94ZoXxxiC8hxNLX+69FIYUUobaRb0d+23qX9Vrk5xoJz1T9dLrgyGAEpcQ
+	 SObjyP0UP4bkiDVc+Wr6ls9Ro29UJ7wTfNBrYHA5tHDL8Im/7SM2klYbkEpc0+Uq7Z8Eg
+	 39FVNKHKvCZzRhDxTitw11F6UacR1Jnxla2yHPKct1hVb2oAi738sGpLXmJvFqys7QKGy
+	 UqaJt9z3la7y0Kf8+uGDdQpjDXij2R3LMDtSLOtmgfg+ovwDArdFNQFxRFH96ohl//A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232669;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=WTSmgimmYhdLljHnkrGQg2PMrm+ibGoecXAJclFXoLg=;
-	b=TXesqlQ2TtWCjXCOTXtNQ8NhKjan39QoccU2uZN0CwI5Pt2+InAGJOBSYUAJqN8DS2St
-	 li8dW0J10xp1KXIDU3n3QcV3FD5T38Wb/P5PNAvqVnt2ayh0srMxFv1nCXawFUKCnQ8hE
-	 +MKunJaSunFn380dmCGQwlWnfcPDXrr9qwg+rTdoR74Pi12ptO8UQyumbOij1pYqzHEXt
-	 DA1BlUhQehPRLUPCKY6spn916JDR2P07k7KfjiC+LMly4skbokpieDwQT6JdL+OjhwwoS
-	 83a8vms5vcncCl7wwc/Xa8Rgq3JztSnbo4pacrBJtVFqunfSweGvpjCyaxE6eUIvw9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232832;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ymPbpXmUNjPnXp1klaHDPv21CBV9EZ+Ti8MVeKObDtI=;
+	b=fH9lyG3wImBvdrOZOJ1caPg9cErIUTE4GOrTorq6beDFePbPaFA/DCeeNoWJIame4ZC2
+	 ej76UP86xoLKB19iH8mZO4bbWWI9OHXtKdl3aSEOvzvfVQN46ZTGN9YT0Oh6qV+lAQbdO
+	 S6meXajNtHECeh2yOp3gzE9Hnnn+ivOqwkYU0pCeXFqP6jmj5ts4zAGVIqwNd9kVfIGZ2
+	 nFUgKc6tbBpDt28rS2GtsHFTbfG4bOQl6cHpuMyGAyEAKlnxao76/58Co4xRYdAwX5b7i
+	 sWPJM9/e2LlQAztHGw4Xkn/tXQ+oEVrCxaS4JIpVTmsrHtzfkZ7XC3qWykFD3BvBBMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrispinetinega.com;
-	spf=pass smtp.mailfrom=chrispinetinega.com;
-	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=eGTrabmc;
-	arc=none smtp.remote-ip=104.207.68.24
-Received: from out-93wp-a24.jellyfish.systems (out-93wp-a24.jellyfish.systems [104.207.68.24])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfxJJsFt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54B5606A31A
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 17:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B54B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1834606A6AB
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 17:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=eGTrabmc
-Received: from mail.privateemail.com (unknown [62.8.90.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.privateemail.com (Postfix) with ESMTPSA id 4jflCL0K7Nz8sWN;
-	Wed, 02 Dec 2026 17:30:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
-	s=default; t=1796232646;
-	bh=WTSmgimmYhdLljHnkrGQg2PMrm+ibGoecXAJclFXoLg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=eGTrabmcQdkSfMcZ5/J8MyCVgoEW6OjcW3LFUf1Xlz6HCveZJZY54VdeI/98icexX
-	 cKIPifklZUcrLYLcdFUlCElj+Fyuhl4t8Ewpfcvs+ogSjGpcjXd64YIfMFIay9gVNQ
-	 yeRdhG1UQd4kAlGKX3mwO+LGe1CPH2WD0L3SUJvE6qdPj+5XZtg5OWRqXqDXgfApef
-	 4Pfffeuj2t2kHqGfQJMS5lmTBGyv6srjjbVciFp97VNAvsmsbeezMfdUE/4FkFTVv/
-	 qoW//zrPvsWrxz78pWAid0aNBeCT+jXPwJTXLL0zBtbK8G5ANQ9x0akFADTd6MCqFi
-	 +F4v6X79eLIEA==
-From: Chrispine Tinega <dev@chrispinetinega.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Jerome Neanne <jerome.neanne@baylibre.com>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Chrispine Tinega <dev@chrispinetinega.com>
-Subject: [PATCH v3 3/3] mfd: tps65219: Keep running past the warm threshold when asked
-Date: Wed,  2 Dec 2026 20:29:35 +0300
-Message-ID: <20261202172935.1641341-4-dev@chrispinetinega.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfxJJsFt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037AA1F00919;
+	Wed,  2 Dec 2026 17:33:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232832;
+	bh=ymPbpXmUNjPnXp1klaHDPv21CBV9EZ+Ti8MVeKObDtI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CfxJJsFtE3P2EBZvrYU6cwS9Q3+8PjQT2nQdas/It2dRLZnjlG0Zfhl1OcfEJg4in
+	 BIMXXrQNCpYW+vuuGLqajhJgTcCcSN94tbF0GpLAwlK+wlx0ltQPan9J0ZGKej3Jch
+	 6ErSr0GVlZNwoF3fQYnWtaWomJfXqxBHcHKMMHha070+f94LASKdQEeuVid+4KdiTh
+	 zAlaHaHeKMHnYyIjuz5sBtES05UwruYqKuOLr7NKOEB1WRk2H0sjqutuOkfeR+BxpH
+	 Hg6YWwuSRKLssBs0XUar+jv0JQxVOwNUWHH3Ib9cMXDp0YQ686wVqrnKrtFLTJV9U6
+	 r+14iBLBEaM7w==
+Message-ID: <sashiko-outbox-246333@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 0/3] mfd: tps65219: Let a board run past the warm
+ threshold
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chrispine Tinega" <dev@chrispinetinega.com>
+Cc: mfd@lists.linux.dev, lee@kernel.org
 In-Reply-To: <20261202172935.1641341-1-dev@chrispinetinega.com>
 References: <20261202172935.1641341-1-dev@chrispinetinega.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 17:33:51 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -82,72 +59,9 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: dev@chrispinetinega.com
 
-When the devicetree sets ti,no-warm-shutdown on a TPS65219, set the
-four SENSOR_x_WARM_MASK bits in MASK_CONFIG at probe. The PMIC then
-reports a warm die instead of powering the board down, and powers off
-only at its hot threshold.
+Sashiko has reviewed this 3-patch series and found no issues.
 
-The masks are loaded from the PMIC's NVM at every power-up, so they are
-set on every probe.
-
-Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
----
-Changes in v3:
-- Use dev_err_probe() on the regmap_set_bits() failure path. (Lee)
-
-Changes in v2:
-- None.
-
- drivers/mfd/tps65219.c       | 14 ++++++++++++++
- include/linux/mfd/tps65219.h |  6 +++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
-index 3af0020324b3..5897561bac36 100644
---- a/drivers/mfd/tps65219.c
-+++ b/drivers/mfd/tps65219.c
-@@ -507,6 +507,20 @@ static int tps65219_probe(struct i2c_client *client)
- 		}
- 	}
- 
-+	/*
-+	 * The warm masks are loaded from NVM at every power-up, so they are set
-+	 * again on every probe. With a sensor unmasked, the PMIC powers down at
-+	 * the warm threshold; with all masked, only at the hot threshold.
-+	 */
-+	if (chip_id == TPS65219 &&
-+	    of_property_read_bool(tps->dev->of_node, "ti,no-warm-shutdown")) {
-+		ret = regmap_set_bits(tps->regmap, TPS65219_REG_MASK_CONFIG,
-+				      TPS65219_REG_MASK_SENSOR_WARM_MASK);
-+		if (ret)
-+			return dev_err_probe(tps->dev, ret,
-+					     "Failed to mask warm shutdown\n");
-+	}
-+
- 	ret = devm_regmap_add_irq_chip(tps->dev, tps->regmap, client->irq,
- 				       IRQF_ONESHOT, 0, pmic->irq_chip,
- 				       &tps->irq_data);
-diff --git a/include/linux/mfd/tps65219.h b/include/linux/mfd/tps65219.h
-index 5a6be84e2c44..688173044510 100644
---- a/include/linux/mfd/tps65219.h
-+++ b/include/linux/mfd/tps65219.h
-@@ -196,7 +196,11 @@ enum pmic_id {
- #define TPS65219_REG_MASK_UV_BUCK3_UV_MASK		BIT(6)
- #define TPS65219_REG_MASK_UV_RETRY_MASK			BIT(7)
- /* MASK Config */
--// SENSOR_N_WARM_MASK already defined in Thermal
-+#define TPS65219_REG_MASK_SENSOR_3_WARM_MASK		BIT(0)
-+#define TPS65219_REG_MASK_SENSOR_2_WARM_MASK		BIT(1)
-+#define TPS65219_REG_MASK_SENSOR_1_WARM_MASK		BIT(2)
-+#define TPS65219_REG_MASK_SENSOR_0_WARM_MASK		BIT(3)
-+#define TPS65219_REG_MASK_SENSOR_WARM_MASK		GENMASK(3, 0)
- #define TPS65219_REG_MASK_INT_FOR_RV_MASK		BIT(4)
- #define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(6, 5)
- #define TPS65219_REG_MASK_INT_FOR_PB_MASK		BIT(7)
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202172935.1641=
+341-1-dev@chrispinetinega.com
