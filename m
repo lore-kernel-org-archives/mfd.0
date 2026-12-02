@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221793;
-	b=NFrXqNcGRC9s6kGxj5cHlCfACxmvHmwgk41lDzCy09EABokv48csHQtLWMmc9hR74t4q
-	 o+1EGl+M9NFgW/aSEOQEBJmocIQnKY1w75N1kHzn9zXMVanV79owXZHjeeu8SMbTngfcU
-	 QYg6CMsHOeJNpDpVV1FEfHUIi+YXs1dvi/EHPhlIM3OpxYkwuQhyJlejg51qiaSeIlMr/
-	 PnDdbVUuMEOiOYcO0j7q9O8QCF7J/vNG9mjwwxCB1wVFK7BT4iGGweazxLJfJRIvVQHhj
-	 SYVJus7tYx6X2qUyNN1maGKfZa8cA0H5gYnWxumJ2RWXOddhvwSUQwceykUUado6wGg==
+	t=1796223382;
+	b=zUIWMK+eWrCCt4Uhrd/+Zvt6kxVXWBfvpoCUbpLbdf3C0ow21RkyDqFD3JvmzkweCenb
+	 O6N7GAGtVMf+dUvqxF+pjN6UyrhPC9lZARD6MY9XgP9JMYi6I6YVn/vXlOedZugM4wFnq
+	 ZCNmUz58Bbdds5djLkgTa0BDmDYEYYjzVCifjwX1GvOm2yx5+z/QpZ3O2+bH9YDBsuYz/
+	 7bvndLXosMYa3Rpt67awZEbcHFhuBHIwWH8rsxuxHmpbSG0yOd1R1p+T8MCtcd6ahvh/9
+	 pagtmfWVL90Aht5qq3GC6tJwQHHbbxxcuBXETGUTqquSkU7By7co0QRe8ZbC1gBUDsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221793;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=sNQO1+slvCFse9yzNLOtYIUweMKSecPnw0eQwWeddvo=;
-	b=cj/bgcHyymUzNXgJyh7D+aqnnu/7nHEmdIUw9dDJQZhceGA3UB9XruWXvx3LgE7Ow2W5
-	 rBjy3n+dUQL1ooqrZ7KQMSU2cIfM9vIuDRPwbrInl4KJSPsaqovyeTaKdDWGa12/pAsKT
-	 qJ3sZmldd/P2paqJxHrlWCdLhoU42SwVvHcSzy498NS05e8y2LAo0YPfurxyPq+mWBuBK
-	 +PLROKguREqLPZX0xY59amWouwrzBipwmAkzqF4AhoVe9v3zlktMSukr8lwQhr2//Dz5L
-	 oc8pqPhr1cNuR50qcG1FiGibgk/+mozsZuLug+eAu0Du+cclc3hqWMVNzUi30HcvaVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223382;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=vtbexYGe+aDvlDhZBqx0tterUxns9XTGj2rpI9dBUo8=;
+	b=virBK8vdX78HOfKC3bIpJVXiMfgOPY6vciuQluLi5xLNYOIZA2b2/r+k8Ed//hleDYUk
+	 VyQpnZNDXPHF4hT8/73pAwBSeQnZAjCj06E0R+YVTUFBK15V5eFSzpXf67z2ozo6A45Ub
+	 DPsLft9bt29e3RRsdCIZew3lqP/u3qwLcyZCATdauwmg5grMriXkiaCqKIMkz/KN6rM1E
+	 ogBWxtVZGqQrLMBHAbtEDvIrMERymjqoJdlimmIIT9QwG4WfUYfS7Daa+MDKFrowcS2zw
+	 Pqz3g7Y6RSVj7lZAcrv4UmcbtaPiqGikC66YzId4ouqFKEHUsa/oYDADWvnM6/2lulg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OpdrsVDT;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfaGvVJF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D407606A32C
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 14:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D407606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E9A606A322;
+	Wed,  2 Dec 2026 14:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OpdrsVDT
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id CBD621A18E3;
-	Wed,  2 Dec 2026 14:29:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 972226075F;
-	Wed,  2 Dec 2026 14:29:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8E53811EA1B6B;
-	Wed, 02 Dec 2026 15:29:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796221784; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=sNQO1+slvCFse9yzNLOtYIUweMKSecPnw0eQwWeddvo=;
-	b=OpdrsVDT38imABFyQ3aPpFsNhpo0C9MHuc+iduseeoSQMQ8cutjU9fUQhDSvYsewOpjFIc
-	U7HSRszCzELurbpX4+0iuCjXgy1GUUnZyrrq0Cqs2JjYtuECxLBMBVbQO1GD6NZcU8vzmd
-	fhEL2mIiYOeC4HCLgnBMzrPEyJu6CKU3RnIwneoSpfJnpE/yCtji9zemHx4kDIeYJcUgQa
-	pMDx60k/W9IK+4cmmHbv4Bv8ymF+QQxKQ7L69g+XUYGBxmNg19H3prNQQn1ZEotxCDzoKB
-	4p22m4+c475xIMfLDuJUK2AnQjaDNgzGXLrnimdbCfOmR6JFWXbL4Bret35BHw==
-Message-ID: <a153e246-df84-43bf-b079-b9b28df77636@bootlin.com>
-Date: Wed, 2 Dec 2026 15:29:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfaGvVJF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031361F0092C;
+	Wed,  2 Dec 2026 14:56:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796223381;
+	bh=vtbexYGe+aDvlDhZBqx0tterUxns9XTGj2rpI9dBUo8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=NfaGvVJF1b7LEaBqTxfr+Xkxt4obChnE83hxZMkLnAdb3UdIHkaJClNxEtvDTI/IE
+	 bUCIl945jhTQiICknWvYWEu5ZMs47kzrq/oGOysOl/ZwcGl1dSMSxwxYgdlhTuchfo
+	 r3amNRZ0wx/X3XC+Ym+B4zq4KDOn+dwh04M1wmEcjd+6gA9svw5XFk05eSyQbjAr3M
+	 Jo3CAUAx2jS3dd7BHNvsnEdj4MDBZTit5OX0S84neEiX5oIL6xisuY7/Ln9nW6DgCX
+	 dP+srQGjRGpOUoeiKRJ8mvDmgn390E7GPb9o59yOk0KTosPYzcMuanfAEBBTxzXZXH
+	 334xyYn/Ou3pg==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Nhat Tran <nhat.tranminhk2@gmail.com>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>, 
+ Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, 
+ mfd@lists.linux.dev, linux-renesas-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261126062307.53943-1-nhat.tranminhk2@gmail.com>
+References: <20261126062307.53943-1-nhat.tranminhk2@gmail.com>
+Subject: Re: (subset) [PATCH] mfd: rz-mtu3: Fix MTU5 timer start register
+ offset
+Message-Id: <179622337813.72698.15681853847342484659.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:56:18 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,52 +61,25 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
- support
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Lee Jones <lee@kernel.org>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
- Markus Haberlander <markus.haberlander@rosenberger.com>
-References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
- <axApzd_cVguO1VWn@zenone.zhora.eu>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <axApzd_cVguO1VWn@zenone.zhora.eu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On 12/2/26 3:25 PM, Andi Shyti wrote:
-> Hi Thomas,
+On Thu, 26 Nov 2026 13:23:07 +0700, Nhat Tran wrote:
+> rz_mtu3_get_tstr_offset() returns RZ_MTU3_TSTR for MTU5, which is the
+> index of TSTR in rz_mtu3_8bit_ch_reg_offs[], not a register offset.
+> rz_mtu3_start_stop_ch() and rz_mtu3_is_enabled() pass the result to the
+> shared register helpers, which add it to the MMIO base directly. For
+> MTU5 they therefore access offset 0x002, which is TMDR1 of MTU3, instead
+> of TSTR at offset 0xab4.
 > 
->> Lee Jones (1):
->>       i2c: cgbc: Propagate hardware errors when polling read status
->>
->> Markus Haberlander (1):
->>       i2c: cgbc: Fetch the status of a write transfer
->>
->> Thomas Richard (congatec GmbH) (9):
->>       mfd: cgbc: Fix use of negative error code as valid session handle
->>       i2c: cgbc: Use real I2C bus names
->>       mfd: cgbc: Add I2C platform data
->>       i2c: cgbc: Use plateform data to get bus ID and adapter name
->>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
->>       i2c: cgbc: Add support for fixed frequency buses
->>       mfd: cgbc: Add virtual I2C bus support
->>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
->>       i2c: cgbc: Register known I2C devices on the bus
-> 
-> How are we going to merge this series?
-> 
-> While we agree, can I take patch 2 and 11 through fixes? They
-> look to me independent from the rest.
-11 is independent. But patch 5 depends on 2.
-The read_poll_timeout which is modified in patch 2 is also modified in
-patch 5.
+> [...]
 
-Best Regards,
-Thomas
+Applied, thanks!
+
+[1/1] mfd: rz-mtu3: Fix MTU5 timer start register offset
+      https://git.kernel.org/lee/mfd/c/861667e0b2f9
+
+--
+Lee Jones [李琼斯]
+
