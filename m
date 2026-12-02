@@ -1,73 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796194240;
-	b=CXlFqhfBnUYl8eDSSQOQ/kdbUoeFGwVUNNi4j41yVxEMseA0tNqmfUig8SvBPin5jeJa
-	 45fSKS4Yzx0tI+Yd1WVWFqatthTIc+4RFiQdSHY4uH99OWzfCShsyNJune5JWp1oEQNdO
-	 wrg0GcXLUijhxMqDWaJ/AAViauiaYcCuR6c18Ivf8eo0JObTdKEMXgiNQcl4Few9ytnwC
-	 mXhS/VjyiHJSz5fbz0s60MxljJWgtSPHHyVnclLbf4DudEwsPFchHAWc21mZP3P5/2DeG
-	 W+LrK9WEIoevCBgcnmM761qq6j/We3d3/I3sxVAPJq5EO/Z+AbXLgsKKrUCILpfyzEw==
+	t=1796195747;
+	b=bApyF0qAVmlxLDdAqRRSWFDMiZyn6jSfxc3/hYwKD9McR+e/RQ12KndZU16aV+qZLsgs
+	 oOIaVVKeFjynQSJyvNzNRNVUve8J/s/qHZpHPsZJGgIV9hJAy0653SrXSPv4JxkOn4aZy
+	 S/euJi2EzKG28bLA8U9AZXhFbE+cHvIKQVvbmez6jQvyW8NdA4TMkttZqo12Um0M+ecGk
+	 PKIGtpsKtg6QkZ9nxaw3Cog31Aor85GTVZZkW2qe99pd95O0Jtmawm21nQDC5ldrWe3qb
+	 5Z/D7Jls1TZHfUE02oa9i4Hr1n7nQyjeBHu6a+4XULV8eNeGOhY4hGUR4P/aNbzaONw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194240;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uZlkUIMP0YEZEAD/BZBO1MJpZuT9Fk0NN93rf8pFTpo=;
-	b=yQIpcuNCLs+xRMbRj29l9PuO5Ss1Et+cK8J9xe+TJr0KhUrW/9fDXU44mHf4hBkwqYOn
-	 GNun60TZ8LMIPCPa1DY098/ZCHqfLH+vZxwGzNu5L8TiknN0HbT8Xf10f7rD8uWD3GCDR
-	 M5eUS4OCbAIOaCrnGGIsco3nt41hwZalTo3HM19VXhSKIMyvMKQykalpfRRdjN+LnMrk9
-	 kwvUUsuXN1cDMtD0q5bF8yxVc6GbDpZxim2DOqbjJ7Y0V9BwhwzB18Ffq5O/VRx/8C+6b
-	 recWkp9C1WxN9XWghZ4LTPJIpK72FupvVrcrY/siGlTIgP7F2amDEVek0Q0LdzrKZiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195747;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=mV7fSEphoPnN/zsOh8PK5rZcaDdeY4J4GpIgw0aiA5s=;
+	b=ZFWglXIMapy1GwkhKdKv0/8GuIZqcaKXAkaWpWvteHpj7EcqD8nvoV0VoSHFn3StgLve
+	 MY7vNJJauvJyAECxr/GbJtPRsGNCxWJVIHD89SQ2bl7cfh/09l/NmlFRY+ftDLNttu4fB
+	 rqK5oFnbmFWmN7pdluQMedAD3gl6Do9TYWY8KFY/wAXLSC0ZB0z139B62K8rAiUykX5uc
+	 rT0qFoGZYJgoLxUgw3wXvBBWEKJdfua+hRut1l2HsrO5z0+wzLEU8cYIJLrzp01hNI6Jy
+	 UFhdoiB5fm8r4jsQxUMzzkTsmhR27/FJAYEkZSpVOrcWkSY2jdy+g98STJOH73OS9sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QndhTOBo;
-	arc=none smtp.remote-ip=95.215.58.209
-Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D671A606A325
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 06:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D671A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=mail.zgclab.edu.cn;
+	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
+	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YDt6A8H5;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6C94606A322
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 07:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C94606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QndhTOBo
-X-Envelope-To: mfd@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=hjRCaCcoteQl7+PU6NsoDPDP5rF5jC/wGviAOOChbl0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796194236; v=1; x=1796799036;
- b=QndhTOBoaTWEhB+2gBPx+l9zfnXQwVy2HCAKyvwr2cDtHPaslMd1IR9TPkR4LuyTU0SL08N0
- K7sF9FAevUxDgeXjBHTeqWoS0kJ+gPJ1AUPdUhZHNwIEsjVpHKW85vULDg3jVnxXapqKdArwRRc
- kWDoI3c6IwiCn5YZRH5b33M0=
-X-Envelope-To: mfd@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 579a00c75dab3a81;
-	Wed, 02 Dec 2026 06:50:31 +0000
-X-Mizu-Trace-ID: 579a00c75dab3a81
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 14:50:18 +0800
-From: Peng Fan <peng.fan@linux.dev>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
-	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 1/2] i2c: add subsys_i2c_driver() macro
-Message-ID: <aw-_qlLgnGMK7mEK@fedora>
-References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
- <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
- <aw9PM_y9LYe8hcEI@shikoro>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YDt6A8H5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mV7fSEphoPnN/zsOh8PK5rZcaDdeY4J4GpIgw0aiA5s=; b=YDt6A8H5q2cjy
+	buuW9jvNk60wYcXeKjRErm8OcC/5DBX18TbKdB4s0YPKdnZXwIBmSp55QIheV1b8
+	Z/mNlLaVzwE8FofTSLFCgL+UfMPUdp2cDuIdtbL473m/WWJFwlR2jTRWo6YFIG9R
+	lydqU4neeXAEc4J9TBYYCNRty9O92w=
+Received: from stmpe_v3_final.eml (unknown [58.206.202.11])
+	by web1 (Coremail) with SMTP id yAQGZQDHPD2VxQ9rAdL+Ag--.33357S2;
+	Wed, 02 Dec 2026 15:15:33 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Lee Jones <lee@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, mfd@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] mfd: stmpe: Disable regulators on probe failure
+Date: Wed, 02 Dec 2026 15:15:28 +0800
+Message-ID: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -77,77 +55,153 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw9PM_y9LYe8hcEI@shikoro>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQDHPD2VxQ9rAdL+Ag--.33357S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxArW7AFy5Ww4DurWfJw4rGrg_yoWrZFWDpr
+	WDXF90kr18ZFWIkan8Ar4xX3ZagrW8t397CrykW3yfXw15ZF9rJryvkF1YvF1rXrykJa1a
+	yrZrAr1IkF12vFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
+	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY
+	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+	BIdaVFxhVjvjDU0xZFpf9x07b5-ewUUUUU=
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIGD2sLVtCTdAAEsM
 
-Hi Wolfram,
-On Tue, Dec 01, 2026 at 11:50:27PM +0100, Wolfram Sang wrote:
->On Tue, Dec 01, 2026 at 05:45:51PM +0800, Peng Fan wrote:
->> From: Peng Fan <peng.fan@nxp.com>
->> 
->> Add subsys_i2c_driver() and subsys_i2c_driver_probe() macros so that
->> I2C drivers registered at the subsys_initcall() level can avoid the
->> open-coded init/exit boilerplate.
->> 
->> subsys_i2c_driver() replaces subsys_initcall() plus module_exit() for
->> drivers that need an unregister path. subsys_i2c_driver_probe() replaces
->> subsys_initcall() for drivers without an exit callback.
->> 
->> Signed-off-by: Peng Fan <peng.fan@nxp.com>
->
->Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
->
->Applied to my for-andi branch, thanks!
+The VCC and VIO supplies are enabled in stmpe_probe() but were never
+disabled if probing failed later, leaking the enabled regulators.
 
-Thanks for applying.
+Register a devm action to disable each supply as soon as it has been
+successfully enabled, and drop the manual regulator_disable() calls
+from stmpe_remove() so the supplies are disabled exactly once via
+devres.
 
-Sashiko reported minor issue:
-https://sashiko.dev/#/message/sashiko-outbox-243018%40kernel.org
-
-I am thinking to use below simplied version, do you expect a V2 or the applied
-version is fine for you?
-
-Thanks
-Peng
-
-------------------------------------------------------
-Subject: [PATCH V2] i2c: add subsys_i2c_driver() macro
-
-Add subsys_i2c_driver() so that I2C drivers registered at the
-subsys_initcall() level can avoid the open-coded init/exit boilerplate.
-It replaces subsys_initcall() plus module_exit() and is a parallel of
-module_i2c_driver() with the init call promoted to subsys_initcall() when
-built in.
-
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
 ---
- include/linux/i2c.h | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Changes in v3:
+- Register a devm action per regulator as soon as it is enabled, using a
+  stmpe_disable_regulator() callback, instead of tracking the enabled
+  state in vcc_enabled/vio_enabled flags (suggested by Lee Jones).
 
-diff --git a/include/linux/i2c.h b/include/linux/i2c.h
-index 6a847fc88d25..c583fd1ab691 100644
---- a/include/linux/i2c.h
-+++ b/include/linux/i2c.h
-@@ -1020,6 +1020,19 @@ int i2c_handle_smbus_host_notify(struct i2c_adapter *adap, unsigned short addr);
- #define builtin_i2c_driver(__i2c_driver) \
- 	builtin_driver(__i2c_driver, i2c_add_driver)
- 
-+/**
-+ * subsys_i2c_driver() - Helper macro for registering an I2C driver
-+ * @__i2c_driver: i2c_driver struct
-+ *
-+ * Helper macro for I2C drivers which do not do anything special in their
-+ * init/exit and need to be registered earlier, at subsys_initcall() level,
-+ * when built in. This eliminates a lot of boilerplate. Each driver may only
-+ * use this macro once, and calling it replaces subsys_initcall() and
-+ * module_exit().
-+ */
-+#define subsys_i2c_driver(__i2c_driver) \
-+	subsys_driver(__i2c_driver, i2c_add_driver, i2c_del_driver)
+Changes in v2:
+- Track whether each supply was enabled in dedicated flags rather than
+  consulting regulator_is_enabled(), which reports hardware state.
+- Drop the manual regulator_disable() calls from stmpe_remove() so the
+  supplies are disabled exactly once.
+
+ drivers/mfd/stmpe.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/mfd/stmpe.c b/drivers/mfd/stmpe.c
+index fd51ba74275c..e28419263ef5 100644
+--- a/drivers/mfd/stmpe.c
++++ b/drivers/mfd/stmpe.c
+@@ -1362,6 +1362,11 @@ static void stmpe_of_probe(struct stmpe_platform_data *pdata,
+ 	}
+ }
+
++static void stmpe_disable_regulator(void *regulator)
++{
++	regulator_disable(regulator);
++}
 +
- /* must call put_device() when done with returned i2c_client device */
- struct i2c_client *i2c_find_device_by_fwnode(struct fwnode_handle *fwnode);
- 
--- 
-2.56.0
+ /* Called from client specific probe routines */
+ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
+ {
+@@ -1408,14 +1413,28 @@ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
+ 	stmpe->vcc = devm_regulator_get_optional(ci->dev, "vcc");
+ 	if (!IS_ERR(stmpe->vcc)) {
+ 		ret = regulator_enable(stmpe->vcc);
+-		if (ret)
++		if (ret) {
+ 			dev_warn(ci->dev, "failed to enable VCC supply\n");
++		} else {
++			ret = devm_add_action_or_reset(ci->dev,
++						       stmpe_disable_regulator,
++						       stmpe->vcc);
++			if (ret)
++				return ret;
++		}
+ 	}
+ 	stmpe->vio = devm_regulator_get_optional(ci->dev, "vio");
+ 	if (!IS_ERR(stmpe->vio)) {
+ 		ret = regulator_enable(stmpe->vio);
+-		if (ret)
++		if (ret) {
+ 			dev_warn(ci->dev, "failed to enable VIO supply\n");
++		} else {
++			ret = devm_add_action_or_reset(ci->dev,
++						       stmpe_disable_regulator,
++						       stmpe->vio);
++			if (ret)
++				return ret;
++		}
+ 	}
+ 	dev_set_drvdata(stmpe->dev, stmpe);
+
+@@ -1489,11 +1508,6 @@ void stmpe_remove(struct stmpe *stmpe)
+ 	if (stmpe->domain)
+ 		irq_domain_remove(stmpe->domain);
+
+-	if (!IS_ERR(stmpe->vio) && regulator_is_enabled(stmpe->vio))
+-		regulator_disable(stmpe->vio);
+-	if (!IS_ERR(stmpe->vcc) && regulator_is_enabled(stmpe->vcc))
+-		regulator_disable(stmpe->vcc);
+-
+ 	__stmpe_disable(stmpe, STMPE_BLOCK_ADC);
+
+ 	mfd_remove_devices(stmpe->dev);
+
+---
+
+PoC reproduction (7.4.0-rc2, arm64 QEMU virt, unmodified kernel):
+
+Device tree injection, spliced into the QEMU virt machine DT:
+
+    reg_vcc: regulator-0 { compatible = "regulator-fixed";
+        regulator-name = "stmpe-vcc"; regulator-min-microvolt = <3300000>;
+        regulator-max-microvolt = <3300000>; };
+
+    reg_vio: regulator-1 { compatible = "regulator-fixed";
+        regulator-name = "stmpe-vio"; regulator-min-microvolt = <1800000>;
+        regulator-max-microvolt = <1800000>; };
+
+    i2c@0 { compatible = "i2c-gpio";
+        sda-gpios = <&gpio0 0 0>; scl-gpios = <&gpio0 1 0>;
+        i2c-gpio,delay-us = <2>; #address-cells = <1>; #size-cells = <0>;
+        stmpe811@41 { compatible = "st,stmpe811"; reg = <0x41>;
+            vcc-supply = <&reg_vcc>; vio-supply = <&reg_vio>; }; };
+
+The stmpe811 node has no interrupts property, so the probe enables both
+rails and then returns -ENODEV on the no-irq check.
+
+Trigger:
+
+    modprobe i2c-gpio
+    modprobe stmpe-i2c
+
+Result:
+
+    stmpe-i2c 0-0041: stmpe811 configured in no-irq mode by platform data
+    stmpe-i2c 0-0041: stmpe811 does not support no-irq mode!
+    WARNING: drivers/regulator/core.c:2678 at _regulator_put
+    WARNING: drivers/regulator/core.c:2678 at _regulator_put
+
+Two warnings, one per leaked rail, and the regulator use counts go from
+1 to 2 after the failed probe.
+
+Note: the PoC was generated with AI assistance and the vulnerability was
+found by static analysis. The device tree is trusted input (a bad DT
+requires root or physical access), so this is not a security fix, but it
+prevents a potential resource leak or system failure on a failed probe or
+an old or malformed DT.
+
