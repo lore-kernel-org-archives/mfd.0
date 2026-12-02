@@ -1,84 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207209;
-	b=pqQ3BdKuu55m9UXgchBIGbHV6OeTywP8cxDoFbD9HHnjiEk6GQxBqizzKwIfcqcB7C0B
-	 2IqzChvQsTVaoJ+zVNG9h25bGOM4XrQDWTG5+gPEXhFMFQgNxqumR6EckK6cS6Z52+6ZZ
-	 lBKSJdOrWkSl4av669HLKMjL2eStvx4b18xC/I1JLAL+TfBG92u6/rktoYKYastrhLjoy
-	 MJ7Egnirr2+GFrkyMcWQVIyZpzBQFGsu2Y4/VXsDqmSW1HiDMfgbOkHnNxPYTa+4EoB9O
-	 J1ohqZXhIxSTamX3OJ84onMlv/xXi0coa0ZVtj2QsdJoVEzHsUNYwsPYJsPCyseYacg==
+	t=1796207255;
+	b=28zD/96wX/R6ekgn5vPIa5AOaaDcknlpWtjSNqlF+wkMlj8ogH0AmMbR0i2bqgdmTtT6
+	 oTRu9bX6N6L+3ykME24pXZ3Yxdeg5ALaqzcQI6gfnqDAVgeHnzWT6wvjYqy2P8vQVcuzr
+	 UV9bNx9zUsKlaF8mprd1cNvGmeRrLY8CnZOufFf9jZVRKHNMMfAAfg9RReMYRbZUYc17f
+	 MDVrW8pzEmXkXkZ0Af0kJwWma6ZxSONrynFu+LVVGICXJsJeHhLT1RIR4+WgmHemBhH3O
+	 JdQ7QaWJz57zTo2d6lNQIzadNJOSct4UhPhI9peDHM6Sol1ldJhQo+zKL/5IJzubmLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207209;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207255;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=odtDkPPK7b6RZZnrPLVWGzUAY5P3mY4m3lU9XPKv+6o=;
-	b=agR7ZPt1u/REE8aDv3KjAbSPzlmh6WmhVxCySxxjic4wTXXFMgG5rAWQOPa1JK8Rzhv8
-	 CWQRqt0g2TXCd3o+WXyGPuOPg+M+BAJ4rP5JVQnTz+dAXpoD9ur86U9HOoRr0cADU+ab4
-	 cakmfeB8MnMe+oCFimBtk76Gxy3mJg7tc9Xq0eM72t3/ZEkqRUVKwIj5nC84Wxv9lIBvm
-	 +rR6oZ0PSwVU9bSYfukNwLfpGDgKLkZIAN36gs0I61LfD/TVCoA8s92D5KZ2xjS7hUKVa
-	 3jEQEyLcn1OKyZtfCWqFq/W4XMygSAf/8NciDiZwMGi0a2yjuI7y0iJJOrn7Hj/yrDQ==
+	bh=7Jp1bxtSnQVLBjtGMe3dg+PakMTXwtCXAgp6zfJ6YJA=;
+	b=u5S0VMF06G/W2FktyY7+COyFA7ps+7rnYcRUk/eBjidD/Z1O/wC0HgrzerihFq/a66eH
+	 iSurjP3K6opWos8W1X4ofGAXPINTh6AsqvgI9o7sFWNl1z2kPu+2hXVUHovEfjHW/7ZFi
+	 CMrMXcCT9By5KBfpW3xqaHluQyzQkahsZLyWdbFXIKgpC/bVj2MteqP2HMQuPBFxq/Hvj
+	 jXE4FWennjLGbRtJmpWbjRlwST2DQ/hcgUW3FON+HSVDHXPL4LyrhMWXXW4jYNn7tVINs
+	 qINdvjC+RhI3BzdszpqLbGfViaotrg4nRcev25FUm8LCNMhm5vEryY6XUrr0VeFnqYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KEeaYU14;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="4/p1hiNS";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LEJYd/J5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C98606A31A
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 10:26:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C98606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C0F606A322
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 10:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KEeaYU14;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=4/p1hiNS
-Date: Wed, 2 Dec 2026 11:26:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796207205;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=odtDkPPK7b6RZZnrPLVWGzUAY5P3mY4m3lU9XPKv+6o=;
-	b=KEeaYU14H2BJr8TU9bZKgwNpv/vv0ysUpqglXQ3Z8PByyAWY+znlIS7BIKSfzO6fNX2N03
-	PWDrb+sa3XFeVxLX7jG3D31AChpoQKa+UrMHciKxwIxYejaEczCwQyS6XgcjQDh/eEJli1
-	sDS6m5WsPTIh90gihmNLbS9KJc7JJ7paT/FuMfS40y6LptEzqsfOC/aELa2n4CBncVpdLr
-	d8Pvg2NxXn3aHLdQf6jLcWJnGTuwGBdMcltfJcv6uRjOgmm5aB4PaSSWVWcgRltLH11BdF
-	JnNX8vmvI9Ic8pQWBMANMBJfIox6pGIOV3h8GGPZm8vgkANBfOp07Zgd5mdTaA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796207205;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=odtDkPPK7b6RZZnrPLVWGzUAY5P3mY4m3lU9XPKv+6o=;
-	b=4/p1hiNSMrrYhziVSZ8uDXaoGCXXCoOiarCzltYuvYps5Z5v74PHABz4pdOBoA0YnJ0lKY
-	ByHWNnF35VbRSJAg==
-From: Benedikt Spranger <b.spranger@linutronix.de>
-To: Rob Herring <robh@kernel.org>
-Cc: Vasilij Strassheim <v.strassheim@linutronix.de>, Krzysztof Kozlowski
- <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
- <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
- Dumazet <edumazet@kernel.org>, Lee Jones <lee@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, mfd@lists.linux.dev, Martin Kaistra
- <martin.kaistra@linutronix.de>
-Subject: Re: [PATCH net-next v5 4/9] dt-bindings: mfd: Add SoC-e SWIP parent
-Message-ID: <20261202112644.483fd845@mitra>
-In-Reply-To: <20261201224803.GA3882869-robh@kernel.org>
-References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
-	<20261120-devel-vstrassheim-soce-dsa-ml-v5-4-5de9225715e6@linutronix.de>
-	<20261121-lurking-bulky-crab-b9619f@quoll>
-	<4d56bd92d27429c3ac2cbcefac74c0327b3b3af8.camel@linutronix.de>
-	<20261201224803.GA3882869-robh@kernel.org>
-Organization: Linutronix GmbH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEJYd/J5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E4A1F00893
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 10:27:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207254;
+	bh=7Jp1bxtSnQVLBjtGMe3dg+PakMTXwtCXAgp6zfJ6YJA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LEJYd/J5Dg42lD6uMWzp/ANCM1eIPPtfiGfCTLh2jJtmB6r11tdK/Ol+Euyh2UHOS
+	 Rzyt3GqBvH3VqBKasRq8FBM7zXTF7Puvrll9QTj2bcsAzIfnXVnYJxJ2MnzQ8GlKrw
+	 tgRne5um7kG7q+X6ouNVcs+CV/8ZyYbjMPuNTU5kHK9B8pW+SahTUBoMItquMfQvEK
+	 yoYRUHMP45p0yNoa9pWv5kP+C6V5OZcM2wV+jwLz4Gn0qw5sbUnCtq5ZyUF9WRddib
+	 UxJrh611gdtOY7sHn9jGgWnCH6iczs5gx1sP1uLOK5tR7rCk/pzx8aopC3SQ+6zudj
+	 CFiJFVg8+oFiA==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so12713085e87.1
+        for <mfd@lists.linux.dev>; Wed, 02 Dec 2026 02:27:34 -0800 (PST)
+X-Gm-Message-State: APuU4Z8TopCxiIe3Pkw7d9HKCeXmHRoiriBP0sqIgWeWKgNnTYWI9em6
+	CXh9D2kb9zkE1aVihDooMBDylzZd0t4I1NzgvBjWGVcUqM6odb8EB4QVBOorUNjpP3+6pjhyEu9
+	N4qDGdYvaKDSak7xGY74eO63us8cgB7Y=
+X-Received: by 2002:ac2:4e08:0:b0:5c3:3b1a:1bd with SMTP id
+ 2adb3069b0e04-5c33b1a025bmr5973949e87.36.1796207253441; Wed, 02 Dec 2026
+ 02:27:33 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -88,58 +58,30 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
+ <sashiko-outbox-245433@kernel.org>
+In-Reply-To: <sashiko-outbox-245433@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 2 Dec 2026 11:27:21 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm5DG8MX8Vn2jK_e9134RjUNr1CUL21z1NBFA7XSoYZFA@mail.gmail.com>
+X-Gm-Features: Aa3M54qZf5ZbPi3Pa0FV35Xbw_-BfQ-lrUSQWmDngoOF5TEfwxn-oW_7QdWQGEk
+Message-ID: <CAD++jLm5DG8MX8Vn2jK_e9134RjUNr1CUL21z1NBFA7XSoYZFA@mail.gmail.com>
+Subject: Re: [PATCH v3] mfd/regulator: db8500-prcmu: Remove EPOD regulators
+To: sashiko-reviews@lists.linux.dev
+Cc: mfd@lists.linux.dev, lee@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 1 Dec 2026 16:48:03 -0600
-Rob Herring <robh@kernel.org> wrote:
+On Wed, Dec 2, 2026 at 11:21=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 
-> > I will describe the individual register regions for switch in the
-> > next version:
-> > 
-> >     reg = <0x0 0x50>, <0xb00 0x1200>,
-> >           <0x3000 0x14>, <0x3200 0x400>;
-> >     reg-names = "global", "switch", "ports", "statistics";
-> 
-> I still don't think this is correct. Correct me if I'm wrong, but
-> your MDIO controller/mux is not a separate h/w block from the switch.
-Depends on the definition of "separate". If the question is: "Can I use
-the MDIO controller standalone?" The answer is yes.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] mfd: db8500-prcmu: premature EPOD regulator removal breaks
+>   consumer probing
 
-On the other hand, the MDIO controller, the switch-IP, the I2C
-controller, etc. are behind the same address decoder and part of the
-same FPGA bitstream blob. And these IP blocks can be separately switched
-on and off by the FPGA build configuration, i.e. they can be compiled
-in and out.
+No. Consumers have been patches through individual trees to use
+the power domains instead. There are no consumers of the EPOD
+regulators left in the kernel.
 
-Our goal is to handle the different IPs inside the FPGA by there own to
-be able to share as many driver code as we can.
-
-> So again, "soce,swip" and "soce,swip-switch-00-04-0c-10" nodes should
-> be merged. For mdio mux, either it can be a child of the switch or
-> not in DT at all and instantiated from the switch driver.
-OK. We can do that. And the I2C controller, the interrupt controler or
-the future 507th incarnation of the D-CAN IP, which someone compiled in?
-
-To enlighten this:
-The board we are working with is a PLC. This PLC has an extension bus.
-There are modules available for this extension bus, like analog
-IO, digital IO, power measurement, PWM, and also some communication
-modules. This bus is capable of transporting a CAN signal, so why not
-add some glue logic and a transceiver in the module? The heavy stuff
-can be done by putting a D-CAN IP in the FPGA behind the existing
-addressdecoder. Should that D-CAN IP be part of the switch?
-
-Hopefully this example makes clear that we can look at our FPGA like a
-breadboard. The base part (MFD) simply contains an addressdecoder and
-some configuration space to detect what is on our breadboard. The
-"chips" on our breadboard are the different IPs, which can be
-individually used in that bitstream.
-
-Therefore: different "chip" (IP) -> different MFD cell
-
-If that is not the intended view on how to deal with this kind of
-hardware devices, please let us know.
-
-Regards
-    Benedikt Spranger
+Yours,
+Linus Walleij
