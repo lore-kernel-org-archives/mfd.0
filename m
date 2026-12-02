@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796230119;
-	b=frUYoeTB7kScmPx9lcWCINFhVRIal79bNwp31wUZQf0vXx/na/MT1b+ivBWZbn8em6Pw
-	 KPjy7exnf7M3T3sfRx/kb+bMptIk7cVKM7FgIjbetdDal+gQshzrU3+xH3ktS4B7nkyRK
-	 W66ecbdpLbH9pm8Kt8xdL69IhrZmOBG8+DIQPvunhnhYRSiy2uAz68SFbaEhcMres1+qL
-	 D+0cRKewJxA1uhwPL+ryTWCdgE4SigG+8U9nKz4/HMAt2T+QubqwleU/RLPEfIQu63XBI
-	 L1RihJUCRHBvu9hAxLJW6tvSWp2okfwyc70r3xxW/Vm+2QZWSBOzLGcXx3GCcJityVQ==
+	t=1796230236;
+	b=4fJ6Hx92xdexidEbyChho7R2aleG6FgO2OWlXbNARUELU+C0bNmc5S9/mTCIaArI5n2T
+	 8ELtVpxAMrTJ/EKQZvBaC7TCEc1hLhiqd0ryc6W/w0FImxBzSscp+nzIEOsud/ID/6lQa
+	 XSkAOoyejs5hZsQH/XL5uxG8/Z6b3ibJhGhHPv4Z8Ie8W+VfZZZ2XUmZRQAcJVfEqA3/9
+	 RoHhsmKTl4kC1hn9pARSZbqRribp8e97I+0LXGvNQL7uzOpBN/Fot29fRNx5JJPgA3xDA
+	 QlF5GNH4/IeXEr/hL5yTt11n5fjQ1vi2tutAV5am8jg9gCNtos5H7djQqmzhj9uP2Cg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230236;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=O0rBOAJCWWi/rr1ihKVoXUks2/IVTehSD/2UWF5rv6w=;
-	b=kWYQKuo0sdGEqVN780ztmhgi357iFtkM3RlcY3f6nHDVfxPTjagMZYU2uQBdq2Cd3nvz
-	 lA0ZaZvOHCLVyfprE8aSZwEwtVSSDRQgKNMoybMn98s/RVvsmg+MgRAE0r2LQh8H7+DX3
-	 8GCAI4YnJxQbsZT7Q5K4GfHFEA1OJVRUAI48nApbXEaHbmIP3emHo6MKoRYOXY780UuB2
-	 /NXyTM3kpyMGH4Rt3CWYBdV5hmpP/zffPYl8R5ImSMbsV6ew49EoCPc4tZ3jYhmrK1kTx
-	 Z/63+9JaEmE6vLW5CZ3HCzQCaif2IWf8jU7pkjfquMTbIPLJzK/4jlgPmA8IPtvIPFw==
+	bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+	b=b78ePFwO8POUxrrxbnrWezDrGM/03D9zLi/j58IxQBOscf0Memsk++YIG1RR7SyXobQx
+	 X8RDqT7HUJx/vKcKTTeJWXdE1tGanQK6CS74D9QQURbF+jRtg6eVb+7PpY3j25vZTFEBt
+	 nlntiEp7Cihr3rW7Uc9pivRsCYR1xdUFqRW8EGIcoSuy160Acm7SEouLKli7dIO8uhL1i
+	 DtALysD8McnNA8BdJ24zcMXEozOiJdBilMT6eXr0aKQ1cuqkK6XnQJJtz6/hyQzFegawO
+	 sXW7D2aNH0iKo5kemNVcAXASmLelVznXeX92RLbbYwrZrQC6HMoq+1us0vOr+gUi/iQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZTWRISNX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHR2Y3JT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C49606A322
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 16:48:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C49606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BB8606A322
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 16:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BB8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZTWRISNX
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38692f62b22so3334857eec.0
-        for <mfd@lists.linux.dev>; Wed, 02 Dec 2026 08:48:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796230118; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHR2Y3JT
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-15ea896ddc8so21493695c88.0
+        for <mfd@lists.linux.dev>; Wed, 02 Dec 2026 08:50:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796230235; cv=none;
         d=google.com; s=arc-20260327;
-        b=jR0rva6fuqE6RUYvjos3715YBF0inBd1rZ+Im3z9FvUlMSg+KJrLSRUckBHmvIJKpe
-         esIZMOsCTrD6dVpebfOQWrvJqe7qQi+QI6BgJ/h8H/JNchhU0vyCFRx+26BKz8Z1ZQkU
-         g/7Ljg6l0DRhWSZBqOzkvkyXV/+Ilt5XYrKIBtyIG5AlBaiKUioqRq7s9frnUgZ8eM0Z
-         hVQRY3LXLeo+/3s8m94wpdinJVi3OhQErd+LALx4FPKSR3CWm1yk4W8f6OPwTfllhtgJ
-         7Grri+plHy6Rrsfcs2aw2ujOu39vYoWGM074sPNdCOOvkqvqXSn/yN9GZPE6GS5UthXH
-         ReVw==
+        b=bOWithoBPjoNHAhnIHuvmTXPvbDxZPMtrWZ3aVqfQU3/7hgoMwSNr5QlqrdJhnGBQ5
+         ru/7HwMCLTyNSSTQsAVN/1EglytxUdhFYyo8KlRuNBITSEvpYQw18ymzcvh5lcPZ+k+I
+         EvFe4GBEiXU4npZkHa6ZZ7bk2/g6lej5IExELrSFtM0KhkK0Hxy9WvmxOfEZpwSV9uR2
+         eSaWR//JvLoe2fuRkfsSvGv/JIaagpfj1kBuRvZIUd+sP+0qYUyMjumCV+D9TJQOoLKF
+         8z5HKa3i2zcv9bRrHwUi6wIc/6g4+WK37jG89RJYQDYaxVFDiuVw77znaGzcEJ0tR7yL
+         8mCA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=O0rBOAJCWWi/rr1ihKVoXUks2/IVTehSD/2UWF5rv6w=;
-        fh=LG2gQPWPZ/O1m93u+Bfl5UsxFAZwISv9H/imGz7kMJ4=;
-        b=JPD+vU09pTaXuEoMc411h88PEynejV9BKS4kHYNmE89lMfPlWf6I7N4wn0NNJOdIGF
-         XeQJYgdLpfwww+T0Ods0lxRvotF+WTydnTiJS3cEs0orOIkMMY2/FXZsKLVLD67jpjx3
-         vwMnVPaimp2sjDzILqLFpibXNW6jTTu09ZPCy3UWLnlxsgZkpE1JLJ0KM3RwNVm3Ykum
-         TRTGCI48HzDjDJDjMHbkG/ObwxjiVAKEhae+Va4Nt3yzevKiMgOMBswAo7g/pKXNBfi/
-         s8/eM61jRwW/d2aju2YwfrwiLrOqaqq3JQgozXKEWbp1FsvdQDZlVSGMyHokO0pzjKDG
-         NehQ==;
+        bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+        fh=VPNaqgO5SrJtYvyQy87tkGj4fcTByuW8XQKmpQgUKiw=;
+        b=UajaXTHXXPR5uYEDsTCQyNk1OCknkqUGoEjpoC7hpaDjuAe7bg+Hvb3+9Sj4rs+jqe
+         xx44WKKZ3Pv7TlNP/bC7ikXSFwGyV+CczsZsmSDcIJ3tpmVylR+3AaWVRH0Eb2inwuml
+         WxazvqQjUTj7AquD5iriBhGCvR00yhuzH0AyFf2xuRComXDbroTf6AFqbXZjMxcNc+X9
+         gulS3M+NFv0xe0FnvJ9+Ha1hBAjTyB6DLBV1AU+X2sIAqiKS4m7vOsPYGGYe9sXV297F
+         MFa2K4p0VhLyWUXZb/vj5WTYETSKcfPVwmVIrZPnXdFeEzxAzv8wGAarVsS+IyuVq4Z8
+         GGqw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796230118; x=1796834918; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796230235; x=1796835035; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=O0rBOAJCWWi/rr1ihKVoXUks2/IVTehSD/2UWF5rv6w=;
-        b=ZTWRISNXoIMTmkjQjeAk/k2SJ9haLtsrzHaj8UTNOCddlF4uZSNFVyfI79QrDx4ckZ
-         /WEvlZ4p3uH41DRcewXF/TImRoF1Bz/QBIXPAxa38nHfcLAKsM+SGu2phFEwzziF0/rY
-         O7TpwznrvrInJzwtUZ3Vcm4b8C66XwxnKCZai4DIspGh/UQrkTyutW+DlNf0WSEb13uc
-         ha4jBu/v+d7AWC7hF5Y8bMO56KP1abADqqqggGDpeNaczv9RjZjrKTALpp17xDEJwk2j
-         ymWzM2reJfgKOTcU4lD4pTt//8t9m+IVtIrr5xV/Ja4dkTqSWH7esW3gFHZri+RLScZH
-         rfhw==
+        bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+        b=zHR2Y3JTE/IQg8rgId+XJj02DjD11WMg2TJoYvH4FhiGkiZjLoSqLhlAc7rQRWtwVR
+         LbljvKRCCowkgIF0CN6HuDQ57p+kqI/XacGPI6c5It2A+RjlfnC4sHm5DV2OgUl2AGsV
+         hp62qcmsmkyYJ1Cdt98wC8A6aTLb4GfOkwPZrXbygzl5yrAXwWzcDsOMOrpUfqu0kcLY
+         Pr+AXVitsNGPvgJHZtrMxzOm5+Vk9D68Rj6ouhBDlor72zseN9M6/iUv2O7EEg5KqS4c
+         KpWgWiJZ/RmU0k/rWu+6eci7winUgzWL888x8pv/17VR7AOFrWGqEBUklgHL5SjHR9oF
+         yksA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230118; x=1796834918;
+        d=1e100.net; s=20260707; t=1796230235; x=1796835035;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O0rBOAJCWWi/rr1ihKVoXUks2/IVTehSD/2UWF5rv6w=;
-        b=2vK0aifF/2XPZ+6yot6/HsArp1RqFvZFLRZPZI27I2LzSbjMVio/l8oFQEdVk71V7G
-         YHUOBCvFhDDYDJG8kdzU1bisi6knuwmnWFvMrym8KShXWYXu9HhkIXDpx8IfBhz2UPoC
-         dvPcRqkB0YvojnPwHpR9Ubpb+dNBeD3Qo2/uuziOxp2PkYBK0ZPXLUWsmZEoKJRVOF3W
-         B1H0u0NHTWh/aaGFpF6NBjE0wQMmdx0xJl/3hGPGLxYayC3BvvkPkuWiXDmxES1ZKRg9
-         DkPLTYgJHZicIoCkSiXTEs4AeI5sPiqnF0RMnfHSWgdk54mv58VfSjPu4GTPrLvRoSwA
-         pU9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHFbCQqCO8hxbEKFL6g4gIslE5L3Wgw0Dx4R745CWGs5iM/Qn/0rz9Frhxnszx6oKDBn9w=@lists.linux.dev
-X-Gm-Message-State: APuU4Z++NLEOKL6j2uyXXormEI/b+zDjctVnyCJ6Ca/tZrs0SU//6MLa
-	AH8L+9v7NxyHXKoDAySaqk5jLc7HmvMhepHxQ8Hgj6zyKc1u+1JaJ2j3ktL/tRmZDg2vfBQQ3hp
-	4EYT/us+NLhzoflAjoWlBVmdmy6LferE=
-X-Gm-Gg: AZFdTZc+Ax6QEjTcTbXECz2laV/z7TbSapgBBbuySfb4GHMVqdblMZZE6ZrHdrGbXg+
-	+uMRQc9rRCZTQhyw92kxy7Q+FWSEXav0FsHfeLwXQMLNVeyqrQBY4NOuGsMvzOIxI4vPemGv5ra
-	rWcTaNnPmrD5y6D1exlvwtB54Ih+4IaFMMBFWPnmzwT7qpyJGkPNww9J+lgRMP5/Un7wXpXLskH
-	gMWZr0rR6gzoQB0IHIN8nY06ndCLAYHuZNnW3JzCRKJ9DaKO9cgjWIRMm0AWnv9I9kE8faBhhlE
-	w+9k2cGhka43GmKQp/H49GuJs4ifbhm+d3IkxaUZt06yXmvEEtaszlWLohjAvVyNYveZynvnIEn
-	qfl9UQTLdQhfqkBDyuIejS94QJ7Pb7e0bK8I8taDGUIA+T4Y8VNM9uDc4b7rIhnHG9nKMC5tPWm
-	s2bEfpYRQAbgC7rrKNnlhtXoxOmG02LQ==
-X-Received: by 2002:a05:693c:414e:10b0:386:a1ae:6762 with SMTP id
- 5a478bee46e88-386a1ae6d5fmr38408098eec.36.1796230117856; Wed, 02 Dec 2026
- 08:48:37 -0800 (PST)
+        bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+        b=oRAVTGfg4zCot4dWuX0tTyF2faUF0zKOM72phuUNIbxpyoJvOLs/jB+j5QWDF6gOwY
+         t956nPR20zuoOheEYIMKvLOvA9ZYTOUwT449Ck0YGE+UhjrtdBNo7xmXNpDYlNZ11KHj
+         t5UUp8L1bj+FmUZNTpgr+E33SuacIjYsBTdFGkA8ZcETN9XuXy/yXPMKYLmu55WD3uMq
+         A7jwfoWM1j8myzdM8BDGwY14K/9rb9GuqeW6HQYBh2RwT8eSKr87rIryyXp14mrY4CiK
+         5T2ya8Q1EUsMYvEw413ujn3LXToGsK4U6qSvqBO/OSo7+P2+L0mLGbV2+NoAQo+6HRui
+         wjNA==
+X-Forwarded-Encrypted: i=1; AL+hErGgNmrScE0Erb3tr4p4Ezkh0dNAt7ghux/ZlGWyc4j8rS/eMbQvOSjTMeafEsjMobGu3S0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/2ssQSq9oV/NMFSgJJKdJcMaHz92INA+lkP2E70gpqmGytX0yy
+	NvfTswVPEmYGfeVPxOcXc9dRWz2jC7QIAZ6Wtj1ZPYQnlaJoKPxV0kpFdQj2TRHfwm16YumwCKr
+	AyfUSrRlwO2jocvI9IQp0+f26PB3rO/o1mw==
+X-Gm-Gg: AZFdTZf44x0maSlIbrVo07EZtWqxfK8J3XtZmczu9f7+Yt34ru1IdawqhiQQjsxIQJD
+	PcgYlv1/irAq8KhYvWWD5DEjXu7Y+9KeDmA4oiakslJ8My7prgMhenCmRsAdaYG5P1V+V7dxks4
+	oRq7n5PFtld1WGOmoLsuUHFy/Fy5qczkQxl+cEdJ8XilkBbZFp5rav4mXRRawQ4ITMS5lRdoxOm
+	+XobpGUB5thc13I1phhgaNNXpI44B2JOEih3kplOJVwtpUOvpN9dhKG34hDqDL32BzA6w8sQUaK
+	S3kToxN8/yxvmRMXjxNxaXbqwSQXmuImEpVifzBxXFxhLbGw8Ms53o1WmMOw1pa2UgM++ExcLvc
+	1uE7yxhHfGBe0uAW+YLD+MUwYFoR0nwa4iSevt5S6xPELboonOet9EZjIch91PCX3gAR1l2MHHj
+	hA6OGht7s53ItYj6lWUxBKERU92vZjK4V8mK1wUBHPLblk2e3zCgM=
+X-Received: by 2002:a05:7301:6408:b0:383:1bfc:f1c0 with SMTP id
+ 5a478bee46e88-38570f27a56mr38022341eec.32.1796230235411; Wed, 02 Dec 2026
+ 08:50:35 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -105,120 +105,69 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123150224.199601-1-clamor95@gmail.com> <20261123150224.199601-3-clamor95@gmail.com>
- <179568533810.32537.9645200165381940400@kernel.org>
-In-Reply-To: <179568533810.32537.9645200165381940400@kernel.org>
+References: <20261115090520.102216-1-clamor95@gmail.com> <20261115090520.102216-2-clamor95@gmail.com>
+ <0670d537-0f9a-43dd-9d48-90272f04f1e2@sirena.org.uk> <20261126122936.GH38590@joneslee-macbookpro.roam.internal>
+ <c0bc9e91-fe8d-4c0c-a6c0-f7c8d4d086a9@sirena.org.uk> <CAPVz0n3tpcEteSfU+51_FeJaYYMwz522h968nWHSw2gz6+336g@mail.gmail.com>
+ <20261202161150.GH43081@kernel.org>
+In-Reply-To: <20261202161150.GH43081@kernel.org>
 From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Wed, 2 Dec 2026 18:48:25 +0200
-X-Gm-Features: Aa3M54pSXbcTIByy7HVwBdSZdzM5M-4h_nIemExKOggS299q65a0fuS_XJnFwzY
-Message-ID: <CAPVz0n1yq=vfEj2g0D3bMR1Y8viubphnEABJUiDD=xKMxjz0xA@mail.gmail.com>
-Subject: Re: [PATCH v6 2/5] mfd: max8907: Remove platform_data based probing
+Date: Wed, 2 Dec 2026 18:50:24 +0200
+X-Gm-Features: Aa3M54rWs7Cg8xQ9D6ZbkhsJfQDDY5emvCueqMX5YKSSjkoeq3-0E5nbN5mTltU
+Message-ID: <CAPVz0n3k=N4aZGQdQXU+Y=WYAJ4Gu4-saLVQ2EF72TCWN2eJmw@mail.gmail.com>
+Subject: Re: [PATCH v6 1/3] regulator: dt-bindings: maxim,max8907: Document
+ LED support
 To: Lee Jones <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
 	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev
+	Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:44=
+=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:11=
  Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
 >
-> On Mon, 23 Nov 2026, Svyatoslav Ryhel wrote:
-> > There are no in-tree users of this driver, but it supports devicetree
-> > based probing, which means external dtb files may exist that work with
-> > this.
-> >
-> > Remove the unused legacy code and make this a DT-only driver.
-> >
-> > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > ---
-> >  drivers/mfd/max8907.c                 | 8 +-------
-> >  drivers/regulator/max8907-regulator.c | 8 +++-----
-> >  include/linux/mfd/max8907.h           | 5 -----
-> >  3 files changed, 4 insertions(+), 17 deletions(-)
-> >
-> > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > index 2f91791410538..a0e0c480ff43e 100644
-> > --- a/drivers/mfd/max8907.c
-> > +++ b/drivers/mfd/max8907.c
-> > @@ -188,13 +188,7 @@ static int max8907_i2c_probe(struct i2c_client *i2=
-c)
-> >  {
-> >       struct max8907 *max8907;
-> >       int ret;
-> > -     struct max8907_platform_data *pdata =3D dev_get_platdata(&i2c->de=
-v);
-> > -     bool pm_off =3D false;
-> > -
-> > -     if (pdata)
-> > -             pm_off =3D pdata->pm_off;
-> > -     else if (i2c->dev.of_node)
-> > -             pm_off =3D of_property_read_bool(i2c->dev.of_node,
-> > +     bool pm_off =3D of_property_read_bool(i2c->dev.of_node,
-> >                                       "maxim,system-power-controller");
-> >
-> >       max8907 =3D devm_kzalloc_obj(&i2c->dev, struct max8907);
-> > diff --git a/drivers/regulator/max8907-regulator.c b/drivers/regulator/=
-max8907-regulator.c
-> > index fd227fd136121..84de0c443c945 100644
-> > --- a/drivers/regulator/max8907-regulator.c
-> > +++ b/drivers/regulator/max8907-regulator.c
-> > @@ -274,7 +274,6 @@ static inline struct device_node *match_of_node(int=
- index)
-> >  static int max8907_regulator_probe(struct platform_device *pdev)
-> >  {
-> >       struct max8907 *max8907 =3D dev_get_drvdata(pdev->dev.parent);
-> > -     struct max8907_platform_data *pdata =3D dev_get_platdata(max8907-=
->dev);
-> >       int ret;
-> >       struct max8907_regulator *pmic;
-> >       unsigned int val;
-> > @@ -312,10 +311,9 @@ static int max8907_regulator_probe(struct platform=
-_device *pdev)
-> >               struct regulator_dev *rdev;
-> >
-> >               config.dev =3D pdev->dev.parent;
-> > -             if (pdata)
-> > -                     idata =3D pdata->init_data[i];
-> > -             else
-> > -                     idata =3D match_init_data(i);
-> > +
-> > +             idata =3D match_init_data(i);
+> On Thu, 26 Nov 2026, Svyatoslav Ryhel wrote:
 >
-> In v3's changelog you noted:
+> > =D1=87=D1=82, 26 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
+15:24 Mark Brown <broonie@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+> > >
+> > > On Thu, Nov 26, 2026 at 12:29:36PM +0000, Lee Jones wrote:
+> > > > On Sun, 15 Nov 2026, Mark Brown wrote:
+> > > >
+> > > > > On Sun, Nov 15, 2026 at 11:05:18AM +0200, Svyatoslav Ryhel wrote:
+> > > > > > The Maxim MAX8907 PMIC supports a single LED; document it.
+> > > > >
+> > > > > Acked-by: Mark Brown <broonie@kernel.org>
+> > > >
+> > > > You should just apply this, I think.
+> > >
+> > > Well, it doesn't apply so...  :/
+> >
+> > Obviously, Lee did not pick up
+> > https://lore.kernel.org/lkml/20261123150224.199601-1-clamor95@gmail.com=
+/
 >
-> "added idata check in max8907_regulator_probe() for BBAT/SDBY/VRTC"
+> No, it's still in my review queue.
 >
-> ... but that NULL guard around 'idata->supply_regulator' seems to have
-> been dropped here?  When a DT omits the 'bbat', 'sdby', or 'vrtc' child
-> node, match_init_data() returns NULL and it will dereference a NULL
-> pointer, no?
+> Why are you sending patches based on other sets which haven't been merged=
+ yet?
 >
 
-It was accidentally removed between v5 and v6.
+Because I don't have all the time of the Universe to wait till you
+check and return previous patchset. I am not hurrying you nor asking
+to accelerate, but mainlining of asus-ec for example took 10 month.
 
-> >               config.init_data =3D idata;
-> >               config.driver_data =3D pmic;
-> >               config.regmap =3D max8907->regmap_gen;
-> > diff --git a/include/linux/mfd/max8907.h b/include/linux/mfd/max8907.h
-> > index 4be3c2370e2a4..e222250f0cc1e 100644
-> > --- a/include/linux/mfd/max8907.h
-> > +++ b/include/linux/mfd/max8907.h
-> > @@ -227,11 +227,6 @@ enum {
-> >       MAX8907_IRQ_RTC_ALARM0,
-> >  };
-> >
-> > -struct max8907_platform_data {
-> > -     struct regulator_init_data *init_data[MAX8907_NUM_REGULATORS];
-> > -     bool pm_off;
-> > -};
-> > -
-> >  struct regmap_irq_chips_data;
-> >
-> >  struct max8907 {
-> > --
-> > 2.53.0
-> >
+I have clearly state that this series depends on
+https://lore.kernel.org/lkml/20261123150224.199601-1-clamor95@gmail.com/
+in the series description.
+
+All patches in this series and in ADC series for max8907 are built in
+a way that ADC and LEDs drivers can be applied independently, others
+should go via mfd. But you asked to apply schema separately hence all
+this discussion popped up.
+
+> Let's put this one on hold then.
 >
 > --
 > Lee Jones
