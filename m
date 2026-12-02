@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196185;
-	b=iA5OsbN7FNz4Jv/K/P9CkdBUZKV+vzhfKCtzI233iRyPDdqojlkpNHPo48cRSdzoDClY
-	 TR2koRzULN9qVfwRrjqb4lWu9b7fpzH2HzphbHV/JnBXXdIin8ZbcFIijbplyxwtmMdCU
-	 ZIISK6KC87mMcHWdE+KDJfjK1mtRaqeXYYg76GkXl6NdUoyKKzewQS0xy/UV14wMA09UZ
-	 pn9fF+sYaD8OFG/3jfABawHFgqmGIG9fZVxk2gCgOPnmnXGoX9tqzzXeILNlyVmsX15Hm
-	 RvipYDSLakWOrDCwLKe7O4LXLVt3lSmL7gmyBGA/xO/oSKeodCydJEzDLJL8UXAFTwQ==
+	t=1796198189;
+	b=LGjYVizKV/E9f3E/diS4bzxTT605DRzGcY1l1l1O9cz6IsJaW+w2RI38KwgAp213KeCg
+	 Y7eZ0Owhq5kdFYpiM3ZlzKIG1GFUDaM5lnNxdTjGVgIA6HOQWqDgTo/v0RuOVzaIBT/SH
+	 BKU7R+/eqSr7+7HVGQmhFfIL9GAOlT4hGoNJSzuewFf0lg0iQb6arpBdgXytdIUUf1QKP
+	 hV46QH5+VlzNa0DE3pDpijPMwrEA5bkrirMXWt1dpxUqsHzztuJA2xLMWNjUuF/rO5ipV
+	 lEsErs+wyNcs7sxzbzG8ldWdWegfcqXj+KZehqVkbhq+ttphCS/dP02KIo5jNrFWPUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196185;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Qk5ySXDmwilSSptSHXqzGOsLCGErWYFLtnq8nPBzTqU=;
-	b=EZvJh1LzBlJ5JMtFn/p5oaSahRoybV09YTv8P1pXGPpvUhtbw9mDoxpbPXQHHF0hfETC
-	 HFANsfUYZxLZI7E1ml+3+bghxSHn2KK+Z1uEGAA8IIk4ibp8LC6AUx830ruS5emqvVMUv
-	 mJi3xQEyj9Q7jO7xHuCm0lT4yne1TIrC94jHT5oD5vnbcbT/RPQMHQRVHT7H1oQmLietU
-	 o7VKRR6YQTeRoYnrg49CkitsCTDTXBauzqtrg4XUrnQmRDT4NPabPL5xUvyXzzvSarvN5
-	 B5JjQ02uUykmRNuaIUSizYkSqFBRH44F/m2Qbe3hXGFWeux5vRIJNv99AAIaHxGloYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198189;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rZuwBgU1sS7td+B+dcteF1qXy/smIHenpy7mjJgpjOk=;
+	b=MHmi6OWok2RdIjhk52YAM+MUb2t9Z2/p6BG7Zt9Of6MN/19fgvdXfkDxgUqKR3LZD6Ia
+	 x6XJMv1gLl9hm4qLfm4rVdt1nAiD+XU5166VGFuoePlNDxOqIcOOVmt/zzPmjeHRkWtQv
+	 hRYUmexR1EOC8yi7EvgncvwiW8iQnXuFDj9aYQLM130hxoRCpFTB6uLLcLtoqXOo0hGZw
+	 WNsgQ82RqNa1AzT3x7OS3n3O4lyVXfr+hCzU6UB20l/MhagTY8YNLBJ9a2eFfbsMX0oX0
+	 hCigeUh3VTJTbXL1YxKkDzj1AKcvVKy0MuTn9rkc4nNDW2fxEeTgKmYPu0llYJNSc8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuZkkKZ1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="Aa8/wNTQ";
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE09C606A338
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 07:23:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D19606A325
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 07:56:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D19606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuZkkKZ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5F21F00896;
-	Wed,  2 Dec 2026 07:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196184;
-	bh=Qk5ySXDmwilSSptSHXqzGOsLCGErWYFLtnq8nPBzTqU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PuZkkKZ1AwyuU1JJVtW2XOvX+8MOtUisHUzPLpd5CxWI1oNTVpSEfFr1m0jyjcqWW
-	 x5dXYcNOlgeGrosFAkP14OQtzhUehHwDDRfIxkj8gpPJXpS7thP+whozQNFZoPUklu
-	 Ngwb/XJikPOzejeFQFw8TPHrDxNGUd8n/2+18NTeQ4nQRG+yiLxIMEP1YUeGOnIrHY
-	 56D9ID15Xcf1x+jp5ugVOxi2OWLbmjbSghL1R15JdZPRbc+y8HWHz4kJRcHyvPiTB+
-	 23vhFKJbDWSBAdM1b/12AMka9u+lZm3Ix7Fpw/12ONlTNXt5XKxKSAVoIj8RyRb3lL
-	 gjZBt5zE3t1rQ==
-Message-ID: <sashiko-outbox-245060@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mfd: stmpe: Disable regulators on probe failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haoran Wang" <wanghr2026@mail.zgclab.edu.cn>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
-References: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 07:23:04 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Aa8/wNTQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=rZuw
+	BgU1sS7td+B+dcteF1qXy/smIHenpy7mjJgpjOk=; b=Aa8/wNTQNnGSMyPXNK7D
+	6BEjIKWDgtFiJg/hB7VkP1Xi+6NDMI/uwFqsl6mcSoOokVydEpFNI3vjCQP01AQh
+	AIFDN6XyL2Wtvqe9paszQ+n6Q1Ib8+pnzO2z8XewDfuavAAp6mIVdqFa77vKUOtU
+	t3vgeAzXlzJp4AFDHJ3UNjaqhe13yAMjtIX8Io+ReGWTVxAdXmXGXqdiCoDegFri
+	uM49b0/gfiWvlX/NeRJkJOApm0aM9CrEhy6jU7lfTWm//8+0LLROwTn7jIZGHhw0
+	AV9T4TZFYzJPOWjIGHvPtqvvlH4Wnd3ibMfnM3jZsxwZL/XDe1cfCHFBwKyRPmvR
+	3w==
+Received: (qmail 640461 invoked from network); 2 Dec 2026 08:56:23 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 08:56:23 +0100
+X-UD-Smtp-Session: l3s3148p1@99Gk+qFhyOcujnvT
+Date: Wed, 2 Dec 2026 08:56:21 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
+	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH 1/2] i2c: add subsys_i2c_driver() macro
+Message-ID: <aw_PITyPXekXKI-v@ninjato>
+References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
+ <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
+ <aw9PM_y9LYe8hcEI@shikoro>
+ <aw-_qlLgnGMK7mEK@fedora>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,20 +77,47 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="T3cpul206qn81pKR"
+Content-Disposition: inline
+In-Reply-To: <aw-_qlLgnGMK7mEK@fedora>
 
-> The VCC and VIO supplies are enabled in stmpe_probe() but were never
-> disabled if probing failed later, leaking the enabled regulators.
->=20
-> Register a devm action to disable each supply as soon as it has been
-> successfully enabled, and drop the manual regulator_disable() calls
-> from stmpe_remove() so the supplies are disabled exactly once via
-> devres.
->=20
-> Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
-> Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+--T3cpul206qn81pKR
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Sashiko has reviewed this patch and found no issues.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179619572843.13140.=
-11186460469603468044@mail.zgclab.edu.cn?part=3D1
+> Sashiko reported minor issue:
+> https://sashiko.dev/#/message/sashiko-outbox-243018%40kernel.org
+
+Ah, I didn't get this mail.
+
+> I am thinking to use below simplied version, do you expect a V2 or the applied
+> version is fine for you?
+
+Please send a next version. My for-andi branch is not in -next, so can
+be rebased.
+
+
+--T3cpul206qn81pKR
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIyBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsPzyEACgkQFA3kzBSg
+KbZfNg/4qCQshw7GHTL2cb+k0Se1Pb9aiKjSkxsXSpHWbHeZOmgy31Tfi5ukJLtF
+XQiJG5S0MOIEfHwOBMNew7iFbkQOPi3CauNvMjnnjOskf41PuRvGFcJi6zAw9ztl
+FHwReE7jDIR/8fjuQwTvWQVu5POrz8YPa6qWcdhdeLo3XWUzsbQ4zRsOFvNjX9Gm
+aZDIeDsFFYoXhlMLpXFXvAhWaPDUOwlGMjpeVXOCuTlA/6ST8H9G4KjIb2T2k10V
+QuN8kYrjtrmqPwwvqH3UqCLzsen0PbYgNNvpqIoScdv1PzXn6Tc0A7sjZchiC0Te
+PJF0V51XwJ27N1TzFWhV9zFV7jtkWJHByBTOezwjMMadldzoF5cIHb6njmQi5Emr
+Pm7fNMOLqHACXTfsQTIgwmpAOefo97eo/2opIeMnc/kl/pQzTjT/yJey8JMFcSUp
+uqRJ6SeXC9yxvAVwI5erpU/f636JgjNj4DRptnTcjPxOB/7WZ06IyND8pN76uuPv
+YQ2F1L2M4IcAxoQneQRv3g34iUMBWsMeNmDGogx2D0t8qmE4CzVBMT4kMQGcUdKA
+KZgDvDHBIg/+SvZAGKpbETfGw2eFRiMQf2vjO5XHbk65xoW430yNK3Sck4OWRsH8
+2qnbv6yhjbr5ddKF2UFFWdeTyuzAmidiYm/z4v5au+1qxaIYpg==
+=N3W/
+-----END PGP SIGNATURE-----
+
+--T3cpul206qn81pKR--
