@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221045;
-	b=ns9/qPhpjxm7DrWhlqR6/X4wGNvhiOPFe+e5OBoR3VDcvYMTlBwhkR+N5/6Zpo9wSr9D
-	 U8nC91+Fl9ej5cuDH8QBWooAsZnddb4FEGhMKA1RBVpDILBA/wABSxirwxf9iqGCQK6u6
-	 mQyuvqL124EFLkg8kDCmUSH821R76cBPduwQrg6SV0dQdEvzoJuTp6E3mu1DDITJy/U42
-	 sGE62vMQw1pSr5XmVYRYk+z4z0IcyqWkoC/rFtaOLN+ZeXWXT9dJW7Edo9lbxROan+Jww
-	 NeSMK4kRrdoVDWFsE+syAqWZljB4NWR+4d7s6wYixKaPqtdvT2kQT1wkNlJs/VA4y4A==
+	t=1796221099;
+	b=i10knkBZJkU2BSGa8E9xcBMHT3TfLa0AmQGCaVi+ug3TsoegLJYi4uaxuKtQtGpozzi+
+	 VjmvEfh7sIe3BYXzRsjf9gt3NgMby07WhG9sESQKLZTCq05+Q0GYzNwOjIf08fVozntwN
+	 5OQioMN8IxyWMTN2rYYOyyWBBVNAeij8lkGjq87T+PeaMWafIEqonOk5yBfTphQD1xUCy
+	 U2CliPT9lXUGWhPwSCuC41QxFCbWfasWahfYNubLNDYsY6KfOzhE+WxB3ptDW8j5Qp2dL
+	 k6ucxgcWDAHtacY9MufmFtEhtkPRKQLGEhje1FU1VKLJmanLq4CSLj8zkBKGSqtlrMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221099;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=MQ+XINZvsvH4NbEIn3cjD1YR6PcIgLU5vqiEV8PfY8Y=;
-	b=PQA8sMzduLnf9x42J8JqCKxAhlKBuKWcsqUNbcTgTeWIhexOiFHM03RN8t8lq2jwtKNQ
-	 nC4ukQiiEcBnQjETfhWMFs844sMjpSSTfTicismu05ttdDvJ/ixnqit7MpgJDHX/Vurda
-	 4IwDIe7Z2mCAXCgbqr2Kh1N0MRXVzpaF/PYeqKGiEX+WysPvbOGZOf54PWfYqOvANMYv9
-	 DghIjhPLtEnJFnu8ftD+OZ0lN4kOMSrlaauD+5K/jPuc6Qjer6wP5iQX7VV+qhULUxULY
-	 S2huhF6DBZuIVB3IIph3KLcMEAkij8RJE5AjtLtfsycd8O84aWlYeaQtPMf6Fq/07Pg==
+	bh=YOdKdFkliUb+r9PHHOHWcpFmnZmd3EftvXaWw3QGlw0=;
+	b=iOhzatVDD1hOabxfVmDQDsuHMXAH7SxA+On7+h+xdf/5DHpvQ/yO0Hd5+Rp0xC4eu28o
+	 trPcfePrI9O1Qumr3E/fxclv/K4m4dv9aiRbpvCNZNuujGH5+epRYvWABQzuBvGTqbvcV
+	 DN6YGwpJX88EZ6emanqlaNTCng7hE9n4fjpizJ+NA3/yQYu4IIKkSEXyTphCU7EXUrlUL
+	 xvPVKOTk5ZzqTlnXqu+uF3G7J4AFAWwTDwX5sZF+Rg7vlUja3Fre/PS6yYaZ6llimAlcL
+	 xCrfJDqos9aM7o8gPBWMCmne6rz9/+VJM3aIyLBtME+t3kgjUdZUW/aTnzAqbDwjEMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFOAbqtX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpbRdGtV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F79606A33E
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 14:17:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE4B606A32D;
+	Wed,  2 Dec 2026 14:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFOAbqtX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531C91F00932;
-	Wed,  2 Dec 2026 14:17:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpbRdGtV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B611F0089C;
+	Wed,  2 Dec 2026 14:18:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221045;
-	bh=MQ+XINZvsvH4NbEIn3cjD1YR6PcIgLU5vqiEV8PfY8Y=;
+	s=k20260515; t=1796221098;
+	bh=YOdKdFkliUb+r9PHHOHWcpFmnZmd3EftvXaWw3QGlw0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=oFOAbqtXCoep5wiOoQQRfi67g9WNtuC0eGecev1X8meHupq5qAQdFo+l7ZPAWLF4s
-	 j/ug4M6dF4dVEKcOoD1yVT9H5wh8jW3XTUtVQpcKo5tEV+Gv/kT+5zvi+QfV6jL05S
-	 28bIS5Swv2gYQ6lbR8WsIQqAnMSzMHYFOg7iDNWaR/bHJunWRwFaNtz+slcY6xnd9J
-	 dalTeYYRBEAGv+wkOisgmrlNFNJkwYFztJIYoZ8jZDlqaGv2ab5GbhgYRMycIJWCB1
-	 T+UxD+GGgFNFISHUuqqPYpY6ZCrLbSuBlLiOEaoCCqtKuXqyU2obGmhVUHjYMDNuuR
-	 V8nK0nn9t90RA==
+	b=kpbRdGtV0NVhNEYTgu527Rg+kFTE4alkRN5LO9aBhSX5ZhU6gUaCCntRVBMtSLKGF
+	 2ETNw4nZ0XFaJ2B+vo5ChO5gMqqEWTZNUM9uAuo7PEi99dKkLHM3+vTyekhqk7TTTH
+	 H10hmjJJXs8YJoLMJTvEaXGvzK9iFPkktmkVASMUCCnAfrx5ud9thS3vorFWbagCz8
+	 A2aHE6+FimS+cecSpy/slUXaQGOnj6KddVJWgSiTSQztcB/qSahE3P3Pt9SHBpiS/+
+	 BgCKx7hdhqYSU0mEVduFdEFA6wGOWpjulTTT0gG3HzOVMDRvvRkK4n+iABu85DScgw
+	 9K3Akqr87cstg==
 From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Grant Likely <grant.likely@secretlab.ca>, 
- Liam Girdwood <lrg@slimlogic.co.uk>, 
- Jorge Eduardo Candelaria <jedu@slimlogic.co.uk>, 
- Alexander Stein <alexander.stein@ew.tq-group.com>
-Cc: mfd@lists.linux.dev
-In-Reply-To: <20261125131845.4025694-1-alexander.stein@ew.tq-group.com>
-References: <20261125131845.4025694-1-alexander.stein@ew.tq-group.com>
-Subject: Re: (subset) [PATCH 1/1] mfd: tps65910: Fix GPIO amount for
- TPS65910
-Message-Id: <179622104251.65910.15625742476900155766.b4-ty@b4>
-Date: Wed, 02 Dec 2026 14:17:22 +0000
+To: Lee Jones <lee@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+In-Reply-To: <20261124-max77759-dma-mask-v2-1-19a5db3c7a28@linaro.org>
+References: <20261124-max77759-dma-mask-v2-1-19a5db3c7a28@linaro.org>
+Subject: Re: (subset) [PATCH v2] mfd: max77759: Set zero DMA mask
+Message-Id: <179622109525.66185.4769534831044326876.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:18:15 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -65,16 +64,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev-80538
 
-On Wed, 25 Nov 2026 14:18:44 +0100, Alexander Stein wrote:
-> TPS65910 only has a single GPIO, see datasheet
-> https://www.ti.com/lit/ds/symlink/tps65910.pdf?ts=1795584464029
-> The wrong number was introduced with the support for additional GPIOs on
-> TPS65911.
+On Tue, 24 Nov 2026 06:12:06 +0000, André Draszik wrote:
+> During probe of the DT-backed MFD child devices,
+> platform_dma_configure() calls of_dma_configure() with force_dma=true.
+> Since the parent I2C client device leaves dma_mask as NULL, both
+> DT-backed children trigger warnings in the kernel log:
+> 
+>     platform max77759-gpio.0.auto: DMA mask not set
+>     platform max77759-nvmem.2.auto: DMA mask not set
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] mfd: tps65910: Fix GPIO amount for TPS65910
-      https://git.kernel.org/lee/mfd/c/d30be7c3b013
+[1/1] mfd: max77759: Set zero DMA mask
+      https://git.kernel.org/lee/mfd/c/93360adf2793
 
 --
 Lee Jones [李琼斯]
