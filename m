@@ -1,59 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230811;
-	b=zVbS/IlRDmeOCjCXm/7J9Ri8M3HiRAtApmq5Ef/hn30kZOGtBImTaJ5hh14qXFSTxuHU
-	 H2p1aMntprfYHWNJP+FQjCOIQVTJzDovDAqLfWgHNOQDGxw4/6frqZpvEYBSeX+DtfloV
-	 YAMh/jl0vfd5yEbTsnRkJEDR8teTu7Cl4VsPdZdoFDyA+ghwoR8nept9eeqSlGZqqfvQM
-	 lJ9/payOktatSfpP+qes6tlVjfzuyQ5O1qpOMY9Y+Yy2UVpj7mkTtf18oT/YktK3RxIpB
-	 gEtsMAdo3JPGiPp90Nd+6PMYUp3JJVZptGYW5+IwPJ6P9gHVUSpb9qdhYU6p5FFQ7vA==
+	t=1796231312;
+	b=G3OXiLCeMR3c63VUoWRLDW6Ovnbu5eqdQNIMwxYC4ZZLR7k0d799nYndIscfBaKgHmtb
+	 EgaxjcxJHbzylDFWP0/ZBudTW2gymT2NDlwURXmr06MlY+z0U6QnTun+2OiaOefIsVFRr
+	 MHHolVLcp9vItmRXxPyQEBuVgzSwSRr21v4QfG4IY98WBI6hvrZEkv437FCfCi5jF06bQ
+	 s1OXgkkRGcIQwMUpN4PTDSQB2OXwPcTiyY6GNQvM16QvHjaLBPM+zB5tvtE/UkqTmcQeS
+	 nuAL9mlNz7KVSiChOpuqP5TqRe/HIaw0LXVJkaMHMfYRe2VceCsLzWykXrjsyOdFCHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230811;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=IYss//3iNtOXnJg1zZgSnJy/+pSlZz45cTJ/YEJZI2Y=;
-	b=3bDeIYDD0hkM/yVljfa++tYtHM5Ye5wrnTQrRJUCbcbl2yFEub1oaNm3hfkgOZaQ1OKN
-	 WHsNjAq6mryXyICr7QR8F7Bhoez8Uoxop5MeRSLXG9wp0a6xjudmYc0iSgcDi6Bcs7eVj
-	 qMHOiUwmceqRXJlbuC3wiZrTrBhdONPU5wuP9S096KX/IFfqwzklibNZwuXo3NejTYfEg
-	 FNkaaqIs1pqww6xmhIPXfuuhgpud3JIKNrezL6QvkcSz4q4nFC+Nez0PJ4v5elYV6ofE4
-	 LpquI/HUcSVAC0Mdh6mEbchfUYhCvPGg+Jsl9GIdTdT2Vl5U0x8cYtd0HJiGA+tYT3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231312;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=EA7GJ28+wxxOZOFylNu9f2d21//TB9H32/ZK/0Mobuo=;
+	b=QH2T7ZR90DI3y/B79Yka1GH17v1znctacNn6LUwu7i9fykrHyhP56jrv4Ryxk3gp+D1g
+	 rLvQ//fyQSBaneUpH7O5w944j+WsneHJIF71HWSPzte+Gb3Ao/cPUoyHidphjHT2PUp9O
+	 lAI4ImFN+fVlbSF0bMr7dvzHtcBOF6vou762BurUzdsAS8VAR/FIldYNv90wRvS1EKqMU
+	 Bc9M+ojlq/H1R5+RPJCNa6q45b/GmYn7NhuwoMcoSK/v/jMeskGCHC8lP7qyx+abVV2aG
+	 dAm7jsNtwv3FOhgO4R3mumCGUMNuTZrH+06LjRUvDhLHj7hClPyJGZHSWfUUqBZoIXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgRuPZC6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAm2Z5yl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D24606A329;
-	Wed,  2 Dec 2026 17:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953DA606A322;
+	Wed,  2 Dec 2026 17:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgRuPZC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D111F000C1;
-	Wed,  2 Dec 2026 17:00:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAm2Z5yl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529CA1F00897;
+	Wed,  2 Dec 2026 17:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230810;
-	bh=IYss//3iNtOXnJg1zZgSnJy/+pSlZz45cTJ/YEJZI2Y=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=KgRuPZC6V5AXr7UlIVv9WcVhW+1ahRHwc3Wj8bEHpW10UWbTC/zH8i4bqwEkQ9L6B
-	 PHVQ9imG8ABCWr7oJBDv2i7hA4YtyiAEni+CNzv6cZ3PR1+DE/y2CCza91tpTtK75z
-	 7XD7FyupUl2ubrhT2o0DbIZLRdKo0dyUKzumaDGQdfGvzpNXxAdvZ7vsC+b0HC5pAC
-	 YklZh7UdlRpl+azGD86XWJQUfguRSpmL6Nv3JSL5E7gQyBTG8eEDr8nesu7WVl3tW9
-	 8NXF3Gf99zL2/M/l+nUo/C5qZ7rcMbJYWdN2SWhlmX5qMhST+Etok/YAj0pvRCL1dw
-	 6AQM9BYJ6sy5Q==
+	s=k20260515; t=1796231312;
+	bh=EA7GJ28+wxxOZOFylNu9f2d21//TB9H32/ZK/0Mobuo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RAm2Z5ylLpRXEXrxaw4H0oJLpshgzqqKIgka+Jg31ncJbHSR2vXpg1Fevn8ogAZDo
+	 K95eSNBG7HViN88U7XjRIYBubv/aryKRbulcD7cVJxbR3SumCx9fDBB+gVDlEweqf0
+	 jbWRQ1NaAfwgr86gKywDi6dWrQnadBDfAalzT1MKw0uegKjciKaWmICOiZwMSnRRHL
+	 RPcn4kgZsAzBZitQQJck7Xj0nd0kGvs39ylhlEfy48qs+74R4Dlbhsgsj9CvkXGT54
+	 c5RYqKuOahj2mx4hGOlcw0WF850xHiUsdKvtPJZR/l4z0/wAQ4J7djI3E3DB2LvVHq
+	 BSMJjcpGavF8g==
+Date: Wed, 2 Dec 2026 17:08:26 +0000
 From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
- Gregory Clement <gregory.clement@bootlin.com>, 
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
- "Rob Herring (Arm)" <robh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261124-dtbs-marvell-v2-1-663009a769da@kernel.org>
-References: <20261124-dtbs-marvell-v2-1-663009a769da@kernel.org>
-Subject: Re: (subset) [PATCH v2 1/9] dt-bindings: mfd: Add Marvell
- AP806/CP110 system controller schema
-Message-Id: <179623080844.97699.6785988232213812599.b4-ty@b4>
-Date: Wed, 02 Dec 2026 17:00:08 +0000
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Daniel Thompson <danielt@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>, linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v7 4/4] mfd: aat2870: Add support for VIN and IN-LDO
+ power supplies
+Message-ID: <20261202170826.GA98551@kernel.org>
+References: <20261115085826.89641-1-clamor95@gmail.com>
+ <20261115085826.89641-5-clamor95@gmail.com>
+ <20261126114728.GG38590@joneslee-macbookpro.roam.internal>
+ <CAPVz0n138PXP88++q4QXiao-7=nzade=e_jAdfKK0_xsEyPtFg@mail.gmail.com>
+ <20261126124719.GJ38590@joneslee-macbookpro.roam.internal>
+ <CAPVz0n1xgOqusgO23pXzZdaq0A-j0NyX2PvYPyzrzrqUfYM+3Q@mail.gmail.com>
+ <CAPVz0n3UgNrS1vJnPhbaEFN1rPMyM1eBHHhVt8X+Vq_Lvc8p1w@mail.gmail.com>
+ <CAPVz0n2Rj2EKpKtFcf7o3LbSQfsUJjgNFjFCPvVYLqE3P+tsMg@mail.gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -63,20 +74,53 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+In-Reply-To: <CAPVz0n2Rj2EKpKtFcf7o3LbSQfsUJjgNFjFCPvVYLqE3P+tsMg@mail.gmail.com>
 
-On Tue, 24 Nov 2026 14:46:34 -0600, Rob Herring (Arm) wrote:
-> The Marvell AP806 and CP110 lack specific compatibles. Add a dedicated
-> schema for the Marvell AP806 and CP110 system controllers and their
-> child devices.
+On Mon, 30 Nov 2026, Svyatoslav Ryhel wrote:
 
-Applied, thanks!
+> пт, 27 лист. 2026 р. о 17:00 Svyatoslav Ryhel <clamor95@gmail.com> пише:
+> >
+> > чт, 26 лист. 2026 р. о 14:50 Svyatoslav Ryhel <clamor95@gmail.com> пише:
+> > >
+> > > чт, 26 лист. 2026 р. о 14:47 Lee Jones <lee@kernel.org> пише:
+> > > >
+> > > > On Thu, 26 Nov 2026, Svyatoslav Ryhel wrote:
+> > > >
+> > > > > чт, 26 лист. 2026 р. о 13:47 Lee Jones <lee@kernel.org> пише:
+> > > > > >
+> > > > > > On Sun, 15 Nov 2026, Svyatoslav Ryhel wrote:
+> > > > > >
+> > > > > > > The AAT2870 supports a dedicated main power supply input alongside parent
+> > > > > > > power supply for its internal regulators.
+> > > > > > >
+> > > > > > > Add support for retrieving and managing these supply regulators
+> > > > > > > (vin-supply and in-ldo-supply) using the regulator framework to ensure
+> > > > > > > proper power supply dependencies and power-up sequencing.
+> > > > > > >
+> > > > > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > > > > > ---
+> > > > > > >  drivers/mfd/aat2870-core.c            | 5 +++++
+> > > > > > >  drivers/regulator/aat2870-regulator.c | 1 +
+> > > > > >
+> > > > > > Is this a build dep?
+> > > > > >
+> >
+> > On the second look, it is a build dependency. Since prev patch
+> > removing platform data changes regulator macro as well. It cannot be
+> > applied independently.
+> 
+> This driver additionally needs depends on GPIOLIB_LEGACY to be dropped
+> on conversion. Let me know if you are ok with all current changes and
+> I will push update removing GPIOLIB_LEGACY.
 
-[1/9] dt-bindings: mfd: Add Marvell AP806/CP110 system controller schema
-      https://git.kernel.org/lee/mfd/c/4e36685019a6
+Can you just submit a new set please.
 
---
-Lee Jones [李琼斯]
+We need to look at this with fresh eyes.
 
+Thanks.
+
+-- 
+Lee Jones
