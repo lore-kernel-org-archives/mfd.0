@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195747;
-	b=bApyF0qAVmlxLDdAqRRSWFDMiZyn6jSfxc3/hYwKD9McR+e/RQ12KndZU16aV+qZLsgs
-	 oOIaVVKeFjynQSJyvNzNRNVUve8J/s/qHZpHPsZJGgIV9hJAy0653SrXSPv4JxkOn4aZy
-	 S/euJi2EzKG28bLA8U9AZXhFbE+cHvIKQVvbmez6jQvyW8NdA4TMkttZqo12Um0M+ecGk
-	 PKIGtpsKtg6QkZ9nxaw3Cog31Aor85GTVZZkW2qe99pd95O0Jtmawm21nQDC5ldrWe3qb
-	 5Z/D7Jls1TZHfUE02oa9i4Hr1n7nQyjeBHu6a+4XULV8eNeGOhY4hGUR4P/aNbzaONw==
+	t=1796196185;
+	b=iA5OsbN7FNz4Jv/K/P9CkdBUZKV+vzhfKCtzI233iRyPDdqojlkpNHPo48cRSdzoDClY
+	 TR2koRzULN9qVfwRrjqb4lWu9b7fpzH2HzphbHV/JnBXXdIin8ZbcFIijbplyxwtmMdCU
+	 ZIISK6KC87mMcHWdE+KDJfjK1mtRaqeXYYg76GkXl6NdUoyKKzewQS0xy/UV14wMA09UZ
+	 pn9fF+sYaD8OFG/3jfABawHFgqmGIG9fZVxk2gCgOPnmnXGoX9tqzzXeILNlyVmsX15Hm
+	 RvipYDSLakWOrDCwLKe7O4LXLVt3lSmL7gmyBGA/xO/oSKeodCydJEzDLJL8UXAFTwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195747;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=mV7fSEphoPnN/zsOh8PK5rZcaDdeY4J4GpIgw0aiA5s=;
-	b=ZFWglXIMapy1GwkhKdKv0/8GuIZqcaKXAkaWpWvteHpj7EcqD8nvoV0VoSHFn3StgLve
-	 MY7vNJJauvJyAECxr/GbJtPRsGNCxWJVIHD89SQ2bl7cfh/09l/NmlFRY+ftDLNttu4fB
-	 rqK5oFnbmFWmN7pdluQMedAD3gl6Do9TYWY8KFY/wAXLSC0ZB0z139B62K8rAiUykX5uc
-	 rT0qFoGZYJgoLxUgw3wXvBBWEKJdfua+hRut1l2HsrO5z0+wzLEU8cYIJLrzp01hNI6Jy
-	 UFhdoiB5fm8r4jsQxUMzzkTsmhR27/FJAYEkZSpVOrcWkSY2jdy+g98STJOH73OS9sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196185;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Qk5ySXDmwilSSptSHXqzGOsLCGErWYFLtnq8nPBzTqU=;
+	b=EZvJh1LzBlJ5JMtFn/p5oaSahRoybV09YTv8P1pXGPpvUhtbw9mDoxpbPXQHHF0hfETC
+	 HFANsfUYZxLZI7E1ml+3+bghxSHn2KK+Z1uEGAA8IIk4ibp8LC6AUx830ruS5emqvVMUv
+	 mJi3xQEyj9Q7jO7xHuCm0lT4yne1TIrC94jHT5oD5vnbcbT/RPQMHQRVHT7H1oQmLietU
+	 o7VKRR6YQTeRoYnrg49CkitsCTDTXBauzqtrg4XUrnQmRDT4NPabPL5xUvyXzzvSarvN5
+	 B5JjQ02uUykmRNuaIUSizYkSqFBRH44F/m2Qbe3hXGFWeux5vRIJNv99AAIaHxGloYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.zgclab.edu.cn;
-	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
-	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YDt6A8H5;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6C94606A322
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 07:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C94606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuZkkKZ1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE09C606A338
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 07:23:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YDt6A8H5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mV7fSEphoPnN/zsOh8PK5rZcaDdeY4J4GpIgw0aiA5s=; b=YDt6A8H5q2cjy
-	buuW9jvNk60wYcXeKjRErm8OcC/5DBX18TbKdB4s0YPKdnZXwIBmSp55QIheV1b8
-	Z/mNlLaVzwE8FofTSLFCgL+UfMPUdp2cDuIdtbL473m/WWJFwlR2jTRWo6YFIG9R
-	lydqU4neeXAEc4J9TBYYCNRty9O92w=
-Received: from stmpe_v3_final.eml (unknown [58.206.202.11])
-	by web1 (Coremail) with SMTP id yAQGZQDHPD2VxQ9rAdL+Ag--.33357S2;
-	Wed, 02 Dec 2026 15:15:33 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Lee Jones <lee@kernel.org>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, mfd@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] mfd: stmpe: Disable regulators on probe failure
-Date: Wed, 02 Dec 2026 15:15:28 +0800
-Message-ID: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuZkkKZ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5F21F00896;
+	Wed,  2 Dec 2026 07:23:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796196184;
+	bh=Qk5ySXDmwilSSptSHXqzGOsLCGErWYFLtnq8nPBzTqU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PuZkkKZ1AwyuU1JJVtW2XOvX+8MOtUisHUzPLpd5CxWI1oNTVpSEfFr1m0jyjcqWW
+	 x5dXYcNOlgeGrosFAkP14OQtzhUehHwDDRfIxkj8gpPJXpS7thP+whozQNFZoPUklu
+	 Ngwb/XJikPOzejeFQFw8TPHrDxNGUd8n/2+18NTeQ4nQRG+yiLxIMEP1YUeGOnIrHY
+	 56D9ID15Xcf1x+jp5ugVOxi2OWLbmjbSghL1R15JdZPRbc+y8HWHz4kJRcHyvPiTB+
+	 23vhFKJbDWSBAdM1b/12AMka9u+lZm3Ix7Fpw/12ONlTNXt5XKxKSAVoIj8RyRb3lL
+	 gjZBt5zE3t1rQ==
+Message-ID: <sashiko-outbox-245060@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] mfd: stmpe: Disable regulators on probe failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haoran Wang" <wanghr2026@mail.zgclab.edu.cn>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
+References: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 07:23:04 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -54,154 +58,20 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQDHPD2VxQ9rAdL+Ag--.33357S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxArW7AFy5Ww4DurWfJw4rGrg_yoWrZFWDpr
-	WDXF90kr18ZFWIkan8Ar4xX3ZagrW8t397CrykW3yfXw15ZF9rJryvkF1YvF1rXrykJa1a
-	yrZrAr1IkF12vFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
-	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY
-	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
-	BIdaVFxhVjvjDU0xZFpf9x07b5-ewUUUUU=
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIGD2sLVtCTdAAEsM
 
-The VCC and VIO supplies are enabled in stmpe_probe() but were never
-disabled if probing failed later, leaking the enabled regulators.
+> The VCC and VIO supplies are enabled in stmpe_probe() but were never
+> disabled if probing failed later, leaking the enabled regulators.
+>=20
+> Register a devm action to disable each supply as soon as it has been
+> successfully enabled, and drop the manual regulator_disable() calls
+> from stmpe_remove() so the supplies are disabled exactly once via
+> devres.
+>=20
+> Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
+> Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
 
-Register a devm action to disable each supply as soon as it has been
-successfully enabled, and drop the manual regulator_disable() calls
-from stmpe_remove() so the supplies are disabled exactly once via
-devres.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-Changes in v3:
-- Register a devm action per regulator as soon as it is enabled, using a
-  stmpe_disable_regulator() callback, instead of tracking the enabled
-  state in vcc_enabled/vio_enabled flags (suggested by Lee Jones).
-
-Changes in v2:
-- Track whether each supply was enabled in dedicated flags rather than
-  consulting regulator_is_enabled(), which reports hardware state.
-- Drop the manual regulator_disable() calls from stmpe_remove() so the
-  supplies are disabled exactly once.
-
- drivers/mfd/stmpe.c | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/mfd/stmpe.c b/drivers/mfd/stmpe.c
-index fd51ba74275c..e28419263ef5 100644
---- a/drivers/mfd/stmpe.c
-+++ b/drivers/mfd/stmpe.c
-@@ -1362,6 +1362,11 @@ static void stmpe_of_probe(struct stmpe_platform_data *pdata,
- 	}
- }
-
-+static void stmpe_disable_regulator(void *regulator)
-+{
-+	regulator_disable(regulator);
-+}
-+
- /* Called from client specific probe routines */
- int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
- {
-@@ -1408,14 +1413,28 @@ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
- 	stmpe->vcc = devm_regulator_get_optional(ci->dev, "vcc");
- 	if (!IS_ERR(stmpe->vcc)) {
- 		ret = regulator_enable(stmpe->vcc);
--		if (ret)
-+		if (ret) {
- 			dev_warn(ci->dev, "failed to enable VCC supply\n");
-+		} else {
-+			ret = devm_add_action_or_reset(ci->dev,
-+						       stmpe_disable_regulator,
-+						       stmpe->vcc);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 	stmpe->vio = devm_regulator_get_optional(ci->dev, "vio");
- 	if (!IS_ERR(stmpe->vio)) {
- 		ret = regulator_enable(stmpe->vio);
--		if (ret)
-+		if (ret) {
- 			dev_warn(ci->dev, "failed to enable VIO supply\n");
-+		} else {
-+			ret = devm_add_action_or_reset(ci->dev,
-+						       stmpe_disable_regulator,
-+						       stmpe->vio);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 	dev_set_drvdata(stmpe->dev, stmpe);
-
-@@ -1489,11 +1508,6 @@ void stmpe_remove(struct stmpe *stmpe)
- 	if (stmpe->domain)
- 		irq_domain_remove(stmpe->domain);
-
--	if (!IS_ERR(stmpe->vio) && regulator_is_enabled(stmpe->vio))
--		regulator_disable(stmpe->vio);
--	if (!IS_ERR(stmpe->vcc) && regulator_is_enabled(stmpe->vcc))
--		regulator_disable(stmpe->vcc);
--
- 	__stmpe_disable(stmpe, STMPE_BLOCK_ADC);
-
- 	mfd_remove_devices(stmpe->dev);
-
----
-
-PoC reproduction (7.4.0-rc2, arm64 QEMU virt, unmodified kernel):
-
-Device tree injection, spliced into the QEMU virt machine DT:
-
-    reg_vcc: regulator-0 { compatible = "regulator-fixed";
-        regulator-name = "stmpe-vcc"; regulator-min-microvolt = <3300000>;
-        regulator-max-microvolt = <3300000>; };
-
-    reg_vio: regulator-1 { compatible = "regulator-fixed";
-        regulator-name = "stmpe-vio"; regulator-min-microvolt = <1800000>;
-        regulator-max-microvolt = <1800000>; };
-
-    i2c@0 { compatible = "i2c-gpio";
-        sda-gpios = <&gpio0 0 0>; scl-gpios = <&gpio0 1 0>;
-        i2c-gpio,delay-us = <2>; #address-cells = <1>; #size-cells = <0>;
-        stmpe811@41 { compatible = "st,stmpe811"; reg = <0x41>;
-            vcc-supply = <&reg_vcc>; vio-supply = <&reg_vio>; }; };
-
-The stmpe811 node has no interrupts property, so the probe enables both
-rails and then returns -ENODEV on the no-irq check.
-
-Trigger:
-
-    modprobe i2c-gpio
-    modprobe stmpe-i2c
-
-Result:
-
-    stmpe-i2c 0-0041: stmpe811 configured in no-irq mode by platform data
-    stmpe-i2c 0-0041: stmpe811 does not support no-irq mode!
-    WARNING: drivers/regulator/core.c:2678 at _regulator_put
-    WARNING: drivers/regulator/core.c:2678 at _regulator_put
-
-Two warnings, one per leaked rail, and the regulator use counts go from
-1 to 2 after the failed probe.
-
-Note: the PoC was generated with AI assistance and the vulnerability was
-found by static analysis. The device tree is trusted input (a bad DT
-requires root or physical access), so this is not a security fix, but it
-prevents a potential resource leak or system failure on a failed probe or
-an old or malformed DT.
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179619572843.13140.=
+11186460469603468044@mail.zgclab.edu.cn?part=3D1
