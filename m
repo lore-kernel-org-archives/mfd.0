@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.90
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232630;
-	b=bHLxIjEqiZTBGqQuYCcsT0mVppcn8FeHEUakhgxosj+rvC5UBW4AYZHsY6Ab+QjbgVA6
-	 J31moVDaagPJQcWjzL9eDnUKUH7b9eGl4E8pX3WcLzrd5FUFQLQBF7JoRBR9KmUTxlIaB
-	 81X4/Lsy40ujYRBjBwuGOiOUYxIzJj/+b9q51SF+Cfg6cp9bUCcC21pwA6uviI5LXRxty
-	 VihqOCQGiQomASm+XVSeyqPdebADAdo1Zm8V9xMEneo6HtH1bP8RyAnO7lOrPtgGf1+89
-	 EWqDf8hoFdsfu9exG9crYuXC77mizB6VcoGzCGTEG0jEF51UCDhmBS7645NZ2eFbntg==
+	t=1796232652;
+	b=bnugxFgP03SUhxpJDArnNmLHNI3iyKpZr0U8iusHpMoOV16URsH/kTHBPY4scaoM20iA
+	 9AAlGo3aJ4A5cYVIqkMiz++3250DnID1F541J/n5oXGAf1BY9i/EQV+g7Q+Fsq13suR+F
+	 mgyrIakATABcudGX+zu5y0HCQo9vUB+93jtGiY5UaIq/vfxDFo/UEPMrr05CY0St5vRA6
+	 zElbaWmr94+NcNtNJc+RAMERMxKDdhIVOmqECt4q8wgnQKptK/LDAzgFCskULcjTxjnGV
+	 732gbaui5Eks01W7DRyRKEcBqfuw4QbtkjREq5RIZAenlHV37WPxi4ifhAxra6FCppw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232652;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=h1iOakk9XxOOU0IP3VoT5t6EebkbEsNuqFmiNta2AGE=;
-	b=1+hmqVFot+Ug3PsY5uR7PxU1Ieu5M0aWLuztjNoggkOrYolKodv6rROWhhCTjpWqUidS
-	 6//Ru4gqnCBuc3tW0fLr2U8JqzDIuns9iKh2Sf/SgvvxQoHxaZM4uZ4bpyc/n+MGSOqTo
-	 V5iHZ9rMmBnwPVDO2KbTYkKdgT/aMeuXb3zGJf4vJZLJN6G/+doX2hP1/dNz1GzUR+c8u
-	 DVxoOReAIkC6IgA8uuCzEvUC0mKNF7eaGi3Uf+x9Ki/7k06I3dl+SiIcMYt8x+fY9KvN3
-	 KVsPj/9x29rcOPErf6TWpELhTFJYCW/8LzvzY6rSz9I/Lu+9WDbX/e8ETPJfR57IVWQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=Xk/D/0eSfM87un2ekTf3qvMJtPyVB67JFsNPVR3wmZs=;
+	b=Lu2ouQtyKd4tqelVjSY3mkUVUWy6MLbYdXU8at41Z4v4s+bU2eaQE2ji7hzoH0gAp/SZ
+	 kjfW2k9CuKXBBtCl23g58BbeLiwypb2qQqgvKDrbO/rl95mB8aBK24gUd9OhJxJnPbvEj
+	 Ror1HgVwanPRfFXICMaOydpojnmd76Me1osROcrSoCxR9Gl5aPgfvVrttwJGB5BYMfSiV
+	 lXpFlc1LFWDApGe3iV2DIM8nnOON8xPRbpkv85oa9PhjRUsznz4OO1r/iygC1awAate2d
+	 CeQtRb6CyJmDMofky6W6zKw1Q6GgFe2rt8BaUM3+8ZcalTq+4I6muKIXJzowTz+m5qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrispinetinega.com;
 	spf=pass smtp.mailfrom=chrispinetinega.com;
-	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b="n2/Uab3j";
-	arc=none smtp.remote-ip=63.250.43.90
-Received: from out-2uec-a90.jellyfish.systems (out-2uec-a90.jellyfish.systems [63.250.43.90])
+	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=KlfzNJ1s;
+	arc=none smtp.remote-ip=104.207.68.34
+Received: from out-93wp-a34.jellyfish.systems (out-93wp-a34.jellyfish.systems [104.207.68.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D34E606A325
-	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 17:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D34E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84FB606A337
+	for <mfd@lists.linux.dev>; Wed,  2 Dec 2026 17:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A84FB606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=n2/Uab3j
+	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=KlfzNJ1s
 Received: from mail.privateemail.com (unknown [62.8.90.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.privateemail.com (Postfix) with ESMTPSA id 4jflBm4GWFz8sWP;
-	Wed, 02 Dec 2026 17:30:08 +0000 (UTC)
+	by mail.privateemail.com (Postfix) with ESMTPSA id 4jflC82JPdz8sWP;
+	Wed, 02 Dec 2026 17:30:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
-	s=default; t=1796232616;
-	bh=h1iOakk9XxOOU0IP3VoT5t6EebkbEsNuqFmiNta2AGE=;
-	h=From:To:Cc:Subject:Date:From;
-	b=n2/Uab3jwzZ5vY+MVsmDwDWdj7ctVbZE0AOtGbypuJmpvymMksZ9i5cQqmA8wKQip
-	 msT0WFiEev8a2JIo/mdVn4gcdVI49FqPCBuq1VzST3gnzSVvaVeKFPOGs63S2GF/QM
-	 M0guuFUU2GwDpOhw6kSS3hcnSK3mCck/Nsj7jDJInswCbZPbSrAtgXbX/8XofhE+GU
-	 KGBTSjA9dWslWnOUwHFlDI1WGMJyA1kWyBBGYFtiXOZW28AnAktob7ntosCGj1Td7K
-	 FcpEjR1HAr2880oA727FJgY8OQskx3Fbr3XDNiUdh79AcihnmMDvez5siODYMbvExL
-	 4y2icIim+39zA==
+	s=default; t=1796232637;
+	bh=Xk/D/0eSfM87un2ekTf3qvMJtPyVB67JFsNPVR3wmZs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=KlfzNJ1sU9hvEycpDciuiF2CXRhDWHy56iT29O0xRZyy5uFXMPrr3eg5x3LB+Xk+Z
+	 sp4wlN098F0v3fRUDQCKuqjHI/D7iBuZnbMccMfyMBFqVqnuBEUuJb/RQFXdiaLA8X
+	 X4sOPAbBV/05sDpcxyIrC/MwKMvyuX8yjmYEEdidj7lF5dtP4dBaEUZp08SjQRTo/8
+	 ZxlG6rcOBrNm1RF2nvMA93h8zvErax87vSFkO8jYphqtGXJenklK+GHHWE9kxYdTrx
+	 FUlxpCruDhHKuMoCg57YDIRpdEO1WZcDPefP3vBQoREgkrXTsqC+krg6lr2KywZV1B
+	 TWVPWJNqWd/ow==
 From: Chrispine Tinega <dev@chrispinetinega.com>
 To: Lee Jones <lee@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>,
@@ -67,11 +67,14 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-omap@vger.kernel.org,
 	mfd@lists.linux.dev,
-	Chrispine Tinega <dev@chrispinetinega.com>
-Subject: [PATCH v3 0/3] mfd: tps65219: Let a board run past the warm threshold
-Date: Wed,  2 Dec 2026 20:29:32 +0300
-Message-ID: <20261202172935.1641341-1-dev@chrispinetinega.com>
+	Chrispine Tinega <dev@chrispinetinega.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v3 2/3] regulator: dt-bindings: ti,tps65219: Add ti,no-warm-shutdown
+Date: Wed,  2 Dec 2026 20:29:34 +0300
+Message-ID: <20261202172935.1641341-3-dev@chrispinetinega.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202172935.1641341-1-dev@chrispinetinega.com>
+References: <20261202172935.1641341-1-dev@chrispinetinega.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -85,55 +88,58 @@ Content-Transfer-Encoding: 8bit
 X-Envelope-From: dev@chrispinetinega.com
 
 The TPS65219 has four die temperature sensors, each with a warm and a
-hot threshold. With a sensor's warm warning unmasked, the PMIC sequences
-all its outputs down at the warm threshold, 110 to 130 C. With all four
-masked, it only reports the warning and powers off at the hot threshold,
-130 to 150 C. The masks come from NVM, so a board that wants the second
-behaviour has to set them on every boot.
+hot threshold. A sensor whose warm warning is not masked makes the PMIC
+sequence all its outputs down at the warm threshold, 110 to 130 C.
+Masked, the warning is only reported, and the PMIC powers off at the hot
+threshold, 130 to 150 C. Whether a board can run past the warm threshold
+depends on its thermal design, so the board's devicetree has to say so.
 
-The BLIIoT ARMxy BL350, an AM6254 industrial controller rated to 85 C
-ambient, ships a vendor kernel that does this from a devicetree flag.
-This series adds a binding for it and the driver code, and corrects the
-MASK_EFFECT macro on the way: it named bits 2:1 of MASK_CONFIG, which
-are warm masks, instead of bits 6:5. Nothing used it yet.
+Add ti,no-warm-shutdown for that. It is allowed on the TPS65219 only:
+the masks are not described here for the TPS65214 and TPS65215.
 
-The property is limited to the TPS65219. I have not checked the
-MASK_CONFIG layout of the TPS65214 and TPS65215.
-
-This series is build-tested for arm64 with W=1, and dt_binding_check
-passes. It has not run on a board in this form. On a BL350, the
-vendor's equivalent code sets the same four bits, and the PMIC reads
-MASK_CONFIG = 0xef.
-
-A runtime override, for a user who wants the PMIC to shut down at the
-warm threshold anyway, is left for a follow-up once someone needs it.
-
+Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
+Reviewed-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
 Changes in v3:
-- Patch 2: drop '|' on description: and add Krzysztof's Reviewed-by.
-- Patch 3: use dev_err_probe() on the regmap_set_bits() failure path.
-  (Lee)
-- Rebased onto mfd/for-mfd-next.
+- Drop unnecessary '|' on description. (Krzysztof)
+- Add Krzysztof's Reviewed-by.
 
 Changes in v2:
-- Patch 1: add the Fixes: tag. (Sashiko)
-- Patch 2: the binding no longer says the operating system reacts to
-  the warning, since nothing does today. Mark's Reviewed-by added.
+- Drop the sentence saying the operating system decides how to react.
+- Add Mark's Reviewed-by.
 
-v2: https://lore.kernel.org/all/20261116185811.1907811-1-dev@chrispinetinega.com/
-v1: https://lore.kernel.org/all/20261114032457.3434248-1-dev@chrispinetinega.com/
+ .../devicetree/bindings/regulator/ti,tps65219.yaml     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Chrispine Tinega (3):
-  mfd: tps65219: Correct the MASK_EFFECT field of MASK_CONFIG
-  regulator: dt-bindings: ti,tps65219: Add ti,no-warm-shutdown
-  mfd: tps65219: Keep running past the warm threshold when asked
-
- .../devicetree/bindings/regulator/ti,tps65219.yaml | 10 ++++++++++
- drivers/mfd/tps65219.c                             | 14 ++++++++++++++
- include/linux/mfd/tps65219.h                       |  8 ++++++--
- 3 files changed, 30 insertions(+), 2 deletions(-)
-
-
-base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
+diff --git a/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml b/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml
+index 7c64e588a8b5..124b2e0f1490 100644
+--- a/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml
++++ b/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml
+@@ -62,6 +62,15 @@ properties:
+       where the board has a button wired to the pin and triggers
+       an interrupt on pressing it.
+ 
++  ti,no-warm-shutdown:
++    type: boolean
++    description:
++      Keep the PMIC running when one of its die temperature sensors passes
++      its warm threshold. By default, a sensor whose warm warning is not
++      masked makes the PMIC sequence all its outputs down at that
++      threshold. With this property the warning is only reported, and the
++      PMIC powers off at its hot threshold instead.
++
+   regulators:
+     type: object
+     description: |
+@@ -111,6 +120,7 @@ allOf:
+               - ti,tps65215
+     then:
+       properties:
++        ti,no-warm-shutdown: false
+         regulators:
+           patternProperties:
+             "^ldo[3-4]$": false
 -- 
 2.53.0
 
