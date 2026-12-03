@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304452;
-	b=5bslNGBwp1uB9X36w/upEj4H9SEYGMqg9YQx3fk/3qp0rTb6KQ8baz/s5XpUXLT3SDD5
-	 PMhM+mzeBTUJNUxQRAu0hen0Gmqf9JZa0XYPAjh1LfZuumh9barUWfvE7mTsleOhptTbw
-	 h8eNZKtYOdvFx1dD1Of07IQl1rbqZ2Bx8wEJBhiy5XlUUwoS7uxUC7HooAvWBOtv/FG0K
-	 o0yBbsVuQiLTSnPs/xflhyAJoqJTAdJpmN+kD3I37dWvOkwvUCy2bC1QDkP8C1IcMFgG7
-	 ULBusAXedtWcRKmhUuKw7DpK2DGHlNxCWUBGQhTchWiitFrJ5zcpKy5K9m88/Qbz59g==
+	t=1796308259;
+	b=M5YOkBs42dynymjIWITSOgOpB8wd48MdeoZ2/T9lvDW8x3pYIjEnKVThAQnaX9thx6iR
+	 /bPdUO5mXXYCsivAfxI+XvQdK8kWGil8fVOGHz/VXEOGhsfkOCDv0GJjfBfdGlaEVgKku
+	 pgSIhP60FfYjN/xgxHI1DXWAHJnd59pQfBNYBjouqSWF4acxO7iJZxBiaZHJDzkpLbb4o
+	 auykiXfdQ92HSoGz1Y/nqWACcUOOvudbPVgZ9CrdWXA/zmGlU6wtjGMvvJlwNH9sI3nwk
+	 6MwbTGcCY9VzvXgWA4i/nsUkRARhrvKWgzLJCckTWWZOVLfpO9EC2JfNsD82skFc3gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304452;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=5MOxHfkoF6oUPJzum1gtRlbisjH1ZGWDUF3fxBc3VwnVGl3zYNS17OP7ihs/1aSOXHsl
-	 1NZ3wvwhfQ2lF+/C85V0M/bcqkksf+DS5lpIdAP3e9R9Q28iAmSd/E6dbKl6/6H/Zs1rd
-	 0LwG63xh2DO6Cudl9MQ/IMSVRBzfNuHLyllYZHic9v+hRpmgmfqv+/juJ9MXWa7ZFKU/a
-	 +yCBtmQtxPHttdn4n90YzwIoimNU7N/XBEg2SWBckAOLcH09A9akqp7E+TSFml6F62dbm
-	 C3tvePYnxnCuLIqGsdL3mOt25Da3ItS/DVQoav1RKcyGBTlzYlGW82mAHFnMaxevp5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308259;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Lp87XJJWy8IfAvxCikGo1zR7mjJgeSHG/VsbJPAq2WM=;
+	b=v9kI+sx+kB2VWGYvMNyHtPAVlvR8hHUmTFDUwX4YrIBqboKm8ZPQnnvUDlNcw1fOk3v8
+	 7vuAYh2gW5gkggklKtsR2koJxRjzMUC+r5w3X40Q+nG5lBgArSnvGHlfqFBYJfwUqKWs5
+	 jaoFiisKw/GxAXqmTFRRfBb666AyHS65tjYWyD0GEwEmymVUuItpL5aMxIFbtKkkvQcxG
+	 7a1GkqljiHZAeec8KhqdQD8c/nLV6s1OtAdRsz00tiwvBCC9Mi0yxDyNSbNv99XNqqtma
+	 sC/diUVBmPAZJ5gvT8XtUpJaFu6dDLN/Y1TcNhriRC110G6PRNU/HNOF0LjnE2xwFdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bs3PVZpT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96416606A330
-	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 13:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96416606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131F1606A322
+	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 14:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB
-Date: Thu, 3 Dec 2026 14:27:27 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796304449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=KK8Aa7F5RYC1a0x4a+ftYwbH0XVowPsH2si0gOktzVqXk4i2TSco7JVJbEVl0rPZ3TRjGw
-	1BJN+YBWNIrrAmMieIzQbF60tsya11HS904FafRoQzLVxC1BHBS7QmOW7W2OY19B+e3nHx
-	gk4QKR86AnbwcZM/ssZBofuoBr+2BtUYP7PWYEj8g/hAJgCBWSHP6mRLkY+kIk5uuHPSyG
-	sdIvidjJCZixURNcrLv99O5XcJyrYPQCxX5PGFvpB7BQ4Drc9AjNhRMyLmDPs3gjBgvtMT
-	k6vaivzXzQeQpT+CZ/CoMd2uzo5ShfSWr2OMASLSKbhY48arwDc5WWeTolGOGg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796304449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
-	b=cX8JcVQBd6HO3rL0P6+AKhfaKnW/MU5iwSPNhG/dWBv3Wa02KUtORry466eOv6OTckJIFM
-	JeTlUnW2st9IlkAQ==
-From: Benedikt Spranger <b.spranger@linutronix.de>
-To: Rob Herring <robh@kernel.org>
-Cc: Vasilij Strassheim <v.strassheim@linutronix.de>, Krzysztof Kozlowski
- <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
- <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
- Dumazet <edumazet@kernel.org>, Lee Jones <lee@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, mfd@lists.linux.dev, Martin Kaistra
- <martin.kaistra@linutronix.de>
-Subject: Re: [PATCH net-next v5 4/9] dt-bindings: mfd: Add SoC-e SWIP parent
-Message-ID: <20261203142727.00b19361@mitra>
-In-Reply-To: <20261202183543.GA4076212-robh@kernel.org>
-References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
-	<20261120-devel-vstrassheim-soce-dsa-ml-v5-4-5de9225715e6@linutronix.de>
-	<20261121-lurking-bulky-crab-b9619f@quoll>
-	<4d56bd92d27429c3ac2cbcefac74c0327b3b3af8.camel@linutronix.de>
-	<20261201224803.GA3882869-robh@kernel.org>
-	<20261202112644.483fd845@mitra>
-	<20261202183543.GA4076212-robh@kernel.org>
-Organization: Linutronix GmbH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bs3PVZpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06251F00898
+	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 14:30:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308258;
+	bh=Lp87XJJWy8IfAvxCikGo1zR7mjJgeSHG/VsbJPAq2WM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Bs3PVZpTcUslHqxZM54A1iWaJ7f+EMd15l2FN5X6o+XQgmit+IVYYWVdP/gAzqCDN
+	 zdZM3iuzHRUkb0M3FBV85U/3IMrjhLOvqM+BLOaQZUQDuT+zkRcHGJcnseal8emNdj
+	 +w7xBS1cQvJXndVZEpszTTa7FMnQ3f1t3RsJeZbvxaUgQPZobAUvVQr/rb8NktVKQQ
+	 GjqU+NgDLiqR/Dy74gdyw0VhbtuNtIT0vIabEJc9NeYFNb2HarYNQ+M+s0zLEjf8W4
+	 3XoMYgr8pAMh+n97UE8GTXKxTfGjXObr43BiYhNRtajwRg9zh5f5P56bx8y8f+GMS2
+	 zI5c7SkjimroA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c335ff461aso4057789e87.0
+        for <mfd@lists.linux.dev>; Thu, 03 Dec 2026 06:30:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFO4GvcpDEEUjz7cQE9gkLPhXyB0guX91uUmFn1kJCYNJ5JkSlTFc/7oExVw4HyTm3RX/M=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/GybJgZpf/1UkuImt9KKZhDX7kjiB3nSeg5XVt8KN7H4WRa/7D
+	aN//qHz/tIbGwuaVlpIr2TnTpCS+YibGUEvCccWLmUMcpJlT0maApNLVgpBQf1rMuffzhAru6SP
+	zzhaGYZLltAMFiZSjR+zjHUnDxhY+jq8=
+X-Received: by 2002:a05:6512:a93:b0:5c3:7a30:ae30 with SMTP id
+ 2adb3069b0e04-5c37a30b03cmr642374e87.15.1796308257541; Thu, 03 Dec 2026
+ 06:30:57 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -90,89 +59,47 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261202155548.241950-1-fuwh1120@163.com>
+In-Reply-To: <20261202155548.241950-1-fuwh1120@163.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 15:30:41 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn3Y7j63vzETTa=3-Tw106ytYmmnf7w=jvbuiO=5Q=OAQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pUP-y6XGUVGLK5J-fYlzGBEcbj9-fhYJE0XmHdYbMbs-s0xnJvcErIfGU
+Message-ID: <CAD++jLn3Y7j63vzETTa=3-Tw106ytYmmnf7w=jvbuiO=5Q=OAQ@mail.gmail.com>
+Subject: Re: [PATCH v2] mfd: tc3589x: Fix resource leaks on probe failure and unbind
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: lee@kernel.org, sundar.iyer@stericsson.com, dtor@mail.ru, 
+	sameo@linux.intel.com, jg1.han@samsung.com, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2 Dec 2026 12:35:43 -0600
-Rob Herring <robh@kernel.org> wrote:
+On Wed, Dec 2, 2026 at 4:56=E2=80=AFPM Wanhui Fu <fuwh1120@163.com> wrote:
 
-> On Wed, Dec 02, 2026 at 11:26:44AM +0100, Benedikt Spranger wrote:
-> > On Tue, 1 Dec 2026 16:48:03 -0600
-> > Rob Herring <robh@kernel.org> wrote:
-> > Our goal is to handle the different IPs inside the FPGA by there
-> > own to be able to share as many driver code as we can.
-> > 
-> > > So again, "soce,swip" and "soce,swip-switch-00-04-0c-10" nodes
-> > > should be merged. For mdio mux, either it can be a child of the
-> > > switch or not in DT at all and instantiated from the switch
-> > > driver.
-> > OK. We can do that. And the I2C controller, the interrupt controler
-> > or the future 507th incarnation of the D-CAN IP, which someone
-> > compiled in?
-> > 
-> > To enlighten this:
-> > The board we are working with is a PLC. This PLC has an extension
-> > bus. There are modules available for this extension bus, like analog
-> > IO, digital IO, power measurement, PWM, and also some communication
-> > modules. This bus is capable of transporting a CAN signal, so why
-> > not add some glue logic and a transceiver in the module? The heavy
-> > stuff can be done by putting a D-CAN IP in the FPGA behind the
-> > existing addressdecoder. Should that D-CAN IP be part of the switch?
-> 
-> No, those are clearly separate components from what you describe.
-> MDIO is very often just part of some larger block and your register
-> layout makes it seem that way here. So only knowing about switch and
-> mdio IP steers us in one direction.
-Vasilij mentioned the different IPs and I thought it was clear enough.
-That's our fault...
+> tc3589x_irq_init() creates an IRQ domain that is never removed on
+> subsequent probe failures or driver unbind. The parent IRQ is also
+> left registered if child device registration fails or the driver is
+> unbound. IRQ mappings created for the MFD children must be disposed
+> of before removing the domain.
+>
+> Register a cleanup action with devm_add_action_or_reset() immediately
+> after creating the IRQ domain. Use devm_request_threaded_irq() for
+> the parent IRQ and devm_mfd_add_devices() for the child devices.
+>
+> This ensures that devres unregisters the child devices and frees the
+> parent IRQ before disposing of the IRQ mappings and removing the
+> domain.
+>
+> Fixes: 09c730a488c3 ("input/tc3589x: add tc3589x keypad support")
+> Fixes: 15e27b108824 ("mfd: Provide the tc3589x with its own IRQ domain")
+> Fixes: 1383e00f79a7 ("mfd: tc3589x: Use devm_*() functions")
+> Link: https://lore.kernel.org/all/tencent_B020C4282210FCEB4C140D22B8A5E7C=
+4C307@qq.com/
+> Link: https://lore.kernel.org/all/20260921104730.354304-1-lgs201920130244=
+@gmail.com/
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 
-> Plus, the MFD says it is for the 'ethernet switch core' which in no
-> way sounds like it is just some generic infrastructure in your FPGA.
-Here the things start to become *REALLY* messy:
+This looks nice!
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-The Switch IP itself is a shell. It contains different IPs:
-The switch itself, an interrupt controller, the MDIO controller, the
-MDIO mux, an I2C controller, and so on.
-Some of these IP blocks need a runtime license to be enabled. The
-license management is dealt in hardware, so no interaction is needed by
-the linux driver. But to handle these IPs by a driver, we need to
-enable/disable parts of the device tree at runtime. MFD cells are handy
-here.
-
-And there are variants. What makes it hard to handle is, that these
-variants share same IPs on different addresses or even worse use the
-same registers with different layout. Vasilij is working on that
-(regmap). And there are PCIe cards with this switch...
-
-> > Hopefully this example makes clear that we can look at our FPGA
-> > like a breadboard. The base part (MFD) simply contains an
-> > addressdecoder and some configuration space to detect what is on
-> > our breadboard. The "chips" on our breadboard are the different
-> > IPs, which can be individually used in that bitstream.
-> > 
-> > Therefore: different "chip" (IP) -> different MFD cell
-> 
-> Does instantiating the child devices depend on this config space?
-Yes. In the config space (a RO register space) are information stored
-about what IPs are available and unsable. BUT thre are also
-informations whitch are needed by the individual drivers.
-
-> Or the child drivers will access the config space?
-As described above: Both need access. 
-
-> I'm guessing it is the former because your driver only reads a
-> version register. So can't the switch, mdio, d-can, etc. parent just
-> be a simple-bus? (Lee is asking basically the same question.) Are
-> there resources for the FPGA that need to potentially be managed?
-> Clocks, regulators, etc.
-For now: yes. But we have to handle the variants and runtime license
-stuff. With that in mind I am not shure.
-
-> Is what's in the config space itself fixed or discoverable? It's not 
-> clear what the actual config space is given it all just overlaps with 
-> the switch. How would you handle config space changing?
-For now we are not talking about runtime reload or reconfiguration of
-the FPGA. Therfore the config space is fixed during runtime.
-
-Regards
-    Bene
+Yours,
+Linus Walleij
