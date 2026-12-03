@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268431;
-	b=yC20jxfqzUHrGwreY9kU87M+I/nat6t76u7jGqsau+JfV8WhziGlwagPu4XymQLC64ER
-	 OAu28M8QoIcKc9WwMxw80PByiKXYLYf2sHa/8YFaFNXByTlrb7pW6ydUJ07UwZmBBEKke
-	 GeIz9yz+WifrGuxGlF6zCau2X/kY9pR823hPYN6hVAw6O7EXRoq83l2xN/HVkIHLCDXHr
-	 PrkSXItKGleUnKflr62g9jRp7Kv+9ou2765o0PbB2RCS9bl021cmtYBFLXkHhfDmfWJXK
-	 kWV68CfWdM93IiBCn0Lg4qiBTGooaR8eSuum9SShBpQxqApH/S+r88R634AUmsHBnuA==
+	t=1796278767;
+	b=O78cM+wl2TPp/Ubk451oaoe3rSHgiLw3dH40RtLJg9wlY6Z6WYBjWw2cPBiKUWygYbus
+	 4x1OtJ6V9xnSIjmgnFwp0oPt3re9zhdUJ023h2t8uOCq/rcx0J/eQ0JR4K0Qyl4beFimK
+	 RtRvq11AcCQMycXNJeLasohpg3Ppi7CTcgsuPmexAcM7sG1ZdWpfx3ldOZPPPd3vrGC5s
+	 5vHqjQa+3MBX8NElg/J2EvlW6PKtvRIRJFoN2JM4jk7UJ9DWNmOuZ8TbVI5wR80gHaMS/
+	 gqTUbzhEA4KW+066j6gzYdehOJA35/JwIDT38Vicer8ehWHQx7DuMYG2r/u0DDVaNVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268431;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=nupBd6jgJkLmSKubDx/+zcXK5EZaDXi0VebmE3kfNjI=;
-	b=Mjh2iycbnRGoYxA03XaSK2jWPU1ZGzgGu+OmiBZzs7NMMaooPkTTdYlPZJreG802R3GE
-	 pyOyo56ApQ5yKIMwpPd627UGOSkQzb0doy+CFHfHdz0XyU98zT+E5U2NkctedihtWDPBi
-	 IzVSGPMJte2OKI7pPEdZ6fVw7eBdMd9itGPPHeWfE012AAjbjMuWkUsn/fcVEwyBhE0J7
-	 PUq7Pz5zIJ47PkI/FhMtbP3Qzbj06BjqOG2ZgV/z9vyTYDXfvHPkh4ZQR6kqbSlHK1QUS
-	 EgQxjZSYQWo46kVtKiAqC6ZzTMOJt9k4r3nnQI+kIJaaJS6tSmx2o9Jk9WfRBuZxYYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278767;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=hCfwpi0t5PTNkmrJlROR9jhwMYmU61cLjprHnV/bCog=;
+	b=X7P9A6IjQEkvKMMLUHIhbNqOA5vzNxGGmnDV2h1pKDZUag1m7bmmo70oMGWVf8HjWhWQ
+	 Y9slH3e4XUScgPgIl8fKc+VX8q0FLYSDzJ0HRyo9nWYrhHCk9B/4+r7m+QFV75/6zqv9b
+	 +7FtVvOvXkpdvqjEeF7sJ5EG4hNMlpqBwIYx9feMEhcIh5I9csn468HndakvD45EuSf/S
+	 OFq18Ghw3LqrABv9cphHFDnZG7ZlWfw9vAoZ5IlMkQrAVkdCo9wfTR/niZptDV9rHIuXN
+	 5F0hG2t3lrhcrjyJtIWhdyE/Fz0dj6eHCcyrKhQGUz0BalEGXamyYF5dL1rQIHa5G5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XZA0Sv3Y;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Go62UUDt;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294B9606A684
-	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 03:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 294B9606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90133606A322
+	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 06:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90133606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XZA0Sv3Y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=nupBd6jgJkLmSKubDx/+zcXK5EZaDXi0VebmE3kfNjI=;
-	b=XZA0Sv3Yu4r5AHte814HRmGQI/9SLaxtiK8YqAVamINWcbhmJIG76WSCri7PvP
-	/KYswNHguNg2cG6ETL4rGwmjpkazkdBBapjaPyL19yjGQSn20uGPrGbgp05poBq3
-	eKMdmWATudIQoirEZgYxk9v9JPPLGTx4orpfszYUJHl5g=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCHS8t_4RBrGVQDLw--.13791S2;
-	Thu, 03 Dec 2026 11:26:56 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Aaron Kling <webgeek1234@gmail.com>
-Subject: Re: [PATCH v2] mfd: max77620: publish module aliases with variant match data
-Date: Thu,  3 Dec 2026 11:26:53 +0800
-Message-ID: <20261203032653.54714-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <179198324452.839288.10919510385745503720@kernel.org>
-References: <20261014032139.10971-1-hppiscas@163.com> <179198324452.839288.10919510385745503720@kernel.org>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Go62UUDt
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56ef0eb01;
+	Thu, 3 Dec 2026 14:19:20 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: lee@kernel.org,
+	aaro.koskinen@iki.fi,
+	andreas@kemnade.info,
+	khilman@baylibre.com,
+	rogerq@kernel.org,
+	tony@atomide.com,
+	j-keerthy@ti.com
+Cc: mfd@lists.linux.dev,
+	linux-omap@vger.kernel.org,
+	liguangshuo@mail.sdu.edu.cn
+Subject: [PATCH v2 0/2] mfd: Remove LP873x and TPS65218 child devices on teardown
+Date: Thu,  3 Dec 2026 14:19:17 +0800
+Message-Id: <20261203061919.586692-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261126132803.4091137-1-202300460064@mail.sdu.edu.cn>
+References: <20261126132803.4091137-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -66,29 +63,33 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCHS8t_4RBrGVQDLw--.13791S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr13CrWrKr45Zr18Cr1ftFb_yoW3WFbE93
-	43tFW8t345G3W5Ga17KryFvFWxAayxGrs7Z34jkr1fKryrJ3Z3Xw4DJF1jvw1Sy3yrKFZx
-	KrZIgw1Ig3y3WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUAucPUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gB3QGsQ4YAv4QAA3N
+X-HM-Tid: 0aa23a8eb4f403a2kunm1d28153d4f1e10
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSx5IVklCTRpJQk5NTENMH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=Go62UUDtfLDwNbmbSniVBYVfxwjQsu98jzvKMN3oA0k//ytJ9XV/lv0vFa3VxzfLbcbv0gRmhooErpItAsy4gnHmOtxCY5EfP+1x5r2rbQ6YpCupuJ52c17yXJ++V09tGYhk5Lh5FK9Upy5+OxTsBv0xCe4Deol30+zAv163GZI=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=hCfwpi0t5PTNkmrJlROR9jhwMYmU61cLjprHnV/bCog=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Lee,
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-You're right: the array only provided addresses for enum values. It
-isn't needed to describe the variants. MAX77620 is currently zero,
-so treating a NULL match-data pointer as an unknown chip would also
-reject MAX77620 if the IDs were cast directly. For a revision I'd
-reserve zero for no match after checking users of the enum, and use
-the same nonzero IDs for the OF and I2C entries.
+Pair child device registration with removal in the LP873x and TPS65218
+drivers.
 
-I'd use .name and .driver_data in the I2C table and capitalize
-"Publish" in the subject. On the registration point, MFD_MAX77620
-is tristate, but builtin_i2c_driver() doesn't supply an unregister
-exit path. Publishing an alias is about loading the driver; it
-doesn't make removal safe. I wouldn't switch registration macros
-as part of this change.
+---
+Changes in v2:
+- Return directly from devm_mfd_add_devices() in both probes.
+- Correct the TPS65218 Fixes tag.
 
-Thanks,
-Pengpeng
+Tian Xuechen (2):
+  mfd: lp873x: Remove the child devices on unbind
+  mfd: tps65218: Fix potential use-after-free by child devices
 
+ drivers/mfd/lp873x.c   | 7 +++----
+ drivers/mfd/tps65218.c | 9 ++++-----
+ 2 files changed, 7 insertions(+), 9 deletions(-)
+
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
