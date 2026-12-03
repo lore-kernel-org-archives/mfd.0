@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287363;
-	b=DCcLfKof1fGpGaXH1dzpEwVlRG9exIigoNuTyzi479tCkJn54K7B8yUGF8iKcClbc+hX
-	 d3toPX0XbnLHApA4OSPZGJhdLuRSEd3j16bOuM2P0c5t4221rjDPXcgiO9elryepqPUnB
-	 Xz2sjuy1iOlfL5M6TzDmLLMKjO5BzLRFKztHUWiNh8COT+pVHAxYyx4dAN6Ly4FRen1pg
-	 WaUNfoalImPbyhjdTqxJ9VsjrqsT7JBz5daluhlD6YVqJWA1wFiaTRgLZ0a4VM10/SUuT
-	 8ltr00Kvh7paupzoS5dYBsZJuw5U+CbmklVZmOa3b1nZT+1mES5rBZ6HxD5QTTD4aZA==
+	t=1796294009;
+	b=lsU4yWjweWhFXuQ4Gr2L1JsGOw/9qcYj+gx1zSNbnUMaLqCOXp2OnDrRev+Tm0kwVS/C
+	 nP8+S97oiy/tRnkJ8fwnAYnI/7q+T+Yth1p0q7sKJwa/wXLsryfz2R4jdrzCUF0xXFmiw
+	 V5WfFktU8rWj8RGMuW6MbRi4aHUr/Uy+wxZzsW0K6fLhLMpo1X6kzoB7FKFoQR/3H0Njp
+	 0CCYCCSTKQ5iBpgksfWq0aNEd0NI1kRi8kYRf1Q2kRtnOPGNX5NJtyVp7s48SIUfASa+v
+	 4rVce/F7jzR4CtZKeK+fgUyw2fPwsERId0jec3vv+1piahDJhBzY4X522KDBOV7iGxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287363;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H80eyxRUWeDTeVUZgKtyyC7ZdTSuZHvkkoeO95mx6aI=;
-	b=axNogqaPwmnebsFr8uE2yBU7KrUVi1Wld98UNNUKBVhkAhHC4H89QixlD9i94pK1GHA3
-	 yKrvqxq4Ws1k9zhZF/E+heyPE8AEQsoriBUyV3XqTyULwVDbfKD/B1yBM8DbJWh6z+RWB
-	 c/h0e8y50ZcD2S7eDJ9RU1H9nGe9uqLGrW79jnsIAHlLTKSvsBBdstf/iRQzYraEiZ44z
-	 DscQPIHpRbUi0sb+U05qnbWmDSVck5I8wxArQ8RQQScyNJDPdjxzNzC/07yIqp3hC5r8s
-	 UwTRSvyjnzJGzOuEyeUK1cdsaqoK13oCj+hI3m52VqvdFyoiAb3V2A0OmCq8gV0AQ5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294009;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:From:To:
+	 Subject:CC:X-Mailer:References:In-Reply-To;
+	bh=kB2syiKhC9bjaU5mqvqd0vum2QBL7/A7IKRA6YwHpsk=;
+	b=am6/tGokDGsGwqv0LaeX7AyDHqvf+DFCS3MzplMDrFpDYSwJA+wv13bbKcnAg7rwqQar
+	 WS0JOHv8wrOx/+oXP9zOESWn01YIKtJfPbVNi9KK7WDv0162d+Iz7NUbjHTClAEexcoUa
+	 X2vUXuu9J9etQVRXPPyaqtk7lObeSNrmrGuwHbroFlA9kyR4XUzWfQSxp3mgOb/tskkph
+	 dVB2ziC09AKNeeDr/IS/34W9rsiRsYNi135XGF1txwJyE3wSQDwwnRriRuANP6KwEDdFO
+	 jYOIDCFbnayUPDMhECdaXAt/WQc8fnPR8CDA2yncsnoUGNTUGA+F5h2pjfEeEk48AUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYPNmxc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=rlJR7016;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CC1D1606A322;
-	Thu,  3 Dec 2026 08:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC66606A32C
+	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 10:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC66606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYPNmxc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E31261F00896;
-	Thu,  3 Dec 2026 08:42:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796287363;
-	bh=H80eyxRUWeDTeVUZgKtyyC7ZdTSuZHvkkoeO95mx6aI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dIYPNmxcC3gxBaqoqVWmfp2jGbZTTMB0yRppC3SHjdJIRN37E1SlHBT8b4z2JBMHg
-	 +8rEs/8zKkat8T2lC48A8h+e+yGMCPHKYXNd8Het/dc3ncZLnJeODfgJtFcS+hIt5v
-	 eO+o8A6qlHZf5mrhl0yZxppjuoqO4h25YRB2x3okuVGWR991vNN0MJaRTtCzh5gEm8
-	 sXypmhz/krLzg4bRU0ewGqfWMqXVFt1x6buLiTQ/1BzDh2tiBwRacJ/AHSXPP4zsIx
-	 A4rkiHX7kIqskglRsgqjNY6ew2Z3lFm5GD6RtWkusRDZPtvzJNi/fsnuM4HMFRvt7j
-	 RKelUuj3qx+Rw==
-Date: Thu, 3 Dec 2026 09:42:40 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
-	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org, 
-	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com, 
-	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-Subject: Re: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
-Message-ID: <axErH3IMK3iNrQt9@monoceros>
-References: <20261201194434.3132187-1-john@phrozen.org>
- <20261201194434.3132187-3-john@phrozen.org>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=rlJR7016
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796294009; x=1827830009;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   from:to:subject:cc:references:in-reply-to;
+  bh=IInby7D8VMWvWoBEaoFfCZ0bSrXFDTkNf3KQQYF1ZyM=;
+  b=rlJR7016ce14VQOSX2PJ/Kg35pstPP5EXUlAt/sezNvn77CqfKX3P/8+
+   62RlNHcMz/7VSX35RXIYGc46DDU5Rt3Oqgpdn53HvdHMppF6sb64oHWVl
+   lqy/uPDJEC8/vt571CEWEobMXQeQGn/W2WFihEuJMtV2qTMOPYM3hfxuI
+   u6TsHJCDgZXptVttrAQWGeMsGsHV3leFZoWcDG83APDeT9IrNIXdTyZBe
+   RmfChatoJUYUhwYQy3RIfQ8v9KP0rID9cz4s3Bt4qE0+YssrPcpS3pXye
+   mzI33QQTjgCAhp47fuQXSLHkIJLfaKZisf/i2VLuzXvfB2rhYYSsU+zrS
+   A==;
+X-CSE-ConnectionGUID: dxWyttWfR9uyrPFkS0KKJQ==
+X-CSE-MsgGUID: yOV6ahdQRSWPTdF94v/C0Q==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="78292954"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:33:28 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 3 Dec 2026 03:33:28 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 3 Dec 2026 03:33:27 -0700
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,47 +71,106 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="k425x4kfgfweoac2"
-Content-Disposition: inline
-In-Reply-To: <20261201194434.3132187-3-john@phrozen.org>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 3 Dec 2026 11:33:26 +0100
+Message-ID: <DNB12YEJ8J0F.Z66NFYUHGS5O@microchip.com>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH 1/4] mfd: ocelot: Select the chip through match data
+CC: Colin Foster <colin.foster@in-advantage.com>,
+	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
+ Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-1-567d811fe1de@microchip.com> <179568560270.32537.14032655101111129070@kernel.org>
+In-Reply-To: <179568560270.32537.14032655101111129070@kernel.org>
 
+On Wed Dec 2, 2026 at 1:34 PM CET, Lee Jones wrote:
+> On Mon, 23 Nov 2026, Jens Emil Schulz =C3=98stergaard wrote:
+>
+>> The SPI interface bootstrap, the chip reset and the child devices are
+>> hardcoded for the VSC7512. Describe the serial interface configuration
+>> target, its registers, the IF_CFGSTAT readback check and the padding
+>> byte calculation in SPI match data, and select the soft reset register
+>> and the child devices in the core by the chip it names. This prepares
+>> for adding the LAN9645x switch family.
+>
+> I support the idea, just not the implementation.
 
---k425x4kfgfweoac2
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
-MIME-Version: 1.0
+Thanks for the review.
 
-Hello,
+[...]
 
-On Tue, Dec 01, 2026 at 08:44:33PM +0100, John Crispin wrote:
-> +#include <linux/array_size.h>
-> +#include <linux/mfd/core.h>
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
+>> +struct ocelot_cells {
+>> +	const struct mfd_cell *cells;
+>> +	unsigned int num_cells;
+>> +};
+>> +
+>> +static const struct ocelot_cells ocelot_cells[] =3D {
+>> +	[OCELOT_CHIP_VSC7512] =3D {
+>> +		.cells =3D vsc7512_devs,
+>> +		.num_cells =3D ARRAY_SIZE(vsc7512_devs),
+>> +	},
+>> +};
+>
+> Please select the 'mfd_cell' array and its size using a switch() statemen=
+t on
+> 'ddata->chip' inside ocelot_core_init() rather than introducing a wrapper=
+ struct
+> and an array of arrays.
+>
+> Also, we already have helpers for you in:
+>
+>   include/linux/mfd/core.h
 
-Please don't include <linux/mod_devicetable.h>. I work on removing that
-header and <linux/platform_device.h> already gives you of_devcie_id, so
-you can just drop it without the need for a replacement.
+Will do. In v2 ocelot_core_init() selects the cells with a switch() on
+ddata->chip, and the soft reset register is selected the same way
+instead of through the ocelot_soft_rst[] table. A separate patch before
+this one will convert the existing VSC7512 cells to MFD_CELL_OF() and
+MFD_CELL_OF_REG().
 
-Best regards
-Uwe
+[...]
 
---k425x4kfgfweoac2
-Content-Type: application/pgp-signature; name="signature.asc"
+>> +	for (i =3D 0; i < c->num_cells; i++)
+>
+> for (int i =3D 0; ...
 
------BEGIN PGP SIGNATURE-----
+Will do.
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRK30ACgkQj4D7WH0S
-/k4XLwgAtyrAnkbnnc00BrJvoHIFvuW14IASwxlIBM47VN7La269KlGVtd9/lBCQ
-pc4EmoSxVEcD24xmfyZ57AEKsa7RpG1yq+ZNOt9oEkg3J3fjShOBnWBlZbzW2TGz
-4BGlTHcIqzlscK9rFppMnxlRnZHU5K8OH+Wq7zuc7j2ajxS3/ewry/e/1+qtepP+
-xwS+fHT6asIqsyRD+HEJ9Hl4/OK/GA0bzPkq3tINbLJBh19jStfp2i9rxQRc9Cpb
-KOWNHRPK1gvq1GKc5zbqkY5cKHOQ9vHIsDh9cCOqeXkliI2b7LrLaVJ//pJGUFHp
-pBt2hFoRLxHRZx51DzZfM/5vv3MdBA==
-=GI+1
------END PGP SIGNATURE-----
+[...]
 
---k425x4kfgfweoac2--
+>
+>> -static int ocelot_spi_initialize(struct device *dev)
+>> +struct ocelot_spi_data {
+>
+> May I suggest that we ditch this pdata strategy and assign these based
+> off of an integer that you pass through .data?
+
+Yes, in the next version the OF and SPI match tables will only carry the en=
+um
+ocelot_chip value, and the probe sets the chip specific values in a
+switch() on it.
+
+>
+>> +	enum ocelot_chip chip;
+>> +	const struct resource *cpuorg_res;
+>> +	unsigned int if_ctrl;
+>> +	unsigned int if_cfgstat;
+>> +	u32 if_cfgstat_si;
+>> +	const struct resource *gcb_res;
+>> +	int (*padding_bytes)(u32 max_speed_hz);
+>
+> Function pointers at driver-level give me the ick.
+>
+> Again, if there is no other way to do this other than in a function, you
+> can call it from within the correct case of the switch() suggested
+> above.  This way you can keep all of the chip specific logic together in
+> a coherent space.
+
+Understood, the padding calculation will be called from the case of
+the chip in that switch().
