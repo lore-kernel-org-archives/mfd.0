@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294859;
-	b=KBXoMnw3tm2bGHdC7AaiQF4aJXZaDIwvYq3VAW5ATaLgI3mMOT0nTslRkDuIUcnYK/FR
-	 t4kPsDGivDDmVo3s9NVpKzGGDZ3mFPesMXStbk4ARlBI9hh5TNRybo+80tXSc83Mo3hht
-	 rqKiTZTstq4z2fsb1n+ACORxlItvW/gvoK3OcrueGY2t/go5TO3bH94GeWod5FwuTiYTV
-	 glkCf7y4azEx42Sai74hMKQUEj/qx4j5GnZca8HkcOOv+1qJogc+oFCdaBjrIn1sNxgx0
-	 z18MzWEPOedSYs0SwbRfYVNnvzXpHYDpBvZ4J9HzbylsdspiWa0e4GY1lFHUzBs5p0Q==
+	t=1796295263;
+	b=RM3Ui+/BkuMGSlFDCTDo6GEH7luzPwRZLreyer1vLnCuAxceWyavxQJWk/z78dSPb1RE
+	 +xNzKBwFzV8N87IH+3rEvmSQWxIeY8ZQDiPGUHfodqFPhZTrzSNQp953QJp+aklujis1J
+	 sEajD7C4qVRxUgIr4N18zj/+Y2KoB955pqFy7jjwx0r0q9jJ6/4V2Rg9fIThXMiSdaZu8
+	 Bj7SfWS0zeE96Nq/RiCTSs/tH3Git9cqiPaN+oSIWhZLYVzMVH0C2vXLyF2ih/y5Urd+A
+	 wAUF1p+q5r30/ApMNiy58owaskqq3tH4gu6yNbLCe6JogBn/kHc9l1F3Tuw328/sa1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294859;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
-	b=T3Z0EqWivDsNGc3L1XUUaTW6SAOJWaqd+0XbvLZjNxKlIBxNBD106H9KrxdfqAD7gKUF
-	 KU6K8LQejE3U3esrQkawelMe/xGkXHg5xbAhDfUCnUdjoiAfUascXsyB5sDl9D2Rh6XgO
-	 H3v39kPjrrR4hBZOdXyo2dhviuHfGdnIF9U/4IzftZavM9X7/CfLgIvlgqE273h6cV0xb
-	 nyrex0vE7O2Jdtp2mbQA6tDdF54OLhrJBtVHRxcCT5TBvaVoGf4cRogtSP642rsyTV4aB
-	 U77MDqh4XqQYN9sSStWt4TiNNOjHCpeOdjIt3W8hmVP1SnqfmBuLa++jXqnOb2BRgBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295263;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:CC:From:To:
+	 Subject:X-Mailer:References:In-Reply-To;
+	bh=C39zQ4LXlPyuCpxT/WW5gm9DPnrT5xLk1GnrAGyYHXI=;
+	b=2G0uJZi/LslKhZ/2Mr+9nnXjs3KWHf+29jh2QNyXd1IY2s0I3VUtPh84GYMv2HgwgpUu
+	 pj6whH4I7dYQyVegl3eaZzXREBMQiDd4sJUAP4hZhqcRQm9MXTRkIxLMjfHxtHic0xJK5
+	 w7AcVK4aUIBAhRmC3iiDt86z7LZe2prjrDmDMwCfohWBYYhFM645a4JeCPOqlsorPjflV
+	 kYqxHXpD9NeaFXIPiogUIYckTPHq6+NYk3hAVp+p8arH6kzwjOsiZMkyqQdmhxAJmxrip
+	 S8VVNxA6pqFr1GbF/Lr/ZjgvTPPHfPMFVuqK1bKqa1IsrHbkOGNVHdo7gcdpM1m8LIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lI/LK9Dg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fa61Q89m;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7645F606A32C;
-	Thu,  3 Dec 2026 10:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9085606A32C
+	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 10:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9085606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI/LK9Dg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 752D91F00896;
-	Thu,  3 Dec 2026 10:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294859;
-	bh=5ocAGgR7haJy2sKBi8JnyfbGoaphIHG4IXDE2Ckk1dY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lI/LK9DgymiIgrHUY71eajbZ+tv5TAtmlL6ti8c2rEq/IfzZ7q/aQY/3wxWZemkxC
-	 IjLk4bI5Oq9n88gd9jSHjxJlr0jNmFrU5iVCsqgn+NKfQDrMgdebRRXHo9BL9IkVy5
-	 dkTn7fRTlQUvRbM5ggNyMMfPeCmh0opozNXtn1L+Pc/2avB0uFLlCVSKDXL8jEN5k/
-	 NI/HD6WVWwtoSRwtJIgVVh9cTSbq+zrHiC/rf0vwC8i2v79vgQCNIp3EYQBwyCQSPX
-	 ZRQfhi0mfIFVM+JracZWuiq74dtrlK8znKQc09cUiUr6GFlxA1ZYmJNLl6gScEI8Us
-	 GX04e3jV0CN8Q==
-Date: Thu, 3 Dec 2026 11:47:36 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Christian Marangi <ansuelsmth@gmail.com>, 
-	devicetree@vger.kernel.org, lei.dong@airoha.com, Linqi.zhang@airoha.com, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org, 
-	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com, 
-	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
-Message-ID: <axE-SRESi4pZFykp@monoceros>
-References: <20261201194434.3132187-1-john@phrozen.org>
- <20261201194434.3132187-4-john@phrozen.org>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fa61Q89m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796295262; x=1827831262;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   cc:from:to:subject:references:in-reply-to;
+  bh=GnJ3RaLDs1j68Gps3HjGnQ1nTkU6K/rXpzZ4gQmpGk8=;
+  b=fa61Q89mmK8wooxXrkXnXKF58thaYh0z0MbscI/puS6kdhTEkyoVwU/S
+   ctfoiLroIvRYVwqLKXtUT0+O6rk+YN/VS5CJRrUj2gcmjn17eLSXDbZ8k
+   wheDddaqKkQiU6UHOWj578m6s+Rbn1lQegguT+/9o3ptthqyjwWlfrqlv
+   9CAhAfOgLd4yUFHaq6tRljsHbu/jB7Nq4lmPNzeVdF95u1vBLfnUIGRut
+   bn/QD8eHZF5Dwh6ivmxBPSTqCDftw200K5RLtFY9ZLkjzLhQ3mHoyKQnN
+   kmkP8g7uCFmYwSwE8y0GsyyM3YYpCdK1tXFG8mgUtiuNsqQDaDScrqoEF
+   A==;
+X-CSE-ConnectionGUID: 9kjz1mPHRSmrm5sfDNW8bw==
+X-CSE-MsgGUID: +L1aeqbaSlKEG5FBdrycxw==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="78293692"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:54:22 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 3 Dec 2026 03:54:21 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 3 Dec 2026 03:54:20 -0700
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,313 +71,116 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gsqawekepdgi3ae6"
-Content-Disposition: inline
-In-Reply-To: <20261201194434.3132187-4-john@phrozen.org>
-
-
---gsqawekepdgi3ae6
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
-MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 3 Dec 2026 11:54:19 +0100
+Message-ID: <DNB1IY7PUUEH.SX2T668D5OV8@microchip.com>
+CC: Colin Foster <colin.foster@in-advantage.com>,
+	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
+ Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH 4/4] mfd: ocelot: Read LAN9645x registers in a single
+ SPI transfer
+X-Mailer: aerc 0.21.0
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com> <179568544891.32537.5068972183702816273@kernel.org>
+In-Reply-To: <179568544891.32537.5068972183702816273@kernel.org>
 
-Hello John,
+On Wed Dec 2, 2026 at 2:35 PM CET, Lee Jones wrote:
+> On Mon, 23 Nov 2026, Jens Emil Schulz =C3=98stergaard wrote:
 
-On Tue, Dec 01, 2026 at 08:44:34PM +0100, John Crispin wrote:
-> The AN7589 flash map has a 4 bit set-id per channel instead of 3, and
-> the channel enable moves out of the map word into a separate register
-> at 0xe0, one bit per channel.
->=20
-> Describe both layouts in match data. A SoC with an enable register uses
-> it in place of the enable bit of the map word. That register holds 32
-> channels, so the channel count moves into the match data as well: 32
-> for the AN7589, 33 for the EN7581 as before.
->=20
-> The AN7589 PWM controller has no device tree node of its own. The GPIO
-> system controller MFD driver registers it as a cell. Match the cell by
-> name and use the device tree node of the parent, which is the PWM
-> provider.
+[...]
 
-Why do we have this difference? And why is the PWM's parent device the
-PWM provider?
+>> +static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
+>> +				       size_t reg_size, void *val,
+>> +				       size_t val_size)
+>> +{
+>> +	struct ocelot_spi_regmap_ctx *ctx =3D context;
+>> +	struct spi_transfer xfer =3D {};
+>> +	struct ocelot_ddata *ddata;
+>> +	const u8 *regu8 =3D reg;
+>> +	u8 *buf =3D ctx->buf;
+>> +	u8 *valu8 =3D val;
+>> +	size_t off;
+>> +	int err;
+>> +
+>> +	ddata =3D dev_get_drvdata(ctx->dev);
+>
+> Define and initialise this at the top.
 
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
->  drivers/pwm/pwm-airoha.c | 116 +++++++++++++++++++++++++++++++++++----
->  1 file changed, 104 insertions(+), 12 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-airoha.c b/drivers/pwm/pwm-airoha.c
-> index 0cf6b011520a..14f8948dc6ea 100644
-> --- a/drivers/pwm/pwm-airoha.c
-> +++ b/drivers/pwm/pwm-airoha.c
-> @@ -23,6 +23,7 @@
->  #include <linux/mfd/syscon.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
-> +#include <linux/property.h>
->  #include <linux/pwm.h>
->  #include <linux/regmap.h>
->  #include <linux/types.h>
-> @@ -53,6 +54,7 @@
->  #define AIROHA_PWM_REG_GPIO_FLASH_MAP_SHIFT(_n) (4 * (_n))
->  #define AIROHA_PWM_GPIO_FLASH_EN		BIT(3)
->  #define AIROHA_PWM_GPIO_FLASH_SET_ID		GENMASK(2, 0)
-> +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE	GENMASK(3, 0)
+Will do.
 
-What is bit 3 for en7581? If it's reserved and reads as zero, you can
-set it to GENMASK(3, 0) unconditionally.
+>> +
+>> +	if (reg_size !=3D OCELOT_SPI_ADDR_SIZE || val_size !=3D OCELOT_SPI_VAL=
+_SIZE ||
+>> +	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
+>> +		return -EINVAL;
+>> +
+>> +	off =3D OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
+>> +
+>> +	buf[0] =3D regu8[0];
+>> +	buf[1] =3D regu8[1];
+>> +	buf[2] =3D regu8[2];
+>> +	memset(&buf[OCELOT_SPI_ADDR_SIZE], 0,
+>> +	       ddata->spi_padding_bytes + OCELOT_SPI_VAL_SIZE);
+>
+> Why not use memcpy()?  Or start from a pre-initialised space?
 
->  /* Register map is equal to GPIO flash map */
->  #define AIROHA_PWM_REG_SIPO_FLASH_MAP(_n)	(0x0054 + (4 * (_n)))
-> @@ -61,6 +63,8 @@
->  #define AIROHA_PWM_REG_CYCLE_CFG_SHIFT(_n)	(8 * (_n))
->  #define AIROHA_PWM_WAVE_GEN_CYCLE		GENMASK(7, 0)
-> =20
-> +#define AIROHA_PWM_REG_GPIO_FLASH_EN		0x00e0
-> +
->  /* GPIO/SIPO flash map handles 8 pins in one register */
->  #define AIROHA_PWM_PINS_PER_FLASH_MAP		8
->  /* Cycle(Period) registers handles 4 generators in one 32-bit register */
-> @@ -78,6 +82,14 @@
->  #define AIROHA_PWM_NUM_GPIO			16
->  #define AIROHA_PWM_NUM_SIPO			17
->  #define AIROHA_PWM_MAX_CHANNELS			(AIROHA_PWM_NUM_GPIO + AIROHA_PWM_NUM_=
-SIPO)
-> +#define AN7589_PWM_NUM_CHANNELS			BITS_PER_TYPE(u32)
-> +
-> +struct airoha_pwm_soc_data {
-> +	unsigned int npwm;
-> +	u32 flash_set_id_mask;
-> +	u32 flash_en_mask;
-> +	u32 flash_en_reg;
-> +};
-> =20
->  struct airoha_pwm_bucket {
->  	/* Concurrent access protected by PWM core */
-> @@ -88,6 +100,7 @@ struct airoha_pwm_bucket {
-> =20
->  struct airoha_pwm {
->  	struct regmap *regmap;
-> +	const struct airoha_pwm_soc_data *soc;
-> =20
->  	DECLARE_BITMAP(initialized, AIROHA_PWM_MAX_CHANNELS);
-> =20
-> @@ -417,9 +430,52 @@ static int airoha_pwm_sipo_init(struct airoha_pwm *p=
-c)
->  			       AIROHA_PWM_SERIAL_GPIO_FLASH_MODE);
->  }
-> =20
-> +static void airoha_pwm_flash_en_reg_get(struct airoha_pwm *pc,
-> +					unsigned int hwpwm, u32 shift,
-> +					u32 *addr, u32 *mask)
-> +{
-> +	const struct airoha_pwm_soc_data *soc =3D pc->soc;
-> +
-> +	if (!soc->flash_en_reg) {
+The address will be copied with memcpy() in v2.
 
-This register selection is quite complicated already. Is it possible to
-set .flash_en_reg and .flash_en_mask for all device variants and drop
-the condition check here or simplify otherwise?
+The memset() is there because the buffer is both tx_buf and rx_buf, so
+every read overwrites the padding bytes with the received data. In v2
+the transmit and receive buffers are separate. The transmit buffer is
+zeroed once when it is allocated, and a read only copies the address
+into it.
 
-> +		*mask =3D soc->flash_en_mask << shift;
-> +		return;
-> +	}
-> +
-> +	*addr =3D soc->flash_en_reg;
-> +	*mask =3D BIT(hwpwm);
-> +}
-> +
-> +static int airoha_pwm_flash_enable(struct airoha_pwm *pc, unsigned int h=
-wpwm,
-> +				   u32 addr, u32 shift, bool enable)
-> +{
-> +	u32 mask;
-> +
-> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
-> +
-> +	return regmap_update_bits(pc->regmap, addr, mask, enable ? mask : 0);
-> +}
-> +
-> +static int airoha_pwm_flash_enabled(struct airoha_pwm *pc, unsigned int =
-hwpwm,
-> +				    u32 addr, u32 shift, bool *enabled)
-> +{
-> +	u32 mask, val;
-> +	int ret;
-> +
-> +	airoha_pwm_flash_en_reg_get(pc, hwpwm, shift, &addr, &mask);
-> +
-> +	ret =3D regmap_read(pc->regmap, addr, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*enabled =3D !!(val & mask);
-> +
-> +	return 0;
-> +}
-> +
->  static int airoha_pwm_config_flash_map(struct airoha_pwm *pc,
->  				       unsigned int hwpwm, int index)
->  {
-> +	u32 set_id_mask =3D pc->soc->flash_set_id_mask;
->  	unsigned int addr;
->  	u32 shift;
->  	int ret;
-> @@ -432,17 +488,15 @@ static int airoha_pwm_config_flash_map(struct airoh=
-a_pwm *pc,
->  		 * If we need to disable the PWM, we just put low the
->  		 * GPIO. No need to setup buckets.
->  		 */
-> -		return regmap_clear_bits(pc->regmap, addr,
-> -					 AIROHA_PWM_GPIO_FLASH_EN << shift);
-> +		return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, false);
->  	}
-> =20
-> -	ret =3D regmap_update_bits(pc->regmap, addr,
-> -				 AIROHA_PWM_GPIO_FLASH_SET_ID << shift,
-> -				 FIELD_PREP(AIROHA_PWM_GPIO_FLASH_SET_ID, index) << shift);
-> +	ret =3D regmap_update_bits(pc->regmap, addr, set_id_mask << shift,
-> +				 field_prep(set_id_mask, index) << shift);
->  	if (ret)
->  		return ret;
-> =20
-> -	return regmap_set_bits(pc->regmap, addr, AIROHA_PWM_GPIO_FLASH_EN << sh=
-ift);
-> +	return airoha_pwm_flash_enable(pc, hwpwm, addr, shift, true);
->  }
-> =20
->  static int airoha_pwm_config(struct airoha_pwm *pc, struct pwm_device *p=
-wm,
-> @@ -552,17 +606,20 @@ static int airoha_pwm_get_state(struct pwm_chip *ch=
-ip, struct pwm_device *pwm,
-> =20
->  	airoha_pwm_get_flash_map_addr_and_shift(hwpwm, &addr, &shift);
-> =20
-> -	ret =3D regmap_read(pc->regmap, addr, &val);
-> +	ret =3D airoha_pwm_flash_enabled(pc, hwpwm, addr, shift, &state->enable=
-d);
->  	if (ret)
->  		return ret;
-> =20
-> -	state->enabled =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_EN, val >> shift);
->  	if (!state->enabled)
->  		return 0;
-> =20
-> +	ret =3D regmap_read(pc->regmap, addr, &val);
-> +	if (ret)
-> +		return ret;
-> +
->  	state->polarity =3D PWM_POLARITY_NORMAL;
-> =20
-> -	bucket =3D FIELD_GET(AIROHA_PWM_GPIO_FLASH_SET_ID, val >> shift);
-> +	bucket =3D field_get(pc->soc->flash_set_id_mask, val >> shift);
->  	return airoha_pwm_get_bucket(pc, bucket, &state->period,
->  				     &state->duty_cycle);
->  }
-> @@ -574,17 +631,30 @@ static const struct pwm_ops airoha_pwm_ops =3D {
-> =20
->  static int airoha_pwm_probe(struct platform_device *pdev)
->  {
-> +	const struct airoha_pwm_soc_data *soc;
-> +	const struct platform_device_id *id;
->  	struct device *dev =3D &pdev->dev;
->  	struct airoha_pwm *pc;
->  	struct pwm_chip *chip;
->  	int ret;
-> =20
-> -	chip =3D devm_pwmchip_alloc(dev, AIROHA_PWM_MAX_CHANNELS, sizeof(*pc));
-> +	id =3D platform_get_device_id(pdev);
-> +	if (id) {
-> +		soc =3D (const struct airoha_pwm_soc_data *)id->driver_data;
-> +		device_set_of_node_from_dev(dev, dev->parent);
-> +	} else {
-> +		soc =3D device_get_match_data(dev);
-> +	}
-> +	if (!soc)
-> +		return -EINVAL;
-> +
-> +	chip =3D devm_pwmchip_alloc(dev, soc->npwm, sizeof(*pc));
->  	if (IS_ERR(chip))
->  		return PTR_ERR(chip);
-> =20
->  	chip->ops =3D &airoha_pwm_ops;
->  	pc =3D pwmchip_get_drvdata(chip);
-> +	pc->soc =3D soc;
-> =20
->  	pc->regmap =3D device_node_to_regmap(dev_of_node(dev->parent));
->  	if (IS_ERR(pc->regmap))
-> @@ -597,12 +667,33 @@ static int airoha_pwm_probe(struct platform_device =
-*pdev)
->  	return 0;
->  }
-> =20
-> +static const struct airoha_pwm_soc_data en7581_pwm_soc_data =3D {
-> +	.npwm =3D AIROHA_PWM_MAX_CHANNELS,
+[...]
 
-EN7581_PWM_NUM_CHANNELS?
+>> +	valu8[0] =3D buf[off + 0];
+>> +	valu8[1] =3D buf[off + 1];
+>> +	valu8[2] =3D buf[off + 2];
+>> +	valu8[3] =3D buf[off + 3];
+>
+> memcpy()?
 
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID,
-> +	.flash_en_mask =3D AIROHA_PWM_GPIO_FLASH_EN,
-> +};
-> +
-> +static const struct airoha_pwm_soc_data an7589_pwm_soc_data =3D {
-> +	.npwm =3D AN7589_PWM_NUM_CHANNELS,
-> +	.flash_set_id_mask =3D AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE,
-> +	.flash_en_reg =3D AIROHA_PWM_REG_GPIO_FLASH_EN,
-> +};
-> +
->  static const struct of_device_id airoha_pwm_of_match[] =3D {
-> -	{ .compatible =3D "airoha,en7581-pwm" },
-> +	{ .compatible =3D "airoha,en7581-pwm", .data =3D &en7581_pwm_soc_data },
->  	{ /* sentinel */ }
->  };
->  MODULE_DEVICE_TABLE(of, airoha_pwm_of_match);
-> =20
-> +static const struct platform_device_id airoha_pwm_id_table[] =3D {
-> +	{
-> +		.name =3D "airoha-an7589-pwm",
-> +		.driver_data =3D (kernel_ulong_t)&an7589_pwm_soc_data,
-> +	},
-> +	{ /* sentinel */ }
-> +};
-> +MODULE_DEVICE_TABLE(platform, airoha_pwm_id_table);
-> +
->  static struct platform_driver airoha_pwm_driver =3D {
->  	.driver =3D {
->  		.name =3D "pwm-airoha",
-> @@ -610,6 +701,7 @@ static struct platform_driver airoha_pwm_driver =3D {
->  		.of_match_table =3D airoha_pwm_of_match,
->  	},
->  	.probe =3D airoha_pwm_probe,
-> +	.id_table =3D airoha_pwm_id_table,
+Will do.
 
-By introducing the id_table you make platform_match() stop match for
-devices with (strcmp(pdev->name, "pwm-airoha"). Did you check this
-doesn't matter? Please mention that change in the commit log.
+[...]
 
->  };
->  module_platform_driver(airoha_pwm_driver);
-> =20
+>> -	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_conf=
+ig);
+>> +	if (!ocelot_spi_single_xfer_read(spi, spi_get_device_match_data(spi)))
+>> +		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_con=
+fig);
+>
+> Needs a comment.
 
-Best regards
-Uwe
+I will add one.
 
---gsqawekepdgi3ae6
-Content-Type: application/pgp-signature; name="signature.asc"
+>
+>> +	ctx =3D devm_kzalloc_obj(dev, *ctx);
+>> +	if (!ctx)
+>> +		return ERR_PTR(-ENOMEM);
+>> +
+>> +	ctx->dev =3D dev;
+>> +
+>> +	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap=
+_config);
+>>  }
+>>  EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
+>>
+>> @@ -296,7 +384,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>>  				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
+>>
+>>  	dummy_len =3D max(padding, data->reset_padding_bytes);
+>> -	if (dummy_len) {
+>> +	if (!ocelot_spi_single_xfer_read(spi, data) && dummy_len) {
+>
+> Comment.
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsRSMYACgkQj4D7WH0S
-/k72dQf/TVVkdz+Ws6Pxqc0fVnmRWTs/zHCLWmhI3eM7gzuYLixd8qUZ/3WZ1cVd
-5MUslAhlWl2Og6A7gQSyVxoX7f8OcfDc9wM1/PvNZ9mj35zWL2K+ES0J6y6jWa87
-pUqQKiz7rb57n3C9GrylG7Oldn8F575PnyfkTwy037YttAnvhlXClJhaxiTof5bK
-TEtn/aHX20Uo2bF6yx8tVYDx2ALwuMQxN1DLlZj8Ddr7dbXHfq4gZv6q2LpMeRFy
-e7PX+fT1Tf4fxrRb60mmhNXxIglYkX/IzWq5r1kdh1Okbc84PN0vH4eweAtGZW+4
-p8ZRFdf0eVLwwTzk1I6bB18xLmOCsg==
-=nBho
------END PGP SIGNATURE-----
-
---gsqawekepdgi3ae6--
+I will add one.
