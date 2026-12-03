@@ -1,67 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295263;
-	b=RM3Ui+/BkuMGSlFDCTDo6GEH7luzPwRZLreyer1vLnCuAxceWyavxQJWk/z78dSPb1RE
-	 +xNzKBwFzV8N87IH+3rEvmSQWxIeY8ZQDiPGUHfodqFPhZTrzSNQp953QJp+aklujis1J
-	 sEajD7C4qVRxUgIr4N18zj/+Y2KoB955pqFy7jjwx0r0q9jJ6/4V2Rg9fIThXMiSdaZu8
-	 Bj7SfWS0zeE96Nq/RiCTSs/tH3Git9cqiPaN+oSIWhZLYVzMVH0C2vXLyF2ih/y5Urd+A
-	 wAUF1p+q5r30/ApMNiy58owaskqq3tH4gu6yNbLCe6JogBn/kHc9l1F3Tuw328/sa1w==
+	t=1796304452;
+	b=5bslNGBwp1uB9X36w/upEj4H9SEYGMqg9YQx3fk/3qp0rTb6KQ8baz/s5XpUXLT3SDD5
+	 PMhM+mzeBTUJNUxQRAu0hen0Gmqf9JZa0XYPAjh1LfZuumh9barUWfvE7mTsleOhptTbw
+	 h8eNZKtYOdvFx1dD1Of07IQl1rbqZ2Bx8wEJBhiy5XlUUwoS7uxUC7HooAvWBOtv/FG0K
+	 o0yBbsVuQiLTSnPs/xflhyAJoqJTAdJpmN+kD3I37dWvOkwvUCy2bC1QDkP8C1IcMFgG7
+	 ULBusAXedtWcRKmhUuKw7DpK2DGHlNxCWUBGQhTchWiitFrJ5zcpKy5K9m88/Qbz59g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295263;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:CC:From:To:
-	 Subject:X-Mailer:References:In-Reply-To;
-	bh=C39zQ4LXlPyuCpxT/WW5gm9DPnrT5xLk1GnrAGyYHXI=;
-	b=2G0uJZi/LslKhZ/2Mr+9nnXjs3KWHf+29jh2QNyXd1IY2s0I3VUtPh84GYMv2HgwgpUu
-	 pj6whH4I7dYQyVegl3eaZzXREBMQiDd4sJUAP4hZhqcRQm9MXTRkIxLMjfHxtHic0xJK5
-	 w7AcVK4aUIBAhRmC3iiDt86z7LZe2prjrDmDMwCfohWBYYhFM645a4JeCPOqlsorPjflV
-	 kYqxHXpD9NeaFXIPiogUIYckTPHq6+NYk3hAVp+p8arH6kzwjOsiZMkyqQdmhxAJmxrip
-	 S8VVNxA6pqFr1GbF/Lr/ZjgvTPPHfPMFVuqK1bKqa1IsrHbkOGNVHdo7gcdpM1m8LIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304452;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
+	b=5MOxHfkoF6oUPJzum1gtRlbisjH1ZGWDUF3fxBc3VwnVGl3zYNS17OP7ihs/1aSOXHsl
+	 1NZ3wvwhfQ2lF+/C85V0M/bcqkksf+DS5lpIdAP3e9R9Q28iAmSd/E6dbKl6/6H/Zs1rd
+	 0LwG63xh2DO6Cudl9MQ/IMSVRBzfNuHLyllYZHic9v+hRpmgmfqv+/juJ9MXWa7ZFKU/a
+	 +yCBtmQtxPHttdn4n90YzwIoimNU7N/XBEg2SWBckAOLcH09A9akqp7E+TSFml6F62dbm
+	 C3tvePYnxnCuLIqGsdL3mOt25Da3ItS/DVQoav1RKcyGBTlzYlGW82mAHFnMaxevp5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fa61Q89m;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9085606A32C
-	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 10:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9085606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96416606A330
+	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 13:27:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96416606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=fa61Q89m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796295262; x=1827831262;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   cc:from:to:subject:references:in-reply-to;
-  bh=GnJ3RaLDs1j68Gps3HjGnQ1nTkU6K/rXpzZ4gQmpGk8=;
-  b=fa61Q89mmK8wooxXrkXnXKF58thaYh0z0MbscI/puS6kdhTEkyoVwU/S
-   ctfoiLroIvRYVwqLKXtUT0+O6rk+YN/VS5CJRrUj2gcmjn17eLSXDbZ8k
-   wheDddaqKkQiU6UHOWj578m6s+Rbn1lQegguT+/9o3ptthqyjwWlfrqlv
-   9CAhAfOgLd4yUFHaq6tRljsHbu/jB7Nq4lmPNzeVdF95u1vBLfnUIGRut
-   bn/QD8eHZF5Dwh6ivmxBPSTqCDftw200K5RLtFY9ZLkjzLhQ3mHoyKQnN
-   kmkP8g7uCFmYwSwE8y0GsyyM3YYpCdK1tXFG8mgUtiuNsqQDaDScrqoEF
-   A==;
-X-CSE-ConnectionGUID: 9kjz1mPHRSmrm5sfDNW8bw==
-X-CSE-MsgGUID: +L1aeqbaSlKEG5FBdrycxw==
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="78293692"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:54:22 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 03:54:21 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
- (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 3 Dec 2026 03:54:20 -0700
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KK8Aa7F5;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cX8JcVQB
+Date: Thu, 3 Dec 2026 14:27:27 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796304449;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
+	b=KK8Aa7F5RYC1a0x4a+ftYwbH0XVowPsH2si0gOktzVqXk4i2TSco7JVJbEVl0rPZ3TRjGw
+	1BJN+YBWNIrrAmMieIzQbF60tsya11HS904FafRoQzLVxC1BHBS7QmOW7W2OY19B+e3nHx
+	gk4QKR86AnbwcZM/ssZBofuoBr+2BtUYP7PWYEj8g/hAJgCBWSHP6mRLkY+kIk5uuHPSyG
+	sdIvidjJCZixURNcrLv99O5XcJyrYPQCxX5PGFvpB7BQ4Drc9AjNhRMyLmDPs3gjBgvtMT
+	k6vaivzXzQeQpT+CZ/CoMd2uzo5ShfSWr2OMASLSKbhY48arwDc5WWeTolGOGg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796304449;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RKV3QJpLr37TlPvoIP8yWXJlmrM5xdmBATQX3PC/Kt0=;
+	b=cX8JcVQBd6HO3rL0P6+AKhfaKnW/MU5iwSPNhG/dWBv3Wa02KUtORry466eOv6OTckJIFM
+	JeTlUnW2st9IlkAQ==
+From: Benedikt Spranger <b.spranger@linutronix.de>
+To: Rob Herring <robh@kernel.org>
+Cc: Vasilij Strassheim <v.strassheim@linutronix.de>, Krzysztof Kozlowski
+ <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean
+ <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+ <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
+ Dumazet <edumazet@kernel.org>, Lee Jones <lee@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, mfd@lists.linux.dev, Martin Kaistra
+ <martin.kaistra@linutronix.de>
+Subject: Re: [PATCH net-next v5 4/9] dt-bindings: mfd: Add SoC-e SWIP parent
+Message-ID: <20261203142727.00b19361@mitra>
+In-Reply-To: <20261202183543.GA4076212-robh@kernel.org>
+References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
+	<20261120-devel-vstrassheim-soce-dsa-ml-v5-4-5de9225715e6@linutronix.de>
+	<20261121-lurking-bulky-crab-b9619f@quoll>
+	<4d56bd92d27429c3ac2cbcefac74c0327b3b3af8.camel@linutronix.de>
+	<20261201224803.GA3882869-robh@kernel.org>
+	<20261202112644.483fd845@mitra>
+	<20261202183543.GA4076212-robh@kernel.org>
+Organization: Linutronix GmbH
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -71,116 +90,89 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Thu, 3 Dec 2026 11:54:19 +0100
-Message-ID: <DNB1IY7PUUEH.SX2T668D5OV8@microchip.com>
-CC: Colin Foster <colin.foster@in-advantage.com>,
-	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
- Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Subject: Re: [PATCH 4/4] mfd: ocelot: Read LAN9645x registers in a single
- SPI transfer
-X-Mailer: aerc 0.21.0
-References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com> <179568544891.32537.5068972183702816273@kernel.org>
-In-Reply-To: <179568544891.32537.5068972183702816273@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 2, 2026 at 2:35 PM CET, Lee Jones wrote:
-> On Mon, 23 Nov 2026, Jens Emil Schulz =C3=98stergaard wrote:
+On Wed, 2 Dec 2026 12:35:43 -0600
+Rob Herring <robh@kernel.org> wrote:
 
-[...]
+> On Wed, Dec 02, 2026 at 11:26:44AM +0100, Benedikt Spranger wrote:
+> > On Tue, 1 Dec 2026 16:48:03 -0600
+> > Rob Herring <robh@kernel.org> wrote:
+> > Our goal is to handle the different IPs inside the FPGA by there
+> > own to be able to share as many driver code as we can.
+> > 
+> > > So again, "soce,swip" and "soce,swip-switch-00-04-0c-10" nodes
+> > > should be merged. For mdio mux, either it can be a child of the
+> > > switch or not in DT at all and instantiated from the switch
+> > > driver.
+> > OK. We can do that. And the I2C controller, the interrupt controler
+> > or the future 507th incarnation of the D-CAN IP, which someone
+> > compiled in?
+> > 
+> > To enlighten this:
+> > The board we are working with is a PLC. This PLC has an extension
+> > bus. There are modules available for this extension bus, like analog
+> > IO, digital IO, power measurement, PWM, and also some communication
+> > modules. This bus is capable of transporting a CAN signal, so why
+> > not add some glue logic and a transceiver in the module? The heavy
+> > stuff can be done by putting a D-CAN IP in the FPGA behind the
+> > existing addressdecoder. Should that D-CAN IP be part of the switch?
+> 
+> No, those are clearly separate components from what you describe.
+> MDIO is very often just part of some larger block and your register
+> layout makes it seem that way here. So only knowing about switch and
+> mdio IP steers us in one direction.
+Vasilij mentioned the different IPs and I thought it was clear enough.
+That's our fault...
 
->> +static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
->> +				       size_t reg_size, void *val,
->> +				       size_t val_size)
->> +{
->> +	struct ocelot_spi_regmap_ctx *ctx =3D context;
->> +	struct spi_transfer xfer =3D {};
->> +	struct ocelot_ddata *ddata;
->> +	const u8 *regu8 =3D reg;
->> +	u8 *buf =3D ctx->buf;
->> +	u8 *valu8 =3D val;
->> +	size_t off;
->> +	int err;
->> +
->> +	ddata =3D dev_get_drvdata(ctx->dev);
->
-> Define and initialise this at the top.
+> Plus, the MFD says it is for the 'ethernet switch core' which in no
+> way sounds like it is just some generic infrastructure in your FPGA.
+Here the things start to become *REALLY* messy:
 
-Will do.
+The Switch IP itself is a shell. It contains different IPs:
+The switch itself, an interrupt controller, the MDIO controller, the
+MDIO mux, an I2C controller, and so on.
+Some of these IP blocks need a runtime license to be enabled. The
+license management is dealt in hardware, so no interaction is needed by
+the linux driver. But to handle these IPs by a driver, we need to
+enable/disable parts of the device tree at runtime. MFD cells are handy
+here.
 
->> +
->> +	if (reg_size !=3D OCELOT_SPI_ADDR_SIZE || val_size !=3D OCELOT_SPI_VAL=
-_SIZE ||
->> +	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
->> +		return -EINVAL;
->> +
->> +	off =3D OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
->> +
->> +	buf[0] =3D regu8[0];
->> +	buf[1] =3D regu8[1];
->> +	buf[2] =3D regu8[2];
->> +	memset(&buf[OCELOT_SPI_ADDR_SIZE], 0,
->> +	       ddata->spi_padding_bytes + OCELOT_SPI_VAL_SIZE);
->
-> Why not use memcpy()?  Or start from a pre-initialised space?
+And there are variants. What makes it hard to handle is, that these
+variants share same IPs on different addresses or even worse use the
+same registers with different layout. Vasilij is working on that
+(regmap). And there are PCIe cards with this switch...
 
-The address will be copied with memcpy() in v2.
+> > Hopefully this example makes clear that we can look at our FPGA
+> > like a breadboard. The base part (MFD) simply contains an
+> > addressdecoder and some configuration space to detect what is on
+> > our breadboard. The "chips" on our breadboard are the different
+> > IPs, which can be individually used in that bitstream.
+> > 
+> > Therefore: different "chip" (IP) -> different MFD cell
+> 
+> Does instantiating the child devices depend on this config space?
+Yes. In the config space (a RO register space) are information stored
+about what IPs are available and unsable. BUT thre are also
+informations whitch are needed by the individual drivers.
 
-The memset() is there because the buffer is both tx_buf and rx_buf, so
-every read overwrites the padding bytes with the received data. In v2
-the transmit and receive buffers are separate. The transmit buffer is
-zeroed once when it is allocated, and a read only copies the address
-into it.
+> Or the child drivers will access the config space?
+As described above: Both need access. 
 
-[...]
+> I'm guessing it is the former because your driver only reads a
+> version register. So can't the switch, mdio, d-can, etc. parent just
+> be a simple-bus? (Lee is asking basically the same question.) Are
+> there resources for the FPGA that need to potentially be managed?
+> Clocks, regulators, etc.
+For now: yes. But we have to handle the variants and runtime license
+stuff. With that in mind I am not shure.
 
->> +	valu8[0] =3D buf[off + 0];
->> +	valu8[1] =3D buf[off + 1];
->> +	valu8[2] =3D buf[off + 2];
->> +	valu8[3] =3D buf[off + 3];
->
-> memcpy()?
+> Is what's in the config space itself fixed or discoverable? It's not 
+> clear what the actual config space is given it all just overlaps with 
+> the switch. How would you handle config space changing?
+For now we are not talking about runtime reload or reconfiguration of
+the FPGA. Therfore the config space is fixed during runtime.
 
-Will do.
-
-[...]
-
->> -	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_conf=
-ig);
->> +	if (!ocelot_spi_single_xfer_read(spi, spi_get_device_match_data(spi)))
->> +		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_con=
-fig);
->
-> Needs a comment.
-
-I will add one.
-
->
->> +	ctx =3D devm_kzalloc_obj(dev, *ctx);
->> +	if (!ctx)
->> +		return ERR_PTR(-ENOMEM);
->> +
->> +	ctx->dev =3D dev;
->> +
->> +	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap=
-_config);
->>  }
->>  EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
->>
->> @@ -296,7 +384,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
->>  				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
->>
->>  	dummy_len =3D max(padding, data->reset_padding_bytes);
->> -	if (dummy_len) {
->> +	if (!ocelot_spi_single_xfer_read(spi, data) && dummy_len) {
->
-> Comment.
-
-I will add one.
+Regards
+    Bene
