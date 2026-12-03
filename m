@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313446;
-	b=bQVxv7t3EJTUNf1eLDaQOBOSXnJ1BGvFHtLYnTl3X82pzsp02bFGexufuNeVXZ0X441Z
-	 xIZVEzwxKVt3uGml0Rfq4yfn7Z+s/A0kWlSkoE8fhAvRu34vTFi/5MvSf2wbqoTU1HjN5
-	 xWJ2ePfHRwHNcx3lgkz54IZXf2O0ARmoZ6gaOXjBqYWJ/vzyboHMWyRS6OZXw4SZFnAwa
-	 vi9XEGg8aya6oWODGvVlRy7przZINP8OsuLUFHpvs2GfJzODceHaRbNAZ5XFBckaeT5fy
-	 XJBOsNaaZdP8B/Qan7U1eD+B7DiXKgY6QGOCjv7u0gkFvzZyAycPScHXfH+cw1/gqTQ==
+	t=1796314720;
+	b=zVysJNFSPv92h7PI3Y1hCG/yqaN2SHueunM/CEq9iqeZn44gfWa8MJRa9VXZEYGccABD
+	 4N8Os6BjWfrWKT4o/vPjx5K1zicY7gUVDzUWqVrCgb9+B0C5HpwsfNnNzETChjq+dTqdH
+	 Ay72FZ9ylc7BeK0IPbhUenKT+Tu+LYWt67m3W5VQjxvP+vbb0sAvjsKDl8bDCvKElCyb8
+	 aoz2Cd2obOAddIhwf4aD3ckM2PRyMomYfBpqufTNQHDkd9VrPllIN4y3e55HD4BVVhuDw
+	 LjMHQhNkvVw0HShFZM3+2nwazeBOvhS+rvpGFBgf7BfWQ/rmloo1P9+UphhK86jpMiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313446;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K6A1AUnJNMa4usILQzvvROJ8a3LHFA3QTsXpc2tdQtM=;
-	b=f/BxzHQBbe7M2NcvJH7f/IR62rEJ4hrigvjQxiJrTGYPHk5PufaAtxbEzVM+zW6a53l6
-	 AWZnc58MWfTD+6VJOKwsvbgKie3wR5j2UCvGvkkXwV6cjql2Lt4aXaHoTyAimMByuE/9C
-	 zZaP9iS9p6KHhEJieH0/TEBQRFAFdvET7y6T6+ZmGWN5QX8PTu52rdR3AsmWoekFkJh9/
-	 MbavKAKwDOTc9MVsuKZNOlLTyfZbLKINJiknTfK8wqh/cU0JBb2xMZrN9uwRL6dpp1DW3
-	 XIrFptMRE/OAhw9J953HVIgVff8xmRnCUmwGpQIeLJttU5awIidnDTeH84KiNDz5Y/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314720;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=D/WtjsgDUb/pSpNPjKVfG5xP7ofmU0JHGEQet6wF26w=;
+	b=SS8uPLJbK7R36x16sx8vtcIy39OmruNZMi24yZfhzONxbtdrh3nK4Y2yq7K4aGH9iOGR
+	 Fc41GPrFnMk2i+jxHE/49Q6hUIqDh1s9ZByEFN7BGi/lXuTSb/8OPTl6dO+XHwvC95ANo
+	 UyRcNLCS0idtRyek/y6ieTLHGFvc5RlcxvEOM+N24w0z8iMq5UU6RHBAZhYRg0yrnnt6F
+	 +UK8T/klRldvmHjok0JTvFfOLfHojgYNZaR2r0jLZDjlblBCPXm4xUvW1ac65Assa6K4W
+	 M54JBD6ssqbUU9Mk1OD5auV2DE6ottpDHyByGkt5lOHiYrDjn6+0T2ScGTZQnW8I4bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxtgNarQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5FH1MMT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044CA606A32C
-	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 15:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B15606A32C;
+	Thu,  3 Dec 2026 16:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxtgNarQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 958361F00896
-	for <mfd@lists.linux.dev>; Thu,  3 Dec 2026 15:57:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5FH1MMT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA831F00898;
+	Thu,  3 Dec 2026 16:18:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313445;
-	bh=K6A1AUnJNMa4usILQzvvROJ8a3LHFA3QTsXpc2tdQtM=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=jxtgNarQHwj5LEi5HLCYVOm+mrkjPVG2Y1e2YwJrsUc9ZOYkzvFJuY3Sh8jnFYrBZ
-	 cqOB0vOutCNiesuD+DfNO4YpRMIDi4MS06fb2vei8XlTwqiQmXV0Mm9B/OwrcoBZlR
-	 nb44TaHEdhauP4g48BMv6p0SpU2ye3ScTqH7pnL4MPYUFVhMvZTt5xUS/U8Cby6kyH
-	 taXGmW/Ms3LOlUeAcVegE/JspEe4XbLftQIM1TF/Rzw7+IQpWk2IzBbrD2wM471zXZ
-	 qfExtkY83KG8Wc08uMZncxwiFx2RPo0g8+ja8dp56RtsEphofMU7txnoa8j223WLpQ
-	 pRyIIOwCpevYw==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3aff917a861so4929751fa.2
-        for <mfd@lists.linux.dev>; Thu, 03 Dec 2026 07:57:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHwLqx5x8DgrKdKNlMsLnvJf7ptiw4FRKTIA51F00i8ecPBLtqczIXgP3Nf2WgM/tdcf6I=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/Lm2T62wrO4FejyowEZrKOapgWNKuiArUT2hl8EY7RWNgyFjxI
-	x4sscVuHTmEyYKaUhm1z5kbL+AKW2Yc0GMgRNx5uqnyjzPZ9OlWRjjcvhLYX8vaV/OXtQN/gPDc
-	5j9OgRyMSXvLf1+A3n01qxF9lLGDtjV0=
-X-Received: by 2002:a05:651c:2127:b0:3ae:5909:3c47 with SMTP id
- 38308e7fff4ca-3ae7fa64618mr132693321fa.27.1796313444043; Thu, 03 Dec 2026
- 07:57:24 -0800 (PST)
+	s=k20260515; t=1796314720;
+	bh=D/WtjsgDUb/pSpNPjKVfG5xP7ofmU0JHGEQet6wF26w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=c5FH1MMTDMyEaIqufetZmBpGJPt6wO2nYQWqrOa9/BsU+9XAjLdUs5QkFG+hoqIl2
+	 DHGHM/r9r/Fz1Au0d1ejvZHcmZVosSRf0mdcVEWLqmHZ5oSSjUoo2qJjrb7XIzd+6S
+	 zUWeh1fAORkX6/k+UV64/KbD6w+po2bRPFhu8+uM4D4Cj49K+Vkxxtwo+cZaGkIwDP
+	 cz2jGCUApMh2wGpU+1p1wyDOTx4fVBEWcsybKN8dHdyuEsu3c/qdwnsWOdC1yBPQ5G
+	 +pYQxwQVTcxfFHmlku76oDd58J3L8yS6NlM6ggjJKoSZ7Sja0hAWMqFpqtBSUQVagD
+	 5vQ//Lecul/4A==
+Date: Thu, 3 Dec 2026 16:18:33 +0000
+From: Lee Jones <lee@kernel.org>
+To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
+Cc: John Crispin <john@phrozen.org>, Lorenzo Bianconi <lorenzo@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org, lei.dong@airoha.com,
+	Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com,
+	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Subject: Re: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
+Message-ID: <20261203161833.GL98551@kernel.org>
+References: <20261201194434.3132187-1-john@phrozen.org>
+ <20261201194434.3132187-3-john@phrozen.org>
+ <axErH3IMK3iNrQt9@monoceros>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,156 +67,27 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115171150.64431-1-olivier@mgcrea.io> <20261115171150.64431-3-olivier@mgcrea.io>
-In-Reply-To: <20261115171150.64431-3-olivier@mgcrea.io>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 4 Dec 2026 00:57:10 +0900
-X-Gmail-Original-Message-ID: <CAGb2v66t9kHLNdp4PkOrtVWr0qWF_PU_5TPUL7+06MhRRjun-A@mail.gmail.com>
-X-Gm-Features: Aa3M54o6xqoxNZcESPjHHtp2pIl9Beb12A-pnoLar3WT11VpAK0FN2cQUUCcxW4
-Message-ID: <CAGb2v66t9kHLNdp4PkOrtVWr0qWF_PU_5TPUL7+06MhRRjun-A@mail.gmail.com>
-Subject: Re: [PATCH v2 2/7] mfd: axp20x: Add support for the AXP2101
-To: Olivier Louvignes <olivier@mgcrea.io>
-Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axErH3IMK3iNrQt9@monoceros>
 
-On Mon, Nov 16, 2026 at 2:12=E2=80=AFAM Olivier Louvignes <olivier@mgcrea.i=
-o> wrote:
->
-> The AXP2101 is an X-Powers PMIC with five DC-DC converters, several
-> LDOs, a charger and a fuel gauge, used on the HiBy R1 among others. Add
-> it to the axp20x core with its register map and interrupts, and cells
-> for the regulators, the USB power supply and the battery charger. It
-> powers off through bit 0 of COMM_CFG (0x10), not AXP20X_OFF_CTRL.
->
-> There is no datasheet behind this: the register map comes from the
+On Thu, 03 Dec 2026, Uwe Kleine-König wrote:
 
-So I actually found datasheets: https://github.com/eggfly/AXP2101
+> Hello,
+> 
+> On Tue, Dec 01, 2026 at 08:44:33PM +0100, John Crispin wrote:
+> > +#include <linux/array_size.h>
+> > +#include <linux/mfd/core.h>
+> > +#include <linux/mod_devicetable.h>
+> > +#include <linux/module.h>
+> > +#include <linux/platform_device.h>
+> 
+> Please don't include <linux/mod_devicetable.h>. I work on removing that
+> header and <linux/platform_device.h> already gives you of_devcie_id, so
+> you can just drop it without the need for a replacement.
 
-And there are two variants, a linear charge and a SW charge. So
-first you need to say which variant you are targeting. From a high
-level it seems the major difference is whether one of the DCDC buck
-converters is used for the charger or not.
+Note that, for one reason or another, the original patch is not in my inbox.
 
-This is also seen on the AXP717. However we didn't really model it yet.
-
-> GPL-2.0 AXP2101 driver of the hiby-custom-kernel project
-> (github.com/Jepl4r/hiby-custom-kernel), an open replacement for HiBy's
-> closed module, and was checked against the chip's state on a running R1.
->
-> Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
-> ---
->  drivers/mfd/axp20x-i2c.c   |   2 +
->  drivers/mfd/axp20x.c       | 107 +++++++++++++++++++++++++++++++++-
->  include/linux/mfd/axp20x.h | 114 +++++++++++++++++++++++++++++++++++++
->  3 files changed, 221 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/mfd/axp20x-i2c.c b/drivers/mfd/axp20x-i2c.c
-> index 5c93136f977e..c1f7bb8e3a14 100644
-> --- a/drivers/mfd/axp20x-i2c.c
-> +++ b/drivers/mfd/axp20x-i2c.c
-> @@ -69,6 +69,7 @@ static const struct of_device_id axp20x_i2c_of_match[] =
-=3D {
->         { .compatible =3D "x-powers,axp717", .data =3D (void *)AXP717_ID =
-},
->         { .compatible =3D "x-powers,axp803", .data =3D (void *)AXP803_ID =
-},
->         { .compatible =3D "x-powers,axp806", .data =3D (void *)AXP806_ID =
-},
-> +       { .compatible =3D "x-powers,axp2101", .data =3D (void *)AXP2101_I=
-D },
->         { .compatible =3D "x-powers,axp15060", .data =3D (void *)AXP15060=
-_ID },
->         { },
->  };
-> @@ -86,6 +87,7 @@ static const struct i2c_device_id axp20x_i2c_id[] =3D {
->         { "axp717" },
->         { "axp803" },
->         { "axp806" },
-> +       { "axp2101" },
->         { "axp15060" },
->         { }
->  };
-> diff --git a/drivers/mfd/axp20x.c b/drivers/mfd/axp20x.c
-> index 4d770e718716..2d2c5ded02c3 100644
-> --- a/drivers/mfd/axp20x.c
-> +++ b/drivers/mfd/axp20x.c
-> @@ -48,6 +48,7 @@ static const char * const axp20x_model_names[] =3D {
->         [AXP806_ID] =3D "AXP806",
->         [AXP809_ID] =3D "AXP809",
->         [AXP813_ID] =3D "AXP813",
-> +       [AXP2101_ID] =3D "AXP2101",
->         [AXP15060_ID] =3D "AXP15060",
->  };
->
-> @@ -218,6 +219,34 @@ static const struct regmap_access_table axp313a_vola=
-tile_table =3D {
->         .n_yes_ranges =3D ARRAY_SIZE(axp313a_volatile_ranges),
->  };
->
-> +static const struct regmap_range axp2101_writeable_ranges[] =3D {
-> +       regmap_reg_range(AXP2101_COMM_CFG, AXP2101_LOW_BATT_WARN),
-> +       regmap_reg_range(AXP2101_PWROFF_EN, AXP2101_FAST_PWRON_CTRL),
-> +       regmap_reg_range(AXP2101_ADC_CH_EN, AXP2101_ADC_CH_EN),
-> +       regmap_reg_range(AXP2101_IRQ0_EN, AXP2101_IRQ2_STATE),
-
-There are holes in this range.
-
-> +       regmap_reg_range(AXP2101_TS_PIN_CFG, AXP2101_BTN_CHG_CFG),
-> +       regmap_reg_range(AXP2101_DCDC_OUTPUT_CONTROL, AXP2101_DLDO2_CONTR=
-OL),
-
-And this one. Please split them.
-
-> +       regmap_reg_range(AXP2101_GAUGE_CFG, AXP2101_GAUGE_CFG),
-> +};
-> +
-> +static const struct regmap_range axp2101_volatile_ranges[] =3D {
-> +       regmap_reg_range(AXP2101_PMU_STATUS_1, AXP2101_PMU_STATUS_2),
-> +       regmap_reg_range(AXP2101_PWRON_STATUS, AXP2101_PWROFF_STATUS),
-> +       regmap_reg_range(AXP2101_BATT_V_H, AXP2101_DIE_TEMP_L),
-> +       regmap_reg_range(AXP2101_IRQ0_STATE, AXP2101_IRQ2_STATE),
-> +       regmap_reg_range(AXP2101_BATT_PERCENT_DATA, AXP2101_TTF_L),
-
-Missing AXP2101_COMM_CFG, AXP2101_GAUGE_RESET, AXP2101_WDT_CTRL, and
-AXP2101_SLEEP_WAKEUP.
-
-[...]
-
-> @@ -1325,6 +1422,12 @@ int axp20x_match_device(struct axp20x_dev *axp20x)
->                 axp20x->regmap_cfg =3D &axp717_regmap_config;
->                 axp20x->regmap_irq_chip =3D &axp717_regmap_irq_chip;
->                 break;
-> +       case AXP2101_ID:
-> +               axp20x->nr_cells =3D ARRAY_SIZE(axp2101_cells);
-> +               axp20x->cells =3D axp2101_cells;
-> +               axp20x->regmap_cfg =3D &axp2101_regmap_config;
-> +               axp20x->regmap_irq_chip =3D &axp2101_regmap_irq_chip;
-> +               break;
-
-Please stick with one ordering for all the objects you add.
-
-Either it's between AXP8xx and AXP15060, or just before AXP717.
-Pick one. If there's a reason to have different orders for different
-types of objects, explain it in the commit message.
-
->         case AXP803_ID:
->                 axp20x->nr_cells =3D ARRAY_SIZE(axp803_cells);
->                 axp20x->cells =3D axp803_cells;
-> diff --git a/include/linux/mfd/axp20x.h b/include/linux/mfd/axp20x.h
-> index b352661d99a1..21db12a4156d 100644
-> --- a/include/linux/mfd/axp20x.h
-> +++ b/include/linux/mfd/axp20x.h
-
-[...]
-
-> +#define AXP2101_DCDC_MODE_CTRL         0x87
-
-> +#define AXP2101_TTE_H                  0xa6
-> +#define AXP2101_TTF_L                  0xa9
-
-Datasheet does not have these registers.
-
-
-ChenYu
+-- 
+Lee Jones
