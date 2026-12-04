@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407548;
-	b=bc/0qEmchjvUwhRJ1vG7fYhyYGTnMRFM1oAFSoSBccwxJslFHNN3Csp0mrJsad+mRp86
-	 +MplFH28kFOCTZ0wXVNbskBlvEeOFDkY8IUuPOMy2pxzftbwADrylqN4sckfl1Nd5MPs6
-	 KrpWjDKUwltsrvCG8u6WWCnPgmARNCeSm96U5O5F2ID9mlIlMnx2+5xfQDhYge2Z9NIEI
-	 5p7wyXkSW2GIgRbpQmoVbnbr6PDkHyPVM8W/N6MdiXQOvuGR0FBeBLe36prW+El6AtlqK
-	 pqVs7k0VxeIaEgF1dnz6XbORy8H8R4+o1xtFRKjAefNI/njOSXvg8DxS/zksizf1dyA==
+	t=1796408183;
+	b=XmMSrTp+A8jISimXJ1HflC4FoUhiUt17VELayGoMXHzN/Z4SCQKgMfpa54NoSiglQ3zx
+	 atOz77EJ/MnxkNITdabjmcEy8NkgQrAHAiuEWEUAfNzLzn8yZtMpvw+8wQ14L+3RrkbYJ
+	 BGoo6tq1oNchkP6tgswpJRRhcg2tswSTTLQwMEzAV86up5+SFpHCpDT/5NUVc0o1HfW//
+	 UYllIPYZ/oQquuTJrFxIKLHC2WDccmjCotgjehWmGT5kzWfWFLCiNJOxJHlwSiLTWLfsB
+	 t1+KytlmgkcA3bO2ZeBCxW4Mp8byPQxQZll7OVbLyRgwz+voVROS6O4uF0YPGC0JcOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407548;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
-	b=dLTlONeSHvh+IfSf2awkCfCUjRBWMxYmInlvqEdLDkg1TLmthHRCebaB4enKCKdor48F
-	 y3iE/UCd01qVKugSdgnHGuGTN+lVOaZA8hzoXF24KaNdVs1EH1HTjRIso6N7fn1mdB0vh
-	 VjhrFtwFMk37Ur1hSItS/Tfb9cLsDA4Pb8Y83YE3aLdZEUrDb9u8q7Q8UDkrP6iNBuHDL
-	 Qje/EzWCsmEYr8I3d+CmsQal3YW5qJc16evzCsDxpcwoICrP1N1h+xr3OUXGun4vDe0iE
-	 yrEllvJO7BJu0PNLXdjnAh7/OM9OgR+Qjm0VyLuZSzyj8+AAHwoMSK0OEApJrhcs/VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408183;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+	b=Pa7JQpe88aq3HDYu3NKl4rCg18wPsowTJZLTnaKs1dAC1vItusZ5x7TfrMkLCGHKpPKW
+	 eIo77rF+swiChRFOy++r/nY9k81asEGfAdO4Z4DcLhdQWdGqlnDzyE2wafELTSCcrG4mw
+	 JeiviOPokKJ2JN08+N3xAeWo6OCMJU174J8yTkg/gSIfDX1wqvNkN0awo4zv9VKEDTZND
+	 ld5eRZM1R/eYkv9plFkKYdyJGCJZDzsX9GLVrukqVByoObo6u1lS3r7VpqB7Fye/o3eUe
+	 5WoUT8jjFfJqEeZWWI1mdrTMSsnL9ww3BSweINVQfSV/XoOa6WvAAgP9Qyo1PdNjFxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+qlES5D;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE091606C719;
-	Fri,  4 Dec 2026 18:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DC5606A681
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7DC5606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upo1cxJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51D51F00A25;
-	Fri,  4 Dec 2026 18:05:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796407548;
-	bh=epbtHJ7LvH3dZQNPrRX5Zk8m9wKNbytuJP/5VQR6wbI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Upo1cxJm6pNUgKWMvg2kgIwpK4weVt8TozT7kUKfQnxbkOKFXsv1BLoX67fcMIbrl
-	 AsJ76ZzVQPr9Azb9lc9UZ/QsToQGOCp59vGJASZ5iyyVL92F0AlsiBRCeDQzlgSBz2
-	 pKSDSCd5yjwojFkIZjC9k2vWVbtQ5xTBuHVVi3hqOjU+/P4AUXtR1wsSeiE9xrsVkS
-	 w0jrYhS6kVYE7WRZMTumk8RVBoGq0Oj02TQ1Lssim72fTD7qOPzw17aKvLYNldWRr3
-	 t59//VvD8dJLllDII9t7hpzpr3dwN5XkO9AN7W+J5fq+GXYpTMG5jR+xiG34TCguCj
-	 AGbndb1+MVrDQ==
-Message-ID: <sashiko-outbox-250368@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/13] arm64: dts: synaptics: add SL2610 family SoCs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-13-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-13-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:05:47 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+qlES5D
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-170135e43c7so2512404c88.0
+        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 10:16:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796408182; x=1797012982; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+        b=Q+qlES5DY3dgrsKA/1p/nd7SLSHLjecwIKbarKctxvMLUlVOncxcV86NwNd2muCH8X
+         GVgg0apNYEk+Zrh8xzUKQoUYGg4FPdOiusdvWVHcKUnq7aHIyUcc76nUm/oCvrQJ/RD5
+         cer7w0YZWRL6HIz4bhYQ0NtjM37NPqIpwponqF155fU2hQ6FlCMWc6gmdv+aie/O8z7F
+         P40PNFw6W0tiSPYKOdWbmpI3KePl3GZ6WsCUxeSd67JWtEXEZ0n9TApmHUURfS05xHCS
+         OlAFz+n+DQ32pEkGSI1gi2dyMtRUibH8/Hwb8HcxJmNie/BmuFBQvzmVtdPLkhqJUKIn
+         kO4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796408182; x=1797012982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+        b=jCjS2NgS9ZJVs7CR6WK6sVQQruYpTgmv4BXwRtH6VY/MMLFxVidluciISiYk5KIKmE
+         n/sPcdDmIHH6fSPQ+XdhYwpADUBhWwU7q7K5auP+emj4lovcRMXhZDFiV/f0CHU0UmdG
+         Btjh/AR7LBaQ4k7uXZyQWOfl7DyMWGsfcXLHP8Ntuf1q+eNZv36HIhCOh4uBPKXiZiyM
+         6DQ9LtK32/pYOsPa6Bebaa7gl1e4YAd4gw6+KS7+9oxwFOkot4N3Qj0/vHQKksouE+os
+         ElvPIxKzhYdCCYlTXolP5MD5sWZ07dzl1MN9iAYL3O1omvxGa7J/OCCR/7XToA50/47Y
+         5kSA==
+X-Gm-Message-State: AB4q+uFSboUdZMu75olEPZJ2ILKBe1j1DNY1283C/ys809C3EFUNm7S4
+	HDbD7E0RdDKxQcPyQxVBzSauVIrUtVNzfTII/cNwoTyzMVJ/GpfLvlS6
+X-Gm-Gg: AZFdTZfxWYZul5LPCcUROGtMscXwLV//hxCAj7fQKTKoRzuqJJvdHAQDlpHY2VRrLy1
+	OUstM6Y/VD2xzUxg9iHnFcPPyhR+k3zJxsxG4JjhjlhoksEkGU6zwhLQx791uHeK2KaAm06Low8
+	lfkOkRfTD0xcVqNzjgBTMS4X2JTlUZXi6CWF5OAaddwgBPn4FPb+BfcpHVbeLf2Ird/BktATEzt
+	GAYK4PS9fjAHI4YaiUNK7AMoe6Nts+PQtNAbzyYHOByjbeJu+JjLoeOMVWrVSKwk+37Tz5cFOBw
+	XNEppAhRP2OPtO6Z6hjkP0YKOaWD8mVuCtbCSa99KRTk2wEIM0rVhLaa4iszKxjS2SmPolvB4jU
+	MoRw8B9WsC6inFHF9hzvhe0kWnhLPVFrW9y4r5+et7x2OHU5ga7H7NgofOpH+s13VPc2/hiPRHf
+	1y8wuDgziBNEkU4EdN9PEgshd3JXr5DGs77UZZCwOFbLo6L3aK8Y7NLqgvdsv2rn4w29b0a3rKP
+	mjtcAIhIXFFrvpdd+6yan7HD262ETbRupEgnmBymsViSxl49q28eYbzd2L/hVq66peUOVsgYk4+
+	oSuQ52YkPpgxhWb1F8tX
+X-Received: by 2002:a05:693c:65ca:b0:36c:b138:651e with SMTP id 5a478bee46e88-3875212d2a9mr2559864eec.22.1796408182021;
+        Fri, 04 Dec 2026 10:16:22 -0800 (PST)
+Received: from cachybull ([2a09:bac5:49fa:2da5::48c:65])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10150311eec.5.2026.12.04.10.16.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:16:21 -0800 (PST)
+From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Subject: [PATCH] mfd: core: Remove software node after unregistering platform device
+Date: Fri,  4 Dec 2026 10:16:05 -0800
+Message-ID: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,228 +96,78 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] arm64: dts: synaptics: missing clock-output-names on
-  clock-osc node
-- [Medium] arm64: dts: synaptics: missing sticky resets on SL2610 MCU
-  UART nodes
-- [Low] arm64: dts: synaptics: optee node placed under root instead of
-  /firmware
-- [Low] arm64: dts: synaptics: 4-CPU PPI mask used on 1-core and 2-core
-  SL2610 SoCs
-- [Low] arm64: dts: synaptics: non-generic sm-bus node name in
-  sl2611.dtsi
-- [Low] arm64: dts: synaptics: duplicated cpu1 and pmu nodes in
-  sl2615/17/19.dtsi
-- [Low] arm64: dts: synaptics: missing root compatible property in
-  sl2619.dtsi
---
+mfd_add_device() attaches cell->swnode before calling
+platform_device_add(), but mfd_remove_devices_fn() calls
+device_remove_software_node() before platform_device_unregister().
 
-commit 9e9c29c7ff9d5fff145a2b154951b9695d30488a
-Author: Jisheng Zhang <jszhang@kernel.org>
+If the child driver propagates dev_fwnode() to a sub-device (for
+example, i2c-designware sharing its fwnode with the i2c_adapter
+device on Intel LPSS), removing the software node first clears
+fwnode->secondary while the sub-device is still registered. When
+platform_device_unregister() subsequently tears down the child,
+software_node_notify_remove() sees dev_to_swnode() == NULL on the
+sub-device and skips cleanup, leaking a swnode reference and
+leaving a stale sysfs symlink that triggers a warning on rebind:
 
-arm64: dts: synaptics: add SL2610 family SoCs
+sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
 
-This commit adds Devicetree source files for the Synaptics SL2610 family
-SoCs (SL2611, SL2613, SL2615, SL2617, and SL2619), describing their
-CPUs, GIC, system controllers, and on-chip peripherals.
+Move device_remove_software_node() after platform_device_unregister()
+(device_for_each_child_reverse() holds a reference on dev throughout
+mfd_remove_devices_fn()). Because acpi_unbind_one() calls
+set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
+when fn == dev->parent->fwnode, also clear the parent's secondary
+fwnode when the child shared its parent's fwnode so rebinding does
+not fail with -EBUSY.
 
-> diff --git a/arch/arm64/boot/dts/synaptics/sl2611.dtsi b/arch/arm64/boot/=
-dts/synaptics/sl2611.dtsi
-> new file mode 100644
-> index 0000000000000..03859bae07bda
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/synaptics/sl2611.dtsi
-> @@ -0,0 +1,466 @@
+Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+---
+ drivers/mfd/mfd-core.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-[ ... ]
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26..aa479c2ea 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -358,6 +358,7 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	const struct mfd_cell *cell;
+ 	struct mfd_of_node_entry *of_entry, *tmp;
+ 	int *level = data;
++	bool shared_fwnode;
+ 
+ 	if (dev->type != &mfd_dev_type)
+ 		return 0;
+@@ -368,9 +369,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	if (level && cell->level > *level)
+ 		return 0;
+ 
+-	if (cell->swnode)
+-		device_remove_software_node(&pdev->dev);
+-
+ 	scoped_guard(mutex, &mfd_of_node_mutex) {
+ 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
+ 			if (of_entry->dev == &pdev->dev) {
+@@ -382,7 +380,17 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	regulator_bulk_unregister_supply_alias(dev, cell->parent_supplies,
+ 					       cell->num_parent_supplies);
+ 
++	shared_fwnode = dev->parent && dev_fwnode(dev) &&
++			dev_fwnode(dev) == dev_fwnode(dev->parent);
++
+ 	platform_device_unregister(pdev);
++
++	if (cell->swnode) {
++		if (shared_fwnode)
++			set_secondary_fwnode(dev->parent, NULL);
++		device_remove_software_node(&pdev->dev);
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.56.1
 
-> +	osc: clock-osc {
-> +		compatible =3D "fixed-clock";
-> +		#clock-cells =3D <0>;
-> +	};
-
-[Severity: Medium]
-Does this node need clock-output-names =3D "osc"?
-
-Without clock-output-names, _of_fixed_clk_setup() registers the clock
-under the node name ("clock-osc"), because the DTS label is discarded by
-dtc.
-
-In drivers/clk/berlin/clk-sl2610.c, ge_ptp_refclk_parent_names[] looks
-up parent index 0 by the literal name "osc".  Without a matching clock
-name, CLK_GE0_PTP_REF and CLK_GE1_PTP_REF remain orphaned at 0 Hz and
-sl_clk_determine_rate() returns -EINVAL when parent 0 is selected.
-
-[ ... ]
-
-> +	optee {
-> +		compatible =3D "linaro,optee-tz";
-> +		method =3D "smc";
-> +	};
-
-[Severity: Low]
-Should this optee node live under a /firmware container node instead of
-directly under the root node?
-
-Documentation/devicetree/bindings/arm/firmware/linaro,optee-tz.yaml
-places optee under /firmware, and of_platform_default_populate_init()
-populates /firmware children ahead of general root devices.
-
-[ ... ]
-
-> +		sm-bus {
-> +			compatible =3D "simple-bus";
-> +			ranges;
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <1>;
-> +			dma-ranges =3D <0xa0000000 0x00000000 0x10000000>;
-
-[Severity: Low]
-This isn't a bug, but Devicetree convention prefers generic node names
-such as bus (for example sm_bus: bus) rather than subsystem-prefixed
-names like sm-bus.
-
-[ ... ]
-
-> +			sm_uart0: serial@e5030000 {
-> +				compatible =3D "syna,sl2610-uart", "snps,dw-apb-uart";
-> +				reg =3D <0xe5030000 0x100>;
-> +				clocks =3D <&sm_clk CLK_SER_UART0>, <&sm_clk CLK_CFG_UART0>;
-> +				clock-names =3D "baudclk", "apb_pclk";
-> +				interrupts =3D <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
-> +				reg-shift =3D <2>;
-> +
-> +				status =3D "disabled";
-> +			};
-
-[Severity: Medium]
-Are sm_uart0 through sm_uart3 missing their resets properties for the
-sticky PRST and SRST lines in sm_rst?
-
-drivers/reset/reset-sl2610.c defines RST_SM_UART{0..3}PRST and SRST in
-SL2610_SMGBL_STICKYRST0, and commit ac04a6daa030 ("dt-bindings: serial:
-snps-dw-apb-uart: Add Synaptics sl2610 uart") allowed two resets for
-syna,sl2610-uart.  Sibling sm_i3c0 also declares its pair from sm_rst.
-
-Without resets, dw8250_probe() cannot deassert them, so any MCU UART
-left asserted in reset by hardware defaults or firmware (such as
-non-console ports like sm_uart1) will fail to operate or fault on
-register access.
-
-[ ... ]
-
-> +		gic: interrupt-controller@f7e59000 {
-> +			compatible =3D "arm,gic-400";
-> +			reg =3D <0xf7e59000 0x1000>,
-> +			      <0xf7e5a000 0x2000>,
-> +			      <0xf7e5c000 0x2000>,
-> +			      <0xf7e5e000 0x2000>;
-> +			#interrupt-cells =3D <3>;
-> +			interrupt-controller;
-> +			interrupts =3D <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HI=
-GH)>;
-> +		};
-
-[ ... ]
-
-> +	timer {
-> +		compatible =3D "arm,armv8-timer";
-> +		interrupts =3D <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LO=
-W)>,
-> +			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
-> +			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
-> +			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
-> +	};
-
-[Severity: Low]
-Should these PPI interrupts use GIC_CPU_MASK_SIMPLE(1) here and
-GIC_CPU_MASK_SIMPLE(2) in the dual-core SoC files instead of a 4-CPU
-mask?
-
-sl2611 and sl2613 are single-core SoCs and sl2615, sl2617, and sl2619
-are dual-core.  While Linux masks off bits [15:8] in
-gic_irq_domain_translate(), other DT consumers receive an inaccurate
-4-CPU PPI mask.
-
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/synaptics/sl2617.dtsi b/arch/arm64/boot/=
-dts/synaptics/sl2617.dtsi
-> new file mode 100644
-> index 0000000000000..17f8ea9f2a44b
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/synaptics/sl2617.dtsi
-> @@ -0,0 +1,46 @@
-
-[ ... ]
-
-> +	cpus {
-> +		cpu1: cpu@100 {
-> +			device_type =3D "cpu";
-> +			compatible =3D "arm,cortex-a55";
-> +			reg =3D <0x100>;
-> +			cpu-idle-states =3D <&cpu_sleep_0>;
-> +			d-cache-line-size =3D <64>;
-> +			d-cache-sets =3D <128>;
-> +			d-cache-size =3D <32768>;
-> +			enable-method =3D "psci";
-> +			i-cache-line-size =3D <64>;
-> +			i-cache-sets =3D <128>;
-> +			i-cache-size =3D <32768>;
-> +			next-level-cache =3D <&l2_1>;
-> +
-> +			l2_1: l2-cache {
-> +				compatible =3D "cache";
-> +				cache-level =3D <2>;
-> +				cache-line-size =3D <64>;
-> +				cache-sets =3D <256>;
-> +				cache-size =3D <65536>;
-> +				cache-unified;
-> +				next-level-cache =3D <&l3>;
-> +			};
-> +		};
-> +	};
-> +
-> +	pmu {
-> +		interrupt-affinity =3D <&cpu0>,
-> +				     <&cpu1>;
-> +		interrupts =3D <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
-> +	};
-
-[Severity: Low]
-Can sl2617.dtsi and sl2619.dtsi include sl2615.dtsi (or a shared
-dual-core dtsi) and override only the root compatible property, the way
-sl2613.dtsi includes sl2611.dtsi?
-
-Right now the same cpu1, l2_1, and pmu definitions are duplicated
-verbatim across sl2615.dtsi, sl2617.dtsi, and sl2619.dtsi.
-
-> diff --git a/arch/arm64/boot/dts/synaptics/sl2619.dtsi b/arch/arm64/boot/=
-dts/synaptics/sl2619.dtsi
-> new file mode 100644
-> index 0000000000000..6539c5a3dce04
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/synaptics/sl2619.dtsi
-> @@ -0,0 +1,44 @@
-
-[ ... ]
-
-> +#include "sl2613.dtsi"
-> +
-> +/ {
-> +	cpus {
-
-[Severity: Low]
-Is compatible =3D "syna,sl2619" missing from the root node here?
-
-Because sl2619.dtsi includes sl2613.dtsi without overriding compatible,
-it inherits "syna,sl2613" instead of "syna,sl2619", unlike sl2615.dtsi
-and sl2617.dtsi.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D12
