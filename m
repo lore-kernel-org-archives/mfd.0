@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376996;
-	b=ucLUecwCyaG+0Izywjev2UG+g4PjXsRBCBmlPKZbEAhwjAelvLqGk4AtHc7s7xlyI4TG
-	 dXbPaWvGPWJuF7/69JEQRh+n5HGZGhAG2VOspLYCLoKT7OlnDyMxW42uVU7WkZzA5E6YI
-	 4PUJix0dF3vwpMBYNxCZTqERwdMGG/EwlXQ8GT4EX0NlL6LN92kI6bYt5aIxn48wpKOs1
-	 x7chCzYU7VtCYNnFhGC2Kog0QzE1M/izyjTkZz9wHLB6Fr5BknLr1MPqqzy7Dg7/L+MRN
-	 MwvgE9+dTpOKee4T+In4lr4pvmCI8chs+Y5J2ecsNrKB55hec2fFWNBT+s0GOexH0kw==
+	t=1796383083;
+	b=EW328hrC76QzoNvc4JIUiWKNMaH7ovqqo5kt0dD7hUmS6lCI92w/veUUg8UqliQ+HrwO
+	 0TntZXNbMzJL5xmYSeNV9K3Q7/YbCx8E2xjqs3EPsdzetce0AJOXwl8osSD8nBrhutqt8
+	 2tpp3y5RSul3MdwsztyhV26CPC8kHwJGdsmItM9+OFi4W3q9IofpY7Bw5kNjTbRPh7h9B
+	 sBFZdaY0c6nFfS73EfCydl2Mcpn+ZOJVpaTK1op3YFxy4af5NnrMfOVrR84ZSGpHqHyVx
+	 n9ts+MDICgwpm2+wblzX6u27CmzIj8RUETCuXbNCcQN+8Rq0QMfRM6mzegHnroypf3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376996;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=mXr55p/uAUB9E6wMzJXITg80dvTBSIxeyn+NUzMKnUQ=;
-	b=mcIXR0dTf5T7vp1YS9pk1Cof2iRwQqqpc/ICkSduXw7v7Kp3wXqQi2ECJG3Y+aOMT64x
-	 qXQPzdmEPL/y5UQX35wW9tk81aj4E3msNitqdUGlJPwYET6ewjJA88JcYgvnqwVdTBiUF
-	 1gl6p6v0JYFREGpLvfVE1R7+SQePNIGqOe9EqJStXeb1GDkrlefUwNeVYXnIb47IzLPm6
-	 qGS0quYNm3npJOb8bTLicFAHnCKhqlH37xJ4w/W+Ks+WyWeDR6u1HCdKt5V8RJFSY/kdM
-	 uLJU7IeZbG/8IxXe9usQjLJ1lokmcXb3bvcTBiEUQA4FSTVUxiCKim9nBa++DQnN9qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383083;
+	h=DMARC-Filter:Message-ID:DKIM-Signature:DKIM-Signature:Subject:From:
+	 To:Cc:Date:In-Reply-To:References:Organization:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
+	b=d969OorwHIpR9tMc/heQSPu6tDb4OMSXglCbmzaVtfbg/nC+photZnwL9/l0iTIXHBMX
+	 P1yO1s2SF4vgvox4aLzupzBNIZjjNkV+HJjRt2av7LVB8zQ76MiMwIEiFZIFoLECuf89i
+	 1vAAt3K+u78Xct3Iz8oUYlxmErhqoNHKkxYe6F23dWF6nSfZ/3sH08VrOmljCAKbfgiew
+	 jiU6Uf7/GCGmKlaq9ZtJDTFLKWPXkb0DMUHOoXzdFNjYG8SK5hym6vaQvsYxEMkHXmCAB
+	 sIaaTwT6ClS04gLlT9frr6hDjDceDignPUd8GogCkfm1bXe6FtBIKEr4DqH7Ph3wmNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nKrGXqfT;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FcIZ5kyt;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PBQDz91w;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0382606A32C
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 09:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0382606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26EA606A333
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 11:18:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26EA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nKrGXqfT
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 913B3C026D1;
-	Fri,  4 Dec 2026 09:36:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B5528603C4;
-	Fri,  4 Dec 2026 09:36:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D22111EA187F;
-	Fri, 04 Dec 2026 10:36:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796376993; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=mXr55p/uAUB9E6wMzJXITg80dvTBSIxeyn+NUzMKnUQ=;
-	b=nKrGXqfT1gMFUViNDYhkN5SwYDtV6E7GkB4sV0P2jpD/8Y4ysIwAVbdmv2xK+wLnysZPEb
-	LlaCydhQQKxUZBr5Jh44KJsaqsMekjsG4QBCsPR+J/ZstmOYrRhkh0zdGfPfa3ezKaKPlE
-	2t7ngJbIbK6U46aBN9zAjfnRASGoAMtSjM45ss4eEcxCNCFTwXDiuw4GPqjftRdTYODGzJ
-	FzFoI8IKtkgN0cyak6F++2cND3qRVyiuBQIGmCGbz71bPINzpsuGP4cLPv3zqViVIjEWHL
-	aVLUja3LvUOA7hcvDrBm/09hOGooAl7q534pMqympTzCMEbmCBP9+z5C8ClBMw==
-Message-ID: <5044bc7b-5e72-4a64-8ad3-ecbb78dcb875@bootlin.com>
-Date: Fri, 4 Dec 2026 10:36:30 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FcIZ5kyt;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PBQDz91w
+Message-ID: <30d6ab17651e1d08b19aeee41b146a8cd1c6c201.camel@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796383080;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
+	b=FcIZ5kytlkGDs7R/2nBrtcN5Ln4xR8NCLa2HL4v86G+UkNmx7KMkwcoLYTSuwNNjc0cLIK
+	8gq8/o5yXD+wcp1sCQu+nFlryoMzLy64d2h5FCDvkBuamBY6Hkjj9gr5RTpnhFwpZ7iLkS
+	Yvi+B1qEnJMKm+xW4+r9vjZgai1EQDHh+xFpTX7UjEEuKCgEXsg/hnNv+sJYSzV9eju6PM
+	CGfPwq4LorMiaWUa80Di5JQ8EXn5LaxML72Ds39dG60Y3OZvkXRtzgIOM/PPPBmlHp+VDj
+	R6AqNc/p4uvFWnhoia6WYmA6wRhdI94DLvapCWn0z/zf+IlN6mO3JjfrVitc/A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796383080;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SRECUwSc/EwHtzEoVs6La+lb+8XYLv5fC76QrKncJu8=;
+	b=PBQDz91wBlFoebvJJ8W8IfCsrZbmpygFU/q+dNy8Iz/QqprMmE2AkstwH0yTgXH8edjMJ3
+	sjUKXLrls4d63EAA==
+Subject: Re: [PATCH net-next v5 7/9] mfd: soce: Add SWIP core driver
+From: Vasilij Strassheim <v.strassheim@linutronix.de>
+To: Lee Jones <lee@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir
+ Oltean <olteanv@gmail.com>,  "David S. Miller" <davem@davemloft.net>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+ <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Eric
+ Dumazet <edumazet@kernel.org>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org,  netdev@vger.kernel.org, mfd@lists.linux.dev,
+ Martin Kaistra <martin.kaistra@linutronix.de>, Benedikt Spranger
+ <b.spranger@linutronix.de>
+Date: Fri, 04 Dec 2026 12:17:59 +0100
+In-Reply-To: <20261202172021.GC98551@kernel.org>
+References: 
+	<20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
+	 <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
+	 <20261202172021.GC98551@kernel.org>
+Organization: Linutronix GmbH
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,40 +88,182 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 05/11] i2c: cgbc: Use plateform data to get bus ID and
- adapter name
-To: Peter Korsgaard <peter@korsgaard.com>, Andi Shyti <andi.shyti@kernel.org>
-Cc: Lee Jones <lee@kernel.org>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
- <20261130-cgbc-i2c-storage-devices-support-v8-5-83734a668a98@bootlin.com>
- <axAkO0pVqJYOlm5x@zenone.zhora.eu> <87ld67v1mv.fsf@dell.be.48ers.dk>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <87ld67v1mv.fsf@dell.be.48ers.dk>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/2/26 10:00 PM, Peter Korsgaard wrote:
->>>>>> "Andi" == Andi Shyti <andi.shyti@kernel.org> writes:
-> 
->  > Hi Thomas,
->  > On Mon, Nov 30, 2026 at 03:28:13PM +0100, Thomas Richard (congatec GmbH) wrote:
->  >> Obtain the bus ID (from the BC point of view) and adapter name from
->  >> platform data. This allows the specific definitions to be removed, leaving
->  >> only a generic adapter definition.
->  >> 
->  >> Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
-> 
-> NIT: s/plateform/platform/ in the title.
+On Wed, 2026-12-02 at 17:20 +0000, Lee Jones wrote:
+> On Fri, 20 Nov 2026, Vasilij Strassheim wrote:
+>=20
+> > Add an MFD parent driver for SoC-e SWIP FPGA IP cores.
+> >=20
+> > Validate the core version before populating the addressed switch, MDIO,
+> > and MDIO mux child devices from Device Tree.
+> >=20
+> > Signed-off-by: Vasilij Strassheim <v.strassheim@linutronix.de>
+> > ---
+> >  drivers/mfd/Kconfig          |  9 ++++++
+> >  drivers/mfd/Makefile         |  2 ++
+> >  drivers/mfd/soce-swip-core.c | 76 ++++++++++++++++++++++++++++++++++++=
+++++++++
+> >  3 files changed, 87 insertions(+)
+> >=20
+> > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> > index 87ed55c155f0..ff3378e928fd 100644
+> > --- a/drivers/mfd/Kconfig
+> > +++ b/drivers/mfd/Kconfig
+> > @@ -1291,6 +1291,15 @@ config MFD_QCOM_RPM
+> >  	  Say M here if you want to include support for the Qualcomm RPM as a
+> >  	  module. This will build a module called "qcom_rpm".
+> > =20
+> > +config MFD_SOCE_SWIP
+> > +	tristate
+> > +	depends on OF
+> > +	help
+> > +	  Support for memory-mapped SoC-e Ethernet switch IP cores implemente=
+d
+> > +	  in FPGAs. These devices integrate an Ethernet
+> > +	  switch, an MDIO controller, and an MDIO bus selector.
+> > +	  This is selected if Ethernet switch functionality is configured.
+> > +
+> >  config MFD_SPACEMIT_P1
+> >  	tristate "SpacemiT P1 PMIC"
+> >  	depends on ARCH_SPACEMIT || COMPILE_TEST
+> > diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> > index f8101d2a9ce9..9f4d2ccc3a24 100644
+> > --- a/drivers/mfd/Makefile
+> > +++ b/drivers/mfd/Makefile
+> > @@ -302,6 +302,8 @@ obj-$(CONFIG_MFD_QNAP_MCU)	+=3D qnap-mcu.o
+> >  obj-$(CONFIG_MFD_RSMU_I2C)	+=3D rsmu_i2c.o rsmu_core.o
+> >  obj-$(CONFIG_MFD_RSMU_SPI)	+=3D rsmu_spi.o rsmu_core.o
+> > =20
+> > +obj-$(CONFIG_MFD_SOCE_SWIP)	+=3D soce-swip-core.o
+> > +
+> >  obj-$(CONFIG_MFD_UPBOARD_FPGA)	+=3D upboard-fpga.o
+> > =20
+> >  obj-$(CONFIG_MFD_LOONGSON_SE)	+=3D loongson-se.o
+> > diff --git a/drivers/mfd/soce-swip-core.c b/drivers/mfd/soce-swip-core.=
+c
+> > new file mode 100644
+> > index 000000000000..2f7d966eeab2
+> > --- /dev/null
+> > +++ b/drivers/mfd/soce-swip-core.c
+> > @@ -0,0 +1,76 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +
+> > +#include <linux/bitfield.h>
+> > +#include <linux/io.h>
+> > +#include <linux/module.h>
+> > +#include <linux/of_platform.h>
+> > +#include <linux/platform_device.h>
+> > +
+> > +#define SWIP_CORE_VERSION_OFFSET		0x0000
+> > +#define SWIP_CORE_VERSION_VERSION_MASK		GENMASK(31, 24)
+> > +#define SWIP_CORE_VERSION_SUBVERSION_MASK	GENMASK(23, 16)
+> > +#define SWIP_CORE_VERSION_REVISION_MASK		GENMASK(15, 0)
+> > +#define SWIP_MIN_CORE_VERSION			0x24
+> > +#define SWIP_MIN_CORE_SUBVERSION		0x01
+> > +
+> > +static int swip_check_version(struct device *dev, void __iomem *base)
+> > +{
+> > +	u8 subversion;
+> > +	u16 revision;
+> > +	u8 version;
+> > +	u32 regval;
+> > +
+> > +	regval =3D readl(base + SWIP_CORE_VERSION_OFFSET);
+> > +	version =3D FIELD_GET(SWIP_CORE_VERSION_VERSION_MASK, regval);
+> > +	subversion =3D FIELD_GET(SWIP_CORE_VERSION_SUBVERSION_MASK, regval);
+> > +	revision =3D FIELD_GET(SWIP_CORE_VERSION_REVISION_MASK, regval);
+> > +	if (version < SWIP_MIN_CORE_VERSION ||
+> > +	    (version =3D=3D SWIP_MIN_CORE_VERSION &&
+> > +	     subversion < SWIP_MIN_CORE_SUBVERSION))
+> > +		return dev_err_probe(dev, -ENODEV,
+> > +				     "unsupported core version %02x.%02x.%04x\n",
+> > +				     version, subversion, revision);
+> > +
+> > +	dev_info(dev, "SoC-e IP core version %02x.%02x.%04x detected\n",
+> > +		 version, subversion, revision);
+>=20
+> Please remove this noise.  Only log errors and warnings.
 
-Oh nice catch. It was not found by 'checkpatch --codespell' nor Sashiko.
-Lee, should I send a new version, or can you fix it while applying it?
+Ok.
 
-Best Regards,
-Thomas Richard
+>=20
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int swip_probe(struct platform_device *pdev)
+> > +{
+> > +	struct device *dev =3D &pdev->dev;
+> > +	struct resource *res;
+> > +	void __iomem *base;
+> > +	int ret;
+> > +
+> > +	res =3D platform_get_resource(pdev, IORESOURCE_MEM, 0);
+> > +	if (!res || resource_size(res) < sizeof(u32))
+> > +		return -EINVAL;
+> > +	base =3D devm_ioremap(dev, res->start, sizeof(u32));
+>=20
+> This driver doesn't actually do anything.
+>=20
+> Have you investigated 'simple-mfd'?
+>=20
+> Doesn't of_default_bus_match_table already do what you need?
+>=20
+> Alternatively, since the DSA switch is the primary function of this IP
+> block the switch node can simply be the top-level device and either call
+> devm_of_platform_populate() itself, or have the MDIO and mux sub-blocks
+> sit alongside it under a 'simple-mfd' parent.
+>=20
 
+This revision intentionally covers only a subset of the switch IPs
+features and variants to keep the implementation and review manageable.
+
+I chose a dedicated MFD parent to support independently usable
+functions, such as an I2C controller alongside the switch and MDIO.
+Which functions are present and usable depends on the variant, the
+bitstream and hardware licensing.
+
+If the parent needs to read the configuration registers to determine
+which children to instantiate, simple-mfd alone is not sufficient.
+The writing-bindings.rst also advise against using simple-mfd for
+non-trivial devices whose children depend on parent resources.
+
+Thankfully, Bene has explained our reasoning in more detail in the
+parallel discussion on the DT binding patch [1].
+
+[1] https://lore.kernel.org/netdev/20261203142727.00b19361@mitra/
+
+> > +	if (!base)
+> > +		return -ENOMEM;
+> > +	ret =3D swip_check_version(dev, base);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	return devm_of_platform_populate(dev);
+> > +}
+> > +
+> > +static const struct of_device_id swip_of_match[] =3D {
+> > +	{ .compatible =3D "soce,swip" },
+> > +	{ }
+> > +};
+> > +MODULE_DEVICE_TABLE(of, swip_of_match);
+> > +
+> > +static struct platform_driver swip_driver =3D {
+> > +	.probe =3D swip_probe,
+> > +	.driver =3D {
+> > +		.name =3D "soce-swip",
+> > +		.of_match_table =3D swip_of_match,
+> > +	},
+> > +};
+> > +module_platform_driver(swip_driver);
+> > +
+> > +MODULE_DESCRIPTION("SoC-e multifunction switch IP device driver");
+> > +MODULE_LICENSE("GPL");
+> >=20
+> > --=20
+> > 2.39.5
+> >=20
+>=20
+
+Thanks,
+Vasilij
