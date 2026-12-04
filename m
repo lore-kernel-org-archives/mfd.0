@@ -1,71 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394566;
-	b=VM/QVdxL8gi/WwS/LjuDeWaOCmhgSFBwtrPGX4IJXNlemj7WcISl3IC5YU8aNx8F7xTs
-	 QBIwhIl3gUZkBU8wxlHpP2Zvq5ir995p8NobzKgO8keayNGkJjuhBReM8A7sGjuRAXcij
-	 yJhWWNdxpxpLwwkZKr5rAgY3JVQfX8o93g574niTfM8de++C5Bcmna5F9Kv5lk9K0qtxN
-	 a1wOClX6CLjyAN+yD3SQfwWeMuMq7yb9Q6Af6F64LoGXgapMMzohKRl42HLkZh15HyDAM
-	 IfAfwaaUa4BjUKsEEKEJpPPWfl7xfThtRfwQx6hwkeEv0s0llRxyHp40sqwtnK/8rrQ==
+	t=1796395027;
+	b=N6Y+UMn66bweWU3zj48RAx2o/iTXSp++Me9wKBFiNBoZBUHQ0vFGOvHtLZPYoshEHxGT
+	 qaQ273U7ZhyC23oLvW+4IAJYT/tT4cxeQKBLPaSDUnM6UHuAnSGWMgUFbcd46iVubVolX
+	 g0I0/4kT6xKPm7uV60pgNL1zOWfcj9eK4r+piOAc2/dVSFsNv0W2Kq99vRQAqPJy+VppX
+	 P92MCLdjJGMgqLsI1tJ9ggAa/ulUghBY0hm1Jj7ivaUaQMC82MMMlYxNDKNkx1cwxXoHa
+	 A1T+9ahec6gefUDAH0qMoKdQiUB/M+Cj7iQ93sqRC7W89IwHEf5+3e2qeacuqBa+/hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394566;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D7tFbRoeJh16JTeIBNwGdxtsF1wKNazlbhuIM2W6lrM=;
-	b=rjd2YDN5e9SseTrEf1flKJ6P1vkNUXGi6emFhjrmtweuz6tgZBK+3I2LNLVRwIxPbjw1
-	 AHLlQNYv3vOGEvW6prXTVY4lVwtOUhhdrgoI2Ttxx7SMDzc131DPc0hC0FWZ2nKn0AGYk
-	 zApm8mGWGi6auyu6SsTDv6UlrY4fPAPDgsL1ZR+Qh+kN2j8W35ise++hxH9mDaegp+AOE
-	 KgikDeBAt7xjOudPCmNda2I+V1JBz7ZoqOr+BesYvTkZwJqd9vQlRd5YI5AUhD/Lb5BgD
-	 Gy1JzgdNTeJabqV8WCc4nRRm5/kvRg1TrJ38m2/me27G7wqzSJJkI7wNPIgyrtqZv6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395027;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=9uHWiiFPnKNYkVqnlJMj72+cPitZ9Zykll8M47A0aRM=;
+	b=uYVayxgz3z+erypYb1K4UMi3Z6katwwqrS1mPWjDSgpSr8fs6XJKPoklMH04UAqwQVIc
+	 1cK8PUl7uzrrZl96Iou+q1LyW0HRwPirt63ZWKBOV1cyQ2nHP063CEp94/S1EjNjZGYQh
+	 pjuNX7TTHdH53LOanBP5PsK9wBl32bEZWPJfOExXXBtKbRV31aIYc/IxFt6xcdxlllnhA
+	 xrVDf2hkIn+wI1J64IW81cC5w/y+b8PMyq66aMulZpMzNfKMuO3ghGTBv0igvZpFjzAeL
+	 bFex9IhCE17chv1mSpHqEMw57XAk4T5mu1Uk9Z7ziE1SHhSWYZXqXHmiLjKg41aWmLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JukUwZ5e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tu1JDFfx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A72E606A322;
-	Fri,  4 Dec 2026 14:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A78606A338;
+	Fri,  4 Dec 2026 14:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JukUwZ5e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E7C1F00897;
-	Fri,  4 Dec 2026 14:29:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tu1JDFfx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459C81F000C2;
+	Fri,  4 Dec 2026 14:37:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394566;
-	bh=D7tFbRoeJh16JTeIBNwGdxtsF1wKNazlbhuIM2W6lrM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JukUwZ5eBIUN+IfIDHJnN1vTNIpDmAoK9YdwTtcXSVvIszXfO1qm+CU2yKaxCufZg
-	 9Llub8lZOxSOUNY9/NOzLD9/4pfvP/z5cZxgYjI0Hj9sdlVZ407FFPgcfzpVhLFAIl
-	 LurfiAYhRKajVa19ey6iYt2ffE0kbjLH+gJ5KZOzbL1YzqOdJ7Wk0V5cU7aA4Urmcd
-	 lcqNC5FG4Vs00b0UcVI0VyZUh+3Kbaujw6AsdHkPRe7j1XwMyCEqnTcHDh0FIySKtJ
-	 a+Y4XjWyl6hVHo55Milqw/lizsH+hjcgq0VBqgGkNgL5miXAz++FIk9H66JwnjkBzE
-	 NjDpbLovTnaIw==
-From: Jisheng Zhang <jszhang@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Richard GENOUD <richard.genoud@posteo.net>
-Subject: [PATCH v4 13/13] arm64: dts: synaptics: add SL2610 family RDK boards
-Date: Fri,  4 Dec 2026 22:07:26 +0800
-Message-ID: <20261204140732.31223-14-jszhang@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
+	s=k20260515; t=1796395027;
+	bh=9uHWiiFPnKNYkVqnlJMj72+cPitZ9Zykll8M47A0aRM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Tu1JDFfxeCtnypkg3bqmi+XMs8OXntt+GS5e/1yiTUQGfapkHDpMNeikWrGgGf6tp
+	 rleMh8bliNLGWM6sK5fSWhU3zTpYdBDxGZkw7BuCPpHKNwJLSBVx7poLv9HPZ0kq4M
+	 dYAY2N1UFjyWU/KGSOdTGm11lgd8ERkVxpU4CJKKIEVSTP+vYcgvym14GkhJ9ZE/Wv
+	 xfkHdDMxeWJDsZbVNQ2VZ5Fxc1wUux2IcO26R3fS3yBTsj8MmIPmbaqh99gK3Ku+eI
+	 je6f8h6VSK505nrF7E5XXaI5Hj4ZiIypm2p47aNbHApRMLu2EHU/b+f2fGOH0UZ/YW
+	 KpuItsyolVRFA==
+Message-ID: <sashiko-outbox-249988@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 12/14] hwmon/macsmc: add more types
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
+Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
+ Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
+ Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
+ Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
+ Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
+ Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
+ Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
+ Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:37:04 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -74,310 +77,160 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add device trees for the SL2611, SL2613, SL2615, SL2617 and SL2619
-reference development kits. Share their common console, memory, pin
-configuration and regulator descriptions and enable the populated
-peripherals.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] hwmon: (macsmc) missing endian conversion in
+  macsmc_hwmon_read_key()
+- [Medium] hwmon: (macsmc) unclamped s64 to long truncation in
+  macsmc_hwmon_read_key()
+- [Low] hwmon: macsmc: sparse __be16 type mismatches on SMC fixed-point
+  I/O
+- [Low] hwmon: macsmc: duplicate fixed-point decoding in
+  macsmc_hwmon_read_key()
+- [Low] hwmon: missing range check for fpe2 write in
+  macsmc_hwmon_write_key()
+--
 
-Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
----
- arch/arm64/boot/dts/synaptics/Makefile        |   5 +
- arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 ++
- arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 ++
- .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 150 ++++++++++++++++++
- 7 files changed, 235 insertions(+)
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
- create mode 100644 arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
+commit fa0827d4a4896bab5a321d44d03d23f333c92b8e
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-diff --git a/arch/arm64/boot/dts/synaptics/Makefile b/arch/arm64/boot/dts/synaptics/Makefile
-index de71ddda6835..810d0d08c2de 100644
---- a/arch/arm64/boot/dts/synaptics/Makefile
-+++ b/arch/arm64/boot/dts/synaptics/Makefile
-@@ -2,3 +2,8 @@
- # Berlin SoC Family
- dtb-$(CONFIG_ARCH_BERLIN) += berlin4ct-dmp.dtb
- dtb-$(CONFIG_ARCH_BERLIN) += berlin4ct-stb.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2611-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2613-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2615-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2617-rdk.dtb
-+dtb-$(CONFIG_ARCH_BERLIN) += sl2619-rdk.dtb
-diff --git a/arch/arm64/boot/dts/synaptics/sl2611-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
-new file mode 100644
-index 000000000000..585872307834
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2611-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2611.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2611 RDK";
-+	compatible = "syna,sl2611-rdk", "syna,sl2611";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2613-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
-new file mode 100644
-index 000000000000..de75c9fab6a2
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2613-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2613.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2613 RDK";
-+	compatible = "syna,sl2613-rdk", "syna,sl2613";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2615-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
-new file mode 100644
-index 000000000000..ae03638a3a53
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2615-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2615.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2615 RDK";
-+	compatible = "syna,sl2615-rdk", "syna,sl2615";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2617-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
-new file mode 100644
-index 000000000000..ba4ea21ac505
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2617-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2617.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2617 RDK";
-+	compatible = "syna,sl2617-rdk", "syna,sl2617";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl2619-rdk.dts b/arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
-new file mode 100644
-index 000000000000..58901ac2a050
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl2619-rdk.dts
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sl2619.dtsi"
-+#include "sl261x-rdk-common.dtsi"
-+
-+/ {
-+	model = "Synaptics SL2619 RDK";
-+	compatible = "syna,sl2619-rdk", "syna,sl2619";
-+};
-diff --git a/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi b/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-new file mode 100644
-index 000000000000..bad11a9066cc
---- /dev/null
-+++ b/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-@@ -0,0 +1,150 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Synaptics Incorporated
-+ *
-+ * Author: Jisheng Zhang <jszhang@kernel.org>
-+ */
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+
-+/ {
-+	aliases {
-+		i2c0 = &sm_i2c0;
-+		i2c1 = &sm_i2c1;
-+		i2c2 = &soc_i2c0;
-+		i2c3 = &soc_i2c1;
-+		serial0 = &sm_uart0;
-+		serial1 = &sm_uart1;
-+		serial2 = &sm_uart2;
-+		serial3 = &sm_uart3;
-+		serial4 = &soc_uart0;
-+		serial5 = &soc_uart1;
-+		serial6 = &soc_uart2;
-+		serial7 = &soc_uart3;
-+		spi1 = &sm_spi1;
-+		spi2 = &soc_spi0;
-+		spi3 = &soc_spi1;
-+		spi4 = &soc_spi2;
-+		spi5 = &soc_spi3;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	cpus {
-+		cpu@0 {
-+			cpu0-supply = <&vcore>;
-+		};
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x00000000 0x0 0x80000000>;
-+	};
-+};
-+
-+&osc {
-+	clock-frequency = <25000000>;
-+};
-+
-+&pinctrl {
-+	soc_i2c0_pmux: soc-i2c0-pmux {
-+		drive-strength = <7>;
-+		function = "tw2";
-+		groups = "GPIO23", "GPIO24";
-+	};
-+};
-+
-+&sm_i2c0 {
-+	clock-frequency = <100000>;
-+	i2c-scl-falling-time-ns = <510>;
-+	i2c-sda-falling-time-ns = <510>;
-+	pinctrl-0 = <&sm_i2c0_pmux>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	expander0: gpio@43 {
-+		compatible = "fcs,fxl6408";
-+		reg = <0x43>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+	};
-+
-+	expander1: gpio@44 {
-+		compatible = "fcs,fxl6408";
-+		reg = <0x44>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+	};
-+};
-+
-+&sm_i2c1 {
-+	clock-frequency = <100000>;
-+	i2c-scl-falling-time-ns = <510>;
-+	i2c-sda-falling-time-ns = <510>;
-+	pinctrl-0 = <&sm_i2c1_pmux>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	vcore: regulator@60 {
-+		compatible = "silergy,sy8827n";
-+		reg = <0x60>;
-+		enable-gpios = <&portc 5 GPIO_ACTIVE_LOW>;
-+		pinctrl-0 = <&vcore_gpio_pmux>;
-+		pinctrl-names = "default";
-+		regulator-active-discharge = <0>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-max-microvolt = <987500>;
-+		regulator-min-microvolt = <700000>;
-+		regulator-name = "vcore";
-+	};
-+};
-+
-+&sm_pinctrl {
-+	sm_i2c0_pmux: i2c0-pmux {
-+		drive-strength = <7>;
-+		function = "tw0";
-+		groups = "SM_GPIO12", "SM_GPIO13";
-+	};
-+
-+	sm_i2c1_pmux: i2c1-pmux {
-+		drive-strength = <7>;
-+		function = "tw1";
-+		groups = "SM_GPIO3", "SM_GPIO4";
-+	};
-+
-+	vcore_gpio_pmux: vcore-gpio-pmux {
-+		function = "gpio";
-+		groups = "SM_GPIO5";
-+	};
-+};
-+
-+&sm_uart0 {
-+	status = "okay";
-+};
-+
-+&sm_uart1 {
-+	status = "okay";
-+};
-+
-+&soc_i2c0 {
-+	clock-frequency = <100000>;
-+	i2c-scl-falling-time-ns = <205>;
-+	i2c-sda-falling-time-ns = <425>;
-+	i2c-sda-hold-time-ns = <449>;
-+	pinctrl-0 = <&soc_i2c0_pmux>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&soc_i2c1 {
-+	i2c-scl-falling-time-ns = <205>;
-+	i2c-sda-falling-time-ns = <425>;
-+	i2c-sda-hold-time-ns = <449>;
-+};
--- 
-2.55.0
+hwmon/macsmc: add more types
 
+This commit adds read support for common integer and fixed-point SMC key
+types in macsmc_hwmon_read_key() and write support for fpe2 fan speed keys
+in macsmc_hwmon_write_key().
+
+> diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
+> index 1500ec2cc9f83..14b68cf8c283e 100644
+> --- a/drivers/hwmon/macsmc-hwmon.c
+> +++ b/drivers/hwmon/macsmc-hwmon.c
+> @@ -221,6 +221,313 @@ static int macsmc_hwmon_read_key(struct apple_smc *=
+smc,
+
+[ ... ]
+
+> +	/* unsigned 16-bit integer */
+> +	case __SMC_KEY('u', 'i', '1', '6'): {
+> +		u16 ui16 =3D 0;
+> +
+> +		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &ui16);
+> +		if (ret)
+> +			return ret;
+> +
+> +		*val =3D (s64)ui16 * scale;
+> +		break;
+> +	}
+
+[Severity: High]
+Do the ui16, si16, ui32, and si32 cases need endianness conversion?
+
+The ACPI SMC backend copies raw big-endian firmware bytes without
+swapping, as macsmc_battery_get_property() accounts for when smc->is_acpi
+is true.  Using the raw values directly returns byte-swapped readings and
+corrupted signs on Intel ACPI Macs.
+
+Converting from big-endian when smc->is_acpi is true and from
+little-endian otherwise (sign-extending si16 and si32 afterward) would
+handle both Intel and Apple Silicon backends.
+
+[ ... ]
+
+> +	/* unsigned 32-bit integer */
+> +	case __SMC_KEY('u', 'i', '3', '2'): {
+> +		u32 ui32 =3D 0;
+> +
+> +		ret =3D apple_smc_read_u32(smc, sensor->macsmc_key, &ui32);
+> +		if (ret)
+> +			return ret;
+> +
+> +		*val =3D (s64)ui32 * scale;
+> +		break;
+> +	}
+
+[Severity: Medium]
+Can assigning the scaled s64 product directly to long *val truncate on
+32-bit kernels?
+
+SENSORS_MACSMC_HWMON does not depend on 64BIT, and macsmc_hwmon_read()
+passes scale =3D 1000000 for power sensors.  On 32-bit builds where long is
+32 bits, scaled values for ui16, si16, ui32, si32, spc3, spd2, and spf0
+can exceed [LONG_MIN, LONG_MAX] and silently wrap or invert sign.
+
+Clamping with clamp_t(s64, ..., LONG_MIN, LONG_MAX) before assigning to
+*val would match the saturation done for flt and ioft above.
+
+[ ... ]
+
+> +	/* 2.14 unsigned fixed point decimal */
+> +	case __SMC_KEY('f', 'p', '2', 'e'): {
+> +		u16 fp2e;
+> +
+> +		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &fp2e);
+> +		if (ret)
+> +			return ret;
+> +
+> +		*val =3D mult_frac((s64)be16_to_cpu(fp2e), scale, BIT(14));
+> +		break;
+> +	}
+
+[Severity: Low]
+Will sparse warn about __be16 type mismatches across the fixed-point
+cases?
+
+All 20 new fp* and sp* cases pass host-endian u16 or s16 variables to
+be16_to_cpu(), and the fpe2 case in macsmc_hwmon_write_key() passes
+cpu_to_be16() to apple_smc_write_u16().
+
+Using __be16 buffers with apple_smc_read()/apple_smc_write() or dedicated
+__be16 helpers would eliminate these sparse warnings.
+
+> +
+> +	/* 3.13 unsigned fixed point decimal */
+> +	case __SMC_KEY('f', 'p', '3', 'd'): {
+> +		u16 fp3d;
+> +
+> +		ret =3D apple_smc_read_u16(smc, sensor->macsmc_key, &fp3d);
+> +		if (ret)
+> +			return ret;
+> +
+> +		*val =3D mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
+> +		break;
+> +	}
+
+[Severity: Low]
+Can the 20 fp* and sp* cases be collapsed into a parameterized helper
+instead of repeating the read and scaling boilerplate?
+
+Aside from the repetition (and minor inconsistencies between BIT(n) and
+1 << n divisors and variable initialization), similar fixed-point
+decoding also exists in macsmc_battery_acpi_read() in
+drivers/power/supply/macsmc-power.c and could potentially be shared.
+
+[ ... ]
+
+> @@ -263,6 +570,9 @@ static int macsmc_hwmon_write_key(struct apple_smc *s=
+mc,
+>  	/* unsigned 8-bit integer */
+>  	case __SMC_KEY('u', 'i', '8', ' '):
+>  		return apple_smc_write_u8(smc, sensor->macsmc_key, val);
+> +	/* 14.2 fixed point decimal */
+> +	case __SMC_KEY('f', 'p', 'e', '2'):
+> +		return apple_smc_write_u16(smc, sensor->macsmc_key, cpu_to_be16(val <<=
+ 2));
+
+[Severity: Low]
+Should this check that val is within [0, 0x3fff] before shifting and
+narrowing to 16 bits?
+
+macsmc_hwmon_write_fan() only bounds val against fan->min and fan->max,
+which macsmc_hwmon_create_fan() parses independently without requiring
+them to be fpe2.  If a negative value reaches this path, val << 2 is
+signed left-shift undefined behavior, and val >=3D 0x4000 silently wraps.
+
+Returning -EINVAL when val < 0 || val >=3D 0x4000, matching
+applesmc_hwmon_write() in drivers/hwmon/applesmc.c, would prevent both.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
+-1-atharvatiwarilinuxdev@gmail.com?part=3D12
