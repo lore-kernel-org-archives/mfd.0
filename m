@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396587;
-	b=ekA7WdmgcCtbO/M/5ahu7hjazDwK7wM+NPnh4fczTYooTaG4AVv78ZHHJPNzkNY7jpMh
-	 RgFGk4dGYog4zXMt3/h6IJL8MnM+Wy84ofyMyRnwsWTYtdUlvWTX9vELC4DpAvs85ueBP
-	 NjtAIJ1D+Egg/AHv7PAYs+H9veQp8ME5dhfbtCvt43n+gFvllGpY0bMSQfENPrgyKYrFG
-	 IPewPWl9ZSB7fC4UFNK2xmeK/nq299xfia2SU2g0SoSlrNC7INZF8Ya2sfBZVnyuqQJqw
-	 KiXZIlyLt/TbaaR/pJbZ87aRzfFePTS6EMdbqX8MuqxPfMXLYCxze7WXTkOwcmEXs7g==
+	t=1796397061;
+	b=LMOdehgp+u7pKadMMrs1aMt8oEaI8eUhFCQCHgeO9WqTaNmxxrv/hsgYfPTK/h4EtudV
+	 3M4USXkq6oDRbVvQaEYXyxksoL2KYS0/6NOsC8fIaaZvB78jgoINS6ede+kgORrO5jl62
+	 5Q9SdHC+AE3RAE1HmnUWaZhcIJggmT8aC1XHrJ/v4BwkhHsIdJSBxWbywSzh6dWn1cRas
+	 Cx5Q9t9mYAfRC1YevwnEQkacGXaofXPjmsjzq8dqFZdIhbmZl3tvvcLK11JMr0B70xCQ7
+	 XRzEIRlUwyh40PpOsfH6/syLy7tX+sPkfd33bqqy8+6dGE1uL2gbgIFIJDrOMYjWIzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396587;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
-	b=ZnnkeLiPs5KpO7hAwJVJ2gFuacuR1KneFBB3sPTZKOTUWS+0iJN4piw6EUVtOQPmVX0B
-	 O7cVEH5vRv4mnFh3Awa72yNjd0NUkx/O0uJMynu7glbRinwct8wX4ftOCPHeclJ6JJKPn
-	 pQdySh/VQoOtQ3LrcYiOUI+4GsGOn33mC5n/32FQeKGcsybMWdiK4ronZozQpjzDmVDav
-	 VPlp0Yw0q/O3T4k4Y+SErTKDb2XiPJ5PbU2RfEIzUXxyGFVUCDcO00zqTexeGvoAoxWH/
-	 4Bcrw3MhdSbEpZrFnBhoCYmcIQwVTbA3iF/b9BEVTIdklcdJA/NjFpkQ6RjfA3ImlHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1EqeWCnItlA/xze6rHFQ/3MYXDekk4izOK0Dn7yts5w=;
+	b=Ma1fG2PslBNQ2r8pUI47+/FEq1mdxY7S5aZtuPyq6iimFpuyojxxSBPMJIweBl0rZT9a
+	 w4Q0Vojl4E+0IZ3Wqb/PFb9s4zsSDoMrPqB0Kk+vaBr8I1IysJO4Z20hxfktFut4cRPIx
+	 yfTEF9zmNlJxff+dygGQTVGFBvafg7NZs85PeIYe4Q0BOXKBmB5ReJnrty7WoItQyHhb/
+	 fjAj6O35N9Vcu5BLkHWg7GvajZH/Md356vLS+hf0Bbx74ESA6kU/yk9EXb04LmUHoR47V
+	 3I7pGsfT4IKIuYuOxS/I4oEZMYSRFXZeSFJJwUjc8MGDHX1vnwPvbs8FopiG959HInQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcSqXzTO;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0624E606A322;
-	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A830D606A32C
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 15:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A830D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coqGR7cX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F711F000C2;
-	Fri,  4 Dec 2026 15:03:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796396586;
-	bh=PUbtBKx8dKkVfXz9dkGsBPJZUzv8I6Jdgq+zJaJbRbg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=coqGR7cXK4tY/pPHIbArXCY130dr4y/iEgoVf3ePBwi+yRbJ9WkL57/Vy7YxqJoyK
-	 RJmx/cJFfcT6pJCcwBrDlsOZvQtKUyeJFzGCxk76ICbilIQN9LpNXzrcb9t1WKnC0J
-	 UA0AJpEH4y1OfY2vAKfMfgLrLqesJDL1kcX7HzlYp8upnJZ1LKEGQ7X2iRWxyn86hP
-	 o+CcrZCvbqO+mJ4jdyzcbJBTcmxxAhOooy4ufvDKb8aYMR1OIXq4L7EKQ9XD/Zm3uP
-	 6Mll6garnvvPcA5XF/nn+keFFZ+ocjCLlSivMej8a7F0fphFWQS5vi4dkzdTJzzj9j
-	 ra+47Od45XUfg==
-Message-ID: <sashiko-outbox-250051@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 03/13] pinctrl: berlin: enable module build support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-4-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-4-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:03:05 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcSqXzTO
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5198302d38so176629666b.0
+        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 07:11:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796397059; x=1797001859; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1EqeWCnItlA/xze6rHFQ/3MYXDekk4izOK0Dn7yts5w=;
+        b=hcSqXzTO5ECsOEbqIC5mAG5jWszoQSO9afRBKIeF1e0s3GfYIcwB6+xfkY60n7hNEJ
+         qk2MQlfoZZDqpfCKwvR9f/dWCBsSf3D33i/HaCWdZSzLHrZk1nRod05XuowQrbVJEfE9
+         /clBwJvzayfhrBYEPm+cCsIo2ovpIfaFk6yGYcdvBf/BKUV/jdzdyoscsHaC0I8TzfBg
+         Un5FfCufYLig+TzIjpdws73EBAz2PoJYsAsDsL+0R6fOoGDX+aZc4Rxe0EehdK1h5QAU
+         Z/nEKZX9jQCoMP3UWldaJXaSnObF8sdrY6f6PhbLufOLCUZxwbsn+QMGib0cXLG+dv2h
+         vGyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796397059; x=1797001859;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1EqeWCnItlA/xze6rHFQ/3MYXDekk4izOK0Dn7yts5w=;
+        b=PN+6mvm73NKcC4wIVMTbfaRKR/eH058LD/UHc5OsFvYSPr/yEkxBW/n0Ht2j0cIofU
+         HusqBXP/t4faBxfPRKmxUVDncrFbTdZS5pQFDJk1M4bIgnLgjSqi/+OEXvU3PDUrTOqB
+         +p6j2Le+YBr+hl45KMNIp7V86gTAikQAzI+nuXIn7QSGzn6YNzo5pUjp/rNE0wu808oM
+         wRE7Zw8tE/Fqd1tyeJ19g628lc+DGOEQVI+M43UZaQ+Dcn4f9uBuIP+pMdlKtiBA0/k1
+         H1Na3NIf9IfO3j4iU/d3kJXMoZGDEdQI71inddQd7QBQTqdnwpacf22GpwzOpukJtFrB
+         0onw==
+X-Forwarded-Encrypted: i=1; AL+hErGrPb2oTDvNt3xzM+aB55Rv4uDvstdJGL4cVoNxSusXEARwdgUHGtkAnbuo6d+V6hqOc1k=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+0JKJZP4xjcL2YqhEECWDYcVAp3pfhb20XZo9clS/XPlTXl/Tq
+	viU6X7ZUx3q2TOBWYd6DyWBWemLPpmNi/ZDMMgxS5VNgQRZ7wnqT8maX
+X-Gm-Gg: AZFdTZfG9faTCjs1OYPhq965Kk8zXUqJxlGyBCAwk64138LxvNWbWYKXgvTlO7/6D8J
+	wKZRwqgyz308FONsD4Xbsu97PcvQOVio0QzpVerQ4j4WQ5ia4bjlHEjf5okfnCBrhV6eROfFgqA
+	AeY0IqhEVdBFB+ftfNOWThpqEUlHnk/pTVnP7vKt3iHCY5xS5hki+BJ0jYlmYZ3ioXkfdYIHWLe
+	4cTvk0u+T5V5IzBIfQGaJEhaqFmIJtBk6EuwVH5bnXxhYCRduzXVTXjrwuxFvhq2Rs8drS0bzQQ
+	8Bxcw6rqeQLrZv+/+xKcia8CUKPxCu5NP0MgL9lbf+MOhFcj5TR8r7aCgbge9cuAdKb5Ik10P4O
+	wXTZfy7naOSrHBzga0YLjRZNKGRvVtPpXnhxZYlvLHtUhKt+KBoLd5qBHm2zNdXeds1EkBvm2Nw
+	GUdL+5z9HuaR74zqi0DporA3GergQcWTwqdWbIrESfi8zesO7tOisGeX6z/1cmV0J6Zz6wT71d6
+	rF6aC0NLFJE1nLthT2m6iRzCeCLTeDahKyvxtDIqzVZ/ExQ1WuAmn0l/k0HXZmrLLjPbnUfO1d/
+	57wMCkGqSu73MDHhJJIQv3CkCUI=
+X-Received: by 2002:a17:906:ecad:b0:c52:76ab:1f26 with SMTP id a640c23a62f3a-c5276ab35a1mr20686266b.21.1796397058895;
+        Fri, 04 Dec 2026 07:10:58 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:a7a0:f785:7f17:f988:40ad])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b7050sm130371366b.38.2026.12.04.07.10.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:10:58 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [RFC PATCH 0/6] ARM: bcmbca: Add BCM47622 SMP and ASUS RT-AX56U
+Date: Fri,  4 Dec 2026 16:10:46 +0100
+Message-ID: <20261204151052.393800-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,117 +109,52 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pinctrl: berlin: PINCTRL_BERLIN remains bool and built via
-  obj-y
-- [Low] pinctrl: berlin: unrelated pinconf changes mixed into module
-  build commit
-- [Low] pinctrl: berlin: pinctrl patches not split out as requested by
-  maintainer
---
+This adds support for the ASUS RT-AX56U router (BCM6755, BCM47622
+family).
 
-commit 3e5d5d3d1e00faf42d4508d236eb2eb377780414
-Author: Jisheng Zhang <jszhang@kernel.org>
+The stock CFE has no PSCI. It parks the secondary cores and releases
+them through the GPIO GeneralPurpose register, so there is a new
+enable-method "brcm,bca-smp" (same name as in the Broadcom DTS).
 
-pinctrl: berlin: enable module build support
+Working: serial, 4 CPUs, watchdog, reboot, NAND (read-only) and the WAN
+port. LAN (BCM53134 switch) and WiFi are not done yet.
 
-This commit converts berlin_pinctrl_build_state() allocations to devm_*
-helpers, exports berlin_pinctrl_probe() and berlin_pinctrl_probe_regmap(),
-and adds module metadata to drivers/pinctrl/berlin/berlin.c.
+Patch 4 uses brcm,bcm47622-systemport from the series
+"Add Broadcom BCMBCA SYSTEMPORT driver" sent to netdev.
+20261204143652.386911-1-wafgo01@gmail.com
 
-> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/ber=
-lin.c
-> index 8a612ce2d1d36..9337de1973af9 100644
-> --- a/drivers/pinctrl/berlin/berlin.c
-> +++ b/drivers/pinctrl/berlin/berlin.c
+Questions:
+- Is "brcm,bca-smp" fine, or should it be SoC specific?
 
-[ ... ]
+Wadim Mueller (6):
+  dt-bindings: arm: cpus: Add brcm,bca-smp enable-method
+  ARM: bcm: Add brcm,bca-smp enable-method
+  dt-bindings: mfd: brcm,twd: Add BCM47622
+  ARM: dts: broadcom: bcm47622: Add TWD, reboot, MDIO and SYSTEMPORT0
+  dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
+  ARM: dts: broadcom: Add ASUS RT-AX56U
 
-> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_devic=
-e *pdev,
-> =20
->  	return 0;
->  }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
+ .../bindings/arm/bcm/brcm,bcmbca.yaml         |   1 +
+ .../devicetree/bindings/arm/cpus.yaml         |   1 +
+ .../devicetree/bindings/mfd/brcm,twd.yaml     |   1 +
+ arch/arm/boot/dts/broadcom/Makefile           |   1 +
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi      |  37 ++++++
+ .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    | 124 ++++++++++++++++++
+ arch/arm/mach-bcm/Makefile                    |   1 +
+ arch/arm/mach-bcm/headsmp-bcmbca.S            |  36 +++++
+ arch/arm/mach-bcm/platsmp-bcmbca.c            |  79 +++++++++++
+ 9 files changed, 281 insertions(+)
+ create mode 100644 arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+ create mode 100644 arch/arm/mach-bcm/headsmp-bcmbca.S
+ create mode 100644 arch/arm/mach-bcm/platsmp-bcmbca.c
 
-[Severity: Low]
-As reported by Linus Walleij on v2 [1], should the pinctrl patches be split
-out and sent separately for the pinctrl tree?
 
-The core Berlin pinctrl patches have no build-time dependencies on the rest
-of the series, and commit "pinctrl: berlin: add Synaptics SL2610 pin
-controller support" only references MFD_SL2610_SYSCON in Kconfig.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: 515c03e1389da18d7b6c7fd771358b06c88f58af
+prerequisite-patch-id: eda30458b90e0f926a5e6b535feffd678d7136e0
+-- 
+2.56.1
 
->  int berlin_pinctrl_probe(struct platform_device *pdev,
->  			 const struct berlin_pinctrl_desc *desc)
-> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
-> =20
->  	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
->  }
-> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
-> +
-> +MODULE_LICENSE("GPL");
-> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
-
-[Severity: Medium]
-Can berlin.c actually be built as a loadable module with these changes?
-
-PINCTRL_BERLIN in drivers/pinctrl/berlin/Kconfig is still bool, so selecting
-it from a modular SoC driver such as PINCTRL_SL2610 forces berlin.o into
-vmlinux instead of building berlin.ko.
-
-In addition, drivers/pinctrl/berlin/Makefile still uses obj-y +=3D berlin.o
-instead of obj-$(CONFIG_PINCTRL_BERLIN) +=3D berlin.o.  When PINCTRL_BERLIN=
- is
-tristate, drivers/pinctrl/Makefile descends via obj-m and drops obj-y, so
-berlin.ko is never built and modular SoC drivers fail to link.
-
-> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
-lin.h
-> index 7e7096842eda0..8ff70d682593a 100644
-> --- a/drivers/pinctrl/berlin/berlin.h
-> +++ b/drivers/pinctrl/berlin/berlin.h
-> @@ -20,6 +20,8 @@ struct berlin_desc_group {
->  	u16				offset;
->  	u8				bit_width;
->  	u8				lsb;
-> +	u16				conf_offset;
-> +	u8				conf_bits;
->  	struct berlin_desc_function	*functions;
->  };
-> =20
-> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
->  	unsigned			ngroups;
->  };
-> =20
-> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
-> +		_conf_offset, _conf_bits, ...)				\
-> +	{								\
-> +		.name =3D _name,						\
-> +		.offset =3D _offset,					\
-> +		.bit_width =3D _width,					\
-> +		.lsb =3D _lsb,						\
-> +		.conf_offset =3D _conf_offset,				\
-> +		.conf_bits =3D _conf_bits,				\
-> +		.functions =3D (struct berlin_desc_function[]){		\
-> +			__VA_ARGS__, { } },				\
-> +	}
-> +
->  #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
->  	{								\
->  		.name =3D _name,						\
-
-[Severity: Low]
-Do these pinconf additions belong in commit "pinctrl: berlin: add optional
-pinconf support" instead?  conf_offset, conf_bits, and
-BERLIN_PINCTRLCONF_GROUP are unrelated to module build support and are not
-mentioned in the commit message.
-
-[1] https://lore.kernel.org/r/CAD++jL=3DTE0pF60vR-Y=3D=3Dz2LDfs4n2rvfZ5FMOu=
-EoFsD2PwMXhw@mail.gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D3
