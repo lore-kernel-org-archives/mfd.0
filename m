@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398444;
-	b=QtJmJCMQcQ6XPndQDEOEIumFC10UwG7V4OaJNWPe0ESkh4/9aRaNEGz9ffkHWv0LI8dX
-	 lqgnEUqFcs0VxyQOL0+FSDeTLrfNCC9psNgWlZ+cKnoX05J+JraOiL6yJ9BmJU/NETX7E
-	 WIBoWvcEnxD/f+UaE6JzVY3qMG58E+wznnaonDdM6/VHhierZgPqXpqjKxEwk72JJjcxQ
-	 /tKvpKdIy+hhaCRlc34ppxgazGkrpg1C+ObjOGxFDBd57HWnoqCYbsLClvsOODYql0yTE
-	 VyelIw+DTA9MCtMHOe/OWPBPuMZkZ9mk6pkNuO90uIsy8TmBp47pA0CxIRrKk83GZmQ==
+	t=1796398457;
+	b=hna5E0u635rKFOtPsQJuD5rZg6VsdGGFgo00sakPVATihVXi9CLmTpc5D+iW3IWDwzK6
+	 Egi13tdJdjiUv4kpa4fwtA4gS6CuvhRCpp9A8D5to5043naRBqBp4J7N80L9Taozf5aja
+	 4SgqkgcfjvwHMsFTQRI0vhwGM+FW2lgiaYZAuK2a7uiwoNbFVplcJ0NSZh8p15nLzksW/
+	 FWV8OTO9CUQ5OsrbLz/rH9h/wM8R3cqcZg29iNbia6r52ZR+qBkeDVEaf9h0N/SF/slfc
+	 cPH94IuwwGb8yhG6xeUNpfkFpSK7rHBOuk7EAgBOlf8I30PXrbZotbLI18yPRLXmb8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398457;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Do2H3ygFJp8TmKIWNf5kub1rbBQheieDHffLKiNm5jg=;
-	b=iw3DUONVcWktzwFwsJU8rz3PDGj4IpHtojv9nP3jrHa2dyVlzWZI7BUZquImuGb5dyNV
-	 suB35InoJhs+mTPFZDf9RJ5oaRaW6GVydB7ljZZ1kt2EgPvJp5LcVs2CJiemLDuX8GxCW
-	 rD8olnAN5m1/5xetJu19NGDb+Wf7ySUqU/ToyzlnMwuCy39EKXVk8S1cSr9LGtj9TORSl
-	 MLf4Q04Sud0b6WKB+JUxPH8gXipCxvfjaPz/TG4MtRBVAVG92f4/bUysgWNAByM0xFHhc
-	 7il4RYF1Aa5/itDmgL+ONJvVhSc4qzafR7CQNdG2dNAXuSW+itEnOK57HXX9+jyepSg==
+	bh=fKm2I/no9mrUGPbUk9YWq6WFoIBwFdhaE11hwqUaLSY=;
+	b=J0Tn3+HEHnnQ7U8hJT9+dqYLr+BYOQ3U/X+ucHqW+EdG8cne1qGaVcxysWOWejgtxcGA
+	 6xz2K3lMpITJwAYMWGwm1/GUdGuV3HI25J+njOlvdOIthUUjlzzSy2sJYIwqH/zGWqwUW
+	 UGMntl+DDHiysyXzg3WvMHR4yGlnQOp26sqmyjOR5GHU09tyhNloO08CzhB2z4PfapIxD
+	 loElYBnCWd3BFVzBV4KhAUOt8BUlPH24OW3aCTQHaxcMv2NWZmZo7IpQq+TPdPJumuk5v
+	 enjr/aSz70vtlB/ayHKS4acYfJsuOzlqfYahVAJWQFzoZ1Y7czHBCmsGHc6JihQKEQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8YWGvw4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVr6rJj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341E6606A32C;
-	Fri,  4 Dec 2026 15:34:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044ED606A322;
+	Fri,  4 Dec 2026 15:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8YWGvw4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C79CE1F000C2;
-	Fri,  4 Dec 2026 15:34:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFVr6rJj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5581F000CE;
+	Fri,  4 Dec 2026 15:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398444;
-	bh=Do2H3ygFJp8TmKIWNf5kub1rbBQheieDHffLKiNm5jg=;
+	s=k20260515; t=1796398456;
+	bh=fKm2I/no9mrUGPbUk9YWq6WFoIBwFdhaE11hwqUaLSY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y8YWGvw4oQ3eia94LT0F5FDiBjB3cvXUg6OoIuma21IGFcnrdDOmozF9oy94TLNeY
-	 sisWIov7XyINe8lc6YmKeg+VGlAW7nbAxxaIYlWZc/8TlBKV5Sd+UKXUnjFv5ITI4+
-	 EGEls9VRwdrS1JgIJBt6Gynb0hgkWC2ebBvrPjSPiYObiQS4gEwjbXfE2YSYhp4DUt
-	 knOjlMgJv0hivADA5ngnRXFsIiwJQSWZUnNaQ7yrLGc7E6PrR8uRB9ioFbEbApPtr1
-	 BZL/HQlbewUfmdQl0Dkcz2XB8Bp4jomc/CM9abXV+uMHLYwG4jNUkYZLVyrE95Ij3f
-	 i6qCu8Cxg6zSw==
-Message-ID: <sashiko-outbox-250116@kernel.org>
+	b=JFVr6rJjnJ8K58NwaedagusVk/Ict8lrRXN9r38mnzP8QGWiq5I86rh97WkLZEy4j
+	 dBpAtIkMc/YJsxcaBXa0CZZjHda6GZq245kWHoBIK5tmwh6pfrRqTNzOrYkCf2HD8f
+	 QOHx8bitYdUbVFzt7/i/soCwBK6wN6m3KCT+4huC6uohg/iqpSwxINKx/7NpfEFg1e
+	 XiC+PCcxHc8wqGdLxpWmv71R3ZEBxNkUz2ffFpgs7tuG6/eNEbiv8k+x2+scr2c/b/
+	 6x3ex2JxZKeJGTvMhVLjI5RilJKOUX8GcIrxzAzAK0cf39Hx+tKvQRGujygsmw75Qf
+	 ULsA6uCbrIQVA==
+Message-ID: <sashiko-outbox-250117@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 4/6] ARM: dts: broadcom: bcm47622: Add TWD, reboot,
- MDIO and SYSTEMPORT0
+Subject: Re: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wadim Mueller" <wafgo01@gmail.com>
 Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204151052.393800-5-wafgo01@gmail.com>
+In-Reply-To: <20261204151052.393800-3-wafgo01@gmail.com>
 References: <20261204151052.393800-1-wafgo01@gmail.com>
- <20261204151052.393800-5-wafgo01@gmail.com>
+ <20261204151052.393800-3-wafgo01@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 15:34:03 +0000
+Date: Fri, 04 Dec 2026 15:34:14 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,120 +60,213 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] ARM: dts: broadcom: syscon-reboot preempts PSCI SYSTEM_RESET
-  on BCM47622
-- [Low] ARM: dts: broadcom: reboot node uses deprecated regmap and
-  mask-only binding
-- [Low] ARM: dts: broadcom: new MMIO nodes in bcm47622.dtsi are out of
-  address order
+- [Medium] ARM: bcm: build failure when CONFIG_ARCH_BCMBCA_CORTEXA7=3Dy
+  and CONFIG_SMP=3Dn
+- [Medium] ARM: bcm: bca_boot_secondary() leaves bca_cpu_release armed
+  on timeout
+- [Medium] ARM: bcm: bca_boot_secondary() misses completion after final
+  udelay()
+- [Medium] ARM: bcm: bca_smp_prepare_cpus() leaves CPUs present on
+  ioremap fail
+- [Medium] ARM: bcm: bca_secondary_startup() holding pen spins uncached
+  without wfe/sev
+- [Medium] ARM: bcm: hardcoded MMIO boot address in
+  bca_smp_prepare_cpus()
+- [Low] ARM: bcm: bca_secondary_startup() holding pen spins without wfe
 --
 
-commit cc124c019bb2c11aee1d1029a52feed835ca0757
+commit 6b1b8619c251291715fdb7b77a729a116d971e38
 Author: Wadim Mueller <wafgo01@gmail.com>
 
-ARM: dts: broadcom: bcm47622: Add TWD, reboot, MDIO and SYSTEMPORT0
+ARM: bcm: Add brcm,bca-smp enable-method
 
-This commit adds the timer/watchdog MFD node, a syscon-reboot node, the
-MDIO controller, and the first SYSTEMPORT ethernet controller to
-bcm47622.dtsi.
+This commit adds SMP bring-up support for BCMBCA Cortex-A7 SoCs booted
+by CFE without PSCI, using a holding pen in assembly and a hardcoded
+GPIO GeneralPurpose register for the secondary entry address.
 
-> diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts=
-/broadcom/bcm47622.dtsi
-> index 485863f9c4203..e1d20799b3da4 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-> +++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-> @@ -152,6 +152,19 @@ nandcs: nand@0 {
->  			};
->  		};
-> =20
-> +		twd: timer-mfd@400 {
-> +			compatible =3D "brcm,bcm47622-twd", "simple-mfd", "syscon";
-> +			reg =3D <0x400 0x100>;
-> +			ranges =3D <0x0 0x400 0x100>;
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <1>;
-> +
-> +			watchdog@80 {
-> +				compatible =3D "brcm,bcm6345-wdt";
-> +				reg =3D <0x80 0xc>;
-> +			};
-> +		};
-> +
->  		uart0: serial@12000 {
->  			compatible =3D "arm,pl011", "arm,primecell";
->  			reg =3D <0x12000 0x1000>;
-> @@ -161,4 +174,28 @@ uart0: serial@12000 {
->  			status =3D "disabled";
->  		};
->  	};
-> +
-> +	reboot {
-> +		compatible =3D "syscon-reboot";
-> +		regmap =3D <&twd>;
-> +		offset =3D <0x8c>;
-> +		mask =3D <0x1>;
-> +	};
+> diff --git a/arch/arm/mach-bcm/Makefile b/arch/arm/mach-bcm/Makefile
+> index 6baedf4c63041..d13011a8d5f19 100644
+> --- a/arch/arm/mach-bcm/Makefile
+> +++ b/arch/arm/mach-bcm/Makefile
+> @@ -60,4 +60,5 @@ endif
+>  ifeq ($(CONFIG_ARCH_BCMBCA),y)
+>  obj-$(CONFIG_DEBUG_BCMBCA)	+=3D board_bcmbca.o
+>  obj-$(CONFIG_SMP)		+=3D bcm63xx_smp.o bcm63xx_pmb.o
+> +obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)	+=3D platsmp-bcmbca.o headsmp-bcmbca.o
+>  endif
 
 [Severity: Medium]
-Does this unconditionally enabled reboot node preempt PSCI reset on
-PSCI-booted boards like bcm947622.dts?
+Does this break uniprocessor builds when CONFIG_ARCH_BCMBCA_CORTEXA7 is
+enabled and CONFIG_SMP is disabled?
 
-bcm47622.dtsi declares a psci node, and psci_sys_reset_nb registers its
-restart handler at priority 129.  Because this reboot node omits the
-priority property, syscon_reboot_probe() defaults it to 192, so
-syscon_restart_handle() runs before psci_sys_reset().
+Neither ARCH_BCMBCA nor ARCH_BCMBCA_CORTEXA7 selects or depends on SMP.
+With CONFIG_SMP=3Dn, include/linux/smp.h does not include asm/smp.h, so
+platsmp-bcmbca.c fails to compile, and secondary_startup in
+arch/arm/kernel/head.S is not built, leaving an undefined reference from
+headsmp-bcmbca.S.  These objects should also be gated on CONFIG_SMP.
 
-On PSCI systems this bypasses firmware reset coordination and writes
-directly to the TWD soft-reset register from Non-Secure mode, which skips
-ATF teardown and may fault or stall if secure firmware restricts access.
-Setting priority =3D <128> (or marking the node status =3D "disabled" in
-bcm47622.dtsi for non-PSCI boards to enable) would preserve PSCI reset
-precedence.
+> diff --git a/arch/arm/mach-bcm/headsmp-bcmbca.S b/arch/arm/mach-bcm/heads=
+mp-bcmbca.S
+> new file mode 100644
+> index 0000000000000..9e7d462e857b1
+> --- /dev/null
+> +++ b/arch/arm/mach-bcm/headsmp-bcmbca.S
+
+[ ... ]
+
+> +pen:	ldr	r7, [r6]
+> +	cmp	r7, r0
+> +	bne	pen
+
+[Severity: Medium]
+Can unbooted secondary cores spin forever in this uncached loop and
+saturate the memory bus?
+
+When booting a 4-core BCM6755 with maxcpus=3D2 or nr_cpus=3D2, bringing up
+CPU 1 wakes all secondary cores into bca_secondary_startup() with MMU and
+caches off.  CPUs 2 and 3 are never released and issue continuous uncached
+DRAM loads for the entire uptime, wasting power and bus bandwidth.
+
+Adding .arch armv7-a and wfe here, paired with sev() after sync_cache_w()
+in bca_write_cpu_release(), would avoid the busy spin.
+
+> diff --git a/arch/arm/mach-bcm/platsmp-bcmbca.c b/arch/arm/mach-bcm/plats=
+mp-bcmbca.c
+> new file mode 100644
+> index 0000000000000..e888a2a370678
+> --- /dev/null
+> +++ b/arch/arm/mach-bcm/platsmp-bcmbca.c
+
+[ ... ]
+
+> +#define BCA_SMP_BOOT_ADDR	0xff800568	/* GPIO->GeneralPurpose */
+
+[Severity: Medium]
+Should the secondary boot address come from Device Tree instead of being
+hardcoded to 0xff800568 under the generic brcm,bca-smp enable-method?
+
+Other BCMBCA SoCs such as bcm63138 place their peripheral and GPIO block
+at different physical addresses, so hardcoding 0xff800568 would write the
+startup vector to the wrong address on non-matching SoCs.  Merging DTS
+files without a DT-provided address also locks in an incomplete ABI.
+
+The standard cpu-release-addr property in bindings/arm/cpus.yaml (or a DT
+register node, as used by the other arch/arm/mach-bcm/ SMP drivers) could
+supply this address instead.
+
+[ ... ]
+
+> +/* pen runs with caches off */
+> +static void bca_write_cpu_release(int val)
+> +{
+> +	WRITE_ONCE(bca_cpu_release, val);
+> +	smp_wmb();	/* before cache clean */
+> +	sync_cache_w(&bca_cpu_release);
+> +}
 
 [Severity: Low]
-Can this reboot node be moved under the twd node instead of using the
-deprecated regmap phandle?
+Should bca_write_cpu_release() emit dsb_sev() to pair with a wfe-based
+holding pen?
 
-Documentation/devicetree/bindings/power/reset/syscon-reboot.yaml marks
-regmap as deprecated in favor of placing syscon-reboot as a child of the
-syscon/simple-mfd parent (after allowing a reboot child in
-brcm,twd.yaml).
+Unlike arch/arm/mach-versatile/headsmp.S, which had to support ARMv6
+without wfe/sev, CONFIG_ARCH_BCMBCA_CORTEXA7 targets ARMv7 Cortex-A7 where
+wfe and dsb_sev() are always available.  Using them avoids active power
+draw and bus traffic from waiting secondary cores.
 
-Also, specifying mask =3D <0x1> without value triggers the legacy binding
-fallback in syscon_reboot_probe(), which sets mask to 0xFFFFFFFF and
-overwrites all 32 bits at offset 0x8c instead of only bit 0; adding
-value =3D <0x1> preserves the other bits in that register.
+[ ... ]
+
+> +static int bca_boot_secondary(unsigned int cpu, struct task_struct *idle)
+> +{
+> +	unsigned long timeout;
+> +	int released;
+> +
+> +	raw_spin_lock(&bca_lock);
+> +
+> +	bca_write_cpu_release(cpu_logical_map(cpu));
+> +	arch_send_wakeup_ipi_mask(cpumask_of(cpu));
+> +
+> +	timeout =3D jiffies + HZ;
+> +	do {
+> +		smp_rmb();	/* pairs with bca_write_cpu_release() */
+> +		released =3D READ_ONCE(bca_cpu_release) =3D=3D -1;
+> +		if (released)
+> +			break;
+> +		udelay(10);
+> +	} while (time_before(jiffies, timeout));
+
+[Severity: Medium]
+Can bca_boot_secondary() return -ETIMEDOUT after the secondary CPU has
+already cleared bca_cpu_release during the final udelay(10)?
+
+CPU0                                  CPU1
+bca_boot_secondary()
+  raw_spin_lock(&bca_lock)
+  ...
+  released =3D (bca_cpu_release =3D=3D -1)  /* false */
+  udelay(10)
+                                      bca_secondary_init()
+                                        bca_write_cpu_release(-1)
+                                        raw_spin_lock(&bca_lock)  /* waits =
+*/
+  /* timeout expires, exits loop */
+  raw_spin_unlock(&bca_lock)
+  return -ETIMEDOUT
+                                        raw_spin_unlock(&bca_lock)
+                                      secondary_start_kernel()
+                                        complete(&cpu_running)  <-- no wait=
+er
+
+Because __cpu_up() skips wait_for_completion_timeout(&cpu_running, ...) on
+error, the static cpu_running completion stays signaled and causes the
+next CPU bring-up to return prematurely and zero secondary_data while that
+CPU is still booting.
+
+Re-checking bca_cpu_release with smp_rmb() after the loop while bca_lock
+is still held avoids this race.
 
 > +
-> +	sysport0: ethernet@80400000 {
-> +		compatible =3D "brcm,bcm47622-systemport";
-> +		reg =3D <0x80400000 0x10000>;
-> +		interrupts =3D <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
-> +		interrupt-names =3D "rx", "tx";
-> +		status =3D "disabled";
-> +	};
+> +	raw_spin_unlock(&bca_lock);
 > +
-> +	mdio: mdio@80411300 {
-> +		compatible =3D "brcm,unimac-mdio";
-> +		reg =3D <0x80411300 0x10>;
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		status =3D "disabled";
-> +	};
->  };
+> +	return released ? 0 : -ETIMEDOUT;
+> +}
 
-[Severity: Low]
-This isn't a bug, but the new unit-addressed nodes are out of ascending
-address order per Documentation/devicetree/bindings/dts-coding-style.rst.
+[Severity: Medium]
+Does the timeout path leave bca_cpu_release armed with the timed-out CPU's
+MPIDR?
 
-Inside bus@ff800000, twd: timer-mfd@400 sits after nand-controller@1800
-instead of before spi@1000.  At the root node, sysport0: ethernet@80400000
-and mdio: mdio@80411300 are placed after bus@ff800000 instead of before
-axi@81000000.
+On error, __cpu_up() immediately zeroes secondary_data.  If the timed-out
+core reaches bca_secondary_startup() later, it matches the stale value in
+bca_cpu_release and branches to secondary_startup with NULL stack and
+page-table pointers.
+
+Calling bca_write_cpu_release(-1) before unlocking bca_lock when !released
+disarms the holding pen.
+
+> +
+> +static void __init bca_smp_prepare_cpus(unsigned int max_cpus)
+> +{
+> +	void __iomem *reg =3D ioremap(BCA_SMP_BOOT_ADDR, 4);
+> +
+> +	if (WARN_ON(!reg))
+> +		return;
+> +	writel(__pa_symbol(bca_secondary_startup), reg);
+> +	iounmap(reg);
+> +}
+
+[Severity: Medium]
+If ioremap() fails here, won't bca_boot_secondary() still send wakeup IPIs
+to secondary CPUs even though BCA_SMP_BOOT_ADDR was never programmed?
+
+smp_prepare_cpus() marks all possible CPUs present before calling
+smp_ops.smp_prepare_cpus().  Returning early leaves secondary CPUs in
+cpu_present_mask, so they get woken to jump to whatever stale value is in
+0xff800568 while boot stalls for HZ per core.
+
+Calling init_cpu_present(cpumask_of(0)) on failure (like
+bcm_smp_prepare_cpus() in arch/arm/mach-bcm/platsmp.c) avoids waking them.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204151052.3938=
-00-1-wafgo01@gmail.com?part=3D4
+00-1-wafgo01@gmail.com?part=3D2
