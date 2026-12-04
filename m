@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796408371;
-	b=LOoCTzTrioCXHpgFetRneVH4oSaBFE4kCapzw6Ee1YwUulYOqxU4wtqUi5ninGosPMEC
-	 536g9Nr8BJLBthqosfo4iaQmCQdA075K3xvGLlYj77NmUrVNPmmXWyJd4FsyKYqlBSzN7
-	 qndwKoo7WNQ02Fnb9uY62wKDrN2+PKrtQo0+sesoiKIk4r7KOnu1TVOngisnEDi+/2thB
-	 /0E/wkU3TXWBvcHGZ0cQAZGMaENuT+g3+UoPYQU2RPQP42voEmW3YxFpKD53h9cI06ok/
-	 9eK6+G8CFWayBS9r4BPWiDNu84HvoH7qZjJOeJB0/jVayYE2CA1duPRRBEqB8so9e6w==
+	b=w7kie4P2ETk/cFKaglAE4i46QZPANUJJZkHH5UNA2Zo3Gy2nFCVM4qv7ZtoQO6481z9Q
+	 XTl2F5vHFA/ryndOP/d3e0kABpKHfxXQ1ASX8ml8I7EjI6MIwz+JosvqJKxG0ZgvB26xX
+	 zBGme4ISi4tj+j0avo6IMkKzaoeNDr7HVFAPeA7x/8bMtbI9IvAHWxPK/wioPO0aCl+xU
+	 cJYFO6lYifC88M/0h5hBXZdnWBPRNjy7qFF0Bi0iUPRAgaUtebbUZBKe+zHPWVMGgCeCa
+	 CFVbvI9FwFk2C5EPaja0wVTv/2HK8yDy6NWb/DfXwTrPPZJmjgi46gXwU0nwrIOQ6cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796408371;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IiQ62WX42rUrPds1WidHacCyI5xTWy9IkhaqqAvT8kA=;
-	b=jkhcbxlzCeRhmTMf/4JtFeYVzaWtDoEtbkGNfFBcuKHpN4E/uQ/FjOQWuVyVgUtPUwtd
-	 3xe4klHrCU2ynagbaKZTe5O9vrANdE/vhUOMoMiu7sR4OZ5HM347z52H5pZ56K1GyWL15
-	 /pOuta+6+PRHLAxO6ZX5tceRcpDZnA76CjvsTx5+nhxUix7Dxmd3z4sqJUaY5NG9iuLCM
-	 zI06Ia7zquS1UgJt7vrASEe9x90xpjjjg7RVTHLtT5wqZGXpT/bcKEteMHsCPCIwehhTI
-	 6NL+/N4HTN0eJkfeyNwkLtB9znACnyTnOS5I8rMOvMhXdv2sZGmtqSgf+DHeGG/DPHw==
+	bh=9xDoTXhknvIvB55v3T5wLSXnpI8n7/TmCJpaladJPtY=;
+	b=NBpUC53Ni9uzabIVizG9IUqFH9ocWrLgH8zxGfO75JDIhRMRDOqn4WljPeUFYEwzhQCT
+	 nYY+6AJFdRy0uWmneuLfthtHGEad70eGIymsXrqbkGY5UccvsbpYDhh2OSEf3O8Kf3+hG
+	 UNfe06od7QQmkL5l60PGjnPakmPjiwXJDnJuAc/7iq5RXli4RoXk864F6zK0WTJh7zkCK
+	 +jWqZpaKQQcaeCdrNEFWwffJJkJIOkSNFCe//OZihSp9hnWQ2L449jOM6zU4nB3OtPK0B
+	 5qL80XZmOBkx5Mzfz+nDmyqO6Zn0h7Lq1KTAoPB7sE3cv0RHNe+XK6Kaszddt+aK2cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP+Nm0Lj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="khS/FodO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21290606A32C;
-	Fri,  4 Dec 2026 18:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9728A606A335
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP+Nm0Lj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594C21F00936;
-	Fri,  4 Dec 2026 18:19:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khS/FodO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FA881F00A06;
+	Fri,  4 Dec 2026 18:19:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408370;
-	bh=IiQ62WX42rUrPds1WidHacCyI5xTWy9IkhaqqAvT8kA=;
+	s=k20260515; t=1796408371;
+	bh=9xDoTXhknvIvB55v3T5wLSXnpI8n7/TmCJpaladJPtY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HP+Nm0LjY1ZzS5i0xXv8jsjn1vdqPKsurT0sKaQceV/5OSNXK0/RX7Qj6lyVWbdMc
-	 6w5SytyMCnROZsoXPm18TtPf1Wr0b6stTZkfO9TkK1btZ18Qr+sqd0yjxIgGp1/XcP
-	 55eSVSBXStjSQ8tSLXL3DvBU/m/NOdeOrtVSwnw3pvppMnie17zCOskv0PdAear62s
-	 yvoVOoa+EFg8Zm/RMEiVX3UNjY1mXrpM3pWfnivXLsNRfztOnXMj70gHInFaVHmw5K
-	 cHch++UEcVRvSmqGqnK7Brhxwu7+oDv5oqyVWTkbB3c/iJ9pJOnwYdoOQScX1qq4vw
-	 ZHcccLM2G3azg==
-Message-ID: <sashiko-outbox-250403@kernel.org>
+	b=khS/FodOi5H1IPkSTBbXvHyzxBhnJFdtPzQpNxi3G9A7CeJesy75FYmbafWP0fcq3
+	 to9UPtjrXOuj6M+Nu3Cbn+LhkBDJc5Euk5dBj/o1LHGMs6D2QMl9+xgXrFlVZgutJi
+	 el/vIHNhmaQX2ewCQhYEzU01gUDvPUQMmQTrgxIf6lJSah72gJ+/hFy3Z4pkM0D8nT
+	 ISrhphLnoWTB09xew/ced9pX5KblWwFbJoU4IENBA8FVTpoJxVtczmduw+suf78gw2
+	 vCMJkTuiI74LCsN2u3TpeM0Kg8WiNRjPRVPNztvTwOvjMWXOV0mZ+IUqg2FFsblKhH
+	 9JzW/5cJ/vUmQ==
+Message-ID: <sashiko-outbox-250404@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 13/13] arm64: dts: synaptics: add SL2610 family RDK
+Subject: Re: [PATCH v4 00/13] arm64: add Synaptics SL2610 SoCs and RDK
  boards
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204140732.31223-14-jszhang@kernel.org>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
 References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-14-jszhang@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:19:29 +0000
+Date: Fri, 04 Dec 2026 18:19:30 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,82 +60,33 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: synaptics: sl261x-rdk omits reserved-memory for
-  TrustZone RAM
-- [Low] arm64: dts: synaptics: deprecated cpu0-supply used in
-  sl261x-rdk-common.dtsi
-- [Low] arm64: dts: synaptics: unused linux-event-codes.h include in
-  sl261x-rdk-common.dtsi
---
+Sashiko has finished reviewing this 13-patch series:
 
-commit e756e60b82640c39699865a0df9714da4784bfde
-Author: Jisheng Zhang <jszhang@kernel.org>
+- Patches 1, 2, and 11: no issues found.
+- Patch 3 ("pinctrl: berlin: enable module build support"): 3 potential
+  issues (1 Medium, 2 Low)
+- Patch 4 ("pinctrl: berlin: add optional pinconf support"): 6 potential
+  issues (3 Medium, 3 Low)
+- Patch 5 ("dt-bindings: soc: synaptics: add SL2610 system contr..."): 5
+  potential issues (3 Medium, 2 Low)
+- Patch 6 ("mfd: synaptics: add SL2610 system controller support"): 5
+  potential issues (1 Medium, 4 Low)
+- Patch 7 ("reset: add Synaptics SL2610 reset controller support"): 2
+  potential issues (2 Medium)
+- Patch 8 ("pinctrl: berlin: add Synaptics SL2610 pin controller..."): 5
+  potential issues (1 High, 2 Medium, 2 Low)
+- Patch 9 ("clk: berlin: add Synaptics clock controller helpers"): 8
+  potential issues (1 High, 6 Medium, 1 Low)
+- Patch 10 ("clk: berlin: add Synaptics SL2610 clocks and PLLs"): 8
+  potential issues (4 Medium, 4 Low)
+- Patch 12 ("arm64: dts: synaptics: add SL2610 family SoCs"): 7
+  potential issues (2 Medium, 5 Low)
+- Patch 13 ("arm64: dts: synaptics: add SL2610 family RDK boards"): 3
+  potential issues (1 Medium, 2 Low)
 
-arm64: dts: synaptics: add SL2610 family RDK boards
-
-This commit adds devicetree files for the SL2611, SL2613, SL2615, SL2617
-and SL2619 RDK boards along with a shared sl261x-rdk-common.dtsi describing
-their common memory, console, pinctrl, regulator and peripheral setup.
-
-> diff --git a/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi b/arch/=
-arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-> new file mode 100644
-> index 0000000000000..bad11a9066ccb
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/synaptics/sl261x-rdk-common.dtsi
-> @@ -0,0 +1,150 @@
-> +// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-> +/*
-> + * Copyright (C) 2025 Synaptics Incorporated
-> + *
-> + * Author: Jisheng Zhang <jszhang@kernel.org>
-> + */
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/input/linux-event-codes.h>
-
-[Severity: Low]
-Is dt-bindings/input/linux-event-codes.h needed here?  Neither
-sl261x-rdk-common.dtsi nor any of the board dts files that include it
-defines input devices or uses symbols from this header.
-
-[ ... ]
-
-> +	cpus {
-> +		cpu@0 {
-> +			cpu0-supply =3D <&vcore>;
-> +		};
-> +	};
-
-[Severity: Low]
-Should this use cpu-supply instead of cpu0-supply?
-
-Documentation/devicetree/bindings/arm/cpus.yaml marks cpu0-supply as
-deprecated in favor of cpu-supply.  drivers/cpufreq/cpufreq-dt.c only
-checks cpu0-supply on CPU 0 as a legacy fallback, and dual-core variants
-(SL2615, SL2617, SL2619) define cpu1 where only cpu-supply is recognized.
-
-> +
-> +	memory@0 {
-> +		device_type =3D "memory";
-> +		reg =3D <0x0 0x00000000 0x0 0x80000000>;
-> +	};
-
-[Severity: Medium]
-As reported by Richard GENOUD on v2 [1], should TrustZone secure RAM be
-excluded here via a reserved-memory no-map node, or is the bootloader
-expected to fix up memory@0 at runtime?
-
-sl2611.dtsi declares an optee node (linaro,optee-tz), and existing
-Synaptics boards like berlin4ct-dmp.dts statically exclude firmware memory.
-If the bootloader passes this DTB without trimming memory@0 or adding a
-reserved-memory no-map node, Linux can map secure RAM and abort at boot.
-
-[1] https://lore.kernel.org/r/53f65c05-1c09-410d-8f49-9175f46a0609@bootlin.=
-com
+Detailed reviews have been sent as separate replies to patches 3-10, 12,
+and 13.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org?part=3D13
+3-1-jszhang@kernel.org
