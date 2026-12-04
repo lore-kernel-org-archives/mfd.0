@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405383;
-	b=svc1Xd6gbFxjjWhijIeZsk98W9JXLCkUMOMKR3BNjT/4MQVrXW24Y4OgkeTR4pd0+wDA
-	 9wpYimJUFPRgAsFqXzaykXfdtgYeo7BfXXEVgvDeU0P63YUpIgmkdRGql/KR6FjozUIHT
-	 gRAf27oqbz7V0ANTxTQ9B9IZpHAjCuLZs70nmMAZN9DyXZzR8H7x/cIeCKd92tTMm5rQ0
-	 fhKnQwDpl9snVkmXu5PNBGS8HGO6kMI4AjGKKWERps2tofVWMkjqQSxWcLJbZC66O1qG5
-	 h/Bsw1awlWgv39uLH1xlCiqQ0x97YMF3vKnjnh/AG7AZSW/qIfx2Po0ZDTxnfc9o9kQ==
+	t=1796405955;
+	b=aZnWE8V0GOGjH2IECPUcuzHuZXFG6STSB0W7qGET337qdZyiWHXGXXyBEye6P1dDQIxV
+	 KT2BEvEX0WviY9TDibNMm66Ab6IS5wgV/rCIz+sdmbnUD9HB0zbfG8W9rUI5QEMA0aInB
+	 nzn5J147exgAFQ8od+o08Gh9TaeijQvx/4Mc6RfI0qyrcbsCocE7LK+pgABm0rgZaBYIU
+	 kNeEx5nlswm2FnRaHaozvgPq7LP1VV00YqUZAmrksZVOauD1UZoBZqtE73HBeytfjGrbz
+	 Qk4NyASJJv3GZqlRGgpN2GqbqsnLCh5WNIrIKdWADJl9/nCSiY+koBzD8NXXwS8JN/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405383;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=ARJlthQVR4bM5gIY9o2lbfmT5MbA+GotPXCIRoSGy+o=;
-	b=DTHLtB+OCJph27JnKvNlJ+xvp53XMcGRMHRujQg1T+hH9po6TXzNuufw1AANNP8hdWmK
-	 NwyQzNtDSPl6eZv+UF+tTS/uaALDK6mD2UZUyOAfZFMbJN7s1WqMItk81wpOpzh/93nxr
-	 /9nhSTyVH37sY8LaiqP49Uwdvp8e9i1Vu9uNjoTNEAIVNON8C7LTuXB5p/mXeYJ1iT/6G
-	 BRvHo0vrZ9Psxz4/GAqkoiSmKMqBKxN/Tq77md6fesz5/0VoAWr6NvXWOdkCgD6aFnEDO
-	 rfzJSkoGSSyCkq2DwZ+XdnFGmvmEuzKVXY3Jq9m0nLoz5sfF3/bQRpIN6KTtPmPXucQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405955;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=c73jSv+Ca4ie5A74ZvoUfETk7Nxw7mDiMfVsFJ6CuG8=;
+	b=OXOnISL2Us1QvsHr9EOCXxMFiENMsi9neQvJUoRL1tydHtGJt3+7Tk4JKbrUa/zGzffL
+	 G0hG55nocVHT87Ro22L82JsBHV/P63j/5TZYOnxmhn8ivrUA7APaCcn2giQZsKr0RrbGa
+	 bDVzjaA6TdZ77yFkg/DHPnqbXagyVTs8IlPG0374BCLBhLO/Aa6hg7FW1arcaw8M3dGUb
+	 0kYA09hjXngtwIP3tyOuesqnAZdRgFxjQ5us5Eh4buIqG/f6SFYztX7upVDF/r/UcvPxT
+	 39wzQd4xZD6e+5iYVcRRJfe66NWZgLoLkuCaPUxQN1ETDvW2TIz6jmCSN1qWtu2OLPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=boiPqYV9;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N74URSAa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D200A606A32D
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 17:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D200A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735C4606A322;
+	Fri,  4 Dec 2026 17:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=boiPqYV9
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso621034a91.0
-        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 09:29:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796405382; x=1797010182;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ARJlthQVR4bM5gIY9o2lbfmT5MbA+GotPXCIRoSGy+o=;
-        b=kzhg5Yg+7Ibl1kjSB4cPK7Um3k2bzpGMMPvnsWGsIsj9SmOdOI3xCiqg9CNntWoxwo
-         2jS1aEEpIl10WlirfA7EKrsM1cLyw/zJWA8Vz7MyhraeYkdHaxDtorntSzQuMX4sCDi4
-         j5ziAQ/tE+QbJJw+99moR0po/uP86jHqsbcjbqSRlBT6OWIMM4FCvMFWtdWlJzQ2idEX
-         ortdFOKH17450mRqUAxNY7sgQlcBbV76DhVj4mAKt1zCcK5RgJrPwYWJHIQrYDKZks7K
-         B/FbFGhrmrDUG1XTj0WcHUuoJoyqxVTACfSQzTuWICkOe+d/XQsznMrNaAC1FRVYOBQ6
-         ot3A==
-X-Forwarded-Encrypted: i=1; AL+hErF9hprpH9u1OT5hhXpBMh3v13dwWwfJ8YXJ0AD2KCHvpNFLLP0cNyeFPQFEhX3fN2ErXGA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHDdGQhXnMI8N8YvER9CORNt/qnUd5+7oh2ayZf6IQJVU6C1tSt
-	KF4Ou/5datVKXOUPj40LaeKjFXu/vsS5Ml7ltmWX6oI22R8L4YrSQSl8Zqn/xVOapHCOwEZED57
-	S3FQ3C7DqGZr9h61C2aeOKQosCcbb/37c72Z8yvZ+fGBukYwLUTEgekOlTYKD+uJv0sGFmii3il
-	renUKuHosA9Sq072ce9naTf2tqlJYPut1WnAqtngzhlYwciueQUt8tsorXy8YthNG0VkxXYR6dL
-	muL20Ei
-X-Gm-Gg: AZFdTZeb5jxTyxpH/JI/Aeuoo61JwXWHuwmrMWC7IeAkeM4FPlE+7AWhRvo3YYxwuVb
-	ZUNjHdAKskivBpf6Q846hvef8ywLavg30Caj5Ph2+qFZjzeyk9CkAKkk1aeQBGsUVWql+DoC+O1
-	+zBGAmJJrQoOMSIfxSJWgPutJv8+8RfqJgMFMNRUoyrCFb3cheyRhCJNTsIubN4OPER1ezAkTuM
-	1ODXVljYwcGRHWI2+zNEh1Ynzvhl/PRNv1iBEfRiOBq1T/KoNE4KgWaqdqaTCC5c410PPHNMEfi
-	yGV8BYgF4IR85PkE3mWYvL5ErvGbOkUh0cc8Md12ksZ78F2N3hGglDz76DEy4037GB1rZoWBVKR
-	j98K730XzCQoPDEMPQtqKMHts04Pqvc/SfBX8fY8tAVJrTDWfIHiAlR5b5mSYQzNT2jvdr3wi+t
-	KhQdb7l7Nk7PGvgxUEYgweg4Ko1KV6Ah743VNG
-X-Received: by 2002:a17:90b:4a8b:b0:3b5:d94a:fdeb with SMTP id 98e67ed59e1d1-3b5e054f80amr2015588a91.6.1796405381805;
-        Fri, 04 Dec 2026 09:29:41 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5ddb91193sm2034457a91.1.2026.12.04.09.29.41
-        for <mfd@lists.linux.dev>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 04 Dec 2026 09:29:41 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4dca1ef03so15507067b3.2
-        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 09:29:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796405380; x=1797010180; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ARJlthQVR4bM5gIY9o2lbfmT5MbA+GotPXCIRoSGy+o=;
-        b=boiPqYV9Zu6kmUTyaQzCz5JhHf0/oQ2+bCpGg9iGNZ4wF8x2EeXinJzMStLGEQzQkr
-         XJhmBnScDoizyMVfP7nmCnc62CiTYqvFeetYU9cUj2dJbNJBwFw74zL0OVKU3mRrt41U
-         4UE3Gz6Ztyp0Hzcs9MXZUKquiLXjzsl1FVuzs=
-X-Forwarded-Encrypted: i=1; AL+hErEeHILAP+XQhHpVj7/7S6GosEQSqUd6rkKCXk7ZbCjfEZWD9fGjyquAG9CtiHsmdqQlhO0=@lists.linux.dev
-X-Received: by 2002:a05:690c:58d:b0:8ac:46ff:d376 with SMTP id 00721157ae682-8b660d4a8edmr15161367b3.28.1796405380337;
-        Fri, 04 Dec 2026 09:29:40 -0800 (PST)
-X-Received: by 2002:a05:690c:58d:b0:8ac:46ff:d376 with SMTP id
- 00721157ae682-8b660d4a8edmr15161227b3.28.1796405379953; Fri, 04 Dec 2026
- 09:29:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N74URSAa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0E1A1F00936;
+	Fri,  4 Dec 2026 17:39:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796405955;
+	bh=c73jSv+Ca4ie5A74ZvoUfETk7Nxw7mDiMfVsFJ6CuG8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=N74URSAaOef0QVKBdCH2J4QSFW6E11CaRGgdhRTvTJJZ5qfirWxf8WXknipi/KH0w
+	 /JdobQSAl6awwWvg80KrMyfJInAzgj4KphWHc0pEUE/z8J+v5YQ+UcYHI6ixNoNzdR
+	 1CmHBpNAvUTu47ExgbYsePUhROssk+BjH5gd1eGcCrkzXHf8xMg8zNgKrtSjja5jmZ
+	 UJQQ7GTrDu7VOVVM2Lxs8YjabD0EHScLDChfntWSyVaBjrINdqMCGxlCASINPvzPLK
+	 sCXelzCscXlG653WMmM/E52/UF7SSX4eKIDjVSzLggv/GgmYp0M1oFl5Nvj8Is3hBo
+	 i/gAJL6/YMnhg==
+Message-ID: <sashiko-outbox-250330@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 10/13] clk: berlin: add Synaptics SL2610 clocks and
+ PLLs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jisheng Zhang" <jszhang@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204140732.31223-11-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-11-jszhang@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 17:39:14 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -97,309 +60,241 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261204151052.393800-1-wafgo01@gmail.com> <20261204151052.393800-3-wafgo01@gmail.com>
-In-Reply-To: <20261204151052.393800-3-wafgo01@gmail.com>
-From: William Zhang <william.zhang@broadcom.com>
-Date: Fri, 4 Dec 2026 09:29:27 -0800
-X-Gm-Features: Aa3M54rzjlDeRv1n0FLQSZEkQSUgxhlfIB0FTDqv_WTSsQhso7HANt7jjgGrJD4
-Message-ID: <CAHi4H7FF6FNFumAcQYNSC2P9SuexwRp7C_08fEoTbqtZ3gp0ww@mail.gmail.com>
-Subject: Re: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Lee Jones <lee@kernel.org>, Ray Jui <ray.jui@broadcom.com>, 
-	Scott Branden <scott.branden@broadcom.com>, Russell King <linux@armlinux.org.uk>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
-	devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Jie Feng Ho <hjf3108@gmail.com>
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="00000000000098d24d0661d2386f"
 
---00000000000098d24d0661d2386f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] clk: berlin: hardcoded osc parent breaks ge0 and ge1 ptp
+  refclks
+- [Medium] clk: berlin: IRQ-unsafe sl_sysmgr_gateclk_lock risks hardirq
+  deadlock
+- [Medium] clk: berlin: external clk_hw stored in clk_parent_data.hw
+- [Medium] clk: berlin: unchecked platform_get_device_id() in
+  sl2610_clks_probe()
+- [Low] clk: berlin: misspelled gate clock names apbuart3lck and
+  apbi2c1lck
+- [Low] clk: berlin: unused SL2610_APLL macro and struct forward
+  declarations
+- [Low] clk: berlin: ARCH_BERLIN gate in drivers/clk/Makefile breaks
+  COMPILE_TEST
+- [Low] clk: berlin: dereference of dev before NULL check in
+  sl2610_pll_register()
+--
 
-Hi Wadim,
+commit b1f80cb9b6c334b2a4faa23585bae12adc210391
+Author: Jisheng Zhang <jszhang@kernel.org>
 
-This smp enable method was already added by Linus recently:
-https://lore.kernel.org/all/20261105-genexis-xg6846-smp-v7-3-rc1-v5-2-4103d=
-f2588d3@kernel.org/
+clk: berlin: add Synaptics SL2610 clocks and PLLs
 
-Thanks,
-William
+This commit adds the Synaptics SL2610 PLL and clock controller drivers,
+registering the SoC, CPU, AVIO, and MCU clocks via MFD platform devices.
 
-On Fri, Dec 4, 2026 at 7:11=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> wr=
-ote:
->
-> CFE without secure firmware does not provide PSCI. It keeps the
-> secondary cores in WFI and on wakeup they jump to the address in the
-> GPIO GeneralPurpose register (0xff800568).
->
-> All cores wake up together, so use a holding pen like mach-versatile.
->
-> Tested on BCM6755 (ASUS RT-AX56U).
->
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
->  arch/arm/mach-bcm/Makefile         |  1 +
->  arch/arm/mach-bcm/headsmp-bcmbca.S | 36 ++++++++++++++
->  arch/arm/mach-bcm/platsmp-bcmbca.c | 79 ++++++++++++++++++++++++++++++
->  3 files changed, 116 insertions(+)
->  create mode 100644 arch/arm/mach-bcm/headsmp-bcmbca.S
->  create mode 100644 arch/arm/mach-bcm/platsmp-bcmbca.c
->
-> diff --git a/arch/arm/mach-bcm/Makefile b/arch/arm/mach-bcm/Makefile
-> index 6baedf4c6..d13011a8d 100644
-> --- a/arch/arm/mach-bcm/Makefile
-> +++ b/arch/arm/mach-bcm/Makefile
-> @@ -60,4 +60,5 @@ endif
->  ifeq ($(CONFIG_ARCH_BCMBCA),y)
->  obj-$(CONFIG_DEBUG_BCMBCA)     +=3D board_bcmbca.o
->  obj-$(CONFIG_SMP)              +=3D bcm63xx_smp.o bcm63xx_pmb.o
-> +obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)     +=3D platsmp-bcmbca.o headsmp-bcm=
-bca.o
->  endif
-> diff --git a/arch/arm/mach-bcm/headsmp-bcmbca.S b/arch/arm/mach-bcm/heads=
-mp-bcmbca.S
+> diff --git a/drivers/clk/berlin/Kconfig b/drivers/clk/berlin/Kconfig
+> index 8f71d4c7a478b..88760ad0af5b9 100644
+> --- a/drivers/clk/berlin/Kconfig
+> +++ b/drivers/clk/berlin/Kconfig
+> @@ -5,3 +5,29 @@ config SL_COMMON_CLK
+> =20
+>  config SL_SYSMGR_CLK
+>  	bool
+> +
+> +config SL2610_PLL
+> +	tristate "Synaptics SL2610 PLL Driver"
+> +	depends on ARCH_BERLIN || COMPILE_TEST
+> +	default n
+> +	help
+> +	  Support the integer and fractional PLL outputs used by the SoC,
+> +	  CPU and audio clock controllers on Synaptics SL2610 SoCs.
+> +
+> +	  To compile this driver as a module, choose M here. The module will
+> +	  be called sl2610-pll.
+> +
+> +config SL2610_CLK
+> +	tristate "Synaptics SL2610 Clock Driver"
+> +	depends on ARCH_BERLIN || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+
+[Severity: Low]
+Will SL2610_PLL and SL2610_CLK actually be built when COMPILE_TEST is
+enabled without ARCH_BERLIN?
+
+drivers/clk/Makefile still gates descent into the directory on
+obj-$(CONFIG_ARCH_BERLIN) +=3D berlin/, so Kbuild silently skips
+drivers/clk/berlin/ when ARCH_BERLIN is disabled.  Switching that entry to
+obj-y +=3D berlin/ would also require gating the unconditional berlin2-*.o
+objects in drivers/clk/berlin/Makefile.
+
+> diff --git a/drivers/clk/berlin/clk-sl2610.c b/drivers/clk/berlin/clk-sl2=
+610.c
 > new file mode 100644
-> index 000000000..9e7d462e8
+> index 0000000000000..b51d3523028de
 > --- /dev/null
-> +++ b/arch/arm/mach-bcm/headsmp-bcmbca.S
-> @@ -0,0 +1,36 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + *  Copyright (c) 2003 ARM Limited (holding pen from mach-versatile)
-> + *  All Rights Reserved
-> + */
-> +#include <linux/linkage.h>
-> +#include <linux/init.h>
-> +#include <asm/assembler.h>
-> +
-> +/*
-> + * Entry point for secondary CPUs on BCMBCA (CFE, no PSCI).
-> + * This provides a "holding pen" into which all secondary cores are held
-> + * until we're ready for them to initialise.
-> + */
-> +ENTRY(bca_secondary_startup)
-> + ARM_BE8(setend        be)
-> +       mrc     p15, 0, r0, c0, c0, 5
-> +       bic     r0, #0xff000000
-> +       adr     r4, 1f
-> +       ldmia   r4, {r5, r6}
-> +       sub     r4, r4, r5
-> +       add     r6, r6, r4
-> +pen:   ldr     r7, [r6]
-> +       cmp     r7, r0
-> +       bne     pen
-> +
-> +       /*
-> +        * we've been released from the holding pen: secondary_stack
-> +        * should now contain the SVC stack for this core
-> +        */
-> +       b       secondary_startup
-> +
-> +       .align
-> +1:     .long   .
-> +       .long   bca_cpu_release
-> +ENDPROC(bca_secondary_startup)
-> diff --git a/arch/arm/mach-bcm/platsmp-bcmbca.c b/arch/arm/mach-bcm/plats=
-mp-bcmbca.c
-> new file mode 100644
-> index 000000000..e888a2a37
-> --- /dev/null
-> +++ b/arch/arm/mach-bcm/platsmp-bcmbca.c
-> @@ -0,0 +1,79 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * SMP for BCMBCA Cortex-A7 SoCs booted by CFE without PSCI.
-> + *
-> + * CFE keeps the secondary cores in WFI. On wakeup all of them jump to t=
-he
-> + * address in GPIO GeneralPurpose register, so we hold them in a pen.
-> + */
-> +
-> +#include <linux/cacheflush.h>
-> +#include <linux/delay.h>
-> +#include <linux/init.h>
-> +#include <linux/io.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/smp.h>
-> +
-> +#include <asm/smp_plat.h>
-> +
-> +#define BCA_SMP_BOOT_ADDR      0xff800568      /* GPIO->GeneralPurpose *=
-/
-> +
-> +asmlinkage void bca_secondary_startup(void);
-> +int bca_cpu_release =3D -1;
-> +static DEFINE_RAW_SPINLOCK(bca_lock);
-> +
-> +/* pen runs with caches off */
-> +static void bca_write_cpu_release(int val)
-> +{
-> +       WRITE_ONCE(bca_cpu_release, val);
-> +       smp_wmb();      /* before cache clean */
-> +       sync_cache_w(&bca_cpu_release);
-> +}
-> +
-> +static void bca_secondary_init(unsigned int cpu)
-> +{
-> +       bca_write_cpu_release(-1);
-> +
-> +       raw_spin_lock(&bca_lock);
-> +       raw_spin_unlock(&bca_lock);
-> +}
-> +
-> +static int bca_boot_secondary(unsigned int cpu, struct task_struct *idle=
-)
-> +{
-> +       unsigned long timeout;
-> +       int released;
-> +
-> +       raw_spin_lock(&bca_lock);
-> +
-> +       bca_write_cpu_release(cpu_logical_map(cpu));
-> +       arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-> +
-> +       timeout =3D jiffies + HZ;
-> +       do {
-> +               smp_rmb();      /* pairs with bca_write_cpu_release() */
-> +               released =3D READ_ONCE(bca_cpu_release) =3D=3D -1;
-> +               if (released)
-> +                       break;
-> +               udelay(10);
-> +       } while (time_before(jiffies, timeout));
-> +
-> +       raw_spin_unlock(&bca_lock);
-> +
-> +       return released ? 0 : -ETIMEDOUT;
-> +}
-> +
-> +static void __init bca_smp_prepare_cpus(unsigned int max_cpus)
-> +{
-> +       void __iomem *reg =3D ioremap(BCA_SMP_BOOT_ADDR, 4);
-> +
-> +       if (WARN_ON(!reg))
-> +               return;
-> +       writel(__pa_symbol(bca_secondary_startup), reg);
-> +       iounmap(reg);
-> +}
-> +
-> +static const struct smp_operations bca_smp_ops __initconst =3D {
-> +       .smp_prepare_cpus       =3D bca_smp_prepare_cpus,
-> +       .smp_secondary_init     =3D bca_secondary_init,
-> +       .smp_boot_secondary     =3D bca_boot_secondary,
+> +++ b/drivers/clk/berlin/clk-sl2610.c
+
+[ ... ]
+
+> +	{ "apbuart3lck",	"apbcoreclk",	CLK_APBUART3,		13 },
+> +	{ "apbi2c0clk",		"apbcoreclk",	CLK_APBI2C0,		14 },
+> +	{ "apbi2c1lck",		"apbcoreclk",	CLK_APBI2C1,		15 },
+
+[Severity: Low]
+apbuart3lck and apbi2c1lck appear to be typos for apbuart3clk and
+apbi2c1clk, which exposes misspelled names in debugfs and breaks any
+name-based lookup for those clocks.
+
+[ ... ]
+
+> +static const char * const ge_ptp_refclk_parent_names[] =3D {
+> +	"osc",
+> +	"apll0_outf",
+> +	"syspll1_out",
+> +	"syspll0_out",
+> +	"clk_mcu_axi",
 > +};
-> +CPU_METHOD_OF_DECLARE(bca_smp, "brcm,bca-smp", &bca_smp_ops);
-> --
-> 2.56.1
->
 
---00000000000098d24d0661d2386f
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+[Severity: Medium]
+Can ge0_ptp_refclk and ge1_ptp_refclk end up orphaned at 0 Hz when parent
+index 0 is selected?
 
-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
-PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
-48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
-/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
-6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
-7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
-w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
-fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
-4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
-nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
-TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
-drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
-TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
-/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
-WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-CwUVGz5DhCdcE/e7wjwgThQ8nR+xMFJVRDVyqfKZ+T0wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjA0MTcyOTQwWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAgJhjb0HI77LnG0mAdn1CvOhEkq2kJBK4c+d8
-0iWnsMxhWu0GDddwX1QfCgsacLz6EYHswW7mFJjFobF3+v4V7U7q8ohnoHqy+qJd9FHQ122LHjkp
-DA5dJ14VDMyvLscxteoTU/JZY7n7HTPX799vZ5hdTcSAB0qWZnkzh3z7Kf6pMJwqdRnFvqJGQHPT
-Jz2USg+3uk5x70Xscvq5aNw1O+o+Y1V1+moFr5Oi2T520GR7Ski458v2e7sYKPAJoe1EBeq4JNHm
-3XViu2sb/N5oXKa8vXGrpymNRpXsRiaL5h7fcLU3OCsxosoUbMgwOI+/jEqw73i9wgeVGXoZEIN1
-/g==
---00000000000098d24d0661d2386f--
+The DT binding passes the external reference clock by phandle without
+requiring it to be globally named "osc".  In sl2611.dtsi, the fixed-clock
+node is named clock-osc without clock-output-names, so
+_of_fixed_clk_setup() registers it as "clock-osc" rather than "osc".
+Resolving the reference clock from dev->parent->of_node or using
+clk_parent_data would avoid the mismatch.
+
+[ ... ]
+
+> +static int sl2610_sysmgr_clk_setup(struct platform_device *pdev)
+> +{
+> +	return sl_sysmgr_clk_setup(pdev, sl2610_sysmgr_fixeds, ARRAY_SIZE(sl261=
+0_sysmgr_fixeds),
+> +				   sl2610_sysmgr_gates, ARRAY_SIZE(sl2610_sysmgr_gates),
+> +				   CLK_GATE_CTRL0,
+> +				   sl2610_sysmgr_clks, ARRAY_SIZE(sl2610_sysmgr_clks));
+> +}
+
+[Severity: Medium]
+Can registering these MCU gate clocks trigger a hardirq deadlock on
+sl_sysmgr_gateclk_lock?
+
+In drivers/clk/berlin/sl-sysmgr-clk.c, both sl_sysmgr_gateclk_enable() and
+sl_sysmgr_gateclk_is_enabled() acquire sl_sysmgr_gateclk_lock with plain
+guard(spinlock) without disabling interrupts.  Reading
+/sys/kernel/debug/clk/clk_summary calls sl_sysmgr_gateclk_is_enabled() in
+process context with IRQs enabled, which can deadlock if a hardirq enables
+a gate clock on the same CPU:
+
+clk_summary_show_one()
+  clk_core_is_enabled()
+    sl_sysmgr_gateclk_is_enabled()
+      guard(spinlock)(&sl_sysmgr_gateclk_lock)
+      <hardirq>
+        clk_enable()
+          sl_sysmgr_gateclk_enable()
+            guard(spinlock)(&sl_sysmgr_gateclk_lock)  <-- spins forever
+
+It also creates an ABBA lock inversion with CCF's global enable_lock across
+CPUs.  Using guard(spinlock_irqsave) in sl_sysmgr_gateclk_enable() (and
+either guard(spinlock_irqsave) or a lockless readl_relaxed() in
+sl_sysmgr_gateclk_is_enabled()) avoids the inversion.
+
+[ ... ]
+
+> +static int sl2610_clks_probe(struct platform_device *pdev)
+> +{
+> +	int (*clk_setup)(struct platform_device *pdev);
+> +
+> +	clk_setup =3D (void *)platform_get_device_id(pdev)->driver_data;
+> +
+> +	return clk_setup(pdev);
+> +}
+
+[Severity: Medium]
+Can platform_get_device_id(pdev) return NULL and cause a NULL pointer
+dereference here?
+
+If an unbound platform device is bound to sl2610-clk via sysfs
+driver_override, platform_match() returns early on
+device_match_driver_override() without calling platform_match_id(), leaving
+pdev->id_entry NULL.  Checking for a NULL id and returning -ENODEV prevents
+the oops.
+
+> diff --git a/drivers/clk/berlin/sl2610-pll.c b/drivers/clk/berlin/sl2610-=
+pll.c
+> new file mode 100644
+> index 0000000000000..62c5d2d19c362
+> --- /dev/null
+> +++ b/drivers/clk/berlin/sl2610-pll.c
+
+[ ... ]
+
+> +#define SL2610_APLL
+> +struct sl2610_pll {
+
+[Severity: Low]
+SL2610_APLL is an unused leftover macro.  In addition, sl2610-pll.h
+contains unused forward declarations for struct clk_hw_onecell_data and
+struct device_node.
+
+[ ... ]
+
+> +int sl2610_pll_register(struct device *dev, void __iomem *ctrl,
+> +			const char *out, const char *outf)
+> +{
+> +	struct device_node *np =3D dev->parent->of_node;
+> +	struct clk_parent_data parent =3D {};
+> +	struct clk_init_data init =3D {};
+> +	struct sl2610_pll *pll;
+> +	struct clk *input;
+> +	int ret;
+> +
+> +	if (!dev || !ctrl || !out || !outf)
+> +		return -EINVAL;
+
+[Severity: Low]
+Does the initializer for np dereference dev before the !dev check?
+
+Initializing np after validating dev (and dev->parent and np if defensive
+checking is intended) avoids the dead NULL check and prevents an oops if a
+caller ever passes a NULL dev.
+
+> +	input =3D of_clk_get(np, 0);
+> +	if (IS_ERR(input))
+> +		return dev_err_probe(dev, PTR_ERR(input),
+> +				     "failed to get PLL reference clock\n");
+> +	parent.hw =3D __clk_get_hw(input);
+> +	ret =3D devm_add_action_or_reset(dev, sl2610_pll_put_clk, input);
+> +	if (ret)
+> +		return ret;
+> +
+> +	pll =3D devm_kzalloc(dev, sizeof(*pll), GFP_KERNEL);
+> +	if (!pll)
+> +		return -ENOMEM;
+> +	pll->ctrl =3D ctrl;
+> +
+> +	init.name =3D out;
+> +	init.ops =3D &sl2610_pllout_ops;
+> +	init.parent_data =3D &parent;
+> +	init.num_parents =3D 1;
+> +	init.flags =3D CLK_GET_RATE_NOCACHE;
+> +	pll->pllout.init =3D &init;
+> +
+> +	ret =3D devm_clk_hw_register(dev, &pll->pllout);
+
+[Severity: Medium]
+Can storing __clk_get_hw(input) in parent.hw cause a use-after-free if the
+external reference clock provider is unregistered?
+
+clk_parent_data.hw is only valid for provider-internal clocks, and holding
+the struct clk from of_clk_get() does not prevent an external provider from
+unregistering and freeing its struct clk_hw.  On unregistration,
+clk_core_evict_parent_cache() clears entry->core while leaving entry->hw
+set, so a later clk_core_fill_parent_index() dereferences entry->hw->core
+on the freed clk_hw.  Since clk_hw_register() already attaches
+dev->parent->of_node, initializing parent with { .index =3D 0 } lets CCF
+resolve the DT parent directly without of_clk_get() or storing an external
+clk_hw pointer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
+3-1-jszhang@kernel.org?part=3D10
