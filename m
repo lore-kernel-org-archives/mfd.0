@@ -1,114 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414567;
-	b=TPq4o28AXR0GPPuyNR4XaCJYmMZbXXq+rYzWJ/cSbiimyZyUCwfufJ8dODSBVuLFWhAF
-	 7eCYT3GSVl3Q3XHUdUpNyeVtb5ZMAkJ/O+fxL4Q9gxjbZRDBN+pHASCoqY6DBGiUo3Yjo
-	 9R7ObRsWzUUC+eoW+d512DPMMJ7QfWdRJA0oYcjXkx8SazwmO3h9wQzYIhflGpZ6OCqml
-	 FSFihHApm+csOGvKb35xwsePkUOd3AJNI5BuQEpLijE7dyiK7yEQlAUvWPty+6N/cEeaj
-	 S7L276YfY1DjlkbpL5ErDFLWPCbRHsr7yC6VnRP3cttQqZBfKdYneud/MEw5Vib3woA==
+	t=1796414844;
+	b=HKYnZZA/HcUNEbfivLu3ZFyzY6FDfJc73tDbnW/YOBkPJMRagRjwr++3/l605Qj3qtJR
+	 wT7nlWX5qoCzg3M3da4goiiFpDOwzGwuRk0CAfh0N5yH7Q3muqkYYgdsu4OYk9vO2V/nR
+	 a50xUg6SLe/DV3CFewbhugZ4tJto4oyR5/ZmxZ+K6sME5kOrAdrmLsHq0EcoKTgD7GkET
+	 pGhG2xyFlA7YOiZIto1InHenlGikZ/K3DnX/t73iAJaboBGUsePn3yY+1KrA4PbE6jNr+
+	 5ZGgCF8YgVbQnYLJ+F8N9MKeyrLrsraYjD/s/cVhPvKwdgOkQZdQ3nFQGpKIY7xC9Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414567;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
-	b=VRmXS0jH3N3YzrEOd8IbuZ5htzFpMAgyoaDtjfRGDWJ5ueRRhkV7vEY2hnEPVVTpoL9/
-	 RO8VLuH1fex1E+x9jXFst9n3AHNNdeRGlF/+k6W/QmDPj0zqdXNP6M61utmdJzBS6+gkm
-	 8vEfnaIeusq4YzxFGLSYYR4olwKAgZBhEqDHGs6vYS7iKr2MtRJshX8mP/fCUewJlB+yA
-	 1llZFjhnyl83xjdyUu2zfCCjyOadQU8IBeDXS7BNpBYkSgfnutk1FMTmB8H78dI6hHd6K
-	 szhrdJMvOUL8nwYbxD78MCQCTOo/Zi9gsvYnEsbvVIl/LYUaDQUkqxgia32NGxwxiyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414844;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=hlScasTdeI6RlNorGHfK7osb4HqZWBvsAyl6qmF4GgY=;
+	b=iWVO3vnrNmlnEZhV11jGEhWgBhapPuBZMl5F68v/W7u8PQBWq5TYAJ+CXcdtD0i5lRJV
+	 QfvMvpqW3kIZdRY3bx80jX5S8Kt/fLkG1lZazO4Nboa1ciIjfPE+26cy+0Lhf8YeuRWLv
+	 vLrcQ5J+QmGcpzb84fHx8ucAP3V8g6dPgq7cpbCAwVHc0ivqjm0wsppE5biafYAGB1Dyg
+	 IVhDM51+pvKfxSgA+NY4ZnvN3vEzfXOsZUqYSfjrPvLpBj23DL7ZwRse9W5Feg0Lg5oVY
+	 zsdyOZx06DMILbHifakR2odZAQY6fvzq6Ey96IzuKgTSturWB+rq3/OtPd37gq0Xq1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M+4ugp4d;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 030CB606A330;
-	Fri,  4 Dec 2026 20:02:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 030CB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2BE606A322
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 20:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB2BE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kT3cG612
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796414567; x=1827950567;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=G2lxfIYu+JzfqLCyQcGBVGoZKIVscQuksom8jvEIKh8=;
-  b=kT3cG612KjkcQl33RreEtyWeoprvFiDlQEw9h8kAjFQcri0nS/cIDECK
-   uBLdh3D0n0Km8rjf/0B7OBCTK3j3XH3E8XgqaPogZowdp7sZhhDRmAydc
-   ZFffqAkNlEYTz4r7CbLvNxqF2GYf5xXuwPdu+GBwFEAhw3m/jBKrg+f0k
-   3Cy81BwGyznosX4sjYZgXfWc824Ru+ySbQe6oPWlFqNAKMgOks4b84ZSw
-   xBtOda5f1qBFb/6Bvk7zBg+UYjEzG/LKPRU2zFHwqlOh+1FT2vq7m3zpT
-   hhpV739g7Jjf928bJjgNSy5PUHa+YAgp2BkEaFtwxy47qfGM8O/jItUmm
-   A==;
-X-CSE-ConnectionGUID: a+PlSPZwSYqHxdZN8LLAKw==
-X-CSE-MsgGUID: +bGVkm4oQ3u/urE5VsQxSA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5508062"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5508062"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:46 -0800
-X-CSE-ConnectionGUID: liAWw92+T/SyfqRX6AktVw==
-X-CSE-MsgGUID: JecBMolYT4Sdn/59K0ii9g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="13941038"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:02:35 -0800
-Date: Fri, 4 Dec 2026 22:02:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Aditya Garg <aditya.garg@linux.dev>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?utf-8?B?U++/vQ==?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
- machines
-Message-ID: <axMcWBgx--Hh6GZm@ashevche-desk.local>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
- <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M+4ugp4d
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	by cmsmtp with ESMTPS
+	id ZIaixnF3kRiNxZZYxx0QUT; Fri, 04 Dec 2026 20:07:23 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZZYwxjZwhZHbuZZYwxBbEv; Fri, 04 Dec 2026 20:07:22 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b131d7b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=bff5apkjzB8MOEjZUDcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=hlScasTdeI6RlNorGHfK7osb4HqZWBvsAyl6qmF4GgY=; b=M+4ugp4dMrln
+	R8tIZfOKynXRE3Q+JiSM+omLQjWQ8AQ1+pDxoIN24xJwY4g8k0Bf1AHLiRLEOSfwb+mIG5KKHmdug
+	qcFGPznjfS1jRrXst5xJSez8wsdlPqjo/KqXQV5nGzdJYQgL7f3pvSe5rKWUfXpPbrmPCjWXz2F7V
+	c52rSokosIRWPOmJFsdbh18nLlDC80UJJms/h0Yrbg+c9qrjuefqS90iyqXbLutiyOiaGh87sDUDF
+	mjGdPVT++92/9xR0kKpcJXj6VdmGv/vI0Lzogk3An+4iMTM/yE1sH+2gRVy5yxP3sw7fgoaHgmNnh
+	aWqQXh1hX3HC5aUghs3f7w==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48776)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZYHK-00000002qlj-437a;
+	Sat, 05 Dec 2026 00:15:07 +0530
+Message-ID: <ca889e3f-107c-4c19-9705-1ca786236c27@roeck-us.net>
+Date: Fri, 4 Dec 2026 10:45:03 -0800
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -118,56 +75,138 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 13/14] hwmon: add support for x86 macs in macsmc-hwmon
+To: sashiko-reviews@lists.linux.dev,
+ Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Aditya Garg <aditya.garg@linux.dev>, Andre Eikmeyer <dev@deq.rocks>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org,
+ mfd@lists.linux.dev, linux-rtc@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
+ <sashiko-outbox-250014@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-250014@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZYHK-00000002qlj-437a
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:48776
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfEHGJyNOfn/0s8co1sQJHolnz0HaDqKfUJwXyOTo5RTZQuYyoQr/kiwNpzIqp6N+GXdTgveE4z/n3TPb3b8S8YLkICbZFLwqwtTKet9YcIF3QkefUCVb
+ elHLFvSN8wOt7mjEBH+kI693rlxwy+OMqpMRQ8o7jV5iN/z4FMCnbD8uQ9L/j175s0QHMFXM0ixIrGN/9CIDhJ5tjiOMeOKKN+k=
 
-On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
-> 
-> 
-> > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> > 
-> > ﻿On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
-> >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
-> > 
-> > ...
-> > 
-> >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
-> >>>> +        return -ENODEV;
-> >>> 
-> >>> This is a hack. And it's even indented wrongly.
-> >> 
-> >> Do you have a better idea to avoid using duplicate devices?
-> > 
-> > The commit message is poorly written to advice anything.
-> > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
-> > Can MAC case be enumerated differently? When the SMS driver is not compiled
-> > this one is still in use, why is it not a problem? So, there are many unaswered
-> > questions...
-> 
-> On Macs you can get battery and adapter stats using both ACPI and SMC. The
-> SMC reported values are more reliable so we developed a driver for that. But
-> if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
-> other from SMC. So we need to disable it from ACPI.
-> 
-> One way is to simply check is the device is a Mac and disable ACPI
-> permanently. Other way is check if SMC is compiled or not. If not, fall back
-> to ACPI so that we don't loose battery.
+On 12/4/26 06:48, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 11 potential
+> issues to consider:
+> - [High] hwmon: macsmc: NULL pointer dereference in DT sensor label
+>    handling
+> - [High] hwmon: macsmc: redundant SMC probes cause multi-minute PIO
+>    probe stalls
+> - [Medium] hwmon: macsmc: uninitialized count read in
+>    macsmc_hwmon_populate_sensors_acpi()
+> - [Medium] hwmon: macsmc: heap OOB write in
+>    macsmc_hwmon_register_sensors_acpi()
+> - [Medium] hwmon: macsmc: invalid sensor keys and missing key validation
+>    on ACPI
+> - [Medium] hwmon: macsmc: unvalidated F%dID read and fatal optional fan
+>    key errors
+> - [Medium] hwmon: macsmc: missing big-endian conversion for integer keys
+>    on ACPI
+> - [Medium] hwmon: macsmc_hwmon_resume() skips FS! and target restore,
+>    uses legacy PM
+> - [Low] hwmon: macsmc: outdated docs, MODULE_DESCRIPTION, and whitespace
+>    changes
+> - [Low] hwmon: macsmc: u16/__be16 mismatch in
+>    macsmc_hwmon_write_old_fan_manual()
+> - [Low] hwmon: macsmc-hwmon uses deprecated legacy
+>    platform_driver.resume callback
+> --
 
-Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
-Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
+Too much for me to even look at. Please fix.
 
-> I understand the issue with commit messages. The author's native language
-> isn't English so he is unable to communicate properly and thus is using AI to
-> write the messages. I'll try and help him here.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Guenter
 
