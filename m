@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364835;
-	b=A69IjATPc+WaipJA64VAVBNkNz84Z/M9uhfHoCU3xmZ+Mci3iGhamd9P0mcSth+zzRi4
-	 Rysrci0kw/j9wJ8tpviQ1NtzpZ8t+imQh8S0YIQn0i58JP/NsDeKCRuZqahq/wjnK0RGv
-	 Y+YT8HcMVeif5yYdPTQpoUPU9Wuj955YH1VTIkNTPP0W51BWjT2xlzICJeiD4BIZ1iChr
-	 lUMx1K4OP8O0SAEExSwT6Tw95lFTHyLw8SZGqwNK6EAKkhHvThxfOpbrtOv9OM69bP5ZT
-	 0xky/4AxoqHNEalD8rGio0b6Ah2DHClDxXiay70cdTlsyrgjw0Y13h2EJiGLJbTc07A==
+	t=1796364893;
+	b=q7svZnakxZ6G2U9rjwWjTC+Ashpw0zqi5BlWj+9wMCanP/wCSIOmsGaQEvKq2arDbJOd
+	 NpLQIa+oUSyQU4zxSM3ZHlrijQ8latUruC2Kql33W7JS4qNk5YFm0LjknLC5W37w1b5yD
+	 4d35DxTwbJoALVoeSMwCROD+QfGpGnRgL0nGUTl8Sao6oa06PiMxJ4hpsldC3SMalqwei
+	 cBA1/NPSi/WV7MYULFJeZiPgriyYqIqGhESqiRVUP/XTxKopz5ESiImDi8Ki/X78j0nBt
+	 TyB+8vx5JhpSKXGP9HFtahfB+F7ySv4KqqRbRjqyk76PS4pKy1dCXMngdOiEEwOrsvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364893;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FWJpBbRizNB6DRScvwOFwpfDx0YR2yfPIKCQRtB/21A=;
-	b=L0xMGjlsq8SAZO81a3SqBznacF4awL6VXS1a3YPjnJCST+9oyjx8iVWX2KGDEhMYi0rq
-	 cdIFA9AlARka96PJkZof2GUIuFfOS2mPAPbZxsQFOxFWHI0EtUr/OLfruJn2AbJTrGtn0
-	 xVrxBAF+m92sS2XDEyTblrDcjWYMoPLn+YLvVm3LHKANSJOsoTp7/p/B3u5MIeJ6mWVYJ
-	 KTW+xYG1/UHb3gOwPvp7oDz4N0IFuarrKNIRnLK3tZti343mznbxqA896wm2ksruF38oy
-	 UZEwE+a3jKbUksfCJaxhRiY9coVylxayfcelaEDdZLOykGSM16YwTx3++SIfM5/JFaA==
+	bh=pe7Kx5QSKoiGTW1qhyLEGXPxrXM4Lh0tJqHHI5SmUYE=;
+	b=XIO5iu6gezKcCwU02AQYJ3tcFaviC43dtKyuoGvFs6FqrjlEHvpukJjyDPxV55BkRQ/A
+	 7gTUk75hVMiDMPQdxjQgknsxu4Dk3D+Ue+LpZ7RnEYceMmcoi2+ijaVnzAZ91D8LtDzc5
+	 YGbz9iPqsIZyToz7jFe7FSsYEd1hZCY8WXciQnvwyoB/Elp55CUHPjWYteiJWXCA3Luue
+	 rYm72TBZ01Eud5bb+aVnLMWCNxFf4wc0Vb0Dm2c3IKJSMrm9htV5FKElJiuJHxZ9e97dc
+	 nKbYUIThIgi/vx3cV8oiDzfDPT2rNDab7pK1zf6GgoAP9LATV1nCJ1hbKDk1N7bFsPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3o5J7jf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNJizLVQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B87606A332
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 06:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363B9606A32D;
+	Fri,  4 Dec 2026 06:14:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3o5J7jf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5631F000C2;
-	Fri,  4 Dec 2026 06:13:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNJizLVQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7105A1F000CE;
+	Fri,  4 Dec 2026 06:14:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364835;
-	bh=FWJpBbRizNB6DRScvwOFwpfDx0YR2yfPIKCQRtB/21A=;
+	s=k20260515; t=1796364892;
+	bh=pe7Kx5QSKoiGTW1qhyLEGXPxrXM4Lh0tJqHHI5SmUYE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y3o5J7jfUn+hFIK5kqj6vxDXegQPjw1a4Mp8VyLjh9Y3moBG24VQlHrd0sgj+vR5F
-	 fET896ReKqdz/FtbvVVCUakgaaNmzyTS1KjobgozZB1GmFwsZQN006xqmkyMQzteUL
-	 RZoyRpixjfSxddY+LhqYbB9lDgrijxMgvcCby4oy8NYaHbxD/n3wI3hA20fYHud9Qg
-	 rVLRd1KO3R2cfqpBB4yueToIaqGIHOfzbCSKlaBEkPsPcmOo3O8/SsMGcur9seq2b1
-	 HqUvOiw2IKv1FaoWGTHiEdwEjaFacmLeBwrzeg4DN7lVE+yfUjeZjvBx4M+fceUsSc
-	 Q1qJwZfrRCIOw==
-Message-ID: <sashiko-outbox-249193@kernel.org>
+	b=dNJizLVQoR5Hn+EnQxctdl7U0bROIeA4DSAPU4anMfhR6u8H9oHGc45a1bS8rmwOU
+	 DdGeFFTT6q39QlDn9AuRShtLEVem3hH2pB8xyS7IH1PbRJwNKN0EocyvPunkAsVWz5
+	 efRuVW1iinp5PmIIe/ATi0gBEylSoBcphPAddH0Xfx3K0X7DrtRFobo6YJakxSsIpL
+	 QKQrM9tubr/qEqXnJMZcqa+i7TxNwz2wDFM0J11gO6uXl/VkiCyIbOtmBLLQ5xuth6
+	 t8tCqQS/Z/bVgOtFe5Sdt8YU7qXTd1AjL7gBoQMt3GtShnCpQKq27JEZAA75lnI4J6
+	 2Cwpg8cZjxU5Q==
+Message-ID: <sashiko-outbox-249199@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 0/8] mfd: qcom-pm8008: Add support for PM8010 over
- I2C
+Subject: Re: [PATCH v8 1/4] dt-bindings: leds: Document Skyworks AAT2870
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com>
-References: <20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com>
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204060605.20688-2-clamor95@gmail.com>
+References: <20261204060605.20688-1-clamor95@gmail.com>
+ <20261204060605.20688-2-clamor95@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:13:54 +0000
+Date: Fri, 04 Dec 2026 06:14:52 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,21 +60,45 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 
-Sashiko has finished reviewing this 8-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: leds: non-canonical property order in
+  skyworks,aat2870 example
+--
 
-- Patches 1, 2, 5, and 6: no issues found.
-- Patch 3 ("dt-bindings: mfd: pm8008: Add mode constants for PM8..."): 1
-  potential issue (1 Low)
-- Patch 4 ("regulator: pm8008: Add mode voting support for PM8010"): 1
-  potential issue (1 Low)
-- Patch 7 ("dt-bindings: mfd: pm8008: Make interrupts optional"): 1
-  potential issue (1 Medium)
-- Patch 8 ("mfd: qcom-pm8008: Tolerate missing interrupt"): 1 potential
-  issue (1 Low)
+commit 159c4325297acf20ce4712dd9ff17ec116c71379
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-Detailed reviews have been sent as separate replies to patches 3, 4, 7,
-and 8.
+dt-bindings: leds: Document Skyworks AAT2870
+
+This commit adds the Device Tree binding schema for the Skyworks AAT2870
+LED backlight driver and multiple LDO lighting management unit.
+
+> diff --git a/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml=
+ b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
+> new file mode 100644
+> index 0000000000000..3f3f3058af52d
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
+> @@ -0,0 +1,124 @@
+
+[ ... ]
+
+> +            backlight {
+> +                compatible =3D "skyworks,aat2870-backlight";
+> +
+> +                skyworks,channels =3D /bits/ 8 <0xff>;
+> +                led-max-microamp =3D <27900>;
+> +            };
+
+[Severity: Low]
+Should led-max-microamp be listed before skyworks,channels here?
+
+Standard properties precede vendor-specific ones under
+Documentation/devicetree/bindings/dts-coding-style.rst (as in the schema's
+properties block above), and placing skyworks,channels first triggers a
+property-ordering warning from scripts/dtc/dt-check-style in strict mode.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-pm8010_i2c=
-_support-v6-0-55c4146e1bd4@oss.qualcomm.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.2068=
+8-1-clamor95@gmail.com?part=3D1
