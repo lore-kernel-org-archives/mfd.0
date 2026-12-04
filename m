@@ -1,55 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410292;
-	b=JowT2NrcH4MUCvYhCytsWGgAk/uXORKtOsWFKG/kig8R/S+YuntITY5GcwKoFyYlxR8n
-	 K+iZrVKaW3dBOxSa9n3piLYNEjjtRtiDFE+J9uHYxUQvDxxySfsphYym3xo8MHd4Kmv0l
-	 LuEI3KhosZrpn5b4NR0TiO8ZQ+Xod8P4zuQ2qqEdb/XgBzlyR9qFNiIaEp2SwYDSujacS
-	 8HqdoY3go2XYZUItVPfYEjo2MP9fE59pmG5uGKXo8Dy9QZFpHbKblv4Hac5W9loHAB4mA
-	 m8F3BYK6spvCGoDHlM7OlMsUVjY83tSDDDFV2o6RVPda4G/HABDRqq470kpH3aEopYA==
+	t=1796411261;
+	b=T0RH63tgPKzAVYCQr/C8qmSLlC+eErkVgq+SyH9cW/mc4E1iCRNUib2gfDsgn7D3+n1P
+	 Fpqw0SOgnpNMJQlY6FadNIkF6HOIPJ3QTx76q91+lB9qPm0ldhaLoHfZ62VE3A6pezg15
+	 90+DLs3xlQxCIfKgiLpf0rtCaOKJEntLwPlmJjaAsHtbyXF9bw5KIiJgojNDjSzhKbPec
+	 oGQ4DlVYbF166llEqwBaIwjkXChRMeZ7vaX5t0iLiaq3hIaSkQp5u0OERTzC95gA4xv5H
+	 gBhPGIf9Wuknn3ejB1P+bza+EsjeeUGaUF35AmpVw7nW9xbZeACH2IUR+nIzmBZ7eWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
-	b=GX1TU6qKaCSfea22NehHUgn2cYstxb2iJzX2zxBMO6WFKF2n0+uH1zz6Y8m19RH+//mR
-	 ESje1SNxLVQWTmvE+n8E5PdYKafGVQ/tWrAhcoq2yLhh6+JKMTVqeCgJBHQkbRPIJSiGA
-	 p70LRJg4pJwa+yl3svOHlB2VYqYUkgUxvq3SJ2EijTUn8x8Jon0PWSXlYWagt2VIdHis4
-	 3kYSX1RBtJp8WjYiyGgAjgojd71ZJq2RJBFWXbfsnhA+B57RM8YChRKVnCLbRehoP8C0i
-	 KJrKU1SuzplYuVC7M1QkcbtPIut6YB5ywL2PHphw6iPb0IyimnVeHUUHfODqgQWxu4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411261;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fi0kHWckHbcooIkY2jU0GrdmuNFYVAQ1taGiM/AYW6g=;
+	b=oqeU8z3Yz2zE7SPww+fuu5lAwNtg3uKIvByu3/rMdXRezm3wyNxCLjqx5CiMqvFsAmzP
+	 60nttJIM07TFr9jrLzSS+c8nP79lZbOyJuNEWDHrK6iE+P+xYTgBZtCiqXUkLDW7D445V
+	 nE3eD1Q7wUAEJp9M5J1I4Dsafp6ad7JCzz6WnUGONVT5qCXMPRKfrYzFZ2K68F7Ay4FzR
+	 HfLT0ueiNQb3MIXxHNOQsV1eJMLYCGqmrIva7rnS/YR9gmLgAlkmeiFSNTq3bjQKPk9DC
+	 WK1MomaxXylnxC1u8G/umuspYKS0Zb6vitY1lZkjITgiC+4g/XE0yjchQ7OeKGA140A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
-	arc=none smtp.remote-ip=95.215.58.51
-Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1057D606A334
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1057D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
-X-Envelope-To: mfd@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796410289; v=1; x=1797015089;
- b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
- UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
- X0GpXbdvcIcFKafxoleX2IjE=
-X-Envelope-To: mfd@lists.linux.dev
-Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
-	Fri, 04 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: c914a38758e8f9c5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4745606A322;
+	Fri,  4 Dec 2026 19:07:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4745606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1400:b6fc:d47b:9d03:18f3:eea3]
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xZYd4-00Cj9q-0y;
+	Fri, 04 Dec 2026 20:07:34 +0100
+Message-ID: <22814a98-1beb-4763-baf6-753df1e02f33@phrozen.org>
+Date: Fri, 4 Dec 2026 20:07:33 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,85 +46,53 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Sat, 5 Dec 2026 00:21:14 +0530
-Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] pwm: airoha: add support for AN7589
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Christian Marangi
+ <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, lei.dong@airoha.com,
+ Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org,
+ mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com,
+ Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+References: <20261201194434.3132187-1-john@phrozen.org>
+ <20261201194434.3132187-4-john@phrozen.org> <axE-SRESi4pZFykp@monoceros>
+Content-Language: en-GB
+From: John Crispin <john@phrozen.org>
+In-Reply-To: <axE-SRESi4pZFykp@monoceros>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Hi Uwe,
 
+On Thu, Dec 03, 2026 at 11:47:36AM +0100, Uwe Kleine-König wrote:
+> > The AN7589 PWM controller has no device tree node of its own. The GPIO
+> > system controller MFD driver registers it as a cell. Match the cell by
+> > name and use the device tree node of the parent, which is the PWM
+> > provider.
+>
+> Why do we have this difference? And why is the PWM's parent device the
+> PWM provider?
 
-> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->>>> +        return -ENODEV;
->>>=20
->>> This is a hack. And it's even indented wrongly.
->>=20
->> Do you have a better idea to avoid using duplicate devices?
->=20
-> The commit message is poorly written to advice anything.
-> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
-ith.
-> Can MAC case be enumerated differently? When the SMS driver is not compile=
-d
-> this one is still in use, why is it not a problem? So, there are many unas=
-wered
-> questions...
+This comes from the DT side. Conor did not want a child node for the
+PWM since it has no resources of its own [1], and asked for #pwm-cells
+on the system controller node with the driver probed through
+mfd_add_devices() [2]. I put that into the commit message for v2.
 
-On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
-MC reported values are more reliable so we developed a driver for that. But i=
-f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
-ther from SMC. So we need to disable it from ACPI.
+[1] https://lore.kernel.org/r/20261113-fame-smock-6ea3b8fadcd0@spud
+[2] https://lore.kernel.org/r/20261117-illicitly-translate-2d16b1279df9@spud
 
-One way is to simply check is the device is a Mac and disable ACPI permanent=
-ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
-o that we don't loose battery.
+> > +#define AIROHA_PWM_GPIO_FLASH_SET_ID_WIDE    GENMASK(3, 0)
+>
+> What is bit 3 for en7581? If it's reserved and reads as zero, you can
+> set it to GENMASK(3, 0) unconditionally.
 
-I understand the issue with commit messages. The author's native language is=
-n't English so he is unable to communicate properly and thus is using AI to w=
-rite the messages. I'll try and help him here.=
+Sadly not, on the EN7581 bit 3 is the enable bit of the channel
+(AIROHA_PWM_GPIO_FLASH_EN, one line above).
+
+The rest is fixed in v2, which I will send tomorrow.
+
+	John
