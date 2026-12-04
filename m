@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385771;
-	b=rby9C4MPiMnftf6MS2/Goy+okR59Z0alNsIDELGhX9U1uizS6GhZ8x7iQGUqcE7SiLkp
-	 mq64xu6lXR2ClXJwlfyC1GfM4KXvHAk37BUXv5jNLU8FUOXUvAkk26MFAZeF6LfVhG+kp
-	 nIveYjfdBHqkUP7Fjb9pM0lZWUhGOp5ZioOoTc6jgZiLTJqTB+ZmgF9/adyzHyTDWkgOj
-	 Ni1eeKC7xnfgKFlVwkNsFRcoVi9Hhxl97zHjjy2HPbqsNw9kYW5MWpitYHrzCY2Ce8jX8
-	 4iVvNeTMWl2FLMv0ebFWVU3cKYJIxSQQTbIB7cuLG9OdlYgSmNDDnJ9deSa5hsWjSyA==
+	t=1796385773;
+	b=Lz/QfrkGQbdNweeDYBj/I1smLM5lZlV4bU3N2hrcjmDDInhx/7VGXqL/HjicJudRmbmG
+	 QMFEgkx3NorkRMt5cIjXzmtxexUcW0UEQEL/tH8GLEhWuN8Kwi6XcnOzq9ItYy0DcYrQp
+	 Utea66PD3fSDvaS9/nD4g0IhhcMLN33Hvky29Yj4Hf49EuO4s0V2S7ZtmF+moYwm7kA4h
+	 nkY0FFTFjrqYYcf0XhFWwVUcN7v1Dc1ryZ46nkRl5c0WwYSV57cwS+Gv6YUDi5Sik/ECF
+	 2mPH9n9bAMmgoHVwxpqCYZU5gls41VIf6Btg7PahaV6mMBc3qFKmKK1BDX9zyx6JfIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385773;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:To:CC:X-Mailer;
-	bh=A6A8yLkek8t7gcyKx2xN4BS+AHIIQ05EDryDy/qWgSc=;
-	b=0HeDIdjMLdAtGaZIQ2tbbUlwhvxoghXqdvvseSeZWpLJDl/czIf5dn4MQjcrdLfFo2a9
-	 npMD58HsIfUj84M+0yy4CuOmFxGdj7/jd/eV9ILtdsCCo1Exj+iyHvJg9lQbg4Wu3DGhq
-	 z8LN/1Iwey85OpHPmGchWsRKnvQwoc9OrQ7AzgQMJZf6Lt/8DvfW8nuKDOlaqT8sm7SxK
-	 iUOyDTTcXhS1zNKn/xo7i/7y50rDomex3CIWA03yDCWbDH/pZAgp3Ajgv+lTl1HrioZWP
-	 I8MOcF+ExeBwXYShS2/8DB56bBpSEJkNoXe+vW2jyAUvHPM1ENHPUDARAPtM5la2eQQ==
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
+	bh=K/3Xjli8UsonY+T3TvAhA3oSmEPOwjyuxgyN+HvydMw=;
+	b=oPK5Xz3K9LHRcXbGTXYOoxxlJIbmqyYi7cesZZ7xj6NXIaXmPVjwfUXFdclN2KzbzaeL
+	 e9U57dyIrLqAZEueezS2lMdKl0fAtDfJ+Hv/zQ2oGYFmh+szUY00wokfi0I4cSmW44rW3
+	 F9qFzRU2iv8NxFWHov4/7X5jAIJMxkrnKh1DxcowBqttd7NAm1gfrHevxY/xkxaD4KTsJ
+	 C9kx6MXL/gCwVZCqqQgvbONHBj94qVsGB1YK0ccjKM6GJMRERT8wMJCHtv2RrfgyrDSj0
+	 GdT4xzgBxnviCD2w+M5BLaZZyTo+0m9pWAB5l6uP4XdgIa/vxbbqdKDvQvXUka2G1Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=PbshbLWu;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FhzkSD2+;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D39D606A332
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 12:02:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D39D606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE23606A332
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 12:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEE23606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=PbshbLWu
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=FhzkSD2+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796385770; x=1827921770;
-  h=from:subject:date:message-id:mime-version:
-   content-transfer-encoding:to:cc;
-  bh=g1vRl5W8s1MIwVSCSVbc52kik8CfAi/0iZCu/oiqLso=;
-  b=PbshbLWu9iExETpMTvfQwIVGfwbYEEgwPJ1waiyzLqVxHOqAUIeGH+gG
-   F1cXw4WJIJY0WN17m960lnDy+el2H0uu3nljfi+1tp2/EUmBRMWjeD/OS
-   NRWEwAElEpL1idZiMP1zGTlSdEmmGO/Q2QONAzl8kU0yVstv4zSGtEqkf
-   z4C0phNPM6AXbumL+CMaszvkQl/8WkGYFe3eOoDXFRFOmsyOWFqE/wHt0
-   NU/B8G2YSchpIzxCHAAcleVvSRrQtMkairvMd0pmAQDae0ljtrBOWd/0T
-   j70WEXrkqL3SVZ3SvfVpEXxHrXqq1jkP+Y6aXPvNFmG+pjCOaV5XunnnL
+  t=1796385773; x=1827921773;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=MnUFcoSCKPnfutbpUp3ADcY/vlwYFPTU56/xPsmPea0=;
+  b=FhzkSD2+0laZ+xOwAI0KaKf7mMaIsmgK+CH0188tNPqHou33zVQRLhG3
+   domuJ/Hfc5nvkHBE+Wb2pGL2qjfWsqqDW9s3sUfu5V30N/OCI5921M1Wo
+   ELKcS5GLX/gBHz7SUG6my+RQqWr9KNmBjtl6lMeqXaXRckplRPneU+p5g
+   oolDeJ12BnWM+6tQTFvBwBLKqb2X3asj1yPVAtuU3wcNIeICQNYoIuAc7
+   7g0fYVYX0o0MzyQNwQl3yVglS8Mx8IeNgNKI/nBXbTpzKsAk6zuJgjzgh
+   OX4vvZWIKldMZJU1CFFHmCJ4mdBOlFNAC3+sVvN4juNgSJxl3et2EQyY+
    g==;
-X-CSE-ConnectionGUID: UIn4kFeZS7WuEXbFjzpHxw==
-X-CSE-MsgGUID: S1lVn0SoTu23S7EOgLTM9g==
+X-CSE-ConnectionGUID: oTWf7fj7TzOGN0/3z08x+w==
+X-CSE-MsgGUID: OwEUY8vmTDmKJB+Nz2/wQw==
 X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
-   d="scan'208";a="66468619"
+   d="scan'208";a="67465222"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 05:02:49 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:02:52 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Fri, 4 Dec 2026 05:02:49 -0700
+ 15.2.2562.57; Fri, 4 Dec 2026 05:02:51 -0700
 Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
  (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Fri, 4 Dec 2026 05:02:46 -0700
+ Transport; Fri, 4 Dec 2026 05:02:49 -0700
 From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
 	<jensemil.schulzostergaard@microchip.com>
-Subject: [PATCH v2 0/5] mfd: ocelot: Support the LAN9645x switch family
-Date: Fri, 4 Dec 2026 13:02:35 +0100
-Message-ID: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
+Date: Fri, 4 Dec 2026 13:02:36 +0100
+Subject: [PATCH v2 1/5] mfd: ocelot: Define the VSC7512 cells with the
+ MFD_CELL_* macros
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -78,10 +78,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIANurEmsC/4WNyw6CMBAAf4X07Bq2lpcn/8NwqO0imwBtWiQYw
- r9biXePM4eZTUQKTFFcs00EWjiymxLIUyZMr6cnAdvEQuayRMQaxs6CMzS4GbS1MOipKVWxQnx
- 578IMjTYqV/KhVVWIVPGBOl6Pw71N3HOcXXgfwwW/9teWl7/tBSGHoqxsjdgRWrqNbIIzPfuzc
- aNo933/AGiZ4q7SAAAA
+Message-ID: <20261204-mfd-ocelot-add-lan9645x-support-v2-1-d0b811aebfbf@microchip.com>
+References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
+In-Reply-To: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
 To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
 	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
  Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
@@ -92,81 +91,79 @@ CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
 	<jensemil.schulzostergaard@microchip.com>
 X-Mailer: b4 0.15-dev
 
-The Microchip LAN9645x is a family of ethernet switch chips without an
-internal CPU. Like the VSC7512, the chips are controlled externally over
-SPI, and the register targets of the chip are distributed as named
-regmaps to child devices. This series extends the ocelot MFD driver to
-the LAN9645x family, with the pin controller, the two MDIO controllers
-and the switch as child devices, served by the existing pinctrl-ocelot,
-mdio-mscc-miim and lan9645x DSA drivers.
+Define the VSC7512 child devices with MFD_CELL_OF() and
+MFD_CELL_OF_REG(), which also derive the number of resources from the
+resource arrays.
 
-Patch 1 defines the VSC7512 cells with the MFD_CELL_* macros.
-
-Patch 2 passes the chip through the match data and selects the VSC7512
-specific SPI interface, reset and child device setup by it.
-
-Patch 3 adds a binding for the LAN9645x family.
-
-Patch 4 adds the LAN9645x support.
-
-Patch 5 reads LAN9645x registers in a single SPI transfer on full duplex
-controllers.
-
-Dependencies:
-
-This series is based on net-next which includes [1]. The binding in
-patch 3 references the switch binding
-net/dsa/microchip,lan96455s-switch.yaml, and patch 3 adds the new
-binding to the MICROCHIP LAN9645X ETHERNET SWITCH DRIVER entry in
-MAINTAINERS, both added by that series.
-
-The series therefore does not apply to for-mfd-next yet, and
-dt_binding_check of patch 3 fails on a base without the switch binding.
-
-The DSA series is expected in v7.5-rc1. The series is posted now for
-review, and will be resent rebased on v7.5-rc1.
-
-[1] https://lore.kernel.org/r/20261111-dsa_lan9645x_switch_driver_base-v17-0-83a471c5bddb@microchip.com
+No functional change.
 
 Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 ---
 Changes in v2:
-- New patch 1, define the VSC7512 cells with the MFD_CELL_* macros (Lee)
-- Pass the chip as an integer through the match data, and select the
-  per chip SPI setup, reset register and cells with switch statements
-  instead of struct ocelot_spi_data, struct ocelot_cells and the padding
-  bytes function pointer (Lee)
-- Poll the soft reset with regmap_read_poll_timeout()
-- Define the LAN9645x cells with the MFD_CELL_* macros (Lee)
-- Compute the LAN9645x padding bytes from the bus clock in Hz instead of
-  kHz, so they are always rounded up
-- Drop the regmap access tables of the switch gcb and chip_top regmaps
-  and struct ocelot_regmap_access (Lee)
-- Single transfer read: separate transmit and receive buffers, memcpy()
-  for the address and the value, comments on the three transfer read
-  and the dummy buffer (Lee)
-- Link to v1: https://lore.kernel.org/r/20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com
-
+- New patch
 ---
-Jens Emil Schulz Østergaard (5):
-      mfd: ocelot: Define the VSC7512 cells with the MFD_CELL_* macros
-      mfd: ocelot: Select the chip through match data
-      dt-bindings: mfd: Add the Microchip LAN9645x switch family
-      mfd: ocelot: Add support for the LAN9645x switch family
-      mfd: ocelot: Read LAN9645x registers in a single SPI transfer
+ drivers/mfd/ocelot-core.c | 47 ++++++++++++-----------------------------------
+ 1 file changed, 12 insertions(+), 35 deletions(-)
 
- .../bindings/mfd/microchip,lan96455s.yaml          | 132 ++++++++++++
- MAINTAINERS                                        |   1 +
- drivers/mfd/Kconfig                                |   2 +-
- drivers/mfd/ocelot-core.c                          | 224 +++++++++++++++------
- drivers/mfd/ocelot-spi.c                           | 212 ++++++++++++++++---
- drivers/mfd/ocelot.h                               |  33 ++-
- 6 files changed, 512 insertions(+), 92 deletions(-)
----
-base-commit: 3b4d7f44a61b8217ed11c5df95bccfd256c52db3
-change-id: 20261118-mfd-ocelot-add-lan9645x-support-9ac4042ba475
+diff --git a/drivers/mfd/ocelot-core.c b/drivers/mfd/ocelot-core.c
+index 41aff2708854..7adf357e8bbd 100644
+--- a/drivers/mfd/ocelot-core.c
++++ b/drivers/mfd/ocelot-core.c
+@@ -160,41 +160,18 @@ static const struct resource vsc7512_switch_resources[] = {
+ };
+ 
+ static const struct mfd_cell vsc7512_devs[] = {
+-	{
+-		.name = "ocelot-pinctrl",
+-		.of_compatible = "mscc,ocelot-pinctrl",
+-		.num_resources = ARRAY_SIZE(vsc7512_pinctrl_resources),
+-		.resources = vsc7512_pinctrl_resources,
+-	}, {
+-		.name = "ocelot-sgpio",
+-		.of_compatible = "mscc,ocelot-sgpio",
+-		.num_resources = ARRAY_SIZE(vsc7512_sgpio_resources),
+-		.resources = vsc7512_sgpio_resources,
+-	}, {
+-		.name = "ocelot-miim0",
+-		.of_compatible = "mscc,ocelot-miim",
+-		.of_reg = VSC7512_MIIM0_RES_START,
+-		.use_of_reg = true,
+-		.num_resources = ARRAY_SIZE(vsc7512_miim0_resources),
+-		.resources = vsc7512_miim0_resources,
+-	}, {
+-		.name = "ocelot-miim1",
+-		.of_compatible = "mscc,ocelot-miim",
+-		.of_reg = VSC7512_MIIM1_RES_START,
+-		.use_of_reg = true,
+-		.num_resources = ARRAY_SIZE(vsc7512_miim1_resources),
+-		.resources = vsc7512_miim1_resources,
+-	}, {
+-		.name = "ocelot-serdes",
+-		.of_compatible = "mscc,vsc7514-serdes",
+-		.num_resources = ARRAY_SIZE(vsc7512_serdes_resources),
+-		.resources = vsc7512_serdes_resources,
+-	}, {
+-		.name = "ocelot-ext-switch",
+-		.of_compatible = "mscc,vsc7512-switch",
+-		.num_resources = ARRAY_SIZE(vsc7512_switch_resources),
+-		.resources = vsc7512_switch_resources,
+-	},
++	MFD_CELL_OF("ocelot-pinctrl", vsc7512_pinctrl_resources, NULL, 0, 0,
++		    "mscc,ocelot-pinctrl"),
++	MFD_CELL_OF("ocelot-sgpio", vsc7512_sgpio_resources, NULL, 0, 0,
++		    "mscc,ocelot-sgpio"),
++	MFD_CELL_OF_REG("ocelot-miim0", vsc7512_miim0_resources, NULL, 0, 0,
++			"mscc,ocelot-miim", VSC7512_MIIM0_RES_START),
++	MFD_CELL_OF_REG("ocelot-miim1", vsc7512_miim1_resources, NULL, 0, 0,
++			"mscc,ocelot-miim", VSC7512_MIIM1_RES_START),
++	MFD_CELL_OF("ocelot-serdes", vsc7512_serdes_resources, NULL, 0, 0,
++		    "mscc,vsc7514-serdes"),
++	MFD_CELL_OF("ocelot-ext-switch", vsc7512_switch_resources, NULL, 0, 0,
++		    "mscc,vsc7512-switch"),
+ };
+ 
+ static void ocelot_core_try_add_regmap(struct device *dev,
 
-Best regards,
 -- 
-Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+2.52.0
 
