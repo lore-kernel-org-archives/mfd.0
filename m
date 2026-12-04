@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413511;
-	b=ziXJsmYgSdpTS5KlWw3VYZ9t6YuVAhEkXDIHYrvOiybgoIBkWC2Q/jAu1i+iXdfQMRlJ
-	 Ane+utz/UVm7dq/2VSJ4/q4cJtnZpi8Jhyi9xBVB70trJDp6kEVbDJh2PbztmsE8vfmQo
-	 lnyJr/FQsfQbQlm/GgHxefvzErtR76mMuyYWtUqXySnAjpeHDCUWNKICETmim/mbRRPku
-	 OvxgPBjyuEQXiMVYfQHZmiNN8NQetJOoBZDDZnhLoz86JGxLuMTDtYNhQNSFi5BTD840o
-	 jE1Zl3WO/th6hjSiI2ZfMdJ2W3CIfzOaooiarrN9ABVGw/qbTe0lc/kqicnyNLyq3gA==
+	t=1796413647;
+	b=b0+cv/L37veY6ZWl/WDYKjHoXSKycYLaHsSfUPGWAIBy/robNOGS6T1q8z2E4Zfjcz/L
+	 2cFaaYToiLn1bDc0cs/iUnqDsWUpugJZal2tswL5wfeoRLDER2JQgtQrZ5NzPE+/JF7Zx
+	 1jN0MFMHdaCkAS7KzHSBaL5b4wKgLUATs7wbSH80S8+lFGQd2RM/dbt3uJt/bncVVRf9f
+	 fts3h8cCodxchcAGt466Yz9doFyquhDd8ZWDZFefwfP8yIp9cX8w/COOgjZxdQIjXqSZb
+	 97bf/iVBrLCwPTYSvwyAglWzCezbpbpvKT29E/E6osjKZF7bu4Zk/p+ShHGlciDG2Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413511;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=e2n+xnhKtHL6czHcluWQTXS/+Kko+dsj/HrBMI1MI/0=;
-	b=BVdDu1DpfYkmwzsrF8mjPh55K5THRwxsqve0dqMd0irWIq/Bh6rs++7avAHrMZkdlYlO
-	 vhb7FlxpWJS7HAkf7zZq0AccGALdIQuVvEviRisK9oGr7+Il4nfI/vb/5PmxFWX/+KSAk
-	 5/74lg5AoB4aGEJNGyUV6TofnrIABkrRH3fbGBwTUi05BXvG88vDR91cLQeihGVy0V8IP
-	 Bkjh11uYf1lSRvRJVnXasHsuJ1miLkuqpwAVapb/aiVQ9CaHzg1Z5vod0EzgPwNloVFXd
-	 Z2gIdHuPb3D1XHvT4Bs9RCltD/Mgm4JHYKLbdjUP6EdzmYExLu/iHKTmbzFHtNJ+LMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413647;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
+	b=se3Zphl50fMUaLAWXSbzh5b118R8mjZwnKf7dMrHrcUlLTQzmbQPndFMepEriuSaMhcM
+	 /ZE+z+fIt2Y2nFncq9wUiuvKmx7PBPzZfT+2e6i22U2b+KJJjaNMKuadoyehIy4wLFajV
+	 HiZWqZpO20l1/k9EY48D/JkeV3xWZMBy5ZsFzzOvdtieTggF0asNIgooS6L+/j46/EK0/
+	 uxUQlixIFZ9LwdAmtkZKKTHwtDiVW42lQ8xqia2hKt/0SfnG6Y56589DDHU56T4I4WHQx
+	 1d+yLNxfNrtXHgcDInXQvgrnanYmxtLm8acRn5gwJHZvAeYBs4DKUVG11FlLKMxIbKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtdFOsd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E78F606A332;
-	Fri,  4 Dec 2026 19:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24736606A334
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 19:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24736606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJtdFOsd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77141F00A18;
-	Fri,  4 Dec 2026 19:45:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413511;
-	bh=e2n+xnhKtHL6czHcluWQTXS/+Kko+dsj/HrBMI1MI/0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lJtdFOsd2Wz9aJKq3wv3jAizZ4C9BrSNOxCQgSWOsaAyxN4R/1t9mq+AFT4ufg9la
-	 q2gTr1PbghlEnTCZSVqT0Q3teT1i8SZ+v+KUhDxOMf5EOpAl4A3LRfjWwFBs4DoVlR
-	 aZMAkdY4rBVllIZlFshD61QbG26Ricmv3XfNoCPBeIOvxA5PBZVaYHXpwJJsLn3Gfj
-	 uAsPFpdjOuUVfMt1Fn19PcDcBCARvHRPBHWMrecX+oMNDSkTl7DDnDulbdJXuZE1dE
-	 MJq+e6IRjSRmuoo8WQ1MwftYPh/nzQ3ZuN8pieLFzKePMlifF2GQq2CQOkR3/Hal6b
-	 naNNmuec/3dXA==
-Message-ID: <sashiko-outbox-250562@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: mfd: airoha: add #pwm-cells to
- AN7589 gpio-sysctl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "John Crispin" <john@phrozen.org>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204193857.3801624-2-john@phrozen.org>
-References: <20261204193857.3801624-1-john@phrozen.org>
- <20261204193857.3801624-2-john@phrozen.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 19:45:10 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796413648; x=1827949648;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
+  b=nxvc7uKGGjDTe5FNsj0ZNVnb+g0aQFOidy7JLwlELK2QFMp+bqfbagzm
+   XsG/a3bOdVXd7Y1tXBFaYigt/a1wL+AgahFUdY7VMU2yZirkTUn3STiAi
+   KOY7ZhE4zsSgsw4tr1xJsz+oUjy4bFBUTu7N9qoG1nbWp19+pypfSOp65
+   7QB25XDUuOxX8CN3w8S0TW0w7HDozi1grt/+hUXLcdRR40gzDcngSJT/6
+   yAQTKk/jQozTzR5Zuw5yF1wP8s1KG4KRbIqEve1A6LbItylclRcJfFbUW
+   HImRj3fx0FJO3S4NbQQ8nj1410sM6lVFD1VW2x1TXP3K3lnlzfHQPIDOk
+   g==;
+X-CSE-ConnectionGUID: HYchCoq7SJaIjVXZFNiI0Q==
+X-CSE-MsgGUID: tmpJ8IF2QG2dpaQ+NmzFMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5411999"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5411999"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:21 -0800
+X-CSE-ConnectionGUID: QYswNzctQougC5NKled7Iw==
+X-CSE-MsgGUID: oKW2u2rKQvyHswl9qTW3xw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14722378"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:17 -0800
+Date: Fri, 4 Dec 2026 21:47:14 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axMYwoqm-MtmhL6_@ashevche-desk.local>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,50 +83,45 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: mfd: airoha: #pwm-cells placed after pinctrl child
-  node
---
+On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
+> 
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
+> 
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> 
+> Move device_remove_software_node() after platform_device_unregister()
+> (device_for_each_child_reverse() holds a reference on dev throughout
+> mfd_remove_devices_fn()). Because acpi_unbind_one() calls
+> set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
+> when fn == dev->parent->fwnode, also clear the parent's secondary
+> fwnode when the child shared its parent's fwnode so rebinding does
+> not fail with -EBUSY.
 
-commit f1b243d911de5965e31542d858a6b32f5d703bda
-Author: John Crispin <john@phrozen.org>
+I believe it's a local hack against bigger issue which is discussed here
+https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
 
-dt-bindings: mfd: airoha: add #pwm-cells to AN7589 gpio-sysctl
+I Cc'ed people from that thread. Meanwhile, can you test the proposed series
+and confirm if it fixes your issue or not?
 
-This commit adds the #pwm-cells property to the Airoha AN7589 GPIO system
-controller binding and updates its description and example to reflect that
-it acts as the PWM provider.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-> diff --git a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sys=
-ctl.yaml b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.=
-yaml
-> index 0785b61bdda3e..476f7241bb1b7 100644
-> --- a/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
 
-[ ... ]
-
-> @@ -29,6 +29,9 @@ properties:
->      description:
->        Child node definition for AN7589 Pin controller
->
-> +  "#pwm-cells":
-> +    const: 3
-> +
->  required:
->    - compatible
->    - reg
-
-[Severity: Low]
-Should "#pwm-cells" be placed before the pinctrl child node definition in
-properties, immediately after reg?
-
-Documentation/devicetree/bindings/writing-schema.rst and
-dts-coding-style.rst place standard properties before child nodes, which
-also matches the order used in the example below.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204193857.3801=
-624-1-john@phrozen.org?part=3D1
