@@ -1,72 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385783;
-	b=o3lTC6K9AroRKojI3LFGpR69zOmdHljv3GkyKg5nNswFVEwCQBhNo449BpNuCeayJs2H
-	 IfwD2j+EMtz5vOWqcmkJS7YpSgiKHwboFbcMgF29WiZzIgeNYutt4IaKCnOKHu36CCbSS
-	 xB1QpLtjODvYSznBuBnWkvDEF9Qwluh/Zq4jQHnuW1FJN0D001s4duUn6LNiS6JWT05Q7
-	 7OXryfkhNIqJip5Y+WPDfWtrPrtO7w7slUEA8wRkuM0/bsqQyVtcAdbYYlmxS1Ix++vmM
-	 QQT90d2pH6JJ05VG9mP2e1sIL3rcRoayPumfSS9eXMzxBZNEm395mPoao9ULLneXzFw==
+	t=1796390307;
+	b=hYlIjnrN+cTuOmi606A60H6v/q+ExiXbTar6eZdzZ2+gBJopK7YoaroY+I04UzYnfl2F
+	 QSe+7sQsmg2Q3dF6CjBhjIuWgvBa0r00EzyjKY/q7dzWd8caNuHlwvOFJopIzJfU7Aeep
+	 arDB/b+m0Ce90uXfDIgeYkHofCbRPrtE92YTH9qnILuiMNwxORG7JS3HMwWcNUA0Bmy6q
+	 +cmbepgHsblKWnD9AhwxILoTDX5AvJ29xUa2KQONT09wsS0vZE9CDRL71/lUQU7rSOy9l
+	 XrQS86cWSer/WvBp1PK263GOoHi0DKX63zLi4pkdZ2Mc7wmQaWJQ7T0kvtAgd1daBKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385783;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=+7bgzgGaSm89QRYmEgBRoytz2wQBe/2ALE8AZSv7iBU=;
-	b=FdJClRLou2KrFV2Dt129rJ4MeCosNEyGQl5rdBRJv1RWVbtGzXkX8TX/8/zL9XDm/oPR
-	 zUb3aegxcBe8cTBKW/rJhXjSjo9D+yWvMQaV1icdUxLWuhUv68j2mNgdo07MVgyHGGfNM
-	 DjDNA+y6M6ar5M6tt/2V6z1vHXZCczO8i7y9ZyUf4oMCr8mQpV2YBmNm/lgRiUGmQ5dBP
-	 48iF29j+S2pCnNrw7YChB+bOPbupKO0SkWbbBW2K2hCM8qkhFqEUk8Hzpi4yEHJSzwMJY
-	 DMUPGcHW6eBjnsDqsnXZ1dU7nmf5TpB57oNF4pi+sST57qYx4Fxod7zj+UBm6Bt5xww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=EHbUnthkVqB7XB0LZQr8aNGmODbedZSTlQAvh6PqSlT19keVReRRHn0wceDT8CEazs/Q
+	 x3xmoBKbijTiVxAx7NLpKxD5YsMjngLm1OgujU2Sm/JInuJeZ2N+mToz+Uh6DnDryQZZt
+	 qA4SaCpw1fvhWNxox7kQt7oga1XkaMTRDT1DiW52fdMfHZSSfVyXvZNHsf8ooS04ds/1G
+	 rJbGwE+toN/Thv15BMFrQ/4K4tQRG0zgPCeopbbZSgn174r0SkUU1gzDXz0MQhfY/aeBD
+	 1IX0l/TNJoEdqIdsD9qdWrXYd9wzTzNpIY//eSUNB7WkcpnRmT0W5Dj+ya5/QgJwShg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xqQtP+e2;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cI+1RaTl;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0BD606A330
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 12:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0BD606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F90606A338
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F90606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=xqQtP+e2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796385783; x=1827921783;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=CqTKVLfH7xb+vWNNIhe4FEbCol8l3HxNfyquKjpMpuw=;
-  b=xqQtP+e2UOCnFgVdFbysdS/z1CgDUWmKTxj0yx+Mwp1SGWT9D9S1Mx43
-   SB8mHtQaeLRJahLqL3ojAROxVh05eniMnFE888zT4rKGOM5BGVdmbkty9
-   G0ArCV0wZIipZ0fm4gjg9ezMeL0LVdY85f2TL8eXbsXrNJkPS57sH3yNX
-   6BgeI+rT85xqLttsxm3pzP/zPrqrT1QdeYpyVOxj+SdiLqidnblyV40mG
-   OXj6MyNvT1BmVY2iXLhFk12XNz+wTAMKRbi12wqqjAm2N/vCG2xgoacPm
-   ryGP0LyKPvx0MQbJBD7iXJIUn866unhuarhEEqnyevLrhCO8pBTjaJDvy
-   A==;
-X-CSE-ConnectionGUID: oUjOLyK4QDOp69/aiBVP4A==
-X-CSE-MsgGUID: +V1B1M2GQoiJ8E79tlunMA==
-X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
-   d="scan'208";a="67465249"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:03:02 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 4 Dec 2026 05:03:01 -0700
-Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Fri, 4 Dec 2026 05:02:59 -0700
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Date: Fri, 4 Dec 2026 13:02:40 +0100
-Subject: [PATCH v2 5/5] mfd: ocelot: Read LAN9645x registers in a single
- SPI transfer
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cI+1RaTl
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so1491871eec.1
+        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=cI+1RaTlUo7/MTDiIPk7KCYbENkBe4mIFxxb429HEz4ATif5HPnoWRWsO8B/jmapUp
+         KADdDkXUFr+3khbwFTexCtvTKWi9PASympwrD1NBVozV3t4OjoIUDkH5JweHTTqkUDns
+         6BwY+ow8SRV1spkod6XV8EKr5AV804VNgVRisoZ6F3+LN44QqlpQVCssxFJMQnoqiVNe
+         RgfM32bMb+lb7FalluHuorBix1A86STzfE3w90i5AppX7G8+cSdiKpqHeS1X2RUGMRyc
+         fgLScMU112FqiOTQsZrN6h8yeWFHEUaSsGCWhGsLLBU4kj5lBl+hrzYKsfL/W9p0LzCY
+         mA2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=ypGkkcrG+6Ny2ZgSS8Jl+fWmAjGJJSLbMsT2WHviI3yWQwW1gnIzMhaEl0zCPNqa+j
+         X2iHcrTx6hILiwT6l4qdR1WmAAjiv5Awu6ZnhCpBlOIOp6sYKCM6yawVn+LCxNQAAsaH
+         itHo9DWmkBQs5TE6Y107p07lsaNxhcflWFrkhbk8GbrNoqZ2wzjHDEIkhjOmCUv4+Fmo
+         unE2m0sv//ZQzSWC8m3yvQyyl3CyyEWOT7nH6pqwNNsXWbJPPgqpeI4ffuyqRUu28Qq3
+         Idl3zvndWIV1BWWhk22ahfe6ezyvoRHOMDEJPkpeweAyfeeBvPtjQs8ml41o4Us6Gq6z
+         UjQw==
+X-Forwarded-Encrypted: i=1; AL+hErFdGebsZxwGTkyypJd63MOmSzfKSK5hjd1TxGdRCKXMYlTYB3FQRqe08aOz4UwrT2ecly4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFxSb19Wdwr8kBhcZ1kzJw0EJfWuW6s9AFtgvn5YG87VMG5olub
+	hZSKvoN2/URa2Uvjcu4r8lhQaxt3OXW2/hLzQWpcXZClZaX8KlLinqk=
+X-Gm-Gg: AZFdTZdHTwGG5DjT+peVJxtaWCjunSzl7jMN+IP8/kij7e01eeShQuctIjt5O/xAPXC
+	6alFG4DXV0G/8W61FmAxVw09etauo92RxtUWqaBoBGfzGmBOiTqH3i1FDgaxYxRQccN+xLn7hNl
+	Vhg9i2f862KSOC5BJFygZekm6FHWt3xVPzoTBNKxkGVdndJYRRcf77pE9cgsyjG15GrCKfCekWB
+	Iul2Tg0advCP/2vb497ulKiyCxLvBSHJTuU5GXa3C6rkGtLrG5kmRx5dTGl3vozSf8Xpq0wtAg4
+	DzEPVYlpLin32CNalHcAybuUKD/YE0T2QEvRGsHxFRpmkJgIaj9Fr/XOTLVDOHPNNJLE8QQH3Kt
+	2n6roBjaW2O03sklcI3QK2u//+ctWFfboHZP1dkkJ1lK19tsW/y3kYMk5cgZPg5vFw257E0E601
+	MHP2EOuoYBSZxb/y8E2+2cXFE7tGGZXTYBU+FNVFIa364tRyEeY4/8nwlNyocSBQelLRdtV1E4j
+	+KaJ+4bUeDjdHseoPJQYqBR5g6AqieNRNRnZXHfaTzLcYpuELSw7uZpMPaPTHcPfFOAquBokzyx
+	E90Llg8XZ2tSXgJ89v5PaA2e0bBX0HpbSW5LGc90MqlERweQVq/4FRtqv7hKMQ==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -76,228 +145,117 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204-mfd-ocelot-add-lan9645x-support-v2-5-d0b811aebfbf@microchip.com>
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
-In-Reply-To: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
-To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
-	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
- Cochran" <richardcochran@gmail.com>
-CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: b4 0.15-dev
 
-A register read is three SPI transfers: the address, the padding bytes
-and the value. The SPI controller handles each transfer separately, with
-its own setup and interrupt.
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-Read the address, the padding bytes and the value of a LAN9645x register
-in one full duplex transfer instead, which removes the handling of two
-transfers from every read. The three transfer read works on the
-LAN9645x as well, this only reduces the cost of a read. The transmit
-and receive buffers are allocated per regmap, so the regmap lock
-serializes their use. The transmit buffer stays zero after the
-address, so a read only copies the address into it.
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
 
-With the interrupt driven Atmel SPI controller of a LAN966x host at
-25 MHz and a GPIO chip select, a register read takes 35.8 us instead of
-62.2 us, with a standard deviation below 0.1 us over seven runs of
-13800 reads.
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
 
-Half duplex controllers and devices in 3-wire mode cannot transmit and
-receive in one transfer, so fall back to the three transfer read for
-them.
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
 
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
----
-Changes in v2:
-- Use separate transmit and receive buffers, so a read no longer clears
-  the padding bytes (Lee)
-- Copy the address and the value with memcpy() (Lee)
-- Comment the three transfer read and the dummy buffer allocation (Lee)
-- Decide on the single transfer read once in the probe instead of
-  looking up the match data per regmap
----
- drivers/mfd/ocelot-spi.c | 87 ++++++++++++++++++++++++++++++++++++++++++++++--
- drivers/mfd/ocelot.h     |  7 +++-
- 2 files changed, 91 insertions(+), 3 deletions(-)
+The series is organised as follows:
 
-diff --git a/drivers/mfd/ocelot-spi.c b/drivers/mfd/ocelot-spi.c
-index eb040be91204..dd586f477339 100644
---- a/drivers/mfd/ocelot-spi.c
-+++ b/drivers/mfd/ocelot-spi.c
-@@ -13,6 +13,7 @@
-  * Author: Colin Foster <colin.foster@in-advantage.com>
-  */
- 
-+#include <linux/cache.h>
- #include <linux/device.h>
- #include <linux/err.h>
- #include <linux/errno.h>
-@@ -45,7 +46,12 @@
- #define LAN9645X_RESET_PADDING_BYTES	15
- #define LAN9645X_REG_ACCESS_TIME_US	2
- 
-+#define OCELOT_SPI_ADDR_SIZE		3
- #define OCELOT_SPI_MAX_PADDING_BYTES	15
-+#define OCELOT_SPI_VAL_SIZE		4
-+#define OCELOT_SPI_XFER_BUF_SIZE	(OCELOT_SPI_ADDR_SIZE + \
-+					 OCELOT_SPI_MAX_PADDING_BYTES + \
-+					 OCELOT_SPI_VAL_SIZE)
- 
- static const struct resource vsc7512_dev_cpuorg_resource =
- 	DEFINE_RES_REG_NAMED(VSC7512_DEVCPU_ORG_RES_START,
-@@ -61,6 +67,12 @@ static const struct resource lan9645x_gcb_resource =
- 	DEFINE_RES_REG_NAMED(LAN9645X_GCB_RES_START, LAN9645X_GCB_RES_SIZE,
- 			     "devcpu_gcb");
- 
-+struct ocelot_spi_regmap_ctx {
-+	struct device *dev;
-+	u8 tx[OCELOT_SPI_XFER_BUF_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+	u8 rx[OCELOT_SPI_XFER_BUF_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+};
-+
- static int vsc7512_spi_padding_bytes(u32 max_speed_hz)
- {
- 	if (max_speed_hz <= 500000)
-@@ -217,8 +229,60 @@ static const struct regmap_bus ocelot_spi_regmap_bus = {
- 	.read = ocelot_spi_regmap_bus_read,
- };
- 
-+static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
-+				       size_t reg_size, void *val,
-+				       size_t val_size)
-+{
-+	struct ocelot_spi_regmap_ctx *ctx = context;
-+	struct ocelot_ddata *ddata = dev_get_drvdata(ctx->dev);
-+	struct spi_transfer xfer = {};
-+	size_t off;
-+	int err;
-+
-+	if (reg_size != OCELOT_SPI_ADDR_SIZE || val_size != OCELOT_SPI_VAL_SIZE ||
-+	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
-+		return -EINVAL;
-+
-+	off = OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
-+
-+	memcpy(ctx->tx, reg, OCELOT_SPI_ADDR_SIZE);
-+
-+	xfer.tx_buf = ctx->tx;
-+	xfer.rx_buf = ctx->rx;
-+	xfer.len = off + OCELOT_SPI_VAL_SIZE;
-+
-+	err = spi_sync_transfer(to_spi_device(ctx->dev), &xfer, 1);
-+	if (err)
-+		return err;
-+
-+	memcpy(val, &ctx->rx[off], OCELOT_SPI_VAL_SIZE);
-+
-+	return 0;
-+}
-+
-+static int ocelot_spi_regmap_xfer_write(void *context, const void *data,
-+					size_t count)
-+{
-+	struct ocelot_spi_regmap_ctx *ctx = context;
-+
-+	return spi_write(to_spi_device(ctx->dev), data, count);
-+}
-+
-+static const struct regmap_bus ocelot_spi_regmap_xfer_bus = {
-+	.write = ocelot_spi_regmap_xfer_write,
-+	.read = ocelot_spi_regmap_xfer_read,
-+};
-+
-+static bool ocelot_spi_full_duplex(struct spi_device *spi)
-+{
-+	return !(spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) &&
-+	       !(spi->mode & SPI_3WIRE);
-+}
-+
- struct regmap *ocelot_spi_init_regmap(struct device *dev, const struct resource *res)
- {
-+	struct ocelot_ddata *ddata = dev_get_drvdata(dev);
-+	struct ocelot_spi_regmap_ctx *ctx;
- 	struct regmap_config regmap_config;
- 
- 	memcpy(&regmap_config, &ocelot_spi_regmap_config, sizeof(regmap_config));
-@@ -227,7 +291,20 @@ struct regmap *ocelot_spi_init_regmap(struct device *dev, const struct resource
- 	regmap_config.max_register = resource_size(res) - 1;
- 	regmap_config.reg_base = res->start;
- 
--	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
-+	/*
-+	 * Without single transfer reads, the address, the padding bytes and
-+	 * the value of a read are sent as three transfers.
-+	 */
-+	if (!ddata->single_xfer_read)
-+		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
-+
-+	ctx = devm_kzalloc_obj(dev, *ctx);
-+	if (!ctx)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ctx->dev = dev;
-+
-+	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap_config);
- }
- EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
- 
-@@ -260,6 +337,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
- 		gcb_res = &lan9645x_gcb_resource;
- 		ddata->if_ctrl = LAN9645X_IF_CTRL;
- 		ddata->if_cfgstat = LAN9645X_IF_CFGSTAT;
-+		ddata->single_xfer_read = ocelot_spi_full_duplex(spi);
- 		reset_padding = LAN9645X_RESET_PADDING_BYTES;
- 		padding = lan9645x_spi_padding_bytes(spi->max_speed_hz);
- 		break;
-@@ -274,8 +352,13 @@ static int ocelot_spi_probe(struct spi_device *spi)
- 				     "SPI clock of %u Hz needs more than %d padding bytes\n",
- 				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
- 
-+	/*
-+	 * A single transfer read sends the padding bytes from the transfer
-+	 * buffer of its regmap, so the dummy buffer is only needed for reads
-+	 * in three transfers.
-+	 */
- 	dummy_len = max(padding, reset_padding);
--	if (dummy_len) {
-+	if (!ddata->single_xfer_read && dummy_len) {
- 		ddata->dummy_buf = devm_kzalloc(dev, dummy_len, GFP_KERNEL);
- 		if (!ddata->dummy_buf)
- 			return -ENOMEM;
-diff --git a/drivers/mfd/ocelot.h b/drivers/mfd/ocelot.h
-index 802a7db1722e..99909a109e1d 100644
---- a/drivers/mfd/ocelot.h
-+++ b/drivers/mfd/ocelot.h
-@@ -35,9 +35,13 @@ enum ocelot_chip {
-  *			read data gets returned. This is calculated during
-  *			initialization based on bus speed, or set to the
-  *			reset default of the chip around a chip reset.
-+ * @single_xfer_read:	Read a register in one full duplex SPI transfer instead
-+ *			of separate transfers for the address, the padding
-+ *			bytes and the value.
-  * @dummy_buf:		Zero-filled buffer of at least spi_padding_bytes size.
-  *			The dummy bytes that will be sent out between the
-- *			address and data of a SPI read operation.
-+ *			address and data of a SPI read operation. Not
-+ *			allocated when reads are done in a single transfer.
-  */
- struct ocelot_ddata {
- 	enum ocelot_chip chip;
-@@ -47,6 +51,7 @@ struct ocelot_ddata {
- 	unsigned int if_cfgstat;
- 	u32 if_cfgstat_si;
- 	int spi_padding_bytes;
-+	bool single_xfer_read;
- 	void *dummy_buf;
- };
- 
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
+
+
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
+
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
+
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
 
 -- 
-2.52.0
+2.55.0
 
