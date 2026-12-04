@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408371;
-	b=w7kie4P2ETk/cFKaglAE4i46QZPANUJJZkHH5UNA2Zo3Gy2nFCVM4qv7ZtoQO6481z9Q
-	 XTl2F5vHFA/ryndOP/d3e0kABpKHfxXQ1ASX8ml8I7EjI6MIwz+JosvqJKxG0ZgvB26xX
-	 zBGme4ISi4tj+j0avo6IMkKzaoeNDr7HVFAPeA7x/8bMtbI9IvAHWxPK/wioPO0aCl+xU
-	 cJYFO6lYifC88M/0h5hBXZdnWBPRNjy7qFF0Bi0iUPRAgaUtebbUZBKe+zHPWVMGgCeCa
-	 CFVbvI9FwFk2C5EPaja0wVTv/2HK8yDy6NWb/DfXwTrPPZJmjgi46gXwU0nwrIOQ6cQ==
+	t=1796409281;
+	b=w/jydTaTsGlr9Rz/lvW+A8y35hAOsWygLQeFRHVpvZ+gS7GT3a52laTr2vAMWwazhm8c
+	 uP0rrNqbdFQLnMkciDKS8jV2QVN+V7PTtt14x8Zq/AjObrUiNlXTiSSlkEo37DppkdS+S
+	 ETKSryYKBr2eqU6h0rBXc8gjH7m6tl+UMCuCa9RiKVPtyFASj8hMPtky3Cm72ul2NLvLI
+	 DbIT32pCfmunXmfIutNiXjWzYBLwtjYm9ImbeKGGlEO31eN8h0pzmmNqydlExNjaS5oK0
+	 bHAeNprTUHIT5Gg/Rq0PcKwUbtlHEj0u6fwtHEzr0EoODtXAqb42AMfBV8wv8DpzSUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408371;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9xDoTXhknvIvB55v3T5wLSXnpI8n7/TmCJpaladJPtY=;
-	b=NBpUC53Ni9uzabIVizG9IUqFH9ocWrLgH8zxGfO75JDIhRMRDOqn4WljPeUFYEwzhQCT
-	 nYY+6AJFdRy0uWmneuLfthtHGEad70eGIymsXrqbkGY5UccvsbpYDhh2OSEf3O8Kf3+hG
-	 UNfe06od7QQmkL5l60PGjnPakmPjiwXJDnJuAc/7iq5RXli4RoXk864F6zK0WTJh7zkCK
-	 +jWqZpaKQQcaeCdrNEFWwffJJkJIOkSNFCe//OZihSp9hnWQ2L449jOM6zU4nB3OtPK0B
-	 5qL80XZmOBkx5Mzfz+nDmyqO6Zn0h7Lq1KTAoPB7sE3cv0RHNe+XK6Kaszddt+aK2cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409281;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
+	b=LNb6aeS91nEgu2ONwZF6smf9AoLmnrAGUU8k7suWfn8fe+O6FdYXLFjx37kkjkoup8AE
+	 NBllyoilrbiCaBQj1DBJvZz6VGTRKc2682nQgR7Hpf0lAxwMK97jCYuhVnk1w3xiJ2N/O
+	 mH9bVMS1E7DylJs0CH8V9+To2S+wh7lGyUwHz7xOhZG+dxMtNjljmaSDT2cQqyGddX+jk
+	 UkVRpixYZfLnDonb/6i8D9nITYnsglcn7HnkyeXij4kqCUK9Ek5Z7dLsFSIxOa+in0SSy
+	 BfvPZHRWbwZRq1A0wCRlwKsFAqQrg1HW6w+Of+r/CZhhog/RH/gzpOhBPYpCW91pdkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="khS/FodO";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ;
+	arc=none smtp.remote-ip=95.215.58.115
+Received: from mta1.migadu.com (out-115.mta1.migadu.com [95.215.58.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9728A606A335
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20B1606A336
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E20B1606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khS/FodO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FA881F00A06;
-	Fri,  4 Dec 2026 18:19:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408371;
-	bh=9xDoTXhknvIvB55v3T5wLSXnpI8n7/TmCJpaladJPtY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=khS/FodOi5H1IPkSTBbXvHyzxBhnJFdtPzQpNxi3G9A7CeJesy75FYmbafWP0fcq3
-	 to9UPtjrXOuj6M+Nu3Cbn+LhkBDJc5Euk5dBj/o1LHGMs6D2QMl9+xgXrFlVZgutJi
-	 el/vIHNhmaQX2ewCQhYEzU01gUDvPUQMmQTrgxIf6lJSah72gJ+/hFy3Z4pkM0D8nT
-	 ISrhphLnoWTB09xew/ced9pX5KblWwFbJoU4IENBA8FVTpoJxVtczmduw+suf78gw2
-	 vCMJkTuiI74LCsN2u3TpeM0Kg8WiNRjPRVPNztvTwOvjMWXOV0mZ+IUqg2FFsblKhH
-	 9JzW/5cJ/vUmQ==
-Message-ID: <sashiko-outbox-250404@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 00/13] arm64: add Synaptics SL2610 SoCs and RDK
- boards
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jisheng Zhang" <jszhang@kernel.org>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261204140732.31223-1-jszhang@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:19:30 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ
+X-Envelope-To: mfd@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409279; v=1; x=1797014079;
+ b=pPfTF2GQMZe4Iz2BW+xoCK8k9XFYSUkryT7llbOXjcqk5nXytF15kqs1k9jW2JuYZBK/j5WM
+ qaLPQH5A9nwTvheOY81QfCJNCZiIbHPD5JMSS3u7meiwGpZRdW9bC8JNRJzEEghC6fgrALngXn+
+ /dyF6F1OpHZvx0imJRSgla6Q=
+X-Envelope-To: mfd@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
+	Fri, 04 Dec 2026 18:34:38 +0000
+X-Mizu-Trace-ID: c73395f64fd49c80
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
+Date: Sat, 5 Dec 2026 00:04:21 +0530
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,34 +57,96 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+ <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Sashiko has finished reviewing this 13-patch series:
 
-- Patches 1, 2, and 11: no issues found.
-- Patch 3 ("pinctrl: berlin: enable module build support"): 3 potential
-  issues (1 Medium, 2 Low)
-- Patch 4 ("pinctrl: berlin: add optional pinconf support"): 6 potential
-  issues (3 Medium, 3 Low)
-- Patch 5 ("dt-bindings: soc: synaptics: add SL2610 system contr..."): 5
-  potential issues (3 Medium, 2 Low)
-- Patch 6 ("mfd: synaptics: add SL2610 system controller support"): 5
-  potential issues (1 Medium, 4 Low)
-- Patch 7 ("reset: add Synaptics SL2610 reset controller support"): 2
-  potential issues (2 Medium)
-- Patch 8 ("pinctrl: berlin: add Synaptics SL2610 pin controller..."): 5
-  potential issues (1 High, 2 Medium, 2 Low)
-- Patch 9 ("clk: berlin: add Synaptics clock controller helpers"): 8
-  potential issues (1 High, 6 Medium, 1 Low)
-- Patch 10 ("clk: berlin: add Synaptics SL2610 clocks and PLLs"): 8
-  potential issues (4 Medium, 4 Low)
-- Patch 12 ("arm64: dts: synaptics: add SL2610 family SoCs"): 7
-  potential issues (2 Medium, 5 Low)
-- Patch 13 ("arm64: dts: synaptics: add SL2610 family RDK boards"): 3
-  potential issues (1 Medium, 2 Low)
 
-Detailed reviews have been sent as separate replies to patches 3-10, 12,
-and 13.
+On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
+>> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> 
+> ...
+> 
+>>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+>>>> +	{"APP0001", 0},
+>>>> +	{}
+>>>> +};
+>>>
+>>> Where have you been last half a year?
+>>
+>> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
+> 
+> Oh, sorry for that. Do you have any internal mailing list to discuss patches
+> before sending, or is it just this mailing list for the fully open discussion?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204140732.3122=
-3-1-jszhang@kernel.org
+There has been an internal discussion. Infact an RFC was also sent for this series.
+> 
+>> Can the maintainers be friendly and point out code errors rather than the
+>> RTFM thing for LKML as well? Or atleast point out some examples rather than
+>> just ranting.
+> 
+> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
+> As well as common style. I highly recommend to check with Git history
+> for each of the subsystem and check the last contributions. AI actually
+> may be helpful with collecting and summarising such an info.
+> 
+> The above should be
+> 
+> static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> 	{ .id = "APP0001" },
+> 	{ }
+> };
+
+Thank you very much for this. I appreciate it.
+> 
+> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
+> especially when people do not read anything.
+
+I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
