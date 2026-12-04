@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796348311;
-	b=SNnOtnt2RC661D7bQTcjvsYsFcy4ZCcknrNXK0Pyxdc+lTxIqr89kigy+JSK/ChUOSMc
-	 BdWhcybHfo1kFitSKle7G31o0fXgbkmE61gzReVdUlMuJ29E0Es0XvUyD4fRbNzdwl5L2
-	 WP1EzTWm8TATgW8xRXdAqBgaX/FFK+8u/0LqMBy1Io0yJx94U0MpfNPu3p3wRqEkBKYa6
-	 a120m05vp4AQbGATWFmLjf8S0ObcMkAoxkwTwwAMGidM79iSgNctUoe4XZn6laOZiUO+M
-	 ZC/GHpA3SEM87ds87PdXtmWSx8+NmRDUFZDUqTjvaH5GguRuknalZLq9P4eHd5WkUvQ==
+	t=1796351355;
+	b=jGqeTjlGzn+ZwoFyRPsxX2jm7Bev8URM9LaRYqDBi2JqxBGWWl4kQB1mlrMZZCFyls8J
+	 I899iiKhJr8KhjEYFLS+ttcZ46bZCYtIBUKMGKopPSRhB7RJwPazRHzTM/RmtWhe7HzGd
+	 aNzfCfyObokPrCtPT9FphiDRAm3iopriWmueDX84LQp9sGdJc8JCy5/FM5CLfSCi05a1T
+	 9mnt7XpLVALcirv5QgbJzc0vaeb0NGfBWIm2ZXIVNd6adW8Nl7S8VmseiL/9ceRN7nHjo
+	 YaxKhXawU26vt7GIlWdHFmmoCYxUG3gEsckTHqpUh97354IdVPivRwTTUq0hzPUFGSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796348311;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mjIDGlUmYQMeMMu+5yYxG8W5plSdMtGv6rW9qKU3hy0=;
-	b=r1LqzmIoexM7Nlzdt5BXjAJpAtiL9RrMrsLik7tfyhXPpXrxwonjsG404PXpqkJkCakU
-	 hSE00IaN+SDN1czFTmdkQg5f54zBpxCJSSyicYn9WGJ7okrvmvyxDCKm3CEcJHWNBJ2vL
-	 B0BvksnY89yePrFSTo4Xknz1FpmaoxIcsNhw6T8BWBi2KhrBQBwmW1yrOCNLpVya5kKsj
-	 fugzGQJjoJA8UnWucmr530OdRbJ7l2whmjbUYDmMwEssZKiBpzhEStU3Zs24g+FgKZb86
-	 Jv/kpIB2VBVt7+svl3Hfcq97f3ay5jnbgONE2U/pq05OcQ3lyb5Vfklg4p/rPZTYSwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351355;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=mXRWwL06jXSMvZV8mnyhA6fw5IayG6B5ge2VM0Jryy4=;
+	b=eFw2ZHG9nO1YIadJ7Tp1SHNVrd+RNVSo6c2B43fHLNdhutOMw5YyOl2t6D2l5kyUU9tQ
+	 FJvATChNb16QPDta5AjV/U+R701oWE90/bPfImTMgvvy4r7f/makVhlIlMJp9+23asWHS
+	 wBVpNJQZ4QXdUxZPZ0NDqK5hdlLofS9d5KR68DuQ1lw0V/+ZIyeKofe4GzKXhFA/ch5zo
+	 V/nRFKPElw2sERzdp+J8DOMGr0CzH7XXrul8vTnpy46rJTImY0s0sKky2AaBa2QGXtu79
+	 +CVJxHLrpBssX8irPfaxzlZZ1LIV7T9SfBBIqrKuUMLGLli1HDX+byXbqTFqu4seUIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiE6e+7W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mJCx/rHz";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E51606A322
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 01:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D35606A322
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 02:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D35606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiE6e+7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DBF1F000C2;
-	Fri,  4 Dec 2026 01:38:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796348311;
-	bh=mjIDGlUmYQMeMMu+5yYxG8W5plSdMtGv6rW9qKU3hy0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QiE6e+7WyyTvFUU1TPC3kqGAWBbKWph7L7TJntjN7lj1MXSbpWGaKa3OfofbJgejR
-	 WXeseoqerbIA3Z5JW9el6Ym7MH/+fF+iSuUVrbX/jo2ZoiI5jiVginz1e67Wh61ef8
-	 PSzntyXPXWIKZPTZfYplrVYbDAAQUgof2pprP05eyAmFv5A40x2Zm6FBwuDVo0KNgX
-	 bc/v/tM5nDMUj2TDCjK8r/rb/BZXI0cA/5CpWqgPbSy9pwiFisEPdzqJUFRs0ucZ8+
-	 y3wUZh/BChtmU6KZN1XVeq7yhAQRjkBYMRcmLvBd12fd831caAL8R0566z500S0yf3
-	 C1YCvCd7NKrwg==
-Message-ID: <sashiko-outbox-248905@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: madera: Assert reset when requesting the reset
- GPIO
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabricio Akio" <fabricioakio@gmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
-References: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 01:38:30 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mJCx/rHz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mX
+	RWwL06jXSMvZV8mnyhA6fw5IayG6B5ge2VM0Jryy4=; b=mJCx/rHzfMeZFdPwvK
+	Z8WnsqsgnyJSzH9uQDlKsqgPzNI1heaQf9yXwaqZ3dMkpiB4P2V1rea4ziksy/jL
+	72nSlhxmhCbd6wwD3CUCVYukGL5xxUndvdsfoCfuNF3mJVgTPKbMXJlMuG06Yv7S
+	7AuJveCIBC0ejQDuAee5MYgak=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgCn6hlmJRJrVIDZJA--.56786S2;
+	Fri, 04 Dec 2026 10:28:55 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Alan Stern <stern@rowland.harvard.edu>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Lee Jones <lee@kernel.org>,
+	mfd@lists.linux.dev
+Subject: [PATCH] usb: ohci: use IS_REACHABLE(CONFIG_MFD_SM501) for SM501 glue
+Date: Fri,  4 Dec 2026 10:28:53 +0800
+Message-ID: <179635133288.74470.3309482874196875020@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,24 +61,48 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgCn6hlmJRJrVIDZJA--.56786S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyxurWrKr48GF1fJryDAwb_yoW8GF1xpF
+	4fZa15Aw1kGrZ2qa4DCanxJa4Fkay7Xryaga47G3yUZFWjva1DtF98tFWrJF9xXr4xGw1S
+	qFWqq3s8uFZYvaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gfBimsSJWezPwAA3V
 
-> From: Fabricio Akio <fabricioakio@gmail.com>
->=20
-> The reset GPIO is set by raw value, low asserting reset, and the probe
-> releases it after turning on the chip's core supplies. It is requested
-> as GPIOD_OUT_LOW, a logical value, though, which drives it high when the
-> device tree flags it GPIO_ACTIVE_LOW, so the chip is powered up with its
-> reset released.
->=20
-> Request the GPIO as is, then make it an output driving the line low
-> whatever its polarity.
->=20
-> Fixes: 16b27467f46c ("mfd: madera: Add common support for Cirrus Logic Ma=
-dera codecs")
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+The SM501 MFD can create an OHCI platform device even when the MFD and
+OHCI drivers are modules. In that case the OHCI module currently omits
+the matching SM501 glue.
 
-Sashiko has reviewed this patch and found no issues.
+Check reachability when including the glue; retain the built-in/module
+linkage restriction.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-madera-res=
-et-request-v1-1-fcad9aca3996@gmail.com?part=3D1
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: f54aab6ebcec ("usb: ohci-sm501 driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Built ohci-hcd.o on x86-64 with GCC 11.4 and W=1 (CONFIG_USB_OHCI_HCD=m,
+CONFIG_MFD_SM501=m). No runtime or hardware test was performed.
+
+ drivers/usb/host/ohci-hcd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/host/ohci-hcd.c b/drivers/usb/host/ohci-hcd.c
+index 129468b1efc25e8e9881ee09b9ef52cd371aedd8..acfc83fc45d8248bbf0cbb9ebce5dbcaec61afff 100644
+--- a/drivers/usb/host/ohci-hcd.c
++++ b/drivers/usb/host/ohci-hcd.c
+@@ -1268,7 +1268,7 @@ MODULE_LICENSE ("GPL");
+ #define PS3_SYSTEM_BUS_DRIVER	ps3_ohci_driver
+ #endif
+ 
+-#ifdef CONFIG_MFD_SM501
++#if IS_REACHABLE(CONFIG_MFD_SM501)
+ #include "ohci-sm501.c"
+ #define SM501_OHCI_DRIVER	ohci_hcd_sm501_driver
+ #endif
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+
