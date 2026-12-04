@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409772;
-	b=4FfcLWl5in9T8vUm9mhjFQ1V+wOe6mzPTv/fJab968PBI+6LbyjDO0ffWu6sJVfR8fyi
-	 tvAVmI3iDJUWF4aagIr3ynFEU2nkPRMAF6XiWiiwW5v0xWBm8JQa2bDvk+b6CjEkOy5sT
-	 aUz3AxdT3axbafnHzf0gkjgbxUwD4xuVd9PTNdugh2auR0jVbftP1L1J0ghPJsOYXJ4SO
-	 nsLgcH2Ic467ih/3L9gVG5Fht0/BvoMBLF6cnl8qW5xdrkHVsYOIAx8z8uFSk3YiAbJ23
-	 8Pz2IRe54bFlyiIhoRIOJxgg6scDE1woXiZliUTqajVMu/6kAg+r/aWP8sQBb1nQ0dQ==
+	t=1796409874;
+	b=mvhpOICJ+BtVmZXm2b7iqqbJsKhxpDkn3fWA0Mm+twIK3gLBMNeK6zbZ89t/FVhYZu75
+	 2ObG17vh1DG4Gtmj2BWOp13ty3colCzIlGVpP/4shV4au9p2OyhkjFGyNnR552w65pTy3
+	 /cD56IAe32pvi8HgZhWhT2xbxBMR+L040YcVOWKigifUdtlpKa62BZwJg81MDF8ACAS2P
+	 Cv5DRJClWsm6pPkVOs1lkv7YhyvY+UM2oS/rksNF5gun0zvSh+PgTApblaijeKYkRv8b1
+	 9y1uHDZcy5EN6u64sYllewXDdNsOd/zSX8GQefld5/acq3fcSyGr6NHdhZMxD1KowFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409772;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EhI20KAGnhYi8Jb4mFL5epp1gWWuWh9eKrFAV2r21Y4=;
-	b=QFckQf5XdYuhOEbUOqfA1YsykZObY9s06aQ2rcGmwFfy25u6BpRE7vHxaYa2VbB3/+8E
-	 PeBARAS6qn1XxvTLOG2TLYymhl2k7bCyHy4oW3AMkESyIUigok6jWuGZkfjJHEaMPd7rh
-	 gJvZw/HodMgqNTH9jFpOg8c24hatoZNkCIBvvons6RLwFbgZ27Hrx7zr7Exl3EzybKH+a
-	 CodBmAR5hgs+jhSxaRnUF4AEWucmVTJ+Wb8TqdKvQH4YYmlRwzvCoNhSaAsze+earqDR7
-	 WfMSGxQom1luSyBIcAI9Qqh3LjiZ3589qemoZO/qanKpjr4wW7xyJM9OEKhX/+xVmGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409874;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=a8Cnx65Vp+joBdF7kWcPff9O1RzU+pA5GNk33u4aEp4=;
+	b=oj8LwknTgX7UwKLTasV2X/WGvIoAF81GfwKvuiUFUkdBYhAaLTEH+zB88cLmBcatkh4E
+	 yX7bWQJYhz5K6SnKmTx85iCn+qReBOE5Qj6B1Va2SporFr+A0NUlJtVcRX5FSkeVWL42v
+	 U41EaYED0xmqQkeEeE34gsyLfNqbCa+VIJnO7kcVVtIvCeJ/ideCPMI6vSbKULkJfRcF6
+	 BbHMEkAyBOPHVrX/gOOhw4Tuyu7Z591tVrCTiUoSDZIB8lccTMM4v/xdnMBHUACqQYBfB
+	 9+yBJW17HYCCCfo4Su2cvPDoPNtD1wFfe28oifwBEX9Lvo2pP50DTtb1GtxWo/XPqLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRutX6xA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gGd6qb0X;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF611606A322
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04D8606A680
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D04D8606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRutX6xA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A21A1F00936;
-	Fri,  4 Dec 2026 18:42:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409771;
-	bh=EhI20KAGnhYi8Jb4mFL5epp1gWWuWh9eKrFAV2r21Y4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MRutX6xAwDMOjjkzj7pFErJWXP6JcPXLxJyceSvPp1jgI3ic841fKDFgTdnCS3Ei/
-	 kBe1AkJEMwzXHVygmEi/HMwnwtNDPjil/lowJdDxSQ6dR4jHUlqBGDZnd2c7ydJr6C
-	 hFFuFC/sYgNfb7dqF58tPPu05aJCUsXrndMpXHzLP5/0PFViVlmX79tjf9v2VzdOZ2
-	 Nue+v3xYjmg1BFoLr7Cuq8Ze5yH2kd7OXhP78kuhVFoqnORHn+dgdQqlLVIJiAg8xr
-	 kuFvzVjrVbYcKgnkVT6RP6rByavwBZKroRyN2wRfJa/0ZXdbMfiMa8LBBCkgkCXuob
-	 TtBfQtdrCqPYA==
-Message-ID: <sashiko-outbox-250444@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
- platform device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cesar Cibrian" <cesarcibrian.ai@gmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:42:51 +0000
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gGd6qb0X
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id ZWpPxqjJMV16IZYGnxSVT2; Fri, 04 Dec 2026 18:44:33 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZYGmxDJNk4QrnZYGmxYgIQ; Fri, 04 Dec 2026 18:44:33 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b130a11
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=Tyiqv8tWu3tzZt3Fp5UA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=a8Cnx65Vp+joBdF7kWcPff9O1RzU+pA5GNk33u4aEp4=; b=gGd6qb0XrVSt
+	5jojBjbnqe8SgYV36eRCDYf03z16TrrX+uorYuwkR9m6TyoZM4Yy9Rq3SoLJbLG4Su4vGhSxKcIhq
+	TgwBUAyTC0H+EIOhtk7+03f+wHApdaF9CxaIynrMJ8BKK2cwj0lorRXzaeURRxhMaS1o4JmXTtxiX
+	wt1r8Q2rOl9zmCVkcMyIVK3NJaw1yYsFYz/XB9gmR0Zur2q/gbSIHnk0jRxKK67gDsuXgsLXy2Bz9
+	IgpI2FkTgA9CeaMiwZUIwzOJ2NoQA6szYra12ZK+SAjkloya4QaBn8XgespYwYhcPKedMUWM0dp7e
+	Xlvd4+mllZLUNL7owJezvw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60248)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZYGZ-00000002q5T-2BJr;
+	Sat, 05 Dec 2026 00:14:19 +0530
+Message-ID: <277fc59a-51ab-422e-ac41-b2c430e525d4@roeck-us.net>
+Date: Fri, 4 Dec 2026 10:44:15 -0800
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,87 +74,127 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/14] hwmon/macsmc: add more types
+To: sashiko-reviews@lists.linux.dev,
+ Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+ Neal Gompa <neal@gompa.dev>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org,
+ mfd@lists.linux.dev, linux-rtc@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
+ <sashiko-outbox-249988@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-249988@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZYGZ-00000002q5T-2BJr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60248
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 9
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfPy4rki0ycMiMcuY8vy2sHVD3jmk06HrUp43+r8/AToulhXJzuU55yAnL2dXJxSkPid0E2DW07Al8P/1Il2nEdfNBho55JKp8LkSINPfh6d9mC1AsqlP
+ KIQv28HqHGY6sCK5DNyuEGTQnYF7/dyJX3K0BP04sPy4crGqVF0Z2rtzPXWxaK/CiV9KVgARN35vBsouye9GTZlWMMHF9asF6xo=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mfd: mfd_remove_devices_fn() leaks swnode when dev->fwnode
-  stays shared
-- [Medium] mfd: shared_fwnode uses dev_fwnode() instead of dev->fwnode
-  in OF+ACPI
---
+On 12/4/26 06:37, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [High] hwmon: (macsmc) missing endian conversion in
+>    macsmc_hwmon_read_key()
+> - [Medium] hwmon: (macsmc) unclamped s64 to long truncation in
+>    macsmc_hwmon_read_key()
+> - [Low] hwmon: macsmc: sparse __be16 type mismatches on SMC fixed-point
+>    I/O
+> - [Low] hwmon: macsmc: duplicate fixed-point decoding in
+>    macsmc_hwmon_read_key()
+> - [Low] hwmon: missing range check for fpe2 write in
+>    macsmc_hwmon_write_key()
+> --
+> 
 
-commit f9145cfb6cfeac38c7412a6336ac6e06e19be77d
-Author: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Too much for me to even look at. Please fix.
 
-mfd: core: Remove software node after unregistering platform device
+Guenter
 
-This commit moves device_remove_software_node() after
-platform_device_unregister() in mfd_remove_devices_fn() and clears the
-parent's secondary fwnode when the child shared its parent's fwnode.
-
-> diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-> index 16ad4fd263579..aa479c2ea1ed9 100644
-> --- a/drivers/mfd/mfd-core.c
-> +++ b/drivers/mfd/mfd-core.c
-
-[ ... ]
-
-> @@ -382,7 +380,17 @@ static int mfd_remove_devices_fn(struct device *dev,=
- void *data)
->  	regulator_bulk_unregister_supply_alias(dev, cell->parent_supplies,
->  					       cell->num_parent_supplies);
-> =20
-> +	shared_fwnode =3D dev->parent && dev_fwnode(dev) &&
-> +			dev_fwnode(dev) =3D=3D dev_fwnode(dev->parent);
-
-[Severity: Medium]
-Can dev_fwnode() miss a shared ACPI fwnode when CONFIG_OF is enabled,
-leaving a dangling pointer in dev->parent->fwnode->secondary?
-
-mfd_acpi_add_device() allows hybrid OF+ACPI parents that have both
-of_node and an ACPI companion in fwnode.  When the child has no of_node,
-dev_fwnode(dev->parent) returns the OF node while dev_fwnode(dev) returns
-the ACPI node, so shared_fwnode is false even though dev->fwnode matches.
-
-set_primary_fwnode() compares raw dev->fwnode =3D=3D parent->fwnode and ski=
-ps
-clearing dev->parent->fwnode->secondary.  Because shared_fwnode is false,
-set_secondary_fwnode(dev->parent, NULL) is skipped and
-device_remove_software_node() frees swnode, leaving a use-after-free.
-
-Comparing raw dev->fwnode and dev->parent->fwnode matches
-set_primary_fwnode() and set_secondary_fwnode().
-
-> +
->  	platform_device_unregister(pdev);
-> +
-> +	if (cell->swnode) {
-> +		if (shared_fwnode)
-> +			set_secondary_fwnode(dev->parent, NULL);
-> +		device_remove_software_node(&pdev->dev);
-> +	}
-
-[Severity: Medium]
-Does clearing dev->parent's secondary fwnode before
-device_remove_software_node() leak the swnode if pdev->dev.fwnode is still
-shared with dev->parent?
-
-During platform_device_add(), acpi_device_notify() ignores -ENOMEM from
-acpi_bind_one(), so dev is never added to acpi_dev->physical_node_list.
-When platform_device_unregister() later calls acpi_unbind_one(), dev is
-not found, so ACPI_COMPANION_SET(dev, NULL) is skipped.
-
-Because pdev->dev.fwnode still aliases dev->parent->fwnode,
-set_secondary_fwnode(dev->parent, NULL) clears pdev->dev.fwnode->secondary
-as well.  device_remove_software_node() then sees dev_to_swnode() =3D=3D NU=
-LL
-and skips swnode_put(), leaking the swnode reference and sysfs kobject.
-
-Guarding set_secondary_fwnode(dev->parent, NULL) with
-dev->fwnode !=3D dev->parent->fwnode avoids both the leak and a
-dangling-pointer window on dev->parent->fwnode->secondary during
-swnode_put().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204181605.2236=
-4-1-cesarcibrian.ai@gmail.com?part=3D1
