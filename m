@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409281;
-	b=w/jydTaTsGlr9Rz/lvW+A8y35hAOsWygLQeFRHVpvZ+gS7GT3a52laTr2vAMWwazhm8c
-	 uP0rrNqbdFQLnMkciDKS8jV2QVN+V7PTtt14x8Zq/AjObrUiNlXTiSSlkEo37DppkdS+S
-	 ETKSryYKBr2eqU6h0rBXc8gjH7m6tl+UMCuCa9RiKVPtyFASj8hMPtky3Cm72ul2NLvLI
-	 DbIT32pCfmunXmfIutNiXjWzYBLwtjYm9ImbeKGGlEO31eN8h0pzmmNqydlExNjaS5oK0
-	 bHAeNprTUHIT5Gg/Rq0PcKwUbtlHEj0u6fwtHEzr0EoODtXAqb42AMfBV8wv8DpzSUA==
+	t=1796409772;
+	b=4FfcLWl5in9T8vUm9mhjFQ1V+wOe6mzPTv/fJab968PBI+6LbyjDO0ffWu6sJVfR8fyi
+	 tvAVmI3iDJUWF4aagIr3ynFEU2nkPRMAF6XiWiiwW5v0xWBm8JQa2bDvk+b6CjEkOy5sT
+	 aUz3AxdT3axbafnHzf0gkjgbxUwD4xuVd9PTNdugh2auR0jVbftP1L1J0ghPJsOYXJ4SO
+	 nsLgcH2Ic467ih/3L9gVG5Fht0/BvoMBLF6cnl8qW5xdrkHVsYOIAx8z8uFSk3YiAbJ23
+	 8Pz2IRe54bFlyiIhoRIOJxgg6scDE1woXiZliUTqajVMu/6kAg+r/aWP8sQBb1nQ0dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409281;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
-	b=LNb6aeS91nEgu2ONwZF6smf9AoLmnrAGUU8k7suWfn8fe+O6FdYXLFjx37kkjkoup8AE
-	 NBllyoilrbiCaBQj1DBJvZz6VGTRKc2682nQgR7Hpf0lAxwMK97jCYuhVnk1w3xiJ2N/O
-	 mH9bVMS1E7DylJs0CH8V9+To2S+wh7lGyUwHz7xOhZG+dxMtNjljmaSDT2cQqyGddX+jk
-	 UkVRpixYZfLnDonb/6i8D9nITYnsglcn7HnkyeXij4kqCUK9Ek5Z7dLsFSIxOa+in0SSy
-	 BfvPZHRWbwZRq1A0wCRlwKsFAqQrg1HW6w+Of+r/CZhhog/RH/gzpOhBPYpCW91pdkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409772;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=EhI20KAGnhYi8Jb4mFL5epp1gWWuWh9eKrFAV2r21Y4=;
+	b=QFckQf5XdYuhOEbUOqfA1YsykZObY9s06aQ2rcGmwFfy25u6BpRE7vHxaYa2VbB3/+8E
+	 PeBARAS6qn1XxvTLOG2TLYymhl2k7bCyHy4oW3AMkESyIUigok6jWuGZkfjJHEaMPd7rh
+	 gJvZw/HodMgqNTH9jFpOg8c24hatoZNkCIBvvons6RLwFbgZ27Hrx7zr7Exl3EzybKH+a
+	 CodBmAR5hgs+jhSxaRnUF4AEWucmVTJ+Wb8TqdKvQH4YYmlRwzvCoNhSaAsze+earqDR7
+	 WfMSGxQom1luSyBIcAI9Qqh3LjiZ3589qemoZO/qanKpjr4wW7xyJM9OEKhX/+xVmGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ;
-	arc=none smtp.remote-ip=95.215.58.115
-Received: from mta1.migadu.com (out-115.mta1.migadu.com [95.215.58.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRutX6xA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20B1606A336
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E20B1606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF611606A322
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 18:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ
-X-Envelope-To: mfd@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796409279; v=1; x=1797014079;
- b=pPfTF2GQMZe4Iz2BW+xoCK8k9XFYSUkryT7llbOXjcqk5nXytF15kqs1k9jW2JuYZBK/j5WM
- qaLPQH5A9nwTvheOY81QfCJNCZiIbHPD5JMSS3u7meiwGpZRdW9bC8JNRJzEEghC6fgrALngXn+
- /dyF6F1OpHZvx0imJRSgla6Q=
-X-Envelope-To: mfd@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
-	Fri, 04 Dec 2026 18:34:38 +0000
-X-Mizu-Trace-ID: c73395f64fd49c80
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
-Date: Sat, 5 Dec 2026 00:04:21 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRutX6xA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A21A1F00936;
+	Fri,  4 Dec 2026 18:42:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796409771;
+	bh=EhI20KAGnhYi8Jb4mFL5epp1gWWuWh9eKrFAV2r21Y4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MRutX6xAwDMOjjkzj7pFErJWXP6JcPXLxJyceSvPp1jgI3ic841fKDFgTdnCS3Ei/
+	 kBe1AkJEMwzXHVygmEi/HMwnwtNDPjil/lowJdDxSQ6dR4jHUlqBGDZnd2c7ydJr6C
+	 hFFuFC/sYgNfb7dqF58tPPu05aJCUsXrndMpXHzLP5/0PFViVlmX79tjf9v2VzdOZ2
+	 Nue+v3xYjmg1BFoLr7Cuq8Ze5yH2kd7OXhP78kuhVFoqnORHn+dgdQqlLVIJiAg8xr
+	 kuFvzVjrVbYcKgnkVT6RP6rByavwBZKroRyN2wRfJa/0ZXdbMfiMa8LBBCkgkCXuob
+	 TtBfQtdrCqPYA==
+Message-ID: <sashiko-outbox-250444@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cesar Cibrian" <cesarcibrian.ai@gmail.com>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:42:51 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -57,96 +59,87 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org,
- Linus Torvalds <torvalds@linux-foundation.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
- <axLL5X8wA-DULZgY@ashevche-desk.local>
- <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
- <axL3E7vRIqERv4J6@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mfd: mfd_remove_devices_fn() leaks swnode when dev->fwnode
+  stays shared
+- [Medium] mfd: shared_fwnode uses dev_fwnode() instead of dev->fwnode
+  in OF+ACPI
+--
 
+commit f9145cfb6cfeac38c7412a6336ac6e06e19be77d
+Author: Cesar Cibrian <cesarcibrian.ai@gmail.com>
 
-On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
->> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
-> 
-> ...
-> 
->>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
->>>> +	{"APP0001", 0},
->>>> +	{}
->>>> +};
->>>
->>> Where have you been last half a year?
->>
->> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
-> 
-> Oh, sorry for that. Do you have any internal mailing list to discuss patches
-> before sending, or is it just this mailing list for the fully open discussion?
+mfd: core: Remove software node after unregistering platform device
 
-There has been an internal discussion. Infact an RFC was also sent for this series.
-> 
->> Can the maintainers be friendly and point out code errors rather than the
->> RTFM thing for LKML as well? Or atleast point out some examples rather than
->> just ranting.
-> 
-> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
-> As well as common style. I highly recommend to check with Git history
-> for each of the subsystem and check the last contributions. AI actually
-> may be helpful with collecting and summarising such an info.
-> 
-> The above should be
-> 
-> static const struct acpi_device_id apple_smc_acpi_ids[] = {
-> 	{ .id = "APP0001" },
-> 	{ }
-> };
+This commit moves device_remove_software_node() after
+platform_device_unregister() in mfd_remove_devices_fn() and clears the
+parent's secondary fwnode when the child shared its parent's fwnode.
 
-Thank you very much for this. I appreciate it.
-> 
-> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
-> especially when people do not read anything.
+> diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+> index 16ad4fd263579..aa479c2ea1ed9 100644
+> --- a/drivers/mfd/mfd-core.c
+> +++ b/drivers/mfd/mfd-core.c
 
-I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
+[ ... ]
+
+> @@ -382,7 +380,17 @@ static int mfd_remove_devices_fn(struct device *dev,=
+ void *data)
+>  	regulator_bulk_unregister_supply_alias(dev, cell->parent_supplies,
+>  					       cell->num_parent_supplies);
+> =20
+> +	shared_fwnode =3D dev->parent && dev_fwnode(dev) &&
+> +			dev_fwnode(dev) =3D=3D dev_fwnode(dev->parent);
+
+[Severity: Medium]
+Can dev_fwnode() miss a shared ACPI fwnode when CONFIG_OF is enabled,
+leaving a dangling pointer in dev->parent->fwnode->secondary?
+
+mfd_acpi_add_device() allows hybrid OF+ACPI parents that have both
+of_node and an ACPI companion in fwnode.  When the child has no of_node,
+dev_fwnode(dev->parent) returns the OF node while dev_fwnode(dev) returns
+the ACPI node, so shared_fwnode is false even though dev->fwnode matches.
+
+set_primary_fwnode() compares raw dev->fwnode =3D=3D parent->fwnode and ski=
+ps
+clearing dev->parent->fwnode->secondary.  Because shared_fwnode is false,
+set_secondary_fwnode(dev->parent, NULL) is skipped and
+device_remove_software_node() frees swnode, leaving a use-after-free.
+
+Comparing raw dev->fwnode and dev->parent->fwnode matches
+set_primary_fwnode() and set_secondary_fwnode().
+
+> +
+>  	platform_device_unregister(pdev);
+> +
+> +	if (cell->swnode) {
+> +		if (shared_fwnode)
+> +			set_secondary_fwnode(dev->parent, NULL);
+> +		device_remove_software_node(&pdev->dev);
+> +	}
+
+[Severity: Medium]
+Does clearing dev->parent's secondary fwnode before
+device_remove_software_node() leak the swnode if pdev->dev.fwnode is still
+shared with dev->parent?
+
+During platform_device_add(), acpi_device_notify() ignores -ENOMEM from
+acpi_bind_one(), so dev is never added to acpi_dev->physical_node_list.
+When platform_device_unregister() later calls acpi_unbind_one(), dev is
+not found, so ACPI_COMPANION_SET(dev, NULL) is skipped.
+
+Because pdev->dev.fwnode still aliases dev->parent->fwnode,
+set_secondary_fwnode(dev->parent, NULL) clears pdev->dev.fwnode->secondary
+as well.  device_remove_software_node() then sees dev_to_swnode() =3D=3D NU=
+LL
+and skips swnode_put(), leaking the swnode reference and sysfs kobject.
+
+Guarding set_secondary_fwnode(dev->parent, NULL) with
+dev->fwnode !=3D dev->parent->fwnode avoids both the leak and a
+dangling-pointer window on dev->parent->fwnode->secondary during
+swnode_put().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204181605.2236=
+4-1-cesarcibrian.ai@gmail.com?part=3D1
