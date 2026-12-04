@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415123;
-	b=GbXbpeebLZTEKzEPwp+UswXWdbVo4BUMWZRoBJRi/GL3/n1SxHJKLVMOct4hoIzNAHtA
-	 3tziwDMyGDopxN3kDE2RvDblPxSWc+U4MyJJHnGjaksDm0rZePTVE+wt+BMgnMK6dcxwm
-	 IFgyc7BkSb9ZlSjqVtmIPYfix3ZQJqijKpdd9b9HJWe16FZs8M0L9473VpJA/1ll4QeGc
-	 CvNcAWCEtJsV45LH+oRruoVHp5eerQ99nBlFzGnBDc4zEkWNsMjRoBwPOZsQw85W87WDb
-	 0LnujngFEU9EVM2Mh397tvFLgnxJhdERmWPLfRq3qcN1xjyjgLrijjrHQWb53UB/Edw==
+	t=1796415234;
+	b=CweAFMSOZMgIUYQEwZWCDgOpCDueZLcoj3GsWT3xWWv4hiV63OGZqhi+0FmmI80t2mqz
+	 YzWiTvbVd+9zbJiYbdthvfHMe0D2rjA0DDw3DXzMAk7OXecAro4O+ViNqZ+C2avyYQhTg
+	 KtTWHbf5DD8jBVPw2bINQTZrnB/i4MOpcA6gDBouPCXMm9+QbW29xSoq6OSLHGwKbjjeX
+	 euLvQu0IKRq7/4ZWushtkuKEqCzy35WHvnAtIrLfgQRSiJf484VqwH2C7wZ87qWfO0+MN
+	 Hbqn6fA+XsVH0aCbi8/lf9YJBD3exRtTUf4+Ove9fi5UfZmsbJcTm8Dg4ErMkUe5fFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415123;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=On5q+gkZsDbLqUTUkQHVABiP/IAaziuPDHbbOJ9z8KQ=;
-	b=R9UP69cT/spySEoHTJEZAcU50tjGntwsr+9XEbwzOHNAOUauwuS/LBFYSkeEXgAtui+C
-	 MkbiKG7JhuhqQwyMXeAdRoAsemckASkFa+pi5pP3/Xt/qWDGsnxMzmm97u5hk3+2Mohi6
-	 77+MfqHc3dAyfyIoAovkcu9Gv3Lqw1MeMMVgB4pLOtKcnQ4SQVdRRslFl1rGvpOk9r5Sw
-	 hTfEj0viTC04NlJKTXYG8ZytVymjV8ELSk7vFmDgb3ydGWHCiEBvrdo+5JdFoQ+/ghsoW
-	 jB/DYfLMSuzgHF5d1+oFrDsvCI3cCuOik/u7LR2eBWt8B+ibPM7FHl8S7LlV6oa3Kog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415234;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Iait4SRtE7FgT1dHpzA2zGLOylqDs8IX7ShTYjlGpMs=;
+	b=TBcEe6iHOo1Wnnz3eOhDU16rEKXgvfHwm01xy8coTxOhFicV+BFbqgorQBFKKjjS4VmY
+	 RpL3uXlTTNIsPT1OkksmkQUVLiIFfILRe+j7jHZiWi04F98n6/vrQl7/++l9/0vxkowpP
+	 FVm4qq46eT/v6ILaWAX8wAIRbduirsOVLBaH/c15ZhR7mK0Ws5CFcytXsd/mmEbr590U9
+	 T6tmttitIM5zWEZMr4OAiQyg2JTijuii/NGlmGa/VZHBZRzyw0T8uJTx35Z5vfG4pDTwb
+	 +k6qvGahKPzBEKJC5I2TT6bTA2OA84WqSYBvTz0HGJOvZ+cKFrwS2UvNkix/2VfIdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABIa3msC;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7iG4y32;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 891E4606A337
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 20:12:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 891E4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 73241606A322;
+	Fri,  4 Dec 2026 20:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABIa3msC
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2af4c8d00so701324c88.0
-        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 12:12:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796415123; x=1797019923; darn=lists.linux.dev;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=On5q+gkZsDbLqUTUkQHVABiP/IAaziuPDHbbOJ9z8KQ=;
-        b=ABIa3msCbZ2mw2sPqGHOTtZ5hob7tAFV34jXtALCNtVGgS5oIswgz5UzDIVQ+DmGUR
-         BXJzp0GZRu0s/FeUJZMgHRe2s31ygBc2yizw1D/KmzUd6g1e3mX5mFsxVPZ3w418UluN
-         I75BxokYIUfWJCmKMfxzdoi1xohdvfbRvdgXX4mv4a/zgRWX5f7tX3fmX2CmwULB0VVe
-         oorV4q3OQPcgHOyLU6TASMNFyBRj0Nytxs8j15m0xPf3MbP4W8zXs6gF9DtXN/GK8jtO
-         Rz7BySBjIrqR22nL03uLunzQrndzO2WnvYtLM6eoxKUlabUNHFFV4jBVq2IRti/kdA5w
-         qh4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796415123; x=1797019923;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=On5q+gkZsDbLqUTUkQHVABiP/IAaziuPDHbbOJ9z8KQ=;
-        b=Tc9q/x8Ilcl2HohoFlPjd374I3g3hJUXfeD+4lRQhi3vrhpfvAUo3q/wqDLnXXf4Xh
-         168p+GI4cY4+jzbc5OtUvm6oE/a+VLlWPly+iUaifNQtaILd+GCy+WJOttapEuzN7Tva
-         eEE/dYg/659Kvx3yiYi5zwln2TM5yv6cmoFvZ+8F0/ZnPnVBLvIOLfWqxIc0rzaU8Wrw
-         hrLroxTVJgAgMWh9zlMW700SEDjL0uW/ndQVvEvwBxKbx7anvDtuyUFad20OTAdms5Xa
-         KaSnotDkqeYZ80xH82W5hU/NWdLmiecJjY8jqOzUVICYGhxLwm3rg5MYL2reu4tuyB2D
-         iwQA==
-X-Forwarded-Encrypted: i=1; AL+hErG/yX5sjS++jiSWJTg1KvE5BI8tsYh7XORcRg1FvDGqXDNPrsfOcT94rgoC8OzM+SizNsM=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/igLz3i0ih5ld9JznFMxvduR3sKL7eFnuHFaFxNDWnTxZ+gpYX
-	AdzZ/PQ+ju8FgGwKjz8AN5UPW+kl39oZ48yAGTYBWi0Rq57Fr+GsmqqK
-X-Gm-Gg: AZFdTZcvAyz9moIeaqDf6VDiFtzXm1vDjNLAqpJNpwuTAl+eJUn+llog5OnxVqyJNLA
-	thaOjwV0oLX7phP7tqERbJXqRYGYbR9QW8r/S5dhACxO1PaBIpDozELcUWjiAA+8feJkR+9b7l1
-	kCWSy0VACCFK5KP2WGRGYqnnik2D4VlckpqIlIXrabEc4GUUgwZNjVXbv2r8+yOtFSr3NEDoJFk
-	T2phFY4ff07DUdF0TWSpWsp6EviXGedosgYXeUn111UMUBGqKD73PZEi/r5KOEvfNjDKfUUil10
-	lX8FxluO6ddX2hGzBEzO48dp7nqNtlQAKLAn+aWRm7f7qZ54/TQjRRoznxuld/dNIqlLI8RF5+p
-	wWXy9IybGbIhczOGsGQv5ZPUsfwsYSYIOHrll2+zdUaVoWA4NHZepZkP7wDSu5NIKs4Eli3uhSq
-	L7ySEF5LchlP1E28RUqcfBomXuDG1fvIFbrAvWl8HXRWlr2HiWh5h2Jt8k5CsOOqLUC7np2HF8F
-	mWbKF6SvNyIGu/x5Cpx413AJjxsEehHTqzgyWEahOMNClF51MQV0UaEn1Ayqp5AFm/R+qOvyhIr
-	jmFhiIU9N/qAR3JhHpyBfEB18heUjqmjXMZjqbMqy/MYU6Avl/p1ZwRFbEWYTOY9UTnjBg==
-X-Received: by 2002:a05:701b:4204:10b0:168:3243:c911 with SMTP id a92af1059eb24-1b5d7233433mr2956544c88.37.1796415122375;
-        Fri, 04 Dec 2026 12:12:02 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm10344603c88.8.2026.12.04.12.12.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:12:01 -0800 (PST)
-Date: Fri, 04 Dec 2026 12:12:00 -0800
-Message-ID: <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Cc: Lee Jones <lee@kernel.org>,
-	mfd@lists.linux.dev,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Danilo Krummrich <dakr@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering platform device
-In-Reply-To: <axMYwoqm-MtmhL6_@ashevche-desk.local>
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com> <axMYwoqm-MtmhL6_@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7iG4y32
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 57F8C1F00936;
+	Fri,  4 Dec 2026 20:13:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796415234;
+	bh=Iait4SRtE7FgT1dHpzA2zGLOylqDs8IX7ShTYjlGpMs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l7iG4y32AxSPUn053XKOy848f8TcOvzpCARh8KbTQsbP5zE1U+6eH/1iVR1X88cQ6
+	 3jvmmOcyFfI5z9ufxDJnOiulN28K/WMNqCcITDbXn4qKDnCato5+7yI2CO6ZWZKomE
+	 BQE7zrOOskNMlaSce1UWiHxmheQGClDG5WnKOoyNEh+qLqvztmMw2MIrez7jwIDMax
+	 ASAFSWR2zU4UwgZdPN/ozmAlXn5RS5GnwfWmKGsboHklbfpz1Iv1FtzUNBXKGHJa5f
+	 hTO82P4yQ07l3angwRqlY1DzRiLgOd3OoVQUilYK6kWgBCIIKPaxw5BGveMSgtzedF
+	 WW4orDdyIdcQw==
+Date: Fri, 4 Dec 2026 22:13:50 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: sashiko-reviews@lists.linux.dev,
+	Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>, Andre Eikmeyer <dev@deq.rocks>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+	linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 13/14] hwmon: add support for x86 macs in macsmc-hwmon
+Message-ID: <axMe_qHDsBnC7LbN@kernel.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
+ <sashiko-outbox-250014@kernel.org>
+ <ca889e3f-107c-4c19-9705-1ca786236c27@roeck-us.net>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -107,59 +93,40 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
+In-Reply-To: <ca889e3f-107c-4c19-9705-1ca786236c27@roeck-us.net>
 
-Hi Andy,
+On Fri, Dec 04, 2026 at 10:45:03AM -0800, Guenter Roeck wrote:
+> On 12/4/26 06:48, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 11 potential
+> > issues to consider:
+> > - [High] hwmon: macsmc: NULL pointer dereference in DT sensor label
+> >    handling
+> > - [High] hwmon: macsmc: redundant SMC probes cause multi-minute PIO
+> >    probe stalls
+> > - [Medium] hwmon: macsmc: uninitialized count read in
+> >    macsmc_hwmon_populate_sensors_acpi()
+> > - [Medium] hwmon: macsmc: heap OOB write in
+> >    macsmc_hwmon_register_sensors_acpi()
+> > - [Medium] hwmon: macsmc: invalid sensor keys and missing key validation
+> >    on ACPI
+> > - [Medium] hwmon: macsmc: unvalidated F%dID read and fatal optional fan
+> >    key errors
+> > - [Medium] hwmon: macsmc: missing big-endian conversion for integer keys
+> >    on ACPI
+> > - [Medium] hwmon: macsmc_hwmon_resume() skips FS! and target restore,
+> >    uses legacy PM
+> > - [Low] hwmon: macsmc: outdated docs, MODULE_DESCRIPTION, and whitespace
+> >    changes
+> > - [Low] hwmon: macsmc: u16/__be16 mismatch in
+> >    macsmc_hwmon_write_old_fan_manual()
+> > - [Low] hwmon: macsmc-hwmon uses deprecated legacy
+> >    platform_driver.resume callback
+> > --
+> 
+> Too much for me to even look at. Please fix.
 
-On Fri, Dec 04, 2026 at 09:47:14PM +0200, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
-> > mfd_add_device() attaches cell->swnode before calling
-> > platform_device_add(), but mfd_remove_devices_fn() calls
-> > device_remove_software_node() before platform_device_unregister().
-> >
-> > If the child driver propagates dev_fwnode() to a sub-device (for
-> > example, i2c-designware sharing its fwnode with the i2c_adapter
-> > device on Intel LPSS), removing the software node first clears
-> > fwnode->secondary while the sub-device is still registered. When
-> > platform_device_unregister() subsequently tears down the child,
-> > software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> > sub-device and skips cleanup, leaking a swnode reference and
-> > leaving a stale sysfs symlink that triggers a warning on rebind:
-> >
-> > sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> >
-> > Move device_remove_software_node() after platform_device_unregister()
-> > (device_for_each_child_reverse() holds a reference on dev throughout
-> > mfd_remove_devices_fn()). Because acpi_unbind_one() calls
-> > set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
-> > when fn == dev->parent->fwnode, also clear the parent's secondary
-> > fwnode when the child shared its parent's fwnode so rebinding does
-> > not fail with -EBUSY.
->
-> I believe it's a local hack against bigger issue which is discussed here
-> https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
->
-> I Cc'ed people from that thread. Meanwhile, can you test the proposed series
-> and confirm if it fixes your issue or not?
+It's the longest dump from Sashiko I've seen so far so totally
+understandable...
 
-My series will not fix this on its own. We still need to reorder
-software node removal so it stays intact while child devices are being
-torn down.
-
-What my series does fix is the shared_fwnode/set_secondary_fwnode()
-workaround in this patch. Once device_del() unbinds the driver first and
-tears down i2c_adapter while the secondary link is intact,
-set_primary_fwnode(&pdev->dev, NULL) sees that pdev->dev attached the
-secondary node, moves it onto pdev->dev.fwnode, and clears fn->secondary
-automatically.
-
-Also, on non-ACPI shared primary nodes where acpi_unbind_one() does not
-run, clearing dev->parent's secondary fwnode before calling
-device_remove_software_node(&pdev->dev) makes dev_to_swnode(&pdev->dev)
-return NULL and actually leaks cell->swnode's reference.
-
-Thanks.
-
--- 
-Dmitry
+Br, Jarkko
