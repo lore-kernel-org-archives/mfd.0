@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413647;
-	b=b0+cv/L37veY6ZWl/WDYKjHoXSKycYLaHsSfUPGWAIBy/robNOGS6T1q8z2E4Zfjcz/L
-	 2cFaaYToiLn1bDc0cs/iUnqDsWUpugJZal2tswL5wfeoRLDER2JQgtQrZ5NzPE+/JF7Zx
-	 1jN0MFMHdaCkAS7KzHSBaL5b4wKgLUATs7wbSH80S8+lFGQd2RM/dbt3uJt/bncVVRf9f
-	 fts3h8cCodxchcAGt466Yz9doFyquhDd8ZWDZFefwfP8yIp9cX8w/COOgjZxdQIjXqSZb
-	 97bf/iVBrLCwPTYSvwyAglWzCezbpbpvKT29E/E6osjKZF7bu4Zk/p+ShHGlciDG2Ww==
+	t=1796413820;
+	b=NbHukjZbmjsrYojDUsBqFrMBAPjTYDLPle3j9016g8hdoig0LNgcUn/XpQY9MAWBu11o
+	 MdbWqZfE+YzVhG4scXM01wCemoGsG646gFjF2kSoZ2TjyEE4QU84Gz97ZWEC/U6HWiEBW
+	 EXYK9J8qjYtypB05oJpEuqkM6iG4gkXiGgAtxXgSJ4oSP2jBsXm+wVYcI0lUGnsz61jXa
+	 mCfQUQSPHNIkcJg8vO2dyEowOaHhQ1LLj/fpICDY2p5kharSEv4mj6D1tN0XQZV1DFVJH
+	 +/PE4RkstxTKKvH0lwdQaGbjihI6zIBRpBeap39i5PCc/kwkrTP1cbs/ZOU3llhC0Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413647;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
-	b=se3Zphl50fMUaLAWXSbzh5b118R8mjZwnKf7dMrHrcUlLTQzmbQPndFMepEriuSaMhcM
-	 /ZE+z+fIt2Y2nFncq9wUiuvKmx7PBPzZfT+2e6i22U2b+KJJjaNMKuadoyehIy4wLFajV
-	 HiZWqZpO20l1/k9EY48D/JkeV3xWZMBy5ZsFzzOvdtieTggF0asNIgooS6L+/j46/EK0/
-	 uxUQlixIFZ9LwdAmtkZKKTHwtDiVW42lQ8xqia2hKt/0SfnG6Y56589DDHU56T4I4WHQx
-	 1d+yLNxfNrtXHgcDInXQvgrnanYmxtLm8acRn5gwJHZvAeYBs4DKUVG11FlLKMxIbKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413820;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0nJbN4CcdwVqkmE51A3gpDlHDGXdu0heC/5h/NkQ25Y=;
+	b=c+YQhVB6QmEqf+GZ7h3G+2o5DirG1njVMGQxJD1hIJuuO2X3LWWF3/TGjc7RJ2fihZr0
+	 gia/kQ9kVvPjYFwlYHyMXFRywyZKpftCj/A8sDxQUce/h9hvUHBL8x7uu3btgA0aB4waS
+	 SKMT1qaNZQrg6PYtXIphyaCSft0Pj1S1ZZqPAfrpxEaZRtlxAX07svp4gj5/ExC22c6jT
+	 JmvDr286lhDm9sjmNvX/NhB71eA0zy9UjJYwXVaqKkJVAAzPhqzRKefUSfOqMviba66fg
+	 1FuxPD6AG3X0sHxteFCIO/uNlAzSvrkwKELH2o5JFOkUK553e+LP9VKcDa2O87fzRnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLOpbuSx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24736606A334
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 19:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24736606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A3E606A330;
+	Fri,  4 Dec 2026 19:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796413648; x=1827949648;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
-  b=nxvc7uKGGjDTe5FNsj0ZNVnb+g0aQFOidy7JLwlELK2QFMp+bqfbagzm
-   XsG/a3bOdVXd7Y1tXBFaYigt/a1wL+AgahFUdY7VMU2yZirkTUn3STiAi
-   KOY7ZhE4zsSgsw4tr1xJsz+oUjy4bFBUTu7N9qoG1nbWp19+pypfSOp65
-   7QB25XDUuOxX8CN3w8S0TW0w7HDozi1grt/+hUXLcdRR40gzDcngSJT/6
-   yAQTKk/jQozTzR5Zuw5yF1wP8s1KG4KRbIqEve1A6LbItylclRcJfFbUW
-   HImRj3fx0FJO3S4NbQQ8nj1410sM6lVFD1VW2x1TXP3K3lnlzfHQPIDOk
-   g==;
-X-CSE-ConnectionGUID: HYchCoq7SJaIjVXZFNiI0Q==
-X-CSE-MsgGUID: tmpJ8IF2QG2dpaQ+NmzFMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5411999"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5411999"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:21 -0800
-X-CSE-ConnectionGUID: QYswNzctQougC5NKled7Iw==
-X-CSE-MsgGUID: oKW2u2rKQvyHswl9qTW3xw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14722378"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:17 -0800
-Date: Fri, 4 Dec 2026 21:47:14 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <axMYwoqm-MtmhL6_@ashevche-desk.local>
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLOpbuSx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 332461F0093B;
+	Fri,  4 Dec 2026 19:50:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796413820;
+	bh=0nJbN4CcdwVqkmE51A3gpDlHDGXdu0heC/5h/NkQ25Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YLOpbuSxqkMMBBk+Jzeu+h+b/mwl+YX2xP0VvJEOyOz5xAahFhyvYT0Oex1XYVbgo
+	 tmjZOIjeBAnb12+sAFn8Xpr4XD6jwlKHZTPvftoGwmwfp4EK7QpHEad7eJwJ262hER
+	 CGgG0Q9lJ2205WZJIiiNRedIkDCln/evT6SjMFzLRMrOefY/GKT/ato7PILxG9FjpI
+	 nIPcwoXhWa3r4Uz6pNNsGzP93y4K3m4SiSzUbq0VjN2BkyeK3QK4+qvGuUJApoEMp8
+	 PbhCpxPOosArLDMxlTUaEdDb8hsD5l2Uwuv+esFmePnaCpxFebZmgHqhxPiayJFVy/
+	 Xmx3XS/PLZmLg==
+Message-ID: <sashiko-outbox-250567@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] mfd: add Airoha GPIO system controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "John Crispin" <john@phrozen.org>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204193857.3801624-3-john@phrozen.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
+ <20261204193857.3801624-3-john@phrozen.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 19:50:19 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -83,45 +59,76 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
-> 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
-> 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> 
-> Move device_remove_software_node() after platform_device_unregister()
-> (device_for_each_child_reverse() holds a reference on dev throughout
-> mfd_remove_devices_fn()). Because acpi_unbind_one() calls
-> set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
-> when fn == dev->parent->fwnode, also clear the parent's secondary
-> fwnode when the child shared its parent's fwnode so rebinding does
-> not fail with -EBUSY.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] mfd: single-cell MFD wrapper in airoha_gpio_sysctl_probe()
+- [Low] mfd: airoha_gpio_sysctl_probe() uses PLATFORM_DEVID_NONE instead
+  of AUTO
+- [Low] mfd: commit subject omits driver prefix and capitalized
+  description
+--
 
-I believe it's a local hack against bigger issue which is discussed here
-https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
+commit c0c4caede3d516641ce772c10961adb3a204e79d
+Author: John Crispin <john@phrozen.org>
 
-I Cc'ed people from that thread. Meanwhile, can you test the proposed series
-and confirm if it fixes your issue or not?
+mfd: add Airoha GPIO system controller driver
 
--- 
-With Best Regards,
-Andy Shevchenko
+This commit adds an MFD platform driver for the Airoha AN7589 GPIO system
+controller that registers an MFD cell for the PWM controller.
 
+> mfd: add Airoha GPIO system controller driver
 
+[Severity: Low]
+MFD commit subjects use the "mfd: <driver>: <Capitalized description>"
+format, so this should include the driver prefix and capitalize the
+description (e.g. "mfd: airoha-gpio-sysctl: Add Airoha GPIO system
+controller driver").
+
+[ ... ]
+
+> diff --git a/drivers/mfd/airoha-gpio-sysctl.c b/drivers/mfd/airoha-gpio-s=
+ysctl.c
+> new file mode 100644
+> index 0000000000000..40b3251200f37
+> --- /dev/null
+> +++ b/drivers/mfd/airoha-gpio-sysctl.c
+
+[ ... ]
+
+> +static const struct mfd_cell an7589_gpio_sysctl_cells[] =3D {
+> +	MFD_CELL_NAME("airoha-an7589-pwm"),
+> +};
+
+[Severity: Low]
+Is a dedicated MFD driver needed here when it manages no shared core
+resources and registers only a single PWM cell?
+
+In Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml,
+the node already specifies "syscon" and "simple-mfd" with #pwm-cells =3D <3>
+on the parent node, so simple-mfd populates the pinctrl child and syscon
+provides the shared regmap.
+
+MFD is meant for devices registering multiple children across subsystems,
+and this wrapper adds a separate MFD_AIROHA_GPIO_SYSCTL Kconfig option
+that silently prevents the PWM driver from probing if disabled.  Could the
+PWM driver bind directly to airoha,an7589-gpio-sysctl instead?
+
+> +static int airoha_gpio_sysctl_probe(struct platform_device *pdev)
+> +{
+> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_NONE,
+> +				    an7589_gpio_sysctl_cells,
+> +				    ARRAY_SIZE(an7589_gpio_sysctl_cells),
+> +				    NULL, 0, NULL);
+> +}
+
+[Severity: Low]
+Should this pass PLATFORM_DEVID_AUTO instead of PLATFORM_DEVID_NONE?
+
+MFD prefers PLATFORM_DEVID_AUTO unless a subdevice needs explicit
+numbering.  PLATFORM_DEVID_NONE assigns a fixed unindexed platform device
+name, which would fail with -EEXIST if more than one instance ever probed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204193857.3801=
+624-1-john@phrozen.org?part=3D2
