@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416033;
-	b=DiTM0Sja3er4T5y1SfH1+CsnRW7uEORbBeI63zy4An35n64ZqagmflVnRhFDLyiSefTi
-	 FADWVch557uULXFBFew/XBazSy9qv2W1FLp9L4fumIqqbSq9PfZrNhlksgpkGXic/sdRI
-	 DBYYKw5UF8GlJWYG9H284pSkpdwsEt6wU0geWRlg1ZJZwgErdkMBY1XWfgBl2RlBbAwaP
-	 yh8OPKGzKGLNHGV5sAjFaseRNXEXmmbTJ5aiQ56gjpLQYHceRRxT7KqpUniAHfWAVD62a
-	 0oUw4WKRJMMiaovSVTAfbK7fMeI1bKroACMFVdh9uczpNeW1jcb23cKqELxGEn+RJAQ==
+	t=1796419927;
+	b=l5HQgRx20j2G4qMmE8BLXYZ4wdawVqMQbwu6ZaRa+p5zO85fOG+q4zTRpEy+f/ayFwx4
+	 2C3ceBPf8nk0ni/qbiKrBpA1oBDIXgA4+9TlbaxuvXCsmL7vlwJtjeYNwvD3DIFF/43J6
+	 SN/rRs4yMafja+DXlNsQRxxI6zMuQCaAx8zNNML3dBAWcmEaeNowzI1I+NAEGzfB5g48P
+	 3/4+ZwFc+Hpqr8U0M68SMomQyfZg4+9SFDcA67nej7qgjM4kYFV5Ss7Bd9qyPGFPAw0fQ
+	 c70lBoTs0baUse2NRWv3pr12ujRSdojj/r7LEW1LtujgXV16gaC/+irNH4AK2T2o9/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796419927;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2JagPfSnn3Dvf5xG8I5Mijf8UWexIkB2w1YWWEHF/Mo=;
-	b=y2+rdvvtJ8rn4D4CpyH/qSL2UmYPZx2wNnSmSnUlk8u6b+faLckZwZMWprzr+1KIfzg4
-	 egfTe/vP4Q017prgUT98418HaTnRh17YK1cyxwSNmsNGvCa/d/LqmrCg2q5OX4kFl/88i
-	 PD60b4ILsKCrvfc71C9COhLS6IfHSDv7ExYQrMG1CnzDurBkrsxdxbrJbWtv4/20a4yC/
-	 e7nPZiMbpTdZ9SFO/1kFaoLTAMeJDZD3wAy+PWSAUjjHey1zGPeNGdKId9jj0jQVSLUKP
-	 E9wcxOxOPXijdaNG/m4TdAfxKgpITHbakhURrKVdDLy/uJ4nuEoDBGOxXtyQt9m9hfw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5KkvIhEGNlpj6jm3YH92Lx+l4M514UnxC08I/d29yXw=;
+	b=c3qDaIlt219HKMmcF33X5or8AXxQ/F/dQ+K4fY+k4+aiutV9RoFkG8ZpxrytvaDiX0mO
+	 SFviXH4/IN3BchULabcZLcU4UqSCCXiwG0pkXLnB/cn2u82ccFt+mm0fyKfcskccCGNeG
+	 tjkKfuUxohWhNlXgmMzCfD+u1gLIdD9wW6b5bf2gbFN5As5rq1wQnWa9TB0wNJ5lueZSS
+	 vhu5ErLLfaSjB0GqCdAk516t6LmprEVeeZa3OyTsBDQ37nRLgMKfj3hgJ+IyiIM0T35J6
+	 oHNR+OIh1eEdsnEUBo7Rwp+2pk6ZVistHuT7JJ4JhpZgDqmX+bzfLvxFeUKM3kAvtOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZJ5VpIR8;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cOI4pfSk;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A38D606A330
-	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 20:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A38D606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1FC606A32C
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 21:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB1FC606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZJ5VpIR8
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5adf7eacdso451499c88.1
-        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 12:27:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cOI4pfSk
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so671435b3a.0
+        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 13:32:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796416032; x=1797020832; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2JagPfSnn3Dvf5xG8I5Mijf8UWexIkB2w1YWWEHF/Mo=;
-        b=ZJ5VpIR8624AWNnnDZm1qFX84MEXapNaF0Sto4M+2x9hQmC2Rs8T8qCSqek51JpEbg
-         Y057RjqI2SwmfmPOMlnb6IV+h76wdGjG9EDsA9ZTu1BiUvvXYnJE27KSUwul13MZoSVA
-         muRZUQSGFhHsQztGzD6WtA8kXvOubLTXGmfeGGGW3HTxMfQ5H4mPLTLvqbVoRuh7cIbW
-         wiJZTUKrGxSpTkGNu616gOuMvDpQz8KdWBzmUFrtOsA3iNTr/Mg9cRg8jZQ9KwvoqYj4
-         4mDAFY4/6Y48/tjL6mQt86GmgcMFk0bBeSNJ9Ry6vClFsk9JZYrThMvoGOgel50KDqow
-         PzRA==
+        d=gmail.com; s=20260707; t=1796419926; x=1797024726; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5KkvIhEGNlpj6jm3YH92Lx+l4M514UnxC08I/d29yXw=;
+        b=cOI4pfSkoEFRHd8LFbV1kicVo/B+3NlzbupKDzPnv+jpPs0fcsZvGCPB+nERlrHepL
+         NfNYaz9ZWM9KKYiBwL+0NE/lVSDHxin7J18mqS7E/I9r/cndJzfOMnA/WXNVS/U2atb1
+         jGcXAtBC3sUGUt54JGgJOHY4bt1KI2ENcZxr849xw/slpNSSHoOIiVlXgmiEqm/nQrFh
+         T6VdkyVOCPtNPef4nGuNZ01zkJuJe5wrjb9aVb+fN4I8fcwzRi4SNDjlFN+j6Fo+ubHc
+         o4u+NiNqcQN9aGMldEVKnuWi9S/ffNBHDi8bTiQw3s2N08zg5bj6AUa1905cXx/dyma5
+         jzSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796416032; x=1797020832;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2JagPfSnn3Dvf5xG8I5Mijf8UWexIkB2w1YWWEHF/Mo=;
-        b=C785bYwoVoH/ULzQ0rkJTLdD8s4WqbPw5REHBmu/oyuCD9LmQjApcX7CtygtEN+qhl
-         /JOqxhiXOizlz0Hxnt3eDUSndURmA3lX7W4FkwrBuMnDTJss++lHArswVVDjhL3xa8vS
-         e0YXCIXrWDr3p+imyYvfzub0lVXmhnYptllX4+NhxsXQNGMwDINOCrFu38WYq6wXNlEG
-         KITLrsgEdpynwM1+AGjkwFPtNl/va0vKbFT+ahVEWm2ra2gHnVqc0+e/mMEqeVTOEfcB
-         DW1sT26wQ2vIMeJ+CVpB4K7wnr5FUG3ZSOWFFn/sDVeULmjCvPlQloKRIc1e5dgJXnWa
-         Kawg==
-X-Forwarded-Encrypted: i=1; AL+hErGsBEyLRSZqS5CfE+b7zYnnqtIAdoyojsOP1kq0db9ZztFPy4vgtp+EBsABBMYV32NB54E=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+IC+PoIURvM9rtYS3sqtlMHMc6jSiY6cnMrWm7YgxtM/BK9W7w
-	hgZuFgbmy/p0G/m+PJr9Alg4eX+/iUkSETXSiUCgx2e/fwOmSsLge0kg
-X-Gm-Gg: AZFdTZerNT4wQVHyAjI0WOnTYD/wN7wfuRinAxcLf6o6flSvHWEpG5NVX1ajICzVNaJ
-	b1dnXmMgYUE8cVjuRMNHChaL0IJnXBT/uVZvT7eoB2ydwEfvgXeAaflvQTVDbln3d1yLy2vQ92W
-	lvD+Rd8oi3ZOE9q29PKroOV8pxLB7NfoGgXLeOGjgwjUUGEfT9LwzzhrAp87E3Wi1tgqTFkcstf
-	rUaSGz8s+WfmvPunCQv19bjtKbh5r49LCAjxkAPGoJZxAma2gV+aRIxEJxjUTx5y3TXxpUs/6bE
-	dYEZqk7AOdu2rHJWPsq8P15qQtmgEyaHZGlpBr0Xqxn5NqkoEXfPn5x5QY3tObEWBeV6qGAwmhU
-	/u8h1cL6aFbw/7g390vaGV4w2wOsQeAhSFYz1bzl7m9i1VH7Qy1olUF6JuX9ctHWjw29zckRif3
-	r1u7eX5I1ukgVNNzlYqNl6GSo+ynHews9JtPpvCIGHxZHz8setw6wUfL/4JtmQMGrVEKeTzGy4Y
-	KfX9b/8JGB2BE3/35DK+hmvcu8scb3nGwB6K2g8oE0ZdltryoW+Clx00nAX8MqnMNi0fKrly8OP
-	lQzgY0RwBBU6/xN9qutnmb1can/NmxbvOCzstlMPtsqTiOPVRkN/uDYgLkZKaiuDWmJu0Q==
-X-Received: by 2002:a05:701b:4590:20b0:1b3:aee5:20c5 with SMTP id a92af1059eb24-1b5d7114170mr2564609c88.22.1796416032333;
-        Fri, 04 Dec 2026 12:27:12 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm9482218c88.7.2026.12.04.12.27.11
+        d=1e100.net; s=20260707; t=1796419926; x=1797024726;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5KkvIhEGNlpj6jm3YH92Lx+l4M514UnxC08I/d29yXw=;
+        b=iIaE+cFEDKxH539Cv26lV6FDJYkaTiJ9RqCwkXegnxPFtZbgF1KevsdaVaWvQ+xE7U
+         Sjb8BNyLMecWrnabxah/psRxE4iaOkepccV0RkMNXKMgZKT7D1GA/wXNrwfPmfo/Ov6H
+         So5Xgm1SJT+zHpJtGmrWlXXltxN/t0gX+zmzGDXUK79TiboR7WhgQ755ipBiwDKWfajx
+         iiO39vVBa86j2wvj4QWFssirrmuYopyp7do+pfWvi+HhgSVyqsz4L71ebk6NzX7+X2Ty
+         AvnFnaANm8/UXb9mGJyuba76IyHGTeho0ZNvoecECuo8iFCvUehzI9OF3acCEMWnycrn
+         Dlyg==
+X-Forwarded-Encrypted: i=1; AL+hErGYAR/Ydk1or7HsbCJ7ByJqmK6sQ8G2XMXUjytpA1ThPo5QVawZvjm+L63J34HoV+6x77c=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEglA7iZqO7A/rPgwCAYD9GBxmifhX4hO0YFs1P/vJ2zkZUZGei
+	pErOyWtEqmNDDGIGJFE4Pq1gE1+YN9//sgDU0LJuB1aC/Rt5jyIQgTFWxhkgV0rP
+X-Gm-Gg: AZFdTZcyrMu98E5g1LxXC+wZ4GtZx74bSDFUhYLw4+FfA7quthWQo323KjC4JI/VAOz
+	nDlONE9F7xzEniRoOCZvrhmdOkCSIJleJqiAfxgyXJf4VwmVr79BTRo4YDMruW6x8r7kWNn02aG
+	xg3WLILGiWT+NNje6Jb9blnY4nYJQ+FL2NOQdynVvyHL9NIePhaQS9TVdhC3M+655nDdtp4LMpA
+	l9OB1ASjSv929omgZftAXsRXFQeEb8KTBieDnFsVehEfCUNG6J8WGo5FzSqERB3cidCbbb5x7ew
+	B2ZaixNXssCv3deQfDXeOn2B65/gX8aYn8YUHypZFh29nip+Jd4zltBjhew+hKdqA7vxBtAZx0b
+	YdGJFKOZQ320yg4awSZey9gs/fO0QFxo1uS4542rffevgFfhHdrjv5HcrndUOrnT+S17bpGQki7
+	B82/U6NWIpZjlo33d4Prc6QVftkJ1qvThVehQ6UZiwqcloqAYyQVb2YAQUgNW+5PYDjiYdPS9IM
+	+CvAuynVhUmfiyvBcGCg6g8BOuN2IxRkCmnZDdoRcI8f8251IbDO+7N9CBSXMAYYSZqRGADYuir
+	XZy2KFgkaTANIEUBXJeiJXBBC43rZjMXlTbSNt7oDPa224gLSotjNtdUE0YzgBjO1epPRf3XFR7
+	59bu50g==
+X-Received: by 2002:a17:90b:580f:b0:3b1:3e7a:6d8e with SMTP id 98e67ed59e1d1-3b5e06241afmr2842005a91.10.1796419925773;
+        Fri, 04 Dec 2026 13:32:05 -0800 (PST)
+Received: from shaunak ([103.48.102.122])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm5588927a91.11.2026.12.04.13.32.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:27:11 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:27:08 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Cesar Cibrian <cesarcibrian.ai@gmail.com>, Lee Jones <lee@kernel.org>, 
-	mfd@lists.linux.dev, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Danilo Krummrich <dakr@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Johan Hovold <johan@kernel.org>
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <axMh5IiENa75aWem@google.com>
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
- <axMYwoqm-MtmhL6_@ashevche-desk.local>
- <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
- <axMgrE_z6sGNbMg2@ashevche-desk.local>
+        Fri, 04 Dec 2026 13:32:04 -0800 (PST)
+From: Shaunak Datar <shaunakkdatar@gmail.com>
+To: lee@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
+	claudiu.beznea@tuxon.dev,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Shaunak Datar <shaunakkdatar@gmail.com>
+Subject: [PATCH] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT schema
+Date: Sat,  5 Dec 2026 03:01:15 +0530
+Message-ID: <20261204213115.366227-1-shaunakkdatar@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -103,72 +103,162 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axMgrE_z6sGNbMg2@ashevche-desk.local>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:21:00PM +0200, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 12:12:00PM -0800, Dmitry Torokhov wrote:
-> > On Fri, Dec 04, 2026 at 09:47:14PM +0200, Andy Shevchenko wrote:
-> > > On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
-> > > > mfd_add_device() attaches cell->swnode before calling
-> > > > platform_device_add(), but mfd_remove_devices_fn() calls
-> > > > device_remove_software_node() before platform_device_unregister().
-> > > >
-> > > > If the child driver propagates dev_fwnode() to a sub-device (for
-> > > > example, i2c-designware sharing its fwnode with the i2c_adapter
-> > > > device on Intel LPSS), removing the software node first clears
-> > > > fwnode->secondary while the sub-device is still registered. When
-> > > > platform_device_unregister() subsequently tears down the child,
-> > > > software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> > > > sub-device and skips cleanup, leaking a swnode reference and
-> > > > leaving a stale sysfs symlink that triggers a warning on rebind:
-> > > >
-> > > > sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> > > >
-> > > > Move device_remove_software_node() after platform_device_unregister()
-> > > > (device_for_each_child_reverse() holds a reference on dev throughout
-> > > > mfd_remove_devices_fn()). Because acpi_unbind_one() calls
-> > > > set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
-> > > > when fn == dev->parent->fwnode, also clear the parent's secondary
-> > > > fwnode when the child shared its parent's fwnode so rebinding does
-> > > > not fail with -EBUSY.
-> > >
-> > > I believe it's a local hack against bigger issue which is discussed here
-> > > https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
-> > >
-> > > I Cc'ed people from that thread. Meanwhile, can you test the proposed series
-> > > and confirm if it fixes your issue or not?
-> 
-> Dmitry, thanks for chiming in!
-> 
-> > My series will not fix this on its own. We still need to reorder
-> > software node removal so it stays intact while child devices are being
-> > torn down.
-> > 
-> > What my series does fix is the shared_fwnode/set_secondary_fwnode()
-> > workaround in this patch. Once device_del() unbinds the driver first and
-> > tears down i2c_adapter while the secondary link is intact,
-> > set_primary_fwnode(&pdev->dev, NULL) sees that pdev->dev attached the
-> > secondary node, moves it onto pdev->dev.fwnode, and clears fn->secondary
-> > automatically.
-> > 
-> > Also, on non-ACPI shared primary nodes where acpi_unbind_one() does not
-> > run, clearing dev->parent's secondary fwnode before calling
-> > device_remove_software_node(&pdev->dev) makes dev_to_swnode(&pdev->dev)
-> > return NULL and actually leaks cell->swnode's reference.
-> 
-> Hmm... Does it mean that your series fixes the issue on non-ACPI cases as well?
+Convert the Atmel SMC binding to DT Schema format.
 
-I was trying to say that I think Cesar's patch introduces a leak on
-non-ACPI systems...
+Changes during conversion:
+- Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
+- Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
+  ranges and the ecc-engine child node, as used on sama5 SoCs
 
-> 
-> Cesar, based on Dmitry's answer can you apply his series and develop the
-> missing piece on top?
-> 
+Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+---
+ .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 105 ++++++++++++++++++
+ .../devicetree/bindings/mfd/atmel-smc.txt     |  22 ----
+ 2 files changed, 105 insertions(+), 22 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+ delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
 
-Thanks.
-
+diff --git a/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+new file mode 100644
+index 000000000000..1c439b7081e0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+@@ -0,0 +1,105 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/atmel,at91sam9260-smc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Microchip AT91 Static Memory Controller (SMC)
++
++maintainers:
++  - Nicolas Ferre <nicolas.ferre@microchip.com>
++
++description:
++  The SMC registers are used to configure Atmel EBI (External Bus Interface)
++  to interface with standard memory devices (NAND, NOR, SRAM or specialized
++  devices like FPGAs).
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - const: atmel,at91sam9260-smc
++          - const: syscon
++      - items:
++          - enum:
++              - microchip,sam9x60-smc
++              - microchip,sam9x7-smc
++          - const: atmel,at91sam9260-smc
++          - const: syscon
++      - items:
++          - enum:
++              - atmel,sama5d2-smc
++              - atmel,sama5d3-smc
++          - const: syscon
++          - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
++  ranges: true
++
++patternProperties:
++  "^ecc-engine@[0-9a-f]+$":
++    type: object
++    description: PMECC engine (still a .txt binding, mtd/atmel-nand.txt)
++    additionalProperties: true
++
++required:
++  - compatible
++  - reg
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: atmel,at91sam9260-smc
++    then:
++      properties:
++        interrupts: false
++        clocks: false
++        "#address-cells": false
++        "#size-cells": false
++        ranges: false
++      patternProperties:
++        "^ecc-engine@[0-9a-f]+$": false
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/clock/at91.h>
++
++    smc@ffffc000 {
++        compatible = "atmel,sama5d3-smc", "syscon", "simple-mfd";
++        reg = <0xffffc000 0x1000>;
++        interrupts = <5 IRQ_TYPE_LEVEL_HIGH 6>;
++        clocks = <&pmc PMC_TYPE_PERIPHERAL 5>;
++        #address-cells = <1>;
++        #size-cells = <1>;
++        ranges;
++
++        ecc-engine@ffffc070 {
++            compatible = "atmel,at91sam9g45-pmecc";
++            reg = <0xffffc070 0x490>,
++                  <0xffffc500 0x100>;
++        };
++    };
++  - |
++    smc@ffffec00 {
++        compatible = "atmel,at91sam9260-smc", "syscon";
++        reg = <0xffffec00 0x200>;
++    };
+diff --git a/Documentation/devicetree/bindings/mfd/atmel-smc.txt b/Documentation/devicetree/bindings/mfd/atmel-smc.txt
+deleted file mode 100644
+index fd62add38a79..000000000000
+--- a/Documentation/devicetree/bindings/mfd/atmel-smc.txt
++++ /dev/null
+@@ -1,22 +0,0 @@
+-* Device tree bindings for Atmel SMC (Static Memory Controller)
+-
+-The SMC registers are used to configure Atmel EBI (External Bus Interface)
+-to interface with standard memory devices (NAND, NOR, SRAM or specialized
+-devices like FPGAs).
+-
+-Required properties:
+-- compatible:		Should be one of the following
+-			"atmel,at91sam9260-smc", "syscon"
+-			"atmel,sama5d3-smc", "syscon"
+-			"atmel,sama5d2-smc", "syscon"
+-			"microchip,sam9x60-smc", "syscon"
+-			"microchip,sam9x7-smc", "atmel,at91sam9260-smc", "syscon"
+-- reg:			Contains offset/length value of the SMC memory
+-			region.
+-
+-Example:
+-
+-smc: smc@ffffc000 {
+-	compatible = "atmel,sama5d3-smc", "syscon";
+-	reg = <0xffffc000 0x1000>;
+-};
 -- 
-Dmitry
+2.53.0
+
