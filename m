@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405194;
-	b=N5V5sySrXbzfuQq8fXYjDN0BvlS0FP1FkMIVJUuS0OMVc1IE7iptnsDHZcgpKikt5Hr7
-	 hrj6AxS7QEHwaPqZgAJytrwKpEWROwurvTMhw8AZFD0hKYkXgHjYV0jQofXLHew+hM0RZ
-	 IqXHYaa1LmK+790nlXCkm1npfnT0pGmibYX5z4E26ttXbqExWauD8sRkH7V40Pvh066nI
-	 QjCdCfG4XIExf3+3TuGjevPsZzIav4MQdZdn/nwW7ciAMvQm1JwSvdkhJMDTDbXjgL1Zb
-	 Bveq48Irb32TozuRtTH9KpFongGLpiYdBofuTSDpPboQef4L2d0aWD70JjS03jXfQ2A==
+	t=1796405383;
+	b=svc1Xd6gbFxjjWhijIeZsk98W9JXLCkUMOMKR3BNjT/4MQVrXW24Y4OgkeTR4pd0+wDA
+	 9wpYimJUFPRgAsFqXzaykXfdtgYeo7BfXXEVgvDeU0P63YUpIgmkdRGql/KR6FjozUIHT
+	 gRAf27oqbz7V0ANTxTQ9B9IZpHAjCuLZs70nmMAZN9DyXZzR8H7x/cIeCKd92tTMm5rQ0
+	 fhKnQwDpl9snVkmXu5PNBGS8HGO6kMI4AjGKKWERps2tofVWMkjqQSxWcLJbZC66O1qG5
+	 h/Bsw1awlWgv39uLH1xlCiqQ0x97YMF3vKnjnh/AG7AZSW/qIfx2Po0ZDTxnfc9o9kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405194;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	b=RcwaAlc39/BmfXieP/KShFfhC5cJi7z8eIskOR2G7oKZ7mZcrt17Rn4C/Zwc/iizbtSd
-	 Z2Bv4USqz0BJSM7CHdiTaYXGCATrddzGCBd3TbWiNs5Wv2OeUkiapteD8+wyFJgfdy6Lh
-	 caTONy5tiMQrL6QR/VIKqUEpNNlXh5twvjJXzOQ5KxzCce847lbciUwjZ62kzK0jvAVMC
-	 LxOIPty/YCZG4kPBUfPzJ7nJYfN1u0Xj2fmpUWnxHYtL8KhuWvkKrF5Awwso3gpnQbckh
-	 7X9r7DO83XIJ6hzBKJiZEnp7r0lW0IN5kzEkK2Q2+K4Stu3LVrE8732ronEN/q3JguQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405383;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=ARJlthQVR4bM5gIY9o2lbfmT5MbA+GotPXCIRoSGy+o=;
+	b=DTHLtB+OCJph27JnKvNlJ+xvp53XMcGRMHRujQg1T+hH9po6TXzNuufw1AANNP8hdWmK
+	 NwyQzNtDSPl6eZv+UF+tTS/uaALDK6mD2UZUyOAfZFMbJN7s1WqMItk81wpOpzh/93nxr
+	 /9nhSTyVH37sY8LaiqP49Uwdvp8e9i1Vu9uNjoTNEAIVNON8C7LTuXB5p/mXeYJ1iT/6G
+	 BRvHo0vrZ9Psxz4/GAqkoiSmKMqBKxN/Tq77md6fesz5/0VoAWr6NvXWOdkCgD6aFnEDO
+	 rfzJSkoGSSyCkq2DwZ+XdnFGmvmEuzKVXY3Jq9m0nLoz5sfF3/bQRpIN6KTtPmPXucQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=boiPqYV9;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1653606A32C;
-	Fri,  4 Dec 2026 17:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D200A606A32D
+	for <mfd@lists.linux.dev>; Fri,  4 Dec 2026 17:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D200A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E301F00A14;
-	Fri,  4 Dec 2026 17:26:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405194;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XnEgatiErAYeT1dj2wP/xGqER8jWNJ0ijTQh9FT2OQyN/NNcEfKuHb6bEDSzRvO4k
-	 p3PNPgIEvtKNdoDreYdmbTxDP/1pyw9jrj4rWOa8Och1241atDxmvDajXWIYWxhG0j
-	 YFej0OtOqYXov56bQkIjvOmGXNn0YQSG04iMqS3wdzth65WqG1ZKRp//WHrwNRJ5WI
-	 hlwuL98J3Mw+Z3oVjlo0Z9Ddo7IiuTF8v8611BCaRafCEk3Rena1wIKHOmDnjGJCwq
-	 1lmJVIrxOyOeSOaU2lWku21JdUh/kclZ8olGOZenuCEkdVT9MMqZfdDr9RAkZYgcy0
-	 YuEMXWpxpu1WA==
-Message-ID: <f9811ca2-3d8e-430b-9810-63e600507c36@kernel.org>
-Date: Fri, 4 Dec 2026 18:26:21 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=boiPqYV9
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso621034a91.0
+        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 09:29:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796405382; x=1797010182;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ARJlthQVR4bM5gIY9o2lbfmT5MbA+GotPXCIRoSGy+o=;
+        b=kzhg5Yg+7Ibl1kjSB4cPK7Um3k2bzpGMMPvnsWGsIsj9SmOdOI3xCiqg9CNntWoxwo
+         2jS1aEEpIl10WlirfA7EKrsM1cLyw/zJWA8Vz7MyhraeYkdHaxDtorntSzQuMX4sCDi4
+         j5ziAQ/tE+QbJJw+99moR0po/uP86jHqsbcjbqSRlBT6OWIMM4FCvMFWtdWlJzQ2idEX
+         ortdFOKH17450mRqUAxNY7sgQlcBbV76DhVj4mAKt1zCcK5RgJrPwYWJHIQrYDKZks7K
+         B/FbFGhrmrDUG1XTj0WcHUuoJoyqxVTACfSQzTuWICkOe+d/XQsznMrNaAC1FRVYOBQ6
+         ot3A==
+X-Forwarded-Encrypted: i=1; AL+hErF9hprpH9u1OT5hhXpBMh3v13dwWwfJ8YXJ0AD2KCHvpNFLLP0cNyeFPQFEhX3fN2ErXGA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHDdGQhXnMI8N8YvER9CORNt/qnUd5+7oh2ayZf6IQJVU6C1tSt
+	KF4Ou/5datVKXOUPj40LaeKjFXu/vsS5Ml7ltmWX6oI22R8L4YrSQSl8Zqn/xVOapHCOwEZED57
+	S3FQ3C7DqGZr9h61C2aeOKQosCcbb/37c72Z8yvZ+fGBukYwLUTEgekOlTYKD+uJv0sGFmii3il
+	renUKuHosA9Sq072ce9naTf2tqlJYPut1WnAqtngzhlYwciueQUt8tsorXy8YthNG0VkxXYR6dL
+	muL20Ei
+X-Gm-Gg: AZFdTZeb5jxTyxpH/JI/Aeuoo61JwXWHuwmrMWC7IeAkeM4FPlE+7AWhRvo3YYxwuVb
+	ZUNjHdAKskivBpf6Q846hvef8ywLavg30Caj5Ph2+qFZjzeyk9CkAKkk1aeQBGsUVWql+DoC+O1
+	+zBGAmJJrQoOMSIfxSJWgPutJv8+8RfqJgMFMNRUoyrCFb3cheyRhCJNTsIubN4OPER1ezAkTuM
+	1ODXVljYwcGRHWI2+zNEh1Ynzvhl/PRNv1iBEfRiOBq1T/KoNE4KgWaqdqaTCC5c410PPHNMEfi
+	yGV8BYgF4IR85PkE3mWYvL5ErvGbOkUh0cc8Md12ksZ78F2N3hGglDz76DEy4037GB1rZoWBVKR
+	j98K730XzCQoPDEMPQtqKMHts04Pqvc/SfBX8fY8tAVJrTDWfIHiAlR5b5mSYQzNT2jvdr3wi+t
+	KhQdb7l7Nk7PGvgxUEYgweg4Ko1KV6Ah743VNG
+X-Received: by 2002:a17:90b:4a8b:b0:3b5:d94a:fdeb with SMTP id 98e67ed59e1d1-3b5e054f80amr2015588a91.6.1796405381805;
+        Fri, 04 Dec 2026 09:29:41 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5ddb91193sm2034457a91.1.2026.12.04.09.29.41
+        for <mfd@lists.linux.dev>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 04 Dec 2026 09:29:41 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4dca1ef03so15507067b3.2
+        for <mfd@lists.linux.dev>; Fri, 04 Dec 2026 09:29:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796405380; x=1797010180; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ARJlthQVR4bM5gIY9o2lbfmT5MbA+GotPXCIRoSGy+o=;
+        b=boiPqYV9Zu6kmUTyaQzCz5JhHf0/oQ2+bCpGg9iGNZ4wF8x2EeXinJzMStLGEQzQkr
+         XJhmBnScDoizyMVfP7nmCnc62CiTYqvFeetYU9cUj2dJbNJBwFw74zL0OVKU3mRrt41U
+         4UE3Gz6Ztyp0Hzcs9MXZUKquiLXjzsl1FVuzs=
+X-Forwarded-Encrypted: i=1; AL+hErEeHILAP+XQhHpVj7/7S6GosEQSqUd6rkKCXk7ZbCjfEZWD9fGjyquAG9CtiHsmdqQlhO0=@lists.linux.dev
+X-Received: by 2002:a05:690c:58d:b0:8ac:46ff:d376 with SMTP id 00721157ae682-8b660d4a8edmr15161367b3.28.1796405380337;
+        Fri, 04 Dec 2026 09:29:40 -0800 (PST)
+X-Received: by 2002:a05:690c:58d:b0:8ac:46ff:d376 with SMTP id
+ 00721157ae682-8b660d4a8edmr15161227b3.28.1796405379953; Fri, 04 Dec 2026
+ 09:29:39 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -51,79 +98,308 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-To: Aditya Garg <aditya.garg@linux.dev>,
- Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
- <axLKYu1AxH7NJF1Z@ashevche-desk.local>
- <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261204151052.393800-1-wafgo01@gmail.com> <20261204151052.393800-3-wafgo01@gmail.com>
+In-Reply-To: <20261204151052.393800-3-wafgo01@gmail.com>
+From: William Zhang <william.zhang@broadcom.com>
+Date: Fri, 4 Dec 2026 09:29:27 -0800
+X-Gm-Features: Aa3M54rzjlDeRv1n0FLQSZEkQSUgxhlfIB0FTDqv_WTSsQhso7HANt7jjgGrJD4
+Message-ID: <CAHi4H7FF6FNFumAcQYNSC2P9SuexwRp7C_08fEoTbqtZ3gp0ww@mail.gmail.com>
+Subject: Re: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Lee Jones <lee@kernel.org>, Ray Jui <ray.jui@broadcom.com>, 
+	Scott Branden <scott.branden@broadcom.com>, Russell King <linux@armlinux.org.uk>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Jie Feng Ho <hjf3108@gmail.com>
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="00000000000098d24d0661d2386f"
 
+--00000000000098d24d0661d2386f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Wadim,
 
-On 04.12.26 15:48, Aditya Garg wrote:
-> 
-> 
-> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
->> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
->>> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
->>> work correctly on T2 Macs, so the clock from the SMC is
->>> used instead.
->>>
->>> On these machines the time offset is kept in the SMC instead
+This smp enable method was already added by Linus recently:
+https://lore.kernel.org/all/20261105-genexis-xg6846-smp-v7-3-rc1-v5-2-4103d=
+f2588d3@kernel.org/
 
-[...]
+Thanks,
+William
 
-> 
->  The logical split is good enough IMO. Pretty much same as what Asahi Linux did. 
+On Fri, Dec 4, 2026 at 7:11=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> wr=
+ote:
+>
+> CFE without secure firmware does not provide PSCI. It keeps the
+> secondary cores in WFI and on wakeup they jump to the address in the
+> GPIO GeneralPurpose register (0xff800568).
+>
+> All cores wake up together, so use a holding pen like mach-versatile.
+>
+> Tested on BCM6755 (ASUS RT-AX56U).
+>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  arch/arm/mach-bcm/Makefile         |  1 +
+>  arch/arm/mach-bcm/headsmp-bcmbca.S | 36 ++++++++++++++
+>  arch/arm/mach-bcm/platsmp-bcmbca.c | 79 ++++++++++++++++++++++++++++++
+>  3 files changed, 116 insertions(+)
+>  create mode 100644 arch/arm/mach-bcm/headsmp-bcmbca.S
+>  create mode 100644 arch/arm/mach-bcm/platsmp-bcmbca.c
+>
+> diff --git a/arch/arm/mach-bcm/Makefile b/arch/arm/mach-bcm/Makefile
+> index 6baedf4c6..d13011a8d 100644
+> --- a/arch/arm/mach-bcm/Makefile
+> +++ b/arch/arm/mach-bcm/Makefile
+> @@ -60,4 +60,5 @@ endif
+>  ifeq ($(CONFIG_ARCH_BCMBCA),y)
+>  obj-$(CONFIG_DEBUG_BCMBCA)     +=3D board_bcmbca.o
+>  obj-$(CONFIG_SMP)              +=3D bcm63xx_smp.o bcm63xx_pmb.o
+> +obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)     +=3D platsmp-bcmbca.o headsmp-bcm=
+bca.o
+>  endif
+> diff --git a/arch/arm/mach-bcm/headsmp-bcmbca.S b/arch/arm/mach-bcm/heads=
+mp-bcmbca.S
+> new file mode 100644
+> index 000000000..9e7d462e8
+> --- /dev/null
+> +++ b/arch/arm/mach-bcm/headsmp-bcmbca.S
+> @@ -0,0 +1,36 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + *  Copyright (c) 2003 ARM Limited (holding pen from mach-versatile)
+> + *  All Rights Reserved
+> + */
+> +#include <linux/linkage.h>
+> +#include <linux/init.h>
+> +#include <asm/assembler.h>
+> +
+> +/*
+> + * Entry point for secondary CPUs on BCMBCA (CFE, no PSCI).
+> + * This provides a "holding pen" into which all secondary cores are held
+> + * until we're ready for them to initialise.
+> + */
+> +ENTRY(bca_secondary_startup)
+> + ARM_BE8(setend        be)
+> +       mrc     p15, 0, r0, c0, c0, 5
+> +       bic     r0, #0xff000000
+> +       adr     r4, 1f
+> +       ldmia   r4, {r5, r6}
+> +       sub     r4, r4, r5
+> +       add     r6, r6, r4
+> +pen:   ldr     r7, [r6]
+> +       cmp     r7, r0
+> +       bne     pen
+> +
+> +       /*
+> +        * we've been released from the holding pen: secondary_stack
+> +        * should now contain the SVC stack for this core
+> +        */
+> +       b       secondary_startup
+> +
+> +       .align
+> +1:     .long   .
+> +       .long   bca_cpu_release
+> +ENDPROC(bca_secondary_startup)
+> diff --git a/arch/arm/mach-bcm/platsmp-bcmbca.c b/arch/arm/mach-bcm/plats=
+mp-bcmbca.c
+> new file mode 100644
+> index 000000000..e888a2a37
+> --- /dev/null
+> +++ b/arch/arm/mach-bcm/platsmp-bcmbca.c
+> @@ -0,0 +1,79 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * SMP for BCMBCA Cortex-A7 SoCs booted by CFE without PSCI.
+> + *
+> + * CFE keeps the secondary cores in WFI. On wakeup all of them jump to t=
+he
+> + * address in GPIO GeneralPurpose register, so we hold them in a pen.
+> + */
+> +
+> +#include <linux/cacheflush.h>
+> +#include <linux/delay.h>
+> +#include <linux/init.h>
+> +#include <linux/io.h>
+> +#include <linux/jiffies.h>
+> +#include <linux/smp.h>
+> +
+> +#include <asm/smp_plat.h>
+> +
+> +#define BCA_SMP_BOOT_ADDR      0xff800568      /* GPIO->GeneralPurpose *=
+/
+> +
+> +asmlinkage void bca_secondary_startup(void);
+> +int bca_cpu_release =3D -1;
+> +static DEFINE_RAW_SPINLOCK(bca_lock);
+> +
+> +/* pen runs with caches off */
+> +static void bca_write_cpu_release(int val)
+> +{
+> +       WRITE_ONCE(bca_cpu_release, val);
+> +       smp_wmb();      /* before cache clean */
+> +       sync_cache_w(&bca_cpu_release);
+> +}
+> +
+> +static void bca_secondary_init(unsigned int cpu)
+> +{
+> +       bca_write_cpu_release(-1);
+> +
+> +       raw_spin_lock(&bca_lock);
+> +       raw_spin_unlock(&bca_lock);
+> +}
+> +
+> +static int bca_boot_secondary(unsigned int cpu, struct task_struct *idle=
+)
+> +{
+> +       unsigned long timeout;
+> +       int released;
+> +
+> +       raw_spin_lock(&bca_lock);
+> +
+> +       bca_write_cpu_release(cpu_logical_map(cpu));
+> +       arch_send_wakeup_ipi_mask(cpumask_of(cpu));
+> +
+> +       timeout =3D jiffies + HZ;
+> +       do {
+> +               smp_rmb();      /* pairs with bca_write_cpu_release() */
+> +               released =3D READ_ONCE(bca_cpu_release) =3D=3D -1;
+> +               if (released)
+> +                       break;
+> +               udelay(10);
+> +       } while (time_before(jiffies, timeout));
+> +
+> +       raw_spin_unlock(&bca_lock);
+> +
+> +       return released ? 0 : -ETIMEDOUT;
+> +}
+> +
+> +static void __init bca_smp_prepare_cpus(unsigned int max_cpus)
+> +{
+> +       void __iomem *reg =3D ioremap(BCA_SMP_BOOT_ADDR, 4);
+> +
+> +       if (WARN_ON(!reg))
+> +               return;
+> +       writel(__pa_symbol(bca_secondary_startup), reg);
+> +       iounmap(reg);
+> +}
+> +
+> +static const struct smp_operations bca_smp_ops __initconst =3D {
+> +       .smp_prepare_cpus       =3D bca_smp_prepare_cpus,
+> +       .smp_secondary_init     =3D bca_secondary_init,
+> +       .smp_boot_secondary     =3D bca_boot_secondary,
+> +};
+> +CPU_METHOD_OF_DECLARE(bca_smp, "brcm,bca-smp", &bca_smp_ops);
+> --
+> 2.56.1
+>
 
-Nope, this series here is *very* different. Please take a look at those 
-series again if you truly believe that they are similar. There was no 
-treewide and similar weird things in there. There were at least three 
-separate series for SMC support because a single series would've been 
-much too large.
+--00000000000098d24d0661d2386f
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-I've only looked at the first commit which could probably be its own 
-mini series that could land first here but I wouldn't be surprised if 
-the other commits have similar issues and should also be split into 
-smaller logical chunks.
-
-
-Sven
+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
+PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
+48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
+/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
+6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
+AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
+L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
+BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
+A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
+BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
+NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
+VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
+HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
+7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
+w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
+fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
+4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
+nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
+TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
+drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
+TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
+/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
+WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
+BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
+IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
+CwUVGz5DhCdcE/e7wjwgThQ8nR+xMFJVRDVyqfKZ+T0wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
+ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjA0MTcyOTQwWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
+AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
+BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAgJhjb0HI77LnG0mAdn1CvOhEkq2kJBK4c+d8
+0iWnsMxhWu0GDddwX1QfCgsacLz6EYHswW7mFJjFobF3+v4V7U7q8ohnoHqy+qJd9FHQ122LHjkp
+DA5dJ14VDMyvLscxteoTU/JZY7n7HTPX799vZ5hdTcSAB0qWZnkzh3z7Kf6pMJwqdRnFvqJGQHPT
+Jz2USg+3uk5x70Xscvq5aNw1O+o+Y1V1+moFr5Oi2T520GR7Ski458v2e7sYKPAJoe1EBeq4JNHm
+3XViu2sb/N5oXKa8vXGrpymNRpXsRiaL5h7fcLU3OCsxosoUbMgwOI+/jEqw73i9wgeVGXoZEIN1
+/g==
+--00000000000098d24d0661d2386f--
