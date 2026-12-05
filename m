@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472193;
-	b=0D5o4ynDDiA5KTYmrsxBiVECnnc1pQyW0nyHl4xLQJ/9EFXXSlJsjWgzeDn4EQKCs9tk
-	 0RmmSZjkCkCNAscnbXH02uPpWb4gcDFLq5gBc9VeCU1qUX9GOfdwIplB5zFrIVgk5PP9E
-	 WQdrkW24n1xJ8MyxoNH8zxjbA7BBJvJmb6eUSufRH0cJYCWE1OX7aRzD4ulvSUXz1nyYL
-	 oQm46V6PTa25H6q9pFSAzabUG9FGlLyBMhAmVzzXDpArVw8lswmgyUrDu5WMwdpNO29Kw
-	 INgL4Uqa6+4jlH5CRf0vi32AANCSZoQQwDn8xHPL1aBPzTO5OmEeTzHEinbAxMgQQUQ==
+	t=1796480480;
+	b=U2ud/k2PX/o4ArHFK2/h71oS8fxF5Txdl5/Zt0KizAHN+TDegV8MNMrQ3w1l1u7RLIcZ
+	 swSM5Zy0u3sSq47zPs/Zn8vuyjTGXplerPdWObRqZvQMKUYvLmghJR+e/E2F162muXIVr
+	 yQMp2n+U6x36Ak0kC0eC14eXBbSqByJrksLeCBXBtuCF6FwnlcgNANX1T+YCv8EpGh1YG
+	 GV30QYdmpr6yEvhb8mndaVk/uEB24X6F6++hdyIzCsuZnJXBnKarz6zOQCVpAl/KGnvwN
+	 VR/lnwPskuyfNKFMk9s6VMzGFCaL/1D032V92PtaJiKnkZft3l0g6NfAHZbypLZnU6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472193;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=akSxzKCK+PBL3GsnnKuhMGaKrgyqRix7CeuStZ8cfcg=;
-	b=U1FNhnw7QiZLFtVSHAVejk9/LgmyOb6fn5m3BBveAoVz2nD1JZW14/5ELlmgZHqEDgBA
-	 ETHolSFnZdGD4XFwJ343XND1YYBKAalWPWpq2y1cjVz31ISmVFAUKDVxnjLkeWs9dGAQM
-	 J4eAbp4ZYuK7gzgTP2E7gCuhTLjLBNLO7XpfdjdfilFbVgo1mnnxIepiwksblOcFYoR+F
-	 /mAB5Y+S7D8XGPkx29DbxSLgaY3FR04C4VnwXVbYRiCJBiXGZkXGafzPATksq8FS0vb4K
-	 eLOo6n//YvxO3SF1s1yOw0p2rGT2uprvy5eWh8D/3XpfBIPTU6TgsQ7PIzwkJjpAjWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480480;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MjWAL2C0sLFQPC3QI5JMZSc2CjhMF+jpZRItD4ub4Vw=;
+	b=KUy2giMMCc1dlWixQyNdxW0Ru+KL/fWN1zy/FNJGwaq07XO9v8gH9E5l9UPurb3PDEzM
+	 WbaaQuR9H0Exz1SQYTU+SyxdYvtbTIeZfTlhYQ60LcKamr+WcZNn1Q/sN2fpdbUN49M4c
+	 VFkxSuhrP011M1cEFRFq+YRfhzOqwsJPNSdlzJaWQ+C6Er/77d482SHrJEkf7jLxTtHba
+	 W/VAt7WIuyHFmKzfoYrg89UEhGZYavtBAJUkPHGDl2Hb0zV7BLzaZ8gJIVfy/WWE9qbZY
+	 iOLBaIVHgEH2RzVUTNSNsmaj2/caqIdyPYtC/osZCxNupR2jesvb93xjPmzNuBQPF/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O6/J+Yo4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gPwm/pFE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BDF606A322
-	for <mfd@lists.linux.dev>; Sat,  5 Dec 2026 12:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE2D606A32F;
+	Sat,  5 Dec 2026 14:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6/J+Yo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380951F00A07;
-	Sat,  5 Dec 2026 12:03:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPwm/pFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B1EE1F0092B;
+	Sat,  5 Dec 2026 14:21:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796472192;
-	bh=akSxzKCK+PBL3GsnnKuhMGaKrgyqRix7CeuStZ8cfcg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O6/J+Yo4XYVUIMzlnNdTUmxe0p84P6eIlxcdcH+wHDLRLbtFH25FsGfdwZoOZOxHQ
-	 gVQgL6ZzRytC0Woy+jPbGqic1f04ldwdbyrgzpCXD6Q6XgE5Al8fpfwqhXJu0Lc4wI
-	 qcyDmcOkyQd+IoYU0CCpsApisKKS4JV7ZsAOkOV0O2Pd8RLbfoiU0x73U4gp6Zp0dQ
-	 iUJ+n+GhnoVVbFj/ceY12ubQhBDp3OVZW+rlt7rhJSEJO0HicU86OepqRVGkJ3C7No
-	 WNB1lVDE+t/A3mmTwQZ3YWj0Hha+FSXldnWCIBxZqGyKEFhDuL2tbHFVMoTTnOJeic
-	 mz1+kFJv5s0mA==
-Message-ID: <sashiko-outbox-251485@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/5] mfd: ocelot: Support the LAN9645x switch family
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SmVucyBFbWlsIFNjaHVseiDDmHN0ZXJnYWFyZA==?= <jensemil.schulzostergaard@microchip.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 12:03:11 +0000
+	s=k20260515; t=1796480479;
+	bh=MjWAL2C0sLFQPC3QI5JMZSc2CjhMF+jpZRItD4ub4Vw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gPwm/pFE6LX3QY2x9I5NT/KhQyqnafeR1OPDtIUneWDPmjes4xES66X7q7fKNB2IL
+	 gUVvelc6VLq/n7/H9/ksOlHZ697BQeFs/sXkI0ivx2lSYBkovnNKEMVZbfnLWqRvO/
+	 9l6bJswSbn2bQZd3eErg2Pm1AxxeBWPkJOCjEk0EXB2fXajAUx4ONtem7kB8VJW6vq
+	 XQ23Q3bb4ZA09XH1CKghVm4AwidxI9c8vdtrI5SxztQL+k311dbA5V6NbuFqeiLy7z
+	 CUtEjrbJUdvBSxD8PFnnAenaY6/Py5J9GDBnVApqTDAmlZGEbYNFkLxn2yK8mPAzoH
+	 TapqEG0z8v37Q==
+Date: Sat, 5 Dec 2026 15:21:15 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Shaunak Datar <shaunakkdatar@gmail.com>
+Cc: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, nicolas.ferre@microchip.com, alexandre.belloni@bootlin.com, 
+	claudiu.beznea@tuxon.dev, devicetree@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT
+ schema
+Message-ID: <20261205-comical-adept-guan-2eaef7@quoll>
+References: <20261204213115.366227-1-shaunakkdatar@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,15 +58,30 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204213115.366227-1-shaunakkdatar@gmail.com>
 
-Sashiko has finished reviewing this 5-patch series:
+On Sat, Dec 05, 2026 at 03:01:15AM +0530, Shaunak Datar wrote:
+> Convert the Atmel SMC binding to DT Schema format.
+> 
+> Changes during conversion:
+> - Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
+> - Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
+>   ranges and the ecc-engine child node, as used on sama5 SoCs
+> 
+> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+> ---
+>  .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 105 ++++++++++++++++++
+>  .../devicetree/bindings/mfd/atmel-smc.txt     |  22 ----
+>  2 files changed, 105 insertions(+), 22 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
+> 
 
-- Patches 1-3 and 5: no issues found.
-- Patch 4 ("mfd: ocelot: Add support for the LAN9645x switch family"): 2
-  potential issues (2 Low)
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-A detailed review has been sent as a separate reply to patch 4.
+Best regards,
+Krzysztof
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mfd-ocelot=
--add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com
