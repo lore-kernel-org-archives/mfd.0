@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521368;
-	b=F7Zza0TMuInwdahlml1wzVUDr02taBGf7o5fn4jYWOMQn0zIEQkr24lwRKdck8fSJYaU
-	 ERmk95G9cM/D/sDiUQRH/48d6U8zF3+jt63S8BCOl9Jes3M5iHVzIrkX66DI61Bk7FW4X
-	 x0Pv2XVzMyQNUgzUhslIVtDXQjEUP7h7pDyrQxdwwlEhyJb32G1ol46x5nXLdHiy05SWm
-	 nqVU+61OeRmMclDj+dCcLGUMqiBwqcSIZizjlbD6S6I82DASEy1T7a/cgPt3i+NS2ZXAq
-	 77KkZ8R/og/bIPXDWvOEKmItozZLKZwdjBej4zD32XHRTrbq6x+RAkMu7KkskFL71eg==
+	t=1796522035;
+	b=T+JYUYEFjXGxuLvp0MDJeURqhv3butWTl9H5Kua/hxxCP7ziD9UM6EscHLXDZMYYPFNf
+	 3sHeDVJiscQKuZeuklilyycWoVXoUr/nmANjE3s57xf99EuojIurUapDF5/nc6ibVurvu
+	 XA33cLctYi/y2jZ133ok+kv51Ib5BSjIqWaIF+H/qkVxF8YpbbLdyXO1wntVKSrBZwIik
+	 60bh5KwM3es2tV8NTvcx5CcYMBCWOWtl0HNMfl5gRqgcnQbeWOsIqoD85U/ZKSLL/frXy
+	 qv1HIscx9uDnFp402D8WfsZYgJ92OHWNlhsOooEP5tE1X6zHlmzluZDlxWju5FdB6Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521368;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=afWkyjsL3ixNr55Ezqjd/bxLHAnokP4ozXpQYL47dfc=;
-	b=CfEhD57kqLR7/ZAS7FH7d0FdMkd3Mb8pG6vh15iCz4Hki9eDtOcEA5KF0y3HGdoHCQLN
-	 3LFfu0mEqMOjVY5ATjW0PZQ7vDA11QfgyeLpS4GufShTlVpxIKIsWUduuQrQjEx455I/x
-	 WYwjVBQhKyftDpcSoPgFfRWvNZX4Tdz5FNEgpvp6gBNqvieFEnR6jMj5iBLQ3qvkLRoXL
-	 8D6oiI0Wephces1mA59NShBUKCqndFT8P/N51ndB7UShpkJLUvuHYYgy+f96QgRP+ldnj
-	 gYULa7XtDD5FxNvxDANmJcgKa2rKqtBDS9uzyob28lr8KSpXnOs+42D3mssatY4GOvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796522035;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=9z1vDs8S+WSVdKry3jXKFNyKbJEC9ZJsH40PU3Uyats=;
+	b=UPx60chyYv7AoPzBysgt2wIQksCTxNCcoWryYLRwqkz4fq9WficWHeEa8jMt8iR+NM/7
+	 7TS3Be+f3uGRfMjyIVQyo6ygJItJTZA9QZUZQ3jh9TVJ8kduYRD92Iq6WM6X4eyeLzQNr
+	 B+zM9tgAvHm6CJx0LScR2ser8D/P/6VRfFReGJLs16orlZStetHeh4ASVev/rGvwrkqiG
+	 usvg+iiQB+PFTE172CkMA6/XQXN4yW/N5O8oENCQ7qRJxxriv6HUUiZDLlJBiMpN4rdS1
+	 +lpbMQdXIweFh1JMexeU9jFzk6o/WYcviOgQBGHi9QPFOcZ1DU9J/0OcDCjaiwT2w+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fbf3wUvW;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cuVe0u8B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36CD606A68F
-	for <mfd@lists.linux.dev>; Sun,  6 Dec 2026 01:42:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E36CD606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD227606A31F
+	for <mfd@lists.linux.dev>; Sun,  6 Dec 2026 01:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fbf3wUvW
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb36f3e;
-	Sun, 6 Dec 2026 09:42:38 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: sboyd@kernel.org
-Cc: bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	andriy.shevchenko@linux.intel.com,
-	lee@kernel.org,
-	mika.westerberg@linux.intel.com,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-Date: Sun,  6 Dec 2026 09:42:38 +0800
-Message-Id: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cuVe0u8B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8301F0092B;
+	Sun,  6 Dec 2026 01:53:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796522035;
+	bh=9z1vDs8S+WSVdKry3jXKFNyKbJEC9ZJsH40PU3Uyats=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cuVe0u8BGV7SKVOZPcrcZfUM6PoeMQHQ9Adyf8gDrpRF0/tDDGl110P3d0KQn9TOF
+	 YaFE/6zWqO6sTF4UjsQthaAcyAbYxd5sdmPpVRcvr7ZO58anYUc9/IOkB15XgqjaGg
+	 vlSqLcSsMQ5rXoefNrl97EJCkyQoR/OPELnKsM2XYRZ8jSTgUvMOzlIhnT53jz3bl/
+	 i4sqgoumoRyVgqF0l71NSEQsebxFtfl1I+alRoHCt8YLhnrjVLYr3P8Mfs3TXMbgSR
+	 Yy3DON7l+irbLfncGRrDJRIcu77DMH6uIWPiolv6ITU82QzcDkAv1L3E0xIryuVXAK
+	 ZKNA5Rp5XOkFA==
+Message-ID: <sashiko-outbox-252043@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tian Xuechen" <202300460064@mail.sdu.edu.cn>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 01:53:54 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,140 +58,26 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24904759603a2kunm2fb0104798abf
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE9LVkIfGk8fQk8ZHRgaT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=fbf3wUvWwXl5pQqY3SohUmt8n4QoDmyH/DTCmWxNYUUj8lNOvgX1+WYCzOZQRe4/FaPSlY+Oz4gjubg5l9aW6AOZFWI7uTBRWRPXofM6TvWtvRg2gg24pOWql1zQAbc4/TjwKRFbWXgieOhNVdAVF288ozXRWcJa90fsz2r9Ytw=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=afWkyjsL3ixNr55Ezqjd/bxLHAnokP4ozXpQYL47dfc=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+>=20
+> Clock cleanup walks the parent chain with clk_unregister(), which
+> does not free the separately allocated providers. It also misses the
+> enable gate when divider registration fails before updating the chain
+> head.
+>=20
+> Track each successful registration and use its matching destructor in
+> reverse order. Export the fractional-divider destructor for modular
+> LPSS users.
+>=20
+> This issue was found by our static analysis tool under development.
+>=20
+> Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS device=
+s")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Clock cleanup walks the parent chain with clk_unregister(), which
-does not free the separately allocated providers. It also misses the
-enable gate when divider registration fails before updating the chain
-head.
+Sashiko has reviewed this patch and found no issues.
 
-Track each successful registration and use its matching destructor in
-reverse order. Export the fractional-divider destructor for modular
-LPSS users.
-
-This issue was found by our static analysis tool under development.
-
-Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/clk/clk-fractional-divider.c |  1 +
- drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
- 2 files changed, 20 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
-index 1c5fdcb..eea7ca7 100644
---- a/drivers/clk/clk-fractional-divider.c
-+++ b/drivers/clk/clk-fractional-divider.c
-@@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
- 	clk_hw_unregister(hw);
- 	kfree(fd);
- }
-+EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
-diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
-index 63d6694..d4edb14 100644
---- a/drivers/mfd/intel-lpss.c
-+++ b/drivers/mfd/intel-lpss.c
-@@ -81,6 +81,10 @@ struct intel_lpss {
- 	const struct intel_lpss_platform_info *info;
- 	enum intel_lpss_dev_type type;
- 	struct clk *clk;
-+	struct clk *clk_root;
-+	struct clk *clk_enable;
-+	struct clk *clk_divider;
-+	struct clk *clk_update;
- 	struct clk_lookup *clock;
- 	struct mfd_cell *cell;
- 	struct device *dev;
-@@ -283,15 +287,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
- 		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
- }
- 
--static void intel_lpss_unregister_clock_tree(struct clk *clk)
-+static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
- {
--	struct clk *parent;
--
--	while (clk) {
--		parent = clk_get_parent(clk);
--		clk_unregister(clk);
--		clk = parent;
--	}
-+	if (lpss->clk_update)
-+		clk_unregister_gate(lpss->clk_update);
-+	if (lpss->clk_divider)
-+		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
-+	if (lpss->clk_enable)
-+		clk_unregister_gate(lpss->clk_enable);
-+	if (lpss->clk_root)
-+		clk_unregister_fixed_rate(lpss->clk_root);
- }
- 
- static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
-@@ -307,6 +312,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 				lpss->priv, 0, 0, NULL);
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
-+	lpss->clk_enable = tmp;
- 
- 	snprintf(name, sizeof(name), "%s-div", devname);
- 	tmp = clk_register_fractional_divider(NULL, name, __clk_get_name(tmp),
-@@ -316,6 +322,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
- 	*clk = tmp;
-+	lpss->clk_divider = tmp;
- 
- 	if (lpss->info->quirks & QUIRK_CLOCK_DIVIDER_UNITY) {
- 		ret = clk_set_rate(tmp, lpss->info->clk_rate);
-@@ -329,6 +336,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
- 	*clk = tmp;
-+	lpss->clk_update = tmp;
- 
- 	return 0;
- }
-@@ -348,6 +356,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
- 				      lpss->info->clk_rate);
- 	if (IS_ERR(clk))
- 		return PTR_ERR(clk);
-+	lpss->clk_root = clk;
- 
- 	snprintf(devname, sizeof(devname), "%s.%d", cell->name, lpss->devid);
- 
-@@ -373,7 +382,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
- 	return 0;
- 
- err_clk_register:
--	intel_lpss_unregister_clock_tree(clk);
-+	intel_lpss_unregister_clock_tree(lpss);
- 
- 	return ret;
- }
-@@ -384,7 +393,7 @@ static void intel_lpss_unregister_clock(struct intel_lpss *lpss)
- 		return;
- 
- 	clkdev_drop(lpss->clock);
--	intel_lpss_unregister_clock_tree(lpss->clk);
-+	intel_lpss_unregister_clock_tree(lpss);
- }
- 
- int intel_lpss_probe(struct device *dev,
-
-base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206014238.3413=
+239-1-202300460064@mail.sdu.edu.cn?part=3D1
