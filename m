@@ -1,55 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514970;
-	b=UKU8eA78QZWdn3JeUe/PMWD1xoB+gjuqlqqo0R3Tb53DqXvmNRqKDhdLO4KbRjfkY05U
-	 ZufGvjhSn6wuWxkpWg/7AI0UBGl2ImC/cNmeD7/6S2bi95HvguxV9hi4h0MDOm/GS9iYD
-	 /1wZ5I/yvLBAY68y7snRSQsfau0EfB5Q1izh1t2ohLY/l5Gbn4VPiazrbS7iRRSa4FyD/
-	 b4xyUR9/9TTQ2xs6Myx8AitTpsIQgEHBTYfObr2pW+M+zdHz0CIJylxxRUo+ZZ25Go7Ta
-	 dQxSfm6CGaPnGOBrc38rtW6nrlEQGtL6RZqpl7T0xXgVvvJyipYb3k/rZzMSw6quP3Q==
+	t=1796518698;
+	b=MbQ5+HRZOZBYGWY5awZDzk8NbSSy0vM5W3VK9HpWrRrSp9MkSEEAorgKB2Ly1407/Lm8
+	 yC9/lqDM91IoT8V12LXPxDYXYVE5DG1Mu9Sq+SRUmQwBycX1uoXTqt/hyu65tB6DROZ62
+	 hlWZQUF1q1IAGHoAJnrZq2l8ZfYTKw+q7sIcmGZf9CWkfwGoZsYAIIt8zCdm76Ji51Luf
+	 6uzEyik99qbRNynQ+6XawRo0xiz5SjTqzvXcSnEZAg/AzEBrrADo9zKEdabanT1NTQqkc
+	 cAHa7Z1YqBt5KT5EN1A2lXrI7O0ft7HHswVqAtXS903IUupY+nTV07gjT+WiWK1BPxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514970;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wsg772TVbUtzT6d7zvYssPrekTQIHgPQ8n7DkVlntCs=;
-	b=PwrSjmCDpS0Ubd16apUCIx3YgLGx0zGDmv/o7+DQvEyzE2TKZUllSQcSWZT0Uifa/O2G
-	 R3Aq3I35cMbZ0i1mNqwbaJc5c5+Zu0SIE+MSu+NQbHk+g38lGF+iXElNCBpyExXfTaPMR
-	 t2htsGKszKK05Q4hKkesHgoN7DWVAk7WOEqQL52Bqh3hQ2HIYlyUOiT5/B2tbdcgaAWaR
-	 568x65bNmyZ1EhRImjGpxy8vJs8qs9zi5xhBURSbOHFRoq6WGoen8H/+5pnc9SjWI2zIW
-	 30qE8gKwRb7UrDeRk6eKOvBa/W9QgED7U3D4cEGv/ON4aKN3wO+bswhrZO8Uq5LjYQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796518698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
+	b=XShoc+0DEcH2hlXs/KFTJcriAnqJw+FkzQgBQFtjG3BuEXdaH5SvJ1CP1FbTgpSFIp3w
+	 cBbG9ZhQF9O5fxk8cXVIVBkve3R/brRM0pm0PGX/KACsEY5xRZYEkYl5iJknQ8IUCgncV
+	 2xKBvoeQPMjfQdBzWJBbC1zpMi60kGVlYDXmwWcgNbE5KjPGq+OEF2tLmRo7D0YTq4MPb
+	 ke+9HJmB90MJW5gUmpJboQOKTcMH0GxUbGnxNH2GmA118J0AlqtuaZYGJFnt7JLhSCmQq
+	 7GBo1oZjI8O/4o8MXPfkVOYMOYGfvWhTuudVKg3SjWEC3LX2h1ewyqL2M/sQj/jwDzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQUpPJ6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qhvMsyrV;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B1D606A322
-	for <mfd@lists.linux.dev>; Sat,  5 Dec 2026 23:56:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CD5606A321
+	for <mfd@lists.linux.dev>; Sun,  6 Dec 2026 00:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66CD5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQUpPJ6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D5D91F00A12
-	for <mfd@lists.linux.dev>; Sat,  5 Dec 2026 23:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796514970;
-	bh=wsg772TVbUtzT6d7zvYssPrekTQIHgPQ8n7DkVlntCs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UdQUpPJ61UqaDUqkC6fjFPfmwdfrcDeAnfJpp1Qv2r7qdrn1eUNrkMoz4maUTOkDZ
-	 Oh9+xilTn/rXl9umnBIoejSXe5ocxD1y3SnXYD8SXFQa5Y/yB4dRtB2Iorjrj1ycr8
-	 crJ/izx36E6pT0MYQe4t63tpLhkB4ofCFZ/wtwP6vaVyjf9oTBUmz+8SbV8OjSIpIA
-	 aXpQD19DBjSsJKtK6Y4XlC4e2Jy4wGCVLmHnpyaV8eZOviNQyvYsbu2L5zmt6kdQta
-	 DgKMBPpNo0WcHYrd8btDLLlPgEN0Q9H8knVE9CkuWBzkOnUXfaIQNqh9NyYxrXQrnD
-	 iNHGP5di6t8vA==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3afea669a82so18442461fa.3
-        for <mfd@lists.linux.dev>; Sat, 05 Dec 2026 15:56:10 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHftsq2cRMsfaPJB9/o0K6YPbR0I6bWFqXPCxv/4VxlL1hnX5ommCIYgeLlAB1VRVkPljU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uECPcW1y4SKhuJjR+bpsB0qKWx5cZkTXGMHYDgxkW3pt5eMH+53
-	XmyV7ZWbjxiQdPzmV9S61rY5WKOZbLabhEUlLsmYZiFZibIrObatsNSJvNsNMFZW0pkUD8m9CgG
-	ZC4q+sS0uUC+5eiMIz2FFTqR6L50paVE=
-X-Received: by 2002:a05:6512:3994:b0:5c1:ac34:5c26 with SMTP id
- 2adb3069b0e04-5c3861ca3b8mr1322706e87.59.1796514969090; Sat, 05 Dec 2026
- 15:56:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qhvMsyrV
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2427071c88.1
+        for <mfd@lists.linux.dev>; Sat, 05 Dec 2026 16:58:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796518697; x=1797123497; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
+        b=qhvMsyrVA4nM+4Q9YJPDa8jFnfXX/hpXlYhe33HyWbOfthe70IOSdUiJxzzTioELKm
+         tzkAe4GcXQwY8MU1fA9KS2kdovg6i/izrVTWe3JA0NVDoMtQZ1bvJrqbRc+HKkhShMXH
+         i2rn9lGVTTYnGrTsQhf/jBA67Mm4jWJ9uDV7sxjYQfV475o+NCWt21eep1wqtKVwVsEp
+         3a7HUk8VrhZqVH6AtEPtEQIEX9tF7T2TzuLXjk4/Qe4Sg3FgF8smRpa0LFwORfi9Ij9I
+         xrLbtiCpJDTG/B16QSsro4ZNAeKBbudVp0+5uzHkxZqxvlfGyu/LTk8f6xYf2znYdASY
+         muIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796518697; x=1797123497;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
+        b=QPp2AI9SYH1aVmpM0gxJWMoVq2uu//M9JcrWMOhQS5XWoTvoC3UNwK7f6/0AxaHErp
+         FemWyzQG6TARO1KcWg3A/eELXsDxHlliah86cgmsM6Lhc1UvPzmnejAALcyOZcln7fme
+         xrc8gfNc7fnk9UWM6U/c4xCe2wB7QDLRLN/P6fzfT+ECKhjL0uw710Wa0R473VoBSHAU
+         3bpVao+hVvggyEYjeZMcM7/hHXR0mdCqfzsh/YyX4n2ZsEWIT2bTtqPnDSOLVWMzdPMg
+         yME52vAU1dgM3nIBysTcg4vp7ejnLaw1+LlhCYyc8iM8cWRMlF7EZ5pug4vad5eQjFzw
+         HUBA==
+X-Forwarded-Encrypted: i=1; AL+hErEOMHAWcbAkJRnYWG+EmADznHPJZB/fmZc6fnfCsEWeNET+wrhwLok9dWlUMK2uzO4ZRBk=@lists.linux.dev
+X-Gm-Message-State: APuU4Z94WmWv1voMW8KMgrKYXep7yBy7mt7Q1vVK2dQa5FP/Q0ktiNes
+	/vCQFbepgYpRd4qgEfxsYnTC1h1avK7ogI8+NRrN6QNJrBv1MzSXI7hJ
+X-Gm-Gg: AZFdTZe+y6dKtG7kPunyF4v98WsW+vWSN7Pcq0OExq1wobVdo4iN/tRoZFeAvaR1YE+
+	KNoboeKY4fiDzzlnXWlS7uasLWcPvGrO28e84D6I/VC5XQ7kGPV9r4juFbnfSR+RbU9Xp6yxMac
+	Ml/i5A2cFTU0XNJSROB4WAACrMwpm6jEZ8VE+AXLBvjNkHOhhj95UzUNbsrM6iowhb4PDqRDPlU
+	BMGtZ7Xhjkple+kpKkJ5ngniTIB+QIHlRVzBj4O2DYgab3ezdbzIv4Q5kZMMdxzHQH07Xm8ZqHF
+	QzHLH+KiJONGx8waCi32eqv6f0/cNVvJpuIewp8pe3N0EbWiBNg0KqA+LpwU+nCzMKZL0xPpqaC
+	K+WsO08/baMqoreFb47UOX8Ia/Br0kntpJrbvdqfLUaeyrX6zmlhGj2+7vjS73NUEdaAzh56p2p
+	MWQowCSIa7c2HTr9NwIHTOQV3Kuqq15LfnFhDGlvFFBn1Lr+6JE0CX9Tr5NNDQDdICFDE+gvz1g
+	PJVO5agNEjijsPLKXRvfY4VsNs2U9wXVFyT18mUS5d3pxxZ+XU31cIifPSEDnHBUgUcoSZcF6n1
+	CW8v9BsQbsMrKYPIRxBY
+X-Received: by 2002:a05:7022:5f0a:b0:1b5:330f:6209 with SMTP id a92af1059eb24-1b5d70e0ffdmr5394301c88.20.1796518697475;
+        Sat, 05 Dec 2026 16:58:17 -0800 (PST)
+Received: from cachybull ([2a09:bac5:49f8:372d::57f:56])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm19367296c88.12.2026.12.05.16.58.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 16:58:16 -0800 (PST)
+From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Daniel Scally <djrscally@gmail.com>,
+	mfd@lists.linux.dev,
+	driver-core@lists.linux.dev,
+	linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] mfd: core: Remove software node after unregistering platform device
+Date: Sat,  5 Dec 2026 16:57:55 -0800
+Message-ID: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,95 +107,104 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com> <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
-In-Reply-To: <20261204131619.5059-6-atharvatiwarilinuxdev@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 6 Dec 2026 00:55:57 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
-X-Gm-Features: Aa3M54qWmivBgNExZjF3NDLo0fjC9JANZaNwsUTX2iRYdaxzhlpEB3EG5XM2TYk
-Message-ID: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
-Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, 
-	Antoniu Miclaus <antoniu.miclaus@analog.com>, Nuno Sa <nuno.sa@analog.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
-	Neal Gompa <neal@gompa.dev>, Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, linux-gpio@vger.kernel.org, 
-	asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Atharva,
+mfd_add_device() attaches cell->swnode before calling
+platform_device_add(), but mfd_remove_devices_fn() calls
+device_remove_software_node() before platform_device_unregister().
 
-thanks for your patch!
+If the child driver propagates dev_fwnode() to a sub-device (for
+example, i2c-designware sharing its fwnode with the i2c_adapter
+device on Intel LPSS), removing the software node first clears
+fwnode->secondary while the sub-device is still registered. When
+platform_device_unregister() subsequently tears down the child,
+software_node_notify_remove() sees dev_to_swnode() == NULL on the
+sub-device and skips cleanup, leaking a swnode reference and
+leaving a stale sysfs symlink that triggers a warning on rebind:
 
-On Fri, Dec 4, 2026 at 2:20=E2=80=AFPM Atharva Tiwari
-<atharvatiwarilinuxdev@gmail.com> wrote:
+sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
 
-> Add a driver for the Sudden Motion Sensor accelerometer,
-> exposed through IIO. It reports the three axes and also
-> drop, orientation and shock events.
->
-> This replaces the motion sensor support in applesmc.
->
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Move device_remove_software_node() after platform_device_unregister()
+so the secondary software node link stays intact until the child
+driver and any sub-devices have been torn down, while still detaching
+cell->swnode synchronously before mfd_remove_devices() returns rather
+than deferring to platform_device_release().
 
-(...)
-> +static int macsmc_accel_event(struct notifier_block *nb, unsigned long e=
-vent, void *data)
-> +{
-> +       struct macsmc_accel *drv =3D container_of(nb, struct macsmc_accel=
-, nb);
-> +       u64 code;
-> +
-> +       switch (event) {
-> +       case SMC_INT_SMS_DROP:
-> +               code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_AND_Y=
-_AND_Z,
-> +                                         IIO_EV_TYPE_THRESH, IIO_EV_DIR_=
-FALLING);
-> +               break;
-> +       case SMC_INT_SMS_ORIENTATION:
-> +               code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_=
-OR_Z,
-> +                                         IIO_EV_TYPE_CHANGE, IIO_EV_DIR_=
-NONE);
-> +               break;
-> +       case SMC_INT_SMS_SHOCK:
-> +               code =3D IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_=
-OR_Z,
-> +                                         IIO_EV_TYPE_THRESH, IIO_EV_DIR_=
-RISING);
-> +               break;
-> +       default:
-> +               return NOTIFY_DONE;
-> +       }
+With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+acpi_unbind_one() moves the secondary node attached by this device
+onto dev->fwnode and clears the shared fn->secondary, so the
+subsequent device_remove_software_node() drops the reference taken in
+mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+so device_remove_software_node() clears the secondary node directly.
 
-I see there is a precedent for free-fall and shock detection being reported
-like this in the ADXL372 driver.
+This change strictly depends on "driver core: swnode: only release
+owned secondary software nodes"; without it, reordering leaves a
+shared ACPI primary node with a dangling fn->secondary
+(use-after-free on rebind).
 
-Still I'm a bit confused: is it *crystal clear* to a userspace consumer wha=
-t is
-going on here?
+Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+---
+Danilo offered to take this patch through the driver-core tree on top
+of Dmitry's series if Lee is fine with providing an Acked-by [2].
 
-Have you (or anyone else...) considered just adding IIO_MOD_FREE_FALL
-and IIO_MOD_SHOCK_IMPACT? Wouldn't that be easier to understand
-that this dubious use of IIO_MOD_X_AND_Y_AND_Z and
-IIO_MOD_X_OR_Y_OR_Z?
+Changes in v2:
+- Rebased on top of Dmitry Torokhov's series "driver core: swnode: fix
+  release with shared primary fwnode" [1], which tracks secondary
+  software node ownership via DEV_FLAG_SWNODE_ADDED and handles
+  detaching shared primary fwnodes automatically in set_primary_fwnode().
+- Dropped the shared_fwnode / set_secondary_fwnode(dev->parent, NULL)
+  workaround from v1, which leaked cell->swnode on non-ACPI shared
+  primary fwnodes.
+- Documented why the reorder is safe with DEV_FLAG_SWNODE_ADDED and
+  its hard dependency on Dmitry's patch 1/3 in the commit message, and
+  added an inline comment in mfd_remove_devices_fn().
+- Tested on Lenovo IdeaPad Slim 5 16IRL8 (Intel LPSS / i2c-designware,
+  ELAN06FA:00 touchpad: 10 intel-lpss + 3 i2c_designware unbind/bind
+  cycles) and KUnit (platform-device-swnode, property-entry,
+  software-node-links).
 
-(Really a Jonathan question but I wanna raise it, perhaps existing
-drivers like ADXL372 would need to be changed because two wrongs
-don't make one right.)
+v1: https://lore.kernel.org/r/20261204181605.22364-1-cesarcibrian.ai@gmail.com
+[1] https://lore.kernel.org/r/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com
+[2] https://lore.kernel.org/r/DND6CYGDKSSC.1ZXTPX17DK3GF@kernel.org
 
-The orientation thingy I don't fully understand, we usually deduce orientat=
-ion
-from gravity and a mount matrix translating it such that you can see what
-way is "down".
+ drivers/mfd/mfd-core.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Yours,
-Linus Walleij
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26..c425efce7 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -368,9 +368,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	if (level && cell->level > *level)
+ 		return 0;
+ 
+-	if (cell->swnode)
+-		device_remove_software_node(&pdev->dev);
+-
+ 	scoped_guard(mutex, &mfd_of_node_mutex) {
+ 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
+ 			if (of_entry->dev == &pdev->dev) {
+@@ -383,6 +380,14 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 					       cell->num_parent_supplies);
+ 
+ 	platform_device_unregister(pdev);
++
++	/*
++	 * Sub-devices may share our fwnode; drop the software node only after
++	 * they are gone (device_for_each_child_reverse() holds a ref on dev).
++	 */
++	if (cell->swnode)
++		device_remove_software_node(&pdev->dev);
++
+ 	return 0;
+ }
+ 
+
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+prerequisite-patch-id: ed0efd312ca226c19c3c6916586712f824a1b169
+prerequisite-patch-id: 81bc64d09d9fff08f990ad2644078b100f3ee30d
+prerequisite-patch-id: 411121a99a0e343557184b4b20615ca0b5ceab02
+-- 
+2.56.1
+
