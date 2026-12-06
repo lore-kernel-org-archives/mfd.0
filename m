@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796519428;
-	b=gAqHu88G10rgVnpni2+zct3RijZ1OG8NtaiG/vzb/8BjAJcPlsLOw1UwTTPXVvQ/g69e
-	 zrii/aDS+sNnYl7kFG+y1KpH03HbQL4K1Ncylme9Zk+b+oLR9vZYfqPzszLvzyPoLsXJ3
-	 t4JzJnYSRiSJfDluj5zMNVVbQbuVr5zrG+wNWJCSngLNePdhc2W/30RxPaK1HCA8Cl8f3
-	 c1xgwGyH5YHH+qFaRGqQLyHXLFDSAtM0J56VsEV5+tHhi4QRJ5ktw79OSdRj9Nka8O5Og
-	 5dFDYms/Mq4I7lTR4uJsnHfc8cR8d3clIQbORsc0fJBskuCPdL6Mu+4XmYeUku5rgJw==
+	t=1796521368;
+	b=F7Zza0TMuInwdahlml1wzVUDr02taBGf7o5fn4jYWOMQn0zIEQkr24lwRKdck8fSJYaU
+	 ERmk95G9cM/D/sDiUQRH/48d6U8zF3+jt63S8BCOl9Jes3M5iHVzIrkX66DI61Bk7FW4X
+	 x0Pv2XVzMyQNUgzUhslIVtDXQjEUP7h7pDyrQxdwwlEhyJb32G1ol46x5nXLdHiy05SWm
+	 nqVU+61OeRmMclDj+dCcLGUMqiBwqcSIZizjlbD6S6I82DASEy1T7a/cgPt3i+NS2ZXAq
+	 77KkZ8R/og/bIPXDWvOEKmItozZLKZwdjBej4zD32XHRTrbq6x+RAkMu7KkskFL71eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796519428;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LD0cwVXcWVroYiwpUM5MRrwUEqQ1XJUgV8+ItLmHrw0=;
-	b=jHHDf75JQz0e6N5tfejp0mqrooeYIEJyt9pia/9Q/6B0dM38t4hrpMaF1WAOI5nGZ7wt
-	 CD7OfUsKl18oTjztPz8WmYLPmcEnnbFHpI3lHIfVjGEurzFlO3gwhquKi0V1TD8L32L6m
-	 iYGxx8PHCQ5Wm353qh2UfDxkD/DXRFb6iMnLQcEdfNpsYFBRXbXZ6/7rI7WfRtxn+SIVV
-	 KRvMzDNu768BobbfyAcgkUZHO1/i43WR+u7tXupCdrzXZk3UKeFF/A3ai2I3lricfZv8j
-	 LEkLJztoSPXbj08Mipf/WHpqVZDmOMl0FMNs0CQM7PCdKyKIebThRTGY8R05oWVIgwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796521368;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=afWkyjsL3ixNr55Ezqjd/bxLHAnokP4ozXpQYL47dfc=;
+	b=CfEhD57kqLR7/ZAS7FH7d0FdMkd3Mb8pG6vh15iCz4Hki9eDtOcEA5KF0y3HGdoHCQLN
+	 3LFfu0mEqMOjVY5ATjW0PZQ7vDA11QfgyeLpS4GufShTlVpxIKIsWUduuQrQjEx455I/x
+	 WYwjVBQhKyftDpcSoPgFfRWvNZX4Tdz5FNEgpvp6gBNqvieFEnR6jMj5iBLQ3qvkLRoXL
+	 8D6oiI0Wephces1mA59NShBUKCqndFT8P/N51ndB7UShpkJLUvuHYYgy+f96QgRP+ldnj
+	 gYULa7XtDD5FxNvxDANmJcgKa2rKqtBDS9uzyob28lr8KSpXnOs+42D3mssatY4GOvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opKwEHCy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fbf3wUvW;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1F1606A31F
-	for <mfd@lists.linux.dev>; Sun,  6 Dec 2026 01:10:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36CD606A68F
+	for <mfd@lists.linux.dev>; Sun,  6 Dec 2026 01:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E36CD606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opKwEHCy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A9D1F0093B;
-	Sun,  6 Dec 2026 01:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796519428;
-	bh=LD0cwVXcWVroYiwpUM5MRrwUEqQ1XJUgV8+ItLmHrw0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=opKwEHCy0JiULOeVz70Xy6omc2zRGaiL0PjtfMCecj8Hi2eDS2vaByFKn9/Ke4fQe
-	 JWm4Zhsox+ANa/Yf8bWy6jwn/PYAk6aI8pJh7geXDMmMbcCERgiPeykc6SNmKtol7W
-	 8Xy6buqbWsMiLgf65c2FeM0BAiKvHVnAXv+QwWi7Fu9dRgNojhVbz5qqm7Ohp+KtwF
-	 e+ivF2osoofFg7o9K3sRjDFBdVj5msYEkRUJ7v6Qky3GQl+uY7MxhR5mui564OG5Ln
-	 V1rdMY19dvC4HOtCui/a3mKY6q6tZjy7Kd/a3FtmIuBlsfo+Y/Jv1VypH/kboEFnss
-	 O6Xg5FIBbxb6Q==
-Message-ID: <sashiko-outbox-252022@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
- platform device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cesar Cibrian" <cesarcibrian.ai@gmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
-References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 01:10:27 +0000
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fbf3wUvW
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 6fdb36f3e;
+	Sun, 6 Dec 2026 09:42:38 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: sboyd@kernel.org
+Cc: bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	andriy.shevchenko@linux.intel.com,
+	lee@kernel.org,
+	mika.westerberg@linux.intel.com,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+Date: Sun,  6 Dec 2026 09:42:38 +0800
+Message-Id: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,32 +58,140 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa24904759603a2kunm2fb0104798abf
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE9LVkIfGk8fQk8ZHRgaT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=fbf3wUvWwXl5pQqY3SohUmt8n4QoDmyH/DTCmWxNYUUj8lNOvgX1+WYCzOZQRe4/FaPSlY+Oz4gjubg5l9aW6AOZFWI7uTBRWRPXofM6TvWtvRg2gg24pOWql1zQAbc4/TjwKRFbWXgieOhNVdAVF288ozXRWcJa90fsz2r9Ytw=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=afWkyjsL3ixNr55Ezqjd/bxLHAnokP4ozXpQYL47dfc=;
+	h=date:mime-version:subject:message-id:from;
 
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
->=20
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() =3D=3D NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
->=20
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c=
--0'
->=20
-> [ ... ]
-> shared ACPI primary node with a dangling fn->secondary
-> (use-after-free on rebind).
->=20
-> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
-> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Sashiko has reviewed this patch and found no issues.
+Clock cleanup walks the parent chain with clk_unregister(), which
+does not free the separately allocated providers. It also misses the
+enable gate when divider registration fails before updating the chain
+head.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206005755.2770=
-3-1-cesarcibrian.ai@gmail.com?part=3D1
+Track each successful registration and use its matching destructor in
+reverse order. Export the fractional-divider destructor for modular
+LPSS users.
+
+This issue was found by our static analysis tool under development.
+
+Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/clk/clk-fractional-divider.c |  1 +
+ drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
+ 2 files changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
+index 1c5fdcb..eea7ca7 100644
+--- a/drivers/clk/clk-fractional-divider.c
++++ b/drivers/clk/clk-fractional-divider.c
+@@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
+ 	clk_hw_unregister(hw);
+ 	kfree(fd);
+ }
++EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
+diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
+index 63d6694..d4edb14 100644
+--- a/drivers/mfd/intel-lpss.c
++++ b/drivers/mfd/intel-lpss.c
+@@ -81,6 +81,10 @@ struct intel_lpss {
+ 	const struct intel_lpss_platform_info *info;
+ 	enum intel_lpss_dev_type type;
+ 	struct clk *clk;
++	struct clk *clk_root;
++	struct clk *clk_enable;
++	struct clk *clk_divider;
++	struct clk *clk_update;
+ 	struct clk_lookup *clock;
+ 	struct mfd_cell *cell;
+ 	struct device *dev;
+@@ -283,15 +287,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
+ 		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
+ }
+ 
+-static void intel_lpss_unregister_clock_tree(struct clk *clk)
++static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
+ {
+-	struct clk *parent;
+-
+-	while (clk) {
+-		parent = clk_get_parent(clk);
+-		clk_unregister(clk);
+-		clk = parent;
+-	}
++	if (lpss->clk_update)
++		clk_unregister_gate(lpss->clk_update);
++	if (lpss->clk_divider)
++		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
++	if (lpss->clk_enable)
++		clk_unregister_gate(lpss->clk_enable);
++	if (lpss->clk_root)
++		clk_unregister_fixed_rate(lpss->clk_root);
+ }
+ 
+ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
+@@ -307,6 +312,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
+ 				lpss->priv, 0, 0, NULL);
+ 	if (IS_ERR(tmp))
+ 		return PTR_ERR(tmp);
++	lpss->clk_enable = tmp;
+ 
+ 	snprintf(name, sizeof(name), "%s-div", devname);
+ 	tmp = clk_register_fractional_divider(NULL, name, __clk_get_name(tmp),
+@@ -316,6 +322,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
+ 	if (IS_ERR(tmp))
+ 		return PTR_ERR(tmp);
+ 	*clk = tmp;
++	lpss->clk_divider = tmp;
+ 
+ 	if (lpss->info->quirks & QUIRK_CLOCK_DIVIDER_UNITY) {
+ 		ret = clk_set_rate(tmp, lpss->info->clk_rate);
+@@ -329,6 +336,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
+ 	if (IS_ERR(tmp))
+ 		return PTR_ERR(tmp);
+ 	*clk = tmp;
++	lpss->clk_update = tmp;
+ 
+ 	return 0;
+ }
+@@ -348,6 +356,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
+ 				      lpss->info->clk_rate);
+ 	if (IS_ERR(clk))
+ 		return PTR_ERR(clk);
++	lpss->clk_root = clk;
+ 
+ 	snprintf(devname, sizeof(devname), "%s.%d", cell->name, lpss->devid);
+ 
+@@ -373,7 +382,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
+ 	return 0;
+ 
+ err_clk_register:
+-	intel_lpss_unregister_clock_tree(clk);
++	intel_lpss_unregister_clock_tree(lpss);
+ 
+ 	return ret;
+ }
+@@ -384,7 +393,7 @@ static void intel_lpss_unregister_clock(struct intel_lpss *lpss)
+ 		return;
+ 
+ 	clkdev_drop(lpss->clock);
+-	intel_lpss_unregister_clock_tree(lpss->clk);
++	intel_lpss_unregister_clock_tree(lpss);
+ }
+ 
+ int intel_lpss_probe(struct device *dev,
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+-- 
+2.53.0
+
