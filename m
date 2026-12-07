@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652874;
-	b=yOTUd8gDWB4VjA4ysOO11QTEwkbtemudE4rADskMA6RHY2OPF0Vl09lggQ6tOTEkrXpV
-	 pi2kBIAQSEj0A7arHuTirmtdxNZefhmu40B0DnW/DkfzniugKs4SlohIiAuBLSL56UJSc
-	 +uP28Y4E1T1SDuPDzyVL97CoMIA8asZTW8TOJ2sgeNLXV2OIpHuVSssNY1u2PJIIwpZZR
-	 7h5Sd/YqiLVqxhRI1s3ouuObdx6HuarwRAigcQaGkVZVVESDrSjicNrHSAdmHO54sC6mA
-	 PhYAgIGl0j9db5hUmAxTzIb6jtvnBrfkIzKr19tnmUVwZsZp0n+vx8nf6udUaPbE1Bg==
+	t=1796653314;
+	b=atC0aqQe6YJxV8SJx7Hc2ChTBwY5zofOcnWJu6RDAVhy5XbGgoabWm/BmzHt8CCNUqiz
+	 u9R6E0xrIDbyipNyviRYxJB4Ni9uREQRR9FrER4lEGs2VsopVDUhkAUqbyMtipBqW+c/+
+	 XpKpkkO8XAdoQFb7rfwYOa+SVW+eeICvoP5KiOBPnw025JVCWEOZMsJK1XMuc+kpCFNhB
+	 U8Z0OIrgftq/jtpXnqntJgMIwL0slt8XjyDMGXit8DPoLxDzVFOpsYqYySf8X6b2f8Xmf
+	 u/XHOQUgzl3eZuaq++SDlMtTNUhQP0roTTt7m1SdxKQbWKZ8SxnxT9hb+opymp+jEzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653314;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Na9iYMzdZg9ljLm/3lx78/0kNKC+v/Wzgs+VDKX8Bxs=;
-	b=PfG0jQXTgteC3ziFoQAOD2wSmbZ5NHSSCCFk0gaeRNRbpw3Q+RUTxV+h3hGVRLY0umwV
-	 WWnzODvg6IbN9IAQZB9Oq97YkEdyIcZY2zYX28Gi/cjbHivszx0S7GzihFD+4TDO1UGEV
-	 AZ3A3p1FVPBV4YkAsv9hUeng5unwoQRmyEXpnANUehnjBNrjPdeptLDEBrRDkYarKYvZR
-	 D7lilxOSfEdxy1NbuTDtt9rsAZbOyZgON84Ly+k7hJKTUsuLd7UbXQJGiMpCJEABXujwz
-	 Z+C+VttTYl1Rfo9OxEkX+w9fw9FzB45oqzy3E1H6Yb9j3rRJy+kv/gnHudIrN5Rjv8A==
+	bh=xpM52uXUU+Fe7eUgtJ4Y8GuABoP6LwVRVeG+iFF4lE0=;
+	b=WPY3p73cUH3A3UpBnojQouG/M6R14XEtJo2COW9aX5gROKAgn9VNhcMQQzc5V6mWy1nk
+	 O8QaEbXBZ4CWwrD7NMZYogUad/R2SU1kj3YSETm2kq/oorT6ZMLfafluv+1gEsHdtgVBb
+	 ryD9psvPMYfsVG4e2wS8UTWaSGJcswZv5MzefZi3y4NebZc7w8075IvQyeSnu+EQeqQ59
+	 0JCUG8gnItRqL6Uoax0N5VUkKBYnHqRL+kGZ0xfLxlsBmu6udjaEq3mWONFA8QajTKyb/
+	 0YjSYtbtC0OVyYHAmD0bLHOu+MUip8FnKiybSHHRI9se7DMDaRe/N9iTMhO+9ka4uVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl7fRmIe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBgwDFBM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142F5606A31D;
-	Mon,  7 Dec 2026 14:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4B8606A31D;
+	Mon,  7 Dec 2026 14:21:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl7fRmIe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF151F0093B;
-	Mon,  7 Dec 2026 14:14:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBgwDFBM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCAF31F0093B;
+	Mon,  7 Dec 2026 14:21:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652873;
-	bh=Na9iYMzdZg9ljLm/3lx78/0kNKC+v/Wzgs+VDKX8Bxs=;
+	s=k20260515; t=1796653314;
+	bh=xpM52uXUU+Fe7eUgtJ4Y8GuABoP6LwVRVeG+iFF4lE0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vl7fRmIeYQiACbto8yHsWol2M1eDfUzGsJcmij2wSbtuq0JOn9jpPrj8gWHDTGtwQ
-	 PZrPRUKiA5jcrYQ1dra1b/mWznyV15h4XNb5bfz2vLShWvQQBF4LPG0vgyH5P4nkJQ
-	 k+BNw+z6W4FfA6WzVRSECpqrLiFLwJ3DdrkDKvvZs+BfgjTC3GtN2/Sowi/t6yNZ6S
-	 KsWqQ15cKmvhqET522F/iJHuA8Ajx7cLRHa+voVF/SRhFiNqbP3t0rDQYK5uCj/hv1
-	 bAdtty+1aH3quoOjIXIl9howaHuJEJ34iV+oDE7z/gZGbrrxjJc1Ck0Qmn7jRdbtm5
-	 3lA2RgL8EbFDA==
-Message-ID: <sashiko-outbox-254216@kernel.org>
+	b=KBgwDFBMTNLprbhmJnE861iBfOkzDvpHcHZkY46+/aNWbPu+d+Xb6MQAyV52kCV/6
+	 71qfwXcsOB9YRA1Qb2G31KYQ/HxJJhy70cQWOZ8C5pfxW8rCHzLqP4lmoNT2Do4vGQ
+	 2yUxBT7cxbug8w91MQd1ra5i02fMt2UzyY+y3t1bMEIt2ggHmZA+dXzEpjN6BekTCA
+	 yt279yGcUvQ6B19BlimZ4L2hJl0E4CacK9F1SxSY10kb+fDpIlJ3kvzu+itcvtBBFx
+	 lWQ29bHHQ1C/cvjWInEmetoHjE/jJMUHs85nRnvZiSzwa3c66M/A/iNCZwj03RNoGb
+	 GSFQrmuRFrJew==
+Message-ID: <sashiko-outbox-254228@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 07/10] power: axp20x_battery: Add support for AXP192
+Subject: Re: [PATCH v6 5/5] arm64: dts: rockchip: add PWM nodes to RK3576
+ SoC dtsi
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <r4nd3l8888@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261207-axp192-v8-7-26fc6a4890b4@gmail.com>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-7-26fc6a4890b4@gmail.com>
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207123026.2491912-6-damon.ding@rock-chips.com>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-6-damon.ding@rock-chips.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:14:33 +0000
+Date: Mon, 07 Dec 2026 14:21:53 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,58 +61,84 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] power: supply: axp192_batt_ps_desc uses inconsistent sysfs name
-  axp192-battery
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: rockchip: RK3576 PWM default pinctrl missing on
+  parent and capture
+- [Low] arm64: dts: rockchip: unnecessary #address-cells/#size-cells on
+  RK3576 PWM
 --
 
-commit 27ceb7ccb31b62d44fadad395caa0099ce18c631
-Author: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+commit c7944864eeb2516b412bd2b513b54c57c76ab9e9
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-power: axp20x_battery: Add support for AXP192
+arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
 
-This commit adds battery charger support for the X-Powers AXP192 PMIC to
-the axp20x_battery driver, using a dedicated property list without
-capacity reporting and a constant charge current lookup table.
+This commit adds the 16 PWM channel nodes across PWM0, PWM1, and PWM2 to
+the RK3576 SoC device tree, modelling each channel as a multi-function
+controller node with output and capture child nodes.
 
-> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
-/axp20x_battery.c
-> index c412d3a7c34d8..223ad8072579a 100644
-> --- a/drivers/power/supply/axp20x_battery.c
-> +++ b/drivers/power/supply/axp20x_battery.c
-> @@ -972,6 +972,29 @@ static int axp717_battery_prop_writeable(struct powe=
-r_supply *psy,
-
-[ ... ]
-
-> +static const struct power_supply_desc axp192_batt_ps_desc =3D {
-> +	.name =3D "axp192-battery",
-> +	.type =3D POWER_SUPPLY_TYPE_BATTERY,
-> +	.properties =3D axp192_battery_props,
-> +	.num_properties =3D ARRAY_SIZE(axp192_battery_props),
-> +	.property_is_writeable =3D axp20x_battery_prop_writeable,
-> +	.get_property =3D axp20x_battery_get_prop,
-> +	.set_property =3D axp20x_battery_set_prop,
-> +};
-> +
->  static const struct power_supply_desc axp209_batt_ps_desc =3D {
->  	.name =3D "axp20x-battery",
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/d=
+ts/rockchip/rk3576.dtsi
+> index 9d9e9d7868a0b..5a87511ef6679 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+> @@ -1047,6 +1047,56 @@ uart1: serial@27310000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		pwm0_2ch_0: pwm@27330000 {
+> +			compatible =3D "rockchip,rk3576-pwm";
+> +			reg =3D <0x0 0x27330000 0x0 0x1000>;
+> +			clocks =3D <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
+> +				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
+> +			clock-names =3D "pwm", "pclk", "osc", "rc";
+> +			interrupts =3D <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
+> +			#address-cells =3D <0>;
+> +			#size-cells =3D <0>;
+> +			status =3D "disabled";
 
 [Severity: Low]
-Should axp192_batt_ps_desc use "axp20x-battery" for .name instead of
-"axp192-battery"?
+Are #address-cells and #size-cells needed on these 16 PWM channel nodes?
 
-Every other descriptor in this driver (axp209_batt_ps_desc and
-axp717_batt_ps_desc) uses "axp20x-battery", and sibling AXP192 power
-supplies keep the "axp20x-*" sysfs naming (axp20x-usb in
-axp20x_usb_power.c and axp20x-ac in drivers/mfd/axp20x.c).
+None of the parent nodes have ranges or dma-ranges, and neither the pwm
+nor capture children have reg or ranges.  Building RK3576 DTBs with
+W=3D1 triggers avoid_unnecessary_addr_size warnings on all 16 nodes, even
+while disabled.
 
-Using "axp192-battery" creates an inconsistent sysfs ABI name under
-/sys/class/power_supply/.  It also prevents reusing axp209_batt_ps_desc
-in commit "power: axp20x_battery: Estimate AXP192 capacity from the OCV
-table", where .name becomes the only difference between the two.
+Since Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+currently requires both properties, they would need to be dropped from
+the binding alongside rk3576.dtsi.
+
+> +
+> +			pwm0_2ch_0_output: pwm {
+> +				compatible =3D "rockchip,rk3576-pwm-output";
+> +				pinctrl-names =3D "default";
+> +				pinctrl-0 =3D <&pwm0m0_ch0>;
+> +				#pwm-cells =3D <3>;
+> +				status =3D "disabled";
+> +			};
+> +
+> +			pwm0_2ch_0_capture: capture {
+> +				compatible =3D "rockchip,rk3576-pwm-capture";
+> +				status =3D "disabled";
+> +			};
+> +		};
+
+[Severity: Medium]
+Should pinctrl-names and pinctrl-0 live on the shared parent pwm node
+instead of only on the *_output child across all 16 channels?
+
+Each RK3576 PWM channel shares one pinmux group between output and capture,
+and rockchip_pwm_v4_probe() allows only one child to be enabled.  When a
+board enables *_capture with *_output disabled, neither device binds a
+pinctrl state, leaving the pad in GPIO mode so capture sees no signal.
+
+Also, if a board overrides pinctrl-0 on the parent node (e.g. to m1) while
+enabling *_output, the child still inherits the default m0 pinctrl from
+rk3576.dtsi and clobbers the unused m0 pad.  Moving pinctrl-names and
+pinctrl-0 to the parent node covers both functions and avoids that clash.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-axp192-v8-=
-0-26fc6a4890b4@gmail.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123026.2491=
+912-1-damon.ding@rock-chips.com?part=3D5
