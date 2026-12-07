@@ -1,67 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639786;
-	b=ptB4nkTNKddV2jSBNt3Jy94qa+1EYxDV2KCgJk/jLfVRQv2iZISuaqkZqo1hBtCXCDnW
-	 f1CMH36gme/KBtcGPuwZwXmxbadA+IijPDd6UGaAId79rSmK+w+vVJ8B3L9UgRqqm/gxz
-	 boc/GI6RHRilb1z9krhXc//ykVxs/Ouz505pNwnjEPMi6QhrVSSmu6AElk39iEiaTLoZs
-	 zhJbYdNp6FEc6WQk3T96nlmxYXkdMqJFhse53ox2mJe9he50hQV+5lYtsGYDX0h1tuqCM
-	 6pkP6qbUOncv23qrLCAhy/SwmWW2GGnONo0CjNxPMTSUA0j1s7VUfFdGjFfp4DYrMVQ==
+	t=1796639935;
+	b=thYO+vPORGtiFuXXP36VSB1f1TTxTgFTQvIrPwVzVjuG3ze52jemkOR/i46GE3iQEUFs
+	 coQ3WAOCGfl7wVHvv9WTR/QIEYcVa/lOWTUnZBSXhXBtuaSRZoUURA+pN+uNcMQ0THoi5
+	 Kj9Ax4VYqGpx/F6L3kWpwT3zKt+hYJavPTeYShEN6NjP+pedGtT9fnoG2JPuc226rve1t
+	 TrShgUa6pmi/I4zZ5v1LfCJpunbHjBSpF1TsqkoeGQMrxinBwBtXaaPrTtISMGzf1xyP4
+	 7dnFXlBk2U+dLx4cvNCltDTQc6sUDCRqNOX7pjA25XaGgNssVt65E8p2jsYkpFnJmgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639786;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:To:Subject:CC:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=EWF31UNewNgJEgpwmnUzQsYqIOLcIxZzXXsiOiVqfws=;
-	b=CNmEaSjV51RMNODVBvWJrt4tMd4i7sGe0bMfMMPzsiLEv5Zw0WWvz2a+tuKrnLhzGPjK
-	 n+uFSb0zb+Tc5xhzRK6fMBmJCH4Jk74J6rHVBk10C1PMot/Nejy5O9jVg/t6jOPS7qc4y
-	 ENTQstvq8hFaEOB8Hlz84WHAcNprFAAL3aPwFZP1MVHdk8AmwQ48XEC2nss8Kzf5riqE0
-	 RQwZUEE0LY2yGBStfJi9TOGhxx2zf9OTDrWL0v0bNTgT6SXcrQqP/52nfRwLQ9MI0GjvP
-	 aSFfeGpJAX7UUswKivMH/ZgHkW2fOwUO7iF0yEzg2zvVj10irdFuitNzoZxM47k6iaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jPSnCkiDWfi+uhacHIIsVf7rPpQIaZ6qgQgMcxqTPT0=;
+	b=z5upmoNNIax26UG9HGCJp1H1l63sm5Di6EAHieNYF07g7/El+KEyJ1Ij26WTwZyM+MYa
+	 gHHt9vjkyEWGxhAHUDzDHSX92wH+iKtDxqTO7Sq6ItCZNwfpRh6zfdgxj7q0uxpqdlz4/
+	 /ZOWNKx4T5HzIKUmZEo/hCqgmjBdz/gFJ1iwWQRKAUIIdAghcv+vpuCfZVFC82oBuuftE
+	 2EgzAkmQ3rlPo9ZQkPCAdxOA3nr79nBnq6OACLPIU0oXEjpiY+wyvCtTb/WmunQXT8q3J
+	 ZY+uwQd2HM6eBr38OfnDtBHxJ9yfTnQEYfgX0oeAT2l2MlJ896B+NtbYJt7flosfvGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0TGRXeBJ;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B5N+PvP5;
+	arc=none smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A607606A32F
-	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 10:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A607606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C7F606A322
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 10:38:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C7F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0TGRXeBJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796639786; x=1828175786;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   to:subject:cc:from:references:in-reply-to;
-  bh=OrFZu6RVughQLNWKMLvVHUOk6B4nvCWdmOfroz4Meu4=;
-  b=0TGRXeBJRhHDakqXM3KzX+kupKAnPqQDqCR7nTCt+h7JmkoP4isOSUvN
-   9elIkivr8Ou45mxXe/Hy3jSR3YpRMRsC4Lns6OQlgv/AkB9NWcW7Trvqo
-   FGN2P/qYTkiGSzfFkKhL8BG8OIkkBSW2ek8zuARGiOdRx0SA67tuFqeQC
-   l3awRYYFsdTBrGEfxXnleCjp8kKZ8E5fyYhf+zhqXNUToJHfvGSLkWfRa
-   UWeSG/vNg/U2VSINPcwOVQIA4W5N5rE3+sPruJSnyhnBzjuxcSYyJqB64
-   IZJudV3V5FADXsPL0ifc5eYB3lYKHTqs6KGHyRT9uNK2KqmQYR0ZiIU8D
-   w==;
-X-CSE-ConnectionGUID: 1wD3Aj4vTw+jhOrpAwtOyA==
-X-CSE-MsgGUID: YQytC4xsRAWW1pe2WFmefA==
-X-IronPort-AV: E=Sophos;i="6.29,83,1794898800"; 
-   d="scan'208";a="67553680"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:36:25 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 7 Dec 2026 03:36:24 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 7 Dec 2026 03:36:24 -0700
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B5N+PvP5
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so24913191fa.0
+        for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 02:38:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796639933; x=1797244733; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jPSnCkiDWfi+uhacHIIsVf7rPpQIaZ6qgQgMcxqTPT0=;
+        b=B5N+PvP5ll+ZrV+U3WCZqSGyGpENo6K67AB5kcm5TPgE/nOc/qCh+++S4gYAEs0tFt
+         oHWGPdM/ihkqQS1UOv9XkAEISgQluuOtD+FkUWWl+pKDLWYDh6XL/nX+JMWEt9X/oymK
+         ooofTbMENgrOBR/XfQ9HqMcSsE7ZZATcLbVIhgkTLtb/M2NF135KcYeEq1Iuc6u2Ah0J
+         yoprNaUYeik6am8BvDVzZDlmcBM5qasXiI2yfOvWbj/s58cCcqpnvBGkUueu8+qFgS38
+         7ak/A9qA4rHf/emEGFm8P7kgkbovKshed4JI6mPbAORO1CPWJsdZ/TZLydFubNrp5Y5m
+         9CKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796639933; x=1797244733;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jPSnCkiDWfi+uhacHIIsVf7rPpQIaZ6qgQgMcxqTPT0=;
+        b=WtICqAoQZfAnmnWMOZ2lK2CGEXV/8s9WOsRw7wj24DgIHYAfAkiRVYjiOjc9WiC1Pp
+         1pMx/grShBEvCROR9DcVBaxpONS9a13YbRjIpLBOtM1aN5t6MURG9PrWzyvoAqiHExGw
+         TtdBrvv3wNAC6G3SxtyPvhKl3D/+waHV3heI+wuoF4peKXLxUeiH5dnbvAku6yCxbpq/
+         ccwk3F/XL7AHrTy1XhIKWw7SAXaJHMmA8gI0jZrRCaGWc27mTTkjPwnHvDhTYBi7JwGf
+         dfS8tNXeWg/Y+FbfUDp2Jr8c+qVATYPSmGEoi1ymsrvRSJCf9M7dcogoo7SetojZ8Lkm
+         AeVQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1HgbajW49SvGpaVquddFm/sYVd0CAPeA7wIrjTgXcOVwQieaOmYB1al1OseNeBVCzgKA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF3MvHT8XIukxOQ6Qz36/wDb1ZOyDWnn5QIMOIUovJtqQmLrmRm
+	YU7K++oz35tlTO3/LLqFSjOD5La8cJCaJg1JCTt6XWweAsHMaZwJT/NU
+X-Gm-Gg: AZFdTZejIDTYoM5SDJAMFghKRP2kJJamcPPqiz/kMoqYYr3u/2A/WkkSmF7J/QNNTGY
+	GtcmA29L1h6dJ/z9KA4lG0STjmvYD6eyw2xd62ubW1dUQmgWonQjHQHpa43v55V4ul/bNeeT5Gk
+	2lJrZxjUtfhr7q8/tslnKXCZDhI7shOw3MXnv3hpBUnHbQJ/weC4uhsAs6WEYed7k82rJoOcikT
+	y9E1AQ3i8Y/15DwmCQenKtdCLsx6+mVKj+R2YCBxANspEAMG5r/SK3fsf0glsZ0c0cWTCqRSTtI
+	3AgJmLvVV+cKY7qXf3wK+EcKDlqLgkv1M15L/mIDrmaAkQlLFOfwr2uRhURHaXuqUwEoE7+bBa7
+	OsDFTTLIkp6H9F22/lNaS41mTI7EeR8fgXVZ+sl8M3nsnQt/Rlv84ytQHp0/E1Nf0aHIfkx0QDu
+	tBUVqoDRYOWIOdyYsSBCdOkOtZW21TW/7Pcazq7CYG3KSSyRKEULK3K0QVWxMq/VmJo1zoIrwjJ
+	4WA7Je0cHQTtYmQPYZZPSC2tMT38ghcFeU76QippUFnUu0QXFWNn4pIPU630ge7riTcrrAmGuSo
+	VMWnFJxNqCSiOaHOj/B0uQyuDC7yVYohHbyIsFAjbt6aMu6ch6NlJ7IFKWblvWL1EBkcuvGgrtw
+	d7vw6an0xS2q2/MZfpLu/TH7MVwdIJhqrfMBnVURo58pRFsrvOtJdOw1Qy7/aNqyLQSSHtJ5z5C
+	KYNGffb6oJSYLNI09SvCN1OwYguNTaMd4=
+X-Received: by 2002:a2e:a108:0:b0:3ac:e25f:3082 with SMTP id 38308e7fff4ca-3b0044a6e20mr23884541fa.23.1796639932815;
+        Mon, 07 Dec 2026 02:38:52 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b00376fcb5sm36476491fa.12.2026.12.07.02.38.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:38:52 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+	Casey Connolly <casey@connolly.tech>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	linux-arm-msm@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v9 03/10] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 / PM660 haptics driver
+Date: Mon,  7 Dec 2026 12:38:45 +0200
+Message-ID: <20261207103845.2548058-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-3-96f5d7ab4ee9@ixit.cz>
+References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz> <20261207-qcom-pmi8998-haptics-v9-3-96f5d7ab4ee9@ixit.cz>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -71,51 +117,22 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 7 Dec 2026 11:36:22 +0100
-Message-ID: <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>, Colin Foster
-	<colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
-	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
- Cochran" <richardcochran@gmail.com>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x
- switch family
-CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com> <2863005.mvXUDI8C0e@steina-w>
-In-Reply-To: <2863005.mvXUDI8C0e@steina-w>
+Content-Transfer-Encoding: 8bit
 
-Hi Alexander,
+On Mon, 07 Dec 2026 00:12:54 +0100, David Heidelberg wrote:
+> Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 / PM660 haptics driver
 
-On Mon Dec 7, 2026 at 8:37 AM CET, Alexander Stein wrote:
+I tested this on two more PM660 phones, using your codeberg branch from
+just before the posting (754bfbc91644). The only difference from this
+patch is the old name of the ERM property (qcom,play-rate-us instead of
+qcom,drive-period-us). The driver was built out of tree for 7.3, with
+devm_kzalloc() in place of devm_kzalloc_obj().
 
-[...]
+- Xiaomi Redmi Note 5 Pro (whyred), ERM: ILIM reads back 800 mA, the
+  first play after boot works, and so do rumble, gain, 10 ms pulses and
+  unloading the module while it plays.
+- Xiaomi Mi 9 SE (grus), LRA: the same, in both auto-resonance modes.
+  Auto-resonance locks within about 30 ms and never sets the error bit,
+  and 10 ms and 15 ms pulses work.
 
->> +  reg:
->> +    maxItems: 1
->> +
->> +  "#address-cells":
->> +    const: 1
->> +
->> +  "#size-cells":
->> +    const: 1
->
-> These switches have a nRESET pin. Should a 'reset-gpios' property added h=
-ere as well?
-
-The chips do have an nRESET pin. On the boards I have, nRESET is driven
-by a reset supervisor on the board reset line, so I cannot test driving
-it from a host GPIO.
-
-I can add an optional reset-gpios, even without driver support. Support
-in the driver can follow when tested, so the delay after releasing
-nRESET before the first SPI access is verified.
-
-Thanks,
-Emil
+Tested-by: Andrey Derkach <gabin278@gmail.com> # on PM660 (Xiaomi Redmi Note 5 Pro ERM, Xiaomi Mi 9 SE LRA)
