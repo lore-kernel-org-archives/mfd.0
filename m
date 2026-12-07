@@ -1,70 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678903;
-	b=G1yv4ZturFcruNZhsLVQT649ivSeg3y+FI5q5hPYTcxVb/GKdktAkh9RndQLQeyw1zlG
-	 PAwZtjYeI1NYVjneinFQL+6Kvf+FsgHCEUm7r3aimR2WVpxlGunzeDhNDjo+TZa4Vh/dT
-	 7NReG39+7ch2H47/O8ojD1Pkl5A3HSfly9QAD+z80JMQyUQwMO6R2WFpav1XM54uqWD80
-	 2px3E74j6gwO+POO22i8+++LpIiqdhD3qg29pwfApL2HigeVl4DI0027Mws0adj/83unJ
-	 K2dqI6EIp9K4WEGlSzimtkNZDDS1rD/XTcu2LjMXSQQR7li0Wc7qQWjldT/X3KXcvfA==
+	t=1796679314;
+	b=uqYUH4NJEiX6FLhBtLCtwCwo0fyJg24VHfqLPfkNoqTK8hAX9BFA1erzU18rxEb5M580
+	 A2t3Jk63xvcsKHTQrQKK460NNkyx59kliodDwbsDronJcssB44tUK6Tdb1N+/ir49vKUk
+	 uK8eIA9Z1QHdqTWulKJCCrqHqeEbeaWkg7B02Csc8xebN/yhGYd9ZqbRqgm/ed/aAQT43
+	 5smYcxJypgA9N4gzTjD+Vpis58Ju5ljgiA2cifuDWuArGJ9pKzrdQMIgkNNb+i+bx/s5p
+	 aDe0HPSi37O8CTAvn7pVcGsPc6HyBuzhF3/XvnB/OTVi/Y0khMVW6pfLPBvJXqy0o6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678903;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=i5xtZX29XNfmANOMuDKjRc/kAPu1jARkZ1zoAolzUaQ=;
-	b=o0ts2sdLcBe34xqJEug+e4aN74xO/AWUAfyGXf1BClmTY72euaLxQfcOSiTNkX4gCBsm
-	 XPepiGthdm3nBhp/nR3h8qiViRoU0lx60NRIfno0tslkGGcxGTzQ714PGCvBXkftwoeXX
-	 k0yqBDn5BZfAQxG4b8okQn60YMlOA/j71n9kJnPTvsrir48BLe++3bnWyBoR56B5/0c3F
-	 jBsKNHtH0NGbvCaS+ktbn3tucdsm8HrcTs0coVdXI5cOthMHLApilAOpaHI2RJeXRxgLt
-	 3jivd+4O8oPhRMBK5NPXWE8gGZ3zTuSaArzScW2Auo+9RbGwZOsI5FDZWCImmBbtnvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679314;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=1mHwdu1foY3C3i6ElvsX0viZwK3+A524WiE+Otnh5Ho=;
+	b=LSkll5tmLZ8j6HTmGaUmA8soFl/HD/oZ9Ly7ug8Pmr/lAGQD25XBNawx84GMfffAqIk5
+	 sYhJr1lnmkwoYm4RMVI9l1uPvpLGzLP4x8HzvG6Md1zNdpWy18SsDFXxHmqWVt5hJ/1PP
+	 7Dk8pAY6UDflK42NSNphq95j/QLgzAraI/J478oUlz4uxFVtT+G0vyHRbyIIT8gflrDnV
+	 O+vf9rnhl0kqCSgKbDzA/hIhSpvrVNI/YLkG8TFV0Kb7NsVVAHI99GKgZXl0UQlg3c48y
+	 5D2a18Dl+VvUsB/J6/DQzjooLw1laZu1YsTy4pE1lThSnF5cmNoP9IjT6IctvuFhwMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri8cpwYd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkp5MEWu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03275606A31C;
-	Mon,  7 Dec 2026 21:28:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB4F606A31C;
+	Mon,  7 Dec 2026 21:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri8cpwYd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED741F00936;
-	Mon,  7 Dec 2026 21:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkp5MEWu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F981F00936;
+	Mon,  7 Dec 2026 21:35:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796678902;
-	bh=i5xtZX29XNfmANOMuDKjRc/kAPu1jARkZ1zoAolzUaQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ri8cpwYdu2jsJFxxQd3Ls4fnOzgzjfXH8cvxwzjxry4LuVUvVZwYHLa44a9JGl5wt
-	 GLdykyJbr1CQFajLaN9FJCmGOhjZyMOoW/TdcylgCdOmg74hJ2G7YuuDOBhXHh+jJQ
-	 AEe68zF8q9f2T8rLQQDcAbTH16fuwKRhTXxY0A8nVZgKwYRV5F49cWHkkNMT1v6Nx/
-	 WmjGRACxpkAuxSXZuwV5qdOYSgRR8RJf/LvpfQ2l9bYGdf5McpW93itKaIalccY3zc
-	 SpUrAwu77VM7N6k8cnXSsEHc+ggD1TQDWSAKMec2rV5GqpH2ZbyZqpTaER8TjxQcNJ
-	 EIeskHOx05rZQ==
-Date: Mon, 7 Dec 2026 15:28:20 -0600
-From: Rob Herring <robh@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Alastair D'Silva <alastair@d-silva.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add
- binding
-Message-ID: <20261207212820.GA3369152-robh@kernel.org>
-References: <20261130052450.177136-4-alastair@d-silva.org>
- <20261130201816.GA347006@bhelgaas>
+	s=k20260515; t=1796679314;
+	bh=1mHwdu1foY3C3i6ElvsX0viZwK3+A524WiE+Otnh5Ho=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jkp5MEWuqwr7V0U2tJelcEXhbO1s/9YDH2vdFicH116g429a02g8xubm1EaScymDp
+	 pUxFDjMDrDF0Z0MC4dqcNDHHpBaW3wjFyI1bXFCqG6DjlTLQQoB2eqTOL76KIRj58Z
+	 sEWdbtkLFUi7WN5dWUzG79AevlsuUF4jjzQedL9MB+FHQPKdPeYNIAmk1ZF36ITYWw
+	 0tBf31H6jGo4v+1bJzXonUnJliCV3/o6Td+7uyFXqnB0rSnQxIakLe0f5Yzsx3bAfs
+	 CAJSOcx4gE4ifkTI/mVkbW4Cz6B36SHUQJDXlauV19sqY6S4nyd+aAHVZ9mzHHEvph
+	 CC729ZWYUTQEg==
+Message-ID: <sashiko-outbox-255179@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 16/19] clk: mediatek: Add MT6895 camsys clock support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Letuchiy" <asalde.le1@gmail.com>
+Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207-clk-mt6895-v1-16-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-16-50b3bea13c96@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:35:13 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -73,28 +59,68 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130201816.GA347006@bhelgaas>
 
-On Mon, Nov 30, 2026 at 02:18:16PM -0600, Bjorn Helgaas wrote:
-> On Mon, Nov 30, 2026 at 04:24:44PM +1100, Alastair D'Silva wrote:
-> > Add Devicetree binding for the Allwinner A733 (sun60i) DesignWare PCIe
-> > Root Complex controller.
-> 
-> Please structure in a way that allows multiple Root Ports per
-> controller.  Even if no current devices will have multiple RPs, future
-> ones might, and it's helpful to use a similar structure across
-> drivers.  See
-> https://lore.kernel.org/linux-pci/20250625221653.GA1590146@bhelgaas/
-> for examples.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] clk: mediatek: mt6895 camsys gates access powered-off MMIO
+  registers
+--
 
-I agree, but the only thing I see in this that should be moved is 
-'vpcie3v3-supply' being a somewhat standard PCI slot signal. 'phys' 
-might be, but really we don't know for controller specific things 
-what could be per RP until we have more than one RP. If there is more 
-than 1 in the future, then that's going to be a new compatible and 
-binding anyways.
+commit 8b02d5c693575bbaa2bd51d755fac4fce12f017f
+Author: Alexander Letuchiy <asalde.le1@gmail.com>
 
-Rob
+clk: mediatek: Add MT6895 camsys clock support
+
+This commit adds the clock gate driver for the MediaTek MT6895 camsys
+blocks, using CLK_OPS_PARENT_ENABLE without runtime PM.
+
+> diff --git a/drivers/clk/mediatek/clk-mt6895-cam.c b/drivers/clk/mediatek=
+/clk-mt6895-cam.c
+> new file mode 100644
+> index 0000000000000..b4548b1aaa260
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6895-cam.c
+> @@ -0,0 +1,192 @@
+
+[ ... ]
+
+> +static const struct mtk_gate_regs cam_cg_regs =3D {
+> +	.set_ofs =3D 0x4,
+> +	.clr_ofs =3D 0x8,
+> +	.sta_ofs =3D 0x0,
+> +};
+> +
+> +#define GATE_CAM(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &cam_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
+
+[Severity: High]
+Can clk_disable_unused() and clk_summary access powered-off camsys MMIO
+registers through these gates?
+
+None of the eight camsys descriptors set need_runtime_pm, so runtime PM
+never powers on the camera domains or guards clk_core_is_enabled().  On
+boot, clk_disable_unused_subtree() sees CLK_OPS_PARENT_ENABLE and
+enables cam_sel or camtm_sel right before calling clk_core_is_enabled().
+
+With the parent mux enabled and CLK_IGNORE_UNUSED unset,
+clk_core_is_enabled() calls mtk_cg_bit_is_cleared(), reading sta_ofs
+(0x0) across all eight powered-off camera blocks and risking a bus hang
+or SError.
+
+If a powered-off read returns 0 instead of faulting, the active-low
+check reports the gate as enabled and writes set_ofs (0x4) on every
+gate, while also cycling the HWV-voted cam_sel mux 50 times.
+
+At runtime, because all eight camera blocks share cam_sel and camtm_sel
+across separate power domains, reading /sys/kernel/debug/clk/clk_summary
+while any single camera domain is active (or during scpsys_power_on()
+before the domain powers up) also reads powered-off sibling blocks.
+
+Since these controllers cannot use runtime PM, omitting .is_enabled so
+clk_core_is_enabled() falls back to software enable_count would avoid
+unpowered MMIO accesses in both paths.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
+-v1-0-50b3bea13c96@gmail.com?part=3D16
