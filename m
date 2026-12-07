@@ -1,124 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663072;
-	b=vG0snqwtOwseqR57h0X6LB2Ta9MTF7772vFWkJN1PPuGNSkdAGyxvg15fjuZ7fBHKpoL
-	 KIWFmUe9ndUX4r5zIWMDLjBYDuHb+uofsyRSOR9XEhYdi/9anxr4hkG57Z82LVGy1aJsy
-	 a3fD1lJRmz5jlrvRzQDqkR4PzIKiYdfKqjjCF34xwU0f71Q32mNLXfdbaHnt1/4AiSNBV
-	 ACRcoE1hWYFQ8qmTRqDfh8nATvr7RcaRBwoFAIPzwOscBSF0vmaAXzpep6zC0X3bFNc+c
-	 ozABab/idYSm/lqXwYiPN9o34M0RNIPrrZwRBnsVb7KKsl2SuuhoAZe/jby+/CEJMQA==
+	t=1796663111;
+	b=plTaIeLHcndKsh3w1woJ5o0bmPqdnTJnFUFDtz2QlyZN9Q5W5RLkCB8BAYahDXqwTCOR
+	 Rl8i9c/++O22flbEOAaY+Bsd8CSoiPodu/ImXWMUFxGOjIezIL/ZrJ1uBftVA+//DYR8Z
+	 N+KcNukJpYmvxf7tpTiZO50eh4KDNgtWdYD7W2GAG1QrIQyS8s5svA7yZ6bMgRboH7Iq6
+	 HMKe8T+8gexLvKLtZxbEPUqcCvZczaqN9s2aBm/uJFlrhPWAMd/LLkAhhrE+iSLpp4cQ8
+	 pcSmfD/SURXY37DjWVuAPVJNwCI0WVyynFO9IlVzyavdhD0KSvaPNy7koYVaFjv9JTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663072;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
-	b=D+43UFEI53HQR/76opV2r8I1ZpndB2Ri3CvJw9wZQS6TfVBfs8qDgaNwFRwFp+UP+B71
-	 gAjHawB9KRJsgUSL1nX2eJ+LLRDGjNNI6qVrvJ7ib9CqgcccD7T/bWIK4JDrEfE2DOJ0V
-	 Mb8GeDcmKOp3xeKHpAsUj/PMZjLEjE5hO4EVE3zBjcHqub2/47TL5rdTzobJuloGGiLeR
-	 BHjuc4rMkMv4VN1ZAGtUTe8p16I+3ixwzdaunDAFhAY/D6SXW1pdiQ8CmJINK5isdT4Kw
-	 7AungMmDG0UsFUdBwHsyQTKqVYHe+05tQ90kDi/rlYeZBz/T196L7L4jgaKyzd9sX1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663111;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=DlXSQG9ch7WN9eDbHFtKdNwOiQkgBeGJ5dHB8eduTfk=;
+	b=FbTPCGpPON5tQOBn2vAWm+OHrL/Uak7pTLa3uLU/MFRBSzqKKpgtHSykLC8MHi8LdvnG
+	 qg6qLudarqhuv8tBmcKf5oEvLtt/f4WMVPFT6wWSjmskGwvzBhckuUr8h8yEiOxqMAfb6
+	 ePVCrN9z6p+j5XIglwEer30344+ifWwFiWH5AYp0dXGn9MkD2bivIv+F93fzykV/QlflH
+	 JlYcKQe3NR/ydqVDOMARQnOHPXDUZHviKdL2Mn6S3GCI3gjcdtBtJgqdnbT9y6/31/3a4
+	 XCo/75/UwNDYr4TG7BmfezAd6gT/uWnCHlCZBhthda9ON39dxr1AwA4txPRnyyxJnXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tr/LTw7f";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1GWbrdqK;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14C0606A31D;
-	Mon,  7 Dec 2026 17:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAACE606A31D
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 17:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAACE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tr/LTw7f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796663072; x=1828199072;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iA3gmD2VZX2GOayfNdKujTaqrBXKInNojvXWNH2EqP0=;
-  b=Tr/LTw7fqd82q3c8RkqhEUfoW5S8NY4GvZBSkQSADUjvsS3QziE/b26u
-   YS23qO80IIwpXkNAHypFRDmGlOsaOlvNdZbfN9lvx+qKK5hCxf/mBthsn
-   OHm/XJcWC+0rVWieFW9KO+8/brdxc5JkqJBxPdX2hkJXkEVSYQS/iAHJo
-   j4P4JZXa1dp6x3JHslk79NIN9uo9ibmmyVaxDilSSLNa7P19gOEPzz2aG
-   M+SyCjKwEvs2kryQaKfQ4E6KdiQV4V6O0FFS6++uxwJpUC00067X7C86a
-   5FCaGkfN34Iz3tywFp9M0KZxBYXwFIHozdm2HsLU7vTrFBMM/zm1XCVpO
-   w==;
-X-CSE-ConnectionGUID: yqA4xqRCTC62ksySNvOGvw==
-X-CSE-MsgGUID: 2zFiqVYZQOy6+QQhXCXY7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5587218"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5587218"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:30 -0800
-X-CSE-ConnectionGUID: NfqFSi6kTQC/tRPKcqbcGQ==
-X-CSE-MsgGUID: MVyeJrdgR1ChdIW+ElPIHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14855967"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 09:04:17 -0800
-Date: Mon, 7 Dec 2026 19:04:15 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Taichi Sugaya <sugaya.taichi@socionext.com>,
-	Takao Orito <orito.takao@socionext.com>,
-	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Martin Tuma <martin.tuma@digiteqautomotive.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-	Mengyuan Lou <mengyuanlou@net-swift.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev, linux-media@vger.kernel.org,
-	mfd@lists.linux.dev, netdev@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH RFT 13/19] mfd: intel-lpss: Pass struct device * in clock
- registration
-Message-ID: <axbnD3-T2KRrQ0m6@ashevche-desk.local>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1GWbrdqK
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 3D90D1A19BC
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 17:05:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1277960435;
+	Mon,  7 Dec 2026 17:05:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ABC5811EA15EB;
+	Mon, 07 Dec 2026 18:05:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796663108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=DlXSQG9ch7WN9eDbHFtKdNwOiQkgBeGJ5dHB8eduTfk=;
+	b=1GWbrdqKpqkZHLdkKy1XTPzRvER4BfcmsHdKtppuYK9zpUl9kaiCPs+3x2Lf0sBgFvqyh2
+	0YnfXTfrbLJZNFX/V/T3AH69zvcqW7dFzXRK/CQ07LcobBf+3VJedgw2h35mov54nVjbKs
+	h2W3/lTxVtnjqx+N97Zn72U1NyGkpHqRFloItpOGpVbZjNYjxqvoz47eAt1XORr5Rj8/Nr
+	Em2hGZ1yy1fTqNO6puRxlR7gpnL+glfXLonzCfFT7oI+EA2PepkxRviaYxnt3YfZBZp22n
+	cFiKLC1pfkgg79u0zNRB+FikPVV6qke+s3/Gyo4oN0xzcCKrc75sbk3PSc9Ptg==
+Message-ID: <d7233cae-fa5d-4464-8d71-01e5cb45c478@bootlin.com>
+Date: Mon, 7 Dec 2026 18:05:07 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -128,23 +62,36 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mfd: cgbc-core: Add support for conga-PA7
+To: markus.haberlander@rosenberger.com, Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
+Content-Language: en-US
+From: Thomas Richard <thomas.richard@bootlin.com>
+In-Reply-To: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 07, 2026 at 05:40:50PM +0100, Konrad Dybcio wrote:
+On 12/2/26 5:06 PM, Markus Haberlander via B4 Relay wrote:
+> From: Markus Haberlander <markus.haberlander@rosenberger.com>
 > 
-> Clock registration functions allow the clocks to be associated with
-> their provider, e.g. to track their runtime PM state. Pass the nearby
-> struct device ptr to enable that.
-
-lpss->dev is physical device, so this looks correct to me.
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> The conga-PA7 is a Pico-ITX board with an Intel Elkhart Lake SoC, like
+> the conga-SA7 SMARC module. Its board controller is of the same
+> generation and is accessed through the same I/O ports, so the existing
+> driver works with it once the board is matched.
+> 
+> Match the board vendor and name.
+> 
+> Tested on a conga-PA7 (board revision A.2, BIOS PA70R026): the core
+> driver loads through its DMI alias and adds its GPIO, I2C and hwmon
+> cells.
+> 
+> Cc: stable@vger.kernel.org # 6.13.x
+> Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
+Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Best Regards,
+Thomas Richard
