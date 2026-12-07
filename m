@@ -1,111 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643220;
-	b=D+vnodaMCDJ1aNbCCx6qtur+c3Fmkj1xhfq8if4RwF1JSIaJkeeN4hYHQLEARmOKZBpA
-	 Q9ppJLKfKThOFvB4BuCC0xnkbRtabX8q5l1jYm+I/MMuKFrJcXUzd6EKLFjrA9pwOF4qm
-	 HD8kV7DyXJcIs5n5H7mgb4lDaozedbBSMwKbMDyA2UvfN+a1ekFotElgDqShFjujHEUkE
-	 Lib4vqtuoXsupN6QR4EXEDppBAGa8og8BVQNDv0gZd2lFIQps5x4ItpM/YTwJ7cVPh9UC
-	 NuLjaFWib/nnuTxsYEA/Ww9Cuipa5KC8YiGvSpa4v49liSSZ7GHZhtV+G3wTWUfQ27A==
+	t=1796644609;
+	b=w4dQpvmfHMmQqyuTRLcihwAZeqLgxY5ugNPH9V1KI0RZ1eXECEwbs2XfMuAN7s4xDcM5
+	 vprqFgYleVsDakIlcir6UxEYr388hPvvGjmZUf0vxpx+j48ksMNMcZ5KiTpLjDYkQmWuI
+	 zHi8Ez/3aIzetdI7OQNh6r2FZxNrgEOlhYd/hnIlFavpXiqiaThX5tSXrLMYxwam29LFB
+	 aeuBnW8z4tshVdH93uuwiZBObH0pwMd5vzT/Xq0emJaUi0GCDyffsoA/GGCrvBvMhHTLK
+	 N74vb1Q5VqjJuqJwa6ZwzjfAQDP3jioS/dis6c23avV7uISICsspeyao+UwCEXLcX6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643220;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=aGIxWuqdeM55Wf0XhHxMgd58qxsH2WSyBJCTi0f1vZs=;
-	b=x3fcqQrssANTgH7lrvmkL4vE4YMaq783SLDhls7QjrI4JwvCNYw7Ykn3HNWYad9MgKsc
-	 sfpCuMwKRoVRADIYThuele/n0c4CeE/YNJ9TYrH6n5+Lhbpz9RXvKXTTVAvrIyNvqPvPJ
-	 kojxTaeroeuTJyb/2YtYFpo7GFgITnzv/1oXxd8ApkJDRi4bwvor3beNy70oJ/n72JceJ
-	 qEUOB+F1B5V1xPisa8fAICocNR/x/I/9uZo68s9Y1oTHbBTmy52DTcpFraKRYlcCuz304
-	 sgo2y0502fioU08RYPbnnl46VahncaNyOXsOCQxoQtZEUk51Kq8SOEdultQQ0oA0AQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644609;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
+	b=mptbSEsKcMrPcTEy+bjoltPyXQG5MfXpKBtikj2k+fbGTuhlqRMMpVTbBsptZIkRyUQA
+	 Cbon5Nl0+c3iAxO7sO8Ten7OirElQaoxgKiv4lulEzSUXU6oDAY34lzVAe2AVEn+viHar
+	 qfcghAbJI7b3qCAte/y5izo0Xpa9u/kn7hr14TLl23kA/RZ2x7Uk7xNElp2HsWkexSyry
+	 RR4CQGA4b4hx+q+apm+bTcoa8vGFUwljAXHxVDgrgWooI1U6N83E7RGwh1GWGfZRvxyE/
+	 nkuBNbevBBzlwIv49XvE9rfmJ55Qi/nX/prn+BDnlFU6mZ4tR+LXsRseK6DIeAeMh4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eNvruQNn;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GJdQYyp9;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="i//o3M1N";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAF3606A330
-	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 11:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAF3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FFF606A321;
+	Mon,  7 Dec 2026 11:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FFF606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eNvruQNn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GJdQYyp9
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7APw9F1528286
-	for <mfd@lists.linux.dev>; Mon, 7 Dec 2026 11:33:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aGIxWuqdeM55Wf0XhHxMgd58qxsH2WSyBJCTi0f1vZs=; b=eNvruQNn8fJqOVkA
-	3S1KPT9ZiliqWnX7IUXwTXi9IkbwPI2ku1vXtDqFz09foEpeg5jLNtKM0CdK92h9
-	1/BBVqA3+JU8cF9IE3NUYndqZ2/ZUv6uqEkLRv8mmiT5R1GBi0MkMx2fc00uE+Tt
-	ZPR/T/gvu++io62BR+0Mb0PP0+t+dS9btW27FyFiWLmfYlAQ4sh4mBoMCKSCDFJL
-	/29lu+pZ7wdl8j7E5Od4DVSkfBdp8vD1M6n8z1RLuyastFDtD1DjJ93GrL9jKAjV
-	AbNPrm4all+3/k9HwLDAF1RKo6a6+mlB3nCHKGtB4juR+YFJR5TOy0/Ny1myuArt
-	BLfJDA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdtqsg9kj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 11:33:39 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-943fffbc5dbso53619185a.0
-        for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 03:33:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i//o3M1N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796643218; x=1797248018; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aGIxWuqdeM55Wf0XhHxMgd58qxsH2WSyBJCTi0f1vZs=;
-        b=GJdQYyp9QEU89sB9fhERohe8igbyeSQ15sHVpsbomfPCCfe1sFre7RqRUa2n/0MzV/
-         vXqiUWgoWFwfi0+8xzHK+WpVgLm226RMUEPcKbkyx+pnnluB8zCGUlX5o+9qzdQwtGDC
-         FYK+/i5AJzy5j/aqJf3RLGgeVv/UPvx+OQQi8iBuweHazZdUMRTz7QfDL187BPuvFSs7
-         SvXflYAPB1rTXf3AFay/Fjze6jafELdwY5GBh2jcKlXgGSIwKscAfi2AdERms0opRUlR
-         wYT3LpPRja7r+53D3yiP14FfUj2gtOLEj33tHhSlAgEaRYYWSz1rKCmkVXA/uGxWS4Zi
-         uT9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796643218; x=1797248018;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aGIxWuqdeM55Wf0XhHxMgd58qxsH2WSyBJCTi0f1vZs=;
-        b=qzTXGnDq4tgkSFXhDaMm8UydgHAWJTecNnADWMda/vHtM5/eW+XYaBcXZUQ15Vlj+s
-         6vMI9mddUNwdm86Kb9ZOkrTO5wZfj4bDdmc8Bz4N2rhSOvQowRaThb0R+V8S5IR9EsFT
-         TaNslSz20+ULFeq0Jlj6Wz7gxCHuiuf+P2uWSN74OXz4il1oPmQ4q9PcyOqthNxiHdoN
-         IuMgmf8li5t5dThkMWNADvgxshKdpZfGiqDI602ll/YppDA+0ruWIuUYjoQdFdhFUHP1
-         k7+VsS2WtaByONRYDc4tWzD4TcUKqJHCiNkaiH9rP4wed6f8nvh0wb6ar+vGFU/Ua6GW
-         hxZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBNeAFOrmRmp0u98MT479jdWDFHGhlRVN3WNAMcmSOm20YfPX4joZH8tczoQfqoB8PmuU=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+6jjEgfKswSobb6mtnCtOCek5FBK3MO/IylDJgK8ukwJTJxbDV
-	4xlAMc4vdy7qTGWoB4APSlRfaFVVhU1WmbizdSV2eQlVTgH9h7sM6TOKe5Y8SOtmgGIiJGxDu82
-	RrYXH081UL0QafDS8RZw+MATatXE63gHp6zo8dwjBgeY8cdH0Z+OoV70=
-X-Gm-Gg: AZFdTZcau5xHFOAsRU2DORT0/Rd1dqt3oocaXKwAo5Mo03JhckT82YOCHA6r9DDsF7+
-	lFmllrqSc/UrcN/WFc69gkW3NPiXfJ9XLGRCktHIErDX2ZQgkXQ7B1+3BpjMOP0qdiKbX9ySAVB
-	GyI74i1VXyYrRGLRikEm61J3gYpbbbmQ2TXmG8wHFeNiz7h7jlY7xkwp10a99k2AC/TutUMYgc3
-	6eI9DACyXYMCKk9D5q4VdTXHJOwQq0ejGuFNgz6xjOydHM/paIXerR/x9fcktJ++hRrGbftMPAa
-	U/e3QtaoXn1s4/qUIgT+xiSo7B1AAsDwtLvDQZHe6ktUqrPVvqQvrCfIMxYEZxKbNrLaTBMo4Ky
-	t+vddtS9OSC1qbQxYJ8dmuOB5LwrVMHIObXNNzWAGHfdU8yf0sBbSPx0PqHYUSIrAEW+UAg==
-X-Received: by 2002:a05:620a:1207:b0:949:7642:6de7 with SMTP id af79cd13be357-94a8e256de7mr1242455185a.2.1796643218083;
-        Mon, 07 Dec 2026 03:33:38 -0800 (PST)
-X-Received: by 2002:a05:620a:1207:b0:949:7642:6de7 with SMTP id af79cd13be357-94a8e256de7mr1242451085a.2.1796643217575;
-        Mon, 07 Dec 2026 03:33:37 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00d2b2sm3215434a12.35.2026.12.07.03.33.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 03:33:36 -0800 (PST)
-Message-ID: <b3a4293f-6591-4f6a-af66-86c4aedc3982@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 12:33:34 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796644608; x=1828180608;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
+  b=i//o3M1NuTzz2jTRoidtaL5TuQjrxkJ3sQiL4/rI8Jy7m9jvXivzfVas
+   hTGmu+oVRYDKNfh89lg7andMWgKJ6b2Y2jRLOQYaIcD7Nvlb9gV4VQR0f
+   mfa1Peb3WQthbdZRYEmddgsL5FPGGY66NzGtXfv8gWeT5hy+/K/yESr84
+   TJtWyyta4wuuwGEHNf/fHQy902RQhzZrzXjCCkFb6QPaJ2reShGAi0hwj
+   W66ApMVZDpy7ToGHU0uz2o16Evb4UCvpnsR90f3lzgw8zZnTvPecp6Oev
+   EImhTIyF0IDjUV7Dx9v2T1dvQxVHABE12k4SwIAgBNwLCLv4s3lYVCI9y
+   w==;
+X-CSE-ConnectionGUID: vX0xp4WnTQWqYupAzuqcQw==
+X-CSE-MsgGUID: yuN62tWNRTiLkkf4lG2Gjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5561215"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5561215"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:56 -0800
+X-CSE-ConnectionGUID: mcop1nrzTH+dSpErEKllhA==
+X-CSE-MsgGUID: xqwg731qT2CMskQ60HYdcg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14944472"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:53 -0800
+Date: Mon, 7 Dec 2026 13:39:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
+	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axabBlp2kJ_nSuip@ashevche-desk.local>
+References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -115,73 +88,58 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sc8180x: describe SCM download mode
- register
-To: Val Packett <val@packett.cool>, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, linux-arm-msm@vger.kernel.org,
-        mfd@lists.linux.dev, devicetree@vger.kernel.org
-References: <20261207085040.152124-1-val@packett.cool>
- <20261207085040.152124-2-val@packett.cool>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261207085040.152124-2-val@packett.cool>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfX7y7W1QMm/Me3
- bXH/bxBH/ZuI6mOhKSHkwe4+QsD38IodMRfpY7959dSnUs4A2hJ3WGu8AE9wJe3LzltXh1uVLip
- d8/i0jDsE5pFO7yGtBCzjTmaYLbBAKg=
-X-Authority-Analysis: v=2.4 cv=SJfXx+vH c=1 sm=1 tr=0 ts=6b169993 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=Ndna4s4E9l7qq7QC7AYA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: y7aGS2GpJxqpR_9AY5PcHC1YEq6q0Hg-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfX6D9WjCBilSD3
- BDYE6Ywv7SyNmhvSW7XXnIPA24WTyFcKVY4iuFtDNPWYaZh0X11Qs6heLNVI8waAmSdiSlUZ6xV
- mubi+yFXV30v0WWV6tEt2Tppvm0tOvHCRlmcN+LOFFbGImVZO2zKRc94UcnHdUMdIL9yzBs/pbL
- IkNPcuS87xVJ+88yCqoXLFC0beAHW/sObQ8cqR59BG9Gok6ZB/3d3dJ+FPHHUT8LJLVo/MWli50
- WKaYK8ESphJA2aJvVi3/6qeF7Dr0osf6oQvwT2QrMEDuEwvgZjqCEZowBM9FrlIgC3WM80RMJ9d
- R8ui4jyWCF0mZoVQUZ8J+olBnYEyQldD2p2wGRD0975h8CcwhWYRg/T6eG1LCBt+h0/a5gzqz8M
- VDmwGYHJhYryhpR6zMUL/hTwkkA0SBtZ9RFRF/V5o86tiFCGitGdkdysby456kx8KYvJLRp/aq+
- puXnggvKyK5zem6Vjdw==
-X-Proofpoint-GUID: y7aGS2GpJxqpR_9AY5PcHC1YEq6q0Hg-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 phishscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070035
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/7/26 9:50 AM, Val Packett wrote:
-> The SC8180X SCM node did not describe the TCSR download-mode register.
-> Without it, the SCM driver falls back to a firmware call and the
-> mode cookie may remain set across a warm reset.
+On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
 > 
-> Describe the TCSR window and point qcom,dload-mode at offset 0x13000,
-> matching the layout used by the similar SM8150 SoC since commit
-> ab6a07a8de6f ("arm64: dts: qcom: sm8150: describe download mode register").
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
 > 
-> Signed-off-by: Val Packett <val@packett.cool>
-> ---
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
 > 
-> I never had the reboot-to-crashdump issue on Surface Pro X so I might just
-> be cargo-culting things here but this seems potentially more correct and
-> doesn't harm anything (remoteprocs work etc.)
+> Move device_remove_software_node() after platform_device_unregister()
+> so the secondary software node link stays intact until the child
+> driver and any sub-devices have been torn down, while still detaching
+> cell->swnode synchronously before mfd_remove_devices() returns rather
+> than deferring to platform_device_release().
+> 
+> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+> acpi_unbind_one() moves the secondary node attached by this device
+> onto dev->fwnode and clears the shared fn->secondary, so the
+> subsequent device_remove_software_node() drops the reference taken in
+> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+> so device_remove_software_node() clears the secondary node directly.
 
-This is usually disabled for unfused devices (although OEMs are free
-to enable it if they so desire, I think..) - you'd need to add
-qcom_scm.download_mode=full to your cmdline to allow that provided
-your device allows it
+> This change strictly depends on "driver core: swnode: only release
+> owned secondary software nodes"; without it, reordering leaves a
+> shared ACPI primary node with a dangling fn->secondary
+> (use-after-free on rebind).
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+This paragraph is not required inside the commit message and can be
+moved to the comment block after '---' line below.
 
-Konrad
+...
+
+Thanks, LGTM now,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+
+I also think the best is to route via driver core tree.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
