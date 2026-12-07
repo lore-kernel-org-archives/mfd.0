@@ -1,56 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671537;
-	b=iWz9k6aSmKVPwLv8TQ1HBcEAM9pjmXboaB+DsKM+pxfamjo7ns1RrMpnM0orO41jrwyN
-	 /Jfs/pRdDvRASUsbYwJouag+n56xCBUuoVOfNn+b4zy9aeYdJAKb/HSu5KYmwhaMe3UC2
-	 NUpshkMtHuMmtp17jTSgDM31G5cuIcKa8xcsYOois/1LJmQ15qFAfdx4Y7+AuCgXpWrgS
-	 Xvxj545jqazKUrImIt6geG11F2/xjj5L0ZfmK81KFszNTAktLT2zVpcQFwifwXRNlIRkm
-	 0Qedysr4EcYU/4l2ClJC/xxGCqqGYokAHeRE9+R/pTW/Ukk5RqcG7KxboLOtBa1tcOQ==
+	t=1796672890;
+	b=YH9FZPUtpVZNwQGrztIp75Nw0Z7MRgF/x4QM3R8pfEkgiD06E1SM12pYI4c6sua0xHue
+	 SX1fKKbQL1V7i70EIhLzVGTvmJ90zXpQg6+bWSK/TjdFAJJBd6RP6ua3QkJKgISeG7wLm
+	 Ww0ltAXocBWi5yWb8yD4okYFFklsb42npE9tjvWpVJ4HVoErJeOUJ1U+M/CQayJYce+4l
+	 Gv9SJq9m4BIA4qqMpTnTx4C25H1TLioWG9e27jgLwK211KuDKc2ja239iwfs3HQwTPNRU
+	 dpJT5qW8Ft2gISalm/sTbr6iVkB30A4GdUA1KbIr5MwBXp707AeppTD1vLPA3AaLn3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671537;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ybw18icJIVxmzxII4N+OpqDvdvGInIxJmKkMa9sNDKM=;
-	b=V7Yu9Ak0tO7hO7IjCMRt3XXEn3PCFw5KTZmh8+bfl5YoH+W4+UAWvjaKqA8+kDEiP0KT
-	 /Duw22jbXUIQcI3EK+GCIWEipbg02YXn2WutLWhafsl3bNoPKuS441uOAQ/bRLUUnQKZQ
-	 XsLMbbNR6rhg5JHL8SYOsbiPwjbFc5j0PGHajqiQDtvLzxij6mxeAuRD+8IoaEs+5mBRr
-	 U6cqUXeVlXoR+DJ7m7BdX2/lW0SJYwEWfdXFwLvFOaLHOIEdwB+gJrsUGCt8dntBYWQHq
-	 TnpjehUTO1PyDvNjSLh1Dne/h4atAIujGsrHHKlH56iOxxAMINGYRjUo8upfRW4syHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672890;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RBas2kIUyl6zM/Y8YJpNu4eMoTG7PEZXj1c9jUgpZRg=;
+	b=L5Jwad2qlfn3tII8NhQONOYb4jJy+XSZso99xmUzBmesifSWargbkucB3JNNq9EV53ad
+	 LKtutgkkwNqETiAjqHtHm1HHtpxQnPhqRAqaDBpYantGPN5tkzxLxJ2mxjuGQKqk1wyZJ
+	 +3fzcPenIIKU6veL1DizDakGuGnbIaLBC84cPQO4PqZsIDw7O/qMVoYVYuODED1/+gyTJ
+	 3CKGtpQAkhH5uvnihqMb2SoSxtXOwZuQwbpamvmMp+fZUc3dHhrsi2P7WV6LSoLQoa+k/
+	 IsvqGOQUMNvA0j5t/1GKD+q66DCSoM1dHzWl5YQsJu+JZ6TS/0h0irsWWOi6ZT11wEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azht3dyF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqgst3KY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7754606A31D;
-	Mon,  7 Dec 2026 19:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961C0606A31C;
+	Mon,  7 Dec 2026 19:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azht3dyF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569531F0093B;
-	Mon,  7 Dec 2026 19:25:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqgst3KY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78DF1F00936;
+	Mon,  7 Dec 2026 19:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671537;
-	bh=ybw18icJIVxmzxII4N+OpqDvdvGInIxJmKkMa9sNDKM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=azht3dyF27toQEj/ypLs/UieFZwwlGzoMKUDUm73rLE0HfnJA2fKhS0l3kuc+LhtM
-	 tGh/mr9aRLtzzl7XZ352uybYEtfRPevOSFKTo+ui8NZ1L4kqWZ6exxOPryWPBJdw1M
-	 3mF6fASewuA2WGwEUObejB3DqSTOYA2n1iSrElDPZimD9yOvmAbiSrjp09b0j4TAjF
-	 RnMnVjNNXOV/Zdz4639BmPk6OblZ4v2VliAOaMZCzr5FYA5yIx/gH9LYzfpJCV8JYf
-	 rMTlrQTHIRZ79s47ajV2ejNK5GLjU/D4K2ENjDBWiwk/UJXZyFWbXJQnPJxQvp1+hV
-	 G4B4k38EFdP5w==
-Message-ID: <sashiko-outbox-254876@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/6] watchdog: add Advantech EIO Watchdog driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ramiro Oliveira" <ramiro.oliveira@advantech.com>
-Cc: mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-watchdog@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261207-upstream-v3-v3-6-edf087ac8ae3@advantech.com>
-References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
- <20261207-upstream-v3-v3-6-edf087ac8ae3@advantech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:25:36 +0000
+	s=k20260515; t=1796672890;
+	bh=RBas2kIUyl6zM/Y8YJpNu4eMoTG7PEZXj1c9jUgpZRg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Aqgst3KYN5hXIEz/FtRdIeoIImPNe07V6SpaVC96uQyEdBk+5bN40sEbUnyG7gSKk
+	 nhjbt2s88XRe8e2ETCnmCMgncql+4O4J0WJDvNlGJzqztFX6H2UR7PJHFaoYrZ1sUD
+	 MXj5Z0wOKw6E26QYUdpdFEJN85qFHvogX2zXu3pGEb+ZlX6HAcDZYzY+jfGsAmDFHX
+	 +Z8rM2/E68wyAt4tbjd9lR8Mq9UrgKBkDqZOugCnwcZkszdkeDEdHsqhF58ag4DhRk
+	 B5PvSpgAS7uv7O219gK/6Az7iO0SqhutVWyPkrN6bHfGKmqHRSsbTwvEn29W6FnfMh
+	 ANG2pH1wdFVVA==
+Date: Mon, 7 Dec 2026 19:48:03 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Damon Ding <damon.ding@rock-chips.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+Message-ID: <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,515 +74,284 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fuiqDNEz5bePADVt"
+Content-Disposition: inline
+In-Reply-To: <20261207123026.2491912-2-damon.ding@rock-chips.com>
 
-Thank you for your contribution! Sashiko AI review found 17 potential
-issues to consider:
-- [High] watchdog: EIO_WATCHDOG Kconfig missing select WATCHDOG_CORE
-- [High] watchdog: wdt_isr() sleeps and locks mutex in hardirq and
-  double-reads REG_EVENT
-- [High] watchdog: uninitialized u32 hwirq passed to 1-byte pmc_read()
-  in wdt_get_irq_pmc()
-- [High] watchdog: wdt_set_timeout()/wdt_set_pretimeout() break HW event
-  updates and wdd state
-- [High] watchdog: eio_wdt: stale event timer, rollback bug, and
-  pretimeout race
-- [Medium] watchdog: Linux virq written to EC IRQ registers and
-  PMC/regmap type mismatches
-- [Medium] watchdog: eio_wdt: unconditional WDIOF_PRETIMEOUT and 10s
-  default pretimeout
-- [Medium] watchdog: eio_wdt: missing MODULE_ALIAS for platform MFD
-  autoloading
-- [Medium] watchdog: eio_wdt: eio_wdt_probe() masks errors as -EIO and
-  has dead code
-- [Medium] watchdog: eio_wdt: wdt_set_config() writes unsupported event
-  time registers
-- [Medium] watchdog: eio_wdt_probe() omits watchdog_set_nowayout()
-- [Medium] watchdog: eio_wdt: IRQ enabled before request and leaked on
-  probe fail/unbind
-- [Low] watchdog: eio_wdt: wdt_get_type() ignores invalid event_type and
-  NONE
-- [Low] watchdog: eio_wdt: missing little-endian conversion in
-  get_time()/set_time()
-- [Low] watchdog: eio_wdt: missing watchdog-parameters.rst entry for
-  event_type
-- [Low] watchdog: eio_wdt passes int pointers to u32 and unsigned int
-  parameters
-- [Low] watchdog: eio_wdt: unreachable if (ret) check in eio_wdt_probe()
---
+--fuiqDNEz5bePADVt
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 3547e21219d2df233518613518cbfae4efabf585
-Author: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-
-watchdog: add Advantech EIO Watchdog driver
-
-This commit adds the Advantech EIO watchdog driver as an MFD child of
-eio_core, communicating with the embedded controller through PMC
-operations and EC I/O registers.
-
-> diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-> index 9902867b38e01..e8694da3406c0 100644
-> --- a/drivers/watchdog/Kconfig
-> +++ b/drivers/watchdog/Kconfig
-> @@ -265,6 +265,13 @@ config DA9062_WATCHDOG
-> =20
->  	  This driver can be built as a module. The module name is da9062_wdt.
-> =20
-> +config EIO_WATCHDOG
-> +	tristate "Advantech EIO Watchdog"
-> +	depends on MFD_EIO
-> +	help
-> +	  Watchdog timer driver for the Advantech EIO.
-> +	  If unsure, say N.
-
-[Severity: High]
-Does EIO_WATCHDOG need select WATCHDOG_CORE?
-
-eio_wdt_probe() unconditionally calls devm_watchdog_register_device(),
-which is only built when CONFIG_WATCHDOG_CORE is enabled.  Without
-selecting it, enabling CONFIG_EIO_WATCHDOG without another watchdog driver
-(or building EIO_WATCHDOG=3Dy with WATCHDOG_CORE=3Dm) fails to link.
-
-> diff --git a/drivers/watchdog/eio_wdt.c b/drivers/watchdog/eio_wdt.c
+On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
+> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+>=20
+> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+> several new features, and consequently differs in its bindings.
+>=20
+> Instead of expanding the ever-growing rockchip-pwm binding that already
+> has an if-condition, add an entirely new binding to handle this.
+>=20
+> The PWMv4 hardware is a multi-function block: PWM generation, capture
+> and other functions share the same register range, clocks and
+> interrupt. Model the shared resources in the controller node and
+> describe the individual functions as child nodes, whose drivers live in
+> their respective subsystems. Only one function may be enabled per
+> channel at a time, so the function is selected statically by enabling
+> the matching child node.
+>=20
+> The controller can use the "pwm", "osc" or "rc" clock as its working
+> clock. And the interrupt is used to signal events of the individual
+> functions, such as the end of a capture.
+>=20
+> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>=20
+> ---
+>=20
+> Changes in v6:
+> - Model the PWMv4 block as a multi-function controller node with
+>   function child nodes instead of a single PWM controller node.
+> - Add child bindings for the PWM generation and capture functions.
+> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+>   "ROCKCHIP PWM".
+> - Describe the clocks as controller working clocks, and select the
+>   source statically via "rockchip,clk-src".
+> - Drop the Reviewed-by tags, as the binding was substantially reworked.
+> ---
+>  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++++++++
+>  MAINTAINERS                                   |  13 ++
+>  2 files changed, 153 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576=
+-pwm.yaml
+>=20
+> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.ya=
+ml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
 > new file mode 100644
-> index 0000000000000..62610d84741c5
+> index 000000000000..b9ab894c9485
 > --- /dev/null
-> +++ b/drivers/watchdog/eio_wdt.c
-
-[ ... ]
-
-> +/* Specify the pin triggered on pretimeout or timeout */
-> +static char *event_type =3D "NONE";
-> +module_param(event_type, charp, 0);
-> +MODULE_PARM_DESC(event_type, "Watchdog timeout event type (NONE, PWRBTN,=
- IRQ, SCI, PIN)");
-
-[Severity: Low]
-Should the new event_type module parameter be documented in
-Documentation/watchdog/watchdog-parameters.rst?  This driver adds no
-driver-specific documentation file, and watchdog-parameters.rst lists
-module parameters for watchdog drivers that do not have their own doc.
-
-[ ... ]
-
-> +static int wdt_get_type(struct eio_wdt_dev *eio_wdt)
-> +{
-> +	int i;
+> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> @@ -0,0 +1,140 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +	for (i =3D 1; i < ARRAY_SIZE(type_strs); i++) {
-> +		if (strcasecmp(event_type, type_strs[i]) =3D=3D 0) {
-> +			if ((eio_wdt->support & EVENT_BIT(i)) =3D=3D 0) {
-> +				dev_err(eio_wdt->dev,
-> +					"This board doesn't support %s trigger type\n",
-> +					event_type);
-> +				return -EINVAL;
-> +			}
-> +			eio_wdt->event_type =3D i;
-> +			return 0;
-> +		}
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should wdt_get_type() check type_strs[0] ("NONE") and reject unrecognized
-event_type values with -EINVAL?
-
-Starting the loop at 1 and falling through to return 0 silently accepts
-misspelled module parameters, and prevents an explicit event_type=3DNONE
-from overriding a non-NONE event type read from hardware by
-wdt_get_config().
-
-> +static int get_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 *val)
-> +{
-> +	int ret;
+> +title: Rockchip PWMv4 controller
 > +
-> +	ret =3D pmc_read(eio_wdt->mfd, ctrl, val);
-> +	if (ret)
-> +		return ret;
+> +maintainers:
+> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> +  - Damon Ding <damon.ding@rock-chips.com>
 > +
-> +	/* ms to sec */
-> +	*val /=3D 1000;
+> +description: |
+> +  The Rockchip PWMv4 controller is a multi-function hardware block found=
+ on
+> +  several Rockchip SoCs, such as the RK3576. It supports generating PWM
+> +  signals, capturing PWM signals and several other functions that share =
+the
+> +  same register range, clocks and interrupt.
+
+> +  The node describes the shared resources of a single channel. The indiv=
+idual
+> +  functions are described by child nodes, whose drivers live in their
+> +  respective subsystems. Only one function may be enabled per channel at=
+ a
+
+Driver subsystems have nothing to do with a binding.
+
+> +  time, as they share the mode bits in the control register; the functio=
+n is
+> +  selected statically by enabling the matching child node.
 > +
-> +	return 0;
-> +}
+> +  The controller can use the "pwm", "osc" or "rc" clock as its working c=
+lock.
+> +  And the interrupt is used to signal events of the individual functions=
+, such
+> +  as the end of a capture.
 > +
-> +static int set_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 time)
-> +{
-> +	/* sec to ms */
-> +	time *=3D 1000;
+> +properties:
+> +  compatible:
+> +    const: rockchip,rk3576-pwm
 > +
-> +	return pmc_write(eio_wdt->mfd, ctrl, &time);
-> +}
-
-[Severity: Low]
-Do get_time() and set_time() need le32_to_cpu() and cpu_to_le32()
-conversions?
-
-eio_core_pmc_operation() transfers op->payload byte-by-byte, and
-eio_core.c decodes 32-bit PMC values as little-endian.  Passing a
-host-endian u32 directly byte-swaps timer values on big-endian builds,
-which Kconfig does not currently exclude.
-
-> +static int set_reset_time(struct eio_wdt_dev *eio_wdt, u32 *event_time, =
-u32 *reset_time)
-> +{
-> +	/* Calculate event time and reset time */
-> +	if (eio_wdt->wdd.pretimeout && eio_wdt->wdd.timeout) {
-> +		if (eio_wdt->wdd.timeout < eio_wdt->wdd.pretimeout)
-> +			return -EINVAL;
+> +  reg:
+> +    maxItems: 1
 > +
-> +		*reset_time =3D eio_wdt->wdd.timeout;
-> +		*event_time =3D eio_wdt->wdd.timeout - eio_wdt->wdd.pretimeout;
+> +  clocks:
+> +    items:
+> +      - description: Working clock of the controller, from a configurabl=
+e PLL.
+> +      - description: APB bus clock used for register accesses.
+> +      - description: 24 MHz crystal oscillator clock, fixed alternative =
+source.
+> +      - description: 400 kHz RC oscillator clock, fixed alternative sour=
+ce.
 > +
-> +	} else if (eio_wdt->wdd.timeout) {
-> +		*reset_time =3D eio_wdt->wdd.timeout;
-> +		*event_time =3D eio_wdt->event_type ? eio_wdt->wdd.timeout : 0;
-> +	}
+> +  clock-names:
+> +    items:
+> +      - const: pwm
+> +      - const: pclk
+> +      - const: osc
+> +      - const: rc
 > +
-> +	if (eio_wdt->event_type && !eio_wdt->wdd.pretimeout && !eio_wdt->wdd.ti=
-meout)
-> +		return -EINVAL;
+> +  rockchip,clk-src:
+> +    description: |
+> +      Select the clock source of the PWM controller. The "pwm" clock com=
+es
+> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the inte=
+rnal
+> +      RC oscillator.
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum: [pwm, osc, rc]
+> +    default: pwm
+
+Why is this a fixed property of the hardware?
+
+Should this not be a runtime decision, selecting that which best matches
+the current request?
+
 > +
-> +	/* Set reset time */
-> +	return set_time(eio_wdt, REG_RESET_EVENT_TIME, *reset_time);
-> +}
+> +  interrupts:
+> +    maxItems: 1
+> +    description: Used by the individual functions to signal events.
 > +
-> +static int wdt_set_timeout(struct watchdog_device *wdd, unsigned int tim=
-eout)
-> +{
-> +	int event_time, reset_time;
-> +	struct eio_wdt_dev *eio_wdt =3D watchdog_get_drvdata(wdd);
+> +  "#address-cells":
+> +    const: 0
 > +
-> +	wdd->timeout =3D timeout;
+> +  "#size-cells":
+> +    const: 0
 > +
-> +	return set_reset_time(eio_wdt, &event_time, &reset_time);
-> +}
+> +  pwm:
+> +    type: object
+> +    allOf:
+> +      - $ref: /schemas/pwm/pwm.yaml#
+> +    additionalProperties: false
+> +    description: PWM generation function.
 > +
-> +static int wdt_set_pretimeout(struct watchdog_device *wdd, unsigned int =
-pretimeout)
-> +{
-> +	int event_time, reset_time;
-> +	struct eio_wdt_dev *eio_wdt =3D watchdog_get_drvdata(wdd);
+> +    properties:
+> +      compatible:
+> +        const: rockchip,rk3576-pwm-output
 > +
-> +	wdd->pretimeout =3D pretimeout;
+> +      "#pwm-cells":
+> +        const: 3
 > +
-> +	return set_reset_time(eio_wdt, &event_time, &reset_time);
-> +}
+> +    required:
+> +      - compatible
+> +      - "#pwm-cells"
 
-[Severity: High]
-Do wdt_set_timeout() and wdt_set_pretimeout() fail to update the hardware
-event timer and corrupt wdd->timeout / wdd->pretimeout on error?
+Why is this not just part of the parent node?
+There's no conflict of resources, it looks like a convince to probe a
+driver rather than some actual property of the hardware.
 
-set_reset_time() only writes REG_RESET_EVENT_TIME and discards the
-computed event_time without updating type_regs[eio_wdt->event_type], so
-WDIOC_SETPRETIMEOUT never reprograms the hardware event timer while the
-watchdog is running.  Under EVENT_IRQ, disabling pretimeout with
-WDIOC_SETPRETIMEOUT(0) leaves REG_IRQ_EVENT_TIME armed, and when that
-stale IRQ fires, wdt_threaded_isr() sees !wdd.pretimeout and calls
-emergency_restart().
-
-Both callbacks also overwrite wdd->timeout or wdd->pretimeout before
-calling set_reset_time() without rolling back on error.  Because
-wdt_get_config() defaults wdd.pretimeout to 10s when reset_time is 0, a
-valid 1..9s WDIOC_SETTIMEOUT fails with -EINVAL and leaves
-wdd->timeout < wdd->pretimeout, breaking subsequent wdt_start() calls.
-
-In addition, set_reset_time() rejects timeout < pretimeout instead of <=3D,
-allowing timeout =3D=3D pretimeout to zero event_time, and passes an
-uninitialized *reset_time to set_time() when wdd.timeout is 0.
-
-[Severity: Low]
-Should event_time and reset_time in wdt_set_timeout() and
-wdt_set_pretimeout() be u32 instead of int?  Passing int * to
-set_reset_time(), which takes u32 *, causes pointer-signedness
-mismatches; wdt_get_irq_io() has the same mismatch passing &eio_wdt->irq
-(int *) to regmap_read() (unsigned int *).
-
-[ ... ]
-
-> +	/* Set every other times */
-> +	for (type =3D 1; type < ARRAY_SIZE(type_regs); type++) {
-> +		ret =3D set_time(eio_wdt, type_regs[type],
-> +			       (eio_wdt->event_type =3D=3D type) ? event_time : 0);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Should wdt_set_config() skip event types not set in eio_wdt->support?
-
-wdt_get_config() checks (eio_wdt->support & EVENT_BIT(type)) before
-reading type_regs[type], but wdt_set_config() writes every event time
-register unconditionally.  On boards whose firmware does not support all
-four event types, a PMC error on an unsupported register aborts
-wdt_set_config() and prevents wdt_start() from starting the watchdog.
-
-[ ... ]
-
-> +static int wdt_get_irq_pmc(struct eio_wdt_dev *eio_wdt)
-> +{
-> +	int ret;
-> +	u32 hwirq;
+> +  capture:
+> +    type: object
+> +    additionalProperties: false
+> +    description: PWM capture function, exposed through the counter frame=
+work.
 > +
-> +	ret =3D pmc_read(eio_wdt->mfd, REG_IRQ_NUMBER, &hwirq);
-> +	if (ret)
-> +		return ret;
+> +    properties:
+> +      compatible:
+> +        const: rockchip,rk3576-pwm-capture
 > +
-> +	eio_wdt->irq =3D irq_find_mapping(NULL, hwirq);
-> +	if (eio_wdt->irq > 0)
-> +		return 0;
+> +    required:
+> +      - compatible
+
+Same here, no properties at all so this looks like it exists just to
+probe a driver conveniently.
+
+Why can't you drop the child nodes entirely and do your pwm v
+tach/counter decision based on whether or not there is a #pwm-cells
+property in the node?
+
+Thanks,
+Conor.
+
 > +
-> +	eio_wdt->irq =3D hwirq;
-> +	dev_warn(eio_wdt->dev, "Using raw IRQ %u; consider adding IRQ domain su=
-pport\n", hwirq);
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - interrupts
+> +  - "#address-cells"
+> +  - "#size-cells"
 > +
-> +	return 0;
-> +}
-
-[Severity: High]
-Does wdt_get_irq_pmc() read uninitialized stack bytes from hwirq?
-
-pmc_read() sets op.size to 1 byte for REG_IRQ_NUMBER, so
-eio_core_pmc_operation() only writes payload[0] and leaves the upper
-three bytes of u32 hwirq uninitialized (and puts the read byte in the MSB
-on big-endian hosts).  That garbage value then breaks irq_find_mapping(),
-corrupts eio_wdt->irq, and is printed to dmesg by dev_warn().  Reading
-into a u8 avoids both issues.
-
-[ ... ]
-
-> +	/* Set IRQ number */
-> +	ret =3D regmap_write(map, idx, IOREG_IRQ);
-> +	if (ret)
-> +		goto unlock;
-> +	ret =3D regmap_write(map, data, eio_wdt->irq);
-> +	if (ret)
-> +		goto unlock;
-> +unlock:
-> +	/* Lock back */
-> +	regmap_write(map, idx, IOREG_LOCK);
-> +	mutex_unlock(&eio_wdt->core->mutex);
-> +	return ret;
-> +}
+> +additionalProperties: false
 > +
-> +static int wdt_set_irq_pmc(struct eio_wdt_dev *eio_wdt)
-> +{
-> +	return pmc_write(eio_wdt->mfd, REG_IRQ_NUMBER, &eio_wdt->irq);
-> +}
-
-[Severity: Medium]
-Does query_irq() write the Linux virtual IRQ back into the EC hardware
-IRQ registers?
-
-wdt_get_irq_pmc() stores the Linux virq from irq_find_mapping() in
-eio_wdt->irq without keeping hwirq separately, and wdt_set_irq_io() /
-wdt_set_irq_pmc() then write eio_wdt->irq into IOREG_IRQ and
-REG_IRQ_NUMBER.  Whenever the Linux virq differs from the hardware IRQ
-number, this routes watchdog interrupts to the wrong hardware line.
-
-Also, wdt_get_irq_io() skips irq_find_mapping() on its fallback path, and
-wdt_set_irq_pmc() passes a 4-byte int * to a 1-byte pmc_write(), which
-writes the wrong byte on big-endian hosts.
-
-[ ... ]
-
-> +static irqreturn_t wdt_isr(int irq, void *arg)
-> +{
-> +	struct eio_wdt_dev *eio_wdt =3D arg;
-> +	u8 status =3D wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
 > +
-> +	if (!status)
-> +		return IRQ_NONE;
+> +    soc {
+> +        #address-cells =3D <2>;
+> +        #size-cells =3D <2>;
 > +
-> +	return IRQ_WAKE_THREAD;
-> +}
-
-[Severity: High]
-Can wdt_isr() sleep and self-deadlock in hardirq context?
-
-eio_wdt_probe() registers wdt_isr() as the primary hardirq handler with
-IRQF_ONESHOT, so it runs in atomic context.  wdt_isr() ->
-wdt_get_irq_event() -> pmc_read() -> eio_core_pmc_operation() acquires
-eio->mutex and sleeps in pmc_clear() (usleep_range()) and
-eio_core_pmc_wait() (regmap_read_poll_timeout()), which triggers
-scheduling-while-atomic and self-deadlocks the CPU if the interrupted
-context already holds eio->mutex (for example during wdt_ping() or an
-eio_core sysfs read):
-
-wdt_ping()
-  eio_core_pmc_operation()
-    mutex_lock(&eio->mutex)
-    <hardirq>
-      wdt_isr()
-        wdt_get_irq_event()
-          eio_core_pmc_operation()
-            mutex_lock(&eio->mutex)  <-- self-deadlock
-
-In addition, wdt_threaded_isr() calls wdt_get_irq_event() a second time,
-which doubles PMC traffic and drops the event if REG_EVENT is
-clear-on-read.  Passing NULL as the primary handler with IRQF_ONESHOT
-defers the single REG_EVENT read safely to wdt_threaded_isr().
-
-> +static irqreturn_t wdt_threaded_isr(int irq, void *arg)
-> +{
-> +	struct eio_wdt_dev *eio_wdt =3D arg;
-> +	u8 status =3D wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
+> +        pwm@2add0000 {
+> +            compatible =3D "rockchip,rk3576-pwm";
+> +            reg =3D <0x0 0x2add0000 0x0 0x1000>;
+> +            clocks =3D <&cru CLK_PWM1>, <&cru PCLK_PWM1>, <&cru CLK_OSC_=
+PWM1>,
+> +                     <&cru CLK_RC_PWM1>;
+> +            clock-names =3D "pwm", "pclk", "osc", "rc";
+> +            interrupts =3D <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+> +            #address-cells =3D <0>;
+> +            #size-cells =3D <0>;
 > +
-> +	if (!status)
-> +		return IRQ_NONE;
+> +            pwm {
+> +                compatible =3D "rockchip,rk3576-pwm-output";
+> +                #pwm-cells =3D <3>;
+> +            };
 > +
-> +	if (eio_wdt->wdd.pretimeout) {
-> +		watchdog_notify_pretimeout(&eio_wdt->wdd);
-> +	} else {
-> +		dev_crit(eio_wdt->dev, "Watchdog expired, rebooting\n");
-> +		emergency_restart();
-> +	}
+> +            capture {
+> +                compatible =3D "rockchip,rk3576-pwm-capture";
+> +                status =3D "disabled";
+> +            };
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 84cb98ef4c49..e98092b8eafe 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -24349,6 +24349,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt=
+-rkisp1.rst
+>  F:	drivers/media/platform/rockchip/rkisp1
+>  F:	include/uapi/linux/rkisp1-config.h
+> =20
+> +ROCKCHIP PWM
+> +M:	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> +M:	Damon Ding <damon.ding@rock-chips.com>
+> +L:	linux-rockchip@lists.infradead.org
+> +L:	linux-pwm@vger.kernel.org
+> +L:	linux-iio@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> +F:	drivers/counter/rockchip-pwm-capture.c
+> +F:	drivers/mfd/rockchip-pwm-v4.c
+> +F:	drivers/pwm/pwm-rockchip.c
+> +F:	include/linux/mfd/rockchip-pwm-v4.h
 > +
-> +	return IRQ_HANDLED;
-> +}
+>  ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+>  M:	Daniel Golle <daniel@makrotopia.org>
+>  M:	Aurelien Jarno <aurelien@aurel32.net>
+> --=20
+> 2.34.1
+>=20
+>=20
 
-[Severity: High]
-Does wdt_threaded_isr() have a data race on eio_wdt->wdd.pretimeout with
-wdt_set_pretimeout()?
+--fuiqDNEz5bePADVt
+Content-Type: application/pgp-signature; name=signature.asc
 
-wdt_set_pretimeout() updates wdd->pretimeout under wd_data->lock (without
-updating hardware REG_IRQ_EVENT_TIME or rolling back on error), while
-wdt_threaded_isr() reads eio_wdt->wdd.pretimeout concurrently without
-holding any lock or using READ_ONCE()/WRITE_ONCE():
+-----BEGIN PGP SIGNATURE-----
 
-CPU0                              CPU1
-wdt_set_pretimeout(0)
-  wdd->pretimeout =3D 0
-  set_reset_time()
-    /* REG_IRQ_EVENT_TIME left
-       armed at old pretimeout */
-                                  wdt_threaded_isr()
-                                    if (eio_wdt->wdd.pretimeout)
-                                    else
-                                      emergency_restart()  <-- early reboot
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcNcwAKCRB4tDGHoIJi
+0rSUAQDXTFy4WOP14BBx+tA3B1as3udEDcHiFhPrzQ6VmX+wnQEAxHIRnhsLLoYl
+Tgiz0K8thEUWqMA/oD5BeKXkm6KCcQk=
+=USga
+-----END PGP SIGNATURE-----
 
-Synchronizing pretimeout updates with the IRQ handler and reprogramming
-the hardware event register before clearing wdd->pretimeout avoids both
-the data race and the premature restart.
-
-[ ... ]
-
-> +static struct watchdog_info wdinfo =3D {
-> +	.identity =3D KBUILD_MODNAME,
-> +	.options  =3D WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
-> +		    WDIOF_PRETIMEOUT | WDIOF_MAGICCLOSE,
-> +};
-
-[Severity: Medium]
-Should WDIOF_PRETIMEOUT only be advertised when event_type is EVENT_IRQ?
-
-wdinfo sets WDIOF_PRETIMEOUT unconditionally even under the default
-event_type=3DNONE (or PWRBTN/SCI/PIN), where no pretimeout IRQ handler is
-registered and watchdog_notify_pretimeout() is never called.  This also
-prevents CONFIG_WATCHDOG_HRTIMER_PRETIMEOUT from providing software
-pretimeout fallback, since watchdog_hrtimer_pretimeout_start() requires
-WDIOF_PRETIMEOUT to be unset.
-
-In addition, wdt_get_config() sets wdd.pretimeout to WATCHDOG_PRETIMEOUT
-(10s) under EVENT_NONE when hardware reset_time is 0, causing valid
-1..9s WDIOC_SETTIMEOUT requests to fail with -EINVAL even though no
-pretimeout event is configured.
-
-[ ... ]
-
-> +	ret =3D wdt_init(eio_wdt);
-> +	if (ret) {
-> +		dev_err(dev, "wdt_init fail\n");
-> +		return -EIO;
-> +	}
-> +
-> +	if (eio_wdt->event_type =3D=3D EVENT_IRQ) {
-> +		ret =3D devm_request_threaded_irq(dev, eio_wdt->irq,
-> +						wdt_isr, wdt_threaded_isr,
-> +						IRQF_SHARED | IRQF_ONESHOT, pdev->name,
-> +						eio_wdt);
-> +		if (ret) {
-> +			dev_err_probe(dev, ret, "IRQ %u request fail: Disabled.\n",
-> +				eio_wdt->irq);
-> +			return ret;
-> +		}
-> +	}
-
-[Severity: Medium]
-Should eio_wdt_probe() propagate the error code from wdt_init() instead
-of replacing it with -EIO?
-
-wdt_init() returns -ENODEV when the board's EC firmware does not support
-the watchdog (and -EINVAL for an unsupported event_type).  Masking
--ENODEV as -EIO makes the driver core log probe failures on every EIO
-board without a watchdog, since eio_core unconditionally instantiates the
-eio_wdt MFD cell.
-
-Also, the dev_err_probe() above formats signed int eio_wdt->irq with %u,
-eio_wdt->last_time is written but never read, and linux/acpi.h,
-linux/gpio/consumer.h, and linux/uaccess.h are unused includes.
-
-[Severity: Medium]
-Does enabling the EC watchdog IRQ inside wdt_init() leave hardware IRQ
-routing active on probe failure and driver unbind, and reverse teardown
-ordering?
-
-wdt_init() -> query_irq() -> wdt_set_irq() enables IOREG_WDT_STATUS and
-programs IOREG_IRQ / REG_IRQ_NUMBER before devm_request_threaded_irq() is
-called, with no matching disable on probe failure or driver unbind.  If
-devm_request_threaded_irq() or devm_watchdog_register_device() fails, or
-when the driver unbinds, the EC IRQ remains enabled with no handler
-attached.
-
-Furthermore, requesting the IRQ before devm_watchdog_register_device()
-means devres unregisters wdd before freeing the IRQ.  Because
-watchdog_stop_on_unregister() only stops the watchdog when WDOG_ACTIVE is
-set, a boot-enabled watchdog can still fire wdt_threaded_isr() during
-probe before registration completes or during unbind after
-devm_watchdog_unregister_device() has cleared wdd->gov and freed wdd->id.
-
-[ ... ]
-
-> +	if (ret) {
-> +		dev_err(dev, "Init timeout fail\n");
-> +		return ret;
-> +	}
-
-[Severity: Low]
-Is this if (ret) check dead code?  Both wdt_init() and
-devm_request_threaded_irq() return immediately on non-zero ret, and
-nothing between them and this check assigns to ret, so it is unreachable.
-
-> +	watchdog_stop_on_reboot(&eio_wdt->wdd);
-> +	watchdog_stop_on_unregister(&eio_wdt->wdd);
-
-[Severity: Medium]
-Should eio_wdt_probe() call watchdog_set_nowayout(&eio_wdt->wdd,
-WATCHDOG_NOWAYOUT)?
-
-The watchdog core does not set WDOG_NO_WAY_OUT from
-CONFIG_WATCHDOG_NOWAYOUT automatically, so without calling
-watchdog_set_nowayout() kernels built with CONFIG_WATCHDOG_NOWAYOUT=3Dy
-will still allow the watchdog to be stopped on close.
-
-[ ... ]
-
-> +static struct platform_driver eio_wdt_driver =3D {
-> +	.probe  =3D eio_wdt_probe,
-> +	.driver =3D {
-> +		.name =3D "eio_wdt",
-> +	},
-> +};
-> +module_platform_driver(eio_wdt_driver);
-
-[Severity: Medium]
-Is MODULE_ALIAS("platform:eio_wdt") (or a platform_device_id table with
-MODULE_DEVICE_TABLE) missing?
-
-eio_core registers this child via MFD_CELL_NAME("eio_wdt"), which emits
-MODALIAS=3Dplatform:eio_wdt.  Without a matching module alias, building
-CONFIG_EIO_WATCHDOG=3Dm will not autoload eio_wdt.ko when eio_core loads.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-v=
-3-v3-0-edf087ac8ae3@advantech.com?part=3D6
+--fuiqDNEz5bePADVt--
