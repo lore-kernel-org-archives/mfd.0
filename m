@@ -1,81 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646436;
-	b=buAJsmD7MeJG7I59qdV42bOvtMwhKerHo2Qqp1XfwCJc34dE7VHAmFWUyvwKPDJfAZxr
-	 grjYMysKTiXhAjVbR/jseO1lzY6BjxA2MGr6OkTx203g/6BBF+3ZfezO9JkAU/DzkGAhC
-	 6H5X8ryJajQia4aUChC7f9WyRqy7CjJoQzGyPBYQkGFz4BaeLzdoOxY4GbpCRF1S6gJ80
-	 T6nzIlaOH+IXIHpTwldeO7xdvfyJuZhzBYATO4n51yA7qv8kd/Z/WFDnoF/Hr4xkuhw9d
-	 KM1ATcvAuxSofdAgHnCC6133ngTmBdp4Zb/y5tLvPRnCYScTrfjc/MKkcf/3ZZdc0ag==
+	t=1796646653;
+	b=03mwaWdqsP7bCKYpTf4HccdzEuyenHGztXJLUT8hSk9x7cqBf/WMW44Llc8VJd/rYZ0c
+	 Q6FXV7k5XOsVCZxcD0zs3NKYHQwwZHFdV0ysMZ1dwKzKTDqiSMxK5GufWlSYQI/EXmza1
+	 dxoAbx40AjOqtBw05LWEomBfqDMqEz9Rn5SUrenQsMUjzkF363LrKO1scJC5vnGZHxVNi
+	 Hr0T2lSFz+u9LLh8A9V561EiQZZfk02VNNAQLgwrDwOuS67htcnaKUPsxOnUY8d+pwIoi
+	 /LhQlf9IMnSTGVFrPEPMKVmHdiwbmkpjm5lC+OVV5vrIHLNaFofXk0eGwHGkONUW3ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646436;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=;
-	b=GafRzFkt+nGtEZ7peR6/B9qdc+sVIWcb00OgS26MBrtnEdUihZ/fSRP1Kyn6G5dfa6dq
-	 T/zprgwjPbZFWzj7rXfSRIViYLehhiEstMS3+jj0vQZTtUtWVt7OQ/uatTwXK6j6DBEiS
-	 Sqyvn8FdVizy6Ie86cHMDgY15G9W8c0qclBYqGEzJRhaap4GYYNv2XNiDpI4tfIe0eFYP
-	 PzfT7fvrVTQr213Gkt8enE4kYP92T6cy2xO9Bws6FSS+xtERlJR+qARalzjb58c8SNncG
-	 JZL4Hk/4Ug5XpJn+6ZZz219QMZyCbl6cRSfyeRPow0iKuO+eLkmLxdHXad78QtX3A5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646653;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=RQysrJ2kCgfQHVGvbPi4IkSAT32FO0ehg1Wu76CQHdM=;
+	b=FA4odk8UjK456ZKavmgneL6/W3ZCXq5Au5z5drjJa3Ega+Ncqzo3jRUGYp0kjSCHka2z
+	 QSQY8ieRjcDq11BY/3IPwCQY+8aSFgFbGwa7/6vPwgHLB/R2gkF/2CY60NTP9YXZeC29b
+	 9G78TCnYi59bm98D3vLV4tjT4xmSIswrJU3sUW+eoTZQ9GKXtj1RIOjsur25zjxuNe6md
+	 8aFB/wUj4tCGCZ0F/iheAUx+iF2ChUaMsV+9usk1NtzVWoM5bJTKId2fADa8W8DSPMVyO
+	 WNGDvHRFvU4Y9DqXJs6XSlUqrtkZeramTSWIJjwYVcCBeMsTD06IB+EAoN4zJgz4ygA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jep7BtRf;
+	arc=none smtp.remote-ip=160.236.52.145
+Received: from mail-m16023652145.xmail.ntesmail.com (mail-m16023652145.xmail.ntesmail.com [160.236.52.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832A6606A321;
-	Mon,  7 Dec 2026 12:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832A6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02B1606A321
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 12:30:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F02B1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=; b=EYPL+DW4ZqOB/oS88Pm2lvngew
-	7P/hEcnTYuNfVxCLAjkcKBvuGdo9n+wdEG1Q75Ia+TOMcc4JS/S+2vb8A1J+qVL3Kc9xw63kHHfu1
-	UPO4ECWJjwyyeseZQAoiZMcN2Amp1BwFSahrg7LlZ0x3NdcZ3OUTwcPxwpaz20BBzD02hWQC9bFxU
-	+ucP630CcKzpZJfj+YcCLod60L71ZgajnKUA4cD2Wohhc/XEY6PlBefHUJV4BOVUhWLYmYoH5UKPe
-	P7UK3ZK6+FZM+n+GNO/mqkrXBhK61uA6yk0pRqqgeBihL8EkPNo6vcrUCDpk4et6D9P6jRLCsC0FQ
-	7CCMo+Hg==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaXoH-0005xJ-19;
-	Mon, 07 Dec 2026 13:27:13 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaXoG-000Bh0-2t;
-	Mon, 07 Dec 2026 13:27:12 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
- UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>
-Subject:
- Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x switch family
-Date: Mon, 07 Dec 2026 13:27:11 +0100
-Message-ID: <6332899.lOV4Wx5bFT@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
-References:
- <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
- <2863005.mvXUDI8C0e@steina-w> <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jep7BtRf
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7002b5dd5;
+	Mon, 7 Dec 2026 20:30:39 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v6 0/5] Add support for Rockchip PWMv4
+Date: Mon,  7 Dec 2026 20:30:21 +0800
+Message-Id: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -85,52 +74,168 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28204/Mon Dec  7 07:25:44 2026)
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2507c18df03a8kunmc4eca8ca24fdcd
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHRgfVh8ZQhlOTx1CGBkeQ1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=jep7BtRflly/Dehmv0Q9aO8WU0ODz2bUIVKuGiCZ/ZedKiid4/Id+95qpqflCHPGJbm8aEyg7jsPWSjM4cnlc47rPsaHQCBFa9MPF8+Ob4t5gPc+YIjc2a7Rar2SMp2+4i/PhV2sc4vSkKe3fQa4Yx2YsUgZg8tEmKx211WNR5U=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=RQysrJ2kCgfQHVGvbPi4IkSAT32FO0ehg1Wu76CQHdM=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Emil,
+Picked from https://lore.kernel.org/all/20260420-rk3576-pwm-v5-0-ae7cfbbe5427@collabora.com/
+(Related plan [0])
 
-Am Montag, 7. Dezember 2026, 11:36:22 Mitteleurop=C3=A4ische Normalzeit sch=
-rieb Jens Emil Schulz =C3=98stergaard:
-> Hi Alexander,
->=20
-> On Mon Dec 7, 2026 at 8:37 AM CET, Alexander Stein wrote:
->=20
-> [...]
->=20
-> >> +  reg:
-> >> +    maxItems: 1
-> >> +
-> >> +  "#address-cells":
-> >> +    const: 1
-> >> +
-> >> +  "#size-cells":
-> >> +    const: 1
-> >
-> > These switches have a nRESET pin. Should a 'reset-gpios' property added=
- here as well?
->=20
-> The chips do have an nRESET pin. On the boards I have, nRESET is driven
-> by a reset supervisor on the board reset line, so I cannot test driving
-> it from a host GPIO.
+The RK3576 introduces the PWMv4 IP. Compared to the previous Rockchip
+PWM generations, each channel exposes several functions (PWM
+generation, capture, ...) that share one register range, one set of
+working clocks and one interrupt.
 
-I suspected already something like this.
+With reference to the implementation of the STM32 timers drivers
+(drivers/mfd/stm32-timers.c, drivers/pwm/pwm-stm32.c), each channel is
+modeled as a controller node with statically selected function child
+nodes, so the individual features become separate hardware modules
+outside the pwm subsystem.
 
-> I can add an optional reset-gpios, even without driver support. Support
-> in the driver can follow when tested, so the delay after releasing
-> nRESET before the first SPI access is verified.
+This is the shape intended for the upcoming PWMv5 generation, where
+these functions live in independent hardware blocks; keeping them as
+separate function devices from the start avoids the extra duplicated
+work that porting a single all-in-one MFD device to v5 would require.
 
-Please do so. Thanks
+For generations that already integrate capture (v3 and before, e.g.
+RK3568), the existing dts configurations stay untouched; capture
+support there is planned by overriding the compatible of those nodes
+and implementing the driver with reference to the TI eCAP driver
+(drivers/counter/ti-ecap-capture.c).
 
-Best regards
-Alexander
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+Tested on RK3576 EVB1 with a KingstVIS LA2016, using libpwm test tools
+like:
 
+  /data/pwmset -c 0..7 -p 0 -P 1000000 -D 200000
+  /data/pwmset -c N -p 0 -P 0
+  /data/pwmset -c 0 -p 0 -P 500000 -D 100000
+  /data/pwmset -e -c 0 -p 0 -P 1000001
+  /data/pwmround -c 0 -p 0 -P 333333 -D 111111 -v
+  /data/pwmtestperf -c 0 -p 0 -P 1000000 -S 100
+  echo 1 > /sys/devices/counter0/count0/enable
+  cat /sys/devices/counter0/count0/count
 
+Test results:
+- All 8 PWM2 channels start output (1 kHz to 200 kHz, 25% duty).
+- Disable settles at the inactive level after at most one period;
+  repeated enable/disable cycles and reconfiguration while running
+  behave.
+- Non-divisible period/duty requests round per the documented rules;
+  exact mode rejects unrepresentable requests with -EDOM.
+- Multiple channels run concurrently on the shared working clock.
+- Six counter captures fed by different output frequencies measure
+  LPC/HPC level durations in working clock cycles and match theory
+  exactly.
+- No PWM_DEBUG warnings throughout.
+
+[0] https://lore.kernel.org/all/68d54499-044c-45af-abbb-9aa7bc212db5@rock-chips.com/
+
+Nicolas Frattaroli (5):
+  dt-bindings: pwm: Add a new binding for rockchip,rk3576-pwm
+  mfd: Add Rockchip PWMv4 core driver
+  pwm: rockchip: Add support for PWMv4
+  counter: Add rockchip-pwm-capture driver
+  arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
+
+ .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++
+ MAINTAINERS                                   |  13 +
+ arch/arm64/boot/dts/rockchip/rk3576.dtsi      | 400 ++++++++++++++++++
+ drivers/counter/Kconfig                       |   7 +
+ drivers/counter/Makefile                      |   1 +
+ drivers/counter/rockchip-pwm-capture.c        | 398 +++++++++++++++++
+ drivers/mfd/Kconfig                           |  15 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/rockchip-pwm-v4.c                 | 203 +++++++++
+ drivers/pwm/pwm-rockchip.c                    | 321 +++++++++++++-
+ include/linux/mfd/rockchip-pwm-v4.h           | 142 +++++++
+ 11 files changed, 1638 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+ create mode 100644 drivers/counter/rockchip-pwm-capture.c
+ create mode 100644 drivers/mfd/rockchip-pwm-v4.c
+ create mode 100644 include/linux/mfd/rockchip-pwm-v4.h
+
+---
+
+Changes in v6:
+(YAML)
+- Model the PWMv4 block as a multi-function controller node with
+  function child nodes instead of a single PWM controller node.
+- Add child bindings for the PWM generation and capture functions.
+- Describe the clocks as controller working clocks, and select the
+  source statically via "rockchip,clk-src".
+- Drop the Reviewed-by tags, as the binding was substantially reworked.
+(MAINTAINERS)
+- Rename the section from "ROCKCHIP MFPWM" to "ROCKCHIP PWM".
+(MFD)
+- Replace the runtime MFD cell based feature arbitration with a static
+  device-tree selection: the core owns the shared resources and
+  populates real function child devices.
+- Select the working clock source statically from "rockchip,clk-src"
+  property instead of allowing it to be switched at runtime.
+- Provide a regmap to the function drivers and drop readl()/writel()
+  wrappers.
+- Register the clock mux with devm_clk_hw_register_mux_parent_hws()
+  and obtain the consumer clock with devm_clk_hw_get_clk(), removing
+  the manual unregister path.
+- Use dev_err_probe() on the clock mux prepare failure, drop the
+  redundant ioremap error message, and acquire the clocks in a loop.
+- Rename the instance data to "ddata" and name the header and Kconfig
+  symbol after PWMv4 (rockchip-pwm-v4.h, MFD_ROCKCHIP_PWM_V4).
+- Condense the shared register header to short Rockchip-style
+  definitions.
+- Refuse to probe if more than one function child is enabled, since
+  the hardware mode is shared between functions.
+- Enable the bus clock around the clock mux registration, since the
+  common clock core reads the current parent from the controller's
+  CLK_CTRL register while registering the mux.
+(PWM)
+- Merge the PWMv4 support into the existing pwm-rockchip driver
+  instead of adding a separate pwm-rockchip-v4 driver.
+- Drive PWMv4 through the waveform API, keeping the legacy revisions
+  on their apply/get_state callbacks and selecting the ops per
+  compatible.
+- Bind to the "rockchip,rk3576-pwm-output" function child and use the
+  parent's regmap and clocks instead of mapping registers directly.
+- Drop the manual pclk enable/disable around register accesses; the
+  parent's regmap gates pclk for each access.
+- Remove the PWMv4 debug prints and include the shared
+  rockchip-pwm-v4.h header.
+- Rename the ns-to-ticks helper, clamp duty to the period, and enforce
+  the period/duty/offset constraints.
+- Enable the functional clock and take the rate lock before writing
+  the registers, and disable the clock after the writes.
+- Wait one full PWM period before disabling the functional clock, so
+  the output settles at the inactive polarity (as done downstream).
+- Latch the parameter registers with the CTRL_UPDATE strobe before
+  setting PWM_EN/PWM_CLK_EN.
+(COUNTER)
+- Bind the counter to the "rockchip,rk3576-pwm-capture" function child
+  instead of relying on the MFD core to create a platform device.
+- Obtain the shared registers, clocks and interrupt from the PWMv4
+  core device.
+- Use regmap_read()/regmap_write() instead of the removed
+  readl()/writel() helpers.
+- Keep the APB clock enabled while capture is running, as the capture
+  interrupts require it.
+- Enable the functional clock and take the rate lock before
+  programming the capture registers, and release them after stopping
+  capture.
+- Model the PWM clock and PWM input as separate Signals, use a rising
+  edge action for the clock and none for the input, and implement
+  action_read().
+- Drop the redundant double negation in the enable comparison.
+(DTSI)
+- Model each channel as a PWMv4 controller node with function child
+  nodes in the SoC dtsi.
+- Add a PWM generation child and a capture child per channel.
+
+-- 
+2.34.1
