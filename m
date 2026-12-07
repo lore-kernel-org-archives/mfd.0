@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629061;
-	b=ktjk2C6AAyfEjNedXZ8n5SGhXSn7yBYslZkrQaTAmYQop8qWgsGZACabh23eF3U0hLS8
-	 feS+HJni4BEyKaGVC7el/4fRvZINokpUqlMiO031QaGnwPjI/QE6ysHgB4usouWsfXjlJ
-	 3wUQxElu4Rg6VAYNLQC7pW8B8UpO/RqvLZyFV+ZJgneHcAlBPzQlb1pqKifT2knmksDvV
-	 qWMdA2vlK1vpuimxonT2Pe6xSinXV/tEqOcjWbcbdqmrt2aLaDPYuDbkwwEgvn3sCazhB
-	 Vj/fmxH0uSZBIgb6V/s5Z0XW6DA4X0JKdcILGESjcn5z6iApRGBeuXmCta4Rna1pN7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629061;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=E3qGnYjbQyQ3EBACh7MSA4UpmfP7UnxU3jhLesKth14=;
-	b=ekSwHM4RLp1GplJEbCtKdYfnH9mFJGYem5yItddYSc5UnB6xuIEx6CFKkgo05HB2HZTy
-	 y7iuNVGegHNb/JzHcrtM8LHzbFFkcyKebD+MoelUJEfhzYTdKBnUXafV56WmjSENGeeQS
-	 PFhmu4FgU0PA+eJrjh+1h214+GuoMMtg1ih878O9LDQVqWJFv8JdJdcDYL8V2Chx4CWOV
-	 AitZX/EC5dydDd2XEHmqb0KTttR1r5dJnpmzdE83JdPcprHgM0jXfimkhGHpBQUtFi56z
-	 Xwv+mAjBILI52wW41vUWP9+r9HRUCwt2eXp0lyWGoLp1dPMl16ggNor0xH2DUj/hbMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=UphzHI+G;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796633429;
+	b=pWYPzYAqqpuVwAoTc0cCalXOQoTkRygWaAz+YfFE4i92Qv/heEdVkFtGQ5fWGfnQ1q2n
+	 0dYAVA98pgfV02gfxbEPUiyh8LQlYu5Wr/qK7mLypRdIxgioZ70kFNPuWYFGFLGPAQfJw
+	 Xh/b8IeAlpjvuUvJsUDyECq6YCsROSU0VX71/R3gzK6YkYaV1P6VfQVcHM+jlBUTc4Cy1
+	 0KK+QW44s9Nic9cVdnSz+MU7z2rTAk8oufnUps4l7+K/ksDSmagi8oR1zq7qC2BFcR9ll
+	 uoNqsnke72vgrXoZwSk6wJXGAmSu2/lQEk9045fiUCU6EklB/vAHpYm9sgEgwKVT41Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633429;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
+	b=3KN9fQ3UkZYSoyjR36EWUVDIq9zGAH5f2W2zR4caIJEUq5xWPPIxGzLkwhnPrZEzRT/U
+	 DIsxKZuvKUoo3v5x2kQzcqhHQGSEdaugMnTub5eArYFioiA7kcOj9d3LUJhmSLfx+lC2c
+	 EGI8YpqH+Wcovx43N06UNYwU/XGo+8lnPsE+Ir5owmubsTMd0AQ+PwOvsZTh/y8NWeTen
+	 /WAklOx0bhyf4WXoZg8zP/FykNBl4I3H9gjlMtd2faBMOe2/bBV4PXAiI+IzZsf/llRqe
+	 JAzsIDA9M5pU0bJkdHPcqHoM1rrCeOLoR0RCV1OJxOgLSgSUok5AWwpBbKA/EAekgXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FPNfc8fh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0715606A31F;
-	Mon,  7 Dec 2026 07:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0715606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A4A606A326
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 08:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8A4A606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=UphzHI+G
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=E3qGnYjbQyQ3EBACh7MSA4UpmfP7UnxU3jhLesKth14=; b=UphzHI+GJ2rPVWGatsjiQhCEl9
-	aHt2pUXED5Va9VnEzBaCbM7ZKkxmgo/hnXFj/rNYt8o7uYB8o9uAaAtMJHgcpnCH6LZrSlW7os6rF
-	daxObMitHu7UPV42t0rjgN77vC2h0qmz3E+FBzp+JpQV8SCNXLzwpdRObOnXUmhZrfQnDnAt3xXez
-	deP/zzrsoOPdNQjPLi86wDB2zKWw+GUGsJzXl9stm14SwOcR/8XEHYhDg48cX+PFaVvD1OWazW28x
-	1/luSVF3eGv4aLbDgdYTgP/fWnIgXowjbRy8/oaRayDkuUW3eKbhWVAPcakTjabh7Gpv37Vst+KsN
-	/iNaIoDQ==;
-Received: from sslproxy01.your-server.de ([78.46.139.224])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaTHv-000IwM-1Q;
-	Mon, 07 Dec 2026 08:37:31 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy01.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xaTHu-00093p-3C;
-	Mon, 07 Dec 2026 08:37:31 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
- UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>,
- Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
- <jensemil.schulzostergaard@microchip.com>
-Subject:
- Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x switch family
-Date: Mon, 07 Dec 2026 08:37:29 +0100
-Message-ID: <2863005.mvXUDI8C0e@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To:
- <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com>
-References:
- <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
- <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FPNfc8fh
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c527383d51eso323371666b.0
+        for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 00:50:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796633427; cv=none;
+        d=google.com; s=arc-20260327;
+        b=U1/JsLAWuiZekqG3u1xtcG+J+p5yz0I9Z5kQkMNT9+CzzXjsoFpyZEslmxg5SRPeNM
+         eLMaxSltWFg01c6xaF59YWq9bixI9MkLWHO5Szf3qVPP6xR4IiHSLCe//5uIUd/y5kGD
+         iBy4+fjtJr0Y9v3V6xKCDczimqhmCSpS2zHtNkh6vjwjwO/ZJsi3SwErDsaKa60VCq9q
+         d1esya2602Py5DeHkSuXJszUeGebqBdUEQKz4zeh+6VuHVBVkyZgLXjfKyG3c6ImpyPZ
+         Gqw+XO+9xe6a1V/rebqqB+QctgdOMLR2ot7RdqmKZXblLZy19As0OZVi0VlKZgUPOhv6
+         gMhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
+        fh=DobwrDhEMZvYTzbADSrWX+4xHQzfhPUO0d/zuU1/i0g=;
+        b=DnuWmIGQg17uCnJi/PxBDEKSDH3kuHLYdrjNJGxrfwr+TCYHSCBusESb++hLV0IgKO
+         /l/F9fdLshnfGLXed8G7kjPiJaAW/1sgTEReeKdRxwLCXsBeQCvmB22zAA520KNetF+O
+         21UhKSsbyVmWAvh6ZYtYlEAS3TQdUuIgw+9BJk4V4Kqa1zGRA0FMsl89la3cI1E5Fc9+
+         Wek7/FF54V7kSrqDbS/zxPFmHxvpv3IfdwLmtlXO0i/ZCLOAjrarqZig6uXtzXmchfCT
+         qSnqTonwibKbabg1KzvWXVlWNhbMANcvjtv3DnoSrY3Bp6mmiNpKMvczNV0N+/WZrDqW
+         gDTw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796633427; x=1797238227; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
+        b=FPNfc8fhpGc/54HIrohvKMcZOIHGluc7iPrNa9irFxr837B/KhkLXotIh3tbshR9Th
+         RhuLNO9LKH48qI9yT1nVmiMJruWlalXyPbJtDw/8Yx0DuCMUvoAShKtuZVsB/4VDw/MV
+         kyJuxB8wr0Vv3Vja8GETwwThUzGBYcBPtRxDwnKSsrrF9oJ6mzFTNlhSfyyqY+W3sEUn
+         RPuIrrjziXK1vENKJZC/AM1BjVPdNfqkUhtU6Tc/jPyaKlxNNMHqCAisc1MG7DSx3rQ0
+         q8HZT42iSVz3andHMUIPXRkCIFs8c0eE1/jV4zi/fmlrvREV4/u5m3SKbUR0BVJi8JGc
+         kJqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633427; x=1797238227;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
+        b=F5y1fzsWHCWB07ICs0OzpYWQCP5xDccx0xMyp/y9b/rZd0r3tmrT05CbaYHCa1Wn2m
+         ABC4Am4MYYuHYvEVZ/KEjFC/TMp3uKAKpXpVvJdLH1HQ2nt6vZE2CJEfHwZfPGHnc3Ds
+         sSVy7fgGtFz2Hd28ObC4pTCdjZWxn7Tt2N/7rqN4VfnXk6UQ3RpT7K0pGCxCX9B9BLQR
+         YDxQpCM55fwgAmN7MjsbqcoPdSdl31pkvpYOKdIsgUuBZQ/zN9mQ/DP8ycycBJ8+xau+
+         C+/mlxKqef/yAJVASFgMcd06v+wIw430/RIikcgpYm23SNQXpXc1dYEpgfSiwbzpUQ66
+         80Eg==
+X-Forwarded-Encrypted: i=1; AL+hErHm3l21m8podd78xiHj5rABCSdLO//qTTbwjZEZQ/2I3kwpPXTxFQeaZVhogFlbcrzK+rc=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/Enum2PQVYSL/M4bMsFTykXvZ9nRI6zul1U+KNHvqqc0bNvN9M
+	/UWWGYIgVOUM3gjAecqaHTeQt2TzmXk+Q8o7drupXByi/4T/8QVAcehw98PegUp6kv0wC2iMQWb
+	m/O9X873MwG+9GGJUyuGZt1EiXySfC9o=
+X-Gm-Gg: AZFdTZdfSNRzJIH2lhsbJRoirZTwzJgt51lPWTir8X4B3rXRMzM2TgeeVQqAlOmzejG
+	FAve34JOG5wYR2vpkLjfOHA0eWRGM8yngbQORGYM5lLjCbmInyPzXI29ZdKJ27d4Pb+D2yQXgrg
+	pG7NmJCTkq1JnlDoq1FXRqIrG4bzDyXMAN4vYyDxxdKb9ACDe6k80Jfu24pkdos7GaxTDh06iO2
+	ikfhmsAzJBOlWkzrb+Sh1Ef49eujQ4hZwCzpK/H7UDH20iSlb45PwzAr9GFbP9+RLHt3V/SWYU3
+	H3MUjU9uU66YPdCFWyS8BzyBBOAiBkZstPwnzjHujXufOhn7unXSYsMjbDDp9ZJLtFMi0KtCF2m
+	cp/XyMPS949QMriTF4/AMkNxTS0FOhf9dGhwdSgUA0ABsaYecFcgynqYfyCH4S4P1TuieKYlFfu
+	bdwBxbCr/F/waFTF7CR74QTwEkn4eMtsfupueDZ4rXolIlWCPcIdX8tpSIsL7EqMDUKn7rEILcU
+	dk=
+X-Received: by 2002:a17:907:7b94:b0:c51:369a:4263 with SMTP id
+ a640c23a62f3a-c5249062439mr847425966b.10.1796633427086; Mon, 07 Dec 2026
+ 00:50:27 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -86,210 +106,77 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261206-axp192-v7-0-0200fc77da53@gmail.com> <20261206-axp192-v7-8-0200fc77da53@gmail.com>
+ <axTnsH2GJSzR2I9C@google.com>
+In-Reply-To: <axTnsH2GJSzR2I9C@google.com>
+From: =?UTF-8?B?TcOhdMOpIE1vbG7DoXI=?= <r4nd3l8888@gmail.com>
+Date: Mon, 7 Dec 2026 09:49:50 +0100
+X-Gm-Features: Aa3M54oAQ7GdoW-zSTzUx6t9FAqrsZHYJ51udLBtsbG5ph7K33ufQIOfrdXSafE
+Message-ID: <CAGj8ho2r_pW2Se-NerE9hAyrZ84NmJ3kMouow2s=bUG0ZBN-6g@mail.gmail.com>
+Subject: Re: [PATCH v7 8/9] Input: axp20x-pek: Add AXP192 support
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Lee Jones <lee@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-input@vger.kernel.org, mfd@lists.linux.dev, 
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28204/Mon Dec  7 07:25:44 2026)
 
-Am Freitag, 4. Dezember 2026, 13:02:38 Mitteleurop=C3=A4ische Normalzeit sc=
-hrieb Jens Emil Schulz =C3=98stergaard:
-> The LAN9645x switch is controlled externally over SPI the same way as
-> the VSC7512 described by mscc,ocelot.yaml, but the two families share
-> no child devices. Add a schema of its own for the LAN9645x.
->=20
-> The microchip,lan96455s compatible, the smallest SKU of the family, is
-> the fallback of the compatibles of the other SKUs, as in the switch
-> binding. The children are the microchip,lan96455f-pinctrl pin
-> controller, microchip,lan966x-miim MDIO buses and the switch.
->=20
-> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaar=
-d@microchip.com>
-> ---
-> The $ref in this binding is to net/dsa/microchip,lan96455s-switch.yaml,
-> and the MAINTAINERS entry extended here is MICROCHIP LAN9645X ETHERNET
-> SWITCH DRIVER, both added by the LAN9645x DSA series in net-next and
-> expected in v7.5-rc1.
-> ---
->  .../bindings/mfd/microchip,lan96455s.yaml          | 132 +++++++++++++++=
-++++++
->  MAINTAINERS                                        |   1 +
->  2 files changed, 133 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/mfd/microchip,lan96455s.ya=
-ml b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
-> new file mode 100644
-> index 000000000000..82f7c6290004
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
-> @@ -0,0 +1,132 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/mfd/microchip,lan96455s.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Microchip LAN9645x Externally-Controlled Ethernet Switch
-> +
-> +maintainers:
-> +  - Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaard@microchi=
-p.com>
-> +
-> +description: |
-> +  The LAN9645x is a family of ethernet switch chips without an internal =
-CPU.
-> +  The chips are controlled externally over SPI. Besides the switch, they
-> +  contain a pin controller and MDIO controllers.
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - const: microchip,lan96455s
-> +      - items:
-> +          - enum:
-> +              - microchip,lan96455f
-> +              - microchip,lan96457f
-> +              - microchip,lan96459f
-> +              - microchip,lan96457s
-> +              - microchip,lan96459s
-> +          - const: microchip,lan96455s
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
+Yes. The AXP192 cell passes the short-press and long-press interrupts
+under the existing PEK_DBR/PEK_DBF names. So the driver still requests
+both and with press_events_only each of them reports a full
+press/release. If you'd prefer I can give them their own names
+(PEK_SHORT/PEK_LONG) in v8 to make that clearer.
 
-These switches have a nRESET pin. Should a 'reset-gpios' property added her=
-e as well?
+(I'm switching to this address for the series from v8 on.)
 
-Best regards
-Alexander
+Thanks,
+M=C3=A1t=C3=A9
 
-> +
-> +patternProperties:
-> +  "^pinctrl@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/pinctrl/mscc,ocelot-pinctrl.yaml
-> +    properties:
-> +      compatible:
-> +        contains:
-> +          const: microchip,lan96455f-pinctrl
-> +
-> +  "^mdio@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/net/mscc,miim.yaml
-> +    properties:
-> +      compatible:
-> +        const: microchip,lan966x-miim
-> +
-> +  "^ethernet-switch@[0-9a-f]+$":
-> +    type: object
-> +    $ref: /schemas/net/dsa/microchip,lan96455s-switch.yaml
-> +    unevaluatedProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +
-> +allOf:
-> +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    spi {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        soc@0 {
-> +            compatible =3D "microchip,lan96455s";
-> +            reg =3D <0>;
-> +            #address-cells =3D <1>;
-> +            #size-cells =3D <1>;
-> +            spi-max-frequency =3D <28000000>;
-> +
-> +            ethernet-switch@4000 {
-> +                compatible =3D "microchip,lan96455s-switch";
-> +                reg =3D <0x4000 0x244>, <0x8000 0x4c>, <0xc000 0x1f0>,
-> +                      <0x10000 0x134>, <0x14000 0x2c8>, <0x18000 0x1910>,
-> +                      <0x1c000 0x468>, <0x20000 0x1480>, <0x24000 0x468>,
-> +                      <0x28000 0x468>, <0x2c000 0x12d4>, <0x30000 0xe4>,
-> +                      <0x38000 0xb8>, <0x3c000 0xb8>, <0x40000 0xb8>,
-> +                      <0x44000 0xb8>, <0x48000 0xb8>, <0x4c000 0xb8>,
-> +                      <0x50000 0xb8>, <0x54000 0xb8>, <0x58000 0xb8>,
-> +                      <0x100000 0xa000>, <0x120000 0x1998>, <0x140000 0x=
-7468>;
-> +                reg-names =3D "gcb", "qs", "ptp", "chip_top", "tas", "re=
-w", "vcap0",
-> +                            "mep", "vcap1", "vcap2", "sys", "hsio", "dev=
-0", "dev1",
-> +                            "dev2", "dev3", "dev4", "dev5", "dev6", "dev=
-7", "dev8",
-> +                            "qsys", "afi", "ana";
-> +
-> +                ethernet-ports {
-> +                    #address-cells =3D <1>;
-> +                    #size-cells =3D <0>;
-> +
-> +                    ethernet-port@0 {
-> +                        reg =3D <0>;
-> +                        phy-handle =3D <&cuphy0>;
-> +                        phy-mode =3D "gmii";
-> +                    };
-> +                };
-> +            };
-> +
-> +            gpio_lan9645x: pinctrl@4028 {
-> +                compatible =3D "microchip,lan96455f-pinctrl";
-> +                reg =3D <0x4028 0x68>;
-> +                #gpio-cells =3D <2>;
-> +                gpio-controller;
-> +                gpio-ranges =3D <&gpio_lan9645x 0 0 51>;
-> +            };
-> +
-> +            mdio@40bc {
-> +                compatible =3D "microchip,lan966x-miim";
-> +                reg =3D <0x40bc 0x24>;
-> +                #address-cells =3D <1>;
-> +                #size-cells =3D <0>;
-> +
-> +                cuphy0: ethernet-phy@1 {
-> +                    reg =3D <1>;
-> +                };
-> +            };
-> +        };
-> +    };
-> +
-> +...
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 9336fa93ce38..a61791fed2ae 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -18294,6 +18294,7 @@ M:	Jens Emil Schulz =C3=98stergaard <jensemil.sch=
-ulzostergaard@microchip.com>
->  M:	UNGLinuxDriver@microchip.com
->  L:	netdev@vger.kernel.org
->  S:	Maintained
-> +F:	Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
->  F:	Documentation/devicetree/bindings/net/dsa/microchip,lan96455s-switch.=
-yaml
->  F:	drivers/net/dsa/microchip/lan9645x/*
->  F:	include/linux/dsa/lan9645x.h
->=20
->=20
-
-
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
-
-
+On Sun, 6 Dec 2026 at 05:44, Dmitry Torokhov <dmitry.torokhov@gmail.com> wr=
+ote:
+>
+> On Sun, Dec 06, 2026 at 04:09:00AM +0100, Moln=C3=A1r M=C3=A1t=C3=A9 via =
+B4 Relay wrote:
+> > From: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
+> >
+> > The AXP192 has no rising/falling edge interrupts for the power key.
+> > It only raises short-press and long-press events, after the key has
+> > been released. Add an axp192-pek variant that reports each of those as
+> > a complete press, so userspace sees a normal KEY_POWER press/release.
+> >
+> > Set the variant info before the input device is registered, as the
+> > interrupt handler now uses it.
+> >
+> > Signed-off-by: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
+> > ---
+> >  drivers/input/misc/axp20x-pek.c | 29 +++++++++++++++++++++++++++--
+> >  1 file changed, 27 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/input/misc/axp20x-pek.c b/drivers/input/misc/axp20=
+x-pek.c
+> > index a02cdabcf..739da57ca 100644
+> > --- a/drivers/input/misc/axp20x-pek.c
+> > +++ b/drivers/input/misc/axp20x-pek.c
+> > @@ -35,6 +35,11 @@ struct axp20x_info {
+> >       unsigned int startup_mask;
+> >       const struct axp20x_time *shutdown_time;
+> >       unsigned int shutdown_mask;
+> > +     /*
+> > +      * The PMIC only reports short and long presses after the button =
+is
+> > +      * released, not the edges, so each event is a complete press.
+> > +      */
+> > +     bool press_events_only;
+>
+> Does it still register 2 interrupts?
+>
+> Thanks.
+>
+> --
+> Dmitry
