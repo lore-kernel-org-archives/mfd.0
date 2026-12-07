@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673849;
-	b=r3e1Cvevc0bMTc+kZpvObDThX0XQF7FaFWtcnJuNfJSprBO5gOHdhT84wDJ5Dv/OI7oj
-	 Dm7WANVwPZYq+pX8ZGsAT0Gal7RaqzoX9GxralcAVUdftIVsoZvbLnI8aMqk3GujU87mn
-	 mgu4KlFQJOERMVqTZlt6CAJktCHwKnk0Zb4AOTQkJITpTaA6x7FvkgfaZtxFK3e8pSJM3
-	 sd2Vk5+20WR5yVf/+V4R4nfOOTmEmzKUcF+sD4701CfptFUSZ+4Iveui/wNitRmE7dQrY
-	 Yy5J6QPzVsw5dlMbYnrSn+9a4IrJX9yEH1tw1xF3FDFtNStLO5QIPYvfoRoDOVM5grA==
+	t=1796674069;
+	b=rWDfyJkwN/ND3dquqvVvsoa7C4gog7rU3QUPEZVcfBodFKh8my8CURmGHp2ns9oHVbie
+	 hVkxL38gQivYTvvA9Igm/ysotebNVfs19x4A2jeduSagFvGvVbaFUt9O4CHiHjwaN0dSR
+	 xFSvCa8wCbVQ2iPOHrTxTfImEUN6TPwvq9hPyOU2i73FAIDuKHG0n9mh+B1W/Jiv+dyMu
+	 qxGHpiOppmKWL8AbRqJ5ZknShYiPdKSkYkjtKYnMu4WZUCskJaQC2jC+bxa3Zx9sysAtD
+	 zDYTydmdxZxJkq76nr3ZUwLqZyMZeOxOR+EcVPTRt+78RcHeRJpxyWggaioJ9uG5ssQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674069;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Gacjhphx6qHrVPrvkcMtdOwMMa5OfingJsGzZf8A2vU=;
-	b=0deHNcjS+zlchOX/K9Pp8+M+BLhnpNBrs0D677nsbdkKyggfaMEsE0ZyCN7Zlj089elQ
-	 ZiC5CGfE7nTLsUfDf4DePj5xViV0SNWvj2fDV4TG2rdZHfKdBy9kO6srtCka66rop9p5O
-	 u6fM37t3GT81mZXkksgw1QD662WD0KOIpfml1BsTtO1mKfH9xllalUvKiuKQwZsfZpsAc
-	 TUdXn3zEt4wLbB4wlpJSRUr4A2K2aJFRX2ih/r5Bg+eCyBuBnJMO8yn5zXh2OskgvR5LB
-	 K1n+RALf7BrbkNMRoy50SvMSXAEEy/Hw5XSpBPjLjiON/7Z11tk0VntLg6V3nc3MTHg==
+	bh=J4hIamb0OEoBWgVChUDCOTS65Z+k/jbxg62hiAH6A6c=;
+	b=Ye0XEo4z9gPSJQA0wZoSRxpx1g8b7Fy3R1NZzLtJ37ZotWcSDltYOxdTJgJufY+lk7tE
+	 V4v5Niaw7qy0mHSIcKb9qCwyF5ApC8GZnNWvD2v36cyH3RJw6qPYRF0CynoR651WbJebm
+	 D5l10Q0qEMb/ch79tgrqiUHSujpgOeDMET0tqZIeN4jtMKHJx2phM9R/hFDJA33qelONm
+	 243pMMcRRAbGeB2bQ2eQsQGBSnonxzfIsOsl1EFxpsq/mItzOC3J/v6WnLqyFVoLwsk8d
+	 AwOKrqI1AopbK+5Zbam1QMUR91IDaqp9UPW+8Wnr72pHaUdbotImqkPG9VEr7PF63dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmGjuWIk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izx9lQXM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7745A606A333
-	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 20:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7A6606A31D;
+	Mon,  7 Dec 2026 20:07:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmGjuWIk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A741F00A04;
-	Mon,  7 Dec 2026 20:04:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izx9lQXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A5491F00936;
+	Mon,  7 Dec 2026 20:07:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673849;
-	bh=Gacjhphx6qHrVPrvkcMtdOwMMa5OfingJsGzZf8A2vU=;
+	s=k20260515; t=1796674068;
+	bh=J4hIamb0OEoBWgVChUDCOTS65Z+k/jbxg62hiAH6A6c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EmGjuWIkC3lplGuWFKdcDEs48pDaeSaI4J2mBZfgD56FyUXjgL8Crl+Hi16ChUbTZ
-	 my8l7GP2m/h0e9uIGw9UaJGmmt03SVGiLkxDlIfmXBQMCTN1eoyX1QEKY5sNo+GnW4
-	 ZrRKI0DJCGYIs6qxVxGmskxz7FLAeg9lP2aEQllSmrjnqhHMh8jno3wx1keFPsqk72
-	 9VXaaUoK8n1Kn7Jwj5GG577am9Kuxuq/NEpLux+YQzNvWyIroxj0Y9NA9LL0QdKsDi
-	 rHhA2/qk57O8NJqaBZX21Kl15I88VLR+IQZel5DC9R8sAD71WnU8Du3DPZQSAbBav8
-	 9vGF4asihQ4WQ==
-Message-ID: <sashiko-outbox-254966@kernel.org>
+	b=izx9lQXMDHxPKdQ+UvBHMv8TU2Ks4acsTyFE5COyVNigY3PuOYT6opAyUxFo43vy7
+	 w9KhtUSbkQbGPRPrre8hXy9BnQZcBlzbf+WfoqC6eM3DkZKYQ3VP4aC3Va4CcgAggA
+	 ixLFO9cYAHvPkfl+UzzVImrRxuHDTPZUUf4Xww8zmhb293twKNQgvGarEEgsekhTwf
+	 FNaN67XO2YnGl7546Kv3HqBqwrTa4iABpdTW0PMfAwkUXE1uU+/yq3CdE+x9YOjcxS
+	 mLT/T0aKKMgFgSkRnd9hOYz8OiOLeKKr9bBrPE7/PudCMMDMxkrN689o7U99GdWqpX
+	 rQht7JjRWrXdw==
+Message-ID: <sashiko-outbox-254973@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
- support
+Subject: Re: [PATCH 11/19] clk: mediatek: Add MT6895 GPU PLL clock support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGhvbWFzIFJpY2hhcmQgKGNvbmdhdGVjIEdtYkgp?= <thomas.richard@bootlin.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
-References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
+To: "Alexander Letuchiy" <asalde.le1@gmail.com>
+Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207-clk-mt6895-v1-11-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-11-50b3bea13c96@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:04:08 +0000
+Date: Mon, 07 Dec 2026 20:07:47 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,16 +60,70 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 
-Sashiko has finished reviewing this 11-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] clk: mediatek: mt6895: missing GPU mux bypass notifiers for
+  mfgpll/mfgscpll
+--
 
-- Patches 1-5 and 7-10: no issues found.
-- Patch 6 ("mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device..."): 1
-  potential issue (1 Medium)
-- Patch 11 ("i2c: cgbc: Fetch the status of a write transfer"): 1
-  potential issue (1 Medium)
+commit f3c9905b1c17e48a0483989b8393be281983bc3e
+Author: Alexander Letuchiy <asalde.le1@gmail.com>
 
-Detailed reviews have been sent as separate replies to patches 6 and 11.
+clk: mediatek: Add MT6895 GPU PLL clock support
+
+This commit adds the MediaTek MT6895 GPU PLL clock driver registering mfgpll
+and mfgscpll as separate platform clock controllers.
+
+> diff --git a/drivers/clk/mediatek/clk-mt6895-mfg.c b/drivers/clk/mediatek=
+/clk-mt6895-mfg.c
+> new file mode 100644
+> index 0000000000000..44606b2e864d6
+> --- /dev/null
+> +++ b/drivers/clk/mediatek/clk-mt6895-mfg.c
+
+[ ... ]
+
+> +#define MFG_PLL(_id, _name) {					\
+> +		.id =3D _id,					\
+> +		.name =3D _name,					\
+> +		.reg =3D 0x008,					\
+> +		.pwr_reg =3D 0x014,				\
+> +		.fmax =3D MT6895_PLL_FMAX,			\
+> +		.fmin =3D MT6895_PLL_FMIN,			\
+> +		.pcwbits =3D 22,					\
+> +		.pcwibits =3D MT6895_INTEGER_BITS,		\
+> +		.pd_reg =3D 0x00c,				\
+> +		.pd_shift =3D 24,					\
+> +		.pcw_reg =3D 0x00c,				\
+> +		.pcw_shift =3D 0,					\
+> +	}
+> +
+> +static const struct mtk_pll_data mfgpll_plls[] =3D {
+> +	MFG_PLL(CLK_MFG_AO_MFGPLL, "mfgpll"),
+> +};
+> +
+> +static const struct mtk_pll_data mfgscpll_plls[] =3D {
+> +	MFG_PLL(CLK_MFGSC_AO_MFGSCPLL, "mfgscpll"),
+> +};
+
+[Severity: High]
+Can reprogramming mfgpll or mfgscpll via clk_set_rate() glitch the GPU
+clock?
+
+MFG_PLL() leaves .ops unset, so both PLLs use the default mtk_pll_ops.
+On clk_set_rate(), mtk_pll_set_rate_regs() directly reprograms PCW and
+postdiv and waits 20 us (PLL_STABILIZATION_DELAY) for the PLL to relock.
+
+In clk-mt6895-topckgen.c, mfg_sel_0_sel and mfg_sel_1_sel use MUX_CLR_SET()
+(which sets CLK_SET_RATE_PARENT), so GPU DVFS rate changes propagate to
+these PLLs.  However, topck_desc registers no mux bypass notifiers to
+reparent them to mfg_ref_sel and mfgsc_ref_sel during relock.
+
+Leaving the GPU clocked by a relocking PLL risks clock glitches and GPU
+hangs.  Because struct mtk_clk_desc only has a single mfg_clk_idx field,
+supporting both CLK_TOP_MFG_SEL_0_SEL and CLK_TOP_MFG_SEL_1_SEL requires
+extending mtk_clk_desc or registering both notifiers in a custom probe.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-cgbc-i2c-s=
-torage-devices-support-v9-0-4fa27a0815d3@bootlin.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
+-v1-0-50b3bea13c96@gmail.com?part=3D11
