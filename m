@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654776;
-	b=a+ZtqM5eXjzRg8ZmPvAs17wOgClQX5zVitSZ35z4y8FwnTF1IAndxXvClcJ+nmWAXZpH
-	 JhKFwvQ2UvYHUllmh3c+IYWFPhsNkFzojc1UCnv7J4x8aWAW/u3LKDyJ0B8euTcCcBKXC
-	 OgJRcA6X6gijXxiK7hM/pACe0C06hutEnnnB8v/7OB4dwWKS1zFQHp8lSr1D20Jl3hCA9
-	 LyvxLACZUbI0uOH0decFiMeV6SbePjg7/JhN00mx01dA9Kti3Y7jgrNWePRSaFcMNr9Wi
-	 IybXtg5OVkA1D5zsX5wUcykT8CE3K7KSVHGNnmGKfYX8ubXDDxiZjJPKoGJKCfTfZlA==
+	t=1796655073;
+	b=GZiWmMovMpKf0x64fq6iz1u2UzEBz61KAEw9xjQjnWehVcWw56xy7bR39dM/TYSnJsGb
+	 uKLGzeuCc23QewVyLUVMh8JXQsTICoJ7y9YKAIzhvbjQiYjHknygCMk0MQ432DP4+9Ypy
+	 hZmgMtK/bQqwXFOD9H8EwHOk8t1P/pm6tvdlJJtPGgEow14H+JtoTrT53YfaVk4CusbvZ
+	 s2Bq9EoXMfJi2h0F0y8hxEMNoGiSHrMZ9srqvfL7rfqNEBvQBVqueRtbJzITJhqa6NIWh
+	 4p23wWKa/TdK9xDzlpJs8e6xfo1DlRrfoU0GQYZ193bc4RJ0Dx7VsLYCFHS8f82/Erw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654776;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mhqOjgZ1aBfmY4cueaa5/LPBC/qH2iXTloZ8j9TLvIs=;
-	b=wpSBjp34seq0jUxVI+xChuVjSohvJ1cpVonnlm2PNWD2Z65R2Z9utT31cdSp149mXt8J
-	 Rxt97YnWeluNiSmmhwXo9+C/brJCtaoXzkvqXXuU3T7SLodeJIIE/QauZGF5px67u/JDu
-	 EU9jKgvgIUJb7YJ6c9H0c5mf6C7YmHt5jbcI/8IYrB6WF5gvcsvINMzlGY/ejCV1jmEyb
-	 Q6GJhu83yb9ZGxA/mRBeXSHDI7FaTTM48IIoatq2JeMb3RlpbOluF1BHXI5Lz0grjBJiD
-	 /WxtZQVVNPyVCJGE62h2+ksuCZOvKyGgvGH/pCHxHP+VTIgUGKKey6w76opfbvePA0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655073;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=rV8kPCjNbftNM8+hCMeV10pWpDzHM1FLOJkyzPB6zow=;
+	b=Ck57RdRB9xDoT6ZTjagW3b4afFO0ychI6Pfh0zUU4llNQQhOGVO/o8EdkkRkEsifxtgP
+	 AFpnt7lciVYuBbq2OsZMKSxJqykbny0Nk8powf3RuZDcF/Yqd4ydViGJtBXQIsxHbygTB
+	 pfpBR3mpj2xkJkpoRLE5qk+c2JnZfE39DRZoo/SvwJC40dz6HDYlMuaNOXmj2ZV6WVnLe
+	 55Voh+qVmxCtBsghIShk64iZtVxU5ATvgJvZj/O8GVMkESEbk3KqFGj44hu/vSh5fjizD
+	 PZwM5HhIxEerzx97SN6Mc21Yz0YZsQbvTv9dAka8ui6fNgwUiLi7H0oosCXUQi70yyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XySmirVh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUEZjDgl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7D3606A334;
-	Mon,  7 Dec 2026 14:46:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F656606A338
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 14:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XySmirVh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8086D1F00A13;
-	Mon,  7 Dec 2026 14:46:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUEZjDgl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D87571F00A11;
+	Mon,  7 Dec 2026 14:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654775;
-	bh=mhqOjgZ1aBfmY4cueaa5/LPBC/qH2iXTloZ8j9TLvIs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XySmirVh0gXccXUZjoQNulOOt8OHS/qSX84uQ56MGMrteiqBEDwGKrrMuN71z4ge/
-	 2B+jHJk1sC7twbtgyX5zZfaTnIwijF5iMOcZpb27zbWaNsDD7aiCs5HRmTAuBxmgCZ
-	 i6zh6FgTTTyi9qlMVx2WAaIYX1/ALmFC/TfXA84OAUGEQYIssJYqRWQOVWP3dbbrKu
-	 C4qgRNLpQlcKvq5bAC9Q4aKDf2/n0m2UJkm9HzFZBdYtoJjk2Oy06ECDP/aWb6mni1
-	 4GbtwfJixXPy7UTHrlnOPasN/4aJIQ4syaBCWxv3EWpsGSVG+gWPT99o2E46QMS2DM
-	 UbMDKRFSlbUdA==
-Date: Mon, 7 Dec 2026 22:46:11 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Daniel Balint <dbalint@google.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
-Message-ID: <axbGs0ZZAqMAOyba@tzungbi-laptop>
-References: <20261130201635.3600292-1-dbalint@google.com>
- <20261130201635.3600292-2-dbalint@google.com>
+	s=k20260515; t=1796655073;
+	bh=rV8kPCjNbftNM8+hCMeV10pWpDzHM1FLOJkyzPB6zow=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fUEZjDglA1qiAbqqYzZM6EwNBb9APBa6Rpe/WciI5m7kNLsrWI/tc2ORwobl4HGS4
+	 cqAHLUITDLG/MQ1FvUxLEDAiqEpudC/DXEpkRrQ9B6hKjUEd5CWmiFH7+bipneNFCk
+	 auy+Bqev2dTqe59BzYbHRejcvLQTHJZ5T3n+vLKzQJ+qGidlbjfr8RapUySDbfmkpe
+	 zhDN6rzTCwbfO0XmUNuEhfncbDjhkCSyoF4hZ/cGvHwFoGlKjnR+ZmOF6zsU0od1Rn
+	 nfmayrFGyxaNoDzKNPM8A7+Qq8v+KOyjnOe4GZYNu+2NVPP1FPehzzpQ/E9l0oRbNf
+	 UjJo2qs6ExENg==
+Message-ID: <sashiko-outbox-254286@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 00/10] Add the remaining AXP192 PMIC support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <r4nd3l8888@gmail.com>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 14:51:12 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,117 +58,17 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130201635.3600292-2-dbalint@google.com>
 
-On Mon, Nov 30, 2026 at 08:16:34PM +0000, Daniel Balint wrote:
-> diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
-...
-> +static int cros_ec_pwrmon_notify(struct notifier_block *nb,
-> +				 unsigned long queued_during_suspend,
-> +				 void *data)
-> +{
-...
-> +	if (ch < st->num_channels && !st->chans[ch].valid) {
-> +		st->chans[ch].latched_power = val;
-> +		st->chans[ch].valid = true;
-> +		st->results_received++;
-> +		if (st->results_received == st->num_channels)
-> +			complete(&st->comp);
-> +	}
-> +
-> +	return NOTIFY_OK;
-> +}
-> +
-> +static int cros_ec_pwrmon_latch(struct iio_dev *indio_dev, s64 *timestamp_ns)
-> +{
-> +	struct cros_ec_pwrmon_state *st = iio_priv(indio_dev);
-> +	struct cros_ec_dev *ec_dev = st->ec_dev;
-> +	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
-> +	const struct ec_params_pwrmon params = {
-> +		.cmd = EC_PWRMON_LATCH,
-> +	};
-> +	unsigned int received;
-> +	u64 current_time_ms;
-> +	u64 duration_ms;
-> +	int ret;
-> +
-> +	/* Reset results and prepare for MKBP events */
-> +	scoped_guard(spinlock, &st->event_lock) {
-> +		for (unsigned int i = 0; i < st->num_channels; i++)
-> +			st->chans[i].valid = false;
-> +		st->results_received = 0;
-> +		reinit_completion(&st->comp);
-> +		st->collecting = true;
-> +	}
-> +
-> +	/* Latch all PACs -- this also triggers async MKBP delivery. */
-> +	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
-> +			  &params, sizeof(params), NULL, 0);
-> +	if (ret < 0) {
-> +		scoped_guard(spinlock, &st->event_lock)
-> +			st->collecting = false;
-> +		dev_warn(st->dev, "Failed to latch PAC accumulators: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	current_time_ms = ktime_to_ms(ktime_get_boottime());
-> +	*timestamp_ns = iio_get_time_ns(indio_dev);
-> +
-> +	/* Wait for all MKBP events to arrive from the EC */
-> +	ret = wait_for_completion_timeout(&st->comp,
-> +					  msecs_to_jiffies(PWRMON_MKBP_TIMEOUT_MS));
-> +
-> +	scoped_guard(spinlock, &st->event_lock) {
-> +		st->collecting = false;
-> +		received = st->results_received;
-> +	}
+Sashiko has finished reviewing this 10-patch series:
 
-More of an architectural question: why does this have to rely on MKBP
-events to retrieve the data?  Couldn't the EC gather the data and return
-it in a synchronous host command response?
+- Patches 1-4, 6, and 8-10: no issues found.
+- Patch 5 ("power: axp20x_battery: Add constant charge current t..."): 1
+  potential issue (1 Low)
+- Patch 7 ("power: axp20x_battery: Add support for AXP192"): 1 potential
+  issue (1 Low)
 
-> +	for (unsigned int i = 0; i < st->num_channels; i++) {
-> +		/* The EC reports average power in microwatts over the latch window. */
-> +		if (st->chans[i].latched_power <= 0)
-> +			continue;
-> +
-> +		st->chans[i].accumulated_energy +=
+Detailed reviews have been sent as separate replies to patches 5 and 7.
 
-`accumulated_energy` is never reset to 0.  Is it intended?
-
-> +			div_u64((u64)st->chans[i].latched_power * duration_ms,
-> +				MSEC_PER_SEC);
-
-Consider using `mul_u64_u64_div_u64()` to avoid any potential overflow in
-the multiplication.
-
-> +static irqreturn_t cros_ec_pwrmon_trigger_handler(int irq, void *p)
-> +{
-> +	struct iio_poll_func *pf = p;
-> +	struct iio_dev *indio_dev = pf->indio_dev;
-> +	struct cros_ec_pwrmon_state *st = iio_priv(indio_dev);
-> +	s64 timestamp_ns;
-> +
-> +	scoped_guard(mutex, &st->lock) {
-
-`st->lock` looks redundant:
-- This handler runs in a threaded IRQ, so it won't be called concurrently.
-- `cros_ec_pwrmon_stop()` is called via devm after IIO resources have been
-  cleaned up (LIFO), so it cannot race with this handler either.
-
-> +static void cros_ec_pwrmon_stop(void *data)
-> +{
-> +	struct cros_ec_pwrmon_state *st = data;
-> +	struct cros_ec_dev *ec_dev = st->ec_dev;
-> +	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
-> +	const struct ec_params_pwrmon params = {
-> +		.cmd = EC_PWRMON_STOP,
-> +	};
-> +	int ret;
-> +
-> +	guard(mutex)(&st->lock);
-
-`st->lock` looks redundant.  See comment above.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-axp192-v8-=
+0-26fc6a4890b4@gmail.com
