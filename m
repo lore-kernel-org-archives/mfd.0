@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674499;
-	b=k0PrrbVZZQj5DHGaUm9J00L2fn/KyUG1Q3beMVoh388DMgeeB2y0H6rvkiuZq3vqZa6v
-	 nr3fiOR6TBHkU7aNLYFpDz7/2CGMNBL4HZn8TqCFNN5ESywxxszBTLdRoTCupFxusDPVu
-	 vrsSx2hReOQ+BI8Xh3ErfN0YS3evRRgY1MAQJHsmtr/J2J3PBTMkd6qXb2aTOmpvZZgFn
-	 ti+fPD4zRkAPz6N+U6+flpvKqbkkWLba4yq4wGP1uKieguZk8IsxWZKPoEC6aKV28pFQY
-	 nYHrYPBF1m1H2yXt+ke9rdQ0UBUZfU5AYP28q28GSW68Y7cFvrP7mDfcfLh9hGVuWDA==
+	t=1796674665;
+	b=yCqIp9A6wVo3yN4kRdKyJAyARrYA1058s/JeetJzjvNs3xIC2CICA/fDkaZsMoaiGQcs
+	 noB9MgJt9Wjq5RCqMd1DEVq+TLVuQ4udV5fLlSDjfwGuNSRv/AkXiMFF0rVTXOime+GjS
+	 CoB7Ehb+437buQQ3RRVlV4J1UK1e162RIxTxMGhFM1LuZFNDazL7sThr1dmD5OskqQzo2
+	 W9aaeevZFydhvVwMmuhDNRxU52Dutr7iW5rQ1oCDHKb3KtvGOPLYHeK/EAjZSEI/mfC/A
+	 TzmxcYx4hr72Ue0vWBb3E5q1t7VpNutPFj08tbAOV+aZoghRvEVtBcfNG0LtEqWnhSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674665;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UmG70z7sYrrcFCy+5nfQ2lhLRlHWzZjztajEhd4s0UU=;
-	b=JqC3FB0ok4JD9fR+D78Bis+ogsKhupQClcXHp43eIpc4zwxAbUNwma0gof2hoOiwp5LE
-	 GVEFH29KZzFitcZipH2iVi9NwzwxgVHlvMWOaa42kNT5yr0vcGFCdhblvEB+qZwpR2LOX
-	 4zikVx9w4ETHv6gleNSAy4GsSEQGyELxfG/1m1PDy/cGN953+3S487E3PlvTTIWuNVgmx
-	 0NfgQLWjoFRTM1O0Ht2FoNV8Og7M1sAImswccl8/tD+kNq+QZlBoyw4r9Iv72dLVRIFLN
-	 qRwJMkgHEJTrhfrgN4rVV5of9k04LjxU/XKwSgAdffVf5XjOGnjmoFpNMtJCn1cHY4g==
+	bh=+3j/up2yA+9aPVlHg51/VG0Ih1F6mYtX+jnxmfz+a1M=;
+	b=PKvjjMLTg/Oph25bGfDUp/8l20tJwC9ZeSTtzIvHJ123N/Rzw3d2PJ/muWvd780awsNO
+	 +8pM2dYkAzlVDrC+t3EvkT/sKkyhxZEs4rvimAbsjGK+jDW8S4gwISCoGtI9BR5boGAoc
+	 TZCwCehn8Zx9X+mrpmNtqTneoLbtPgq+pe/fwEWthCKZCVDq/o8OkSlGCuNe2JrfCt8GC
+	 iQAkPRKZEXrRCH28weP83wzN7/RBI0NjaO6QrLsnUOVAOb0F3ctOP02HU/4iWULgywlM9
+	 LHl9S1VYPbeQM9Y0r2gBP2y/tAKwLu/uQTmyUp0wA9iC355Bg/jBnl4WOB7yGv1GZgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1SVIpem;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1BCB0iM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFF7606A31C;
-	Mon,  7 Dec 2026 20:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44EDC606A330;
+	Mon,  7 Dec 2026 20:17:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1SVIpem
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EFA01F00936;
-	Mon,  7 Dec 2026 20:14:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1BCB0iM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41DDE1F00936;
+	Mon,  7 Dec 2026 20:17:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674498;
-	bh=UmG70z7sYrrcFCy+5nfQ2lhLRlHWzZjztajEhd4s0UU=;
+	s=k20260515; t=1796674665;
+	bh=+3j/up2yA+9aPVlHg51/VG0Ih1F6mYtX+jnxmfz+a1M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y1SVIpemTDu62UrndKQk7sZPfgDV8tQX4kTaforbTbYxdeS6Bb32+O9+Co9FzUL6f
-	 RMWQ7VDOCaVLIQOXthAhciKc8WRfbMoEZidPjay3YKgnTtKWx65+0kIr9cXqFi4sTi
-	 JWf3Bm4fYbVUbKIS8P/5qj2bJbuVDWncdvsFCnNGYJofmF+3Yml2RpMvTeCVwWTbLj
-	 XSJaRDCIkbiNXuYr2KeeBw7SfX4m/OefNocVNqUPCZet03J/di2imCcc6ZWqPdC2XC
-	 21Gtq/iBdySqkzcYuwPGQc89rM/wkPbcWfHg/kEP8MxUwYdzDJkQnNBzsPXlYp2vON
-	 OossX0eHGXouQ==
-Date: Mon, 7 Dec 2026 20:14:53 +0000
+	b=I1BCB0iM7V+UVutdVZYwiMHr73/E/dwJ57x3R2EnbeUHfjKlmrzwGilvKfFkA5N4K
+	 wgwLgPGhlGpJbVLl4DPP3MeU2XoxX1dXn0dZVLaGj69eZvv7k/AwOTp3JXb0RbkoZ5
+	 yyZzJ4tgylNQvpR9IoFs3hdNQnq+iNYUZP4t+gC1q9YnyK7JTOGsav6gYINFDciuGD
+	 oDz5jXKoI19xVNJc5eNjiLe+aDzjIgnl3RASyWInY/hNuN5ZpBzr4vuC+ZvPP6bmEZ
+	 i7tywmdipd7afZwjx/q+nzfYtW0pRjkcJlasrqnxuuQafeK2RyMLWLX5wxMnMlpOcD
+	 xj/wE3VphnbkA==
+Date: Mon, 7 Dec 2026 20:17:39 +0000
 From: Conor Dooley <conor@kernel.org>
 To: Wadim Mueller <wafgo01@gmail.com>
 Cc: linux-arm-kernel@lists.infradead.org,
@@ -58,10 +58,10 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
 	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
-Message-ID: <20261207-cavalier-dwelling-b30716cb98b2@spud>
+Subject: Re: [PATCH v2 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
+Message-ID: <20261207-mystified-vagrancy-be5d5e57ec1b@spud>
 References: <20261206193528.136838-1-wafgo01@gmail.com>
- <20261206193528.136838-4-wafgo01@gmail.com>
+ <20261206193528.136838-2-wafgo01@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -72,26 +72,65 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ePN9kbmJmuDgyaIA"
+	protocol="application/pgp-signature"; boundary="gHbOrN9hkmeWqBgZ"
 Content-Disposition: inline
-In-Reply-To: <20261206193528.136838-4-wafgo01@gmail.com>
+In-Reply-To: <20261206193528.136838-2-wafgo01@gmail.com>
 
---ePN9kbmJmuDgyaIA
+--gHbOrN9hkmeWqBgZ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+On Sun, Dec 06, 2026 at 08:35:25PM +0100, Wadim Mueller wrote:
+> BCM47622 has the same timer/watchdog block as BCM4908 but a larger
+> register window (0x100 instead of 0x4c), so it cannot fall back to
+> brcm,bcm4908-twd.
+>=20
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/mfd/brcm,twd.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml b/Docume=
+ntation/devicetree/bindings/mfd/brcm,twd.yaml
+> index e5136a37b0a3..793b1949d41f 100644
+> --- a/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
+> +++ b/Documentation/devicetree/bindings/mfd/brcm,twd.yaml
+> @@ -19,6 +19,7 @@ properties:
+>    compatible:
+>      items:
+>        - enum:
+> +          - brcm,bcm47622-twd
+>            - brcm,bcm4908-twd
+>            - brcm,bcm7038-twd
+>        - const: simple-mfd
+> @@ -35,6 +36,9 @@ properties:
+>    "#size-cells":
+>      const: 1
+> =20
+> +  reboot:
+> +    $ref: /schemas/power/reset/syscon-reboot.yaml
 
---ePN9kbmJmuDgyaIA
+If only this device has the reboot, then the schema should conditionally
+only allow it for this device.
+
+> +
+>  patternProperties:
+>    '^timer@[a-f0-9]+$':
+>      $ref: /schemas/timer/brcm,bcmbca-timer.yaml
+> --=20
+> 2.56.1
+>=20
+
+--gHbOrN9hkmeWqBgZ
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcTvQAKCRB4tDGHoIJi
-0hs4AP4uMwVlmWhAK3ZS91Dr8xd9PliGvGUp8BeTMdyaeOVqdQD9FXzMhg3+l9qB
-5LuVISxWoGycTlm2odwMCnablR7eDw0=
-=/r1k
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcUYwAKCRB4tDGHoIJi
+0tnnAPwKOd4QRBiD9V9pJPScu4rd34fgNezmEM2Msu9oA7OKCQD8DTJ2pQ7jJhnv
+aBCnOsjcw79V3/iW13ILrV2US9m6AAk=
+=Q/V2
 -----END PGP SIGNATURE-----
 
---ePN9kbmJmuDgyaIA--
+--gHbOrN9hkmeWqBgZ--
