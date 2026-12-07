@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796662348;
-	b=nZr7rkygJVTZw6W//HHqxicNI9Z2x72NPyZhtNpa5isd8iGVxOl4kZLX3Zs39YOJZybq
-	 f84dwYWMZ2kyS2B1hF7UZC4HpQr1/RY0lrRHHfq2YzWA7IHFVcCnenR3iEVQAbONFP4FB
-	 aXOGzH0ssmf36ysGjFMqj1WDuH9dWqzoix6/VRPoFKE+O0baWsrLdpYOUJ1EMtHSGd/N1
-	 NHiXIqunENGNoNb1pHPptsrlwdN3NJB/nKY/TIEVQW8vGrh+2WAYGC6PfPg95UKoU4WSl
-	 ezrbvb1mVuqBoxEaXjfLRh8Vh97nW5DXGFiIVvuwkmAPDQblU0hiOMDA6wGcPyXRZuA==
+	b=JYVyXO3TYLAT0fK5k/5+LnLsiQjTp2pOpX9/Sa2ZkUaXIP9zMY3eMbNEfRQEIFXrNPal
+	 HSGE3/FnhndR0prHlth5vfyzOmXV+8v/AQL6hKsvUnQUPJHtUniWjXYhX6mGIeUvGMHhm
+	 eV0ZZ5njg2OQCIfr2GN0ozmnszryC6kMIHvwd8yq22j34FC3tlhMI5OA7yUNZ2jxt09ao
+	 KXPtXjS5dWiGyKNi+6OgeQLIPB29J6gDRxMSY79EiQr2lZZij47O5bCDxIijfkGMj+KC6
+	 amk87+e674lTZ68peDTvHBvauZRZP7GdA7I9v1rIozW7vfUJJaZ5H891G9A1uJJ/+xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796662348;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=qbJQhk7SD8pj1PGIMD2CII3WcRLbRvHlRpCGmsharYk=;
-	b=e8f9M5H0tgXKnjGqah4S1eQYKI5cbDo6Ay/6Y1sS2P8UpGXELAZqIm4g7+bFDsLTnRxh
-	 579IQ1sSY22vbgL6xNdBaiT1ymFjiNpsfUDWhl+5xqOzqyTMYVHzo8lAM5Wf2D3mTu2Z9
-	 jFO3LZYHBf005jgeoK9+gsVoxNqjIyhB34KWTyuuBPQvTNwvdPx3tgH9yQl64i3aNu802
-	 tRpSrM0/Hk7MHO0jb4g769L1sOaHBjV1BpjsL5GotWxKWC/zl37UBmUtT2M9M8imI/hsg
-	 inydibXMz6ik2IWNMXLNsWgqEbgvdQlmP2huXZmeeoxfbtrMQ6Va4JdUFPGUFEf8VdQ==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=947nkW7h9Gj7fW9DicHniC3rMrTDAyZwCE0oZk2Ot7Y=;
+	b=Z1p/iXoyS5qYddffKM9bYAY/dscoKPuDtR9IgbBSZPqVsTWgWOopNAaT9yL0kAermynU
+	 FV/HCsjSqmVBGBmP2XE8bEPib2gnwYBqLn6yLNG57q5QRjdtI67VL7LwoBylQxud1QHk+
+	 EQGa6h6TDClHqXl/kd5TA+/lgJ4XQwBc73GBcpSa8MyETaC68UFYjwAkX/jlu8ZkVUjRo
+	 cgS6B+3HhJ4OjkSYpF5O8x8XUzwwXWBnsZz23t/6Hf6t0ZHtz0bvpfqF5eaYL9AkRSAlo
+	 pou0Jl5QtjhILJDG7qGeh1mh89zaHOhyZENG4KEwwii5dMf8VRtf5ayuLjuhkMdgM9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kYmZtef0;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=w2cQon7R;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908EE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 909C0606A321
 	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 16:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 908EE606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 909C0606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kYmZtef0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=w2cQon7R
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 54B9D1A19C1;
-	Mon,  7 Dec 2026 16:52:25 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 879ED1A19C0;
+	Mon,  7 Dec 2026 16:52:24 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2A7A260435;
-	Mon,  7 Dec 2026 16:52:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C337911EA15EC;
-	Mon, 07 Dec 2026 17:52:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4C0FF60435;
+	Mon,  7 Dec 2026 16:52:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8AB9511EA0C4F;
+	Mon, 07 Dec 2026 17:52:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796662344; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=qbJQhk7SD8pj1PGIMD2CII3WcRLbRvHlRpCGmsharYk=;
-	b=kYmZtef0zI+f8NYvuLQ2ZmMAxgMsWXrJMiZcBpz5sFKo69bcbCKVfKqK9Egq5rz0Y/6vNl
-	78Sgaln2GdQ1o478EgEdzqFHa0lBSAnp52MO0a7hutiBSwrgKClYFYkTxliIafPiix3ix4
-	wmTbRMwdZMmdq7uzl9OMdwiNfJjhcdfUvzgdf3q+dConvLF38ldIg0c6Nxj/I+xqVrSvJH
-	Yt7nROY34tsTnXhed5DPKREiv+lQEcEO7zAAzEwnGkszl8ONsGGBRXZ9poC6JD1Gf9+y2A
-	we7NCY/SulG8e+bPx8EydpR0l0PyjAlssAbgEGtdmSP5zAByz1RPJRVRi9c45Q==
+	t=1796662343; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=947nkW7h9Gj7fW9DicHniC3rMrTDAyZwCE0oZk2Ot7Y=;
+	b=w2cQon7R2e8iohRNNzvBk/gK6vyApEXwFdC5NLvQ/smsUzML/2ePulaP9tKT8XV3FbIVaH
+	kMQEBScuDKWkF/dUAcTM+JoWq+pixM/3siG1PoDPSQa28lJmPXO0aFI0cy27VPORRUd6o9
+	Hg9Spv9QoBfNbE/lgyfOgqxbxLyL3cG5NasHrQkBjCNHCVqx043tSHXSgUP15Q4GCWtOeP
+	5+TVU11yipirJFdammtbRc3wXBppEkdDpljJDcR11NszBR3BJfaKjUofm3oVGIBJJuurcx
+	iAmyvHkmZO/F6h/KMoUuhWUwAVqDIycpuQu8DWOrAOxJN48xtIP64Yj4ZZlftw==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 07 Dec 2026 17:51:58 +0100
-Subject: [PATCH v9 01/11] mfd: cgbc: Fix use of negative error code as
- valid session handle
+Subject: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
+ support
+Date: Mon, 07 Dec 2026 17:51:57 +0100
+Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -66,51 +65,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-1-4fa27a0815d3@bootlin.com>
-References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
-In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43SQW7DIBAF0KtUrEs1wxgDXfUeVReAhwSpjVPbs
+ VpFuXtJIjWuHKks/yDeZySOYuQh8yieH45i4DmPud+V4B4fRNz63YZl7koWClQLBo2MmxBlVlG
+ OUz/4ct6VW5FHOR72+36YZCBmE9kTKRCF2Q+c8tel4vXtmgf+PJSm6Tbc5jP3fXnGjOfptdFC8
+ 3/jjBJk4o6sRmgNxpfQ99N73j3F/kOc+VktSMQKUhWSOHnnLAMnvSbpRroqkgqpXRM0pRA1+zX
+ Z/JIIoCrIppAcGsWQsEvarUl9IxGogtSF9BExKUqeNa7JdkHWfIi5LWQIYMB3xM7fWdwsSFVDm
+ kJ2wAZS1MaaO4vbBUlQQdpCWjLU+La13tm/5Ol0+gGBbWL6LAMAAA==
+X-Change-ID: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
  "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>, 
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ Markus Haberlander <markus.haberlander@rosenberger.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The cgbc_session_command() return value was directly cast to u8 and used
-as session handle without error checking. Casting a negative error to u8
-produces a valid-looking session handle. So check if return value is
-positive before to cast and use it.
+9th iteration, nothing fancy, I just added Andi's tags and fixed the
+nitpick reported by Peter.
 
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260713-cgbc-core-fix-cgbc-remove-v1-1-79274ad62b3a%40bootlin.com?part=1
-Fixes: 6f1067cfbee7 ("mfd: Add Congatec Board Controller driver")
+Best Regards,
+Thomas
+
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/mfd/cgbc-core.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Changes in v9:
+- PATCH 5: Add Andi's RB tag and fix nitpick in commit title.
+- PATCH 7/10/11: Add Andi's RB tag.
+- Link to v8: https://patch.msgid.link/20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com
 
-diff --git a/drivers/mfd/cgbc-core.c b/drivers/mfd/cgbc-core.c
-index d1dee7b411fd..837f2eb3aa9f 100644
---- a/drivers/mfd/cgbc-core.c
-+++ b/drivers/mfd/cgbc-core.c
-@@ -103,7 +103,12 @@ static int cgbc_session_request(struct cgbc_device_data *cgbc)
- 	if (ret)
- 		return dev_err_probe(cgbc->dev, ret, "device not found or not ready\n");
- 
--	cgbc->session = cgbc_session_command(cgbc, CGBC_SESSION_CMD_REQUEST);
-+	ret = cgbc_session_command(cgbc, CGBC_SESSION_CMD_REQUEST);
-+	if (ret < 0)
-+		return dev_err_probe(cgbc->dev, ret,
-+				     "failed to start a session with the Board Controller\n");
-+
-+	cgbc->session = ret;
- 
- 	/* The Board Controller sent us a wrong session handle, we cannot communicate with it */
- 	if (cgbc->session < CGBC_SESSION_VALID_MIN || cgbc->session > CGBC_SESSION_VALID_MAX)
+Changes in v8:
+- PATCH 7: check if bus_frequency (instead of data) is zero. 
+- Link to v7: https://patch.msgid.link/20261127-cgbc-i2c-storage-devices-support-v7-0-d0e70fc57879@bootlin.com
 
--- 
-2.53.0
+Changes in v7:
+- Rebased on top of for-mfd-next.
+- PATCH 2: add Andi's RB tag.
+- PATCH 3: add Andi's AB tag, also remove Cc and Fixes tags.
+- PATCH 7: initialize data to '0' and prevent potential division by '0'.
+- PATCH 10: make the I2C bus probe fail if device instantiation fails.
+- PATCH 11: add Markus' patch.
+- Link to v6: https://patch.msgid.link/20261117-cgbc-i2c-storage-devices-support-v6-0-bb070ad3e9aa@bootlin.com
+
+Changes in v6:
+- rebased on top of next-20261116.
+- add Lee's I2C patch (PATCH 2).
+- Link to v5: https://patch.msgid.link/20261103-cgbc-i2c-storage-devices-support-v5-0-ac11f23fae51@bootlin.com
+
+Changes in v5:
+- mfd: fix error message in case we fail to get session handle.
+- fix I2C bus names earlier in the series.
+- Link to v4: https://patch.msgid.link/20261002-cgbc-i2c-storage-devices-support-v4-0-eb42e0f1df59@bootlin.com
+
+Changes in v4:
+- Fix struct cgbc_i2c_platform_data comment (kernel-doc warning)
+- Move struct cgbc_i2c_platform_data from linux/platform_data/i2c-cgbc.h to
+  linux/mfd/cgbc.h
+- Use MFD_CELL_NAME macros.
+- Link to v3: https://patch.msgid.link/20260911-cgbc-i2c-storage-devices-support-v3-0-594b53fbc5ea@bootlin.com
+
+Changes in v3:
+- rebased on v7.3-rc2
+- use PLATFORM_DEVID_AUTO for child devices
+- move I2C bus and I2C device definition in the MFD driver
+- Link to v2: https://patch.msgid.link/20260811-cgbc-i2c-storage-devices-support-v2-0-3efa998e0ef5@bootlin.com
+
+Changes in v2:
+- i2c: fix typo in CGBC BIOS EEPROM label.
+- mfd: make cgbc_devs const
+- Link to v1: https://patch.msgid.link/20260804-cgbc-i2c-storage-devices-support-v1-0-fed38510671c@bootlin.com
+
+To: Thomas Richard <thomas.richard@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: Werner Gartner <Werner.Gartner@congatec.com>
+Cc: mfd@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+
+---
+Lee Jones (1):
+      i2c: cgbc: Propagate hardware errors when polling read status
+
+Markus Haberlander (1):
+      i2c: cgbc: Fetch the status of a write transfer
+
+Thomas Richard (congatec GmbH) (9):
+      mfd: cgbc: Fix use of negative error code as valid session handle
+      i2c: cgbc: Use real I2C bus names
+      mfd: cgbc: Add I2C platform data
+      i2c: cgbc: Use platform data to get bus ID and adapter name
+      mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+      i2c: cgbc: Add support for fixed frequency buses
+      mfd: cgbc: Add virtual I2C bus support
+      mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+      i2c: cgbc: Register known I2C devices on the bus
+
+ drivers/i2c/busses/i2c-cgbc.c | 164 ++++++++++++++++++++++--------------
+ drivers/mfd/cgbc-core.c       | 187 +++++++++++++++++++++++++++++++++++++++---
+ include/linux/mfd/cgbc.h      |  16 ++++
+ 3 files changed, 294 insertions(+), 73 deletions(-)
+---
+base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
+change-id: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
+
+Best regards,
+--  
+Best Regards,
+Thomas Richard
 
