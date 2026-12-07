@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653314;
-	b=atC0aqQe6YJxV8SJx7Hc2ChTBwY5zofOcnWJu6RDAVhy5XbGgoabWm/BmzHt8CCNUqiz
-	 u9R6E0xrIDbyipNyviRYxJB4Ni9uREQRR9FrER4lEGs2VsopVDUhkAUqbyMtipBqW+c/+
-	 XpKpkkO8XAdoQFb7rfwYOa+SVW+eeICvoP5KiOBPnw025JVCWEOZMsJK1XMuc+kpCFNhB
-	 U8Z0OIrgftq/jtpXnqntJgMIwL0slt8XjyDMGXit8DPoLxDzVFOpsYqYySf8X6b2f8Xmf
-	 u/XHOQUgzl3eZuaq++SDlMtTNUhQP0roTTt7m1SdxKQbWKZ8SxnxT9hb+opymp+jEzw==
+	t=1796654776;
+	b=a+ZtqM5eXjzRg8ZmPvAs17wOgClQX5zVitSZ35z4y8FwnTF1IAndxXvClcJ+nmWAXZpH
+	 JhKFwvQ2UvYHUllmh3c+IYWFPhsNkFzojc1UCnv7J4x8aWAW/u3LKDyJ0B8euTcCcBKXC
+	 OgJRcA6X6gijXxiK7hM/pACe0C06hutEnnnB8v/7OB4dwWKS1zFQHp8lSr1D20Jl3hCA9
+	 LyvxLACZUbI0uOH0decFiMeV6SbePjg7/JhN00mx01dA9Kti3Y7jgrNWePRSaFcMNr9Wi
+	 IybXtg5OVkA1D5zsX5wUcykT8CE3K7KSVHGNnmGKfYX8ubXDDxiZjJPKoGJKCfTfZlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653314;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xpM52uXUU+Fe7eUgtJ4Y8GuABoP6LwVRVeG+iFF4lE0=;
-	b=WPY3p73cUH3A3UpBnojQouG/M6R14XEtJo2COW9aX5gROKAgn9VNhcMQQzc5V6mWy1nk
-	 O8QaEbXBZ4CWwrD7NMZYogUad/R2SU1kj3YSETm2kq/oorT6ZMLfafluv+1gEsHdtgVBb
-	 ryD9psvPMYfsVG4e2wS8UTWaSGJcswZv5MzefZi3y4NebZc7w8075IvQyeSnu+EQeqQ59
-	 0JCUG8gnItRqL6Uoax0N5VUkKBYnHqRL+kGZ0xfLxlsBmu6udjaEq3mWONFA8QajTKyb/
-	 0YjSYtbtC0OVyYHAmD0bLHOu+MUip8FnKiybSHHRI9se7DMDaRe/N9iTMhO+9ka4uVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654776;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mhqOjgZ1aBfmY4cueaa5/LPBC/qH2iXTloZ8j9TLvIs=;
+	b=wpSBjp34seq0jUxVI+xChuVjSohvJ1cpVonnlm2PNWD2Z65R2Z9utT31cdSp149mXt8J
+	 Rxt97YnWeluNiSmmhwXo9+C/brJCtaoXzkvqXXuU3T7SLodeJIIE/QauZGF5px67u/JDu
+	 EU9jKgvgIUJb7YJ6c9H0c5mf6C7YmHt5jbcI/8IYrB6WF5gvcsvINMzlGY/ejCV1jmEyb
+	 Q6GJhu83yb9ZGxA/mRBeXSHDI7FaTTM48IIoatq2JeMb3RlpbOluF1BHXI5Lz0grjBJiD
+	 /WxtZQVVNPyVCJGE62h2+ksuCZOvKyGgvGH/pCHxHP+VTIgUGKKey6w76opfbvePA0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBgwDFBM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XySmirVh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4B8606A31D;
-	Mon,  7 Dec 2026 14:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7D3606A334;
+	Mon,  7 Dec 2026 14:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBgwDFBM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCAF31F0093B;
-	Mon,  7 Dec 2026 14:21:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XySmirVh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8086D1F00A13;
+	Mon,  7 Dec 2026 14:46:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653314;
-	bh=xpM52uXUU+Fe7eUgtJ4Y8GuABoP6LwVRVeG+iFF4lE0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KBgwDFBMTNLprbhmJnE861iBfOkzDvpHcHZkY46+/aNWbPu+d+Xb6MQAyV52kCV/6
-	 71qfwXcsOB9YRA1Qb2G31KYQ/HxJJhy70cQWOZ8C5pfxW8rCHzLqP4lmoNT2Do4vGQ
-	 2yUxBT7cxbug8w91MQd1ra5i02fMt2UzyY+y3t1bMEIt2ggHmZA+dXzEpjN6BekTCA
-	 yt279yGcUvQ6B19BlimZ4L2hJl0E4CacK9F1SxSY10kb+fDpIlJ3kvzu+itcvtBBFx
-	 lWQ29bHHQ1C/cvjWInEmetoHjE/jJMUHs85nRnvZiSzwa3c66M/A/iNCZwj03RNoGb
-	 GSFQrmuRFrJew==
-Message-ID: <sashiko-outbox-254228@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 5/5] arm64: dts: rockchip: add PWM nodes to RK3576
- SoC dtsi
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207123026.2491912-6-damon.ding@rock-chips.com>
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-6-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:21:53 +0000
+	s=k20260515; t=1796654775;
+	bh=mhqOjgZ1aBfmY4cueaa5/LPBC/qH2iXTloZ8j9TLvIs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XySmirVh0gXccXUZjoQNulOOt8OHS/qSX84uQ56MGMrteiqBEDwGKrrMuN71z4ge/
+	 2B+jHJk1sC7twbtgyX5zZfaTnIwijF5iMOcZpb27zbWaNsDD7aiCs5HRmTAuBxmgCZ
+	 i6zh6FgTTTyi9qlMVx2WAaIYX1/ALmFC/TfXA84OAUGEQYIssJYqRWQOVWP3dbbrKu
+	 C4qgRNLpQlcKvq5bAC9Q4aKDf2/n0m2UJkm9HzFZBdYtoJjk2Oy06ECDP/aWb6mni1
+	 4GbtwfJixXPy7UTHrlnOPasN/4aJIQ4syaBCWxv3EWpsGSVG+gWPT99o2E46QMS2DM
+	 UbMDKRFSlbUdA==
+Date: Mon, 7 Dec 2026 22:46:11 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Daniel Balint <dbalint@google.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
+	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
+Message-ID: <axbGs0ZZAqMAOyba@tzungbi-laptop>
+References: <20261130201635.3600292-1-dbalint@google.com>
+ <20261130201635.3600292-2-dbalint@google.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,85 +61,117 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130201635.3600292-2-dbalint@google.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: rockchip: RK3576 PWM default pinctrl missing on
-  parent and capture
-- [Low] arm64: dts: rockchip: unnecessary #address-cells/#size-cells on
-  RK3576 PWM
---
-
-commit c7944864eeb2516b412bd2b513b54c57c76ab9e9
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-
-arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
-
-This commit adds the 16 PWM channel nodes across PWM0, PWM1, and PWM2 to
-the RK3576 SoC device tree, modelling each channel as a multi-function
-controller node with output and capture child nodes.
-
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/d=
-ts/rockchip/rk3576.dtsi
-> index 9d9e9d7868a0b..5a87511ef6679 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-> @@ -1047,6 +1047,56 @@ uart1: serial@27310000 {
->  			status =3D "disabled";
->  		};
-> =20
-> +		pwm0_2ch_0: pwm@27330000 {
-> +			compatible =3D "rockchip,rk3576-pwm";
-> +			reg =3D <0x0 0x27330000 0x0 0x1000>;
-> +			clocks =3D <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-> +				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-> +			clock-names =3D "pwm", "pclk", "osc", "rc";
-> +			interrupts =3D <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
-> +			#address-cells =3D <0>;
-> +			#size-cells =3D <0>;
-> +			status =3D "disabled";
-
-[Severity: Low]
-Are #address-cells and #size-cells needed on these 16 PWM channel nodes?
-
-None of the parent nodes have ranges or dma-ranges, and neither the pwm
-nor capture children have reg or ranges.  Building RK3576 DTBs with
-W=3D1 triggers avoid_unnecessary_addr_size warnings on all 16 nodes, even
-while disabled.
-
-Since Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-currently requires both properties, they would need to be dropped from
-the binding alongside rk3576.dtsi.
-
+On Mon, Nov 30, 2026 at 08:16:34PM +0000, Daniel Balint wrote:
+> diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
+...
+> +static int cros_ec_pwrmon_notify(struct notifier_block *nb,
+> +				 unsigned long queued_during_suspend,
+> +				 void *data)
+> +{
+...
+> +	if (ch < st->num_channels && !st->chans[ch].valid) {
+> +		st->chans[ch].latched_power = val;
+> +		st->chans[ch].valid = true;
+> +		st->results_received++;
+> +		if (st->results_received == st->num_channels)
+> +			complete(&st->comp);
+> +	}
 > +
-> +			pwm0_2ch_0_output: pwm {
-> +				compatible =3D "rockchip,rk3576-pwm-output";
-> +				pinctrl-names =3D "default";
-> +				pinctrl-0 =3D <&pwm0m0_ch0>;
-> +				#pwm-cells =3D <3>;
-> +				status =3D "disabled";
-> +			};
+> +	return NOTIFY_OK;
+> +}
 > +
-> +			pwm0_2ch_0_capture: capture {
-> +				compatible =3D "rockchip,rk3576-pwm-capture";
-> +				status =3D "disabled";
-> +			};
-> +		};
+> +static int cros_ec_pwrmon_latch(struct iio_dev *indio_dev, s64 *timestamp_ns)
+> +{
+> +	struct cros_ec_pwrmon_state *st = iio_priv(indio_dev);
+> +	struct cros_ec_dev *ec_dev = st->ec_dev;
+> +	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
+> +	const struct ec_params_pwrmon params = {
+> +		.cmd = EC_PWRMON_LATCH,
+> +	};
+> +	unsigned int received;
+> +	u64 current_time_ms;
+> +	u64 duration_ms;
+> +	int ret;
+> +
+> +	/* Reset results and prepare for MKBP events */
+> +	scoped_guard(spinlock, &st->event_lock) {
+> +		for (unsigned int i = 0; i < st->num_channels; i++)
+> +			st->chans[i].valid = false;
+> +		st->results_received = 0;
+> +		reinit_completion(&st->comp);
+> +		st->collecting = true;
+> +	}
+> +
+> +	/* Latch all PACs -- this also triggers async MKBP delivery. */
+> +	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
+> +			  &params, sizeof(params), NULL, 0);
+> +	if (ret < 0) {
+> +		scoped_guard(spinlock, &st->event_lock)
+> +			st->collecting = false;
+> +		dev_warn(st->dev, "Failed to latch PAC accumulators: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	current_time_ms = ktime_to_ms(ktime_get_boottime());
+> +	*timestamp_ns = iio_get_time_ns(indio_dev);
+> +
+> +	/* Wait for all MKBP events to arrive from the EC */
+> +	ret = wait_for_completion_timeout(&st->comp,
+> +					  msecs_to_jiffies(PWRMON_MKBP_TIMEOUT_MS));
+> +
+> +	scoped_guard(spinlock, &st->event_lock) {
+> +		st->collecting = false;
+> +		received = st->results_received;
+> +	}
 
-[Severity: Medium]
-Should pinctrl-names and pinctrl-0 live on the shared parent pwm node
-instead of only on the *_output child across all 16 channels?
+More of an architectural question: why does this have to rely on MKBP
+events to retrieve the data?  Couldn't the EC gather the data and return
+it in a synchronous host command response?
 
-Each RK3576 PWM channel shares one pinmux group between output and capture,
-and rockchip_pwm_v4_probe() allows only one child to be enabled.  When a
-board enables *_capture with *_output disabled, neither device binds a
-pinctrl state, leaving the pad in GPIO mode so capture sees no signal.
+> +	for (unsigned int i = 0; i < st->num_channels; i++) {
+> +		/* The EC reports average power in microwatts over the latch window. */
+> +		if (st->chans[i].latched_power <= 0)
+> +			continue;
+> +
+> +		st->chans[i].accumulated_energy +=
 
-Also, if a board overrides pinctrl-0 on the parent node (e.g. to m1) while
-enabling *_output, the child still inherits the default m0 pinctrl from
-rk3576.dtsi and clobbers the unused m0 pad.  Moving pinctrl-names and
-pinctrl-0 to the parent node covers both functions and avoids that clash.
+`accumulated_energy` is never reset to 0.  Is it intended?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207123026.2491=
-912-1-damon.ding@rock-chips.com?part=3D5
+> +			div_u64((u64)st->chans[i].latched_power * duration_ms,
+> +				MSEC_PER_SEC);
+
+Consider using `mul_u64_u64_div_u64()` to avoid any potential overflow in
+the multiplication.
+
+> +static irqreturn_t cros_ec_pwrmon_trigger_handler(int irq, void *p)
+> +{
+> +	struct iio_poll_func *pf = p;
+> +	struct iio_dev *indio_dev = pf->indio_dev;
+> +	struct cros_ec_pwrmon_state *st = iio_priv(indio_dev);
+> +	s64 timestamp_ns;
+> +
+> +	scoped_guard(mutex, &st->lock) {
+
+`st->lock` looks redundant:
+- This handler runs in a threaded IRQ, so it won't be called concurrently.
+- `cros_ec_pwrmon_stop()` is called via devm after IIO resources have been
+  cleaned up (LIFO), so it cannot race with this handler either.
+
+> +static void cros_ec_pwrmon_stop(void *data)
+> +{
+> +	struct cros_ec_pwrmon_state *st = data;
+> +	struct cros_ec_dev *ec_dev = st->ec_dev;
+> +	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
+> +	const struct ec_params_pwrmon params = {
+> +		.cmd = EC_PWRMON_STOP,
+> +	};
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+
+`st->lock` looks redundant.  See comment above.
