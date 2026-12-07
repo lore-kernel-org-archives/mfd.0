@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614884;
-	b=yEhwah94okXNYIpICB57qVTiETlZ0Egtp951lEVOLt+FAYMZEjhcISokKsMCLO+9Ex9P
-	 9Xp6+d528746uG0CHFqYdJgiuGb++xQ69bRXiztqFx/noDvpH4bA54mkSu1pLjtdXxVYk
-	 9DAHRZOZO/z3iQoKuQjkGCPwPczFM5dQjVXlycwRXVQAvc7wsacLfFH5TdhhjEmb92o4i
-	 Px+JHd8VDEepADrscdKdAoLmSbfrLI3Y6HgdE1nS/Aon3d80u5AlXR3op68P1V9z9kOuI
-	 kHxomu088XU55JbaOotgZo8VrKH2grlt2wMRC/FZ/cU3XtaGAGIJNXTYk65wRsO2nMw==
+	t=1796616286;
+	b=bTv4g/Po7Zob53MV6XVnLDsIRnTB25qGKaGvGPuOUH5lqu0hSaoxmkMlU9i4t0dtmWT9
+	 M99A8eFyuEuxgFS74A0CTzMNGzrEn7cnr6Lrtf6Dqgm2Jr41vYM7QXGO1NPejzDPVc4jb
+	 uD2KuvuVcjL4ECp1AfZvEvnhAxrYkZ7Vl7fUiMe4j5OfuEioj3JptpzqF+1LKjQkO2LS1
+	 9LZrmdw0Qj5okZK7PuPeZYLvWj+MHNAjN3jnThx5Rzt/A8YqeMsY800LB/bdhXsQLW9OX
+	 1ox5yGK55GEtVhLhrhznqTxWDzR5uNKEAzLG8cOXKVTwCTvbnkyU9ssitdI6dCkZcwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796616286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
-	b=UR05P50qeSjt2oPAyPJDibhFndKp6vx4evAYHNVbaMRpjC60Z0RPG+hIDmPWXXC+V3yg
-	 9OeS3sKvZB9TRpggxMndfj/PXEGbNzKneahDV//Qj2qTVCOT2OicxGsajUX6MxR8rnsc5
-	 t5nG0oqU1LQ0tD9pRTR/g2Qo3OY31zC0JNv3la8nVCcM+DwAGDQIhN48E769IiIzcfsuA
-	 Fj4IBrOpPo//OGIc5VBETk06dY/zJ7FTFHnxxcI9vhQJzqyzzmb1QWTGor0P3oIcovrmD
-	 tJV5P8XSFO0pdB2bxtgJe/BzHobds+NeDvFY+/cZ3TFXHMAt1/C+PTKFOZPWNH3KsAg==
+	bh=hNpwp+IKrj/29bkTS3JJlrvhp81zfD0Ffi94lrgQqCE=;
+	b=hCUK2WcGBuoyjuXtYgkecTCFa1ZVf0X/YSJgFD4ee+5i3YzedyfKitayUHnsX3sE5cHQ
+	 +W7khTaE0Rx5nvoQBDUxStUr4eBQ0vR7cqgY9ZNqZ70t1612kgvOBRIfk7fVJhUqKQatd
+	 4AVL2m5sFLx0MjgWjjjq9ZBIIcZlQdzKlWLSG4jN6b3hkYn9v8aOYh6tYmyYGWMui05l/
+	 G2ipaq8kNOhjyDdLxRjhbbe/MN5I7+gLR/8pRTv80b8bNXbBxX6LMEHbD20fvUZ1AOGlM
+	 5Y4ZWa2fmXV8qbZ9njK+EXsP8g1YWctk3kOI8mPeAJXHvSvbUOK9pIYufRnM9CMIHNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJSVD8uw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE96606A31D;
-	Mon,  7 Dec 2026 03:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C223606A31D;
+	Mon,  7 Dec 2026 04:04:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8191E1F00936;
-	Mon,  7 Dec 2026 03:41:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJSVD8uw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBA51F0093B;
+	Mon,  7 Dec 2026 04:04:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614884;
-	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
+	s=k20260515; t=1796616285;
+	bh=hNpwp+IKrj/29bkTS3JJlrvhp81zfD0Ffi94lrgQqCE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZA5dfy2jJy5YskQdkHZP3hejpNmiMmTwdL8QKVtLW56cMz7JYHg27qaNkBki06pNI
-	 4ZD2Kd0FHicVbh/t0dcAsTfbkmTjDZMe4Fy7E3TXgXuQhiUMskoNUZkNCkqkLuvs3F
-	 0pAxmB84/Vzh95QGqurqSivwMUlnSc7yIq6IkU/tFw9nu9HkiII1CDDTnBQwxgY53g
-	 6v6dicoRnZhIVy6n1da/w/6CsKeDoqZ5/cmkGwu+U5bCVNgge3JMzZ59Y7SmsZUrsr
-	 GCKVX4o8Dg4eKlL8HJTyZQKs8UKe/ChQ1uuVpOSikyzrVSdaanEBtDeEjMs5HFTuIm
-	 jgc5zK5KQQU8Q==
-Date: Mon, 7 Dec 2026 04:41:20 +0100
+	b=GJSVD8uwx7rlHSA1KzuWTiQsZmmtZmd6Sq/4Tlp4oyhHo9Pd0JIPaP1wdlMsZnNQY
+	 3X3SQNt2V1mYl6OcV/sODiLEvc4TkdT14MTAJCsxr3ZxJKvGLtYWAZBlE5SF9sY5uP
+	 qGkFuNrRROOVKc/xsE4RCaOCkqHkuwCa8NOuzk6GGiXPyta+f9jVWoclSSpU2/j/hk
+	 l5YKpiDYFH4tpJM31PVnTlrDFBJ8WGpVTxzjgpHgPm9bYmNla+ljwHW7spaWkjSak0
+	 /+A35rPax1wlhmOa5KNWI86iIvqeXXJhvtf30vO6dXKoOKznpRkCMpzhjaNp9WPK+i
+	 nHOlSvrPV3r+w==
+Date: Mon, 7 Dec 2026 05:04:41 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, 
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Casey Connolly <casey@connolly.tech>, 
-	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org, 
-	Andrey Derkach <gabin278@gmail.com>, Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
-Message-ID: <20261207-proud-valiant-mamba-12ef61@quoll>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Dhruvin Rajpura <drajpura@qti.qualcomm.com>, 
+	Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
+	Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>, 
+	Christian Cortner <ccortner@gmail.com>
+Subject: Re: [PATCH v6 3/8] dt-bindings: mfd: pm8008: Add mode constants for
+ PM8010 regulators
+Message-ID: <20261207-galago-of-strongest-luck-bbfc95@quoll>
+References: <20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com>
+ <20261204-pm8010_i2c_support-v6-3-55c4146e1bd4@oss.qualcomm.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -68,42 +67,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+In-Reply-To: <20261204-pm8010_i2c_support-v6-3-55c4146e1bd4@oss.qualcomm.com>
 
-On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
-> The haptics child node currently validates only against the
-> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
-> which describes the older haptics module in PMI8998 with a different
-> register layout.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-
-Probably the Same comment as before - this depends on the previous patch
-so your cover letter, or better this changelog, must clearly state that.
-
-> ---
->  Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> index 7a889d8883835..3ed0e69e43ad2 100644
-> --- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> @@ -166,17 +166,19 @@ patternProperties:
->        - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
->  
->    "gpio@[0-9a-f]+$":
+On Fri, Dec 04, 2026 at 11:20:04AM +0530, Jishnu Prakash wrote:
+> diff --git a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+> index 2701aa755f31..64d4e26d16fa 100644
+> --- a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+> +++ b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+> @@ -82,11 +82,42 @@ properties:
 >      type: object
->      $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
->  
->    "^haptics@[0-9a-f]+$":
->      type: object
-> -    $ref: /schemas/input/qcom,spmi-haptics.yaml#
-> +    oneOf:
-> +      - $ref: /schemas/input/qcom,pmi8998-haptics.yaml#
-> +      - $ref: /schemas/input/qcom,spmi-haptics.yaml#
+>      additionalProperties: false
+>      patternProperties:
+> -      "^ldo[1-7]$":
+> +      "^ldo[1-2]$":
+>          type: object
+>          $ref: /schemas/regulator/regulator.yaml#
+> +
+> +        properties:
+> +          regulator-allowed-modes:
+> +            items:
+> +              enum: [ 0, 1 ]
+> +          regulator-initial-mode:
+> +            enum: [ 0, 1 ]
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Here you explain the meaning of values and provide path to the bindings
+header file.
+
+> +        unevaluatedProperties: false
+> +
+> +      "^ldo[3-7]$":
+> +        type: object
+> +        $ref: /schemas/regulator/regulator.yaml#
+> +
+> +        properties:
+> +          regulator-allowed-modes: false
+> +          regulator-initial-mode: false
+>          unevaluatedProperties: false
+>  
+> +allOf:
+
+Please place it after "required:" block.
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,pm8008
+> +    then:
+> +      properties:
+> +        regulators:
+> +          patternProperties:
+> +            "^ldo[1-2]$":
+> +              properties:
+> +                regulator-allowed-modes: false
+> +                regulator-initial-mode: false
 
 Best regards,
 Krzysztof
