@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680991;
-	b=KIi3WUwb4gFugubxin9oj3hEjGjZt1nQ8l1tGAlPAJ1FkTZm/wF+rYGlxch6dSJYMC4X
-	 1eGFy3n0aSNDpvfVJeZAonI1oEp60RkETnLGo57tFXUt1WnSgAVlnZTmJNiuXJZkmAlcz
-	 csyedesmt8TyGhkPVfxVpKILkBeBQBnB3HNetkvDrm0goxj5XFWrf0poTeJR9YVoBUlv7
-	 4pCY+EmyVDh+38wZ89nKU3Dwc4EYECVbo1HIDq3erhGqwhFfyuI38wHspDTTgiQ2qT9bD
-	 0lb9hfbE0BZ+hJbqvUF7kYz8zfdr6U/Dz8EYWzQO/neioiYvn99g0YdBcHKr67iEmiQ==
+	t=1796681057;
+	b=F/yUwAYrwrtzhEulxcTdVopw9frnON5tE+cLry2ntYdt+1n4Mk9jUv6JaWVykbu5NBp6
+	 9zrqeoKvEMSxY0pqGgB3JU5i1KIOB/HwxOk73Fk8svr/Gty2ObT0GQdG+6n0wVv/UnB1+
+	 b4JZz26kgZgUny9QZ6ce/WCvtrVNF/zWP5akQqJEUxnPTI4c7BuWYUiT2pNRkK/7WV3me
+	 vuaOT4mTcHG541mdq0VFhznKhwnebCeNsuE1uOZ9FCAvqdBvAPDmjurLKVAOe3olLBmLq
+	 GPhVjyGZYD8dsgEVdBMf9V2ogh608ZeG8r9WA12rW6Z0iLvj+Cn0fZ23wFf03GyX4ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681057;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yeGrCLaITvcKsFjPhzakrfsEuyqHHX5T0AIvUIh74aA=;
-	b=KZyhLq4atduSlW3vPLxF77A9C7enFcl67O2Xbi0jje9KpS8RKjOKGpGojYjwNpVfl/Cs
-	 DDAPsvwVkNW4339id0TIt6f/qWz6sbn5QM+YgMVkozcY0V+Wb0yl7iw42XKbKhvJKvTRP
-	 TB9r5j1lOQ3eOcHn4Wx40ESRehYhNDcZPGp21WbQUieqwK71VyutgKC4PsV+2NB3mkLDc
-	 65yRnbuwRl8oo7557gd43DQhk7vUc04WDBTsYmhmFaFBZ8/JPlx9N8g9Sz23zBSrFfaq9
-	 q8A7Us/ieD5yITxnLmVC4Kf8yQSqr55JJziTzesEkpgKC+IscteeHxwS28Jn5yqQIlw==
+	bh=KlaGNTJxjArSPySGuJBA6QXW30ls484Is5a+dEZI130=;
+	b=xSJ2gn3ehAqd+wKijC/twGUU6ZEMUAVOOrTpGQN5EvXNpjSEE+fnsVpqlt6L9dbzH12e
+	 6EGE1sM/aqnYOOG90WR8oTtT2bvSPuI/A9B+anX6ZB8dvpnV8w+xD7ig8ytOZgIkrQA8r
+	 PADy6oX2s/SfP12iROVX9DBXBVuKUWa3lL+m2ycNH9scoFsEtINRLsGYpaQslqLD9d2LN
+	 fkLhkAPzlU5ZuZkCjhY+AV7vk6HPnqP6ZsaS4BdfJloYPYVgqL0KXyUsDpekTGg+BXm8e
+	 IuCge0zCcPJN9iJQuJMnhEVVNFt/EnXg/k5l7b4sIA681iNVqKBu3R3Fhsp9PwMmUaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7b3o8mU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm8HDjVZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E61D606A682;
-	Mon,  7 Dec 2026 22:03:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BAA606A31D;
+	Mon,  7 Dec 2026 22:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7b3o8mU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781B71F00A06;
-	Mon,  7 Dec 2026 22:03:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm8HDjVZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 562731F00936;
+	Mon,  7 Dec 2026 22:04:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680990;
-	bh=yeGrCLaITvcKsFjPhzakrfsEuyqHHX5T0AIvUIh74aA=;
+	s=k20260515; t=1796681056;
+	bh=KlaGNTJxjArSPySGuJBA6QXW30ls484Is5a+dEZI130=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z7b3o8mUuxRNJECPuGXSyfPgXVXNbay5Bu4QukGiel1bhJ2uv6xzMKZkxYu3NivKz
-	 QiLn/KSI/XRoJgSjPEBrZ3Q6KPRbKALA8sW6tOM8nPJqXRNnF414SqFwfq67Khvz00
-	 P5vNR+GNHh7iWR6vdUf5zEsdjKXWNhEA609vcjvd4GDp43RcQ1SO3qM5+JACHDrDoO
-	 dVWGhohQot+NKdNMo3F1daqJJA0UQprx67qycHw6tXXPF1/agMHOZ97+CED3fu7QtE
-	 yiiEIhbvmz5hOsZ7lscLOe5FbKlk2BhvTJqThpI4XhsJ3uykF1al8IfbqkPPPb5Zs3
-	 HG8tmsWQsFlig==
-Message-ID: <sashiko-outbox-255232@kernel.org>
+	b=gm8HDjVZIyE3repP1h7iGw3leJN6HUT0hL4vsPmAciCzwR+zbAA+FOJqS48UIiN2J
+	 e+4CWSgtVDu8EPgRpqulV5zb/vxuiTmWPRtRlEYgIrybIwj5kJVwegAQir1eYFxjRV
+	 MOVH/qUTfisNpHxJQqvqzEKd5jX6a0SaLwm1m4VlxQqZzuYDJoZtla5PoaZmJNSlRl
+	 hb7o47Bh4PZykrg+V82tCgNvllbancffVL3CwUFsR7ZNDxc05ygEb433oyz/cuaUx7
+	 wQml1L/b2sno2Sv3AHqb8mFrNiS59IASeKHn2iKn/vZsl6FScDLK0geGpYfH0x6VVC
+	 DBFOpn29hFfUQ==
+Message-ID: <sashiko-outbox-255233@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to
- DT schema
+Subject: Re: [PATCH 18/19] clk: mediatek: Add MT6895 vdecsys clock support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shaunak Datar" <shaunakkdatar@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207213950.415419-1-shaunakkdatar@gmail.com>
-References: <20261207213950.415419-1-shaunakkdatar@gmail.com>
+To: "Alexander Letuchiy" <asalde.le1@gmail.com>
+Cc: linux-clk@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261207-clk-mt6895-v1-18-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-18-50b3bea13c96@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:03:10 +0000
+Date: Mon, 07 Dec 2026 22:04:15 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,75 +60,83 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: mfd: list clocks before interrupts in
-  at91sam9260-smc schema
-- [Low] dt-bindings: mfd: require HSMC properties for sama5d2/sama5d3
-  SMC variants
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] clk: mediatek: unpowered MMIO access to MT6895 vdecsys gate
+  registers
 --
 
-commit 59a95d8ffcbb941a10d51bf3215d6535cb034d31
-Author: Shaunak Datar <shaunakkdatar@gmail.com>
+commit 1aaf9c7722159798e48def586f163a76a7888e99
+Author: Alexander Letuchiy <asalde.le1@gmail.com>
 
-dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT schema
+clk: mediatek: Add MT6895 vdecsys clock support
 
-This commit converts the Atmel SMC binding from a text file to a DT schema
-YAML document, adding the sam9x60 fallback and the sama5 HSMC properties.
+This commit adds a MediaTek clock driver for the MT6895 vdecsys_soc and
+vdecsys video decoder clock gates, without runtime PM support.
 
-> diff --git a/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.=
-yaml b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
+> diff --git a/drivers/clk/mediatek/clk-mt6895-vdec.c b/drivers/clk/mediate=
+k/clk-mt6895-vdec.c
 > new file mode 100644
-> index 0000000000000..d9c6e9a75bd17
+> index 0000000000000..3cb47249ed775
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
-> @@ -0,0 +1,99 @@
+> +++ b/drivers/clk/mediatek/clk-mt6895-vdec.c
+> @@ -0,0 +1,110 @@
 
 [ ... ]
 
-> +  reg:
-> +    maxItems: 1
+> +#define GATE_VDEC0(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec0_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
 > +
-> +  interrupts:
-> +    maxItems: 1
+> +#define GATE_VDEC1(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec1_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_no_setclr_inv, CLK_OPS_PARENT_ENABLE)
 > +
-> +  clocks:
-> +    maxItems: 1
-
-[Severity: Low]
-Should clocks be listed before interrupts here to follow the canonical
-property order (compatible, reg, clocks, interrupts)?  The same ordering
-also appears in the allOf then/properties block and in the smc@ffffc000
-example node.
+> +#define GATE_VDEC2(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec2_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
+> +
+> +#define GATE_VDEC3(_id, _name, _parent, _shift)				\
+> +	GATE_MTK_FLAGS(_id, _name, _parent, &vdec3_cg_regs, _shift,	\
+> +		       &mtk_clk_gate_ops_setclr_inv, CLK_OPS_PARENT_ENABLE)
 
 [ ... ]
 
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: atmel,at91sam9260-smc
-> +    then:
-> +      properties:
-> +        interrupts: false
-> +        clocks: false
-> +        "#address-cells": false
-> +        "#size-cells": false
-> +        ranges: false
-> +      patternProperties:
-> +        "^ecc-engine@[0-9a-f]+$": false
+> +/*
+> + * SCPSYS needs the larb gate of each block to power VDE0 and VDE1 off, =
+so
+> + * these controllers must not depend on those domains.
+> + */
+> +static const struct mtk_clk_desc vdec_soc_desc =3D {
+> +	.clks =3D vdec_soc_clks,
+> +	.num_clks =3D ARRAY_SIZE(vdec_soc_clks),
+> +};
+> +
+> +static const struct mtk_clk_desc vdec_desc =3D {
+> +	.clks =3D vdec_clks,
+> +	.num_clks =3D ARRAY_SIZE(vdec_clks),
+> +};
 
-[Severity: Low]
-Should this conditional have an else branch requiring clocks, interrupts,
-#address-cells, #size-cells, and ranges for atmel,sama5d2-smc and
-atmel,sama5d3-smc?
+[Severity: High]
+Can clk_disable_unused() access unpowered VDE0 and VDE1 gate registers at
+boot?
 
-Without an else branch, sama5d2 and sama5d3 nodes omitting these
-properties still pass validation.  All in-tree SAMA5/SAMA7 DTSIs define
-them, atmel_hsmc_nand_controller_init() fails with -ENXIO without
-interrupts, and atmel_ebi_probe() fetches the HSMC clock via of_clk_get().
+Because vdec_soc_desc and vdec_desc leave need_runtime_pm false,
+core->rpm_enabled is false and clk_core_is_enabled() skips
+pm_runtime_active().  With CLK_OPS_PARENT_ENABLE and no CLK_IGNORE_UNUSED,
+clk_disable_unused_subtree() enables vdec_sel and calls mtk_cg_bit_is_set().
+
+When VDE0 or VDE1 is off (without an MT6895 SCPSYS driver or with
+MTK_SCPD_KEEP_DEFAULT_OFF), that read hits an unpowered block.  Since the
+inverted ops treat non-zero reads like 0xffffffff as enabled, it can also
+issue disable writes, causing a bus hang or SError abort.
+
+At runtime, since vdec_soc_clks and vdec_clks share vdec_sel, reading
+/sys/kernel/debug/clk/clk_summary while one VDE domain is on and the other =
+is
+off similarly causes clk_core_is_enabled() to read the powered-off block's
+registers.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207213950.4154=
-19-1-shaunakkdatar@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-clk-mt6895=
+-v1-0-50b3bea13c96@gmail.com?part=3D18
