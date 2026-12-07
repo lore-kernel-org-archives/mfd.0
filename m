@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682717;
-	b=ttDvHiy9l8bXYjFnSJEawIXFp+yUiR/XmicN/c6n/O8vvp8BpogzIDbYmxVXfnBbMEdk
-	 4VsAlCTnw53Oa+axSDveEf791xUj9/DvhDcq5PfNsPHLg1mSxhFmjch+Qgj/5BnxHcTcw
-	 1kiR0QVhB3hZv092srK9AC/UFfmwKgWmehYOjRNi4ZiO6rAyS7dRq81VQI2T0fqhdexq6
-	 k9VxFFuheBmojIu4m9SWMfa+j/ah307WJ7lKN5JJdPKcf3aew2TizEnBTydwEvsIxaAUV
-	 kkZ2UWevYtRgAWHzKm5zqDUk6bO2Qi2nnzuYID5ZXvoimMSQmZOeuYbNV/06sjsHC4w==
+	t=1796683015;
+	b=Cq3WJE26dv59yO0KThD6y4HLmIDhHDiPxzgW28rlIXghHpuNuQcIVkiTvSGWMWUZY2nK
+	 X4CJiYIRn20pL+KGHiTO+vu+IZ9af81MD6DxF/gxbMJGX+/s5SuFlWXczhhfTe63/LNKf
+	 +Eqq9gSDQcH5KkBIg32mS+gkXBzcZpvOz3QDQmQv7mO7r2y3ECzS3Ii8B/kQ0Qxp9P5FU
+	 +XH1S1SUGu5dm8EAo/cCxDTUV3O6B/YHyKhZZYG13rCsAnWN9Ci1yEY7EFzkj7blzs8b5
+	 3WWngmAenJ1Vz26SbzcEKivb617441tiL/g2nE+TEVYRCmtplTCcItjFqSpppXf36xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682717;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HpHRb5sSkjDZdxSMehBHmwTi485mFNQXovfsau5pKMo=;
-	b=sYVcY5pVA5uLZZjqRZ/yBF9xTUz91NU8keLpKUmkrwa+5NMq2wiWSDjFHrjeH8nlP/Pg
-	 zanZFozI2H6QEoZw4Cm+reT62EqETSmcuUsORZ9Uvdx7v2u1Czsip39+GRqvB2X4np0wT
-	 FK21RUNS0PykFla0JFZkB03+JePZWkcXqdc81OhXkUi2/GQX+hOLpYwKG6miKoZBY4hap
-	 PnoA6ozUIcx7o63Vd1JrytSZp5/QTDTtkebIZqGp5z37PFiDYpPjKN9NqelYPeO00OKjC
-	 VTAqRlR+gp5/T2h7JljhOJJMa2wlEGHttXUWdeA5BkNpdIEM11HhuumSAJFTxBLDzkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683015;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=nyM6lhIm5WYWbLfSK5KTCd3bnX85dKeSCFlPZrIFkHw=;
+	b=Yj2oq1tK67E+X25hM7klmnBMX8/Mq/ac2wodhTPaJHEn/fGoHTlOcFr2m0NaMj1gQQd4
+	 IjvqO7hjoIGFsfjXr3iRPME5djE73qvFR9yWPeEuhCk7H4rXFJBdTuqS17ep76IaiKwOc
+	 LfYurhdr11AFlWs7J9/gFpBd9YCUqZb7dIxZAchFuZ0Vguy7DzNPXmyf1yh/OoPrhfj3U
+	 AqwIT2DwUXGwNk/qSIqXdkyDgh4ylqxMHjujnPKcpKEDIG21ASire0xjA8lVOXCpYUQAJ
+	 BW72MQuWMfh5QFSsLagmvtgtaJm54dJ2rnoHmET2s9XKzE3TevjtjpC0yI6dqk8bBYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2rGmYLb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI9zKY4f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680A0606A686;
-	Mon,  7 Dec 2026 22:31:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25509606A334;
+	Mon,  7 Dec 2026 22:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2rGmYLb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C3B1F00936;
-	Mon,  7 Dec 2026 22:31:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI9zKY4f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA891F00936;
+	Mon,  7 Dec 2026 22:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682717;
-	bh=HpHRb5sSkjDZdxSMehBHmwTi485mFNQXovfsau5pKMo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j2rGmYLbRPriSJVZij/eMx4sNbTS0Z0ucG6pDDXBPPeUIOlKCr+7es8SbyH4FqQfx
-	 E9K0FBq30qkNLViAVaW0GVxAWEUAmLDuhcSWuiv0g4dJlgGI48ZPchk2/LZ9XNUtLn
-	 MRy33aqtx1K/Ayqarc+E1vulbw1lNoL0JiEpbpQxOEGkEnMcglx+OpHkwl1Q4j+09x
-	 GW/FNzCzMe0aYjAcTLegmAiQ5qHN0zpNJ1r8gavBWB3CrmZmDHZB+/IbG+y8qV79LT
-	 9uf59PAan5UNV5jiKQx4o4U9+HcCiSOb/D4N4GSiUiYmWqC2rPZxgbppZbSTpPjpTk
-	 fZn2STXvnYPdw==
-Message-ID: <sashiko-outbox-255293@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: mfd: nokia,retu: Convert to DT Schema
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shaunak Datar" <shaunakkdatar@gmail.com>
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261207221902.425000-1-shaunakkdatar@gmail.com>
-References: <20261207221902.425000-1-shaunakkdatar@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:31:56 +0000
+	s=k20260515; t=1796683014;
+	bh=nyM6lhIm5WYWbLfSK5KTCd3bnX85dKeSCFlPZrIFkHw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OI9zKY4fWAPm7CUy4rLzesWwPtpN5g9XidgGtt1BB4IbcivoggXW6y9s7hHSo5jGS
+	 VgElOlhbmN4VEI7FQA5e0iuNMIlTKfXMwENedfdQlmD3yGF17ve3LMYIwDNAJED6c0
+	 FRO3D35zJY6/GS6MCpBDQotAXy8sO8/flXw6wSJen04trOCKeyUHEH2DNjfyJlYGW6
+	 1SiKt+Ega3po7faVqxFEQ7tdY2tIFkGrp7ERFqevZ8g3E9lwEvGvRorKlohgQU3Yu7
+	 O80uWZwcYr96maWNw0IjmLuhHH6isZODS2foV3ygM6ukW7sARyDRQptMARiARv+AeN
+	 QC7JhEmU+fxLg==
+Date: Mon, 7 Dec 2026 16:36:52 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: =?iso-8859-1?B?TW9sbuFyIE3hdOk=?= <r4nd3l8888@gmail.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+	Chen-Yu Tsai <wens@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
+	Sebastian Reichel <sre@kernel.org>, linux-input@vger.kernel.org,
+	Alex Bee <knaerzche@gmail.com>, Mark Brown <broonie@kernel.org>,
+	Andy Shevchenko <andy@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH v8 03/10] dt-bindings: mfd: x-powers,axp152: Describe
+ AXP192 regulator properties
+Message-ID: <179668301223.3545887.8661990911935384095.robh@kernel.org>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-3-26fc6a4890b4@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,64 +67,32 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207-axp192-v8-3-26fc6a4890b4@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: mfd: non-canonical property order in
-  nokia,retu.yaml example
-- [Low] dt-bindings: mfd: unused node label retu in nokia,retu.yaml
-  example
---
 
-commit 3432434b586a4514ea9b776945b33733738a6dee
-Author: Shaunak Datar <shaunakkdatar@gmail.com>
+On Mon, 07 Dec 2026 13:39:23 +0100, Molnár Máté wrote:
+> The AXP192 was added to the binding without its regulator specifics, so
+> AXP192 boards fail dtbs_check:
+> 
+> - x-powers,dcdc-freq falls into the 1800-4050 kHz branch meant for the
+>   AXP22x and newer, but the AXP192 DC-DC runs at 900-2025 kHz with a
+>   1500 kHz default.
+> - LDO2 and LDO3 share one input pin, LDOIN, which has no supply property.
+> - N_VBUSEN is an input on the AXP192, as on the AXP20x, so
+>   x-powers,drive-vbus-en does not apply.
+> 
+> Also note that the AXP192 DCDC2 takes the same ramp delay values as the
+> AXP209.
+> 
+> Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
+> ---
+>  .../devicetree/bindings/mfd/x-powers,axp152.yaml   | 35 ++++++++++++++++++++--
+>  1 file changed, 33 insertions(+), 2 deletions(-)
+> 
 
-dt-bindings: mfd: nokia,retu: Convert to DT Schema
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-This patch converts the legacy Nokia Retu/Tahvo MFD binding from
-retu.txt to a DT Schema YAML file at nokia,retu.yaml.
-
-> diff --git a/Documentation/devicetree/bindings/mfd/nokia,retu.yaml b/Docu=
-mentation/devicetree/bindings/mfd/nokia,retu.yaml
-> new file mode 100644
-> index 0000000000000..f3570cae4ff31
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/nokia,retu.yaml
-> @@ -0,0 +1,52 @@
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    cbus {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        retu: retu@1 {
-
-[Severity: Low]
-Can the unused retu: label be dropped here?  DT schema guidelines in
-Documentation/devicetree/bindings/writing-schema.rst discourage
-unreferenced node labels in examples, and scripts/dtc/dt-check-style
-flags this in strict mode.
-
-A generic device-class node name would also be preferable to the
-device-specific retu@1.
-
-> +            compatible =3D "nokia,retu";
-> +            interrupt-parent =3D <&gpio4>;
-> +            interrupts =3D <12 IRQ_TYPE_EDGE_RISING>;
-> +            reg =3D <0x1>;
-> +        };
-
-[Severity: Low]
-Should reg =3D <0x1>; be moved immediately after compatible?
-Documentation/devicetree/bindings/dts-coding-style.rst places reg before
-interrupt-parent and interrupts, and scripts/dtc/dt-check-style warns on
-the current order in strict mode.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207221902.4250=
-00-1-shaunakkdatar@gmail.com?part=3D1
