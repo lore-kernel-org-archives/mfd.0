@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655367;
-	b=q0+QgkBvIuVVdtTsgbqfqEoU6XzIbc5rESaSACofO2BFyX4nRTVVCO+9FBsbTglo3m/u
-	 8mzWeTOZORxth8bHEKG5vZdL+8j3ITCYpMsOAIUJsXZuOffllpu77PHuAWA0ADUXBekv3
-	 VFa93krqH2UxfQUNDJ0Vevs/bwEw6zhc3XvcLZBcPumjM1dVYz/TG0ZP3bY0akwBkwUQ/
-	 6rLCN5CHk9JbKuKcFjZ0+6k7NUxyjMBnbEnGOox9szZneM2KHhOjLddryTuEm0/poefFD
-	 ylW5xYTe1TR8Iu2ZjLCsvcCpMxpq4nXjKpFCBWrMC/qjGISh3C++Taqh9ovBRvTvPlw==
+	t=1796658135;
+	b=DBtij81M7vPLUQlcGti3r1G5clwIDZt9EIx5EbMPrdS0kF8fFIey29whr17EY7a+sZor
+	 3uRTWcnxEo9q/rPuVr3jbmYQfona3tTipcd1YSdvFLDrdGm/Dsz2bb7Nf+yRpX6+AqnyL
+	 sKWBrttgo/5qEa5Wj36v3O2ntZA+kAN9i++gFxNM0iDPT4XaxCsuun16oqaz0DhfJmfkl
+	 vpKnd2xjEFYTOPPkQRjcMc98swk7WKS348xJdIGDeh24CcsajbcKEJHGPEluctTQkFHrG
+	 M1xuviN/YwE1Szjz3X8L6cyNJ1UfL8POb+i65R3WzXXPAQKhcOySiw3PfOQX+zDjsag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655367;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=heCqvm0UwSkXP0Hnx9kcxxlpiryrnE9lX7462q+dGow=;
-	b=DFO0iNSp2UO6b8O6K0BfWWaktLRug6NKTi4+N5SrPZCDwvLKvnASM6+A5vNKX1fC9TcD
-	 AqeFB9ogyu7F0EI9ksPPzbjAOr8h0MmVb52ehhZ8pS6rhGeudFAJ4G85GJs+QjzEkShoB
-	 vWZnhDcdWj/+Lh1trEclZY8EzTcZTOSIYatIlKNbIrhaFXEopsH4xhIK8t4tEUMHnKohW
-	 RN4R0OiuNWUI9E8hW16p4TL5XxSyd2aFU4dLANpLXdeIUNTOc7kebFOPLYtoNB9eRxoRa
-	 jROJjxVfXg6S/pbeDoPdIfban5qDTSnlXUQcTup+6pytsIj0WShDJP8sK3Qg5kKpLaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658135;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=En4/qx89xMWxArPPyYOtvEYsHjcT9JHamkodlWeq9BY=;
+	b=cUtWu9nVTST4wHlvX4JsW4oMBcPzlkDSqBcyS3wAHXbJ4Z9ZmyGb2y6Im7hxSpGQqFh0
+	 harFcjqdOmNGK9F85oOx3XhmgYDL+c66m5mMbmHlbx0Ri/bfWbqWhd0C25krAL1BEfWl3
+	 iMBw2umIU54tMobAShSLdoGcYd9YZ9KkCy4F5nJc4TqhxcYZpg8EhTMT/ai/29IKuXocZ
+	 JVeXU6rJC1OsYiVQd+b4AnxAjtmCyY0pOPh9NoiKxENSVEs5M6Xjhi1w81SSK7NCyV5YI
+	 s1sXZtUqEVP6c4qHRr5AS6WGfOH8E6/LzfVPfT621NcY93U0YQsdKcQBCxiJgN4ADBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPpUP0Ek;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMfHllaY;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A48A606A698;
-	Mon,  7 Dec 2026 14:56:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3E4606A321
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 15:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE3E4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPpUP0Ek
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE4E1F00A15;
-	Mon,  7 Dec 2026 14:56:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655367;
-	bh=heCqvm0UwSkXP0Hnx9kcxxlpiryrnE9lX7462q+dGow=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iPpUP0EkBTku0QIv9IGFIVoysYVeWO6jW0e5OYD168K5UHzcKffp+2AeKv4eIGipv
-	 2koYAs/AN7WqEsOocAaAKEeZIfsHuu/DUIrS3EutwCOJkL/fkm8nHzFVK7iY1UUe9x
-	 XJG9PJjsdSXeYNdAWe8VLm8kjUF6/EeUj1itvec8mcY2ucMFpsHwLElKfrbpM41DU2
-	 DzU3n5qInKiCJhViDxDBpVW2Bv6zZL8LWrmq2XKx27sFDNK2FWx2B8nOcuNxgIRnC0
-	 /F1PCajXbxI9Nw7DcaIqba14QfubTO+pqT1RzfePYSVXNfV/ap9DwoDvYXmZQ3Yn1q
-	 W5eV/rmf5NAdQ==
-Date: Mon, 7 Dec 2026 22:56:03 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Daniel Balint <dbalint@google.com>, Lee Jones <lee@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] Introduce cros_ec power monitoring
-Message-ID: <axbJA6NJmPC7RLuT@tzungbi-laptop>
-References: <20261130201635.3600292-1-dbalint@google.com>
- <20261205232130.64a8889e@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMfHllaY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796658135; x=1828194135;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=En4/qx89xMWxArPPyYOtvEYsHjcT9JHamkodlWeq9BY=;
+  b=XMfHllaYLozSWB5kXjzDi4OrZXjbHQc8gzJfxV81rs2R+hTv3Y1Xayen
+   A/cZPalUM0q//Z80sOY0nbimwodkMs4EzJG8bi98oD6v9UDMOJIk1ME/p
+   VnZaWnk2C5pFvy0h2i8fiQ8M+p6krgLHuVvz4vWMybu4d6UrBueA2BvGg
+   NJFfpT3JQRA90mOhNHBcX/3Y6K+YBlZy0v2Y2CoDhsgW+5RKD8YORbrSG
+   3RAuMR/T5sPpDLDBinldnYP3ccyzxaOd3eYmtd9BqZTAemPZCQhNpOhbM
+   YeFTG25PvOXxLth3hma2UVDEWdgzPSyM6MpGlX3tdbIwUcY+t3FYoecSr
+   g==;
+X-CSE-ConnectionGUID: lY8BU2g6RyuwAHYcghcwBA==
+X-CSE-MsgGUID: b/HgZpG0SdWNok2GQnFocw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5585262"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5585262"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:42:14 -0800
+X-CSE-ConnectionGUID: XLkUokdmT/OFMmDE78TN1Q==
+X-CSE-MsgGUID: TB3Ic8LAQ6WmIOgdDVD81g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="16364990"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:42:10 -0800
+Date: Mon, 7 Dec 2026 17:42:06 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: r4nd3l8888@gmail.com
+Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-input@vger.kernel.org, mfd@lists.linux.dev,
+	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
+	Alex Bee <knaerzche@gmail.com>
+Subject: Re: [PATCH v8 01/10] units: Add MICROVOLT_PER_MILLIVOLT
+Message-ID: <axbTzhnW7JIWjqkQ@ashevche-desk.local>
+References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-1-26fc6a4890b4@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,26 +91,28 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261205232130.64a8889e@jic23-hlaptop>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207-axp192-v8-1-26fc6a4890b4@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 05, 2026 at 11:21:30PM +0000, Jonathan Cameron wrote:
-> On Mon, 30 Nov 2026 20:16:33 +0000
-> Daniel Balint <dbalint@google.com> wrote:
+On Mon, Dec 07, 2026 at 01:39:21PM +0100, Molnár Máté via B4 Relay wrote:
 > 
-> > This series adds the ChromeOS EC On-Device Power Monitoring
-> > (cros_ec_pwrmon) driver to read onboard power-monitoring ADCs, such as
-> > PAC194x, wired through the embedded controller (EC).
-> 
-> This looks good to me, but I'm going to let it sit a while longer
-> in case any of the cros_ec related folk have time to take a look.
-> 
-> Added Tzung-Bi who has been reviewing some stuff for the
-> iio/common/cros_ec_sensors/ folder recently and may want to take
-> a look at this.
+> Add a multiplier for converting millivolts to microvolts, next to the
+> existing power and energy multipliers. IIO voltage channels report
+> millivolts while the power supply class works in microvolts, so drivers
+> bridging the two keep open-coding the factor of 1000.
 
-Thanks for looping me in.  Sorry for the delay as I hadn't had a chance
-to look at this earlier.
+...
 
-I've reviewed and replied directly on [PATCH v3 1/2].
+> +#define MICROVOLT_PER_MILLIVOLT	1000UL
+
+I think no UL, as voltage can be negative.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
