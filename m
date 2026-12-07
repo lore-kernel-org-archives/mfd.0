@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662563;
-	b=lMMRBBk3exFcAHbAcLwAVVATEgsVfLEK6dsIf4a6Nw7yDsH27wN9/LQMBY3n5x+14hAQ
-	 4hpoBei9vEGt5q5WUUKtM8vM64nnmsSNqQFpsdbvO0+fpQy7m8+II+5VoqWkyS1pvdON4
-	 WqkNxkj3i3Df4/gb/qOlezEsOf4xzA8mr3yrYCqgZlbDHGT/DP7vRr9uU9HVGAhT9X4aI
-	 TjRWsAxJWaxHPTYFbI+PXQ3oSYPaIEtEaSCEd6ULOS08k9q6brfN13egHCBD1XO72rG2D
-	 MznVZy8k4T8AEakUp0SzDCKKSfwd549Kz5v3Ga1AxYMdaRegsdzyMa78+LL0SCGtWbQ==
+	t=1796662566;
+	b=A63InBTW/dO7p8xDFrZco7U+Hc7L6OlTHyupUn0Ja+E2TGgKgkydsxk2JkP7TDBRLdPu
+	 BnFx8032Hjlv4xJHyu9lW/TlMCrkV56SORX4CwYAtmevSKpXGv8Vc0z+epRcQ2LSjmdf+
+	 jwLjCxMD25suZuEsekfGxNIIJrueyLmw3ZU8k80GGSXi5YwguoyzO/+8A28TBHncBItLU
+	 SJbXn5b6Mc83JqOe4OuFc45FV/mGQNjXEojcy3A7bzjkdzP+nznBrtCriiXlkm3xt8+NB
+	 5nd5isTbJtAEUAsAHDs8qG7c/D64v/gYROafVMx5LkDK/evyWomQu7gZcOqo/jGvy3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662566;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=MImsRmyEL7EMqjBT42wzExy6lsndaLV/k/5U8uyygII=;
-	b=bDKjrRjolBoIKE055z9ZQ9h/73tArZRS6y4r2sqr1udNzLLkLi7FdZRPfUHusazgDHqx
-	 zLrtrewNU9wcwkXo98h3plkETdP/GPQJRnHGdX0pvFfql3LFdPedh9AnN12z2YSbo3Xm0
-	 +EtuLIt++NT1NyC+pYo1Atjre1NLeHZ2cYzU81XnF3/OZrNsIG/7Ij1qQE/6Tj7Yizjro
-	 vuDw8XeIJoi8L2O40qh8tHAgiYjL2fhO82WIfUS5HjInSpbkKe781pQVR+Gle4rnmzMmu
-	 tTM2/JVbBCWjx+QpjLnzo1J2mgIGip2U6CITZUPk3NrUFpgGoYCLjMA3HlBxsUXbc3g==
+	bh=JZJElW6bvH9cCjsyi8m3eCHaB3fYKEyEB3VOmwogQQE=;
+	b=U3/7Oa6ORy1ARkJ978bcB+frWFDZVcQddUAbDqwmJBay9kIJviMRiv2oBeQNG/CiNG67
+	 gNLG8QhuqNXHCIRbQ8emRNhPvkOqERgSoF72s7dWUCJ6K46yv9dfKMFUYr4qk3xffh+xF
+	 5T0csSFJ5AKVDJopyitNxmdeGlRFkeLo199n311pWcwUkbaIOYR6G+1HgTDstbxTUeMXS
+	 /xxtN25Bo+jNY/IlUQkDSVwaVYcJzD6X3+Nn4WI30HoA+FVD0ogjBYmdACFMKz0ce5Krg
+	 0u49TzM+h+swEMhGk1YhaRdxufErwREO9n1bc7olJLxeDpj6E0mLcdvk8jvWrZb9EJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgSyrisV;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VZKkPSk/";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110FC606A324
-	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 16:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110FC606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C249B606A324
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 16:56:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C249B606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wgSyrisV
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dee593f18so3777638f8f.3
-        for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 08:56:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZKkPSk/
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1609888f8f.1
+        for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 08:56:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662560; x=1797267360; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796662564; x=1797267364; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MImsRmyEL7EMqjBT42wzExy6lsndaLV/k/5U8uyygII=;
-        b=wgSyrisVm+H4ys01gRt2ukXiU+gl+hFI/PpOOyFJitLMYN31W/Z1RUJkj1SHnJQWPR
-         EtjxzjTHS72TElxT9nBtS6GtWBoPNEN+gQP7uYfIzkLSpxVFYK7AiJFw3nefYTrGOapa
-         DuGPF//TgveCQLT1RSWJOh8BZOpDXU5t5T/U1RXTfIj5bqQnzDGf0ciU1UEhhNb2aDTk
-         Bun5gH+0OD73+hYwXmpY6f9u2xinzZQfP+8ybe+b6TqrwCFy6AcVXgWWKWm097hmZRj6
-         mwitXFvnBl5wrJ5HlK74FEJLrMtHdx3SJY6kSu5I5DCOuLF8Uw98EiYg3gBpJOuu6Rfx
-         9eLA==
+        bh=JZJElW6bvH9cCjsyi8m3eCHaB3fYKEyEB3VOmwogQQE=;
+        b=VZKkPSk/H9O86QFP4ONuayjJ9Yu6VvACKK+XiPY4PkKqhsMa0l7TyUpk+0YK3xHeJn
+         wXUz6bWfMXcR3iKMO3ASt962pR8n9swM+2vkLLx8qy/H+5NXNutXLso0wB6IPfVy2e8G
+         Hskh4IG4uMmXdwksJjjAL6pvo6Y99BCOwz8RKjdV7ILmlqFxFFjVrzSFnwfiCWjKyyd0
+         2yrGg2zf1eMqwlP4uiI+mFKADfeX3HKdwNmxNkYLu1VxZrcL16zcyiwmU2yuyBFjuOfn
+         rm+xZqeVH3zzQ/zWCk0OjmCGIvfiv7aLPzXE9xqjnEb6HUuggaXj0Z0QHBwdSt5f7wXK
+         NMAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662560; x=1797267360;
+        d=1e100.net; s=20260707; t=1796662564; x=1797267364;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MImsRmyEL7EMqjBT42wzExy6lsndaLV/k/5U8uyygII=;
-        b=GIIT1qIdYolnmxr/MOm4A06XKaujlyRdoeg9QEbUcU2mVtnEn3AhPDV2ZyJYqRqIHx
-         u37ekGXJ95RHCUoE4Awczaachk6LufgBvdbfrTIAoHIXobIwE2zJ8jngew9cKsRpLyEN
-         NJL1WPQ95YJNBz5difcQQGJI3Yg5C/R1t0BzCfTZWc5oqb6Iorcg1rJGFbwA95QFRLmk
-         WK6Z8f1MFUaSnDGD8JGc9zdaEUQbzhmfFsszdiWyss/QLd9JsP752vJxJJmwX8Tut9L1
-         Sa/Bk6L8fJS584mtdmjxemWFi9hx3Yw+uYYIvPVbMJ8elh37F0+DEvPAxmpWha2mH0ws
-         57aQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtCOS9o4hA3e6c1K0L5IWSiA0NiFrpl86CXlQXAlEyiUdte0/QrjHhSrPwWyYTdrJXToc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFDjhTGf3D0mLLQOaO0sH0cZgFV24VpwCeD2O+I4ZCmjaEprKrz
-	SCpRcE/MmV/pxZ2MEocrx8lw8QvTE41Ss+n+oL2OFbQ9g6gtVrR8FcMs
-X-Gm-Gg: AZFdTZe6C8y3t2RLKZEQ/c6yi01Cwo642Z9zQ04PA6NtNMTBv6f7pvKxDTCkPgiTT6Q
-	plzjKjo2JQ0g/oPJD9Em/hQSIf6nRNjgAR3zW9CzMIcGSNSeeu3IEcA6/b816cX/AKUbgwtpSKU
-	cnaL/yNdCD15mV9kaEvy3MbN901nHLTVLWXy6OgAADOqnlm05ryqxsm84kNMfxhOgGgNEXy99lk
-	YoE2fy/WhlxpNC77A7b/07ZjxrmYxvDR2KPa3oFzfXwZfb2LLdcY3D7Ln5cwK3iei+E/17PFKus
-	ng0I3OAKlY/hEANJRya8MF8DBxx/tU8UXHCDlQH/c+U9Qsz27nzhryKIEd38Jmh6aXLIJ02Hy4i
-	3EJ3nYe0zBdPqEpKEDwO7EGvnr+9j4EoFr22928bljHv0qepBEnI15sNqkmAHENXiYp24k+B3y5
-	N4p/bZNaYv2Fw+XsA2vK86AP6oLpopuDL+w4aoFRiXQsqEpq6tF18HPEA3PcLKTV6CNAxGS1P03
-	805fFK/To1WCJ6UhDiPCULSGcviiRb8jsRG2HVGFw3TQL5vjIF1VjtXsvD7gWM5Ip4xINC561v3
-	+hIWZ2Gyq5NewG03Qnfd+fV+XXeyWo602HBMgJq6BNdXmbRAB3ISGfR2qNIIuattUAHJRo3Y
-X-Received: by 2002:a5d:5f51:0:b0:48e:69ff:ba36 with SMTP id ffacd0b85a97d-4d1ea1d4b6emr21175782f8f.28.1796662560382;
-        Mon, 07 Dec 2026 08:56:00 -0800 (PST)
+        bh=JZJElW6bvH9cCjsyi8m3eCHaB3fYKEyEB3VOmwogQQE=;
+        b=NfafkNlVXkI/q/GwIoqDocbb6iI60PYiKcJU0VgTjHWzBcJ6nEXLn7NVyQhNDSGE5L
+         msT8jx0q8peQ4QoAPdpokFQI+JoY2pAUky8r/VZWnOZ8gnoL9kmuzRJ0vqrM2HzMlLD6
+         jrG7jYshzPez8JIWgurOdoYJva0K5ZTiCw8E0cswZ7Gkoe0YcE9ZNtB7FTAyBELZuePL
+         nhWyegcvvpYLqOWU7jxlQqLkxuEA+jpqACfQl1X735obV0oEPANIhEILalb3kcRA+KHB
+         lto3WYPCydjzYj/aQQIUmcUe8hKFfPwJqaPUTwAf6a8PWcs/kYZe39NkWoiXGAeMaQ+p
+         NZXQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfsY6YceMmqmNXSZXIMEaWJIuiLJ6vLWIBy8zwQZk8mURX3ab1NVfgl0mbw831LsHNu9I=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFgL1dVS0bMbNwAff5nnf11cqpaM60FGuCCVH1p4/yll00dtbH/
+	B4puDnXfDAQKKTrxXM+3Dxf+Mq38rLJ5FnPGf4OJaQmOHKnHlG7D/Dxm
+X-Gm-Gg: AZFdTZcAhsab3sgHMKHhzXR+6iK0kO7SduPphUp7/kZQPlY8QSUzReJmFG5HTOZFDwq
+	8V/d3qAwjhmYLBtx8FFHkdvnwHvC23hceUXmLyyzbKr6MrCL3lt58690YwWKuQ4HB0nmj9oTlv3
+	I6OWZGI6WY2ICxfZAZF4vVTlPUWlrC/2WdDIKfDUE8fbkn+uPkK3BAbYAqV8Ri7EVw4A0Vl3JRi
+	eyHYACRPGqB9e5A26+PaW7hdONZW2gHSsirJnZC5666c5sIZ543gELO7qm5NTco7TgfRRklzV1f
+	F1DHkyeouR+t/ZGssIHEgGGe1ftyXpz4YzEeSOiCLXAzWjNbfIjn5iS3eT8FxjwNfepYZjL5Yy7
+	NmbCdVJMLjwmD3rjHLTejwZZR9cuIw0ZYUEEYZHdnFcONiawUGMdwFngg2yo41AjNPMwPfrhbyY
+	zBnkMxR39uNL1NrNAKwqiWGs2GbqCiKkZVub7odHGhVF+8ekBNVpiExD1w12vWY8kY3/vcXijwE
+	WLjBKTKQ3XflFDYzq651ymZufAnDWCY/mDKwm4G7cSgf3tNX0jKVhspMJuLjgjPRL8cK4EtDdeK
+	uxoQoIKGQoKK1MK6MiE/2A2rJG8YbpOC1Q9IXYDYQcnNyKP4ylQTvfrytMkbwTcHmGIZdWFO
+X-Received: by 2002:a05:6000:2997:20b0:49d:1ce3:1849 with SMTP id ffacd0b85a97d-4d1e974e4c6mr16105017f8f.21.1796662564199;
+        Mon, 07 Dec 2026 08:56:04 -0800 (PST)
 Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.55.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:56:00 -0800 (PST)
+        Mon, 07 Dec 2026 08:56:03 -0800 (PST)
 From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Mon, 07 Dec 2026 19:55:49 +0300
-Subject: [PATCH 01/19] clk: mediatek: pll: Add ops for PLLs voted through
- HWV
+Date: Mon, 07 Dec 2026 19:55:50 +0300
+Subject: [PATCH 02/19] clk: mediatek: clk-mux: Add ops for HWV muxes
+ without FENC
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-clk-mt6895-v1-1-50b3bea13c96@gmail.com>
+Message-Id: <20261207-clk-mt6895-v1-2-50b3bea13c96@gmail.com>
 References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -108,299 +108,157 @@ Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
  mfd@lists.linux.dev, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-On MT6895 some PLLs are shared with other masters in the SoC and are
-switched by the hardware voter (HWV): each master sets or clears its
-own bit in the voting registers and the HWV keeps the PLL running as
-long as any vote is set. Writing CON0 directly would stop the PLL under
-the other users.
+The MT6895 topckgen has muxes whose gate is voted through the hardware
+voter, like on MT8196, but no FENC status to tell when the clock is
+actually running.
 
-Add mtk_pll_hwv_ops for such PLLs. The HWV regmap is taken from the
-"mediatek,hardware-voter" property, as for the MT8196 HWV muxes.
+Add mtk_mux_gate_hwv_clr_set_upd_ops for them. Enabling waits for DONE
+and then for the pdn bit in the mux register to clear, which is the
+real state of the gate, like the CON0 enable bit for the HWV PLLs; on
+MT6895 it clears within 0.5 us of the write, and DONE is back after
+about 2 us. Disabling is the same as for the FENC muxes.
 
-The HWV has to finish the previous transaction before it takes a new
-vote: a CLR written while a SET is still running sometimes left SET_STA
-stuck, so wait for DONE first.
+Unlike the HWV PLL ops, enable does not poll the SET readback first:
+the pdn bit is the real state and is checked last anyway. If another
+master already keeps the mux running, pdn is already clear and enable
+returns once DONE is set, before this vote may have been processed; no
+register tells when it has been, and the vendor driver, which does poll
+the readback, returns at the same point.
 
-After the write, poll the SET register, which reads back the current
-votes, until it shows the new vote, as the vendor driver does. This
-also makes sure that the write has reached the HWV before DONE is
-checked. DONE drops and SET_STA or CLR_STA rise at the write, even when
-the request is queued behind another PLL's transaction, and stay so
-until the request is complete. Unlike the vendor driver, which waits
-100 us before checking that a CLR is complete, the ops therefore need
-no delay: in 60 prepare/unprepare pairs issued back to back on MT6895,
-with up to two other PLL transactions queued in front, nothing changed
-after the ack.
+Unlike for the HWV PLLs, enable does not wait for the previous
+transaction: on MT6895 a second vote written about 1 us into a running
+one, for the same bit, another mux in the same register or another
+register, always ended up in the requested state.
 
-Enabling also waits for the CON0 enable bit; disabling does not, since
-another master may keep the PLL on.
-
-A SET takes about 33 us and a CLR about 10-13 us on MT6895, and a
-request queued behind others waits for them as well (up to about 60 us
-seen), so the ops sleep while polling, in prepare/unprepare, rather than
-spinning in enable/disable like the HWV muxes.
-
-There is no set_rate: the other masters running from the PLL would not
-know about the change.
+The new macro does not set CLK_SET_RATE_PARENT by default, like the
+FENC variant: these muxes are fed from dividers of PLLs shared with the
+rest of the SoC.
 
 Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
- drivers/clk/mediatek/clk-pll.c   | 101 ++++++++++++++++++++++++++++++++++++++-
- drivers/clk/mediatek/clk-pll.h   |  26 +++++++++-
- drivers/clk/mediatek/clk-pllfh.c |   2 +-
- 3 files changed, 125 insertions(+), 4 deletions(-)
+ drivers/clk/mediatek/clk-mux.c | 35 +++++++++++++++++++++++++++++++++++
+ drivers/clk/mediatek/clk-mux.h | 34 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 69 insertions(+)
 
-diff --git a/drivers/clk/mediatek/clk-pll.c b/drivers/clk/mediatek/clk-pll.c
-index f32b9145f256..2319da08498a 100644
---- a/drivers/clk/mediatek/clk-pll.c
-+++ b/drivers/clk/mediatek/clk-pll.c
-@@ -13,12 +13,17 @@
- #include <linux/module.h>
- #include <linux/of_address.h>
- #include <linux/platform_device.h>
-+#include <linux/regmap.h>
- #include <linux/slab.h>
+diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mux.c
+index 5f4b07e7c757..5e322af4c000 100644
+--- a/drivers/clk/mediatek/clk-mux.c
++++ b/drivers/clk/mediatek/clk-mux.c
+@@ -20,6 +20,7 @@
+ #include "clk-mux.h"
  
-+#include "clk-mtk.h"
- #include "clk-pll.h"
+ #define MTK_WAIT_FENC_DONE_US	30
++#define MTK_WAIT_PDN_DONE_US	30
  
- #define MHZ			(1000 * 1000)
- 
-+#define MTK_WAIT_HWV_PLL_DONE_US	1000
-+#define MTK_WAIT_HWV_PLL_SLEEP_US	10
-+
- #define REG_CON0		0
- #define REG_CON1		4
- 
-@@ -377,6 +382,77 @@ static void mtk_pll_unprepare_fenc_setclr(struct clk_hw *hw)
- 	writel(BIT(pll->data->pll_en_bit), pll->en_clr_addr);
+ struct mtk_clk_mux {
+ 	struct clk_hw hw;
+@@ -144,6 +145,28 @@ static int mtk_clk_mux_hwv_fenc_enable(struct clk_hw *hw)
+ 	return ret;
  }
  
-+static bool mtk_pll_hwv_done(struct clk_hw *hw, bool enable)
++static int mtk_clk_mux_hwv_enable(struct clk_hw *hw)
 +{
-+	struct mtk_clk_pll *pll = to_mtk_clk_pll(hw);
-+	u32 mask = BIT(pll->data->hwv_bit);
-+
-+	if (regmap_test_bits(pll->regmap_hwv, pll->data->hwv_regs->done_ofs,
-+			     mask) <= 0)
-+		return false;
-+
-+	if (regmap_test_bits(pll->regmap_hwv,
-+			     enable ? pll->data->hwv_regs->set_sta_ofs :
-+				      pll->data->hwv_regs->clr_sta_ofs,
-+			     mask) != 0)
-+		return false;
-+
-+	return !enable || (readl(pll->en_addr) & BIT(pll->data->pll_en_bit));
-+}
-+
-+static int mtk_pll_hwv_set_en(struct clk_hw *hw, bool enable)
-+{
-+	struct mtk_clk_pll *pll = to_mtk_clk_pll(hw);
-+	u32 mask = BIT(pll->data->hwv_bit);
-+	bool done;
++	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
 +	u32 val;
 +	int ret;
 +
-+	/* A request issued while one is still running may hang the HWV. */
-+	ret = regmap_read_poll_timeout(pll->regmap_hwv,
-+				       pll->data->hwv_regs->done_ofs, val,
-+				       val & mask, MTK_WAIT_HWV_PLL_SLEEP_US,
-+				       MTK_WAIT_HWV_PLL_DONE_US);
++	regmap_write(mux->regmap_hwv, mux->data->hwv_set_ofs,
++		     BIT(mux->data->gate_shift));
++
++	ret = regmap_read_poll_timeout_atomic(mux->regmap_hwv,
++					      mux->data->hwv_sta_ofs, val,
++					      val & BIT(mux->data->gate_shift),
++					      0, MTK_WAIT_HWV_DONE_US);
 +	if (ret)
 +		return ret;
 +
-+	regmap_write(pll->regmap_hwv,
-+		     enable ? pll->data->hwv_regs->set_ofs :
-+			      pll->data->hwv_regs->clr_ofs,
-+		     mask);
-+
-+	/*
-+	 * Both SET and CLR read back the current vote mask, so poll SET for
-+	 * the vote to be taken (or dropped) before trusting DONE.
-+	 */
-+	ret = regmap_read_poll_timeout(pll->regmap_hwv,
-+				       pll->data->hwv_regs->set_ofs, val,
-+				       !!(val & mask) == enable,
-+				       MTK_WAIT_HWV_PLL_SLEEP_US,
-+				       MTK_WAIT_HWV_PLL_DONE_US);
-+	if (ret)
-+		return ret;
-+
-+	return read_poll_timeout(mtk_pll_hwv_done, done, done,
-+				 MTK_WAIT_HWV_PLL_SLEEP_US,
-+				 MTK_WAIT_HWV_PLL_DONE_US, false, hw, enable);
++	return regmap_read_poll_timeout_atomic(mux->regmap,
++					       mux->data->mux_ofs, val,
++					       !(val & BIT(mux->data->gate_shift)),
++					       1, MTK_WAIT_PDN_DONE_US);
 +}
 +
-+static int mtk_pll_hwv_prepare(struct clk_hw *hw)
-+{
-+	return mtk_pll_hwv_set_en(hw, true);
-+}
-+
-+static void mtk_pll_hwv_unprepare(struct clk_hw *hw)
-+{
-+	mtk_pll_hwv_set_en(hw, false);
-+}
-+
-+static bool mtk_pll_uses_hwv(const struct clk_ops *ops)
-+{
-+	return ops == &mtk_pll_hwv_ops;
-+}
-+
- const struct clk_ops mtk_pll_ops = {
- 	.is_prepared	= mtk_pll_is_prepared,
- 	.prepare	= mtk_pll_prepare,
-@@ -406,6 +482,14 @@ const struct clk_ops mtk_pll_fenc_setclr_ops = {
- };
- EXPORT_SYMBOL_GPL(mtk_pll_fenc_setclr_ops);
- 
-+const struct clk_ops mtk_pll_hwv_ops = {
-+	.is_prepared	= mtk_pll_is_prepared,
-+	.prepare	= mtk_pll_hwv_prepare,
-+	.unprepare	= mtk_pll_hwv_unprepare,
-+	.recalc_rate	= mtk_pll_recalc_rate,
-+};
-+EXPORT_SYMBOL_GPL(mtk_pll_hwv_ops);
-+
- struct clk_hw *mtk_clk_register_pll_ops(struct mtk_clk_pll *pll,
- 					const struct mtk_pll_data *data,
- 					void __iomem *base,
-@@ -462,6 +546,11 @@ struct clk_hw *mtk_clk_register_pll_ops(struct mtk_clk_pll *pll,
- 		init.parent_names = &parent_name;
- 	init.num_parents = 1;
- 
-+	if (mtk_pll_uses_hwv(init.ops) && !pll->regmap_hwv)
-+		return dev_err_ptr_probe(
-+			pll->dev, -ENXIO,
-+			"regmap not found for hardware voter clocks\n");
-+
- 	ret = clk_hw_register(pll->dev, &pll->hw);
- 
- 	if (ret)
-@@ -472,7 +561,8 @@ struct clk_hw *mtk_clk_register_pll_ops(struct mtk_clk_pll *pll,
- 
- struct clk_hw *mtk_clk_register_pll(struct device *dev,
- 				    const struct mtk_pll_data *data,
--				    void __iomem *base)
-+				    void __iomem *base,
-+				    struct regmap *regmap_hwv)
+ static void mtk_clk_mux_hwv_disable(struct clk_hw *hw)
  {
- 	struct mtk_clk_pll *pll;
- 	struct clk_hw *hw;
-@@ -483,6 +573,7 @@ struct clk_hw *mtk_clk_register_pll(struct device *dev,
- 		return ERR_PTR(-ENOMEM);
- 
- 	pll->dev = dev;
-+	pll->regmap_hwv = regmap_hwv;
- 
- 	hw = mtk_clk_register_pll_ops(pll, data, base, pll_ops);
- 	if (IS_ERR(hw))
-@@ -511,6 +602,12 @@ int mtk_clk_register_plls(struct device *dev,
- 	void __iomem *base;
- 	int i;
- 	struct clk_hw *hw;
-+	struct regmap *regmap_hwv;
-+
-+	regmap_hwv = mtk_clk_get_hwv_regmap(dev->of_node);
-+	if (IS_ERR(regmap_hwv))
-+		return dev_err_probe(dev, PTR_ERR(regmap_hwv),
-+				     "Cannot find hardware voter regmap\n");
- 
- 	base = of_iomap(dev->of_node, 0);
- 	if (!base) {
-@@ -527,7 +624,7 @@ int mtk_clk_register_plls(struct device *dev,
- 			continue;
- 		}
- 
--		hw = mtk_clk_register_pll(dev, pll, base);
-+		hw = mtk_clk_register_pll(dev, pll, base, regmap_hwv);
- 
- 		if (IS_ERR(hw)) {
- 			pr_err("Failed to register clk %s: %pe\n", pll->name,
-diff --git a/drivers/clk/mediatek/clk-pll.h b/drivers/clk/mediatek/clk-pll.h
-index 296bed073290..19f015264fbc 100644
---- a/drivers/clk/mediatek/clk-pll.h
-+++ b/drivers/clk/mediatek/clk-pll.h
-@@ -11,12 +11,31 @@
- #include <linux/types.h>
- 
- struct device;
-+struct regmap;
- 
- struct mtk_pll_div_table {
- 	u32 div;
- 	unsigned long freq;
- };
- 
-+/**
-+ * struct mtk_pll_hwv_regs - hardware voter (HWV) registers of a PLL
-+ * @set_ofs:     write to vote for the PLL; reads back the current votes
-+ * @clr_ofs:     write to drop the vote; reads back the current votes
-+ * @done_ofs:    set when the voter has no transaction running for the PLL
-+ * @set_sta_ofs: set while a vote is still being applied
-+ * @clr_sta_ofs: set while a dropped vote is still being applied
-+ *
-+ * Each register has one bit per PLL voted through it.
-+ */
-+struct mtk_pll_hwv_regs {
-+	u32 set_ofs;
-+	u32 clr_ofs;
-+	u32 done_ofs;
-+	u32 set_sta_ofs;
-+	u32 clr_sta_ofs;
-+};
-+
- #define HAVE_RST_BAR	BIT(0)
- #define PLL_AO		BIT(1)
- #define PLL_PARENT_EN	BIT(2)
-@@ -55,6 +74,8 @@ struct mtk_pll_data {
- 	u8 pll_en_bit; /* Assume 0, indicates BIT(0) by default */
- 	u8 pcw_chg_bit;
- 	u8 fenc_sta_bit;
-+	const struct mtk_pll_hwv_regs *hwv_regs; /* NULL without HWV */
-+	u8 hwv_bit;
- };
- 
- /*
-@@ -82,6 +103,7 @@ struct mtk_clk_pll {
- 	void __iomem	*rst_bar_set_addr;
- 	void __iomem	*rst_bar_clr_addr;
- 	const struct mtk_pll_data *data;
-+	struct regmap *regmap_hwv;
- };
- 
- int mtk_clk_register_plls(struct device *dev, const struct mtk_pll_data *plls,
-@@ -93,6 +115,7 @@ void mtk_clk_unregister_plls(const struct mtk_pll_data *plls, int num_plls,
- extern const struct clk_ops mtk_pll_ops;
- extern const struct clk_ops mtk_pll_fenc_setclr_ops;
- extern const struct clk_ops mtk_pll_setclr_ops;
-+extern const struct clk_ops mtk_pll_hwv_ops;
- 
- static inline struct mtk_clk_pll *to_mtk_clk_pll(struct clk_hw *hw)
+ 	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
+@@ -230,6 +253,8 @@ static bool mtk_clk_mux_uses_hwv(const struct clk_ops *ops)
  {
-@@ -123,7 +146,8 @@ struct clk_hw *mtk_clk_register_pll_ops(struct mtk_clk_pll *pll,
- 					const struct clk_ops *pll_ops);
- struct clk_hw *mtk_clk_register_pll(struct device *dev,
- 				    const struct mtk_pll_data *data,
--				    void __iomem *base);
-+				    void __iomem *base,
-+				    struct regmap *regmap_hwv);
- void mtk_clk_unregister_pll(struct clk_hw *hw);
+ 	if (ops == &mtk_mux_gate_hwv_fenc_clr_set_upd_ops)
+ 		return true;
++	if (ops == &mtk_mux_gate_hwv_clr_set_upd_ops)
++		return true;
  
- __iomem void *mtk_clk_pll_get_base(struct clk_hw *hw,
-diff --git a/drivers/clk/mediatek/clk-pllfh.c b/drivers/clk/mediatek/clk-pllfh.c
-index ae56d4ad66dc..0d27515936c7 100644
---- a/drivers/clk/mediatek/clk-pllfh.c
-+++ b/drivers/clk/mediatek/clk-pllfh.c
-@@ -288,7 +288,7 @@ int mtk_clk_register_pllfhs(struct device *dev, const u8 *fhctl_node,
- 		if (use_fhctl)
- 			hw = mtk_clk_register_pllfh(dev, pll, pllfh, base);
- 		else
--			hw = mtk_clk_register_pll(dev, pll, base);
-+			hw = mtk_clk_register_pll(dev, pll, base, NULL);
+ 	return false;
+ }
+@@ -271,6 +296,16 @@ const struct clk_ops mtk_mux_gate_hwv_fenc_clr_set_upd_ops = {
+ };
+ EXPORT_SYMBOL_GPL(mtk_mux_gate_hwv_fenc_clr_set_upd_ops);
  
- 		if (IS_ERR(hw)) {
- 			pr_err("Failed to register %s clk %s: %ld\n",
++const struct clk_ops mtk_mux_gate_hwv_clr_set_upd_ops = {
++	.enable = mtk_clk_mux_hwv_enable,
++	.disable = mtk_clk_mux_hwv_disable,
++	.is_enabled = mtk_clk_mux_is_enabled,
++	.get_parent = mtk_clk_mux_get_parent,
++	.set_parent = mtk_clk_mux_set_parent_setclr_lock,
++	.determine_rate = mtk_clk_mux_determine_rate,
++};
++EXPORT_SYMBOL_GPL(mtk_mux_gate_hwv_clr_set_upd_ops);
++
+ static struct clk_hw *mtk_clk_register_mux(struct device *dev,
+ 					   const struct mtk_mux *mux,
+ 					   struct regmap *regmap,
+diff --git a/drivers/clk/mediatek/clk-mux.h b/drivers/clk/mediatek/clk-mux.h
+index 1a9baf306b4a..53f5fdb2ae47 100644
+--- a/drivers/clk/mediatek/clk-mux.h
++++ b/drivers/clk/mediatek/clk-mux.h
+@@ -85,6 +85,7 @@ extern const struct clk_ops mtk_mux_clr_set_upd_ops;
+ extern const struct clk_ops mtk_mux_gate_clr_set_upd_ops;
+ extern const struct clk_ops mtk_mux_gate_fenc_clr_set_upd_ops;
+ extern const struct clk_ops mtk_mux_gate_hwv_fenc_clr_set_upd_ops;
++extern const struct clk_ops mtk_mux_gate_hwv_clr_set_upd_ops;
+ 
+ #define MUX_GATE_CLR_SET_UPD_FLAGS(_id, _name, _parents, _mux_ofs,	\
+ 			_mux_set_ofs, _mux_clr_ofs, _shift, _width,	\
+@@ -168,6 +169,39 @@ extern const struct clk_ops mtk_mux_gate_hwv_fenc_clr_set_upd_ops;
+ 				_shift, _width, _gate, _upd_ofs, _upd,			\
+ 				_fenc_sta_mon_ofs, _fenc, 0)
+ 
++#define MUX_GATE_HWV_CLR_SET_UPD_FLAGS(_id, _name, _parents,				\
++				_mux_ofs, _mux_set_ofs, _mux_clr_ofs,			\
++				_hwv_sta_ofs, _hwv_set_ofs, _hwv_clr_ofs,		\
++				_shift, _width, _gate, _upd_ofs, _upd,			\
++				_flags) {						\
++			.id = _id,							\
++			.name = _name,							\
++			.mux_ofs = _mux_ofs,						\
++			.set_ofs = _mux_set_ofs,					\
++			.clr_ofs = _mux_clr_ofs,					\
++			.hwv_sta_ofs = _hwv_sta_ofs,					\
++			.hwv_set_ofs = _hwv_set_ofs,					\
++			.hwv_clr_ofs = _hwv_clr_ofs,					\
++			.upd_ofs = _upd_ofs,						\
++			.mux_shift = _shift,						\
++			.mux_width = _width,						\
++			.gate_shift = _gate,						\
++			.upd_shift = _upd,						\
++			.parent_names = _parents,					\
++			.num_parents = ARRAY_SIZE(_parents),				\
++			.flags =  _flags,						\
++			.ops = &mtk_mux_gate_hwv_clr_set_upd_ops,			\
++		}
++
++#define MUX_GATE_HWV_CLR_SET_UPD(_id, _name, _parents,					\
++				_mux_ofs, _mux_set_ofs, _mux_clr_ofs,			\
++				_hwv_sta_ofs, _hwv_set_ofs, _hwv_clr_ofs,		\
++				_shift, _width, _gate, _upd_ofs, _upd)			\
++			MUX_GATE_HWV_CLR_SET_UPD_FLAGS(_id, _name, _parents,		\
++				_mux_ofs, _mux_set_ofs, _mux_clr_ofs,			\
++				_hwv_sta_ofs, _hwv_set_ofs, _hwv_clr_ofs,		\
++				_shift, _width, _gate, _upd_ofs, _upd, 0)
++
+ #define MUX_GATE_FENC_CLR_SET_UPD_FLAGS(_id, _name, _parents, _paridx,		\
+ 			_num_parents, _mux_ofs, _mux_set_ofs, _mux_clr_ofs,	\
+ 			_shift, _width, _gate, _upd_ofs, _upd,			\
 
 -- 
 2.56.1
