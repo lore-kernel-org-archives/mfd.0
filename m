@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662598;
-	b=ZTiwwGyCJvofNJFz+H2AISfWMfP5qCLqSoy+CxQJw8Tab9UHz45xuRDnzOWa9gNAaY6c
-	 g27tGBJqykTvJvxDejPxbqtj527jS9o8dYpC+6Z69Hdau9GrTvDoDx5AuA/QRkxwDk4Ax
-	 aweUE7tboKvUnmC7wD3rxy8IEXr4V42PFoCrfawX8NDNq4EyVVKPZbWRS+qNscZg+a+x2
-	 YqO5e4k3T1Thz6sO8hNehy1nmjONVhvcVas3f9PKWzXu/0NwocDAGU8XWg52NiFW90tvf
-	 lm0/YlXRvlVi1fmrL4WIF0ouytPAzJGZPsbSyl5jEBaDZjPaUBHhUfG9qts49yeRb9g==
+	t=1796662602;
+	b=Pmd4lZbsffAMDbIYdHnr/h6rr2oSwm22yW/3Iqa0x27gl+Ku5Sh10O9YYp8NzboX8wcU
+	 zj+4xIKAhgaKtpktRyLux60EkWuFSYETRw5LCTMoSwvO1nhNPTsjM4Hi4rlywn9UENylN
+	 lALxfAsUQJtpJIDmdIKB3FaumEcydokta7mkgbTIYpH+XPh9KDjRftWCiuqma2aB+ffqa
+	 kqqCjIxLozzOEyFzxBziUy0yuMb2QxtXMqJ6YQlR7oZs4qqunV8InNr2Brk6Cs4iHT5VR
+	 YepwWflzUtXaysaeDqoZSMvEnqXkrhZzxbAUuo6vOkr/rzhD74LRxcpL34iuePG2CBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662602;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=DAohlkEfAqnjXVK5BMnvp3dwXgVEMDztLTub3/m1+p4=;
-	b=LZbTh8lmTPpz3rZvD4C/jEDaqsfJ7eLa3GMwaslPi8z2G/c2lLHnKXn4FTCjfXJNHVvW
-	 cdCIstc06QmygynYe2NciGTTr3yOoql4x2HOMDbsP0+4MySGk0AiY9Hc8b5l/Wq6k+T40
-	 bvpmX4ppCY1ptbiVdFC+tB2sfz58StI0xRb2G2jxR7FEVpPwrIPl2O/12rH4s13D/5qn4
-	 QCV4Lg09M6AvScAO/1sQ8GxnIJ9Zl3NXbdq23ZkX7CpGe0iu347YS4drUnk2mVyHo4hqn
-	 WTjxUXnzM9Pyu+YsyJ1KeZJCRlkT0CZI+udAnM9PKZFtUetBcpAZlAHa0r054DBoDsw==
+	bh=AjO8PVz2uOu6Vx5rbp/y5QTT179F+ugIpQwdN+rMQGM=;
+	b=xCiayrfKv34rly9MPqsV0SFZ2F/uiE5PlcA9D7PsVc0rrBTxFqZwbNLlpVePf5uBZlR2
+	 D31FhFo/sMBMx1zVo1M1gd+rmrNubLOuUe/2PWOKkp8h58VTHe8wcF7EgTRDjE7gDcnoU
+	 evkFK8ACbUxGHu2FJagSFyeR1QXLbGW1FF2gLLHeXVecal2ntOtR9l85hjaOTKfbldCRr
+	 /k09dpt4RaHtjEkaouVahBpwyk7HcLWaSEK6nsPRw0gqLt4oknYe62o6bzbwmmr8N9Wwg
+	 J9jJ1Njgjss+YYDhJ8eWcrQmLGOSUIDqdF2qHYdKC04bwCXnUjxnTvRSx3Zghpf7FPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UI5q+56M;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0QG2ueC;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FA2606A330
-	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 16:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3FA2606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14464606A684
+	for <mfd@lists.linux.dev>; Mon,  7 Dec 2026 16:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14464606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UI5q+56M
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492690dd5daso2611021f8f.1
-        for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 08:56:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0QG2ueC
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so28216f8f.0
+        for <mfd@lists.linux.dev>; Mon, 07 Dec 2026 08:56:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662596; x=1797267396; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796662600; x=1797267400; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DAohlkEfAqnjXVK5BMnvp3dwXgVEMDztLTub3/m1+p4=;
-        b=UI5q+56MN6iF/NmUQ1yVoCp/tcCC2MAsCffn8u74FoWNMm/SiUBJRrg2u3mmJDQBOb
-         XZlMuSeiclCEJDhs3OC8C1ONkcH2ZzR4Jp7P7R94xpw1pbByKC2OUKH9pIZJ/i3aiOrw
-         SQ7U7+Xyd0hZsN+yAnFTBEQ0PYsqYOwRVX/j03Z9Odt1oGj3AYkwMmLHHAYV1IxRzu12
-         HiAD2ZgdTS+E+yBbr8NLMltaYSqjPaoFKguhE8Bwuw9tHBdIPEI40VaIIYQl9e/b7Vzl
-         zYBeONj1QY3jCw5NU7qkS24lWmU2603tnUwLExETAlh/e5o4OyEzMKoPFbsgfvmYxL4e
-         g5Ag==
+        bh=AjO8PVz2uOu6Vx5rbp/y5QTT179F+ugIpQwdN+rMQGM=;
+        b=y0QG2ueC6td9EqAUELZOVGv1BKcAbuLRFhM0wM9vQSV6OtrCA4+cGETEej8xn6lbEx
+         S0qicKtSrAcb/0cIKcV87ePKIEMccH1ov8S4owD4yH6FNiCy009KGpiGwFKUQ/x4vkz/
+         h+SXmKuaA08EKUzuTjANfNmD5A4RWVFBSa26fBw+n493sS/OzRAVQBxwprpjWjhGTm7K
+         pYvelMd7ck5Zo+zQfLnYy1Vj1ys2oLAo1ZRdwhlsbgLuY4wpskQ2ZUgQ4C9LKPR7NWRT
+         o/hOxrS6+ibUegQKuZtcfSLe9mH8yBkUEynJR7kbipUrdZdPnJjH5ARXR9WWueLfz4bm
+         AkJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662596; x=1797267396;
+        d=1e100.net; s=20260707; t=1796662600; x=1797267400;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DAohlkEfAqnjXVK5BMnvp3dwXgVEMDztLTub3/m1+p4=;
-        b=vt68qsCvCSa6wwNYS43fq2UbSFc8ovUGRzyi2yvMcaM/q0l0Z/Yfwkv9yJKfj37xVC
-         VbXqh2xTqGEHeEF+w3ky2eIRS6wHwYDT5bG7Hy/8GpsTfgZZjc2en4LhwS8YJVJ1P+4S
-         BZ6I9G0TWD/5gKRWObvRamG8/47JYT26daJTsiMNkFBq8981Dqyq5iaukqaq1qfP35YS
-         GJQwcF/wdR6bObt7hoWdQ+7LUOAFmlYmGJlf+LqR7wPNCDLwFgWzQ/GAlkA5frx3uBtJ
-         z2/iXfyUfNYvAHC7Eiloe7MS1lJPu3GGBczAKKj6UK6D74mldrXBuiD6QnTWeUZ/ofQL
-         bOZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGFjK9GoetIuuCC92/++spofSQECloVfLhr62/DPWeUEcTJXfa/FQ780AVYzfrPuCMC3JY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH4S2zbMgE5nMf4XYgF1z31p2ob+YoeLJWkXF9N8A4Alz47TovT
-	UMxwo+K2r2zxTjzrpDs8W6uW1K9/88tcSFM2kQ+2HMk/uqQSMeAkbJ0Z
-X-Gm-Gg: AZFdTZdbIdre0hNlSFAQ1yVXJSEC3IKAWfbKdHmBBP7hG8AVmd7+ysZE4rjsJFVlZaQ
-	ZaPeymY/yX02mtm2YBWVDNZQvvLGGuCUXQwPB6P77jaysRuX+avwMlJgzFpJ585VtDhnJw25t7C
-	z/ORLtYBY30KwclClqquOePUDtlwOr0UCpBwHRhZMUA+bV4KgTUu7h3vPQLGmjBmXQyg14kFCCz
-	U8Lt0Ndkz77p0o9GURRngh1W4cRsmnHJCVZ4KvcLpa1bzvoBAm6n33iWJG7xaoMWlXcM4DQqd9k
-	xctAj3PYnLcxCSYv/Mi2qktH6n8QWeH7EH46WmjtLad5bAoCEyYWtUU3sTf5TazkbR2S2Fucb43
-	0fJp0lS03D5uJ6gftxHOB4FVjH0eWbKJNy5kYNL2UWKyEMqtbKVI4ucRS32MnxbqJm3nk0D0OX5
-	4DBbuHfeVA9Bpg4ZKG3NrXQTiNG8MBx5LzlbJ9VfOQw9dDOakkXNUfjSsroGzxb444zT9hVFslx
-	gggkGA4XW0XVNHCNt/ZMAcs/AxDmUOQKj18rsE1FEW2x+9nY+OKic0C/YaSoSCKTIRc0eD/PRMb
-	yNliCAQ0Qf0NEv36QbAU12qD9HEUgSaIEGrr5njrKyQm8GV7NUDCgzDC0QzXX+uGFDOQ2ve5Yei
-	Qv8R9CFdi4id1MUfhnA==
-X-Received: by 2002:adf:e008:0:20b0:48d:ee35:b3fe with SMTP id ffacd0b85a97d-4d1e291e0e9mr16270731f8f.8.1796662596330;
-        Mon, 07 Dec 2026 08:56:36 -0800 (PST)
+        bh=AjO8PVz2uOu6Vx5rbp/y5QTT179F+ugIpQwdN+rMQGM=;
+        b=T4C4TEeyuovE7n77UOSG2w/wanHQDZ54LiyZ8ukTlhY9TTlVBkr0PHuue2IxXLdb81
+         3RwLfxAOd5+pHm0FqrWglJdtEpWLPdAE9I/OZxrT6NQrKrl2RaWZvi8PP3cTuOLRFh5f
+         Dk+SKt5TgdaQRtGHc0rXp99tLcNmyLZlqucyEJTPAADnvSGoj62ZOz8VusiF2sLJuBvy
+         OsleP/4egk2DLRjuBf/JYAm3Z+bbJfvmP60u7bAsWDfewwb9XCQeo2MT/9CyRXq89Ou1
+         A9IxnydEKbaQD/bUHYt+4OK2DIJcE7HDUasDS4EJjrnjxUfIAjhcEPMJ+evv5B1p8SoG
+         yZyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYk5hYZjiOo74q2anfo6zHA5ybZPlUZurOGQH+HvEXy9sUcOrLG6gtjOZRwco4gHhMdUA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF8VHs+yB7xBHdxJ2WffotEnmV3MsFM2iibGM8Qrv+vKDc6iIz3
+	UBXyMlaSMvTTMmMvvRn48tGJxys8THAHnYgnlNoWWlxIZA5pfe1B59Fq
+X-Gm-Gg: AZFdTZdJjIVf7dm+Lw0De5/L0a+r+ObooNG2pDVqsNQWG2f8KQ1Jz9RLCDsgEkNi7Si
+	AXGp57JXr5dMKKjrI8xe6FK6LG8N7ZxNL4dVDF9VJ1YKSvvYq0N2mNv1TVfROqjKYEvPVGrON08
+	pEO53guYOqYx40tWM55QjkX83iadIYuma9CbDSlAuF+3V9gHB3v/lPbCCHXd9eO4dkam8Z6etfM
+	RCls4JsZ9D1Q/FgSV47sOvYFf3O9ytGSCX5gaOdDRDWK5SoX3v8qv/2ZH8imVhZ1DxxN/klnRbV
+	P/oeAWpLW7yMmdPbXphQx5+gS3iX9HIx1/fKhKsgiJ8AtVAFDJy0PbTy2ALM0x9BhYw6aFYbuJL
+	Gat2QEs+UuxZ75SmJrQsLo5IWTpnorIYKcHhP7bHA4xm4NOTmp7w4+qiyTifbdBj3+BlW76JGMf
+	59ibEdJjVBVLdM+WLiOruHDd0GYYnsbtGFreNH9PKL0XNlwMQFFZ4b10dinNc/jhu7A7M5GiAfg
+	8M33iwzaPl1SewhpkGNHsmJkNPaNpMvUaXZKSczyZABGmY5sMzNpcttm7/z+Ej1WFn//41Kk5t3
+	hkmu43XOFtqhH8bYEbzvymsOfwYNm/7MrGjlHm3BDQ2PrknyiaMKGXEX7Boo4dQfOD8SANcOSee
+	9Wh1g2Rgay1DixG2JRw==
+X-Received: by 2002:a05:6000:5c6:b0:4c8:135e:b43c with SMTP id ffacd0b85a97d-4dd80ec148amr85075f8f.6.1796662600310;
+        Mon, 07 Dec 2026 08:56:40 -0800 (PST)
 Received: from [192.168.1.100] ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm31884996f8f.9.2026.12.07.08.56.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:56:35 -0800 (PST)
+        Mon, 07 Dec 2026 08:56:39 -0800 (PST)
 From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Mon, 07 Dec 2026 19:55:58 +0300
-Subject: [PATCH 10/19] clk: mediatek: Add MT6895 vlpckgen clock support
+Date: Mon, 07 Dec 2026 19:55:59 +0300
+Subject: [PATCH 11/19] clk: mediatek: Add MT6895 GPU PLL clock support
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-clk-mt6895-v1-10-50b3bea13c96@gmail.com>
+Message-Id: <20261207-clk-mt6895-v1-11-50b3bea13c96@gmail.com>
 References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 In-Reply-To: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -108,235 +108,133 @@ Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
  mfd@lists.linux.dev, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add the driver for the muxes of the MT6895 VLP clock generator, which
-feed the SCP, SSPM, SPMI and PMIC wrapper blocks among others.
+Add the driver for the two MT6895 GPU PLLs, mfgpll and mfgscpll. Each
+is in a small controller of its own outside of apmixedsys. They are
+the second parents of the GPU muxes mfg_sel_0_sel and mfg_sel_1_sel in
+topckgen.
 
-The vendor kernel for MT6895 references the GPT bus clock mux in
-VLP_CLK_CFG_0 and the APEINT 66M mux in VLP_CLK_CFG_3, but does not
-describe them. Take their layout and parents from the vendor driver
-for MT6983, whose other VLP muxes mostly match those of MT6895. On the
-stock firmware the frequency meter agrees with the selected inputs:
-26 MHz for the GPT bus clock on input 0, and 65.2 MHz for APEINT 66M
-on input 2, osc_d4 of the 260 MHz ULPOSC.
-
-vlp_scp_spi_sel is described with a 2-bit field like vlp_scp_iic_sel:
-both have the same four parents, which the 1-bit field in the vendor
-driver could not select.
+On MT8196 the GPU PLLs can only be accessed with the mfg_eb clock on,
+so it is their parent since commit 19024c9980c3 ("clk: mediatek: Add
+mfg_eb as parent to mt8196 mfgpll clocks"). MT6895 has no such clock:
+the vendor kernel accesses these PLLs without enabling any other clock
+first, and their registers read fine with no other clock enabled on
+xaga, so they keep the default clk26m parent.
 
 Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
 ---
- drivers/clk/mediatek/Makefile              |   3 +-
- drivers/clk/mediatek/clk-mt6895-vlpckgen.c | 189 +++++++++++++++++++++++++++++
- 2 files changed, 191 insertions(+), 1 deletion(-)
+ drivers/clk/mediatek/Kconfig          |  7 ++++
+ drivers/clk/mediatek/Makefile         |  1 +
+ drivers/clk/mediatek/clk-mt6895-mfg.c | 73 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 81 insertions(+)
 
+diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
+index 84838e1f8c68..e16542cdef75 100644
+--- a/drivers/clk/mediatek/Kconfig
++++ b/drivers/clk/mediatek/Kconfig
+@@ -390,6 +390,13 @@ config COMMON_CLK_MT6895_IMP_IIC_WRAP
+ 	help
+ 	  This driver supports MediaTek MT6895 I2C clocks.
+ 
++config COMMON_CLK_MT6895_MFGCFG
++	tristate "Clock driver for MediaTek MT6895 mfgcfg"
++	depends on COMMON_CLK_MT6895
++	default COMMON_CLK_MT6895
++	help
++	  This driver supports MediaTek MT6895 mfgcfg clocks.
++
+ config COMMON_CLK_MT7622
+ 	tristate "Clock driver for MediaTek MT7622"
+ 	depends on ARCH_MEDIATEK || COMPILE_TEST
 diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index c902531fae24..2cd1f94b0510 100644
+index 2cd1f94b0510..c437368c7b30 100644
 --- a/drivers/clk/mediatek/Makefile
 +++ b/drivers/clk/mediatek/Makefile
-@@ -35,7 +35,8 @@ obj-$(CONFIG_COMMON_CLK_MT6797_MMSYS) += clk-mt6797-mm.o
- obj-$(CONFIG_COMMON_CLK_MT6797_VDECSYS) += clk-mt6797-vdec.o
- obj-$(CONFIG_COMMON_CLK_MT6797_VENCSYS) += clk-mt6797-venc.o
- obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o \
--				   clk-mt6895-infra_ao.o clk-mt6895-peri_ao.o
-+				   clk-mt6895-infra_ao.o clk-mt6895-peri_ao.o \
-+				   clk-mt6895-vlpckgen.o
+@@ -38,6 +38,7 @@ obj-$(CONFIG_COMMON_CLK_MT6895) += clk-mt6895-apmixedsys.o clk-mt6895-topckgen.o
+ 				   clk-mt6895-infra_ao.o clk-mt6895-peri_ao.o \
+ 				   clk-mt6895-vlpckgen.o
  obj-$(CONFIG_COMMON_CLK_MT6895_IMP_IIC_WRAP) += clk-mt6895-imp_iic_wrap.o
++obj-$(CONFIG_COMMON_CLK_MT6895_MFGCFG) += clk-mt6895-mfg.o
  obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
  obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
-diff --git a/drivers/clk/mediatek/clk-mt6895-vlpckgen.c b/drivers/clk/mediatek/clk-mt6895-vlpckgen.c
+ obj-$(CONFIG_COMMON_CLK_MT2701_BDPSYS) += clk-mt2701-bdp.o
+diff --git a/drivers/clk/mediatek/clk-mt6895-mfg.c b/drivers/clk/mediatek/clk-mt6895-mfg.c
 new file mode 100644
-index 000000000000..17c662935117
+index 000000000000..44606b2e864d
 --- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6895-vlpckgen.c
-@@ -0,0 +1,189 @@
++++ b/drivers/clk/mediatek/clk-mt6895-mfg.c
+@@ -0,0 +1,73 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) 2021 MediaTek Inc.
 + * Author: Ren-Ting Wang <ren-ting.wang@mediatek.com>
 + * Copyright (c) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
 + */
++
 +#include <dt-bindings/clock/mediatek,mt6895-clock.h>
 +
 +#include <linux/module.h>
 +#include <linux/platform_device.h>
 +
 +#include "clk-mtk.h"
-+#include "clk-mux.h"
++#include "clk-pll.h"
 +
-+static DEFINE_SPINLOCK(mt6895_clk_vlp_lock);
++#define MT6895_PLL_FMAX		(3800UL * MHZ)
++#define MT6895_PLL_FMIN		(1500UL * MHZ)
++#define MT6895_INTEGER_BITS	8
 +
-+static const char * const vlp_scp_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"univpll_d4",
-+	"univpll_d3",
-+	"mainpll_d3",
-+	"univpll_d6",
-+	"apll1",
-+	"mainpll_d4",
-+	"mainpll_d7",
-+	"osc_d10"
++#define MFG_PLL(_id, _name) {					\
++		.id = _id,					\
++		.name = _name,					\
++		.reg = 0x008,					\
++		.pwr_reg = 0x014,				\
++		.fmax = MT6895_PLL_FMAX,			\
++		.fmin = MT6895_PLL_FMIN,			\
++		.pcwbits = 22,					\
++		.pcwibits = MT6895_INTEGER_BITS,		\
++		.pd_reg = 0x00c,				\
++		.pd_shift = 24,					\
++		.pcw_reg = 0x00c,				\
++		.pcw_shift = 0,					\
++	}
++
++static const struct mtk_pll_data mfgpll_plls[] = {
++	MFG_PLL(CLK_MFG_AO_MFGPLL, "mfgpll"),
 +};
 +
-+static const char * const vlp_pwrap_ulposc_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"osc_d10",
-+	"osc_d7",
-+	"osc_d8",
-+	"osc_d16"
++static const struct mtk_pll_data mfgscpll_plls[] = {
++	MFG_PLL(CLK_MFGSC_AO_MFGSCPLL, "mfgscpll"),
 +};
 +
-+static const char * const vlp_dxcc_vlp_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"mainpll_d4_d2",
-+	"mainpll_d4_d4",
-+	"mainpll_d4_d8",
-+	"osc_d10"
++static const struct mtk_clk_desc mfgpll_desc = {
++	.plls = mfgpll_plls,
++	.num_plls = ARRAY_SIZE(mfgpll_plls),
 +};
 +
-+static const char * const vlp_spmi_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"clk13m",
-+	"osc_d8",
-+	"osc_d10",
-+	"osc_d16",
-+	"osc_d7",
-+	"clk32k",
-+	"mainpll_d7_d8",
-+	"mainpll_d6_d8",
-+	"mainpll_d5_d8"
++static const struct mtk_clk_desc mfgscpll_desc = {
++	.plls = mfgscpll_plls,
++	.num_plls = ARRAY_SIZE(mfgscpll_plls),
 +};
 +
-+static const char * const vlp_pwm_vlp_parents[] = {
-+	"osc_d10",
-+	"osc_d4",
-+	"clk32k",
-+	"tck_26m_mx9_ck"
-+};
-+
-+static const char * const vlp_axi_vlp_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"osc_d10",
-+	"osc_d2",
-+	"mainpll_d7_d4",
-+	"mainpll_d7_d2"
-+};
-+
-+static const char * const vlp_oscd10_26m_parents[] = {
-+	"osc_d10",
-+	"tck_26m_mx9_ck"
-+};
-+
-+static const char * const vlp_26m_oscd10_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"osc_d10"
-+};
-+
-+static const char * const vlp_apeint_66m_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"osc_d10",
-+	"osc_d4"
-+};
-+
-+static const char * const vlp_sspm_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"osc_d10",
-+	"mainpll_d5_d2",
-+	"ulposc",
-+	"mainpll_d7"
-+};
-+
-+static const char * const vlp_scp_iic_spi_parents[] = {
-+	"tck_26m_mx9_ck",
-+	"mainpll_d7_d2",
-+	"mainpll_d5_d4",
-+	"osc_d10"
-+};
-+
-+static const struct mtk_mux vlp_ck_muxes[] = {
-+	/* VLP_CLK_CFG_0 */
-+	MUX_GATE_CLR_SET_UPD(CLK_VLP_SCP_SEL, "vlp_scp_sel",
-+			     vlp_scp_parents, 0x008, 0x00c, 0x010,
-+			     0, 4, 7, 0x004, 0),
-+	MUX_CLR_SET_UPD(CLK_VLP_PWRAP_ULPOSC_SEL, "vlp_pwrap_ulposc_sel",
-+			vlp_pwrap_ulposc_parents, 0x008, 0x00c, 0x010,
-+			8, 3, 0x004, 1),
-+	MUX_CLR_SET_UPD(CLK_VLP_GPT_BCLK_SEL, "vlp_gpt_bclk_sel",
-+			vlp_26m_oscd10_parents, 0x008, 0x00c, 0x010,
-+			16, 1, 0x004, 2),
-+	MUX_CLR_SET_UPD(CLK_VLP_DXCC_VLP_SEL, "vlp_dxcc_vlp_sel",
-+			vlp_dxcc_vlp_parents, 0x008, 0x00c, 0x010,
-+			24, 3, 0x004, 3),
-+	/* VLP_CLK_CFG_1 */
-+	MUX_CLR_SET_UPD(CLK_VLP_SPMI_P_SEL, "vlp_spmi_p_sel",
-+			vlp_spmi_parents, 0x014, 0x018, 0x01c,
-+			0, 4, 0x004, 4),
-+	MUX_CLR_SET_UPD(CLK_VLP_SPMI_M_SEL, "vlp_spmi_m_sel",
-+			vlp_spmi_parents, 0x014, 0x018, 0x01c,
-+			8, 4, 0x004, 5),
-+	MUX_CLR_SET_UPD(CLK_VLP_DVFSRC_SEL, "vlp_dvfsrc_sel",
-+			vlp_26m_oscd10_parents, 0x014, 0x018, 0x01c,
-+			16, 1, 0x004, 6),
-+	MUX_CLR_SET_UPD(CLK_VLP_PWM_VLP_SEL, "vlp_pwm_vlp_sel",
-+			vlp_pwm_vlp_parents, 0x014, 0x018, 0x01c,
-+			24, 2, 0x004, 7),
-+	/* VLP_CLK_CFG_2 */
-+	MUX_CLR_SET_UPD(CLK_VLP_AXI_VLP_SEL, "vlp_axi_vlp_sel",
-+			vlp_axi_vlp_parents, 0x020, 0x024, 0x028,
-+			0, 3, 0x004, 8),
-+	MUX_CLR_SET_UPD(CLK_VLP_DBGAO_26M_SEL, "vlp_dbgao_26m_sel",
-+			vlp_oscd10_26m_parents, 0x020, 0x024, 0x028,
-+			8, 1, 0x004, 9),
-+	MUX_CLR_SET_UPD(CLK_VLP_SYSTIMER_26M_SEL, "vlp_systimer_26m_sel",
-+			vlp_26m_oscd10_parents, 0x020, 0x024, 0x028,
-+			16, 1, 0x004, 10),
-+	MUX_CLR_SET_UPD(CLK_VLP_SSPM_SEL, "vlp_sspm_sel",
-+			vlp_sspm_parents, 0x020, 0x024, 0x028,
-+			24, 3, 0x004, 11),
-+	/* VLP_CLK_CFG_3 */
-+	MUX_CLR_SET_UPD(CLK_VLP_SSPM_F26M_SEL, "vlp_sspm_f26m_sel",
-+			vlp_26m_oscd10_parents, 0x02c, 0x030, 0x034,
-+			0, 1, 0x004, 12),
-+	MUX_CLR_SET_UPD(CLK_VLP_APEINT_66M_SEL, "vlp_apeint_66m_sel",
-+			vlp_apeint_66m_parents, 0x02c, 0x030, 0x034,
-+			8, 2, 0x004, 13),
-+	MUX_CLR_SET_UPD(CLK_VLP_SRCK_SEL, "vlp_srck_sel",
-+			vlp_26m_oscd10_parents, 0x02c, 0x030, 0x034,
-+			16, 1, 0x004, 14),
-+	MUX_CLR_SET_UPD(CLK_VLP_SRAMRC_SEL, "vlp_sramrc_sel",
-+			vlp_26m_oscd10_parents, 0x02c, 0x030, 0x034,
-+			24, 1, 0x004, 15),
-+	/* VLP_CLK_CFG_4 */
-+	MUX_CLR_SET_UPD(CLK_VLP_SCP_SPI_SEL, "vlp_scp_spi_sel",
-+			vlp_scp_iic_spi_parents, 0x038, 0x03c, 0x040,
-+			0, 2, 0x004, 16),
-+	MUX_CLR_SET_UPD(CLK_VLP_SCP_IIC_SEL, "vlp_scp_iic_sel",
-+			vlp_scp_iic_spi_parents, 0x038, 0x03c, 0x040,
-+			8, 2, 0x004, 17),
-+};
-+
-+static const struct mtk_clk_desc vlpck_desc = {
-+	.mux_clks = vlp_ck_muxes,
-+	.num_mux_clks = ARRAY_SIZE(vlp_ck_muxes),
-+	.clk_lock = &mt6895_clk_vlp_lock,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6895_vlpck[] = {
-+	{ .compatible = "mediatek,mt6895-vlpckgen", .data = &vlpck_desc },
++static const struct of_device_id of_match_clk_mt6895_mfg[] = {
++	{ .compatible = "mediatek,mt6895-mfgpll-pll-ctrl",
++	  .data = &mfgpll_desc },
++	{ .compatible = "mediatek,mt6895-mfgscpll-pll-ctrl",
++	  .data = &mfgscpll_desc },
 +	{ /* sentinel */ }
 +};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_vlpck);
++MODULE_DEVICE_TABLE(of, of_match_clk_mt6895_mfg);
 +
-+static struct platform_driver clk_mt6895_vlpck_drv = {
++static struct platform_driver clk_mt6895_mfg_drv = {
 +	.probe = mtk_clk_simple_probe,
 +	.remove = mtk_clk_simple_remove,
 +	.driver = {
-+		.name = "clk-mt6895-vlpck",
-+		.of_match_table = of_match_clk_mt6895_vlpck,
++		.name = "clk-mt6895-mfg",
++		.of_match_table = of_match_clk_mt6895_mfg,
 +	},
 +};
-+module_platform_driver(clk_mt6895_vlpck_drv);
++module_platform_driver(clk_mt6895_mfg_drv);
 +
-+MODULE_DESCRIPTION("MediaTek MT6895 VLP clock generators driver");
++MODULE_DESCRIPTION("MediaTek MT6895 GPU PLL clocks driver");
 +MODULE_LICENSE("GPL");
 
 -- 
