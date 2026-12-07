@@ -1,84 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644609;
-	b=w4dQpvmfHMmQqyuTRLcihwAZeqLgxY5ugNPH9V1KI0RZ1eXECEwbs2XfMuAN7s4xDcM5
-	 vprqFgYleVsDakIlcir6UxEYr388hPvvGjmZUf0vxpx+j48ksMNMcZ5KiTpLjDYkQmWuI
-	 zHi8Ez/3aIzetdI7OQNh6r2FZxNrgEOlhYd/hnIlFavpXiqiaThX5tSXrLMYxwam29LFB
-	 aeuBnW8z4tshVdH93uuwiZBObH0pwMd5vzT/Xq0emJaUi0GCDyffsoA/GGCrvBvMhHTLK
-	 N74vb1Q5VqjJuqJwa6ZwzjfAQDP3jioS/dis6c23avV7uISICsspeyao+UwCEXLcX6A==
+	t=1796646436;
+	b=buAJsmD7MeJG7I59qdV42bOvtMwhKerHo2Qqp1XfwCJc34dE7VHAmFWUyvwKPDJfAZxr
+	 grjYMysKTiXhAjVbR/jseO1lzY6BjxA2MGr6OkTx203g/6BBF+3ZfezO9JkAU/DzkGAhC
+	 6H5X8ryJajQia4aUChC7f9WyRqy7CjJoQzGyPBYQkGFz4BaeLzdoOxY4GbpCRF1S6gJ80
+	 T6nzIlaOH+IXIHpTwldeO7xdvfyJuZhzBYATO4n51yA7qv8kd/Z/WFDnoF/Hr4xkuhw9d
+	 KM1ATcvAuxSofdAgHnCC6133ngTmBdp4Zb/y5tLvPRnCYScTrfjc/MKkcf/3ZZdc0ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644609;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
-	b=mptbSEsKcMrPcTEy+bjoltPyXQG5MfXpKBtikj2k+fbGTuhlqRMMpVTbBsptZIkRyUQA
-	 Cbon5Nl0+c3iAxO7sO8Ten7OirElQaoxgKiv4lulEzSUXU6oDAY34lzVAe2AVEn+viHar
-	 qfcghAbJI7b3qCAte/y5izo0Xpa9u/kn7hr14TLl23kA/RZ2x7Uk7xNElp2HsWkexSyry
-	 RR4CQGA4b4hx+q+apm+bTcoa8vGFUwljAXHxVDgrgWooI1U6N83E7RGwh1GWGfZRvxyE/
-	 nkuBNbevBBzlwIv49XvE9rfmJ55Qi/nX/prn+BDnlFU6mZ4tR+LXsRseK6DIeAeMh4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646436;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=;
+	b=GafRzFkt+nGtEZ7peR6/B9qdc+sVIWcb00OgS26MBrtnEdUihZ/fSRP1Kyn6G5dfa6dq
+	 T/zprgwjPbZFWzj7rXfSRIViYLehhiEstMS3+jj0vQZTtUtWVt7OQ/uatTwXK6j6DBEiS
+	 Sqyvn8FdVizy6Ie86cHMDgY15G9W8c0qclBYqGEzJRhaap4GYYNv2XNiDpI4tfIe0eFYP
+	 PzfT7fvrVTQr213Gkt8enE4kYP92T6cy2xO9Bws6FSS+xtERlJR+qARalzjb58c8SNncG
+	 JZL4Hk/4Ug5XpJn+6ZZz219QMZyCbl6cRSfyeRPow0iKuO+eLkmLxdHXad78QtX3A5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="i//o3M1N";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FFF606A321;
-	Mon,  7 Dec 2026 11:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FFF606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832A6606A321;
+	Mon,  7 Dec 2026 12:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832A6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i//o3M1N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796644608; x=1828180608;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
-  b=i//o3M1NuTzz2jTRoidtaL5TuQjrxkJ3sQiL4/rI8Jy7m9jvXivzfVas
-   hTGmu+oVRYDKNfh89lg7andMWgKJ6b2Y2jRLOQYaIcD7Nvlb9gV4VQR0f
-   mfa1Peb3WQthbdZRYEmddgsL5FPGGY66NzGtXfv8gWeT5hy+/K/yESr84
-   TJtWyyta4wuuwGEHNf/fHQy902RQhzZrzXjCCkFb6QPaJ2reShGAi0hwj
-   W66ApMVZDpy7ToGHU0uz2o16Evb4UCvpnsR90f3lzgw8zZnTvPecp6Oev
-   EImhTIyF0IDjUV7Dx9v2T1dvQxVHABE12k4SwIAgBNwLCLv4s3lYVCI9y
-   w==;
-X-CSE-ConnectionGUID: vX0xp4WnTQWqYupAzuqcQw==
-X-CSE-MsgGUID: yuN62tWNRTiLkkf4lG2Gjg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5561215"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5561215"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:56 -0800
-X-CSE-ConnectionGUID: mcop1nrzTH+dSpErEKllhA==
-X-CSE-MsgGUID: xqwg731qT2CMskQ60HYdcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14944472"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:53 -0800
-Date: Mon, 7 Dec 2026 13:39:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
-	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <axabBlp2kJ_nSuip@ashevche-desk.local>
-References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=EYPL+DW4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=mU61Z9RmYn8bHtwhyad8ijCwUsJZLQsDh4Lbi75tCqA=; b=EYPL+DW4ZqOB/oS88Pm2lvngew
+	7P/hEcnTYuNfVxCLAjkcKBvuGdo9n+wdEG1Q75Ia+TOMcc4JS/S+2vb8A1J+qVL3Kc9xw63kHHfu1
+	UPO4ECWJjwyyeseZQAoiZMcN2Amp1BwFSahrg7LlZ0x3NdcZ3OUTwcPxwpaz20BBzD02hWQC9bFxU
+	+ucP630CcKzpZJfj+YcCLod60L71ZgajnKUA4cD2Wohhc/XEY6PlBefHUJV4BOVUhWLYmYoH5UKPe
+	P7UK3ZK6+FZM+n+GNO/mqkrXBhK61uA6yk0pRqqgeBihL8EkPNo6vcrUCDpk4et6D9P6jRLCsC0FQ
+	7CCMo+Hg==;
+Received: from sslproxy03.your-server.de ([88.198.220.132])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xaXoH-0005xJ-19;
+	Mon, 07 Dec 2026 13:27:13 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xaXoG-000Bh0-2t;
+	Mon, 07 Dec 2026 13:27:12 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
+ UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
+ Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
+ <jensemil.schulzostergaard@microchip.com>
+Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org,
+ Jens Emil Schulz =?UTF-8?B?w5hzdGVyZ2FhcmQ=?=
+ <jensemil.schulzostergaard@microchip.com>
+Subject:
+ Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x switch family
+Date: Mon, 07 Dec 2026 13:27:11 +0100
+Message-ID: <6332899.lOV4Wx5bFT@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
+References:
+ <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
+ <2863005.mvXUDI8C0e@steina-w> <DNEFNDZ21EP6.1EJ4JX4RARREB@microchip.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -88,58 +85,52 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28204/Mon Dec  7 07:25:44 2026)
 
-On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
-> 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
-> 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> 
-> Move device_remove_software_node() after platform_device_unregister()
-> so the secondary software node link stays intact until the child
-> driver and any sub-devices have been torn down, while still detaching
-> cell->swnode synchronously before mfd_remove_devices() returns rather
-> than deferring to platform_device_release().
-> 
-> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> acpi_unbind_one() moves the secondary node attached by this device
-> onto dev->fwnode and clears the shared fn->secondary, so the
-> subsequent device_remove_software_node() drops the reference taken in
-> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> so device_remove_software_node() clears the secondary node directly.
+Hi Emil,
 
-> This change strictly depends on "driver core: swnode: only release
-> owned secondary software nodes"; without it, reordering leaves a
-> shared ACPI primary node with a dangling fn->secondary
-> (use-after-free on rebind).
+Am Montag, 7. Dezember 2026, 11:36:22 Mitteleurop=C3=A4ische Normalzeit sch=
+rieb Jens Emil Schulz =C3=98stergaard:
+> Hi Alexander,
+>=20
+> On Mon Dec 7, 2026 at 8:37 AM CET, Alexander Stein wrote:
+>=20
+> [...]
+>=20
+> >> +  reg:
+> >> +    maxItems: 1
+> >> +
+> >> +  "#address-cells":
+> >> +    const: 1
+> >> +
+> >> +  "#size-cells":
+> >> +    const: 1
+> >
+> > These switches have a nRESET pin. Should a 'reset-gpios' property added=
+ here as well?
+>=20
+> The chips do have an nRESET pin. On the boards I have, nRESET is driven
+> by a reset supervisor on the board reset line, so I cannot test driving
+> it from a host GPIO.
 
-This paragraph is not required inside the commit message and can be
-moved to the comment block after '---' line below.
+I suspected already something like this.
 
-...
+> I can add an optional reset-gpios, even without driver support. Support
+> in the driver can follow when tested, so the delay after releasing
+> nRESET before the first SPI access is verified.
 
-Thanks, LGTM now,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Please do so. Thanks
 
-I also think the best is to route via driver core tree.
-
--- 
-With Best Regards,
-Andy Shevchenko
+Best regards
+Alexander
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
 
 
