@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748435;
-	b=uPvtaG7XuTbE6ddx4dJySgj5xXEoGsbOJzDH49dY0r3EicD63BwfI+MDvL9+cBjujcpv
-	 myboEfiAn88H8/CCxgliiVztWvBK3o5ew2+HQHTXmzcNDwrdIyL1sfXetSgOCA3AoBYLu
-	 /qtLmm8SYr0GWt6FSDGLVEqZoL17Q6jSv6s9UYkeGKNBrPJRU3Gazbc6m32GvpaE4mPuU
-	 1Nv/knqsXXeiSKt5ic1EyYfwS57o2yxq0VX4mSVzunLrl/vSrrgQIchEuLojxHpkp4vAs
-	 rT4t7CNk/kPfzDBKqyCxiX2CjZGM8xjg/yIVL/OqzGMGEfRZLz3qpW5M3TV4IJ42Qvw==
+	t=1796749449;
+	b=PZpSNUaaxC+G0zqTMVedq8ydu/A9t7TFT0RdSOFD8po8/FfKz51QmUtgGtU82Ozy27Aq
+	 FoBEl13bvTUxzvn1jzGD79KC9Uq+l4mBGeNfivSkglaW1BMSYyXODrLtJC5bzrzFamKO4
+	 +YzWOsMqgxAl7koYDzt3r/040oWPi/R2ATRK/XQsLHst/15gE0sKWiWmW3sinQQDYwb//
+	 N+ILwFqEp79jnaQpPpB+ePnzDlAoxp3N/GD2LZXbI0SwPkE+qYAQD5b+gP3f6brf9fFY0
+	 sh/yMY41aOtHZMj2vvTVEbmzMHf8tJdIc3i0rWWWayJ+shXA5LeahhNuiZU4n80E6ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748435;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OyxLlzyXcuoCahsIQB1ArcAtoV+pUTfmXxt2AMvXvX4=;
-	b=P8HtFknJRM2RgxX7I3DoQFDMFopJZNJUpWKphHY51UH/p7duPLI9S7+JO3y3BPhpiv72
-	 Jx/0V+Ge8QOB0hFDrR60RFUFToyNR9t0wmVPMB4mWEBktClkSWLd+7xRPhH1vsHv4rIFe
-	 Vp1z+tgXf69WU6ZOuP5hpnXPeU7fmIq8nb+wVo1N/VAawwV63fpToqCOFCH229JDGORC6
-	 J2W/OWXW4ywCm9uFH5Wzuvo3Yv/an6lDIor7JXDCYNWWgsNCg3H7U9YLBLckeKlqRlFEH
-	 4LMh9+zoYcrcMs+uZ+XuUv92z2ucdqvd7v3P56TkLWvmvj8x/zfOqEYmoZ1C40S89eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749449;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=jk5VWamGHSoVq6314RWXfVpz/EcYG3bwuaaqZaPhgvY=;
+	b=XAS6Jr4RCSEXth7D6+bT42/X0j6OJJgeMkBWMxxAiPxVElnqLnNmaPPNfeFPBbd2Dir0
+	 lOh0bSyaFtTVreXOJI/S6ghFDt4c14VQrA0lIdD4Yn3a6FhS7a2UMZFYshcfKaeco080f
+	 OI3e24wYWA+A7wIxqV0+IL0p6coQiWf+hPgYNMniBVuDf1JXXw3UUkjgdUAbt6gthYsSK
+	 Rymm6BydMInAtyPQVSvPtB/EIgurVqXXAvernAT5IKy/tv49ozP6iEgcJerFQ/6czzZ8u
+	 fd+X+9+guqV9XapWTdhDvO9tx814jpFfzeFRTtLDIun76W3oPyMIFqABsO/K9AH0IRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFTmEly2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJXIWgbG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6E6606A32D
-	for <mfd@lists.linux.dev>; Tue,  8 Dec 2026 16:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B1E606A31D;
+	Tue,  8 Dec 2026 17:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFTmEly2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7A71F00A06;
-	Tue,  8 Dec 2026 16:47:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJXIWgbG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B561F0092B;
+	Tue,  8 Dec 2026 17:04:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748435;
-	bh=OyxLlzyXcuoCahsIQB1ArcAtoV+pUTfmXxt2AMvXvX4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BFTmEly2l7yqSCEgkjMVE48VIMXNxO35/MOoGHmfiGyNOd2SNrMQn9i2KYAA/i6gD
-	 yru2krromlLJ+I9dv6LQkFqaGwySKYDiP6NnNFCTDk7U+NwHhGLdReN3umMCjUi6Jl
-	 M+yE6SWAksJlsDkW19CowlOyMozaLXiwJ9tUKuzVxRwqbgmGjv+6BFARMSpKsxC3Lk
-	 +AJelc629YyXH719QWi3GMD4aAuNyctLMi4CIQBz1I0Dp342Q3+WdDHXFrH5zT9dQV
-	 h3Qn2dLkRKmNpePUoGxrkvjjvBUn/2rSoUXUC1Pje398wk6o8kk2/HXifwowjPI6IJ
-	 8TvwAXJojqKvg==
-Message-ID: <sashiko-outbox-257094@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFT PATCH 00/19] Associate some clocks with a device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Konrad Dybcio" <konradybcio@kernel.org>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796749449;
+	bh=jk5VWamGHSoVq6314RWXfVpz/EcYG3bwuaaqZaPhgvY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TJXIWgbGYOFcrFjsCUzo901mgJTWevLKrTgs5+lCAgFLTgpyFMDZ7s9gddml/DNRD
+	 BNnKJrI7rI9e9Hf+YMy8Nyl1jXfOXNNdHmZdAseYex5izut/5oueiIgZVr6ay8eZW3
+	 /1Pi0T0TNJTQa8OwlczdMJMZt7EvXODMhJZF4OHKh4Qu2y3/N5aouYPmrLAQ8aklz6
+	 qfVESDbx8GS/PiAM+zeWMjA/6lPe4J6vJaSCeuCwjcMqZN6ETanDXthqHS606BxzVs
+	 3gyT2q9CHjAaPuoQZ+qRNqVlMbL9Sgurps5ZzFHtUjk2O6QfGRfH8kgdkm4x8eebU2
+	 7rpwLQbcCWvog==
+Date: Tue, 8 Dec 2026 12:04:06 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, lee@kernel.org,
+	mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+Message-ID: <axg4hnUdVvF_EgEd@x1g10>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+ <179668937303.102703.17716783764338773590.b4-review@b4>
+ <axe6Jo5MI-cCixrU@ashevche-desk.local>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,37 +61,59 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:47:14 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axe6Jo5MI-cCixrU@ashevche-desk.local>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-Sashiko has finished reviewing this 19-patch series:
+Hi Andy,
 
-- Patches 2, 4-6, 11, 12, 17, and 18: no issues found.
-- Patch 1 ("ACPI: LPSS: Pass struct device * in clock registration"): 2
-  potential issues (2 Medium)
-- Patch 3 ("clk: bm1880: Pass struct device * in clock registration"): 2
-  potential issues (1 High, 1 Medium)
-- Patch 7 ("clk: mmp: Pass struct device * in clock registration"): 1
-  potential issue (1 Medium)
-- Patch 8 ("clk: mvebu: Pass struct device * in clock registration"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 9 ("clk: visconti: Pass struct device * in clock registr..."): 1
-  potential issue (1 Low)
-- Patch 10 ("clk: x86: Pass struct device * in clock registration"): 1
-  potential issue (1 Low)
-- Patch 13 ("mfd: intel-lpss: Pass struct device * in clock regis..."):
-  2 potential issues (2 Medium)
-- Patch 14 ("net: txgbe: Pass struct device * in clock registration"): 1
-  potential issue (1 Medium)
-- Patch 15 ("pinctrl: tegra: Pass struct device * in clock regist..."):
-  1 potential issue (1 Low)
-- Patch 16 ("clk: renesas: Pass struct device * in clock registra..."):
-  1 potential issue (1 Low)
-- Patch 19 ("soc: ti: Pass struct device * in clock registration"): 1
-  potential issue (1 Medium)
+On Tue, Dec 08, 2026 at 10:04:54AM +0200, Andy Shevchenko wrote:
+> On Mon, Dec 07, 2026 at 07:22:53PM -0500, Brian Masney wrote:
+> > 
+> > > Clock cleanup walks the parent chain with clk_unregister(), which
+> > > does not free the separately allocated providers. It also misses the
+> > > enable gate when divider registration fails before updating the chain
+> > > head.
+> > > 
+> > > Track each successful registration and use its matching destructor in
+> > > reverse order. Export the fractional-divider destructor for modular
+> > > LPSS users.
+> > > 
+> > > This issue was found by our static analysis tool under development.
+> 
+> ...
+> 
+> > > +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
+> > 
+> > This would need to be a separate patch. Take a look at commit
+> > 39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
+> > APIs"). clk_hw_unregister_fractional_divider() was added to
+> > include/linux/clk-provider.h, however it wasn't actually exported, and
+> > is not used anywhere. This looks to me that the original intention was
+> > this should be exported.
+> 
+> Maybe because it was never needed in the current design?
+> 
+> I think the patch is bogus. It states that providers are allocated separately,
+> which for instance is not true. It's a subtree with the following link
+> 
+> Root clock (per device) <-- Enable gate <-- Fractional divider <-- Update gate
+> 
+> If it fails at any stage of the creation, it removes them in reversed order
+> (from a deepest *successfully registered* child to a parent).
 
-Detailed reviews have been sent as separate replies to patches 1, 3,
-7-10, 13-16, and 19.
+The clock consumers are freed, but not the providers. Look at the call
+to clk_register_fractional_divider() in drivers/mfd/intel-lpss.c. First
+this should use the clk_hw variant so that the consumer is not in the
+provider. But that's a separate issue, so back to the leak.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-topic-clk_=
-chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com
+There are calls to clk_unregister(), however that only frees the clk
+consumer. It doesn't free the clk provider, so the struct clk_hw still
+exists. The provider for the fractional divider needs to be freed with
+a call to clk_hw_unregister_fractional_divider().
+
+Using the devm_ variants here is the most straight forward fix for the
+provider leaks.
+
+Brian
