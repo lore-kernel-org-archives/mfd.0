@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730966;
-	b=V3Il0JT72wEsilycYsgJoZ6gCD3MtsHU2R5LDkLzGVQqhKOzkPU/CG0wgIaue7XB+mRd
-	 n+HpgOn5LSakJOM40ldF60PGrPl/9TaEPA38CbmI5JN/jQknaqUzGtldzjgAYYM6PI3+h
-	 O6418KI/2ug8jgYVit+nD848RQIAAIUPU/4a66v6ggm2rTjkce63OcvRdY5f5HN1CN27t
-	 s0Ny1Aw1+nd/eq2y9HCOKSYH7OnCE/aYfTpjuDYIQgJUD3r6DA+Ko/gx8FJX1WnRtoeN4
-	 EbsZseeeBfNDJh51fDjCvIZqaoPh7kud1Pw2sgHXrcxyY4k46jmhxcvQSFaV9WzLigQ==
+	t=1796732598;
+	b=CzLjDpfWB1OXQ9VzDazFRAQAjmQlR3JGJocLGIa7uBVa4xl0SIG8LpUehVoJ6m0Fq/yY
+	 +k1sG6uc+M6bQ2nODyCSTFDpiZK73cskWtyaxNfTR0N2YoYYX2ehgsHNOhtJ/s7rtBJTi
+	 4xO/lf/cInm8o8/BiCJaJnT3uOfM1ytKMwkA4Z5TDbxLHBXPZN+LiZvGDvyIrhXZGsUko
+	 Oh8+y51bMGOIWZj5bJ8BN6Sad8wVoP4aey7vKE1eGtIf3EK5LiXT+Oa6Fp+oB8TUcT7Lg
+	 LayBaywBcV9dtrogfCom5QvxxllDk6lbjRn/UTuLqi+LI3yDO3LI8hUiz2a7I7pHQQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730966;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-	b=L4RF9uPkIpEzBaIVhjXT04GuUe4RGGVeQLB2rUAbTOjeX4vLgQrwhYmdYUW/Vv0klE9s
-	 io8m7LTO6XFGabQDjhCTOK4nwj7XMarvzTjXCjX56oD+yDZ57YODkeqNZ4DxgDdw/CUjC
-	 qaBVef1EdYr9DLSW3L+/nExhsewTf2nD8dkssCa0pGb7BoITem0TyhYmEDblFf1KRNEun
-	 ybNgUWN4DIm681g63IuaHKX0pJQkqrVtGim05qgYubKyFE4dWsOH7ntDpwdb2uGr4j8+O
-	 jO+AxEiz3naHpyxdwmHfG6kNAmZhPXwLNNLMoy3+Lb7Z1MvppcJE/Zarh0XdxY71xJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732598;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VUPV19ZQszShUYlQUzHAHVfOapY+ZI+brEfFpgZyK1U=;
+	b=INy9KffJJPIG9KTVjDwdp0rmGgXw3ctoTmCLCyjQo61gdEEAWkAeVnEVwyuypBhoyvWH
+	 /mWbY8qs11kmhgm/qEMXWoyIXBTD9jWJDYtifxS+MPu0iIRFI8rqW3W0k5rH3DGToyzWA
+	 CXnyR4AzMQREt8CG+9jAFLSi8u/CNggWh8yF4Q7fjapkkGKmEJgXvWUHBeAQqOS030YIR
+	 24kFLv2saOj7El7yLYFZASKLd77oJF8dHObU70EszNOY8ZUpapNn2gGkC4rYOBUmq40Lt
+	 HMgt9D6tkpeI5Z8d58V4iwFKqFiQCS0rsYxqd9QgekrlAJE3VlHGAUYzcYJrDcqKSZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MurYCBX2;
-	arc=none smtp.remote-ip=209.85.167.71
-Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com [209.85.167.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlJ8KDVb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69AC1606A68B
-	for <mfd@lists.linux.dev>; Tue,  8 Dec 2026 11:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69AC1606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B41E606A31D;
+	Tue,  8 Dec 2026 12:23:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MurYCBX2
-Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c39cd145d2so1121291e87.1
-        for <mfd@lists.linux.dev>; Tue, 08 Dec 2026 03:56:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796730964; x=1797335764; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=MurYCBX2Gt3rU25Uiw0EJbW6xGa2hVRxW0t+45Bs+ShX6z4VWm19A81bBmh9GQhdvo
-         qfLcAwnB6Str5x08ShwGb6HZhvouRfWnrVOrJHqoRL9dOqfPLriatwKgKhDuv8/RPzye
-         D0ZEYOHXANzWog9rV1s6RGMz+x8rCDjv5lPTSMXejKNhYdackju8SMPsoaYEv8p6mKt7
-         y4ze3K/a18Kozl3xdjUi39tGXt6d0B6TSRNQsUmz6B3WmBSeBODeiRImCd3UwkqEgTZ5
-         XjqrdjzJRrcQtw4QXtaaoRDwgDQHIj5NFrwZ3Pb1GBWae/8P8t5wpLfs1Y5yh893gKK9
-         081g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796730964; x=1797335764;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4NVHO547PMR9ThaMr546vvp+lTc3dGOEAC0YjVz3r+A=;
-        b=1YbB7/oBBtsoQGp722XKdf3FQrFZox0wBgFzwNp/yv2OHCuldik/hDsf/KoglxJ+6c
-         /JqZZMoQF71uoXpL6MHyosYUWtRGpvSgv7hCQZ+nc+XzyHh7u3YPZ1mI4Ts1sH9sFl1Z
-         cDbjTjl77cSWvbaCWNAP2CmOQNL6vHkwka/cg6Q6qnbPpP2wrZ14BeVHoX4AbMHsDhxo
-         m4vUbr+iaMWkZNFsjDSBSidOUCsB9EuJiX04en8gYOUkfM1fSi1/Z9k3rIZQv+c1+ki2
-         Ire+J/myD+jjt/vLOfoLnH8KNGdobN/7TKRT9oL3wxPKqTQmxJxcuQWi1vY0np//tODQ
-         gJXA==
-X-Forwarded-Encrypted: i=1; AL+hErEt0iLLjw9v3SmsIhCGG6Jcn2uDhmeHBeqIknSJ7CzIR9MkkptvwtD8TvW8S7XxdftuE2w=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGtYWLqzLNwu3SQ2p3nlpOcoh8uwSUPNeBSeOb6dgIHRyGK7R4O
-	GTQRGh+4tRJ78fptb9tIqPZHSQcBjgytZVLKT9bwGJSuNwIjnh6Q5F7tezgm+droRnfCaHhPb3P
-	pcTVapGMEDg==
-X-Received: from ljgk7.prod.google.com ([2002:a2e:9207:0:b0:3b0:38fa:6bb2])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:1112:b0:5c1:57b9:90cf
- with SMTP id 2adb3069b0e04-5c385f40d3dmr3289387e87.3.1796730963408; Tue, 08
- Dec 2026 03:56:03 -0800 (PST)
-Date: Tue,  8 Dec 2026 11:55:56 +0000
-In-Reply-To: <20261208115556.3427527-1-dbalint@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlJ8KDVb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC431F0092B;
+	Tue,  8 Dec 2026 12:23:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796732597;
+	bh=VUPV19ZQszShUYlQUzHAHVfOapY+ZI+brEfFpgZyK1U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QlJ8KDVbYpHC1e1LbfhCHdKgI96M7povwVLix5xaB3FZK9uQ3pmx2ngJOj72VzgiB
+	 1IlZlVYGMd8MC91XMnnxwiLnrqgmADWo7YW0gRx0V9SWoeSZk1a6TAQ7hLAQi0HIhO
+	 eLPMoAs2o/+xcGIZnloHoocsJ7cXwBxWChuju67AVCOZMwA22uJIBqYPxuc/W0Wony
+	 NzEm35/LtWeFSe3Ggrjb/2w7/fMg4lXWKJG20RQjXhAOFAUf1ziQ42sc5/ahviAnR9
+	 PiAyclnDh/LIYd+Iafx0W9g0jybDzg3pvHFHg859/lm9RepXjrzxaQjQpI5UUdcUHY
+	 J8Cm/ukdAlE5Q==
+Message-ID: <sashiko-outbox-256451@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/2] iio: adc: add cros_ec_pwrmon driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Balint" <dbalint@google.com>
+Cc: mfd@lists.linux.dev, linux-hwmon@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261208115556.3427527-2-dbalint@google.com>
+References: <20261208115556.3427527-1-dbalint@google.com>
+ <20261208115556.3427527-2-dbalint@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -78,55 +59,255 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208115556.3427527-1-dbalint@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208115556.3427527-3-dbalint@google.com>
-Subject: [PATCH v4 2/2] mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-From: Daniel Balint <dbalint@google.com>
-To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>, Benson Leung <bleung@chromium.org>, 
-	Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: Guenter Roeck <groeck@chromium.org>, Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, 
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev, 
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Daniel Balint <dbalint@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Tue, 08 Dec 2026 12:23:17 +0000
 
-Load cros_ec_pwrmon driver when the ChromeOS EC advertises
-EC_FEATURE_PWRMON.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] iio: adc: cros_ec_pwrmon: ABI layout/size mismatch in
+  EC_CMD_PWRMON structs
+- [Medium] iio: adc: cros_ec_pwrmon: stale MKBP events corrupt
+  subsequent latches
+- [Medium] iio: adc: cros_ec_pwrmon: PWRMON MKBP events trigger spurious
+  wakeups
+- [Medium] iio: adc: unchecked EC power in cros_ec_pwrmon_latch()
+  mul_u64_u64_div_u64()
+- [Medium] iio: adc: cros_ec_pwrmon: missing PM ops allows latch during
+  EC suspend
+- [Low] iio: adc: cros_ec_pwrmon: timeout race discards complete latch
+  snapshot
+--
 
-Signed-off-by: Daniel Balint <dbalint@google.com>
----
- drivers/mfd/cros_ec_dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+commit 7e94a802d07c3634945beb9c033379a38e229980
+Author: Daniel Balint <dbalint@google.com>
 
-diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 529a23b804f7..9cf85636b7f9 100644
---- a/drivers/mfd/cros_ec_dev.c
-+++ b/drivers/mfd/cros_ec_dev.c
-@@ -115,6 +115,10 @@ static const struct mfd_cell cros_ec_charge_control_cells[] = {
- 	{ .name = "cros-charge-control", },
- };
- 
-+static const struct mfd_cell cros_ec_pwrmon_cells[] = {
-+	{ .name = "cros-ec-pwrmon", },
-+};
-+
- static const struct cros_feature_to_cells cros_subdevices[] = {
- 	{
- 		.id		= EC_FEATURE_CEC,
-@@ -151,6 +155,11 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
- 		.mfd_cells	= cros_ec_charge_control_cells,
- 		.num_cells	= ARRAY_SIZE(cros_ec_charge_control_cells),
- 	},
-+	{
-+		.id		= EC_FEATURE_PWRMON,
-+		.mfd_cells	= cros_ec_pwrmon_cells,
-+		.num_cells	= ARRAY_SIZE(cros_ec_pwrmon_cells),
-+	},
- };
- 
- static const struct mfd_cell cros_ec_platform_cells[] = {
--- 
-2.56.1.987.g2ec0ab4260-goog
+iio: adc: add cros_ec_pwrmon driver
 
+This commit adds the ChromeOS EC On-Device Power Monitoring (ODPM) IIO
+driver, which uses EC_CMD_PWRMON host commands and EC_MKBP_EVENT_PWRMON
+events to expose cumulative per-rail energy through a triggered buffer.
+
+> diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_p=
+wrmon.c
+> new file mode 100644
+> index 0000000000000..7cf2561d75fdd
+> --- /dev/null
+> +++ b/drivers/iio/adc/cros_ec_pwrmon.c
+
+[ ... ]
+
+> +static int cros_ec_pwrmon_notify(struct notifier_block *nb,
+> +				 unsigned long queued_during_suspend,
+> +				 void *data)
+> +{
+> +	struct cros_ec_pwrmon_state *st =3D
+> +		container_of(nb, struct cros_ec_pwrmon_state, notifier);
+> +	struct cros_ec_device *cros_ec =3D st->ec_dev->ec_dev;
+> +	s64 val;
+> +	u8 ch;
+> +
+> +	if (cros_ec->event_data.event_type !=3D EC_MKBP_EVENT_PWRMON)
+> +		return NOTIFY_DONE;
+> +
+> +	if (cros_ec->event_size < sizeof(cros_ec->event_data.data.pwrmon_data))
+> +		return NOTIFY_OK;
+> +
+> +	ch =3D cros_ec->event_data.data.pwrmon_data.channel_id;
+> +	val =3D get_unaligned_le64(&cros_ec->event_data.data.pwrmon_data.value);
+> +
+> +	guard(spinlock)(&st->event_lock);
+> +
+> +	if (!st->collecting)
+> +		return NOTIFY_OK;
+> +
+> +	if (ch < st->num_channels && !st->chans[ch].valid) {
+> +		st->chans[ch].latched_power =3D val;
+> +		st->chans[ch].valid =3D true;
+> +		st->results_received++;
+> +		if (st->results_received =3D=3D st->num_channels)
+> +			complete(&st->comp);
+> +	}
+> +
+> +	return NOTIFY_OK;
+> +}
+
+[Severity: Medium]
+Can stale EC_MKBP_EVENT_PWRMON events corrupt subsequent latches here?
+
+If an earlier latch times out with leftover MKBP events still queued in the
+EC or in flight, cros_ec_pwrmon_latch() clears valid and re-enables
+st->collecting without draining them.  Because pwrmon_data has no generation
+counter and cros_ec_pwrmon_notify() locks in the first event seen per
+channel, those delayed events overwrite the current window with stale power
+readings, cause the fresh events for those channels to be dropped, and
+complete st->comp early -- leaving the remaining fresh events in flight to
+desynchronize the next latch as well.
+
+Separately, cros_ec_pwrmon_notify() ignores queued_during_suspend, so
+suspend-queued events delivered by cros_ec_report_events_during_suspend()
+during resume can also mix into an active latch.  Checking
+queued_during_suspend (as cros_ec_sensorhub_ring.c does) would avoid the
+resume case.
+
+[ ... ]
+
+> +	/* Latch all PACs -- this also triggers async MKBP delivery. */
+> +	ret =3D cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
+> +			  &params, sizeof(params), NULL, 0);
+
+[Severity: Medium]
+Will every EC_PWRMON_LATCH trigger spurious PM wakeups?
+
+In drivers/platform/chrome/cros_ec_proto.c, cros_ec_get_next_event()
+defaults *wake_event to true and only clears it for
+EC_MKBP_EVENT_SENSOR_FIFO (along with RTC and masked host events).  Because
+EC_MKBP_EVENT_PWRMON is not excluded there, cros_ec_handle_event() calls
+pm_wakeup_event(ec_dev->dev, 0) for each of the up to 64 telemetry events
+per latch, incrementing /sys/power/wakeup_count and risking suspend aborts
+whenever power monitoring is active.  Should cros_ec_get_next_event() also
+clear *wake_event for EC_MKBP_EVENT_PWRMON?
+
+[ ... ]
+
+> +	/* Wait for all MKBP events to arrive from the EC */
+> +	ret =3D wait_for_completion_timeout(&st->comp,
+> +					  msecs_to_jiffies(PWRMON_MKBP_TIMEOUT_MS));
+> +
+> +	scoped_guard(spinlock, &st->event_lock) {
+> +		st->collecting =3D false;
+> +		received =3D st->results_received;
+> +	}
+> +
+> +	duration_ms =3D current_time_ms - st->last_time_ms;
+> +	st->last_time_ms =3D current_time_ms;
+> +
+> +	if (!ret) {
+> +		dev_warn(st->dev,
+> +			 "Timed out waiting for PWRMON MKBP data (received %u/%u)\n",
+> +			 received, st->num_channels);
+> +		return -ETIMEDOUT;
+> +	}
+
+[Severity: Low]
+Can a timeout race discard a complete latch snapshot?
+
+CPU0                              CPU1
+cros_ec_pwrmon_latch()
+  wait_for_completion_timeout()
+    returns 0
+                                  cros_ec_pwrmon_notify()
+                                    spin_lock(&st->event_lock)
+                                    st->collecting =3D=3D true
+                                    record final channel
+                                    st->results_received =3D=3D num_channels
+                                    complete(&st->comp)
+                                    spin_unlock(&st->event_lock)
+  spin_lock(&st->event_lock)
+  st->collecting =3D false
+  received =3D st->results_received
+  spin_unlock(&st->event_lock)
+  st->last_time_ms =3D current_time_ms
+  if (!ret)  <-- returns -ETIMEDOUT despite received =3D=3D num_channels
+
+Because st->last_time_ms has already been advanced, that window's energy is
+permanently lost and the warning logs received N/N.  Checking
+received < st->num_channels instead of !ret would avoid dropping a complete
+snapshot.
+
+> +
+> +	for (unsigned int i =3D 0; i < st->num_channels; i++) {
+> +		/* The EC reports average power in microwatts over the latch window. */
+> +		if (st->chans[i].latched_power <=3D 0)
+> +			continue;
+> +
+> +		/* Cumulative energy in microjoules; intentionally never reset */
+> +		st->chans[i].accumulated_energy +=3D
+> +			mul_u64_u64_div_u64(st->chans[i].latched_power,
+> +					    duration_ms, MSEC_PER_SEC);
+> +	}
+
+[Severity: Medium]
+Can an unexpectedly large latched_power value from the EC trap with #DE in
+mul_u64_u64_div_u64()?
+
+cros_ec_pwrmon_notify() reads latched_power directly from the EC MKBP
+payload as an unbounded s64, and cros_ec_pwrmon_latch() only filters out
+values <=3D 0.  On x86_64, mul_u64_add_u64_div_u64() in
+arch/x86/include/asm/div64.h uses raw mulq/divq instructions without
+overflow protection, so if the EC ever reports a corrupted or sentinel
+value such as S64_MAX with duration_ms >=3D 2001 ms, the quotient overflows
+u64 and triggers a divide error oops in the trigger handler.  Should
+latched_power be bounded or checked for quotient overflow before calling
+mul_u64_u64_div_u64()?
+
+[ ... ]
+
+> +		params =3D (struct ec_params_pwrmon) {
+> +			.cmd =3D EC_PWRMON_DUMP_INFO,
+> +			.channel_id =3D i,
+> +		};
+> +		ret =3D cros_ec_cmd(cros_ec, 0,
+> +				  EC_CMD_PWRMON + ec_dev->cmd_offset,
+> +				  &params, sizeof(params), &resp, sizeof(resp));
+
+[Severity: High]
+Do struct ec_params_pwrmon and struct ec_response_pwrmon have an ABI layout
+and size mismatch against ChromeOS EC firmware?
+
+In include/linux/platform_data/cros_ec_commands.h, Linux defines both
+__ec_align2 and __ec_align4 as __packed, whereas EC firmware aligns members
+and rounds struct sizes up to 2- and 4-byte boundaries:
+
+include/linux/platform_data/cros_ec_commands.h:
+	struct ec_params_pwrmon {
+		uint8_t cmd;
+		union {
+			uint16_t set_rate;
+			uint8_t channel_id;
+		} __ec_align2;
+	} __ec_align4;
+
+	struct pwrmon_dump_info {
+		uint8_t channel_id;
+		char channel_name[32];
+	} __ec_align4;
+
+Without explicit reserved padding, Linux puts channel_id at offset 1 with
+sizeof(params) =3D=3D 3 instead of offset 2 and 4 bytes on the EC, and comp=
+iles
+sizeof(resp) to 33 bytes instead of 36 bytes.  As the first in-tree
+consumer of these structs, this driver will send mislaid EC_CMD_PWRMON
+requests and pass a 33-byte insize buffer that ChromeOS EC transports (such
+as cros_ec_pkt_xfer_spi()) reject with -EMSGSIZE or -ENOSPC when the EC
+returns a 36-byte aligned response.
+
+[ ... ]
+
+> +static struct platform_driver cros_ec_pwrmon_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "cros-ec-pwrmon",
+> +	},
+> +	.probe =3D cros_ec_pwrmon_probe,
+> +	.id_table =3D cros_ec_pwrmon_id,
+> +};
+
+[Severity: Medium]
+Does cros_ec_pwrmon_driver need dev_pm_ops to quiesce trigger handling
+before the parent cros_ec transport suspends?
+
+Because this driver is buffer-only and relies on an external trigger such
+as iio-trig-hrtimer, the non-freezable trigger handler keeps running until
+suspend_device_irqs() in dpm_suspend_noirq().  However, parent cros_ec
+transports call cros_ec_disable_irq() and set ec_dev->suspended =3D true
+earlier in dpm_suspend() or dpm_suspend_late().
+
+If cros_ec_pwrmon_trigger_handler() runs in that window,
+cros_ec_pwrmon_latch() sends EC_PWRMON_LATCH and blocks for the full
+1000 ms timeout waiting for MKBP events that cannot be delivered, stalling
+suspend in synchronize_irq() and queuing stale MKBP events that can assert
+the wakeup-enabled EC IRQ and abort suspend.  A symmetric window exists on
+resume between resume_device_irqs() and cros_ec_enable_irq().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208115556.3427=
+527-1-dbalint@google.com?part=3D1
