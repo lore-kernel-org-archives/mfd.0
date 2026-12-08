@@ -1,64 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683015;
-	b=Cq3WJE26dv59yO0KThD6y4HLmIDhHDiPxzgW28rlIXghHpuNuQcIVkiTvSGWMWUZY2nK
-	 X4CJiYIRn20pL+KGHiTO+vu+IZ9af81MD6DxF/gxbMJGX+/s5SuFlWXczhhfTe63/LNKf
-	 +Eqq9gSDQcH5KkBIg32mS+gkXBzcZpvOz3QDQmQv7mO7r2y3ECzS3Ii8B/kQ0Qxp9P5FU
-	 +XH1S1SUGu5dm8EAo/cCxDTUV3O6B/YHyKhZZYG13rCsAnWN9Ci1yEY7EFzkj7blzs8b5
-	 3WWngmAenJ1Vz26SbzcEKivb617441tiL/g2nE+TEVYRCmtplTCcItjFqSpppXf36xQ==
+	t=1796689382;
+	b=S35tSWxZ0Hy88aXB1AAKO4epe/xiaJLmOzPnVrHVfObzim5awFPJTLyFE1Svi6GrWQGE
+	 QcRePHnLnDJG73UTTM0c7LpE0hB3mqAnW3qGocYpI3Qc/LiQUMm1aRwo6qONvXKYiEgHt
+	 25ugLErEqgi4yM8A0lG2ymz7DGE6M2QQcT+V36uinfvMd8OcT8MerWBCBseHouQlpGfcW
+	 BsuqlVDc450XX8dwtNdkt7sIVaTn1zKFbmlA17mSVhsQfB9xmo6Y4lIl5/zBf8/tpdrND
+	 YtLMmTVH39X7WOqng634GavNxa7/KMaylMV9DbBZKd0GPhN2AV9eQxOjGjaVnpkbz3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683015;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nyM6lhIm5WYWbLfSK5KTCd3bnX85dKeSCFlPZrIFkHw=;
-	b=Yj2oq1tK67E+X25hM7klmnBMX8/Mq/ac2wodhTPaJHEn/fGoHTlOcFr2m0NaMj1gQQd4
-	 IjvqO7hjoIGFsfjXr3iRPME5djE73qvFR9yWPeEuhCk7H4rXFJBdTuqS17ep76IaiKwOc
-	 LfYurhdr11AFlWs7J9/gFpBd9YCUqZb7dIxZAchFuZ0Vguy7DzNPXmyf1yh/OoPrhfj3U
-	 AqwIT2DwUXGwNk/qSIqXdkyDgh4ylqxMHjujnPKcpKEDIG21ASire0xjA8lVOXCpYUQAJ
-	 BW72MQuWMfh5QFSsLagmvtgtaJm54dJ2rnoHmET2s9XKzE3TevjtjpC0yI6dqk8bBYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689382;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
+	b=Dp1KzMEXYMNk4bxYr+Tb4xT8rqb2mcgGaPM0l7vOWeWPHYyxSrSJO44M74xp/igZxtdV
+	 RL3fA9PgA9BcBDMjXlDv0c7fKDcjhiotzuM1HG9vXmej5FcTWdQcA1VL3akNOvvyQT4oe
+	 aLdOOpdUld4AFz/CLZ52e1EgTZHVaSHPtkwf9CJ0Pus46Vvf0fljwHw+OP7bKMhiPn9v8
+	 NPeNih/ZbR6uY3y4m6CFlRuoX6H85ityUuBn23EosPmRDQxy42Ua3nVHMm0MJJ0c5XIDb
+	 91KdnZsILk+i0DMk/SWGr4edVU/aB6LVAppb7SQ7w8G9LrHk6I/eRkB0jT03Z/U2JPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI9zKY4f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25509606A334;
-	Mon,  7 Dec 2026 22:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20526606A31D;
+	Tue,  8 Dec 2026 00:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI9zKY4f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA891F00936;
-	Mon,  7 Dec 2026 22:36:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqUd2uDY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122061F00936;
+	Tue,  8 Dec 2026 00:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683014;
-	bh=nyM6lhIm5WYWbLfSK5KTCd3bnX85dKeSCFlPZrIFkHw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OI9zKY4fWAPm7CUy4rLzesWwPtpN5g9XidgGtt1BB4IbcivoggXW6y9s7hHSo5jGS
-	 VgElOlhbmN4VEI7FQA5e0iuNMIlTKfXMwENedfdQlmD3yGF17ve3LMYIwDNAJED6c0
-	 FRO3D35zJY6/GS6MCpBDQotAXy8sO8/flXw6wSJen04trOCKeyUHEH2DNjfyJlYGW6
-	 1SiKt+Ega3po7faVqxFEQ7tdY2tIFkGrp7ERFqevZ8g3E9lwEvGvRorKlohgQU3Yu7
-	 O80uWZwcYr96maWNw0IjmLuhHH6isZODS2foV3ygM6ukW7sARyDRQptMARiARv+AeN
-	 QC7JhEmU+fxLg==
-Date: Mon, 7 Dec 2026 16:36:52 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: =?iso-8859-1?B?TW9sbuFyIE3hdOk=?= <r4nd3l8888@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Sebastian Reichel <sre@kernel.org>, linux-input@vger.kernel.org,
-	Alex Bee <knaerzche@gmail.com>, Mark Brown <broonie@kernel.org>,
-	Andy Shevchenko <andy@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v8 03/10] dt-bindings: mfd: x-powers,axp152: Describe
- AXP192 regulator properties
-Message-ID: <179668301223.3545887.8661990911935384095.robh@kernel.org>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-3-26fc6a4890b4@gmail.com>
+	s=k20260515; t=1796689382;
+	bh=p3ROdvJqMSDSp2yjAiROdO6R29D+o/3GjA1AuAuJLMk=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=OqUd2uDYfm3ChSwRCBQ2ecxn5NNiLbeBo64zbSWzxMn00zeV8u+jjFCZEvrhj4fk2
+	 UIu4xsvrcCXWdgsFmkGyfYqcFL0kk/lo88ySk8YjNKVaFigXGZMX6r9zxYbhEBAWtG
+	 Gu8spdGt7CJt+HuUtbElFiPrbYnMSuun7FFw/8sVrHAhq4Vezyj7nQuP2naRAMivbW
+	 rfFAzNBFltajEbwXV80uSxijUePi6fGMIZd4OsItBy+YZV53YIf4qkEBkIbFPB5uxK
+	 gj+Q+4fQcAuytPiD1f3T7DQj+wl76tvGUQ1wnPgY19j11rMRT4TvvuRUm6vkoIl0N8
+	 VXZ5SImTr7BLg==
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -68,31 +49,113 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207-axp192-v8-3-26fc6a4890b4@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
+From: Brian Masney <masneyb@kernel.org>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ andriy.shevchenko@linux.intel.com, lee@kernel.org, 
+ mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
+Date: Mon, 07 Dec 2026 19:22:53 -0500
+Message-Id: <179668937303.102703.17716783764338773590.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3126; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=tt5SUBzV885XNOVX5fGgmLgQ+cD+5iTRe2UOgbCwmHs=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFfe9uXG7RYMb4fJV46pnlVTnJTe2B/G//i3mlqz2tC
+ TkgtO5ORykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABPhXMfIsCOogZfN8rP25NUb
+ W/6+CpIIePFgV1bf2jUVa25/DQm0jmFkuJdfJhp26+rUwpwz357wbml2FVh7QfRN/qp3/3i3R86
+ N4AUA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
+Hi Tian,
 
-On Mon, 07 Dec 2026 13:39:23 +0100, Molnár Máté wrote:
-> The AXP192 was added to the binding without its regulator specifics, so
-> AXP192 boards fail dtbs_check:
+> Clock cleanup walks the parent chain with clk_unregister(), which
+> does not free the separately allocated providers. It also misses the
+> enable gate when divider registration fails before updating the chain
+> head.
 > 
-> - x-powers,dcdc-freq falls into the 1800-4050 kHz branch meant for the
->   AXP22x and newer, but the AXP192 DC-DC runs at 900-2025 kHz with a
->   1500 kHz default.
-> - LDO2 and LDO3 share one input pin, LDOIN, which has no supply property.
-> - N_VBUSEN is an input on the AXP192, as on the AXP20x, so
->   x-powers,drive-vbus-en does not apply.
+> Track each successful registration and use its matching destructor in
+> reverse order. Export the fractional-divider destructor for modular
+> LPSS users.
 > 
-> Also note that the AXP192 DCDC2 takes the same ramp delay values as the
-> AXP209.
+> This issue was found by our static analysis tool under development.
 > 
-> Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
+> Fixes: 4b45efe85263 ("mfd: Add support for Intel Sunrisepoint LPSS devices")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 > ---
->  .../devicetree/bindings/mfd/x-powers,axp152.yaml   | 35 ++++++++++++++++++++--
->  1 file changed, 33 insertions(+), 2 deletions(-)
-> 
+>  drivers/clk/clk-fractional-divider.c |  1 +
+>  drivers/mfd/intel-lpss.c             | 29 ++++++++++++++++++----------
+>  2 files changed, 20 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/clk/clk-fractional-divider.c b/drivers/clk/clk-fractional-divider.c
+> index c8e00d75cd14..c8a480d0246b 100644
+> --- a/drivers/clk/clk-fractional-divider.c
+> +++ b/drivers/clk/clk-fractional-divider.c
+> @@ -330,3 +330,4 @@ void clk_hw_unregister_fractional_divider(struct clk_hw *hw)
+>  	clk_hw_unregister(hw);
+>  	kfree(fd);
+>  }
+> +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+This would need to be a separate patch. Take a look at commit
+39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
+APIs"). clk_hw_unregister_fractional_divider() was added to
+include/linux/clk-provider.h, however it wasn't actually exported, and
+is not used anywhere. This looks to me that the original intention was
+this should be exported.
 
+> diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
+> index 29f30ef0da99..d703c7b85129 100644
+> --- a/drivers/mfd/intel-lpss.c
+> +++ b/drivers/mfd/intel-lpss.c
+> @@ -81,6 +81,10 @@ struct intel_lpss {
+>  	const struct intel_lpss_platform_info *info;
+>  	enum intel_lpss_dev_type type;
+>  	struct clk *clk;
+> +	struct clk *clk_root;
+> +	struct clk *clk_enable;
+> +	struct clk *clk_divider;
+> +	struct clk *clk_update;
+
+The struct clk should be in the provider; these should be clk_hw.
+
+>  	struct clk_lookup *clock;
+>  	struct mfd_cell *cell;
+>  	struct device *dev;
+> @@ -276,15 +280,16 @@ static void intel_lpss_init_dev(const struct intel_lpss *lpss)
+>  		writel(value, lpss->priv + LPSS_PRIV_SSP_REG);
+>  }
+>  
+> -static void intel_lpss_unregister_clock_tree(struct clk *clk)
+> +static void intel_lpss_unregister_clock_tree(struct intel_lpss *lpss)
+>  {
+> -	struct clk *parent;
+> -
+> -	while (clk) {
+> -		parent = clk_get_parent(clk);
+> -		clk_unregister(clk);
+> -		clk = parent;
+> -	}
+> +	if (lpss->clk_update)
+> +		clk_unregister_gate(lpss->clk_update);
+
+I think a cleaner way to clean this up is to register the clocks with
+devm_clk_hw_register_gate() or one of the other variants available.
+
+> +	if (lpss->clk_divider)
+> +		clk_hw_unregister_fractional_divider(__clk_get_hw(lpss->clk_divider));
+
+It looks like you'll need a devm_ variant created for the fractional
+divider, which should be a separate patch as well.
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
