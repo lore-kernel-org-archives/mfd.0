@@ -1,77 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717099;
-	b=jVMnfJKxI5qZuevGkNCmlUcVXqonfcKyWkqlwq2sErRTg/Y7BYfNiSWsUaYEXoku1uWI
-	 iEtwu/o4nq4bBNdLubvtyAIgFO0nk/xecKLlCTI5AVJ0yin4j65fWFN4vvJhrkaZg1kuP
-	 TKnUuocyhb91J0Gy8SWG+gG2IZDpsnGO1YvVNciUTsJLy+/g+34E6FQDSYKWNpZTL4zA+
-	 RJDjaOeRbH4wMTXKAyVUZM0sQjf5QsbCTiW8L184YKL5f+f8aPMsByb2cAmMmpWMSYXCq
-	 xxPONsnXniqLP+6CTFt81ChsseFsRLpMcQRcP2EfpL5KK1g2UId29j72vttef367jZw==
+	t=1796720130;
+	b=wcoUDGTnhCxx4funWjll7hmUBzpXddN6II7e1Ua3CDLA3nzwBuIeXxdGAOOcPU3aBHbA
+	 UhN+Bob3ypEU+7b/HWlO7ufAYLb9ldMpvnS6l0eKAs1HtG9NqOCnfqzygnAwx3lVMmQME
+	 W1POGrEvmR/LyhNyPynTy0wmhvwCmkMNhPdqcjvCD46FeH7Cway0z9xTg9zDXiL2xQWyn
+	 +x0jKIu7N9M2LMNQlZ+265mJkhBV/BD8lA11FIlVK2Tpot+45wdfQIwgX3waGggOeCzOt
+	 F00WzQCi8ZtwKVWRMzc3MvsUmJLUdC9BR5Is+HYij79BRnxNM/T75lzrXJY0kqEUQ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717099;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=LO0l5uyjM0zOk2B8s+64ldGtK/jJ6OYZn+ssv4OJmPY=;
-	b=IL2GVB2ZFyGC1kDZ+M6gaGK2uN461d834FOoi9foejpmVKqoui2ywoYaxrxGIig4VoeJ
-	 LeOtUksHX5eKmYGgjgHiIwbq+WuAfXWkUOubDRaHsfJDIbgTtDdE25Pls0Dwz6pUpFVPA
-	 71PwKp7p+Aretw5gw1PV/IsRAAVF3YP8xGoeJE1OvCJQRrElh70pzVkt3ndn6CBUCnTkN
-	 K3xNOQc6dIcPffZkREJAfql9zsMuD9/XAIaoFZtRyNBmYZTGx5VZO/5yImIO+AR+m2j8X
-	 9D/wzIHuWVHNDD56e4+Rr3WKxjVxSSeONIDamOZEX1pg/lTMweETuIvArF25oAQ1gSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720130;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+	b=gvQGtC+suEN5u3M8m90NiogBtcb74GKX31FkFX+bEahgf9v1v17fYH1/rAy1MJZOGHYu
+	 FF1cZa0ZM4mtjmWkBwaJBIgVZ8LaRSKMzwxes6mWm3TeamEeQCsEHUI4se3ROmT9Jt8LE
+	 PnLgJYiCAzHVtVTNG5TLFdicCzEU6sj+N57TuPYkuSAl7CTzD+BumIfyL2+w3ut8jRYMn
+	 RBeK9BF61m9peGe4iOvoz7lCk0hVuw6d3Z2XqWrIn3FJenrIUm2iX7MAqOZX3tgErsiXk
+	 S2Tx+sMGTxbjr6KLXXrO8sTXoaYhlprCrlNc2p5adUhmwh+qnOi3/o8IkWkhrOzROEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgAsWGR1;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eeDbDhOF;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66416606A31D
-	for <mfd@lists.linux.dev>; Tue,  8 Dec 2026 08:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66416606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6499E606A32D
+	for <mfd@lists.linux.dev>; Tue,  8 Dec 2026 08:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6499E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WgAsWGR1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eeDbDhOF
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-387486ad5abso7682475eec.0
+        for <mfd@lists.linux.dev>; Tue, 08 Dec 2026 00:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796717099; x=1828253099;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LO0l5uyjM0zOk2B8s+64ldGtK/jJ6OYZn+ssv4OJmPY=;
-  b=WgAsWGR1wjSKu9vPaNz1D7MmRoayJ/mpGl7gHflw2Z7gsBSYmroN4REI
-   GoN1nGB1DzInwxyDR6BjAQU0iG2LyIlRdEoPCiH4LcX6K1J9CXM7CAmH4
-   kDtE+rSTOeq4i6Q21tXyt3tPjgR2XsVazogqwFMndaqybFVcTr0s7GDlr
-   W626B4cexOGU5c/oultSjLw1ZDJsBdPRllPp1ofXiUiLdxdQn8PeG0jcn
-   CHJBxbU3+qn6PGSl6RWsA/z9yQMP95YgKnKx3hAEVZB3KzJl/RBWYFTjg
-   oRvxuFlf+Z3RYEiRA3B/NPgMjCSpw19sAqdGMRlB+H2uyUj1oqD6gM4g0
-   A==;
-X-CSE-ConnectionGUID: gyR6FHJ9T/KBjywPdKujeQ==
-X-CSE-MsgGUID: jEJ7m4fzQO+w55dNiUktiw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5653483"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5653483"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:04:59 -0800
-X-CSE-ConnectionGUID: xVC5ZY1uQ9y5m8H7mop1DA==
-X-CSE-MsgGUID: rZfMgUncRC2mEUSX3UUhEw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14700915"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:04:57 -0800
-Date: Tue, 8 Dec 2026 10:04:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, lee@kernel.org,
-	mika.westerberg@linux.intel.com, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: intel-lpss: Fix potential clock provider leaks
-Message-ID: <axe6Jo5MI-cCixrU@ashevche-desk.local>
-References: <20261206014238.3413239-1-202300460064@mail.sdu.edu.cn>
- <179668937303.102703.17716783764338773590.b4-review@b4>
+        d=gmail.com; s=20260707; t=1796720130; x=1797324930; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+        b=eeDbDhOFXTuUMnRSbw7KtndHRz2e0L+hWs51+CBOUcKh1KtWq4cVxY3st6g1S0nynV
+         3+kZ3V+hYnRUlJTm5bDX29ZbKIxtDXFjOniXncih1SR9ERS/9oPxxJ984n+RrbEV23n4
+         sZPMA0uvFPcrVZPhMB0N+uLSv0zfEp875M5nMzq96TQL/9iI2RbPRZe6zTd+Li32UATu
+         gpd3jsrYHbVe87qK9bzaUOMftilPfrv72hiKoDv2qCjG0pzfKwM/D/twRjnaR9kGe/mc
+         JFyjkFixssi6nO4mV+vXBuB2TJuPn+E7K7Zm6zmc/YcBZrZsp0SmKb4K0NnCcje+kaW/
+         hnug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796720130; x=1797324930;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+        b=WBEOUg/FufCmuD6JNvwjNpmsueX+snmjsdLgOvd7MNqCorKzAHpucr5hHeOp/sInHQ
+         0j7v9W7YcVX2nrCM1ZzOK1GKFSfwfZ1L1R6nQREzZpdFV+p+V4mK1xFx14D/sFkN34HS
+         JHgMaXFbTL4aZ5gprv2SHW52Thoa6GErVvNDbch47OPRadeWCUiumrHe5La4NIl1UWbf
+         gfgIEFrBN56S7hfW89I7eD6S22sBBwsZL5DstD57YsdLJJJJcJ44J2Kq+TH9+pjJHkUQ
+         Sw2b2b4daatZi2EB4kzKk08KCcdHFhHdiCSBJOfe6dKB4K9V1dbWPmd3vLM0YrzxBjRD
+         aqTw==
+X-Forwarded-Encrypted: i=1; AL+hErHeSTZdXkpTQ76apBbuwTyuHGXKDgqpLAMO1xaqRqrZrcAF7Rce9SvkrEwvGjMJ6c9uIYE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFy3maxTckWp/I1AA8yN5tHZVW08lKoPxyXl/PmFOzNGLMk5wEK
+	jkXBm/HuiN+LsQEdF180UXqmMh3KmFfso0lx1Bh/UeeG77jt+Jpd2YE=
+X-Gm-Gg: AZFdTZdrGQ1pNkBhaNr0d8tG/8Tv0+m1NEEqmrV5d9/iTuEPLiu/gK35obKF4Yj1TDG
+	1sb6DqUPaauCO77Q2dsjd51ZsldYDlcfZRVp02JONtw3lmgQakFP7CdOtRu+WJ5R9TvgfeXvgKH
+	P1ApREEZyyvyRBmd8AnLDyV4GGRBwAVIDB6Feem2SGy58+YqXW8zn9rm51Io3kQyy7UR8o1eb/+
+	58WsXOMH92a2K7QlwxR0ZPeMKN0ETy6TbTefsd9+NLnOV2Q+bsPlNfASfJ8Je7t7wljUPqh13r2
+	XPbev4GsHtroe75U8G0DXPUeqYTG7ku8bUmX9R8KxQZXTsGYQXiSqpZS+T4f7PvZFr3VszRRJg2
+	CS4Ihah7sLDN5KlfhK9PcXUpvX0JC4CXu9JYqMZl9VuYf59df60Z3Hw3uITSzjkaZPrEe7Czt+J
+	+Fwl7Boga7awvhvZ0HqR7CtdjGjTtfKWun/DmpwdkfZJgBKHCu8WGI0A4ouEIfcf7lkLCjgoXrM
+	ZafYEjxHppQkkDmeRceWccBfgPXsA+yuAh+LDzLRurGmrn4UZX9sSQYbdQI7GlopHBrUie1JWAw
+	TioPzGZkLCZvuCUoD5gtx9713fnpE5qtSKU2JGqL+WtN0qAUTmVSrvupUlyPSwdFCg==
+X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr18970076eec.2.1796720129270;
+        Tue, 08 Dec 2026 00:55:29 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm56475527eec.19.2026.12.08.00.55.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 00:55:28 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: jic23@kernel.org
+Cc: alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jmorris@namei.org,
+	keyrings@vger.kernel.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Date: Tue,  8 Dec 2026 03:55:06 -0500
+Message-ID: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206225510.5bda292a@jic23-hlaptop>
+References: <20261206225510.5bda292a@jic23-hlaptop>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -81,48 +149,17 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179668937303.102703.17716783764338773590.b4-review@b4>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 07:22:53PM -0500, Brian Masney wrote:
+> This turns up quite a bit with devm_ actions added to unregister it again.
+> Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+> I would be a little more complex as it would need to allocate storage for
+> the two pointers needed to unregister but not too hard and there
+> are a lot of devres examples that do this to copy.
 > 
-> > Clock cleanup walks the parent chain with clk_unregister(), which
-> > does not free the separately allocated providers. It also misses the
-> > enable gate when divider registration fails before updating the chain
-> > head.
-> > 
-> > Track each successful registration and use its matching destructor in
-> > reverse order. Export the fractional-divider destructor for modular
-> > LPSS users.
-> > 
-> > This issue was found by our static analysis tool under development.
+> If that's for some reason not acceptable outside this driver you could
+> still have a local version.
 
-...
-
-> > +EXPORT_SYMBOL_GPL(clk_hw_unregister_fractional_divider);
-> 
-> This would need to be a separate patch. Take a look at commit
-> 39b44cff4ad4 ("clk: fractional-divider: Add hw based registration
-> APIs"). clk_hw_unregister_fractional_divider() was added to
-> include/linux/clk-provider.h, however it wasn't actually exported, and
-> is not used anywhere. This looks to me that the original intention was
-> this should be exported.
-
-Maybe because it was never needed in the current design?
-
-I think the patch is bogus. It states that providers are allocated separately,
-which for instance is not true. It's a subtree with the following link
-
-Root clock (per device) <-- Enable gate <-- Fractional divider <-- Update gate
-
-If it fails at any stage of the creation, it removes them in reversed order
-(from a deepest *successfully registered* child to a parent).
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+I agree that this should be a devm_ action but IMO it should be a separate patch
+outside of this patchset, as it does not really make sense for a generic change to
+be in a driver addition.
