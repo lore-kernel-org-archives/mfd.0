@@ -1,85 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796764500;
-	b=1WW5PJNiiOpOZJRaWwviOSe26DFy49Pg+dGN39+vYrWSdwGO9+OuD68Y9jTKsAljM8+f
-	 WzE84zHiIeXEFXWUlTvhLzJ/gNNS5Ppza9HjwEOwc8QPuwxNo2xB0zrx/ZMu3CiTQ7//j
-	 Prp3bHMuJXIxp575fGXfu3hYazODfwLUf5gA+qMY0tkfX1koZVTwCGC0qa9NDPCMa6gYl
-	 ItK1UVWNLC1GIPE7LTG+4fMPfSIWt1eWEx8VoztQe3bIZq3EULZoO4eDf57ybxsyKCSYz
-	 54FW9ja7uPeV0YB46A/FbVawJqkXyvgaMfTawOlYApKWJSqJjRm74kwQFTeC3ipwYIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764500;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=s06+/wZxfMBn5BRsV8yYOfoq/jTQld41KAT2eChjZ08=;
-	b=s0/AVkmPBypA874llX0ShskFn08WAhRlPW0SGQ74dck+CNKwgxNFASyFlftegsoVj4pX
-	 khrZwtK6Q5feqSzgcUOGIy1jqEdEgUV0kYa76fPatCuFJZI4EhDMEvkqMOlo3kQwo6tGS
-	 sB0Z7ZiHuH0H4R5VihOjAqde0AJK2Coz4mNW5Lsx4XW6euuAd1F4pd4bjLfxPGOFUhIKQ
-	 P11b6Xj2l9ZLUQ/N54uv1Wp+X0addxE4GXhxCpsKSY+fHu3MPyMvOrniJ5/EsY16MR+bQ
-	 CTIENsgcRenx60LfOnHrbiIYPNqrYLbmXXpxMbgemagGtu8ldMQ3I4060EuHllllyMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iki.fi;
-	spf=pass smtp.mailfrom=iki.fi;
-	dkim=pass header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=E2On7SYA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.185.170.37
-Received: from lahtoruutu.iki.fi (lahtoruutu.iki.fi [185.185.170.37])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796767497;
+	b=EanGb+OUC694CE0QMZR/M9sfve4xzOjpEoOTykxz2PJ+AfyMkFimmBnIMscrmV3MN4tq
+	 bcKzxXDAPAixxkbBRy+1AKRzcbXN1k5elefR7GWKco+FIrXVf0cSqxopuAzotn54012oE
+	 rM/xaPK7QtGmqfVU/48nqUtedRd/oFBg8BQ+ut4FFRTq0BuNzPGgyPwxK1EU1QfOOd9/f
+	 Y4X8WKQPTUxbHM2cqKQTxQIKHGPsRmpJQCEjkRBJ0LBDTAjJKn5du3aaoMALquZ+MRjGT
+	 1i+agEj+rpqGrur7ZGworxyensbMW3w3aXaaRKX8HLstmWWHMzHCLLek2+evh5X7+fg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767497;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=elTBabJbfANjit60uPXtWNNwnwkGNaqG41qdYCSbbpk=;
+	b=jgU5Z/0v8XhzAIiw06CWuBrOWeTAnAf5zN0UH6qfbjzqldzqvTpBZcw+MqOnK5uvErE+
+	 pLwHYJewN4BDPiWr2nZRFr/KmAMO1vWQP8GQQGaI06ypnCRUguQbQpgADwevBvPScGx0o
+	 hc5kLZtROBjDZM90ag9NgH91Mo+DpPUb/lUfV5QrnR3+KjBs3J02SPES3RlFmsIu333/1
+	 K6fIl14HK/JRsdIhz6P5s+FQUfdcNZ0NZlRsjQCApfr7IZbmd5H8HxSNem9ajI4EBIDIK
+	 luAvh02uRvITU+v5yroFQps+hlHsbhW6w+5Zdk7kHfzIq4sJWlWahrgkppRWFf6+p6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=K1YT4mmP;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8181606A333
-	for <mfd@lists.linux.dev>; Tue,  8 Dec 2026 21:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8181606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iki.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iki.fi
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C77B606A31D;
+	Tue,  8 Dec 2026 22:04:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C77B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=iki.fi header.i=@iki.fi header.a=rsa-sha256 header.s=lahtoruutu header.b=E2On7SYA
-Received: from darkstar.musicnaut.iki.fi (84-230-207-251.elisa-mobile.fi [84.230.207.251])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: aaro.koskinen)
-	by lahtoruutu.iki.fi (Postfix) with ESMTPSA id 4jkWvB2fbDz49Q33;
-	Tue, 08 Dec 2026 23:14:46 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi; s=lahtoruutu;
-	t=1796764487;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=s06+/wZxfMBn5BRsV8yYOfoq/jTQld41KAT2eChjZ08=;
-	b=E2On7SYAYvS+sRu27rNvadXi2VztrKX7YRPUN0u5P5nUsPhMkDsg9OyQkNSvlEotuQKUeL
-	5+trY3fWaS9/n84tBo2yNh+sONLeWQXXhMdHkQbFacTIjOxviABkXJ+yV6WrzxBT9EDwDR
-	Z18qn8htSLVaXOMBw1jv+nYp+go58MmOUjeL/nCss2Vo/UZtNVJTrJU1qAEMmzSFCSB5aI
-	5KEa49tAtlT7P8Fv2c/9GFQTbk7UrIJIT5ypSZePyZLgUV00UQjYHgw+XgcNhDXdm5zByG
-	zAFftu2QNjfYVbKwXp0TZ7s2xMnywAUe5uAvhlyWpvYeq8AuigVjUSxlOiXtOw==
-ARC-Seal: i=1; a=rsa-sha256; d=iki.fi; s=lahtoruutu; cv=none; t=1796764487;
-	b=JE8iSe3Gnx+jw3Oq3u0kLHSxMgX4HJkjWNmlDL1+NSarYnvc8tAxbI329BXq2ZlDX09D+y
-	3IEjX2DywZ7ARybESooDTjXLRQukPx7sglVTn6jUNMrKOFA3yTjSDl9uvJJtyekrOzcaVW
-	NQWJpS9A0UR9R1m3yPhlX2VaRgnbh8F6KXNUvz/HiHUwQJUdSV/1RTSnKsyVYT3yRPqnk9
-	QfENkQ7cZh7u5FoJJBtFqhGqvpJmZ9Ugl7W/wxkq/TDP6H2fQ9M4C+2Z167DGajHbM4TuU
-	eocuA255BCZoRytNQKWDP/3iLv3NTyCJ1iELaqZ/iW+sIbSvjBcuYlY0g1NHmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=iki.fi;
-	s=lahtoruutu; t=1796764487;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=s06+/wZxfMBn5BRsV8yYOfoq/jTQld41KAT2eChjZ08=;
-	b=gb0v/SQIcqXxGeOa3pfi401Bl6wmqnFdUy4qplHk2MK+GnHoCAvUyUVhejidLeznGSBKoQ
-	e7Ltp41d5dqMCjN+HnSzy2T9J3z9aE1Bv4+F3Iw2c0VmWEngXMyZAbpapOw6Fzpmrwo7VG
-	1+y3Lgs/CRNP4Xd2uyc5OjmOS057waTYJEVrnrm273okXrgLoO78rVSKE3QbcPrCGAgTgn
-	h8KeSFvopj03uTw24EvwdQp9AN7ubUTjz4B687Trpd0UELQRa7y1elFvQ7ZGx8C2xJOjJ+
-	R9rQyETmaI9hLuiEG6Qo1Q0HJD4nzYG3tLEP7GLYEFb4BBnjlb/n8DSS1ef86Q==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=aaro.koskinen smtp.mailfrom=aaro.koskinen@iki.fi
-Date: Tue, 8 Dec 2026 23:14:44 +0200
-From: Aaro Koskinen <aaro.koskinen@iki.fi>
-To: Shaunak Datar <shaunakkdatar@gmail.com>
-Cc: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH] dt-bindings: mfd: nokia,retu: Convert to DT Schema
-Message-ID: <axhzRCKTODvw80YF@darkstar.musicnaut.iki.fi>
-References: <20261207221902.425000-1-shaunakkdatar@gmail.com>
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=K1YT4mmP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=elTBabJbfANjit60uPXtWNNwnwkGNaqG41qdYCSbbpk=; b=K1YT4mmPWUscZTYab2D596lNWO
+	4U2pbS1Gb3ckjGl5NaxhTFcWPXLqjYqY6/feVLnct0+n1yaEAL8cmvVfSr2AyqxsYwryIVweYUG+Y
+	ZtRyae+Hjf31dDxqkv+JcyH4VaNXktkchZ/khIcDT4K9yCEOcoUxevLTrJYio0GUQlxE4u6fKmJok
+	RUafCK1HeNUWzZXTqdZ0FkDei59KfyCW6hv0+fVyBY5E7jcVTSk1nDv9s51zmF0Qp3r0fNiEk/pRN
+	2gB+HeiXPPJPd7oRz49Zp8g82cfu87Mzr5cv4e/DzZ3Xe0cAspK+cTXRD9J9ZpdUq4F982h/GXuaI
+	XIBph5tw==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Conor Dooley <conor@kernel.org>
+Cc: Damon Ding <damon.ding@rock-chips.com>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <ukleinek@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, William Breathitt Gray <wbg@kernel.org>,
+ Lee Jones <lee@kernel.org>, Amin Gattout <amin.gattout@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Alexey Charkov <alchark@flipper.net>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev
+Subject:
+ Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+Date: Tue, 08 Dec 2026 23:04:44 +0100
+Message-ID: <EaL-0bImRs6JRp2icNWyxg@sntech.de>
+In-Reply-To: <20261208-sharpener-shorter-987c41b2b587@spud>
+References:
+ <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <Ts7gRT1FR8WjMu8wwO-syA@sntech.de>
+ <20261208-sharpener-shorter-987c41b2b587@spud>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -89,112 +80,210 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207221902.425000-1-shaunakkdatar@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 08, 2026 at 03:49:02AM +0530, Shaunak Datar wrote:
-> Convert the Nokia Retu/Tahvo binding to DT Schema format.
-> 
-> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
+Am Dienstag, 8. Dezember 2026, 20:54:25 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Conor Dooley:
+> On Tue, Dec 08, 2026 at 01:28:28PM +0100, Heiko St=C3=BCbner wrote:
+> > Am Dienstag, 8. Dezember 2026, 07:54:37 Mitteleurop=C3=A4ische Normalze=
+it schrieb Damon Ding:
+> > > Hi Conor,
+> > >=20
+> > > On 12/8/2026 3:48 AM, Conor Dooley wrote:
+> > > > On Mon, Dec 07, 2026 at 08:30:22PM +0800, Damon Ding wrote:
+> > > >> From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> > > >>
+> > > >> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+> > > >> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, intro=
+duces
+> > > >> several new features, and consequently differs in its bindings.
+> > > >>
+> > > >> Instead of expanding the ever-growing rockchip-pwm binding that al=
+ready
+> > > >> has an if-condition, add an entirely new binding to handle this.
+> > > >>
+> > > >> The PWMv4 hardware is a multi-function block: PWM generation, capt=
+ure
+> > > >> and other functions share the same register range, clocks and
+> > > >> interrupt. Model the shared resources in the controller node and
+> > > >> describe the individual functions as child nodes, whose drivers li=
+ve in
+> > > >> their respective subsystems. Only one function may be enabled per
+> > > >> channel at a time, so the function is selected statically by enabl=
+ing
+> > > >> the matching child node.
+> > > >>
+> > > >> The controller can use the "pwm", "osc" or "rc" clock as its worki=
+ng
+> > > >> clock. And the interrupt is used to signal events of the individual
+> > > >> functions, such as the end of a capture.
+> > > >>
+> > > >> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.co=
+m>
+> > > >> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> > > >>
+> > > >> ---
+> > > >>
+> > > >> Changes in v6:
+> > > >> - Model the PWMv4 block as a multi-function controller node with
+> > > >>    function child nodes instead of a single PWM controller node.
+> > > >> - Add child bindings for the PWM generation and capture functions.
+> > > >> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+> > > >>    "ROCKCHIP PWM".
+> > > >> - Describe the clocks as controller working clocks, and select the
+> > > >>    source statically via "rockchip,clk-src".
+> > > >> - Drop the Reviewed-by tags, as the binding was substantially rewo=
+rked.
+> > > >> ---
+> > > >>   .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 140 ++++++++++++=
+++++++
+> > > >>   MAINTAINERS                                   |  13 ++
+> > > >>   2 files changed, 153 insertions(+)
+> > > >>   create mode 100644 Documentation/devicetree/bindings/pwm/rockchi=
+p,rk3576-pwm.yaml
+> > > >>
+> > > >> diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576=
+=2Dpwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+> > > >> new file mode 100644
+> > > >> index 000000000000..b9ab894c9485
+> > > >> --- /dev/null
+> > > >> +++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.ya=
+ml
+> > > >> @@ -0,0 +1,140 @@
+> > > >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > >> +%YAML 1.2
+> > > >> +---
+> > > >> +$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
+> > > >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > >> +
+> > > >> +title: Rockchip PWMv4 controller
+> > > >> +
+> > > >> +maintainers:
+> > > >> +  - Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> > > >> +  - Damon Ding <damon.ding@rock-chips.com>
+> > > >> +
+> > > >> +description: |
+> > > >> +  The Rockchip PWMv4 controller is a multi-function hardware bloc=
+k found on
+> > > >> +  several Rockchip SoCs, such as the RK3576. It supports generati=
+ng PWM
+> > > >> +  signals, capturing PWM signals and several other functions that=
+ share the
+> > > >> +  same register range, clocks and interrupt.
+> > > >=20
+> > > >> +  The node describes the shared resources of a single channel. Th=
+e individual
+> > > >> +  functions are described by child nodes, whose drivers live in t=
+heir
+> > > >> +  respective subsystems. Only one function may be enabled per cha=
+nnel at a
+> > > >=20
+> > > > Driver subsystems have nothing to do with a binding.
+> > > >=20
+> > >=20
+> > > Got it. The binding should describe the hardware instead.
+> > >=20
+> > > Will drop the driver-related comments in v7.
+> > >=20
+> > > >> +  time, as they share the mode bits in the control register; the =
+function is
+> > > >> +  selected statically by enabling the matching child node.
+> > > >> +
+> > > >> +  The controller can use the "pwm", "osc" or "rc" clock as its wo=
+rking clock.
+> > > >> +  And the interrupt is used to signal events of the individual fu=
+nctions, such
+> > > >> +  as the end of a capture.
+> > > >> +
+> > > >> +properties:
+> > > >> +  compatible:
+> > > >> +    const: rockchip,rk3576-pwm
+> > > >> +
+> > > >> +  reg:
+> > > >> +    maxItems: 1
+> > > >> +
+> > > >> +  clocks:
+> > > >> +    items:
+> > > >> +      - description: Working clock of the controller, from a conf=
+igurable PLL.
+> > > >> +      - description: APB bus clock used for register accesses.
+> > > >> +      - description: 24 MHz crystal oscillator clock, fixed alter=
+native source.
+> > > >> +      - description: 400 kHz RC oscillator clock, fixed alternati=
+ve source.
+> > > >> +
+> > > >> +  clock-names:
+> > > >> +    items:
+> > > >> +      - const: pwm
+> > > >> +      - const: pclk
+> > > >> +      - const: osc
+> > > >> +      - const: rc
+> > > >> +
+> > > >> +  rockchip,clk-src:
+> > > >> +    description: |
+> > > >> +      Select the clock source of the PWM controller. The "pwm" cl=
+ock comes
+> > > >> +      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is t=
+he internal
+> > > >> +      RC oscillator.
+> > > >> +    $ref: /schemas/types.yaml#/definitions/string
+> > > >> +    enum: [pwm, osc, rc]
+> > > >> +    default: pwm
+> > > >=20
+> > > > Why is this a fixed property of the hardware?
+> > > >=20
+> > > > Should this not be a runtime decision, selecting that which best ma=
+tches
+> > > > the current request?
+> > > >=20
+> > >=20
+> > > The clock source is fixed at board design time rather than chosen at
+> > > runtime. The CRU clock provides the highest precision, while OSC and =
+RC
+> > > keep the PWM running in deeper suspend states. The required sleep lev=
+el
+> > > of the PWM consumer is therefore decided when the board is designed. =
+=46or
+> > > example, a breathing LED may use RC to stay active in deep suspend,
+> > > while a regulator may use OSC to work in shallow suspend.
+> > >=20
+> > > I also considered keeping the CRU clock at runtime and switching to
+> > > OSC/RC on suspend, but PWM is commonly used for regulators and LEDs, =
+and
+> > > switching the clock source would break the continuous PWM output. That
+> > > makes a runtime switch undesirable.
+> >=20
+> > Hmm, the firefly-rk3576-pc is the only schematics I have for a rk3576,
+> > so this might be inaccurate. But I'm wondering where the board-level
+> > design choice for the clock source should be visible.
+> >=20
+> > I do understand that a pwm driving a regulator should not change it's
+> > clock-rate/-parent while running, but where does that affect you while
+> > the pwm _is_ running?
+> >=20
+> > As far as I know both the regulator and pwm frameworks go to great
+> > lengths to not touch running settings when creating regulator instances?
+> >=20
+> > So the only thing touching the clock-rate is rockchip_pwm_v4_write_wf()
+> > the pwm write waveform callback, and this should be called just when new
+> > pwm settings are written anyway?
+> >=20
+> > Am I missing something?
+>=20
+> I assume the case where linux is the one turning on the regulator on and
+> then wants it to stay on during suspend, so needs to pick !pwm or
+> similar?
 
-Acked-by: Aaro Koskinen <aaro.koskinen@iki.fi>
+right ... didn't think enough about suspend - that parts of the clock-tree
+might get turned off - and only the individual clk inputs might be
+available then.
 
-> ---
->  .../devicetree/bindings/mfd/nokia,retu.yaml   | 52 +++++++++++++++++++
->  .../devicetree/bindings/mfd/retu.txt          | 24 ---------
->  2 files changed, 52 insertions(+), 24 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/mfd/nokia,retu.yaml
->  delete mode 100644 Documentation/devicetree/bindings/mfd/retu.txt
-> 
-> diff --git a/Documentation/devicetree/bindings/mfd/nokia,retu.yaml b/Documentation/devicetree/bindings/mfd/nokia,retu.yaml
-> new file mode 100644
-> index 000000000000..f3570cae4ff3
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/nokia,retu.yaml
-> @@ -0,0 +1,52 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/mfd/nokia,retu.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Nokia Retu and Tahvo multi-function device
-> +
-> +maintainers:
-> +  - Aaro Koskinen <aaro.koskinen@iki.fi>
-> +
-> +description:
-> +  Retu and Tahvo are multi-function devices found on Nokia Internet
-> +  Tablets (770, N800 and N810). The Retu chip provides watchdog timer
-> +  and power button control functionalities while Tahvo chip provides
-> +  USB transceiver functionality.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - nokia,retu
-> +      - nokia,tahvo
-> +
-> +  reg:
-> +    maxItems: 1
-> +    description: CBUS slave address of the ASIC chip
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    cbus {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        retu: retu@1 {
-> +            compatible = "nokia,retu";
-> +            interrupt-parent = <&gpio4>;
-> +            interrupts = <12 IRQ_TYPE_EDGE_RISING>;
-> +            reg = <0x1>;
-> +        };
-> +    };
-> diff --git a/Documentation/devicetree/bindings/mfd/retu.txt b/Documentation/devicetree/bindings/mfd/retu.txt
-> deleted file mode 100644
-> index df3005dd3e3c..000000000000
-> --- a/Documentation/devicetree/bindings/mfd/retu.txt
-> +++ /dev/null
-> @@ -1,24 +0,0 @@
-> -* Device tree bindings for Nokia Retu and Tahvo multi-function device
-> -
-> -Retu and Tahvo are a multi-function devices found on Nokia Internet
-> -Tablets (770, N800 and N810). The Retu chip provides watchdog timer
-> -and power button control functionalities while Tahvo chip provides
-> -USB transceiver functionality.
-> -
-> -Required properties:
-> -- compatible:		"nokia,retu" or "nokia,tahvo"
-> -- reg:			Specifies the CBUS slave address of the ASIC chip
-> -- interrupts: 		The interrupt line the device is connected to
-> -
-> -Example:
-> -
-> -cbus0 {
-> -	compatible = "i2c-cbus-gpio";
-> -	...
-> -	retu: retu@1 {
-> -		compatible = "nokia,retu";
-> -		interrupt-parent = <&gpio4>;
-> -		interrupts = <12 IRQ_TYPE_EDGE_RISING>;
-> -		reg = <0x1>;
-> -	};
-> -};
-> -- 
-> 2.53.0
-> 
+So I guess the property in the binding is fine then?
+
+
+Heiko
+
+
+
+
