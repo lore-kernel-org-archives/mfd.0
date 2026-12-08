@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746314;
-	b=sZniZaanASY4NCPdaha51cpQVSO8dpV+yrgfeMByS14Rx1b0Xk4lzukMKN1m+xKj53St
-	 2oIDGUx5VBtMsL47LzuL3/+wOIXT/ReQck1f7ORA3TjTI+xekw1Zu9vBUBXh07NTEqbba
-	 Q+C/9zffoly7cF1flwdvmFjxHPx0IQMrWRCXAr/mwDQZuPjtF8dhLFrUA/4xekqp/+cPP
-	 xkbfQRrZSlbBad2NyLzZaxd/3d4PORWjFreRJ1WXGO8ibo5Ja2468u9y2gy+/q57vIC1H
-	 VG3aLj9HBdhOEug96D3kCTAYBdj7RPcmUYMC4vCjumEXJGxuK7YBJFJyewLelRA8fEw==
+	t=1796748423;
+	b=IV2Qz7/d2ggLbIy5pCJaRvPKFqHFASuog/TuHbgnLL6lf8VPVv2BfE0sZN4Pm4NJHvmH
+	 6IVTWHTabYl7AmpO4wYcNtJ3EFNBNGArYYYxP53oA0qI0nO/Fy08JoaeOrij8Sbmd0Yi8
+	 DDpgnLTlwPqt9D4ZdIFMGm8YD+nJugjYo04QX1dDR7nfYYyhL1SQ9AjGYSh9MLZGpFroO
+	 +q8WDsE/bUxv0s0uhbFVgvup8V+0t+b+EgkwgJMDM44tXWvV3cSiGBOGlRKaGxnqnJ28w
+	 p9W3cuBmWVym0DF0d9UUiR7FMuL8hN7Jrlyd5ScZlDGIk93yGLRBEb/EGK29OhruU3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746314;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3AVshb/as4/Owci9KIAyrWIfC/LSuXklFBPvmnUf0Y4=;
-	b=EzND7G5p265GPDavp2LyCqLsZI4NE74i3LXjIiZ9uFOydTI1083Mu9IsD/M91pBQJdPR
-	 AC6qk2GB9M3IKTNDNz6op4VOM/dG3MR2HQpXTfqYCVj3dyfGSi1Ex1py5RpXrLBBvWHQ1
-	 CuIwSp+hqy/eEGO5Q8JEAp9TXTz2IapIVOlslLyK+yWZRmzkgzKy7fjjfJcHDo3WLDHrx
-	 r4A+dMTV2kAD6+77mEWazzzQTpzqppfy86wwlqJSkthZ/5LOc+DakkEYYuy6IZ9io31OZ
-	 ER1THbelcY2Illm0y539TCuLQAp0rFlTIz6avDwgLSXOlZDEh6DFCfs1y2hVOrvN/uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748423;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EBbB9QjY1EKZKn8ZNfrAZqM+lVCArRW31hPaKWY9DnU=;
+	b=rehZjLaKa4vOvxVovzeWtqQdd4Oj1SFcI3elyWep0Ut9//Cqyn0S1jkI5X6tmCuxdOqK
+	 GXuGOSxYuEIjV8Zba5WxccdCqEL4pJY7ZxEUyULqOvHdQF9tsNKgZoBCUcLcVyniAuo1e
+	 fURXGLDAB3b9C0Ymsqi2YDo0Mdi0HbrAJ1iO9SrjVSJkMTlyYbgmTWZZuROjCvfim+lcn
+	 6GhyNR5Bqyw8PSkQrvghqWiGqzlxOApnH2DNkstx7OzoBtn3uQ8Q+q5PCq9xU3eaE6rdO
+	 2kVddCtWAGKPnZEWDgrhrnhvxAob1XubEpCdhQuXD2ulZpMKnZqLc6NEV0gTYVel6bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oWRfPALu;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C323C606A330;
-	Tue,  8 Dec 2026 16:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C323C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKFKZY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD49F606A68F;
+	Tue,  8 Dec 2026 16:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oWRfPALu
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3F9181476;
-	Tue,  8 Dec 2026 08:11:49 -0800 (PST)
-Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C92A13F86F;
-	Tue,  8 Dec 2026 08:11:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796746312; bh=O93JQ0+gh5jY/8vfQFPP7IYsV1uWS1r+bpIMpToEH2I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oWRfPALuT/YnhpHqY3Sb37RoU4B+EbdtMaDFYnExsPzzV5MyThiissztmHi0XGcKG
-	 61/5DXLeEWluhfC2LQ1auDM6L7gPoU1NGTi4FUXzFN/FIlb365aAbQTVzuuLASiwIj
-	 So1iCSee6GRtG+nV0lBTfgEEuKxMJKj6hXsJL7HY=
-Message-ID: <fca7f532-4792-4f06-891a-89bf6d7745b3@arm.com>
-Date: Tue, 8 Dec 2026 17:11:46 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2xKFKZY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43BE41F00A07;
+	Tue,  8 Dec 2026 16:47:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796748423;
+	bh=EBbB9QjY1EKZKn8ZNfrAZqM+lVCArRW31hPaKWY9DnU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l2xKFKZYEqdgBLC6x8YiL60dX+hczxjUot2WGjvHrvv8w9DeTkNnVx0hW0tmvVpAF
+	 Oz+A6ytNUHwEpGCcZ5xtjzA6s20CJSCnp8sNfH2lfsPQ5A+7G2VFxnux5+BRlhYtbx
+	 KRgGmGFQJgSmh/zYul14XITK+iRFa++usXm1dUNa3DnUNrWPViOAWfj0zZ7pRPX4RE
+	 qyhkW/mfbwfJDbnEEO7yCGJNfoaaSLFGTlyRc4jf5bgbx6eCfnxxIVT6jhHDXGNG5z
+	 6BJiTC7QMi877wUJXSjAjfpJdr8XRaiAfK9yuqvKJlhFoAyfQvS5BZ8qZ/y69UBM8x
+	 lFDzpGaRZFuUA==
+Message-ID: <sashiko-outbox-257075@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock
+ registration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Konrad Dybcio" <konradybcio@kernel.org>
+Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, wsa+renesas@sang-engineering.com, lee@kernel.org
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -53,62 +61,88 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Hans de Goede <hansg@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
- <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
- <5467354b-4403-4b60-bb8d-024dda9a5ece@arm.com>
- <2f6d2498-4b02-4d13-8d72-50af4db75f9f@sirena.org.uk>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <2f6d2498-4b02-4d13-8d72-50af4db75f9f@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 16:47:02 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ACPI: LPSS: passing &adev->dev does not enable clock runtime
+  PM tracking
+- [Medium] ACPI: LPSS: dangling core->dev pointer in
+  register_device_clock()
+--
 
-On 12/8/26 15:49, Mark Brown wrote:
-> On Tue, Dec 08, 2026 at 03:36:37PM +0100, Andre Przywara wrote:
->> On 12/7/26 17:41, Mark Brown wrote:
-> 
->>> It's a MFD series.
-> 
->> So you mean it's purely Lee's decision then?
-> 
-> The first four out of five patches are MFD patches so we need him to do
-> something with them.  Jerome only posted these on 27th November, just
-> over a week ago, so we're well within the usual responsiveness levels
-> for MFD here.
+commit b166c553b8a969792905ae42491f0e09df0c44b6
+Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Fair enough, I was just worried that we miss the merge window with this 
-and the DT patches, which would be a shame, because I think everything 
-looks ready. Lee was already happy with v8, and was asking for a 
-"rebased resend", so I was hoping this would go quicker.
+ACPI: LPSS: Pass struct device * in clock registration
 
->> Would it be fine if Chen-Yu takes just the binding patch from this series
->> through the sunxi tree, so that he can merge the DTs already? Or would that
->> create more headaches because that might collide at some point?
-> 
-> The binding patch is also a MFD patch so I'd expect if it's going to
-> conflict with anything it'll be other changes in the MFD tree, and that
-> does absolutely nothing to get the regulator patch applied since that
-> has a build dependency on the MFD code changes.
+This commit passes &adev->dev instead of NULL to the clock registration
+helpers in register_device_clock() so the clocks are associated with the
+ACPI companion device.
 
-Yes, I am well aware that this wouldn't help with the regulator code and 
-thus the functionality of the platform in mainline, but keeping the DTs 
-out of tree for now creates a lot of prerequisites for future patches 
-(and there are already a lot, blame AI), which is getting somewhat 
-painful. Extending this state for another whole cycle doesn't sound very 
-tempting.
+> diff --git a/drivers/acpi/x86/lpss.c b/drivers/acpi/x86/lpss.c
+> index fa0f1b61614d1..b5cbcdeb45d77 100644
+> --- a/drivers/acpi/x86/lpss.c
+> +++ b/drivers/acpi/x86/lpss.c
+> @@ -431,13 +431,13 @@ static int register_device_clock(struct acpi_device=
+ *adev,
+>  	prv_base =3D pdata->mmio_base + dev_desc->prv_offset;
+> =20
+>  	if (pdata->fixed_clk_rate) {
+> -		clk =3D clk_register_fixed_rate(NULL, devname, parent, 0,
+> +		clk =3D clk_register_fixed_rate(&adev->dev, devname, parent, 0,
+>  					      pdata->fixed_clk_rate);
+>  		goto out;
+>  	}
 
-Cheers,
-Andre
+[Severity: Medium]
+Does passing &adev->dev actually enable runtime PM tracking for these clock=
+s?
+
+clk_pm_runtime_init() only enables runtime PM tracking when
+pm_runtime_enabled(dev) is true at registration time, but
+acpi_init_device_object() calls device_set_pm_not_required() and never enab=
+les
+runtime PM on struct acpi_device.  core->rpm_enabled therefore stays false.
+
+The LPSS power domain (acpi_lpss_pm_domain) lives on the physical platform
+device attached in acpi_lpss_platform_notify(), not on &adev->dev.  Binding
+clock runtime PM to that platform device would also risk deadlock, since
+drivers like 8250_dw call clk_prepare_enable() in dw8250_runtime_resume().
+
+>  	if (dev_desc->flags & LPSS_CLK_GATE) {
+> -		clk =3D clk_register_gate(NULL, devname, parent, 0,
+> +		clk =3D clk_register_gate(&adev->dev, devname, parent, 0,
+>  					prv_base, 0, 0, NULL);
+>  		parent =3D devname;
+>  	}
+> @@ -450,7 +450,7 @@ static int register_device_clock(struct acpi_device *=
+adev,
+>  		clk_name =3D kasprintf(GFP_KERNEL, "%s-div", devname);
+>  		if (!clk_name)
+>  			return -ENOMEM;
+> -		clk =3D clk_register_fractional_divider(NULL, clk_name, parent,
+> +		clk =3D clk_register_fractional_divider(&adev->dev, clk_name, parent,
+>  						      0, prv_base, 1, 15, 16, 15,
+>  						      CLK_FRAC_DIVIDER_POWER_OF_TWO_PS,
+>  						      NULL);
+
+[Severity: Medium]
+Can passing &adev->dev here leave a dangling core->dev pointer and cause a
+use-after-free in clk_core_get()?
+
+__clk_register() stores core->dev without taking a reference, and lpss.c ne=
+ver
+unregisters these clocks (lpss_handler has no .detach callback).  On dynamic
+SSDT unload, acpi_device_del_work_fn() unregisters the companion platform
+device and frees adev in acpi_device_release(), leaving core->dev dangling.
+
+Because clk_register_gate() and clk_register_fractional_divider() errors are
+unchecked, a failure in one leaves the child clock on clk_orphan_list with
+core->dev pointing to the freed adev.  Any later clock registration then ru=
+ns
+clk_core_reparent_orphans_nolock() -> clk_core_get() -> dev_name(core->dev).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-topic-clk_=
+chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com?part=3D1
