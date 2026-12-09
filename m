@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829592;
-	b=jWMcF7Bsk9h+TVfpqhaiBbbqHyA1hvCEdPrjEG3RGQNO63tQdYXLobgrnBXNnXJsxVv/
-	 rH0KKIbnMhXMYVedpjkJhdStoxlH1Sde9iL0x1RQJMf8ph0FBSNk0QC/1p5f+PVXXrFAY
-	 LixPVnxa4wkCZhukiS8XliPmXcsaUXX0M4rwOrsU3jv0ui2W4hph82PFOawPXmZwHORFP
-	 UXkVQPzQd0MlqO0Xz9Ta/mXu09GgCWH1TFhApOdCOLgqzt18i8TUdC3ic7KBUd5C7O1d9
-	 +k+XdnYa5HcZemzRS/NkwRyfEpbzHvLnanX4u8scTtEFxgSoF4hjM0kqFld2PYcC0BA==
+	t=1796830228;
+	b=RnZ8lCJXa3A+bNauaoXZRkvVaSG4hSA1Nt56csuiK+XBzDn3bYVkKIdmj9ubmy+dl5uQ
+	 MMaiPkmAPsiDftMOBBKji/sHD0XgKiy52nMH/JOdkwtHBW1/Fy9EgWMPxUmKPAX74DV86
+	 fdCVQVJw6LNAkEgf0xhQC2pX3k83fM3bQgdLuH2HEGqHMH4yQAioHrNKFFf7/Wj836agu
+	 7UhAE4KKtgnyLTg0do+jGr6kDqWNU3l6oY/+DEPI9PdujVnnYdqG3AsBGPa499F+jYCoI
+	 ZONdTrA4Abxu2DcAo8e2utdfmVwuB/0CbRG+cgm2VWvoZfxd3ZXj3RuThx87qE1vPdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829592;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ndVD8bXQbBa3l7nw9nx0zRth0ClxMbkhMxPIyx7KZIA=;
-	b=evcWzcuY5RTU3usMe5P3IVQ1U8/mcab3xurHW688Cazrsp2f7q1WIeke6lpnOx2jPTKd
-	 8lkrylG+J2Vn7Rsqo5uhJvsvCwTAImdPefDNrYXB+c8mHsh0HfQUWDXhvPsop99/b5QaA
-	 XWk/9GglkT/biOts5+MKItswryz91WDs/b1AXq5gYVWy0rY3RzW6BH/etAtJKPxwkyZBx
-	 djmgtKvFG84nLiSAZDHQyIkNGisSUVbt8JUZx2Q4Ka2XJeNt+gvWcXplOXZ9D3w774nV3
-	 vwtbe/3R+922xsjAK3YiHVTwl3LQ1WnyixS+onYtvNqbh5uKL1o7B/sdZVH6dKju3gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830228;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Z/9fJUsF13lN4dYVHBPEha2o6YyA9PJSr3g3SaWI5+g=;
+	b=cD8vCDGUC5zyhRGd2/wZ8XmrSPsN3Rn9bC4C4CbJp9opaVaG0OweY4iJzSZz5JMRgkoy
+	 WzeiDhBBtQEza/mQ8MBYfUaD15aKFgZfsNJLtvfnWYn589pDcqg4GUfLmvVeFPWpdxPHr
+	 oehzd3IZUQU6SvTjNSfj+n47uB0qbW32NGtYr+ouTQdPeFeV1zInw2aYO4gM1NR8RBvbs
+	 7FRnAiKV03ZFAxj8TjHj5uQ/7kvzdER9a9i4yP3ZfImV8lMg3wrHhprkWN9Gw55psGIYJ
+	 SyzZL70IJA/HJQkrktKvSNtKOY3BWCGH8K2HMNogD9mNtA+qQFIAnzhlMoL1LS6HQdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tan9JlZN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="CK6/C7Lg";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Pul+z9Yg;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D26D606A31D;
-	Wed,  9 Dec 2026 15:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80A1606A32D;
+	Wed,  9 Dec 2026 15:30:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E80A1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tan9JlZN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ACFF1F00A07;
-	Wed,  9 Dec 2026 15:19:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829591;
-	bh=ndVD8bXQbBa3l7nw9nx0zRth0ClxMbkhMxPIyx7KZIA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tan9JlZNQGPV9X942LnUFlUhCrS957gw9NUywYwvF0KahowGNDik27jowTIM5enub
-	 VIZgtRQv70F5Yz6HH6O9AH4sZe+yaNsrPAX5l/+6Idhl+cjoWkHiCt820m25TjqaSH
-	 +BYlcpza+H1TbF4Nxjr57S6ICUAAswaclgIH5ku2reLNWfTmDo+nSYcocV5M3QzA1p
-	 bzu4Gt6iRcPYfMykHZJTR8lT5kgdTaZ0MWeMSlU0i3h6D3NTnhUSPjPQJrgzE84u19
-	 1hKQWJPBal6hazFplDZmmJ5kTsQWdHmsV4wGVtlQhGq6E4clds6Sty/bJJ8XYGaK00
-	 FZP9No8oIWWzQ==
-Date: Wed, 9 Dec 2026 15:19:46 +0000
-From: Lee Jones <lee@kernel.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Amit Sunil Dhamne <amitsd@google.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	mfd@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH 3/6] power: supply: max77759: disable AUTOIBUS for
- CHGIN_ILIM
-Message-ID: <20261209151946.GM12361@kernel.org>
-References: <20261127-max77759-charger-fixes-v1-0-b364a0862d72@linaro.org>
- <20261127-max77759-charger-fixes-v1-3-b364a0862d72@linaro.org>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CK6/C7Lg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Pul+z9Yg
+Date: Wed, 9 Dec 2026 16:30:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796830224;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Z/9fJUsF13lN4dYVHBPEha2o6YyA9PJSr3g3SaWI5+g=;
+	b=CK6/C7LgQLLO9yckZq0wOdF8BxIzlAUlshNIss2qeBQrNtS7uQQ1W1jei2ftwWeieLWmCS
+	dx+nq5fS6vZngpfQLTK8eheoYHPKvi4T92zZMtD7sxPaDCwQbQfPHccxa7ty3jlaRcuOkV
+	8+E1nSGyYFfRDsYjh1G92iJBz6sbd/TXRNCm5UqS+yihtnbHQCk40A4uz3Nowb3kvH7zKe
+	QnIXv5BysORUeVh4Kx18ZlLPPnDgOh1SA41dFtM+7WqjoYD+KI6XJzPFKiUKDsNIQtWoHz
+	mMSrUkh+NhtkJXdQxOC47F4bwsmBXlUlgpLabMLRHs1gMJoVlPOu+MO67HIi/Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796830224;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Z/9fJUsF13lN4dYVHBPEha2o6YyA9PJSr3g3SaWI5+g=;
+	b=Pul+z9YgmN4USWeJuNi7aXelCWQW+k/jaKhW02eUGk+Zcy/kkUGGHgEPgnEhWHaG2f86TR
+	mneGw+yBZ5Q8bRBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Denis Carikli <denis@eukrea.com>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	Juergen Borleis <jbe@pengutronix.de>, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH] mfd: fsl-imx25-tsadc: use raw spinlock for regmap
+Message-ID: <20261209153022.aPLWU5wN@linutronix.de>
+References: <20261209114750.283399-1-shanshanzhang711@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -65,72 +81,27 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261127-max77759-charger-fixes-v1-3-b364a0862d72@linaro.org>
+In-Reply-To: <20261209114750.283399-1-shanshanzhang711@gmail.com>
 
-On Fri, 27 Nov 2026, André Draszik wrote:
+On 2026-12-09 19:47:50 [+0800], ShanShanZhang wrote:
+> mx25_tsadc_irq_handler() is installed as a chained interrupt handler
+> with irq_set_chained_handler_and_data(). Chained handlers run in
+> hardirq context. The handler reads interrupt status through regmap.
+> 
+> The driver uses MMIO regmap, whose bus is marked fast_io. Regmap
+> implements fast_io with spinlock_t by default. On PREEMPT_RT,
+> spinlock_t is sleeping, so regmap_read() can sleep in this atomic
+> context.
+> 
+> Set .use_raw_spinlock so regmap uses a raw spinlock. The protected
+> accesses are MMIO register reads and are atomic-safe. Behavior is
+> unchanged without PREEMPT_RT.
+> 
+> Fixes: e2fccf5c1515 ("mfd: fsl-imx25-tsadc: Register touchscreen ADC driver")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
-> Programming CHGIN_ILIM in CHG_CNFG_09 leaves hardware automatic input
-> current limit selection (AUTOIBUS) in whatever state earlier firmware
-> left it, so the programmed input current limit depends on bootloader
-> setup. On Pixel 6 the bootloader already leaves CHG_CNFG_09 at 0xbb
-> with bit 7 set, so there is no behavioural change on the only in-tree
-> board, but boards whose firmware leaves AUTOIBUS enabled are not
-> guaranteed to honour CHGIN_ILIM.
-> 
-> set_input_current_limit() updates only CHGIN_ILIM (bits [6:0]) in
-> CHG_CNFG_09 and never sets bit 7 (NO_AUTOIBUS).
-> 
-> Define MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS (BIT(7)) and set it
-> together with CHGIN_ILIM whenever programming the input current limit.
-> 
-> Fixes: 70d7dd27f6dc ("power: supply: max77759: add charger driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
-> ---
->  drivers/power/supply/max77759_charger.c | 5 ++++-
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
->  include/linux/mfd/max77759.h            | 1 +
-
-Acked-by: Lee Jones <lee@kernel.org>
-
->  2 files changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/power/supply/max77759_charger.c b/drivers/power/supply/max77759_charger.c
-> index 6876ae0a8188..49ab1766cc5d 100644
-> --- a/drivers/power/supply/max77759_charger.c
-> +++ b/drivers/power/supply/max77759_charger.c
-> @@ -355,8 +355,11 @@ static int set_input_current_limit(struct max77759_charger *chg, int ilim_ua)
->  	linear_range_get_selector_within(chgin_ilim_ranges, ilim_ua, &regval);
->  
->  	return regmap_update_bits(chg->regmap, MAX77759_CHGR_REG_CHG_CNFG_09,
-> +				  MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS |
->  				  MAX77759_CHGR_REG_CHG_CNFG_09_CHGIN_ILIM,
-> -				  regval);
-> +				  MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS |
-> +				  FIELD_PREP(MAX77759_CHGR_REG_CHG_CNFG_09_CHGIN_ILIM,
-> +					     regval));
->  }
->  
->  static const enum power_supply_property max77759_charger_props[] = {
-> diff --git a/include/linux/mfd/max77759.h b/include/linux/mfd/max77759.h
-> index 7c0b13219d51..79d248df4c9f 100644
-> --- a/include/linux/mfd/max77759.h
-> +++ b/include/linux/mfd/max77759.h
-> @@ -102,6 +102,7 @@
->  #define MAX77759_CHGR_REG_CHG_CNFG_07                  0xc0
->  #define MAX77759_CHGR_REG_CHG_CNFG_08                  0xc1
->  #define MAX77759_CHGR_REG_CHG_CNFG_09                  0xc2
-> +#define   MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS    BIT(7)
->  #define   MAX77759_CHGR_REG_CHG_CNFG_09_CHGIN_ILIM     GENMASK(6, 0)
->  #define MAX77759_CHGR_REG_CHG_CNFG_10                  0xc3
->  #define MAX77759_CHGR_REG_CHG_CNFG_11                  0xc4
-> 
-> -- 
-> 2.56.1.839.g22a8290db9-goog
-> 
-
--- 
-Lee Jones
+Sebastian
