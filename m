@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857788;
-	b=fUM0BxkOZMIDsyYKK48FLmz1bY5rJSBn/P1G1dywgnNBUQ2qI8i0llJjVWXbzkbuY851
-	 13LthdtdINeC71HyYaTM22Ln/rcb0TxJL6LmJrNauGJA4vs2qbNfY99jlDQ79VLCPyaio
-	 5XJokSml1cDl89Mpl3BUT6NMAUrJQydoD3WF15Hu04zMaSUelVrvNdBoSVMV5DZoLIZR+
-	 bvQUyPEppEQq6AjvpNu4ViIz2kww/TmbY9VWLwbT61Hshs4W0i0lZenEX5IyplQVqI6k7
-	 Tg86NrCuF+Zf3KduHNUsgVN4qOXg2G0IrYS7SXxyOiqoiP32C7XrWqg6z/uabWURQWw==
+	t=1796859163;
+	b=JPfuARSW+GSkw68f6lV0xg/7ASvEdGDRDGgDkQXBuRntWL5lCed7Ihvcp561gNarKqc5
+	 o03s1uZNoBlBfbzlZs4Rqa63Yq7wMy4nOUO2fub8/O1GC4i1gvkWmLDU4W1F5voymnvSS
+	 FyszmJfmBbPG2sDr31AuDFx728Iyu4rqcI+Ak23QDk9/KkyGRPtvCYgjIZOAdtpXwzr3K
+	 IJ1cnRmThvfpCGeUEQpY+7YhG7sTFu62bSzDp4whvQuKvkGprueP0aeH1DQ+JuU/dcyjw
+	 qJHzT9kx64RaezW9wXTa3Ba9IRJLmwyhgPIG7M8CcMQ8JxjVOXq9Tiol5dYjXldx0qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859163;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aay4LDDChO71MIXAjMfmsUbnCetWD1DcuzoGHsWHEPI=;
-	b=pZjJuUEl9fm6k3fPj8rnd9hvzksKoWH9GCMcqe/hXJWBpofPcO/ui7aq5JZHQkj6jshV
-	 l+S9cFITS3AsMvtPXAdggsh3klFDZTuDn6GZquEEa71H7vi8M8lX5EFKSVR/NX6HFSQjQ
-	 WAjySlbjaH3WiDvNzeXBnsru5qBrLsuSeC/cqzOgRaB0edVlXQMHzdud+e3qM2Bc4q6/g
-	 VjOGK6rYgWoyJRwXQMO+q6w27F60SVG7fGUO/wqF16rxPZ/mGGyXYsqKLNoJVRY+Q4uLp
-	 M6aIr1tAwsLt5ncLIx5sSz3TkeVxjbyYNmm8ES9qN6Pgt09CFkjTiuYLzbA+9zU66tw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9MK9ZCM+4nEI1fQTt1T8x95L7kfgCrjJInaMGob7cKc=;
+	b=NcE7cJt0qrqyEf5tgd2jQxyJwvefLM8RqnghvjElOnR9WJ1Uxnm7Zf4slbHYD1MSMeQm
+	 e1UKTJ1aje0sOy78OWrHyQWL3yFcalZBSoI+W+ROSeIA8Bo9TIeG1TubbxzgJHWcubTYU
+	 r2gFs63YIzKlXTeMxHQFkmd+Ud8dS0daq9C53P+bx8ABUFIZloT87ZhbMxAHcSpFeEZVZ
+	 peuXh3ySfiYdPIFXX2eECFNABa3WBUI02xanfbalSFkYAdgl2y4TF8vwqdf2d9a1r0M6u
+	 PXg8g5X7TRnMt5LS9aKJExWUTiAOyWQVF9qDBOtzjZosU1+hnqC1SiAk6dnVICURhvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMNkIKCW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUmS2Iq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E16A606A692;
-	Wed,  9 Dec 2026 23:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6707606A31A;
+	Wed,  9 Dec 2026 23:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMNkIKCW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 510A81F00A04;
-	Wed,  9 Dec 2026 23:09:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUmS2Iq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB0BD1F0092B;
+	Wed,  9 Dec 2026 23:32:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857787;
-	bh=aay4LDDChO71MIXAjMfmsUbnCetWD1DcuzoGHsWHEPI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LMNkIKCWl7wl0qff9F2RpVUPf52KAoKYq0n26RP9j0UICsp6GzLRcr5PccjU1NNrA
-	 M4eYjCvZU7AZ2+I0yGPMLCoXnhqyGC+1L+8osEsM2lC6/tQXzOiDY5exTHcMk1fLv2
-	 3HSOi1Nyst7rChILGrEci++s8obMaUfNa/3on99k/fYB9YTgqoD1IefkM1Tjf/o62V
-	 z9jiNaMc9DGyD6STIse7wFT3vVWDdn3FW48vBM+1te6WcMbALElEjKIMSNO1KqWjZ5
-	 /iFHkcRFvjl+ZCRR2ICpyrXJcO8f8UPQLMec4DQRJVaU4Wdr2qjW1qifXixfzYWXMx
-	 mj8vELPvklqtw==
-Date: Wed, 9 Dec 2026 23:09:45 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Fabio Estevam <festevam@gmail.com>
-Cc: lee@kernel.org, andy@kernel.org, mfd@lists.linux.dev,
- imx@lists.linux.dev, Frank.Li@nxp.com, Jonathan Cameron
- <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to
- devm_clk_get_enabled()
-Message-ID: <20261209230945.5588b789@jic23-hlaptop>
-In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
-References: <20261209172634.330445-1-festevam@gmail.com>
-	<20261209172634.330445-2-festevam@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796859163;
+	bh=9MK9ZCM+4nEI1fQTt1T8x95L7kfgCrjJInaMGob7cKc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GUmS2Iq5ZEr0T2dsAwDugsOPOQZt088Vy1BiNDj4pTlHP2sEQny6Tk3fALXflskta
+	 Z/5KKU220ioptY5504Mc4Fght7/H0gaQlWKguuFoFSDQafWAcb+gVVPDSlenP3GSJa
+	 NcFqQtxCrasdB9mo5xdEuCUhK418L9+weg7u8B+gtV/BU03j5wYJmhO93BPcGS1fIK
+	 6D454AGbX53VlMwmMfIFs+h6JVyRGvnb9E+uTaiZlWc7NlnlPxrlZzrDV1MNgAA1fG
+	 xptkYyjQHbSZycf8Yrp5x/kY12vEFC/zZaqFbIzTC/6qacDytrM8cIYaHOI55LyjNI
+	 Tqi8CoI4Pb77A==
+Date: Thu, 10 Dec 2026 00:32:40 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+Cc: Lee Jones <lee@kernel.org>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	Markus Haberlander <markus.haberlander@rosenberger.com>
+Subject: Re: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
+ support
+Message-ID: <axnkqKsmb_ktFwGj@zenone.zhora.eu>
+References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,116 +60,31 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 
-On Wed,  9 Dec 2026 14:26:34 -0300
-Fabio Estevam <festevam@gmail.com> wrote:
+Hi Thomas,
 
-> The LRADC clock is acquired with a managed helper but enabled and
-> disabled manually.
+> Lee Jones (1):
+>       i2c: cgbc: Propagate hardware errors when polling read status
 > 
-> Acquire the LRADC clock with devm_clk_get_enabled() instead of a bare
-> devm_clk_get() followed by a manual clk_prepare_enable(), so it is
-> prepared/enabled for the device lifetime and released on unbind.
+> Markus Haberlander (1):
+>       i2c: cgbc: Fetch the status of a write transfer
 > 
-> This conversion makes the code simpler.
-> 
-> Suggested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> Signed-off-by: Fabio Estevam <festevam@gmail.com>
+> Thomas Richard (congatec GmbH) (9):
+>       mfd: cgbc: Fix use of negative error code as valid session handle
+>       i2c: cgbc: Use real I2C bus names
+>       mfd: cgbc: Add I2C platform data
+>       i2c: cgbc: Use platform data to get bus ID and adapter name
+>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+>       i2c: cgbc: Add support for fixed frequency buses
+>       mfd: cgbc: Add virtual I2C bus support
+>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+>       i2c: cgbc: Register known I2C devices on the bus
 
-LGTM though you could make more use of dev_err_probe() in here
-to simplify things a little more.  Either way:
+as I didn't receive any decision, I took patch 2 and 11 in
+i2c-fixes. They will be sent for rc7.
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
-> ---
-> Changes since v6:
-> - Rebased against 7.4-rc2
-> 
->  drivers/mfd/mxs-lradc.c | 35 +++++++----------------------------
->  1 file changed, 7 insertions(+), 28 deletions(-)
-> 
-> diff --git a/drivers/mfd/mxs-lradc.c b/drivers/mfd/mxs-lradc.c
-> index aa55f88399ef..c3dd2d80e7f1 100644
-> --- a/drivers/mfd/mxs-lradc.c
-> +++ b/drivers/mfd/mxs-lradc.c
-> @@ -160,17 +160,10 @@ static int mxs_lradc_probe(struct platform_device *pdev)
->  	if (IS_ERR(lradc->base))
->  		return PTR_ERR(lradc->base);
->  
-> -	lradc->clk = devm_clk_get(&pdev->dev, NULL);
-> -	if (IS_ERR(lradc->clk)) {
-> -		dev_err(dev, "Failed to get the delay unit clock\n");
-> -		return PTR_ERR(lradc->clk);
-> -	}
-> -
-> -	ret = clk_prepare_enable(lradc->clk);
-> -	if (ret) {
-> -		dev_err(dev, "Failed to enable the delay unit clock\n");
-> -		return ret;
-> -	}
-> +	lradc->clk = devm_clk_get_enabled(dev, NULL);
-> +	if (IS_ERR(lradc->clk))
-> +		return dev_err_probe(dev, PTR_ERR(lradc->clk),
-> +				     "Failed to get and enable the delay unit clock\n");
->  
->  	ret = of_property_read_u32(node, "fsl,lradc-touchscreen-wires",
->  					 &ts_wires);
-> @@ -193,8 +186,7 @@ static int mxs_lradc_probe(struct platform_device *pdev)
->  			dev_err(&pdev->dev,
->  				"Unsupported number of touchscreen wires (%d)\n"
->  				, ts_wires);
-> -			ret = -EINVAL;
-> -			goto err_clk;
-> +			return -EINVAL;
-Less clear it is worth doing here, but I'd probably still use
-			return dev_err_probe().
-
-
->  		}
->  	} else {
->  		lradc->buffer_vchans = BUFFER_VCHANS_ALL;
-> @@ -204,29 +196,17 @@ static int mxs_lradc_probe(struct platform_device *pdev)
->  
->  	ret = mxs_lradc_get_irqs(pdev, lradc, data);
->  	if (ret)
-> -		goto err_clk;
-> +		return ret;
->  
->  	num_cells = lradc->touchscreen_wire ? ARRAY_SIZE(mxs_lradc_cells) : 1;
->  	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE,
->  				   mxs_lradc_cells, num_cells, NULL, 0, NULL);
->  	if (ret) {
->  		dev_err(dev, "Failed to add subdevices\n");
-> -		goto err_clk;
-> +		return ret;
-		return dev_err_probe().
-
->  	}
->  
->  	return 0;
-> -
-> -err_clk:
-> -	clk_disable_unprepare(lradc->clk);
-> -
-> -	return ret;
-> -}
-> -
-> -static void mxs_lradc_remove(struct platform_device *pdev)
-> -{
-> -	struct mxs_lradc *lradc = platform_get_drvdata(pdev);
-> -
-> -	clk_disable_unprepare(lradc->clk);
->  }
->  
->  static struct platform_driver mxs_lradc_driver = {
-> @@ -235,7 +215,6 @@ static struct platform_driver mxs_lradc_driver = {
->  		.of_match_table = mxs_lradc_dt_ids,
->  	},
->  	.probe = mxs_lradc_probe,
-> -	.remove = mxs_lradc_remove,
->  };
->  module_platform_driver(mxs_lradc_driver);
->  
-
+Thanks,
+Andi
