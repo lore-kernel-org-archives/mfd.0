@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837953;
-	b=npnl5SFDkbuiUjM1AktGHG/OrZsDGObsYf83bKtrV8ze+AYOT0rkkcOqF6sQj0LCCxpc
-	 XqUP2R9dLJJrmgSl3Z75qMWRZjxU19NzWdoxlBG0w4O7A8KNtNGvy6NgPy9SwV9eqFP4h
-	 uP07RwCjbWtpkDV2vZgYfxWGQB7WhuqoNcZQ0Xgdv/mSFwmNPu10bsWBJ3vat0SMv63lC
-	 1LwmaeIIrR6u5OiRcEtSi7FdcloMsLUggcefDlQ37AKRvuf8Q2C1pmOGjYCHYuA/fz+Xu
-	 lUVNVt6e3noy01R4482b15gg8KY7NAJDi+Z6uJk8M3JMustRBhzibRn1Zb2hW8wWPpg==
+	t=1796838156;
+	b=BctkQj/FBqEZTrPBdvx5F8NBea6k62fPat59wWzriWdWIPHeRYRT5ktkeN1WDaF8Cb/k
+	 wxixy+TmfLkcmUooGq9Vu0FgAaHE2dqnDm/dmvfpTGIPvVOXHbmXOnZFeLev4UqtVljgY
+	 0a4U4qzhxIF4Cy2W29MwX3jK/c9lymde0DNh6NBY//w8IMknS4hl4JWboS1qtWhhcgrDS
+	 +G+cYlCb38bDaOgfTMwjVU6VIyqi+aaX9DI27RqmNRgJtGxptS/OIiKdwJUSa95LJLDpB
+	 rKmlRA9xdUboR9usywysPonNk1ZA6US11VhJaJmB5laLUrUzlbRDcwOxenivYdgmMuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838156;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AW6EiOnY7Xyn8AeO8V5UcMJEqO3QOb1Wu7cqTEqR08Q=;
-	b=wAab6FfiV0a0xJG9ktszynBQhZ+1CR3+P0zTxTrW06sGUeB9eWt21dTsfteS1UdTyj0N
-	 NvamA/rX+JKVbqJKYUwh96/6Oiiki0/Iz5uleECrXJmnbAfqSacn7F6TJtAyvPoixwlCF
-	 vLgiwTd/b0+TeUZBJKESSb5bujXrGeWk+LtV3u7mstam4jttwD8KY39BPRYP0SNbjYxV2
-	 8YKxvfTmJREdXWB33zblstVtX6gi6ZR5TVuyqV+5T7t9rDvWXl9CbOQggB8EHzcH/qcEA
-	 21ci3t1W2Zj0gUgSIiEu1sLC28bAJbSXC58zB5ot8RoZqVQywSxjXNN406Vy14ELX3A==
+	bh=V2yC/wVsFKwUO333OuH8ephjtdWGWM0z/ura499lXI8=;
+	b=v95r6+BsI/P/B9U5yWhEtGs4YcGsITMqVyJPbQ9JRzRLcFR4+1b9/qo0VainSILYL5DN
+	 lBXHZh6Jc/mRciq/h4GkstOLyDWeLc9Uvs+XA0czAT0oH8NXpi+2fKxeNaBD8FzEhoI1/
+	 x+0nkwAX1lZdij+T2QuhlHXIr3FTNzZyu4Ro7q58IIyIsuW8aMUSB0O4PNUeDWGjRE1Ft
+	 24wFY4lHTlz6RA3TtniGwEBuzkxk2Z6QtIlrR0Zdvm3u69IYtEHfiF1HVLBHEQhZh8HjZ
+	 21x/22pABrMprCkZ73apWo5y4EA2XQM38z6S+tY8kDPA85826Y8KZFlSiCaKT3hTutw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKOJXQ7e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSc2ZQgK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF58606A686;
-	Wed,  9 Dec 2026 17:39:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52CA606A31D;
+	Wed,  9 Dec 2026 17:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKOJXQ7e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17D161F0092B;
-	Wed,  9 Dec 2026 17:39:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JSc2ZQgK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1E51F0092B;
+	Wed,  9 Dec 2026 17:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837953;
-	bh=AW6EiOnY7Xyn8AeO8V5UcMJEqO3QOb1Wu7cqTEqR08Q=;
+	s=k20260515; t=1796838156;
+	bh=V2yC/wVsFKwUO333OuH8ephjtdWGWM0z/ura499lXI8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XKOJXQ7elWGu2CkpP/FCwjw5uMQ1prVRMi2F8qynPGeGcuYFcbtjyjpzOHZZ0lDY9
-	 6ABjrk1I5Tua3qPoBFNE6AzpaTKw24M5bNroUGheacMX63bv3lehEwr0qVr2FlCcYi
-	 B877he0ouzX6BBtGjxdTLXRvCjmjVpSDKBu7n34SXBavqBOnx+o79LifD2D3ycKAqr
-	 Lr+Pck8ZdbXxt/wpY6XkEcx4RQHUYrYx6qH5vk1aO+ZqFMAwqOwByeHQsU4Oejg087
-	 XZR8PlzzHYBb5IRPwsH8IWsZtgjn+oi1Iqh7588Nr4VhLGA+VnMYBJNGq2sFLz8RWd
-	 S6sF19CD4YFbA==
-Message-ID: <sashiko-outbox-259303@kernel.org>
+	b=JSc2ZQgKwxqbh+xL/95KVmoJlbwhSK/gAg44199pXRONrp4h87bonw4g3dFgnkphk
+	 2AnQIi5VTTFAjlgZDEcowUKdLb3ty/zklvMADDvRz1jb1B1I0789VD7rzoVQPTCHHo
+	 j9vCeGJJTyOUMmT1peL0rbqN7/LURLQe6TeztDHNrMEiBT/iYvnZfwuFcrFU6rlH6i
+	 inQOS73YmWVOU03FIX7sZYOIClhty0BROQRS6qWBz0GRhV2RkNHTC69WuTPUZASgqM
+	 HX216hKzZwqK3v//sRYzgKp52ACKxDFj+JOT3c9OIpbvvMDULBryy8iOyqe3sndb1a
+	 anhVfsNC6iE/g==
+Message-ID: <sashiko-outbox-259308@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/2] mfd: mxs-lradc: Pass parent IRQs to child
- drivers
+Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to
+ devm_clk_get_enabled()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fabio Estevam" <festevam@gmail.com>
 Cc: mfd@lists.linux.dev, imx@lists.linux.dev, Frank.Li@kernel.org, lee@kernel.org
-In-Reply-To: <20261209172634.330445-1-festevam@gmail.com>
+In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
 References: <20261209172634.330445-1-festevam@gmail.com>
+ <20261209172634.330445-2-festevam@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -60,68 +61,57 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:39:12 +0000
+Date: Wed, 09 Dec 2026 17:42:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mfd: mxs-lradc: Fixes tag cites a85a6c86c25b instead of
-  ead25133e935
+- [Low] mfd: mxs-lradc: unused write-only clk field left in struct
+  mxs_lradc
 --
 
-commit 14ccb60825469e75a4ab6d9b94ff93899af76479
+commit 4a1b2b8441fdf4cb31454b95b775fbfdb7573b76
 Author: Fabio Estevam <festevam@gmail.com>
 
-> mfd: mxs-lradc: Pass parent IRQs to child drivers
->
-> The MFD driver stores raw DT interrupt indices in IRQ resources but
-> registers its child devices without an IRQ domain or IRQ base. The child
-> drivers consequently receive the indices as if they were mapped Linux
-> IRQ numbers. IRQ index 0 triggers the platform_get_irq_byname() warning:
->
->   0 is an invalid IRQ number
->
-> The children then try to recover the indices from their resources and
-> map them against the parent OF node. Besides duplicating IRQ names in
-> the parent and children, this relies on invalid platform IRQ resources
-> and fails when IRQ 0 is rejected.
->
-> Resolve the interrupts with platform_get_irq() in the MFD parent and
-> store the mapped IRQs in the shared LRADC data. Drop the child IRQ
-> resources and duplicated name arrays, and have both child drivers
-> request the mapped IRQs directly. Map the MMIO region once in the
-> parent and share the mapping with both child drivers through
-> struct mxs_lradc, removing the child memory resources.
->
-> Tested on an i.MX28 EVK. The mxs-lradc-ts driver probes successfully,
-> touch events are reported, and the touch-detect and LRADC channel 7
-> interrupt counters increase as expected.
->
-> Cc: stable@vger.kernel.org
-> Suggested-by: Lee Jones <lee@kernel.org>
-> Closes: https://lore.kernel.org/linux-input/CAOMZO5CgTzo6GuXptD4mFTN=3DUs=
-JJqpkixDW1Q64gqZGrij8+uQ@mail.gmail.com/
-> Fixes: a85a6c86c25b ("driver core: platform: Clarify that IRQ 0 is invali=
-d")
-> Signed-off-by: Fabio Estevam <festevam@gmail.com>
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-> Acked-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+mfd: mxs-lradc: Convert to devm_clk_get_enabled()
+
+This commit converts the LRADC clock acquisition in mxs_lradc_probe() to
+devm_clk_get_enabled() and removes the manual clk_disable_unprepare()
+cleanup paths and mxs_lradc_remove().
+
+> diff --git a/drivers/mfd/mxs-lradc.c b/drivers/mfd/mxs-lradc.c
+> index aa55f88399ef3..c3dd2d80e7f11 100644
+> --- a/drivers/mfd/mxs-lradc.c
+> +++ b/drivers/mfd/mxs-lradc.c
+> @@ -160,17 +160,10 @@ static int mxs_lradc_probe(struct platform_device *=
+pdev)
+>  	if (IS_ERR(lradc->base))
+>  		return PTR_ERR(lradc->base);
+> =20
+> -	lradc->clk =3D devm_clk_get(&pdev->dev, NULL);
+> -	if (IS_ERR(lradc->clk)) {
+> -		dev_err(dev, "Failed to get the delay unit clock\n");
+> -		return PTR_ERR(lradc->clk);
+> -	}
+> -
+> -	ret =3D clk_prepare_enable(lradc->clk);
+> -	if (ret) {
+> -		dev_err(dev, "Failed to enable the delay unit clock\n");
+> -		return ret;
+> -	}
+> +	lradc->clk =3D devm_clk_get_enabled(dev, NULL);
+> +	if (IS_ERR(lradc->clk))
+> +		return dev_err_probe(dev, PTR_ERR(lradc->clk),
+> +				     "Failed to get and enable the delay unit clock\n");
 
 [Severity: Low]
-Should the Fixes tag point to ead25133e935 ("mfd: mxs-lradc: Add support for
-mxs-lradc") instead of a85a6c86c25b ("driver core: platform: Clarify that I=
-RQ
-0 is invalid")?
+Can mxs_lradc_probe() use a local struct clk pointer here and remove the
+clk member (and its @clk kernel-doc entry) from struct mxs_lradc in
+include/linux/mfd/mxs-lradc.h?
 
-That commit only added WARN() for IRQ 0 in drivers/base/platform.c, and
-returning -EINVAL came later in ce753ad1549c ("platform: finally disallow
-IRQ0 in platform_get_irq() and its ilk").  Neither introduced the mxs-lradc
-bug; they only enforced the existing platform IRQ contract.
-
-The raw DT interrupt index resources were introduced by ead25133e935 ("mfd:
-mxs-lradc: Add support for mxs-lradc"), paired with the child drivers in
-6dd112b9f85e ("iio: adc: mxs-lradc: Add support for ADC driver") and
-d81ca730e3e4 ("input: touchscreen: mxs-lradc: Add support for touchscreen").
+With mxs_lradc_remove() gone, lradc->clk is never read again in this
+driver or in either child driver, leaving a write-only field in the
+shared MFD struct.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209172634.3304=
-45-1-festevam@gmail.com?part=3D1
+45-1-festevam@gmail.com?part=3D2
