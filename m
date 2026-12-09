@@ -1,112 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853910;
-	b=ScLq+bImpgKXQN2f4/eLqRfCvM5GxUh2RS3/qVJ2zy7Yk0AfFPzAlZ3sMfizvr59z1Gq
-	 z7HJ/mzI2cvCUj1kci2ZcX8146aijeqcI1a7x4+v0PQDGMn2qmPJh9JhvTj+WvOBE+5ab
-	 r04MvT+3JS7PwF96ijmX+chZr+P4Ji+fcu4ZaDAib5SYmkQm/0kQi29C8VDfqxWx0+4F8
-	 RmG0p8rHTV22yrgbdOXSmGMAq1mekcRRtuY6wjr1Sg25faMRcAggzp8vPKdTYGUfADR97
-	 ooSEjM7FmQdCMG1dhMK89/rXIzh9HRTtSutBqblSLc2qKbYI0b7Ijv7fWreLUL8Z2Dw==
+	t=1796857788;
+	b=fUM0BxkOZMIDsyYKK48FLmz1bY5rJSBn/P1G1dywgnNBUQ2qI8i0llJjVWXbzkbuY851
+	 13LthdtdINeC71HyYaTM22Ln/rcb0TxJL6LmJrNauGJA4vs2qbNfY99jlDQ79VLCPyaio
+	 5XJokSml1cDl89Mpl3BUT6NMAUrJQydoD3WF15Hu04zMaSUelVrvNdBoSVMV5DZoLIZR+
+	 bvQUyPEppEQq6AjvpNu4ViIz2kww/TmbY9VWLwbT61Hshs4W0i0lZenEX5IyplQVqI6k7
+	 Tg86NrCuF+Zf3KduHNUsgVN4qOXg2G0IrYS7SXxyOiqoiP32C7XrWqg6z/uabWURQWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dM2l2shTlI0blbJFUJAmcOE9IQ+RJOEBYHAtUNZVkls=;
-	b=ucJdbB5UoNmH6V2AIDiDIhmawtooroUTQuaowCmJl5mRX8BhBjRFpER1Ip1ieNViqbRa
-	 tq4wLRiWORpvaVOm8mPSiFisa2eNn3fKOwc5rPJmWP98/EHtkmxDOrOsoKi0U2dqpMBxq
-	 r3/48EH/YyVZJkdX3lKtAa2Vs7L24x/tltRi5Oh0S1249lvvM6BOA/wYh2Ta8ar6Y8C+D
-	 4t7HRVd3cQt9dj4FmvnX+vmv9YFrjJJLZisEq9BxnlNjSK4oFn538UfCobPxCMLi8VCLJ
-	 1mtLzBO1K9XDqSybq/8b/MvO1p7gCfjB+lQ0w8L1seK5RRJrWKJ/XnUyiOCnbQ1gqyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857788;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aay4LDDChO71MIXAjMfmsUbnCetWD1DcuzoGHsWHEPI=;
+	b=pZjJuUEl9fm6k3fPj8rnd9hvzksKoWH9GCMcqe/hXJWBpofPcO/ui7aq5JZHQkj6jshV
+	 l+S9cFITS3AsMvtPXAdggsh3klFDZTuDn6GZquEEa71H7vi8M8lX5EFKSVR/NX6HFSQjQ
+	 WAjySlbjaH3WiDvNzeXBnsru5qBrLsuSeC/cqzOgRaB0edVlXQMHzdud+e3qM2Bc4q6/g
+	 VjOGK6rYgWoyJRwXQMO+q6w27F60SVG7fGUO/wqF16rxPZ/mGGyXYsqKLNoJVRY+Q4uLp
+	 M6aIr1tAwsLt5ncLIx5sSz3TkeVxjbyYNmm8ES9qN6Pgt09CFkjTiuYLzbA+9zU66tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFW0V5lq;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMNkIKCW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16DEE606A31A
-	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 22:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16DEE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E16A606A692;
+	Wed,  9 Dec 2026 23:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFW0V5lq
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so2052532a12.3
-        for <mfd@lists.linux.dev>; Wed, 09 Dec 2026 14:05:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796853908; x=1797458708; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dM2l2shTlI0blbJFUJAmcOE9IQ+RJOEBYHAtUNZVkls=;
-        b=QFW0V5lqmoOqOXsbl+U+QuNpkcBUV5Eh0LC+XH8gtjRDJSQckfOvBXz7NQXmbuzj3y
-         /SSxdeFMdRTNgnWSNdg40m2/nI0kMu3n1yvmLhng5BsSMTAYPnnaRv6UZlyD7hHMs1MH
-         DOCN6oCGoqee8qOdoCmdRZkUXr1gfwvaKpvEcyu+TLCwOBzna9MfNGO+HojWoEvJaRFJ
-         UqEhZstNhRhHi839mKRDgGSuer82FMGv8L7hTf0jmx2dkWQhNdP9cbNqxpYqyJyrHDIV
-         ktIkuahSBdLQccCjHc2Q9borjBAt/nvc5GfRIU/mx3jJ8p0msGcj5Caxveg/8irorK/s
-         sI6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796853908; x=1797458708;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dM2l2shTlI0blbJFUJAmcOE9IQ+RJOEBYHAtUNZVkls=;
-        b=avACmP3K6xpe4i+zRG4w9Q7vStotGdcaDXObUvS/ztlsHmgb5Asj3hjcLTDquvhN+n
-         Mw3yR5EogQQpV0mFxo1VZs7FR0SNdNZ9HUGPDEjoRxXUAy2DTMraXX8tjPeK9hGsMUgm
-         t5tbGsWHafP6kS260LED3VAZGaug/EDR56EvNEXlmRlSS3HIK9EJGDf7IWVfswNJckP0
-         AKqzrRtzSX2nSyDJDk/F8N36DfO1nMl5N5aSY+sZlCDs/+oZOx4F+1M7K5hOn6kbAp+E
-         4PfjFM5XdxCEnAbDUu6nU0PFct4V/0i6oqpjj7dgs1+ltaQJ3sloGAnpoKgVpZk2ZDSx
-         rIFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVEKW4jq2Y0DDi9QwOn9rdc9qJnt/RJFXq+77kCWF53NuotP/ZpjlI+33hGPYe8wpYtJQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF1ITeNMMWck+1dj/cwZ6JUlnLVgBRvIZ52nIIjILc9b4eoSRsQ
-	RjtfnhzIfPwU7ltjE+HPMs1JYwEzCclgXZNijSAALTTi/N4lypophhj7
-X-Gm-Gg: AZFdTZfFMAep34PRtJvrI0CheWVmnerJbXW96mCbNALkT7w6zbU/kPuROrjSuUZ8gHk
-	17hw/l0CBD/aojMICjmF5ME4DpF9umO5Wv8HisKH+xzfsVyoRd3MbyxHQ9hQYXByDUbzZle39Zg
-	SGe4MYYHJbH01Af1vN+3hW8Cd/Vr2ack9F0vHxxHIYZEs0ejpkX6Pax0nsoMRHUfqeFqzyNSsAz
-	mdPfsWnqK4LhOj5xOuObFZDOfoK9xSh0Ww5XTmnhYMoAzfk6RApY86uCUiWhwkmiew1KD3+G3gX
-	32GwRpEqJ1wh7RcFphMjqnL2B52hPkPCwUY8Nf7vh1btKBW74/E1MW8vvjNGHKeAkc6qm4ZOuPi
-	RZZa9S7BxU7jUz6khcKAousDtRyLd7WcOf4OnmKH/X+NLluhq88HKFYTKRBJYXjazpQBRVp7X3O
-	P/N7ZRdUEfemUUTgwGO58g9VgkyboUD1n3fyzFB26wtcni6+icRjv71WOjBavJUIblH8xI1ydD4
-	xOis9xlanfNDe0ZGx5I7EAYMX5xICCNHIkJg66t1uBE/Gx37ZNrpjWysf2Pt6ehwBRbBKef1TcY
-	2Z07QAL3jEDUZ9J/0puZ++aMaZp69HGWx9gLgWR/BTaaG6S2BHW8R4Azbk0xytfrnStrQg86lpo
-	=
-X-Received: by 2002:a05:6402:f:b0:6bb:9224:d502 with SMTP id 4fb4d7f45d1cf-6be65e5a7b3mr1817986a12.37.1796853908516;
-        Wed, 09 Dec 2026 14:05:08 -0800 (PST)
-Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6cafc0ebsm1118259a12.21.2026.12.09.14.05.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:05:07 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: William Zhang <william.zhang@broadcom.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Linus Walleij <linusw@kernel.org>,
-	Jie Feng <hjf3108@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/4] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
-Date: Wed,  9 Dec 2026 23:04:57 +0100
-Message-ID: <20261209220501.433663-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAHi4H7EHJEoXvEALrLZ4u_O8zTR4xXpTD6dDpKmF748qbBGJ3Q@mail.gmail.com>
-References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-4-wafgo01@gmail.com> <CAHi4H7EHJEoXvEALrLZ4u_O8zTR4xXpTD6dDpKmF748qbBGJ3Q@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LMNkIKCW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 510A81F00A04;
+	Wed,  9 Dec 2026 23:09:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796857787;
+	bh=aay4LDDChO71MIXAjMfmsUbnCetWD1DcuzoGHsWHEPI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LMNkIKCWl7wl0qff9F2RpVUPf52KAoKYq0n26RP9j0UICsp6GzLRcr5PccjU1NNrA
+	 M4eYjCvZU7AZ2+I0yGPMLCoXnhqyGC+1L+8osEsM2lC6/tQXzOiDY5exTHcMk1fLv2
+	 3HSOi1Nyst7rChILGrEci++s8obMaUfNa/3on99k/fYB9YTgqoD1IefkM1Tjf/o62V
+	 z9jiNaMc9DGyD6STIse7wFT3vVWDdn3FW48vBM+1te6WcMbALElEjKIMSNO1KqWjZ5
+	 /iFHkcRFvjl+ZCRR2ICpyrXJcO8f8UPQLMec4DQRJVaU4Wdr2qjW1qifXixfzYWXMx
+	 mj8vELPvklqtw==
+Date: Wed, 9 Dec 2026 23:09:45 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Fabio Estevam <festevam@gmail.com>
+Cc: lee@kernel.org, andy@kernel.org, mfd@lists.linux.dev,
+ imx@lists.linux.dev, Frank.Li@nxp.com, Jonathan Cameron
+ <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to
+ devm_clk_get_enabled()
+Message-ID: <20261209230945.5588b789@jic23-hlaptop>
+In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
+References: <20261209172634.330445-1-festevam@gmail.com>
+	<20261209172634.330445-2-festevam@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -116,29 +62,116 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi William,
+On Wed,  9 Dec 2026 14:26:34 -0300
+Fabio Estevam <festevam@gmail.com> wrote:
 
-On Wed, Dec 9, 2026 at 08:51:57AM -0800, William Zhang wrote:
-> Sorry for the late response but 6755 is the same chip family as 47622,
->  I suggest we don't create new entry for 6755 separately.
-> Can we update the existing 47622 entry and would the following work?
->           - enum:
->               - asus,rt-ax56u
->               - brcm,bcm947622
->           - enum:
->               - brcm,bcm6755
->               - brcm,bcm47622
->           - const: brcm,bcmbca
+> The LRADC clock is acquired with a managed helper but enabled and
+> disabled manually.
+> 
+> Acquire the LRADC clock with devm_clk_get_enabled() instead of a bare
+> devm_clk_get() followed by a manual clk_prepare_enable(), so it is
+> prepared/enabled for the device lifetime and released on unbind.
+> 
+> This conversion makes the code simpler.
+> 
+> Suggested-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> Signed-off-by: Fabio Estevam <festevam@gmail.com>
 
-Yes, this works. I will do it like this in v4. The board compatible
-becomes "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcmbca". I checked that
-nothing in the kernel matches on the "brcm,bcm47622" root compatible.
+LGTM though you could make more use of dev_err_probe() in here
+to simplify things a little more.  Either way:
 
-dt_binding_check and dtbs_check are clean with it. Because the binding
-changes, I will drop Conor's Ack on this patch.
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-Thanks,
-Wadim
+> ---
+> Changes since v6:
+> - Rebased against 7.4-rc2
+> 
+>  drivers/mfd/mxs-lradc.c | 35 +++++++----------------------------
+>  1 file changed, 7 insertions(+), 28 deletions(-)
+> 
+> diff --git a/drivers/mfd/mxs-lradc.c b/drivers/mfd/mxs-lradc.c
+> index aa55f88399ef..c3dd2d80e7f1 100644
+> --- a/drivers/mfd/mxs-lradc.c
+> +++ b/drivers/mfd/mxs-lradc.c
+> @@ -160,17 +160,10 @@ static int mxs_lradc_probe(struct platform_device *pdev)
+>  	if (IS_ERR(lradc->base))
+>  		return PTR_ERR(lradc->base);
+>  
+> -	lradc->clk = devm_clk_get(&pdev->dev, NULL);
+> -	if (IS_ERR(lradc->clk)) {
+> -		dev_err(dev, "Failed to get the delay unit clock\n");
+> -		return PTR_ERR(lradc->clk);
+> -	}
+> -
+> -	ret = clk_prepare_enable(lradc->clk);
+> -	if (ret) {
+> -		dev_err(dev, "Failed to enable the delay unit clock\n");
+> -		return ret;
+> -	}
+> +	lradc->clk = devm_clk_get_enabled(dev, NULL);
+> +	if (IS_ERR(lradc->clk))
+> +		return dev_err_probe(dev, PTR_ERR(lradc->clk),
+> +				     "Failed to get and enable the delay unit clock\n");
+>  
+>  	ret = of_property_read_u32(node, "fsl,lradc-touchscreen-wires",
+>  					 &ts_wires);
+> @@ -193,8 +186,7 @@ static int mxs_lradc_probe(struct platform_device *pdev)
+>  			dev_err(&pdev->dev,
+>  				"Unsupported number of touchscreen wires (%d)\n"
+>  				, ts_wires);
+> -			ret = -EINVAL;
+> -			goto err_clk;
+> +			return -EINVAL;
+Less clear it is worth doing here, but I'd probably still use
+			return dev_err_probe().
+
+
+>  		}
+>  	} else {
+>  		lradc->buffer_vchans = BUFFER_VCHANS_ALL;
+> @@ -204,29 +196,17 @@ static int mxs_lradc_probe(struct platform_device *pdev)
+>  
+>  	ret = mxs_lradc_get_irqs(pdev, lradc, data);
+>  	if (ret)
+> -		goto err_clk;
+> +		return ret;
+>  
+>  	num_cells = lradc->touchscreen_wire ? ARRAY_SIZE(mxs_lradc_cells) : 1;
+>  	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE,
+>  				   mxs_lradc_cells, num_cells, NULL, 0, NULL);
+>  	if (ret) {
+>  		dev_err(dev, "Failed to add subdevices\n");
+> -		goto err_clk;
+> +		return ret;
+		return dev_err_probe().
+
+>  	}
+>  
+>  	return 0;
+> -
+> -err_clk:
+> -	clk_disable_unprepare(lradc->clk);
+> -
+> -	return ret;
+> -}
+> -
+> -static void mxs_lradc_remove(struct platform_device *pdev)
+> -{
+> -	struct mxs_lradc *lradc = platform_get_drvdata(pdev);
+> -
+> -	clk_disable_unprepare(lradc->clk);
+>  }
+>  
+>  static struct platform_driver mxs_lradc_driver = {
+> @@ -235,7 +215,6 @@ static struct platform_driver mxs_lradc_driver = {
+>  		.of_match_table = mxs_lradc_dt_ids,
+>  	},
+>  	.probe = mxs_lradc_probe,
+> -	.remove = mxs_lradc_remove,
+>  };
+>  module_platform_driver(mxs_lradc_driver);
+>  
+
