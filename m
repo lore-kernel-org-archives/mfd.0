@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832290;
-	b=mB5u821qmb66dFQAYuCSfNoQi+dopaUWsYQKd3/Yghwspfo8poFgUARWHZF7LrLsZ+H/
-	 dSXVouG/hIS7HHC31ZVmKwbZLcTmTZhwwhakosh000HSxtVeGfGki5uSZypqTW8JrUjsB
-	 1T9nlOBKmXz0c+lNB8F5fH2VveYoZBVcxOxbgNPmIsv9Mgy35CMrRcjp5DIJrraJEGeu3
-	 oBh9WwYwQ9QArxZ4hnLJ7Za7xsbsIe/h+LKlopGXVPdBQNhZq8dhaEXF1V8RR7YBj6S0a
-	 92z0L7JwgaPE/3KbfeAfof4mj58IKxhYpOrbdjjI6jF2k2rdmFVxxbMcvuomYMPrkOw==
+	t=1796833213;
+	b=KQUdCUPaSo/WkuAiqvbvPJj/Nq3y3TyTBPC6ey6Nw33yR8BQ+hiBUQytIuCuRdSvh68e
+	 PWfX/FXkdMKawK2tPF22lHaO/TrwXj8PAh1eRIyGw+H9Ldum2JDU+5oB0TzC5AcX91VyF
+	 H7WvgidGAPLy4PQcpHSX+RUN6gv6jPXov70nQ+69/5X8aodhBiYGjcWNYPASzeYFbA0Jy
+	 K1b3Zw/ubHknzD1D20YUI8nIp56sK3laAJheynPjSm28J88Qpof/c9UNlTpZ/lOLTCv8P
+	 jW3NbxiV3wx/uiQPqbwi0xRaEw/WMGxDi54UKyOUazgGKhGwn0mfuQ8AQTThEPxEpyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832290;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PndgAeKe4qRs3Re/7gc8qmwjVJg/fKP5nXxCKIzf3Ks=;
-	b=hPu7rIr0t5FKenO8gvBx7E3VUxd8F1iTlvTFSTM+963bxpq5iB/JLUoQTGuqU6iCTCRb
-	 9CJmeFPg6ckho0DGmPc67JhRM3HV0cbil+EBTciqXuNhLqguUIPBCQSpVD0jUdmAPN/G7
-	 /eenvQs7Z+52o/aozGmPqGo+7A24Yyt1TJWfJT5s7SsyunBdfFBWoyT+NPkt1ruAGS/VH
-	 RgzxZgCvANyvD3BHOOcBhK5+6yHODExqeOzIzyHWSsajjjJ2/M8MnoZ+0Nw3efd6v5qJQ
-	 DjWlb0cJiBJd/WYDdOg5zDxYFCkYrPfKEHCZGceAQJT0+u0ENT5RIi8RLQHB6q7GcwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833213;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=p9Wk0IghuP1mEyGp8puGxjvO79psRZpIh5nm51QGY5Y=;
+	b=Fro6mBPniPAEGJo3cLfmzOd/7WEzOaUz4sNDAbglKMBsIRZ+ZIVQSCZfCDYtELDRrbWV
+	 rKw06rv/ZEsIRa7lpdOVnmCbGxKAkjf/Zxum3p2oewycjzUs0Wg6wwxQjuDrHziQ3jy+b
+	 hCeF4yo2xZm6nUGoQiIZvBMVY6k80JaR472QtXnZw34WVvCycOR4vOpFZiz1fobh8d01g
+	 bEDXamxL2L65Cz+zSOq4yqGF91g33u5GoQscNlIegq1q4iyOaKhSuiZRF3S9W32QVr8ws
+	 eQpKNkkT9xzat+T/6tP8wrQW05jxinjEWAGe+tJd9Sg+bGslUmPJzZbI8W01hgDLqNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zAGzelkP;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PLqe/LAz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4105606A32F
-	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 16:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4105606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EF6606A335;
+	Wed,  9 Dec 2026 16:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zAGzelkP
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4d28f75d62so148220266b.0
-        for <mfd@lists.linux.dev>; Wed, 09 Dec 2026 08:04:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796832288; x=1797437088; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=PndgAeKe4qRs3Re/7gc8qmwjVJg/fKP5nXxCKIzf3Ks=;
-        b=zAGzelkPyChxTUpZuURSF6SmAup6TFlV69PZl4gTU50Bk0r7R5qce0gEUoIAYnhXBX
-         pAY7USn4AzEgVJB+EBwUPcLJ1AtugYo7qVcIn1IJtEyyVawpllawxKzTk3vqVi6b1GLH
-         XxXX1zRR08kpWQ4OQxNai1t5dbctnaqVRl50KivTt5LeD2BU1ESDvn6ezp0OPZpFAcmC
-         mGFeoodhx/8Mh8aQmXKYB7sSfi0a8rpI8rZ8vX2az2muMtEE42ubN4IuV4LE4Q6slp2g
-         /zqothx4e+tqYr/Wkvp+9X7hJX3tpRfRzXissDD7bKKxQDl8uYmFAKbWhb9IIAkTaH8+
-         8dJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796832288; x=1797437088;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PndgAeKe4qRs3Re/7gc8qmwjVJg/fKP5nXxCKIzf3Ks=;
-        b=Wt/OxtQRN3uFckd+UN6G6Ck8AFhMNip7I6R2PYYLmYk5E5NMGjESQGLRzbC1YYkVdv
-         FfaybopcO1yUa9FMa/JcuROPap6tFZvTKIRh9JJXXlc45YeyBSGWNgYqWLV2F/joi3rW
-         +ZvS1gbDsgpBRG3voi4Z4deEoz7g9xYQefcalX7L7qm/V7SiL2JOOZbgY5WTRyvp5aSK
-         UwCc11+vkKixKuDI1gIyZJ+UiLLt9QPRy9/1gwG4kgqPyRLlPitXcEaRUloqwxhaflZW
-         OA72/2jQxlJo1YzSmLhFlOADmmhGMGsMZwjyxY8M15K3q304DbtOkAHXPfnDAZs1xM4i
-         1YUA==
-X-Forwarded-Encrypted: i=1; AL+hErFOYZj1sU3a3IdbZBQxxEp9PzdTBX/YERlB7qpGrc+jraZwWtjQ326DO3F92LGfNKkp0vA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9O4x0HXmbRs5d0nNNztTSe2rAMTxFSLQvzYC8a7goOgebVDo56
-	wNWIspQt8QNUd1t/86RtAmHM4w4rF6JS9KLF0YIXYHz5ByeyVIswkAsH
-X-Gm-Gg: AZFdTZfHW/oGThHZbG1cdPezhiZB8DkBpDMK1jr2mbyP+DoUtSVfb/gWxM84/03x2gF
-	2NrUINAi/nFtFV54pl9hHeDuK5AJPVFvgxykI2iOIMN2sHitVw2DP0Fw0BzvcBvdnrNszcMudnK
-	r1+NNYtpSL/qoMkfFi6xKC1QeEMUaRiahGZdlejBw18Ykz1VvIFzeMncFgX0+/0DaMBYWxz5Ry2
-	v+JMD/3PtE5qc/aDXruR5v3KFlK5HJbmAqF7Kae9exfZoEHbWy21c88S9D095xtjVaEOgFiTfzO
-	Z6eQslLPfAHaCivgB5E3fjoNHixqY+KV6kn4URfsUOtqVOkojSOi7HkcgYE6YCoH7yHz7ys/IAM
-	aiuiULSVk0ACrvTKZyaj5TYB2HHe85jlHp0c/FcwxdGg2KrC5I6A87/+utjBBh447NRhvP89yf4
-	7QvD1FtjIltzD5dZOJ/NMW0LloQoJUtTvHL3ljTbSHilGM9hwjyBKQaP0ZsctKCo29xgZrzspUK
-	hXFqnHfDMiIxGRgWsu9vSROUsgqnT1bgMQhnekAe8i2mn6+joYNLO2iEZL37R+F0opshbJIPoGK
-	HuyTvd+CI8XfRkYTWOA534tJE9CNLh+N8ky4wHNs7fEkeu7BeoB+TCt8GhGK49YVnizz7HdSCMC
-	QCmEVXoo/lYOsPiKXF/RIvNVAdk55fw==
-X-Received: by 2002:a17:907:7f88:b0:c49:8fa2:4a22 with SMTP id a640c23a62f3a-c55965d1cdfmr248056266b.41.1796832287867;
-        Wed, 09 Dec 2026 08:04:47 -0800 (PST)
-Received: from ehlo.thunderbird.net ([178.137.12.150])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bf7dc6sm91972166b.36.2026.12.09.08.04.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 08:04:47 -0800 (PST)
-Date: Wed, 09 Dec 2026 18:04:42 +0200
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Lee Jones <lee@kernel.org>
-CC: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v1 0/6] mfd: max8907: for Lee
-User-Agent: K-9 Mail for Android
-In-Reply-To: <20261209151852.GL12361@kernel.org>
-References: <20261127164044.285910-1-clamor95@gmail.com> <20261209151852.GL12361@kernel.org>
-Message-ID: <7A07CF6E-2914-4BDB-9B84-9CED991139F7@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLqe/LAz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD3F1F0092B;
+	Wed,  9 Dec 2026 16:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796833213;
+	bh=p9Wk0IghuP1mEyGp8puGxjvO79psRZpIh5nm51QGY5Y=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=PLqe/LAz9NExt94rDw6eSGmFoe926eciYtPD4Ts+qf5Aeh7QYUxol9Zt+af1CjKDb
+	 uFYbnBdhigG+8Yy1XQVIEdHFGKpKRlDLfsIdlyyeWud0PqkbEqCV5t99kHpFVZ0Qyg
+	 u2X3r9W+btWpGy8Erm7KuKG4lraLPmluTZnVWeyJ4t6ta/BkVIRr07BNKq821BHMw1
+	 /sPyhTIMFL/ULT95cGTqGpE31eBz/GDws9I0XcYL5bgT+iLZzfbB7BJeaSww9RQEoX
+	 7d5UpOggFLjre8xq/916ScTVrF+T29uhiTI6jpCmTO4guphTkTy4hlVSbNkn9Sgs+B
+	 lLMdwNKSnJ//g==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ Anand Gore <anand.gore@broadcom.com>, 
+ Kursad Oney <kursad.oney@broadcom.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+ Ulf Hansson <ulfh@kernel.org>, 
+ Benjamin Larsson <benjamin.larsson@genexis.eu>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-pm@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+Subject: Re: [PATCH v6 0/6] BCMBCA PMB power, clock, reset and hardware
+ monitoring support
+Message-Id: <179683320689.90236.9542022765678895560.b4-ty@b4>
+Date: Wed, 09 Dec 2026 16:20:06 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -99,41 +76,36 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-9 =D0=B3=D1=80=D1=83=D0=B4=D0=BD=D1=8F 2026=E2=80=AF=D1=80=2E 17:18:52 GMT+=
-02:00, Lee Jones <lee@kernel=2Eorg> =D0=BF=D0=B8=D1=88=D0=B5:
->On Fri, 27 Nov 2026, Svyatoslav Ryhel wrote:
->
->> These are all MFD related patches collected from my MAX8907 related
->> patchsets=2E
->>=20
->> Svyatoslav Ryhel (6):
->>   mfd: max8907: Remove platform_data based probing
->>   mfd: max8907: Switch to resource-managed versions of helpers
->>   mfd: max8907: Convert to use device managed poweroff handler
->>   mfd: max8907: Add restart handler
->>   mfd: max8907: Add ADC client support
->>   mfd: max8907: Add ADC cell
->>=20
->>  drivers/mfd/max8907=2Ec                 | 243 +++++++++++++++---------=
+On Sun, 22 Nov 2026 21:32:25 +0100, Linus Walleij wrote:
+> This is another of these big upfront design binding and driver hoards
+> that is the consequence of adding new SoC support.
+> 
+> My stake is to be able to boot and test a full featured Cortex-A7
+> system and the BCM6846 XG6846B is one such system on my desk.
+> 
+> It's been cooking for a while in various prototype forms.
+> 
+> [...]
+
+Applied, thanks!
+
+[1/6] dt-bindings: mfd: Describe the BCM6846 PMC complex
+      commit: d26e66e5b7d3fa7bd30e260d412403398d6d4cf0
+[2/6] mfd: bcmbca-pmb: Add a shared BCMBCA PMC3 PMB transport
+      commit: c18d82452f2d36cdc1b2a5e42455f4b3862bc36b
+[3/6] pmdomain: bcm: Add BCMBCA PMB power domains
+      commit: 5c9ef8259a920f6eb202635f35afbf33dc108bd8
+[4/6] reset: Add BCMBCA block resets through the PMB
+      commit: cc44d6ff598735aea99d210b69c592798b27e4bf
+[5/6] clk: bcm: Add BCMBCA PMB clocks
+      commit: df90afa04a10eb8b2a0e89b12c8a158af0e53094
+[6/6] hwmon: Add Broadcom PMB PVTMON monitoring
+      commit: 4efdb1cfdcac615db6f06325aa37a0a8fda4dcb6
+
 --
->>  drivers/regulator/max8907-regulator=2Ec |   8 +-
->>  include/linux/mfd/max8907=2Eh           |  57 +++++-
->>  3 files changed, 193 insertions(+), 115 deletions(-)
->
->Contains a Regulator commit and still does not apply to my tree=2E
->
-
-"Regulator commit" is a build dependency, hence it cannot be separated and=
- picked independently (if Mark pickes commit removing pdata for regulator a=
-fter you pick mfd change, missing pdata will cause kernel build to fail)=2E
-
-Send a link to the tree you are going to apply, I will rebase and adjust e=
-verything to that branch specifically=2E
-
->Why separate the Lee/Mark sets if you're still going cross sub-system?
->
+Lee Jones [李琼斯]
 
