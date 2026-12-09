@@ -1,52 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821492;
-	b=h13deWRTXcP6/OrOAGVRhAJtD4fKPn868ihOM1pnEiH2VLq+WXo2cnW4Z1GyyniW16Se
-	 tpSxO4xN3cODMy91apsN00/flzHs6ZdX7pBbHXS70YUZUhIRkATdPPDEpPOYxhegkKg4c
-	 kIm4j3/POYNo1Om983PEfEUrFKjST2VJQZLcOPzWX+3UBWrR6iiruW2a5AF9fWbkl5YTy
-	 prZ0X1hxEqFOnTJIPrXpO5PwL8zEXKqNjRQZdXXHQm7kkbO7RioUqmAgqoc1XbyAAKT7o
-	 1JAv4h4PpAWaAw5GIEClYx7jes0rNALw4571j1TaD6mZGZHBriwLFakza4HMLEE/YwA==
+	t=1796821530;
+	b=X/hsfqZko9UuuvRKqwOmtmbq2XJUm4Ls797I99nnZm1dp3WU6Bfav8tmHNEO2oGdDWMY
+	 b60fWoUQCvsKnulWfb0rj8wLiwfhJ5lNpPxVUskGrRnB9tckH+nMn2/ucv5phMuOle414
+	 gcgrOqaAnVHweIgrnF9MX8bozgmZMG0kedv3ZSLRGFYrby446P9rH/FymJ/H1Xog3GEtP
+	 B15pLiGncFizMQcFbS14zobjJsLemSEa+NRZqOJkCpOX2CvMWGAtvi96+560EXP/4Zl72
+	 zmUMdbm3hPQEpGCFRggiealVCeG2A6o/9o15Af3yvEO8czMoI6OIIsDczVSfCKZZl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821492;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=xvMiMZXhuKH/GsCxwSsNJ0igmsP2Hn7Rcn2MQMoGaUY=;
-	b=BQ4wYXC7BDKbD4rE/FRsOy18kx4CBmYPPbqC9bnGBf905FV9qDluhD5p6tvRHv7X/ic/
-	 OQVFLejy5XavpXMY29+If5tN1Pq2dlrjk+AEUXpx3EAOd+f5B6wmtY+iimtBLK08jxoum
-	 t8Favr1taOEkFPdNUjWz/CIZMAee1jnWo/BvB764klGk2qWuBrDhghVYAia26TEtfFJFV
-	 UQEkGHbA4eT8uOmFG75JmJtoa1WRi9Yd3/f5QElh6dndy/TWZyA+RMI6+a5E+6CqXOg02
-	 Q3B0/xaIzh3gC8hRbwi/l+ochRdElLBjNZDwXw86tpvzxkK8vyr+xSZJt3+Ge2CNBDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821530;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=D523MUDovTJiDR/hNJvslvwupk4jvd31j9KSNw/Ryzw=;
+	b=ov+EpbjAT3hzIq4H0c2n01mzXyITGXkKkixLpPgpd/llNAkPMLCdkjylfr7TRGjqtwLJ
+	 02jGdHtDqTWt8GkWsNDrn+0YvwuQ2TiY+9Y+nukBs5qQ+TMhHqQMDyHkT/jc6pbwZfK+V
+	 Z8iXwZh6+Mad3tW9EKdDA/yNP9a4x89+L/qbOyf06+aN9KPODqdqcvG2/UR+bJSHm3aMe
+	 7gIFmoFAZR9mxDs7SiUjcBb+F3lMvni0Lw+tWkqx6JNXzacoYCTka8ozbut/wnq5EeKDg
+	 BLclc/cDxUVp9DCeK4xhRJ/FidcdhCv8d/aih8FqXx4cKBMxim2dDy+3P3Lz9Cl1WsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PJczqZoB;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TObSi8ZE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FA3606A330
-	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 13:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FA3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82679606A31D;
+	Wed,  9 Dec 2026 13:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PJczqZoB
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70511ed0c;
-	Wed, 9 Dec 2026 21:04:43 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: lee@kernel.org
-Cc: mfd@lists.linux.dev,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH 3/3] mfd: 88pm860x: Release the PM8607 IRQ domain on removal
-Date: Wed,  9 Dec 2026 21:04:39 +0800
-Message-ID: <20261209130439.4178606-4-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209130439.4178606-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261209130439.4178606-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TObSi8ZE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA8B1F0092B;
+	Wed,  9 Dec 2026 13:05:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796821530;
+	bh=D523MUDovTJiDR/hNJvslvwupk4jvd31j9KSNw/Ryzw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TObSi8ZE/cso0nQSKzxFPk9bAWXrEYffWe9BgKnx3tOE7dD5qi5Qh1Dczn5bGq5N8
+	 uO+TsngA1hWGKYV6vjiKjblp8VSoj7MWW+queto8ZHy1DYFDf1+xW/bA1FWtRQoF5r
+	 FmhFG7GvVU9RewHB/qb4V7LNx+y6ZhwavawyQs0uKlqAiLJlAUeqpVgMHhNl982kcI
+	 r+Cbf41y+U4gLN7FCglM4Ko5GR2m4mQ7p13zIAUAYw4foI5zuMLIci/pUdoenVuZnv
+	 AXs3ifxxxNWaoVjFx7sqk6M7L7lPPXaC79zy/xOFzjihOrobqPtKsf8Xs+r8teWvt6
+	 iAl0hMpRz9vpw==
+Message-ID: <sashiko-outbox-258771@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mfd: airoha: add EN7581 GPIO system controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: mfd@lists.linux.dev, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261209124817.322096-1-shanshanzhang711@gmail.com>
+References: <20261209124817.322096-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -56,114 +59,170 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ae7fefc03a1kunme981c2a548caa
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTB5JVkgZQxhCGE1KQ0NOH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=PJczqZoBir+7m1/3z5kxr3crmvqsKgKB/7FxEsAf5a8HELH4GSOJORdNR1XB08W0f42W+/YIxKasf3yBasEPXpjxO+ivwV4+7L+redqrl1KpGmhaYT7+JVOuRECeyJEiBvhL4dYcP4MnTfbOaoVHMudSaMyzv3uxbYmK6ww2K90=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=xvMiMZXhuKH/GsCxwSsNJ0igmsP2Hn7Rcn2MQMoGaUY=;
-	h=date:mime-version:subject:message-id:from;
+Date: Wed, 09 Dec 2026 13:05:29 +0000
 
-The PM8607 IRQ domain and its mappings retain pointers to the chip
-after removal. Tie the battery IRQs to the battery device so they are
-freed along with the other child IRQs before removing the mappings
-and domain.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] mfd: airoha: PINCTRL_AIROHA_AN7581 does not select
+  MFD_AIROHA_EN7581
+- [Medium] mfd: airoha: missing PROBE_FORCE_SYNCHRONOUS allows async
+  probe race
+- [Low] mfd: airoha: commit subject does not capitalize description
+  after prefix
+- [Low] mfd: airoha: commit, Kconfig, and comment falsely claim MDIO
+  child
+- [Low] mfd: airoha: syscon regmap driver in drivers/mfd/ registers no
+  children
+- [Low] mfd: airoha: commit subject description is not capitalized
+--
 
-Start at IRQ 1 since IRQ 0 cannot be disposed of as a mapping. Free
-the descriptors if domain creation fails.
+commit 355344d2b8a84683ce4ccdcc2614de157d289367
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-This issue was found by our static analysis tool under development.
+mfd: airoha: add EN7581 GPIO system controller driver
 
-Fixes: 837c8293ba24 ("mfd: 88pm860x: Use irqdomain")
-Fixes: 2a9123f185ca ("88pm860x_battery: Convert to using managed resources")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/mfd/88pm860x-core.c             | 22 +++++++++++++++++++---
- drivers/power/supply/88pm860x_battery.c |  4 ++--
- include/linux/mfd/88pm860x.h            |  1 +
- 3 files changed, 22 insertions(+), 5 deletions(-)
+This commit adds a platform driver for the Airoha EN7581 GPIO system
+controller to register an MMIO regmap using a raw spinlock before child
+drivers probe.
 
-diff --git a/drivers/mfd/88pm860x-core.c b/drivers/mfd/88pm860x-core.c
-index c64a13e677a7..b1bee4b997cb 100644
---- a/drivers/mfd/88pm860x-core.c
-+++ b/drivers/mfd/88pm860x-core.c
-@@ -616,15 +616,22 @@ static int device_irq_init(struct pm860x_chip *chip,
- 	if (pdata && pdata->irq_base)
- 		irq_base = pdata->irq_base;
- 	nr_irqs = ARRAY_SIZE(pm860x_irqs);
--	chip->irq_base = irq_alloc_descs(irq_base, 0, nr_irqs, 0);
-+	chip->irq_base = irq_alloc_descs(irq_base, 1, nr_irqs, 0);
- 	if (chip->irq_base < 0) {
- 		dev_err(&i2c->dev, "Failed to allocate interrupts, ret:%d\n",
- 			chip->irq_base);
- 		ret = -EBUSY;
- 		goto out;
- 	}
--	irq_domain_create_legacy(dev_fwnode(&i2c->dev), nr_irqs, chip->irq_base, 0,
--				 &pm860x_irq_domain_ops, chip);
-+
-+	chip->irq_domain = irq_domain_create_legacy(dev_fwnode(&i2c->dev), nr_irqs,
-+						    chip->irq_base, 0,
-+						    &pm860x_irq_domain_ops, chip);
-+	if (!chip->irq_domain) {
-+		irq_free_descs(chip->irq_base, nr_irqs);
-+		return -ENOMEM;
-+	}
-+
- 	chip->core_irq = i2c->irq;
- 	if (!chip->core_irq)
- 		goto out;
-@@ -1080,8 +1087,17 @@ static int pm860x_device_init(struct pm860x_chip *chip,
- 
- static void pm860x_device_exit(struct pm860x_chip *chip)
- {
-+	unsigned int i;
-+
- 	device_irq_exit(chip);
- 	mfd_remove_devices(chip->dev);
-+
-+	if (!chip->irq_domain)
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(pm860x_irqs); i++)
-+		irq_dispose_mapping(irq_find_mapping(chip->irq_domain, i));
-+	irq_domain_remove(chip->irq_domain);
- }
- 
- static int verify_addr(struct i2c_client *i2c)
-diff --git a/drivers/power/supply/88pm860x_battery.c b/drivers/power/supply/88pm860x_battery.c
-index daf14a208798..046d72a15d63 100644
---- a/drivers/power/supply/88pm860x_battery.c
-+++ b/drivers/power/supply/88pm860x_battery.c
-@@ -956,13 +956,13 @@ static int pm860x_battery_probe(struct platform_device *pdev)
- 		return PTR_ERR(info->battery);
- 	info->battery->dev.parent = &pdev->dev;
- 
--	ret = devm_request_threaded_irq(chip->dev, info->irq_cc, NULL,
-+	ret = devm_request_threaded_irq(info->dev, info->irq_cc, NULL,
- 					pm860x_coulomb_handler, IRQF_ONESHOT,
- 					"coulomb", info);
- 	if (ret < 0)
- 		return ret;
- 
--	ret = devm_request_threaded_irq(chip->dev, info->irq_batt, NULL,
-+	ret = devm_request_threaded_irq(info->dev, info->irq_batt, NULL,
- 					pm860x_batt_handler,
- 					IRQF_ONESHOT, "battery", info);
- 	if (ret < 0)
-diff --git a/include/linux/mfd/88pm860x.h b/include/linux/mfd/88pm860x.h
-index 6fa21791fc85..afcd6c6d872c 100644
---- a/include/linux/mfd/88pm860x.h
-+++ b/include/linux/mfd/88pm860x.h
-@@ -388,6 +388,7 @@ struct pm860x_chip {
- 	int			id;
- 	int			irq_mode;
- 	int			irq_base;
-+	struct irq_domain	*irq_domain;
- 	int			core_irq;
- 	unsigned char		chip_version;
- 	unsigned char		osc_status;
+> mfd: airoha: add EN7581 GPIO system controller driver
+
+[Severity: Low]
+MFD commit subjects capitalize the description after the subsystem prefix,
+so this should be "mfd: airoha: Add EN7581 GPIO system controller driver".
+
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f03..3db1e379d85d7 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -11,6 +11,18 @@ config MFD_CORE
+>  	select IRQ_DOMAIN
+>  	default n
+> =20
+> +config MFD_AIROHA_EN7581
+> +	bool "Airoha EN7581 GPIO system controller"
+> +	depends on OF && (ARCH_AIROHA || COMPILE_TEST)
+> +	select MFD_SYSCON
+> +	select REGMAP_MMIO
+> +	default ARCH_AIROHA
+
+[Severity: Medium]
+Can PINCTRL_AIROHA_AN7581 be enabled without MFD_AIROHA_EN7581?
+
+PINCTRL_AIROHA_AN7581 neither selects nor depends on MFD_AIROHA_EN7581,
+which is user-visible.  If MFD_AIROHA_EN7581 is disabled,
+airoha_pinctrl_probe() calls device_node_to_regmap(dev->parent->of_node),
+which silently creates a generic syscon regmap with a sleeping spinlock_t
+on PREEMPT_RT and re-exposes the atomic-context locking bug in the GPIO
+IRQ callbacks.
+
+Also, ARCH_AIROHA is defined on 32-bit ARM for EN7523 as well as ARM64,
+so default ARCH_AIROHA builds this EN7581-only driver into 32-bit EN7523
+kernels.
+
+[ ... ]
+
+> diff --git a/drivers/mfd/airoha-en7581-gpio-sysctl.c b/drivers/mfd/airoha=
+-en7581-gpio-sysctl.c
+> new file mode 100644
+> index 0000000000000..ce457e49ac5d3
+> --- /dev/null
+> +++ b/drivers/mfd/airoha-en7581-gpio-sysctl.c
+
+[ ... ]
+
+> +	/*
+> +	 * The pinctrl, PWM and MDIO children all fetch the parent regmap.
+> +	 * Registering it here makes the lock type independent of child probe
+> +	 * order and lets the GPIO interrupt callbacks run on PREEMPT_RT.
+> +	 */
+
+[Severity: Low]
+Is MDIO actually a child of airoha,en7581-gpio-sysctl?
+
+Documentation/devicetree/bindings/mfd/airoha,en7581-gpio-sysctl.yaml only
+allows pinctrl and pwm children (with additionalProperties: false), and
+en7581.dtsi has no MDIO node under it.  The Airoha MDIO controllers
+(airoha,an7583-mdio) live under the AN7583 SCU at offsets 0xc8 and 0xcc,
+outside this controller's 0xc0 register window.
+
+The commit message and Kconfig help text make the same claim.
+
+> +	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
+> +}
+
+[Severity: Low]
+Does this driver belong in drivers/mfd/ when it registers no child
+devices?
+
+MFD drivers are expected to register children across subsystems via
+mfd_add_devices() or of_platform_populate(), whereas this probe only
+publishes a syscon regmap and relies on simple-mfd in DT; other
+of_syscon_register_regmap() callers live in drivers/soc/ or drivers/clk/.
+
+In addition, pinctrl-airoha.c is shared across EN7581, AN7583, AN7563,
+EN7523, and EcoNet EN7528, so an EN7581-only provider leaves the other
+four SoCs unfixed.  Since pinctrl-airoha.c and pwm-airoha.c access
+disjoint register offsets, handling this in pinctrl-airoha.c (or a
+drivers/soc/ provider) may fit better.
+
+[ ... ]
+
+> +static struct platform_driver airoha_en7581_gpio_sysctl_driver =3D {
+> +	.probe =3D airoha_en7581_gpio_sysctl_probe,
+> +	.driver =3D {
+> +		.name =3D "airoha-en7581-gpio-sysctl",
+> +		.of_match_table =3D airoha_en7581_gpio_sysctl_of_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+> +
+> +static int __init airoha_en7581_gpio_sysctl_init(void)
+> +{
+> +	return platform_driver_register(&airoha_en7581_gpio_sysctl_driver);
+> +}
+> +subsys_initcall(airoha_en7581_gpio_sysctl_init);
+> +
+> +/*
+> + * Register before OF platform device creation so the parent is probed b=
+efore
+> + * the DT-populated children.
+> + */
+
+[Severity: Medium]
+Can async probing let a child driver create the generic syscon regmap
+before airoha_en7581_gpio_sysctl_probe() runs?
+
+When booted with driver_async_probe=3D* (or
+driver_async_probe=3Dairoha-en7581-gpio-sysctl), this driver uses
+PROBE_DEFAULT_STRATEGY, so __driver_attach() schedules its probe
+asynchronously.  do_initcalls() does not wait for async probes between
+initcall levels, and fw_devlink creates no supplier link for simple-mfd
+children without phandles:
+
+init thread                       kworker
+subsys_initcall
+  platform_driver_register()
+    async_schedule_dev(...)
+device_initcall
+  airoha_pinctrl_probe()
+    device_node_to_regmap()
+      of_syscon_register()        <-- creates generic spinlock_t map
+                                  airoha_en7581_gpio_sysctl_probe()
+                                    of_syscon_register_regmap()
+                                      returns -EEXIST
+
+If a child acquires syscon_list_lock first, of_syscon_register() installs
+a generic spinlock_t regmap and airoha_en7581_gpio_sysctl_probe() fails
+with -EEXIST, leaving GPIO IRQ callbacks taking a sleeping lock under raw
+desc->lock on PREEMPT_RT.  Setting .probe_type =3D PROBE_FORCE_SYNCHRONOUS
+prevents this race.
+
+Also, the comment below subsys_initcall() is inaccurate:
+of_platform_default_populate_init() runs at arch_initcall_sync, before
+subsys_initcall, so registration happens before child drivers register at
+device_initcall rather than before OF platform device creation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209124817.3220=
+96-1-shanshanzhang711@gmail.com?part=3D1
