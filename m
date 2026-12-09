@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821486;
-	b=hSd0zHq0B0YXozCxUvGjouLXBl1DhKNPCFtv2/R4dZ1LggeJPrI9/e0U47hpkF1h2COp
-	 sfI5G5T4vt/hBqp0OXs+WBJplAkXeNwhNLNgfq2WzOcY1+UG0ycOlnZi74I0EIh7k0pkE
-	 2uCwgGVuYbWcQIfiTyy5RtYEp5k2XJisZz8s1KZI0zZ0xo2tBWEwpHe0ZDF+WrVQwvlDg
-	 lSvo7gwSbKIiAt17d4tnGivyYYgwNpIUGvITjY+KsmFVKjf6pRh65M8fWOFmriZnjX5i6
-	 ByK4E7p8bGJJJ0tohv5P+hpHrIBbguGcSJt0rRDgcfZxB4UTsB3Sgzj1m0P3c8/FtVg==
+	t=1796821487;
+	b=IWk9uo0gkBwTlY+RptOX5ZvK3E86fmcOey1xNSSJh3iaLrDbVEYS75L5MyFrMamnko3N
+	 2YVVnpsYUhWxaquHBvhDs/uJQ5peY+NolOg8I/3s+UV3O5JyG6Lmb7M7MPGlCtGPR2RxN
+	 hSjmlwK5wYeRfFx8gk04gTYX/n8slJL370jeCKUj1//8v4hz/76lnbZ5eAekfz8INqg9D
+	 tEVeaxpaQl26qHaEb+a3TaFBa8WLPz+dStjOPPdkc88j35cfXHuQFZaR7JRHr8FurLJSD
+	 cmxxytRE7fRyL8iJPdtvEFDpGjnK3UliBzJVRlSHz9h9SDmqF+8fsjLZ5Q5wgh9+GuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821487;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/vB3HbdR2mU7U6v9JQxea9UgCfKiq4ycoAW7JscabGE=;
-	b=Gz8+abYT94tYx5MTIkolM9hswXerNuOtPUOppBsM4Ug0PlHRxln+MTq6bW/htfm8IFnC
-	 4784JYqWfs3JUwi3rLfG+LhsqYOBArn/O4O/yaK/GDGVq6f6iGafvJQ2N7LzRuhupJ8OP
-	 VOjezI0c7i7V5G7JKqz/jgfiVJ52K3v+gTrPhjlSHRMDSCOJhT19mdHzGmlnk1gKy3g1m
-	 Og4enXO3uPapQsGjU/Rb+dYlbPDGWa6Wlv/Ip7kMbssgc+eYwBjTpHTzGT4gF2ETSUgtp
-	 6Ex4ChffzGFhkTKyvlAoxaTD5xmbe2Ug06H6D61hnXGXQ+wbubTtJ81u+drH3rRf9Gw==
+	bh=EklqsVr66YAfil3eC7ZOeVgaNylg+xpZnHaE9viD93Q=;
+	b=JMH/29knTMm5M5Ux9Rzcrb5gMzOIjBbmVBEkCUozVVjzv9owgze854Qm8INxcTH/UwNw
+	 GBjPqYf+3TEFta+lEKX7eEOm9hrxNAUU/A0O/2nVbN/H2wabn7xttWMk4eL4ltWutKCKC
+	 2y8ESSjuVecaLHx4f4Fq8vHyczzkhjaOaEwwOKNdafWGDe+KYa4FJ6Vbp4WW+qZSGp2rC
+	 0ZPwr6nquCXhrjctVL04BuEPb/s8SEiXojyFBaeuVejD6dp8JqH0YwM5l7F77c6s5JyFa
+	 IqkkoflBoQZieqUalRowC0N0gYKZZ7hmSeaMNFaaqpN62GWfO4X3CqZGal2MqHxIvhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LDwDRB+4;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=JRsuwge7;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD0FA606A33A
-	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 13:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD0FA606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB3B606A31D
+	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 13:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB3B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LDwDRB+4
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=JRsuwge7
 Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7051213d6;
-	Wed, 9 Dec 2026 21:04:41 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7051207a1;
+	Wed, 9 Dec 2026 21:04:42 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 To: lee@kernel.org
 Cc: mfd@lists.linux.dev,
 	sre@kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [PATCH 1/3] mfd: max8925: Release the IRQ domain on probe failure and removal
-Date: Wed,  9 Dec 2026 21:04:37 +0800
-Message-ID: <20261209130439.4178606-2-liguangshuo@mail.sdu.edu.cn>
+Subject: [PATCH 2/3] mfd: max8998: Remove the IRQ domain on probe failure
+Date: Wed,  9 Dec 2026 21:04:38 +0800
+Message-ID: <20261209130439.4178606-3-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209130439.4178606-1-liguangshuo@mail.sdu.edu.cn>
 References: <20261209130439.4178606-1-liguangshuo@mail.sdu.edu.cn>
@@ -57,171 +57,109 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ae7f89b03a1kunme981c2a548ca3
+X-HM-Tid: 0aa25ae7fbe903a1kunme981c2a548ca7
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkkYVk5NGUpITUNOHU1KTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGkodVkofHh4ZQx9MH0IdGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
 DKIM-Signature: a=rsa-sha256;
-	b=LDwDRB+4vBhAao1Bmf/kpTeh5a+1qSKZwrCXbyUz/MPA1GR92oGKhU8gHwAg35jeaNq8tmXib6rZ2wouQ1XC++2RIXCHb+GUjcAKgIqpAIl87MB+a9mEEdWdV3znrFeQz4hZVTlJwOx3VaWJSNGKrjnYHXmZuKFxfIsRJts+8P4=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=/vB3HbdR2mU7U6v9JQxea9UgCfKiq4ycoAW7JscabGE=;
+	b=JRsuwge7Ao/yekVtalEWdru4bh0bT2AwVOhEJ3hWzwa3KUhC9QvXqYdZsS778hQXjunl3AQZyusn0Z8hfmBCJppoonSkqWZh7xEBaMzcrcgdhlNjcGDzGQPl5DZFzRR7PyAwRt+YpD+daaCu/xSvVjNR2TzIthiBWDSW3byC/Cc=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=EklqsVr66YAfil3eC7ZOeVgaNylg+xpZnHaE9viD93Q=;
 	h=date:mime-version:subject:message-id:from;
 
-The legacy IRQ domain and its mappings outlive the MAX8925 chip
-when the driver is unbound. Probe also ignores IRQ setup errors and
-can leave the domain registered after child registration fails.
+A failed parent IRQ request or child registration leaves the IRQ
+domain and its mappings pointing at the device-managed MAX8998 data.
 
-Propagate setup errors and use the same cleanup on failure and
-removal. Dispose of the mappings after removing the children and
-before removing the domain. Allocate IRQs starting at one since
-irq_dispose_mapping() ignores IRQ zero.
+Propagate IRQ setup errors to probe. Release only the parent IRQs
+that were requested successfully and dispose of the mappings before
+removing the domain.
 
 This issue was found by our static analysis tool under development.
 
-Fixes: 4e405ae256b7 ("mfd: max8925: Add irqdomain for dt")
+Fixes: 443c6ae253e9 ("mfd: max8998: Add irq domain support")
 Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- drivers/mfd/max8925-core.c  | 33 +++++++++++++++++++++++----------
- drivers/mfd/max8925-i2c.c   | 18 +++++++++++++-----
- include/linux/mfd/max8925.h |  1 +
- 3 files changed, 37 insertions(+), 15 deletions(-)
+ drivers/mfd/max8998-irq.c | 22 +++++++++++++++++++---
+ drivers/mfd/max8998.c     |  5 ++++-
+ 2 files changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mfd/max8925-core.c b/drivers/mfd/max8925-core.c
-index 25377dcce60e..0b657d21977b 100644
---- a/drivers/mfd/max8925-core.c
-+++ b/drivers/mfd/max8925-core.c
-@@ -674,16 +674,20 @@ static int max8925_irq_init(struct max8925_chip *chip, int irq,
- 	max8925_reg_write(chip->rtc, MAX8925_RTC_IRQ_MASK, 0xff);
+diff --git a/drivers/mfd/max8998-irq.c b/drivers/mfd/max8998-irq.c
+index b0773fa6e07f..d5af49b45765 100644
+--- a/drivers/mfd/max8998-irq.c
++++ b/drivers/mfd/max8998-irq.c
+@@ -206,6 +206,16 @@ static const struct irq_domain_ops max8998_irq_domain_ops = {
+ 	.map = max8998_irq_domain_map,
+ };
  
- 	mutex_init(&chip->irq_lock);
--	chip->irq_base = irq_alloc_descs(-1, 0, MAX8925_NR_IRQS, 0);
-+	chip->irq_base = irq_alloc_descs(-1, 1, MAX8925_NR_IRQS, 0);
- 	if (chip->irq_base < 0) {
- 		dev_err(chip->dev, "Failed to allocate interrupts, ret:%d\n",
- 			chip->irq_base);
--		return -EBUSY;
-+		return chip->irq_base;
- 	}
- 
--	irq_domain_create_legacy(dev_fwnode(chip->dev), MAX8925_NR_IRQS,
--				 chip->irq_base, 0, &max8925_irq_domain_ops,
--				 chip);
-+	chip->irq_domain = irq_domain_create_legacy(dev_fwnode(chip->dev),
-+						    MAX8925_NR_IRQS, chip->irq_base,
-+						    0, &max8925_irq_domain_ops, chip);
-+	if (!chip->irq_domain) {
-+		irq_free_descs(chip->irq_base, MAX8925_NR_IRQS);
-+		return -ENOMEM;
-+	}
- 
- 	/* request irq handler for pmic main irq*/
- 	chip->core_irq = irq;
-@@ -694,7 +698,7 @@ static int max8925_irq_init(struct max8925_chip *chip, int irq,
- 	if (ret) {
- 		dev_err(chip->dev, "Failed to request core IRQ: %d\n", ret);
- 		chip->core_irq = 0;
--		return -EBUSY;
-+		return ret;
- 	}
- 
- 	/* request irq handler for pmic tsc irq*/
-@@ -828,7 +832,9 @@ int max8925_device_init(struct max8925_chip *chip,
- {
- 	int ret;
- 
--	max8925_irq_init(chip, chip->i2c->irq, pdata);
-+	ret = max8925_irq_init(chip, chip->i2c->irq, pdata);
-+	if (ret)
-+		goto out_dev;
- 
- 	if (pdata && (pdata->power || pdata->touch)) {
- 		/* enable ADC to control internal reference */
-@@ -851,7 +857,7 @@ int max8925_device_init(struct max8925_chip *chip,
- 			      NULL, chip->irq_base, NULL);
- 	if (ret < 0) {
- 		dev_err(chip->dev, "Failed to add rtc subdev\n");
--		goto out;
-+		goto out_dev;
- 	}
- 
- 	ret = mfd_add_devices(chip->dev, 0, &onkey_devs[0],
-@@ -896,16 +902,23 @@ int max8925_device_init(struct max8925_chip *chip,
- 
- 	return 0;
- out_dev:
--	mfd_remove_devices(chip->dev);
--out:
-+	max8925_device_exit(chip);
- 	return ret;
- }
- 
- void max8925_device_exit(struct max8925_chip *chip)
- {
++static void max8998_irq_domain_remove(struct max8998_dev *max8998)
++{
 +	int i;
 +
- 	if (chip->core_irq)
- 		free_irq(chip->core_irq, chip);
- 	if (chip->tsc_irq)
- 		free_irq(chip->tsc_irq, chip);
- 	mfd_remove_devices(chip->dev);
++	for (i = 0; i < MAX8998_IRQ_NR; i++)
++		irq_dispose_mapping(irq_find_mapping(max8998->irq_domain, i));
++	irq_domain_remove(max8998->irq_domain);
++	max8998->irq_domain = NULL;
++}
 +
-+	if (chip->irq_domain) {
-+		for (i = 0; i < MAX8925_NR_IRQS; i++)
-+			irq_dispose_mapping(irq_find_mapping(chip->irq_domain, i));
-+		irq_domain_remove(chip->irq_domain);
-+	}
- }
-diff --git a/drivers/mfd/max8925-i2c.c b/drivers/mfd/max8925-i2c.c
-index 00aff8949cad..bbf6dc26697e 100644
---- a/drivers/mfd/max8925-i2c.c
-+++ b/drivers/mfd/max8925-i2c.c
-@@ -149,6 +149,7 @@ static int max8925_probe(struct i2c_client *client)
- 	struct max8925_platform_data *pdata = dev_get_platdata(&client->dev);
- 	struct max8925_chip *chip;
- 	struct device_node *node = client->dev.of_node;
-+	int ret;
- 
- 	if (node && !pdata) {
- 		/* parse DT to get platform data */
-@@ -182,16 +183,23 @@ static int max8925_probe(struct i2c_client *client)
- 	chip->adc = i2c_new_dummy_device(chip->i2c->adapter, ADC_I2C_ADDR);
- 	if (IS_ERR(chip->adc)) {
- 		dev_err(chip->dev, "Failed to allocate I2C device for ADC\n");
--		i2c_unregister_device(chip->rtc);
--		return PTR_ERR(chip->adc);
-+		ret = PTR_ERR(chip->adc);
-+		goto err_rtc;
+ int max8998_irq_init(struct max8998_dev *max8998)
+ {
+ 	int i;
+@@ -244,6 +254,7 @@ int max8998_irq_init(struct max8998_dev *max8998)
+ 	if (ret) {
+ 		dev_err(max8998->dev, "Failed to request IRQ %d: %d\n",
+ 			max8998->irq, ret);
++		max8998_irq_domain_remove(max8998);
+ 		return ret;
  	}
- 	i2c_set_clientdata(chip->adc, chip);
  
--	device_init_wakeup(&client->dev, 1);
--
--	max8925_device_init(chip, pdata);
-+	ret = max8925_device_init(chip, pdata);
-+	if (ret)
-+		goto err_adc;
+@@ -253,18 +264,23 @@ int max8998_irq_init(struct max8998_dev *max8998)
+ 	ret = request_threaded_irq(max8998->ono, NULL, max8998_irq_thread,
+ 				   IRQF_TRIGGER_FALLING | IRQF_TRIGGER_RISING |
+ 				   IRQF_ONESHOT, "max8998-ono", max8998);
+-	if (ret)
++	if (ret) {
+ 		dev_err(max8998->dev, "Failed to request IRQ %d: %d\n",
+ 			max8998->ono, ret);
++		max8998->ono = 0;
++	}
  
-+	device_init_wakeup(&client->dev, 1);
  	return 0;
-+
-+err_adc:
-+	i2c_unregister_device(chip->adc);
-+err_rtc:
-+	i2c_unregister_device(chip->rtc);
-+	return ret;
  }
  
- static void max8925_remove(struct i2c_client *client)
-diff --git a/include/linux/mfd/max8925.h b/include/linux/mfd/max8925.h
-index 07f9af579fb9..e57695d5415e 100644
---- a/include/linux/mfd/max8925.h
-+++ b/include/linux/mfd/max8925.h
-@@ -197,6 +197,7 @@ struct max8925_chip {
- 	struct mutex		io_lock;
- 	struct mutex		irq_lock;
+ void max8998_irq_exit(struct max8998_dev *max8998)
+ {
++	if (!max8998->irq_domain)
++		return;
++
+ 	if (max8998->ono)
+ 		free_irq(max8998->ono, max8998);
  
-+	struct irq_domain	*irq_domain;
- 	int			irq_base;
- 	int			core_irq;
- 	int			tsc_irq;
+-	if (max8998->irq)
+-		free_irq(max8998->irq, max8998);
++	free_irq(max8998->irq, max8998);
++	max8998_irq_domain_remove(max8998);
+ }
+diff --git a/drivers/mfd/max8998.c b/drivers/mfd/max8998.c
+index ec9fa4487f01..d5fc4a28cb4a 100644
+--- a/drivers/mfd/max8998.c
++++ b/drivers/mfd/max8998.c
+@@ -188,7 +188,9 @@ static int max8998_i2c_probe(struct i2c_client *i2c)
+ 	}
+ 	i2c_set_clientdata(max8998->rtc, max8998);
+ 
+-	max8998_irq_init(max8998);
++	ret = max8998_irq_init(max8998);
++	if (ret)
++		goto err_rtc;
+ 
+ 	pm_runtime_set_active(max8998->dev);
+ 
+@@ -217,6 +219,7 @@ static int max8998_i2c_probe(struct i2c_client *i2c)
+ err:
+ 	mfd_remove_devices(max8998->dev);
+ 	max8998_irq_exit(max8998);
++err_rtc:
+ 	i2c_unregister_device(max8998->rtc);
+ 	return ret;
+ }
