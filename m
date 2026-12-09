@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796778968;
-	b=mDAbXthJ35PNEJ9MuYSULgmVVb4bSgaWWBR5OA/zQbcJMSR109FYhan1jdTM0P0GQ3ow
-	 AegiQn1RglTE9gzTvrLA3PRvM4at800GTLViveYyum7ANQu+iBcrQjRnnLSZayYwn/C74
-	 XpHTVHwmsJu5jsqA025DKxU0tBACE0mLLKuqGAc+5f9mAD/kKclKE9Sz7XLTTX0gbtUVk
-	 W828utBp1Jq4pXqyBuFUxRD8+hSvzRGjYYgpEMbA2a6fj9VZA16dmq7MOah56F2RvDSgW
-	 FioqN/4ucYXO/ezGgh+jHuvSKSkIOMZrtZf0A9xWgte3UYV+SnGkq/m7RExiS5A1QpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778968;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cY2VpYgeaiE3zwIOass81lRIHSywN/9ESPTb9YtJkHs=;
-	b=kqvHeiAfwr3aoIC87xTucLs5vH9KyTL89yFUeKKIhT1+etRMskOqThDqq7rdSdej3s3e
-	 DYwCf7OlO0BrxdcgT4XoJAdSY84fkMGgK0x8kZB8YErnQDC9VdoDTOsSrDMsO/57Jiu8y
-	 Tpwj4lbCZgEr2RVvsUHt0gil6FE5onhZiVORDx/Uto+5+VJeqzg7VdKe8K8TV1yi0CzxW
-	 oEf/esjk0ljokOVrpus9oQPVaV0USwUhTgBT64lC6ae9+gh7FiCu42L3EyelgyqJ7Caa/
-	 v1tcrg/sVpFwW89yUemavzDUvffR+gzpYS4wSYR+GE8tCR1Relx2VM9H9csbowfEgzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kblL605K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796779457;
+	b=gjJohv3l45sziDRIfkFTbeoPJ0YqgTbLN/eg8N+DE5up7Phbg1pxKED6e825LXJyO0c6
+	 hlfXKcLLoAlXvV9+Cq055V41JTwAg+VZ2WcXrSrR8y6M6h9odPqYs/JwZGZofhIL3Coe7
+	 2FF44KdvEKHUZL4d9HfKTJHqNl9IwUPx/n8Msy8TbQWrkQSwno8fGzBOxZAYz1Psz0MNp
+	 pJ0tpAtCIcrmmesfCNUkD+yfOYYJ6GXXFoAO+/6p+XxMpWP418G2T9J0TXO788fMqAuQY
+	 9rAEGEQrfFcKU5o++19/dhF9JwdcTUF9WanZ6/f841smdiKHhnQzJzKOBEy+Wryf5Mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796779457;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HSOKutyEHO8gLQZs1rqojYuhX4xTOf6NvwAz/UcoreE=;
+	b=EuUwCVjZmMrg7q0Lid4gOB6tg0TMszg9cGRTaXTzD13+hWPJrDs0BuSxqnv2hhbFMUjK
+	 hQjUbGZanYzQ8E1FECGID9DGkw/DQpoQpt+nm0rAqOqz3GC41iXzFEpL7+nj9tJo2+Jhq
+	 QzB4Am11dgfEdW2Exqzk6BxoFjMrJgw1nYDz1yMeHKWNbEJCBF+mCTmhk95CQjWHT4i9E
+	 F8REIXYe4BtmuacL6Aity74+h+3XL6EfkALyCGwc9cJQDv1qSK2xlPyLwQ22fwYBr/LZi
+	 NiNxHsbUxSa2WmckpSjdd65Z9Kau+1id9WqIr0ufMDxnnBzELSEfKjdIIHJTTCkjqKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orcSR7rt;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50333606A68D;
-	Wed,  9 Dec 2026 01:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DBB606A31D;
+	Wed,  9 Dec 2026 01:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kblL605K
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796778968;
-	b=MscYatfA3vF26lCsL/tVlOZtaZtx6l6pY+Z9J6sm544OXdawJEyPPlOkffOEWw9tGKic
-	 iJL1On2CrZtLZDEhHntJCB4qwpMdzLmb6zjKzcLI6n5matETw0X6see2Knwn+wJ8vB+ca
-	 Xu8+TLTuoPI2G8ELzBLpTu/cFB22Ttf84YBccsH+jsxmsjc2wKbw30f9jlbuyOjmu/fLT
-	 cWjrzWpIR16q8Rb0NQ2NLHJvS6mxzmy2Hsu1xdVtcKiAmOqYvuSJdXIVnKHYIDKhQz+rP
-	 xlylilgvaNpaKB4c/YVgQ5IbsWfRiYhJcliu5+czsEzqpb41mJKLIL2eloivEwl+krA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796778968;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cY2VpYgeaiE3zwIOass81lRIHSywN/9ESPTb9YtJkHs=;
-	b=kuZWNJBrvrYWFtsuIt2cClBJov6NFyAZW+eLSYnvPGfk8aG96zPaooWFrL061o05a2qU
-	 91DgawSYYh9ZYvFl4b7l2m983xh56WPbVrWiyNadFW6488qI0NZ4Iu8q7BO1Nm7gNpdk2
-	 KwxLan2jpw5WGk66GALP4NZF2HjIm3H4fsD5AzSp87JvdawnpNqLwgRyJbmo37YKHmFx7
-	 HJk9VukAeHf3UBpgyYp1jwFfOztPbJScgesKDE9MmxpWgln/k3Nru95kcziBKEt3zoSPc
-	 OMa/HVXuTusWxoCLttOFkrNplCtb6w7ledyav82brFZgEVZkXQj9OEdfIRdmBpmeRNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 368F51F00A13;
-	Wed,  9 Dec 2026 01:16:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orcSR7rt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572DC1F0092B;
+	Wed,  9 Dec 2026 01:24:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778968;
-	bh=cY2VpYgeaiE3zwIOass81lRIHSywN/9ESPTb9YtJkHs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kblL605KZ3A/Ezg9Ffuit7cGzQcE6McxWWfWO3yAYBWwsX98yYZQZJRlT1Tb5cZLu
-	 Qhpov9CLlsZZxjGuWmjyPjv1Zc/gGwUoXZTBxkkevT6h+IWZcTny0MWn4rVe/6C2UF
-	 Ki+rNZ3w++VwN8ftvyE9ldZlCFur1c0BHSeD8uuCcEbxR9XzaO8rvt0syV/n/WkiOy
-	 PgrM5EOAQffmUu4yaKxbSrdMOxKimO264MFPY3fbA7NYWfxEeKPoP2/RXYIGRQwCws
-	 zc/5K26DawNG/pJiSpiY0Ab0Wkyw9YSNqVxqyiOCFZhictg9GE4CEhs/HgAf3MyVTq
-	 tDc1yvYW4xNQA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E651151690;
-	Wed,  9 Dec 2026 01:16:04 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Wed, 09 Dec 2026 02:15:56 +0100
-Subject: [PATCH 07/10] arm64: dts: qcom: sdm845-shift-axolotl: Enable fuel
- gauge
+	s=k20260515; t=1796779456;
+	bh=HSOKutyEHO8gLQZs1rqojYuhX4xTOf6NvwAz/UcoreE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=orcSR7rtjLGbsXiEZH5jdWZEMUpohawT3VoXRE9gAaswcZU7pFopJskxR9xlq/vBI
+	 7UaDPOvR7giS0OwX6T7OVVdCSpnNEQbmEupzDQPTzCYOSt4gDa0slU08fQFYCvouEm
+	 XY7fsLbEPeXyV3Kl0Ty9M1TsbpEhxNgncCi6wpND0FSQROeJpXJ1UjR1uhSSq0F0Fl
+	 7SeBahQi7uEBy3ud7Wefl+mcHbdCIj6emO9fInmEKAZLVOlwERPCe3GoeZkyuEACIp
+	 Tt/zIA4SV7NLRI9sZWODWlnIme6eXSjxKLKGCiNtFmzxWgc35w1fSuwqz6hq9DJv1N
+	 9dokgd3bpORqg==
+Message-ID: <sashiko-outbox-257799@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 07/10] arm64: dts: qcom: sdm845-shift-axolotl: Enable
+ fuel gauge
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Heidelberg" <david@ixit.cz>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-7-44e9c345ec53@ixit.cz>
+References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+ <20261209-qcom-ported-fuel-gauge-v1-7-44e9c345ec53@ixit.cz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -83,108 +61,70 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-qcom-ported-fuel-gauge-v1-7-44e9c345ec53@ixit.cz>
-References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
-In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
-To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: Richard Acayan <mailingradian@gmail.com>, 
- Alexey Minnekhanov <alexeymin@minlexx.ru>, linux-arm-msm@vger.kernel.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
- phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1767; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=5l+rNZU1gxeH6UEdHke3EbAWjjlo8VaFujndrPFBSlo=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvSX4F1KPnzen6W6lGBcL7X4WE9YbcjYORwj
- svVRB5mfgGJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0gAKCRBgAj/E00kg
- cvhOD/9uzf7cd0zAJZkJ71X3yPJ0tmxyTWhvyW9y+5g2wvCVSoNDUZaWzOJNkDkD4QF+Yhx1sO+
- wDC4XIp6TzAxvFxMfp57Mxtu3EjnSp6aktjUtod68DCr9kAwlengEegyQNAWDpGu0RtsAJ3HwAH
- AaHtrp2zlMBwBpNXZM0ebovYE2L0XTMBZfDqlnsGQoxrCR1f6gtnHIm5Ac6BkTgKYQoal6Qgosn
- lkIKAjBBezO3cJQnOQbOlNaZvJ4A3BbX/1P2HFuzRKSMCE2QysDDg1ZGh+HttZFOa+64AOHKUEN
- m72iRsLHbaAzR4Gse+mnujM4EdgzcOEzgPEipQ1M29fW2FiZZWwj848QFCuFqTUF+kPdm4hcSzN
- 4nTgjwBqFxksArc0poSbRFI+7WGZStlSSIUJDpvoGrG2Iy4Sl3YMxO/BPF2eQ7IX/sqghQwxa8h
- RIBufEYam+6td7EY0z1X/juBRMld0DV/KJDYoHJul//MOU/AQNZ21yhzfg2xRNdFj8omZKdQIJb
- BqoylgXI8rp2KtTpNjgTOlhv4hXqLnsTuxg35DhRZL4VEmyonFGbspq8mBCMzc5ym2pM3IWjbVy
- F3cfuc9LvldyatswA3GkhbGE7486y32EKhRyffE5kImBhtSY9auoJ/NgAnUsC1FJRfUTwTSEYot
- Q5Ghl5pAfmdTfeA==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+Date: Wed, 09 Dec 2026 01:24:15 +0000
 
-From: David Heidelberg <david@ixit.cz>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: shift-axolotl min voltage exceeds
+  qcom_fg_gen3 cutoff
+--
 
-Enable the PMI8998 fuel gauge on SHIFT6mq (axolotl) with its battery NTC
-thermistor coefficients and populate charge termination current and JEITA
-temperature ranges in the simple-battery node.
+commit 4f60a93a3dad9ffdd813bb11d23e5a1152dacc19
+Author: David Heidelberg <david@ixit.cz>
 
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+arm64: dts: qcom: sdm845-shift-axolotl: Enable fuel gauge
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-index 45f63d361ea9f..afd3b12a0f02b 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-+++ b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-@@ -80,18 +80,21 @@ ramoops: ramoops@b0000000 {
- 			ecc-size = <0x0>;
- 		};
- 	};
- 
- 	battery: battery {
- 		compatible = "simple-battery";
- 
- 		charge-full-design-microamp-hours = <3850000>;
-+		charge-term-current-microamp = <200000>;
- 		voltage-min-design-microvolt = <3600000>;
- 		voltage-max-design-microvolt = <4400000>;
-+		operating-range-celsius = <0 50>;
-+		alert-celsius = <5 40>;
- 	};
- 
- 	vph_pwr: vph-pwr-regulator {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vph_pwr";
- 		regulator-min-microvolt = <3700000>;
- 		regulator-max-microvolt = <3700000>;
- 	};
-@@ -609,16 +612,25 @@ &pmi8998_charger {
- 	status = "okay";
- };
- 
- &pm8998_resin {
- 	linux,code = <KEY_VOLUMEDOWN>;
- 	status = "okay";
- };
- 
-+&pmi8998_fg {
-+	monitored-battery = <&battery>;
-+	power-supplies = <&pmi8998_charger>;
-+	qcom,battery-thermal-coefficients = [9d 50 ff];
-+	qcom,ibatt-sensing-source = "batfet-smb";
-+
-+	status = "okay";
-+};
-+
- &pmi8998_lpg {
- 	status = "okay";
- 
- 	multi-led {
- 		color = <LED_COLOR_ID_RGB>;
- 		function = LED_FUNCTION_STATUS;
- 
- 		#address-cells = <1>;
+This commit enables the PMI8998 fuel gauge node on SHIFT6mq and adds
+charge termination current and JEITA temperature properties to the
+simple-battery node.
 
--- 
-2.55.0
+> diff --git a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts b/arch/arm=
+64/boot/dts/qcom/sdm845-shift-axolotl.dts
+> index 45f63d361ea9f..afd3b12a0f02b 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
+> +++ b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
+> @@ -85,8 +85,11 @@ battery: battery {
+>  		compatible =3D "simple-battery";
+> =20
+>  		charge-full-design-microamp-hours =3D <3850000>;
+> +		charge-term-current-microamp =3D <200000>;
+>  		voltage-min-design-microvolt =3D <3600000>;
+>  		voltage-max-design-microvolt =3D <4400000>;
+> +		operating-range-celsius =3D <0 50>;
+> +		alert-celsius =3D <5 40>;
+>  	};
+> =20
+>  	vph_pwr: vph-pwr-regulator {
+> @@ -614,6 +617,15 @@ &pm8998_resin {
+>  	status =3D "okay";
+>  };
+> =20
+> +&pmi8998_fg {
+> +	monitored-battery =3D <&battery>;
+> +	power-supplies =3D <&pmi8998_charger>;
+> +	qcom,battery-thermal-coefficients =3D [9d 50 ff];
+> +	qcom,ibatt-sensing-source =3D "batfet-smb";
+> +
+> +	status =3D "okay";
+> +};
 
+[Severity: Medium]
+Does voltage-min-design-microvolt =3D <3600000> exceed the cutoff range
+accepted by the PMI8998 fuel gauge driver?
 
+In drivers/power/supply/qcom_fg_gen3.c, qcom_fg_hw_init() requires
+voltage_min_design_uv to be within FG_CUTOFF_VOLT_MIN_UV (2800000) and
+FG_CUTOFF_VOLT_MAX_UV (3500000).
+
+With 3600000 uV in the battery node, enabling &pmi8998_fg logs a warning
+on every boot, skips programming FG_SRAM_CUTOFF_VOLT and
+FG_SRAM_EMPTY_VOLT, and leaves fg->cutoff_volt_mv at -EINVAL.
+
+As a result, qcom_fg_is_batt_empty() bypasses its live battery voltage
+check and reports 0% capacity whenever BATT_SOC_MSOC_EMPTY_BIT is latched.
+Should voltage-min-design-microvolt be verified against the hardware
+specification and adjusted into 2800000..3500000 uV?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-qcom-porte=
+d-fuel-gauge-v1-0-44e9c345ec53@ixit.cz?part=3D7
