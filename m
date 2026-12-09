@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821530;
-	b=X/hsfqZko9UuuvRKqwOmtmbq2XJUm4Ls797I99nnZm1dp3WU6Bfav8tmHNEO2oGdDWMY
-	 b60fWoUQCvsKnulWfb0rj8wLiwfhJ5lNpPxVUskGrRnB9tckH+nMn2/ucv5phMuOle414
-	 gcgrOqaAnVHweIgrnF9MX8bozgmZMG0kedv3ZSLRGFYrby446P9rH/FymJ/H1Xog3GEtP
-	 B15pLiGncFizMQcFbS14zobjJsLemSEa+NRZqOJkCpOX2CvMWGAtvi96+560EXP/4Zl72
-	 zmUMdbm3hPQEpGCFRggiealVCeG2A6o/9o15Af3yvEO8czMoI6OIIsDczVSfCKZZl0g==
+	t=1796821963;
+	b=kJ1PxCpmJZEhG8wC91imo2giFPg0prVKxHj1JFjAbpk69PmFw6rVFCXaUR+GvGWk/Ed8
+	 QDF+YXVr1QMtl/QWcDiQjJrLszb/JNW+Q/AofPOd9BYCeLYKY7YCG7tWMj2clfnfTFf1D
+	 M1TN0L+PWlpP8XIzdczvSwfIjcpxoUdeKnNu95Mkj6r2tK9vEOJ0FZz7VK1ALE8oHu4Jd
+	 6UpOYR7zktBJUIQBf6qNpYCDePe9czBk7p2LbXmhSXr+q2SXfDe/73Hx51O+BYcbEXRWt
+	 +kYJXR0lRhZ7X9yyshyXehLJWHGdCDuTJZs909FMnepADgQuJlrVpkxuSUPcOLEGqSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821530;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D523MUDovTJiDR/hNJvslvwupk4jvd31j9KSNw/Ryzw=;
-	b=ov+EpbjAT3hzIq4H0c2n01mzXyITGXkKkixLpPgpd/llNAkPMLCdkjylfr7TRGjqtwLJ
-	 02jGdHtDqTWt8GkWsNDrn+0YvwuQ2TiY+9Y+nukBs5qQ+TMhHqQMDyHkT/jc6pbwZfK+V
-	 Z8iXwZh6+Mad3tW9EKdDA/yNP9a4x89+L/qbOyf06+aN9KPODqdqcvG2/UR+bJSHm3aMe
-	 7gIFmoFAZR9mxDs7SiUjcBb+F3lMvni0Lw+tWkqx6JNXzacoYCTka8ozbut/wnq5EeKDg
-	 BLclc/cDxUVp9DCeK4xhRJ/FidcdhCv8d/aih8FqXx4cKBMxim2dDy+3P3Lz9Cl1WsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821963;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=;
+	b=nCjcH+ElptvehI/OVAIrQdQNLqXQUglAdhfhVHSCeeu/aj+knpyxKsVHchaaORxVj9gM
+	 oL+68XLrL9kuYq1FdcnWbuSYQh83U89tvUt8BnjGTm+Vr3SjiDqAUWghIH0Z46FnmgRfb
+	 hMDmp54+9e3B+WHMI0nbOZ3DBnfGeEsG4euPsEODFdhDqwR2qvx5u/gJ2i5WtMA5y+jDP
+	 5KfpiKuHK9849rxxv08DEKuqqaOYZyq1ePe5o0ly15wCZyHYZM/wFW8se98dM7jUOpkXk
+	 7Xd2uWmkaS1Yjgsr4FCWuYpePqdgA8booSQ83pEuyVvi80fRA0uWiLV8Du/2Zco+KwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TObSi8ZE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jZjvne3z;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82679606A31D;
-	Wed,  9 Dec 2026 13:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E6B606A31D
+	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 13:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E6B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TObSi8ZE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA8B1F0092B;
-	Wed,  9 Dec 2026 13:05:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796821530;
-	bh=D523MUDovTJiDR/hNJvslvwupk4jvd31j9KSNw/Ryzw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TObSi8ZE/cso0nQSKzxFPk9bAWXrEYffWe9BgKnx3tOE7dD5qi5Qh1Dczn5bGq5N8
-	 uO+TsngA1hWGKYV6vjiKjblp8VSoj7MWW+queto8ZHy1DYFDf1+xW/bA1FWtRQoF5r
-	 FmhFG7GvVU9RewHB/qb4V7LNx+y6ZhwavawyQs0uKlqAiLJlAUeqpVgMHhNl982kcI
-	 r+Cbf41y+U4gLN7FCglM4Ko5GR2m4mQ7p13zIAUAYw4foI5zuMLIci/pUdoenVuZnv
-	 AXs3ifxxxNWaoVjFx7sqk6M7L7lPPXaC79zy/xOFzjihOrobqPtKsf8Xs+r8teWvt6
-	 iAl0hMpRz9vpw==
-Message-ID: <sashiko-outbox-258771@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: airoha: add EN7581 GPIO system controller driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: mfd@lists.linux.dev, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261209124817.322096-1-shanshanzhang711@gmail.com>
-References: <20261209124817.322096-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jZjvne3z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796821959; x=1797081159;
+	bh=0dekCYcmVB4L7eXlVgoajUgZs6rl2YgNEshdb6CbHOU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=jZjvne3zIRhqSBv1EsziglkjbiI7Y2QM6notN2PsbHUOQCVHiQZYjHUBFPE3O/VWM
+	 Hk2AIKJKKh9ofajMNtDbXhWJqqePdbmxIWvZyR9Qh2XHpxbdV3Ti/nrtYKHKgXDEY8
+	 ErncU2tZpNhOeg72tae4psAcavTGY3uWuQMQgJpjWfELS1HaYZBpJls2AOILT6ESI8
+	 ikTEIxLFQ9/KpR0UeTzo2rWmQWGnt9QBP4mTrcgcerdmnWFtHWoUiXtILsiHkr2ooO
+	 byAY+Y28rson5WWegDLvdJrLl0tJWDCx1b8/KOYbDQIqLaQrVgzsOsC6A2BpOetvu1
+	 yCcAnsEHFbsjg==
+Date: Wed, 09 Dec 2026 13:12:35 +0000
+To: Alexander Letuchiy <asalde.le1@gmail.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev, devicetree@vger.kernel.org
+Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
+Message-ID: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
+In-Reply-To: <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com> <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: d6a061971519b90b12326c558a0f7ef2bc960d0b
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,170 +64,102 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 13:05:29 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] mfd: airoha: PINCTRL_AIROHA_AN7581 does not select
-  MFD_AIROHA_EN7581
-- [Medium] mfd: airoha: missing PROBE_FORCE_SYNCHRONOUS allows async
-  probe race
-- [Low] mfd: airoha: commit subject does not capitalize description
-  after prefix
-- [Low] mfd: airoha: commit, Kconfig, and comment falsely claim MDIO
-  child
-- [Low] mfd: airoha: syscon regmap driver in drivers/mfd/ registers no
-  children
-- [Low] mfd: airoha: commit subject description is not capitalized
---
+Hi,
 
-commit 355344d2b8a84683ce4ccdcc2614de157d289367
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+On Monday, December 7th, 2026 at 6:56 PM, Alexander Letuchiy <asalde.le1@gm=
+ail.com> wrote:
 
-mfd: airoha: add EN7581 GPIO system controller driver
+> Add the driver for the MT6895 topckgen muxes, dividers and audio
+> clocks. The gates of the multimedia muxes disp0/1, mdp0/1, mminfra,
+> img1, ipe, cam and ccusys are voted through the hardware voter.
+>=20
+> The voter registers polled after a vote are named DONE, as in the
+> vendor clkchk-mt6895.c and on MT8196. The vendor clock driver calls
+> them STA, which on MT6895 is the name of the busy registers.
+>=20
+> The vendor kernel for MT6895 does not describe the UART mux in
+> CLK_CFG_7, so its UART gates have a dangling parent. Describe it as the
+> vendor driver for the closely related MT6983 does: a 1-bit field at
+> bit 8, gate bit 15 and update bit 29, with tck_26m_mx9_ck and
+> univpll_d6_d8 as parents. On MT6895 the preloader selects the second
+> input, and the frequency meter reads 52 MHz there, which matches
+> univpll_d6_d8.
 
-This commit adds a platform driver for the Airoha EN7581 GPIO system
-controller to register an MMIO regmap using a raw spinlock before child
-drivers probe.
+Is tck_26m_mx9_ck a true clock or downstream leftover which can be
+replaced with clk26m?
 
-> mfd: airoha: add EN7581 GPIO system controller driver
+> mfg_ref_sel and mfgsc_ref_sel are only the reference/bypass parents of
+> the GPU muxes, used while the GPU PLLs relock. Don't let them propagate
+> rate requests, or GPU DVFS could retune MAINPLL through mainpll_d5_d2,
+> as fixed for MT8189 in commit 838ddf25b4f1 ("clk: mediatek: mt8189:
+> Don't let the GPU reference mux retune MAINPLL").
+>=20
+> The EMI muxes emi_n_sel and emi_s_sel have a fourth input, EMIPLL,
+> which the vendor driver does not list; the vendor driver for MT6855
+> does. The bootloader selects it, and the frequency meter reads the same
+> 200 MHz on both muxes and on EMIPLL. EMIPLL itself is not described:
+> it clocks the DRAM and is powered by the SPM and the DRAM firmware, not
+> through its software power bits, so the PLL ops would either take it
+> over at registration or turn it off as unused. The two muxes are
+> therefore orphans.
+>=20
+> Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
+> ---
 
-[Severity: Low]
-MFD commit subjects capitalize the description after the subsystem prefix,
-so this should be "mfd: airoha: Add EN7581 GPIO system controller driver".
+...
 
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 87ed55c155f03..3db1e379d85d7 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -11,6 +11,18 @@ config MFD_CORE
->  	select IRQ_DOMAIN
->  	default n
-> =20
-> +config MFD_AIROHA_EN7581
-> +	bool "Airoha EN7581 GPIO system controller"
-> +	depends on OF && (ARCH_AIROHA || COMPILE_TEST)
-> +	select MFD_SYSCON
-> +	select REGMAP_MMIO
-> +	default ARCH_AIROHA
+> +=09FACTOR(CLK_TOP_MMPLL_D6, "mmpll_d6", "mmpll", 1, 6),
+> +=09FACTOR(CLK_TOP_MMPLL_D6_D2, "mmpll_d6_d2", "mmpll", 1, 12),
+> +=09FACTOR(CLK_TOP_MMPLL_D7, "mmpll_d7", "mmpll", 1, 7),
+> +=09FACTOR(CLK_TOP_MMPLL_D9, "mmpll_d9", "mmpll", 1, 9),
+> +=09FACTOR(CLK_TOP_TVDPLL_D2, "tvdpll_d2", "tvdpll", 1, 2),
+> +=09FACTOR(CLK_TOP_TVDPLL_D4, "tvdpll_d4", "tvdpll", 1, 4),
+> +=09FACTOR(CLK_TOP_TVDPLL_D8, "tvdpll_d8", "tvdpll", 1, 8),
+> +=09FACTOR(CLK_TOP_TVDPLL_D16, "tvdpll_d16", "tvdpll", 1, 16),
+> +=09FACTOR(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2),
+> +=09FACTOR(CLK_TOP_TCK_26M_MX9, "tck_26m_mx9_ck", "clk26m", 1, 1),
+> +=09FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
 
-[Severity: Medium]
-Can PINCTRL_AIROHA_AN7581 be enabled without MFD_AIROHA_EN7581?
+Where is ulposc provided?
 
-PINCTRL_AIROHA_AN7581 neither selects nor depends on MFD_AIROHA_EN7581,
-which is user-visible.  If MFD_AIROHA_EN7581 is disabled,
-airoha_pinctrl_probe() calls device_node_to_regmap(dev->parent->of_node),
-which silently creates a generic syscon regmap with a sleeping spinlock_t
-on PREEMPT_RT and re-exposes the atomic-context locking bug in the GPIO
-IRQ callbacks.
-
-Also, ARCH_AIROHA is defined on 32-bit ARM for EN7523 as well as ARM64,
-so default ARCH_AIROHA builds this EN7581-only driver into 32-bit EN7523
-kernels.
-
-[ ... ]
-
-> diff --git a/drivers/mfd/airoha-en7581-gpio-sysctl.c b/drivers/mfd/airoha=
--en7581-gpio-sysctl.c
-> new file mode 100644
-> index 0000000000000..ce457e49ac5d3
-> --- /dev/null
-> +++ b/drivers/mfd/airoha-en7581-gpio-sysctl.c
-
-[ ... ]
-
-> +	/*
-> +	 * The pinctrl, PWM and MDIO children all fetch the parent regmap.
-> +	 * Registering it here makes the lock type independent of child probe
-> +	 * order and lets the GPIO interrupt callbacks run on PREEMPT_RT.
-> +	 */
-
-[Severity: Low]
-Is MDIO actually a child of airoha,en7581-gpio-sysctl?
-
-Documentation/devicetree/bindings/mfd/airoha,en7581-gpio-sysctl.yaml only
-allows pinctrl and pwm children (with additionalProperties: false), and
-en7581.dtsi has no MDIO node under it.  The Airoha MDIO controllers
-(airoha,an7583-mdio) live under the AN7583 SCU at offsets 0xc8 and 0xcc,
-outside this controller's 0xc0 register window.
-
-The commit message and Kconfig help text make the same claim.
-
-> +	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
-> +}
-
-[Severity: Low]
-Does this driver belong in drivers/mfd/ when it registers no child
-devices?
-
-MFD drivers are expected to register children across subsystems via
-mfd_add_devices() or of_platform_populate(), whereas this probe only
-publishes a syscon regmap and relies on simple-mfd in DT; other
-of_syscon_register_regmap() callers live in drivers/soc/ or drivers/clk/.
-
-In addition, pinctrl-airoha.c is shared across EN7581, AN7583, AN7563,
-EN7523, and EcoNet EN7528, so an EN7581-only provider leaves the other
-four SoCs unfixed.  Since pinctrl-airoha.c and pwm-airoha.c access
-disjoint register offsets, handling this in pinctrl-airoha.c (or a
-drivers/soc/ provider) may fit better.
-
-[ ... ]
-
-> +static struct platform_driver airoha_en7581_gpio_sysctl_driver =3D {
-> +	.probe =3D airoha_en7581_gpio_sysctl_probe,
-> +	.driver =3D {
-> +		.name =3D "airoha-en7581-gpio-sysctl",
-> +		.of_match_table =3D airoha_en7581_gpio_sysctl_of_match,
-> +		.suppress_bind_attrs =3D true,
-> +	},
+> +=09FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
+> +=09FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
+> +=09FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
+> +=09FACTOR(CLK_TOP_OSC_D16, "osc_d16", "ulposc", 1, 16),
+> +=09FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
 > +};
 > +
-> +static int __init airoha_en7581_gpio_sysctl_init(void)
-> +{
-> +	return platform_driver_register(&airoha_en7581_gpio_sysctl_driver);
-> +}
-> +subsys_initcall(airoha_en7581_gpio_sysctl_init);
+
+...
+
+> +static const char * const seninf1_parents[] =3D {
+> +=09"tck_26m_mx9_ck",
+> +=09"osc_d2",
+> +=09"univpll_d6_d2",
+> +=09"mainpll_d4_d2",
+> +=09"univpll_d4_d2",
+> +=09"univpll_d7",
+> +=09"mmpll_d6",
+> +=09"univpll_d5"
+> +};
 > +
-> +/*
-> + * Register before OF platform device creation so the parent is probed b=
-efore
-> + * the DT-populated children.
-> + */
+> +static const char * const seninf2_parents[] =3D {
+> +=09"tck_26m_mx9_ck",
+> +=09"osc_d2",
+> +=09"univpll_d6_d2",
+> +=09"mainpll_d4_d2",
+> +=09"univpll_d4_d2",
+> +=09"univpll_d7",
+> +=09"mmpll_d6",
+> +=09"univpll_d5"
+> +};
 
-[Severity: Medium]
-Can async probing let a child driver create the generic syscon regmap
-before airoha_en7581_gpio_sysctl_probe() runs?
+These look identical. Rename array to something like seninf_parents and
+simply use it for seninf1 and seninf2 (and other clocks too, where
+applicable).
 
-When booted with driver_async_probe=3D* (or
-driver_async_probe=3Dairoha-en7581-gpio-sysctl), this driver uses
-PROBE_DEFAULT_STRATEGY, so __driver_attach() schedules its probe
-asynchronously.  do_initcalls() does not wait for async probes between
-initcall levels, and fw_devlink creates no supplier link for simple-mfd
-children without phandles:
-
-init thread                       kworker
-subsys_initcall
-  platform_driver_register()
-    async_schedule_dev(...)
-device_initcall
-  airoha_pinctrl_probe()
-    device_node_to_regmap()
-      of_syscon_register()        <-- creates generic spinlock_t map
-                                  airoha_en7581_gpio_sysctl_probe()
-                                    of_syscon_register_regmap()
-                                      returns -EEXIST
-
-If a child acquires syscon_list_lock first, of_syscon_register() installs
-a generic spinlock_t regmap and airoha_en7581_gpio_sysctl_probe() fails
-with -EEXIST, leaving GPIO IRQ callbacks taking a sleeping lock under raw
-desc->lock on PREEMPT_RT.  Setting .probe_type =3D PROBE_FORCE_SYNCHRONOUS
-prevents this race.
-
-Also, the comment below subsys_initcall() is inaccurate:
-of_platform_default_populate_init() runs at arch_initcall_sync, before
-subsys_initcall, so registration happens before child drivers register at
-device_initcall rather than before OF platform device creation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209124817.3220=
-96-1-shanshanzhang711@gmail.com?part=3D1
+Best regards,
+Roman
