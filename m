@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796779597;
-	b=rP5EN6VAMTC3WtiZC6fN61UWWDyHJFWId2A1nvj3WpFB6JdCTLiwqiv1uzQZq6X+5bMi
-	 epkHPp5mino8ykNgbj8sX5Gc6asW8fVOMdVrIInOyGe0wJYd7EPn0e9pxOBvbSSDEkqWz
-	 Tra0K7/QapmU2CgDUWzF1xwaWx/JtoobNqd+SOXJXFUSM3zA0xWbSAkR6tU8LzIo6Ky27
-	 mtuJ7Y/cCfUETDbDs9Yv3mfsiEm3DYy+1RbebXS+/rO5IJuSzUOGbGjNqRlkvNX2TrY0R
-	 ELBtaAPNrjfdfzyRvt2Twp0BoA0otcNSMOXDrUvxJFj/XNMF13TYDBw14FhIEmn9xbA==
+	b=zjeLmkMar9OF7/WQZ9f61bbszsVIoO8YYAuv6CDSVVr6Iq19ZtP0znsL5hmzA0LVWPkQ
+	 dksfR+duQ6JssyLIF3j2DD95IzUMJX9xnmKkPSd6LHYxK0xdb8iiWMGea5ZZZzToOGAzS
+	 OZpEdhh2uAnWgNc/aL/WjipXHBIX+hNFttNEHx6Ob2XGZ+ZDl4q5tkotB9Ykh35BFELpS
+	 ySvsYJrt2YTGcL2omb86AnC0X0Els0KjukDyGW1ZkEqH6sYFi3YeDtfG5xEQ2emYwO9ZF
+	 AVfwW6g5df//xeqUpiVbagk6MVlk7uRlyLDTqipl0JfICgy9i4tyJfLZ2IpUHqyf/FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796779597;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HCFbcPYegLr9zNxwaiElvP9PdlsXE5t1KM1mzu/ju2I=;
-	b=kH5rRNe6LIxcNYHLqMhEIrYo93jIjlgIzymYEN1Hr8Qej8oZRVQjlUzD/4VH4TR7CcTr
-	 GHXJTEe9YWCHh0qO34wpbqS8dlA5ag4tcK0omXHEdvQLJKmtLr5eSugt7Ql71oFfUgPuQ
-	 N1v1k/lHuU+hZNwAVf9JdxyT69l0n31jA/Z6x+pbvETMgmPV6vjLfIqLFRZ5cTngPFObI
-	 cYhwJnDDue0V7jc2HapqP1GamIXI0WvFvkT6HruA2DWeYEDhZFXWV/izFgOgo0PcTcv5+
-	 9a4CuSo0PvBxb5LJ2cxV/tbWDdCqjYsoygwz8oN6KnuyvAq1b8KJBSNCqaE8uD3CTrw==
+	bh=xDUg1drmFPB0Wp3wDZSIAeM+00a3/mA/hWMsUkTL/sk=;
+	b=4iGmF06Nx6QPGsso8wmYUFA+T9HTB3inU0+XL6yZJhfVJt+nFA6thmjFDJtSJEs3Vvtg
+	 gLawcUXzbYW8kx1S2AcrOfXPPsxbuQAwoAP0yTmjc0T4hJrBbl+01nFTXBiptvogI/eta
+	 lnMKnb8Fp7fZh3SmyGHYw7denjq1oBm6hSz9eEiBbXiiLG1RwGA9e/+eAiCFKX1qIz+hu
+	 HF2jptS1B73GjAVAwt+d5/HzPt1UcqfKF9HFNxjFsSQB/sOj+ddPnsXYwEGKNhNNjnscF
+	 +C9M8kqgZHWqW3VbyzM/G7nuumGzozIerPxA2wQl6XYSZiIX8DCDJqYNC1mA/9eUIxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnIV1x+M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D08jr3hY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE68606A31D;
-	Wed,  9 Dec 2026 01:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B0E606A333;
+	Wed,  9 Dec 2026 01:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnIV1x+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF861F0092B;
-	Wed,  9 Dec 2026 01:26:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D08jr3hY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FAC1F00936;
+	Wed,  9 Dec 2026 01:26:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796779596;
-	bh=HCFbcPYegLr9zNxwaiElvP9PdlsXE5t1KM1mzu/ju2I=;
+	s=k20260515; t=1796779597;
+	bh=xDUg1drmFPB0Wp3wDZSIAeM+00a3/mA/hWMsUkTL/sk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WnIV1x+Ma4ucOZTVsRqE/J64GEgUC+raEy4xI88JE1oUVtfMDBr7pyqB2YGrrz+s/
-	 JBLvKZoOEHdVAqYMMGMuMNvoCttmX62bjpUhkcVwPAJjxLQT5weHFw2gADrlTcut1W
-	 Whi0YbJEDyosK5Lg30kZ2Z0FtWLYXrWImy8lGftPxjnl8MYTaXpD8PB+j+BhSreM9D
-	 krI/omClGzEd2BjBWs875Gh1jKcgUwxFq/P17KfKOlZyuBHADLNHQDYmuZB2JUxDD5
-	 dDo6FtCMCNpLp66Pa/0T48f+geMq/wwopDOVylF9tgul0Rhyy0ZzIodLEGDuTmi6Xs
-	 oPHAlFuvKmX+A==
-Message-ID: <sashiko-outbox-257802@kernel.org>
+	b=D08jr3hYPAL9EL2JfJVk9TizrWMqD7IEQ8Uq8Rh766Y9vf8cEL62T7fP/+gpOtrx1
+	 BludYDwdlkLRqOm+aZpnyn6VDWr6VYYH6+h6SfhaOEfu09E4CNkGlGcCLzsfslhcO2
+	 tBAUjUWrBKjM7q7BWtKWMQ4Yz0kDdZfGN/c9zrGNya5eP6OgfvmevDeoDorB98v2SY
+	 E0sxarYXnTv8ENn9ugFaEba5KXBxLpVwZ32vqYkw25KjJL8tmExgn1Yn1eOGkTBRjc
+	 0XcXRcmoHSTW6MgH7+owuYGJYyUNMk6JuQvumaZO9Z1Vs0SVmujVHJ2npdZ1VjVNu9
+	 WkxNNAh/DHeyA==
+Message-ID: <sashiko-outbox-257803@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/10] arm64: dts: qcom: pm660: Add fuel gauge node
+Subject: Re: [PATCH 09/10] arm64: dts: qcom: sdm845-google: Enable 2nd fuel
+ gauge
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Heidelberg" <david@ixit.cz>
 Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
+In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-9-44e9c345ec53@ixit.cz>
 References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
- <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
+ <20261209-qcom-ported-fuel-gauge-v1-9-44e9c345ec53@ixit.cz>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -64,51 +65,53 @@ Date: Wed, 09 Dec 2026 01:26:36 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: pm660: inconsistent dma-grant
-  IRQ_TYPE_EDGE_BOTH trigger
+- [Medium] arm64: dts: qcom: sdm845-google: battery min voltage exceeds
+  FG cutoff max
 --
 
-commit 4b08098aecd808e9e871e37a06ffe0e7feafb25b
+commit e4161a15e83fcfb3e9f29da9d465cdbbc51d9948
 Author: David Heidelberg <david@ixit.cz>
 
-arm64: dts: qcom: pm660: Add fuel gauge node
+arm64: dts: qcom: sdm845-google: Enable 2nd fuel gauge
 
-This commit adds the Gen3 fuel gauge node (fuel-gauge@4000) to the PM660
-devicetree, including its BATT_SOC, BATT_INFO, and MEM_IF register regions,
-16 interrupts, and RRADC IIO channels.
+This commit enables the PMI8998 fuel gauge on Pixel 3 (blueline) and
+Pixel 3 XL (crosshatch) and adds battery termination current and
+temperature range properties.
 
-> diff --git a/arch/arm64/boot/dts/qcom/pm660.dtsi b/arch/arm64/boot/dts/qc=
-om/pm660.dtsi
-> index ef448a87fb26b..e132c2be367da 100644
-> --- a/arch/arm64/boot/dts/qcom/pm660.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/pm660.dtsi
-> @@ -209,6 +209,43 @@ channel@85 {
->  			};
->  		};
-> =20
-> +		pm660_fg: fuel-gauge@4000 {
-> +			compatible =3D "qcom,pm660-fg";
+> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi b/arch/ar=
+m64/boot/dts/qcom/sdm845-google-common.dtsi
+> index d811f7cf35e48..08b6711e67d8a 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
 
 [ ... ]
 
-> +				     <0x0 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
-> +				     <0x0 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
-> +				     <0x0 0x44 0x2 IRQ_TYPE_EDGE_BOTH>;
+> @@ -599,6 +602,15 @@ &pmi8998_charger {
+>  	status =3D "okay";
+>  };
+> =20
+> +&pmi8998_fg {
+> +	monitored-battery =3D <&battery>;
+> +	power-supplies =3D <&pmi8998_charger>;
+> +	qcom,battery-thermal-coefficients =3D [d8 50 ff];
+> +	qcom,ibatt-sensing-source =3D "batfet-smb";
+> +
+> +	status =3D "okay";
+> +};
 
-[Severity: Low]
-Should the dma-grant interrupt (0x44 0x2) use IRQ_TYPE_EDGE_RISING instead
-of IRQ_TYPE_EDGE_BOTH?
+[Severity: Medium]
+Will qcom_fg_hw_init() reject voltage-min-design-microvolt =3D <3600000>
+from sdm845-google-blueline.dts and sdm845-google-crosshatch.dts here?
 
-Both pmi8998_fg in arch/arm64/boot/dts/qcom/pmi8998.dtsi and the binding
-example in Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.y=
-aml
-use IRQ_TYPE_EDGE_RISING for this Gen3 MEM_IF interrupt, while the other
-15 interrupts match identically.
+In drivers/power/supply/qcom_fg_gen3.c, qcom_fg_hw_init() caps
+voltage_min_design_uv at FG_CUTOFF_VOLT_MAX_UV (3500000 uV).  With
+3600000 uV, probe logs a warning, skips programming FG_SRAM_CUTOFF_VOLT
+and FG_SRAM_EMPTY_VOLT, and leaves fg->cutoff_volt_mv at -EINVAL.
 
-Although qcom_fg_gen3 does not currently request dma-grant,
-IRQ_TYPE_EDGE_BOTH would fire spuriously on falling-edge grant deassertion
-if a consumer later uses it.
+Because fg->cutoff_volt_mv remains <=3D 0, qcom_fg_is_batt_empty() returns
+true whenever BATT_SOC_MSOC_EMPTY_BIT is set without cross-checking the
+live battery voltage against the cutoff threshold.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-qcom-porte=
-d-fuel-gauge-v1-0-44e9c345ec53@ixit.cz?part=3D5
+d-fuel-gauge-v1-0-44e9c345ec53@ixit.cz?part=3D9
