@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830841;
-	b=d/Ua5DGptHIOx7n7z0bnsrbP5rm6iPzojyDdUtRbNqBiqy3FpvA4UjbkKTmb0JzoVfaJ
-	 g+klet4wmkfpSqMgVd9Gk7QpwQxeTvgkKQgXuWP+X3w/4CW2Xjijq60sCpx0buSats2V9
-	 DfsGM10M/RUgiOOewxZ0rG7sRerN9xaV9KJ90/tX2D7DEAEkteMGfH7YyMIL0UVJHMK6f
-	 vw8CQQxySalQtFIeTPQKAXry9lYEHUN9GGQySd46i+pVHvxI8nkfOX5s+jRNp7JrXaakQ
-	 0c2ThKy9g1ihnMkn2SAoOmxXdqUMPm9xln0ex41M7cuxLOSd7K5iBGY45ft6FsYJI2A==
+	t=1796830925;
+	b=GfpehbMrJcC11FfjRIMv/rxG727gJIH5kH8t58+jzmnROtlLazqVIrWcLcXDBR6SUMWP
+	 YpDg+RDZlbgHy2NZ8nYRfpiFQh7cVJWSxIU893k+TyXunCcwo329LDDl7fCXd3Y0v+bI4
+	 Pl6+wW9VoEwopte5rrcRhP4o7zuv3QikPJcioVGipyfsv+YkgUwXOLjgDMtcYb2AVidMa
+	 r3ecRN49Hjs/j4ge4IoQb1TxstnEmTwJPgJyY9Jo0wt4ah3git3fhDRbNCEzoNsr4DwPh
+	 NR/tSP9JaJQpVZDniIeHdHfOpcRUsko2IidXdS0IH+uOQY23SUURtVL5L76zhu+oWlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830841;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tlVgvPSpNSXW7EnK4KT9+/IsPNb8xAK8JBYPPNvr9WU=;
-	b=eBsRf+JARRLZEbz30BgZERcXEMLufY3AZXwWUCXBZcxgDsPZfmH9micSUuwg84CmmD0I
-	 KguTSeiL15yk6SELnKGqPT83ByrizTyDHxkgeJFAIJ5u0HhZlI2X2l9m3WM82vdhaMGzl
-	 Z332vz3792hy3pPCyOV6JDk3k3BboAQam3wVGMX0NsAuYN0/5XdjMTsQHKxXA5ctZK2ay
-	 ZG76Bqd5B6GlM64kqgDd8feI6vSqjE491AKcHxPXButzwftTco7ofwoETxiVup7cUjuk3
-	 sO0hG1yBiOp9JAkoNkqXXwTqzde1HuOzzKgWYv6KNpFbQICT2B4vIHjAm9Be+wI3TSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830925;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=4JinpXKa1xpoAJ+5CmkUI9kq7EniCvfKvV3XdLuqRTg=;
+	b=x/iyD1dXm9a6Q/dC25SNVm3BHBl2oNJvINtvCpYnhVi4Lg3r8ai7nOoiIMOoWRZn41tv
+	 UmExmpAHb31Eo5tNlDN5EWf/Er8bf4MkttBWIva6WYRGLxtXmCVLUoSqupLxptCStxCFM
+	 gyF5eneQix2uECX7RZiW/GsP4G0/WtdpZAtDKkJquyAVt6z1LXKKwiy0QtJ46vs5mbP7N
+	 63KRJmdrWBwtu1b1B3Ld7X+ibuFUjb5e7HLsaOT6kb8snYtN9OJBqkfzAOti1PevgSDut
+	 Ir8n8ZmsF1O4RFPTRLhkQBXilaGpeGpqOi0OTHspp6vz+07mf9ifa++I/VdsgiBaQBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyPCcHMF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+BvQ4tk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794B8606A31D;
-	Wed,  9 Dec 2026 15:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3226606A31D;
+	Wed,  9 Dec 2026 15:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyPCcHMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 865491F0092B;
-	Wed,  9 Dec 2026 15:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+BvQ4tk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6CE41F00A04;
+	Wed,  9 Dec 2026 15:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830841;
-	bh=tlVgvPSpNSXW7EnK4KT9+/IsPNb8xAK8JBYPPNvr9WU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JyPCcHMFwNzz/ix78hiR4CZEFklX5UIFKbm6/zwNgfxMB0+5nNhCELK4rP1roO0Ri
-	 /AI4+kllJjpos/yO1XuFeZxzGzua7Jtk4c5qoGqnsuE3ac6QyfNvGBB0Cc0mkSotAB
-	 2NytWbiayoOGdqdUgslSsW01RzDsUILn4qKrcWlwjPdAbnnogSLz8s/sbLxAcyZ9/6
-	 guiqkSCCkmc5I3AF+r8rsQnhg9hUxQUaOVfWQ4LFKoh7VbRTWLOlq6zUus3JJ08xp/
-	 YpmkhazFq0kYOxhGcF18FPJi43/MpkLT9F/1hUbO8LZixdn9i066ied/HfKzy0Qv+3
-	 qU83xV7GU7mmA==
-Date: Wed, 9 Dec 2026 15:40:36 +0000
+	s=k20260515; t=1796830925;
+	bh=4JinpXKa1xpoAJ+5CmkUI9kq7EniCvfKvV3XdLuqRTg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=W+BvQ4tkKzWdng2QbL4QlgApFrTWEoNTLYfsHP+c66TtpOCvIUXwVVChks92uYhlj
+	 qikdC9tqvOWzc0f7Kg0yuoOhnenvHaDarafBQrHa3U832uucwotDG7sGtRsZnYe9M/
+	 aGsLvSspzkAIOhfEVOtFUr8SNlkaN3Nv41BjwEk0fvAHxGScVp6GHVTBODeZ+wAIG3
+	 z4LVDUJy4byQK6N44Fv2xWEArkJfx4cMtG7Qy2FORCuHiM0vyWUsdB7ByKTa46d1xs
+	 XvwYTt6FAS4n9P45wdYmefANX/lKdyyvdUw+TD5kJ7jDhR8EiTgWsonpG0REPyH2/t
+	 ///skkx2HTSnQ==
 From: Lee Jones <lee@kernel.org>
-To: Charles Keepax <ckeepax@opensource.cirrus.com>
-Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev, linux-sound@vger.kernel.org,
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
-	patches@opensource.cirrus.com
-Subject: [GIT PULL] Immutable branch between MFD and Soundwire due for the
- v7.5 merge window
-Message-ID: <20261209154036.GN12361@kernel.org>
-References: <20261116110913.3555209-1-ckeepax@opensource.cirrus.com>
+To: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
+References: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
+Subject: Re: (subset) [PATCH v3] mfd/regulator: db8500-prcmu: Remove EPOD
+ regulators
+Message-Id: <179683092204.84586.11895971374255634255.b4-ty@b4>
+Date: Wed, 09 Dec 2026 15:42:02 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,54 +61,21 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116110913.3555209-1-ckeepax@opensource.cirrus.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-Enjoy!
+On Wed, 02 Dec 2026 11:05:19 +0100, Linus Walleij wrote:
+> Remove the obsolete DB8500 PRCMU regulator drivers.
+> 
+> Drop the regulator build hooks and the db8500-prcmu-regulators MFD
+> cell now that EPODs are power domains.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Applied, thanks!
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+[1/1] mfd/regulator: db8500-prcmu: Remove EPOD regulators
+      commit: cd78a5e6eac2b5aa356f67aa7a24bbad41ec44cb
 
-are available in the Git repository at:
+--
+Lee Jones [李琼斯]
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-soundwire-v7.5
-
-for you to fetch changes up to 6f651e5c55c0228cb2a26a425cf8251a7a7173bf:
-
-  mfd: cs42l43: Move to core detach helper (2026-12-09 15:39:20 +0000)
-
-----------------------------------------------------------------
-Immutable branch between MFD and Soundwire due for the v7.5 merge window
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZdjIACgkQUa+KL4f8
-d2EJcxAAldtvnXIi9Wv/jxpsTHUQExHNewJomSl1I+qhc85xY1k2B9xRPYa57ERF
-APmwnMf3cSqJckD81klvANmbl3IaIUyBfkxh3Xx6vTH6WzDcRDINbyLQ5heGEVrV
-ISYhv92dJ48dURjfBw6XelLwQaHV+g0v7WMKB3f/zV6lO9WrcjIQEXXz/5PMwUe6
-ZD0eA7PGE/42eQqnvoy9R56YRf1ZWw74L4E3HdcuTWs66FjhSAeQbO2taEX2P/kB
-syvtBnblybs8Lk0tMgMTjdg5fPBDZlMGIb8/kfd1vsApzmfeuDBlIwx8LlS5TRQP
-PesrznSBzVdYVQ59ozxZkILvo0od6enHbNrLIe1mwK/tIqZz+POs/jvsZUnOtIoR
-35OZvQD8Tbr8mI3iA499TB82hAPEyGeA4r24jtRLWNDLKzi6LPTEiGnOTZIpvoyE
-/FBPAhIPst3fj4fnMm4LM0c3TKyhxqajlsL0TEcxRWajZNohUSEm/Y3QVgdaBvci
-UTe6C+wpryZUHkKuY0jRPgojKptLk5R0rYfzW0ooJmnzZ650ePHDVd9Whmhhmbfh
-EsWu6RGulla7+tpv+M64mPQtf7Rh4umO4zyDohhJOHpxlxLd8k2gXphRaUJ1+MAc
-lNJSUjlaYL4oEdpRy3qXWWvqv6y+jaUSgo31TusddEaEXPFVSlI=
-=wD2G
------END PGP SIGNATURE-----
-
-----------------------------------------------------------------
-Charles Keepax (2):
-      soundwire: Add a helper function to indicate a device will detach
-      mfd: cs42l43: Move to core detach helper
-
- drivers/mfd/cs42l43-sdw.c     |  2 --
- drivers/mfd/cs42l43.c         | 21 ++++-----------------
- drivers/soundwire/bus.h       |  6 ------
- include/linux/mfd/cs42l43.h   |  1 -
- include/linux/soundwire/sdw.h | 26 ++++++++++++++++++++++++++
- 5 files changed, 30 insertions(+), 26 deletions(-)
-
--- 
-Lee Jones
