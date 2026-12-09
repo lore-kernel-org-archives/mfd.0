@@ -1,55 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785831;
-	b=KSVGgrkcS0rZDC9BSK/C3PfID2dZ3HVsNM6mgEmJJEfn7wh/dmVRIvktlQYzXxxj7Vmz
-	 6tFJI0bVegehUjrY1kB7gIt6PfWbTuRVW4VTasZ4TrIgA3HpB97X9KfyZvx16BPpiV8oA
-	 bsluvshPtkQi/43vXwNrtCoDQJHzUWKQTd1gPoBE3DFb+FaZJen1NAW1SuWKO2+G9YTQf
-	 ClCee6JjS2QcvXw8a+CAcwIWgcNx6rr4M4bZlEeEG901Y89wYHHAJNEbPB6P4f1FyXH+N
-	 /mDgpFpFmtR3UE/19JX2+RcNW1bIp4/Yx1GwSmG4E5meyFVXY1J+F0s6GWFLMeDZ+bg==
+	t=1796787444;
+	b=TK+59wOzUSXmhpU6diGtf5/1swE/RBIKrQatDITZWvnaPyamwBnndrXAWuHV65BQH64n
+	 ggpDtR9dh2S4WGKGry6mYBrdVvmpn2+YJBrekpaDZC1GFQUgrzxYZVqYHlEw4TIkIp7I5
+	 83wgf7a5YKBusE2i/zG1R/calExl3vwY4w6WyPwkOGELW2Vu+IcQvhe2imNpgg3Q1BUYy
+	 7Ro9Zy+N2lsoK1JHfEo+R/QLFXW6N2R5bCkyE6rtO3kN5McmLiR8uFxOKUvBVvzzkaTtF
+	 MvMduwLpRYvaqnYkoJqam5BU41X41s1KAHcehuUMTynj065iAmBqh0vKljQHs9SM36Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785831;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8q8fDmgQbkNCCqqxMYzaikn2Y6RcjC2PdNPtMsvs5wQ=;
-	b=ibwhiQLkE+UGuUk/2NBDwIYOcRD68pC0WOBvqJsZoSAIMY2Leg61rN6OlyN8Q4DeCNWO
-	 7V8U+uX3rvxoM6Drds2zUFQPR+Knc8E6t8F2a0sD/rZ8VXrG2VHVocjbAb1mfZvF00XUK
-	 LkujMfkcfIM8CuljnrdDTAV3E7bB5+emtoG+jicgEQe0grrqnkL8M8Ff8Hgr70hqKU93C
-	 /7tQ5TDX0UyQ2ZRfFq+GByEeezJvF1r+M7ls/9XMXP8MuCuwg3MyOeGKTMZ7QtiSYioW+
-	 Ba2HBHF0Iuln38p9b66x/KBZUvVh/GUfkaORTCFtZ1d3hkLILl0VaWzhKLfoHJEO3uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787444;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6NgiZamNszqRciNQYSr6X7QiSDxa9H/GazRHkoh+Tvo=;
+	b=J1kPd72dAN9n8sneA7oYOPRyaQzISIg+Wu3DNDyTd3VvgMkDJTCnYXQ5kD5WB20pmG4I
+	 1tx4AbQRC5J405d4XBIJJqbBwFNqO1NzZ06wXtuvxSuqmQ7QT+qXO/C3+KFDOGxrAayGw
+	 RoM/bYceuaX6+Etph4WBZmt+tMFo5rzsFuEokmvGupG2HRD8fobN50v15/lWqgp1NTOCS
+	 XhBL/o815ebDnWtYRNuRozH21/I886fN8lmdwtJeTxge2usOiDq2bqpjRk/uTA43XM4GD
+	 eis1wErgEQeQvAkDCfqzVfX2ylLyz6lP9S3JevSGj58ezdPOX+o4jH3iBvKbLxs9RvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuggLnLR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=JFPo3hRt;
+	arc=none smtp.remote-ip=210.79.60.101
+Received: from mail-m60101.netease.com (mail-m60101.netease.com [210.79.60.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77955606A320
-	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 03:10:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8843C606A334
+	for <mfd@lists.linux.dev>; Wed,  9 Dec 2026 03:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8843C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuggLnLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBFE91F0092B;
-	Wed,  9 Dec 2026 03:10:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785831;
-	bh=8q8fDmgQbkNCCqqxMYzaikn2Y6RcjC2PdNPtMsvs5wQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FuggLnLRu+eTLL1Y++1gwmkUoJjfGumZdjH/ljgIcdHOtSdxuw/tLQYwHrWtu7ru2
-	 mydWRIQBx1+5UwsXadfOGKKLRSPCxj+I4uik1k1SdIk/8ukyk6oy8BZKsYw6fUlJij
-	 8MPRCKVjvY5Igzpv8OeXlvmfdWctNPXlIRa3XfQD88G/Go9MuEOc2OF8BEh9BRadHy
-	 pCW25Rx9Kooblv83Hua1YNsr3q8hPyEDvcbtj71rVxsXpLE0hdCUM/R4sIxIZqee0k
-	 1VfhKopFZywZiuPbz14y7Rz1a+H9olMSiH5ObFvnVuCrwL7VkfSv2mmFkCoeCDBSO9
-	 SclZdBTk71KDQ==
-Message-ID: <sashiko-outbox-257962@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mfd: qcom-pm8xxx: Use raw spinlock for SSBI regmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261209030106.222878-1-shanshanzhang711@gmail.com>
-References: <20261209030106.222878-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=JFPo3hRt
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 703dc16e6;
+	Wed, 9 Dec 2026 11:37:11 +0800 (GMT+08:00)
+Message-ID: <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
+Date: Wed, 9 Dec 2026 11:37:12 +0800
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,32 +48,150 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 03:10:30 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
+ rockchip,rk3576-pwm
+To: Conor Dooley <conor@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
+ Amin Gattout <amin.gattout@gmail.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Michael Riesch <michael.riesch@collabora.com>,
+ Alexey Charkov <alchark@flipper.net>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev
+References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
+ <20261207123026.2491912-2-damon.ding@rock-chips.com>
+ <20261207-reenter-headwear-dfdcc44f6ab3@spud>
+ <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
+ <20261208-friction-crabbing-cd2dc56b2358@spud>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261208-friction-crabbing-cd2dc56b2358@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa258e0687903a8kunm31a4f2fc5f3ab
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh4ZVkJLSkMdHh9KTklOTlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=JFPo3hRtv9ZM1gb3EwsZufUijCPGLuq2KIOgoEYA8zF+ART2zEDRVS3qPH/KO2xqYA7aNyMTCxwxnlGNzJAJiUiJUI2DiDrD0BklZHbEEqVPv1y4e1B5DozAXY4F+3fkhXIEwDTrtcoGFbOqzACqvX63mIxUUdITeyABZsVw9gQ=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=6NgiZamNszqRciNQYSr6X7QiSDxa9H/GazRHkoh+Tvo=;
+	h=date:mime-version:subject:message-id:from;
 
-> The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
-> .reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
-> created with .fast_io =3D true and without .use_raw_spinlock, so it is
-> protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
-> ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
-> third spinlock_t, chip->pm_irq_lock.
->=20
-> On PREEMPT_RT all three spinlock_t instances are rtmutex-backed
-> sleeping locks, but they are taken from atomic context:
->=20
-> - handle_level_irq() calls the irq_chip ->irq_mask_ack callback with
->   the raw desc->lock held, and from hardirq context.  This leads to
->   pm8xxx_irq_mask_ack() -> pm8xxx_config_irq() -> pm_irq_lock, the
->   regmap lock and ssbi->lock.
-> - request_irq() -> __setup_irq() -> __irq_set_trigger() invokes
-> [ ... ]
-> spinlock.
->=20
-> Fixes: c013f0a56c56 ("mfd: Add pm8xxx irq support")
-> Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Hi Conor,
 
-Sashiko has reviewed this patch and found no issues.
+On 12/9/2026 3:42 AM, Conor Dooley wrote:
+> On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
+> 
+>>>> +
+>>>> +  interrupts:
+>>>> +    maxItems: 1
+>>>> +    description: Used by the individual functions to signal events.
+>>>> +
+>>>> +  "#address-cells":
+>>>> +    const: 0
+>>>> +
+>>>> +  "#size-cells":
+>>>> +    const: 0
+>>>> +
+>>>> +  pwm:
+>>>> +    type: object
+>>>> +    allOf:
+>>>> +      - $ref: /schemas/pwm/pwm.yaml#
+>>>> +    additionalProperties: false
+>>>> +    description: PWM generation function.
+>>>> +
+>>>> +    properties:
+>>>> +      compatible:
+>>>> +        const: rockchip,rk3576-pwm-output
+>>>> +
+>>>> +      "#pwm-cells":
+>>>> +        const: 3
+>>>> +
+>>>> +    required:
+>>>> +      - compatible
+>>>> +      - "#pwm-cells"
+>>>
+>>> Why is this not just part of the parent node?
+>>> There's no conflict of resources, it looks like a convince to probe a
+>>> driver rather than some actual property of the hardware.
+>>>
+>>>> +  capture:
+>>>> +    type: object
+>>>> +    additionalProperties: false
+>>>> +    description: PWM capture function, exposed through the counter framework.
+>>>> +
+>>>> +    properties:
+>>>> +      compatible:
+>>>> +        const: rockchip,rk3576-pwm-capture
+>>>> +
+>>>> +    required:
+>>>> +      - compatible
+>>>
+>>> Same here, no properties at all so this looks like it exists just to
+>>> probe a driver conveniently.
+>>>
+>>> Why can't you drop the child nodes entirely and do your pwm v
+>>> tach/counter decision based on whether or not there is a #pwm-cells
+>>> property in the node?
+>>
+>> Agreed. Will follow your suggestion in v7.
+>>
+>> I think the boards can use /delete-property/ to make that choice, since
+>> there are only two functions now.
+>>
+>> For the future: when we add more functions (say an A/B phase counter or
+>> IR transmit), would a "rockchip,pwm-mode" property selecting the
+>> function be acceptable, similar to "atmel,usart-mode" in
+>> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
+>> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
+>> function driver based on the mode?
+> 
+> It's going to be hard to add this after the fact though, because what is
+> the default that no property represents? The current binding brings in
+> two modes - counter and PWM.
+> 
+> This kind of thing is why we like having bindings complete from their
+> addition, even if the drivers don't make use of the features.
+> 
+> A/B phase counter sounds more like a counter mode than a PWM mode. IR
+> transmit on the other hand does seem like a PWM-ish thing, but how does
+> it actually work? Seems like something that would require more
+> properties than just a mode in order to use properly, like a carrier
+> frequency or similar?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209030106.2228=
-78-1-shanshanzhang711@gmail.com?part=3D1
+Let me list all PWMv4 IP functions, all mutually exclusive. This series
+only implements the first two:
+
+1. PWM TX: standard PWM output
+2. Capture: measure pulse durations on input
+3. Frequency meter/Counter: measure input signal frequency or count
+input edges
+4. A/B phase counter: quadrature encoder, motor control
+5. IR TX: infrared transmit
+6. IR RX: infrared receive
+
+#pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
+subsystem and are mutually exclusive with capture; a generic counter
+mode would still need extra properties to differentiate them. IR RX
+works with the standard `linux,rc-map-name`, while IR TX has no matching
+standard binding.
+
+So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
+select the mode up front would be a better fit.
+
+Best regards,
+Damon
+
