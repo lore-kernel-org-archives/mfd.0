@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894439;
-	b=jQMIymdgwYv4KREU+4T9JGg0vgp2frADHWDz8qIV3mQm0iTUeEoYTcUFrTws4eIHgn8P
-	 18TsxsDchhkRaE6tBZByC7KNLSJGOgg30EpNdV435Qi/c7mlcyAwQJZU4Fpt6BXaZSL4U
-	 7SOv/hnAKVexV/l1KGQnOlA3sgItfFSGWVTQP7ox8grSfrHW7yzeJT/vOF8CI7YJTjmcR
-	 7BeMQAngVFftK4ShNK3SwZc7d52cotXkaMpj78+oWyjoSkdAXPsZ2+mLcle9ORJ/JkcJy
-	 rMAWpUVNFWn4yiUkHAuzvdbpveunAXfI8t8Zn7H0NOe/nz6bJveyZBEk+lbp2Q6ZGhg==
+	t=1796894441;
+	b=46BSZ/Cdp5PbVbEiDpMiNEnEWzgCUr5fQ0RlmyJ0G7suXjhVf1o31yruAR96w/7sV8+j
+	 qao1+z4+a4hrJFl5Gk7V4iiHss0oigfDbc6irPJnEpp4+vmOAeOMc4z0WxIHLOyb5lhLc
+	 osN0acSvS8Fia85jCE3IhQ/tQQTZB2u1aMwzpYDU7J40rgwR5G878DUWfc9a+0yL0kONI
+	 dksXkcF5JIBQ/UpDsu+2eszCvOWzd+djvKHuuvmxEy++w9wcatsU40oP6d4sN3Rcxu4JP
+	 AQQfoGmioU5rumfYEwNnYMXAwESlrgMSBLFoDEvGVQTars49FmCu8pu/inS/EyzNEpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894441;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bemt+1bVgZ2Ap4aYEJb3e5q+rvcpGsyexh1ASidR/Jg=;
-	b=TBkRC4X3iJXQZMnvF0ApVIAeacnjwK0QFikBsQpA5LD+U243tRuS9YJLQCSRJ5lnQf5C
-	 DEinFXSYSg9GuKwDgjdLShfMckTZSE9+FmPSBfwJ294TUbvHwqZ5082mafCJG/7MRdYDd
-	 4dzOGlHCzHuXmcNkP43PJuTXCdgl8iKX0QVfEZPxOkJGQKufiGCNo2olRPgL57xco6glh
-	 B8zPvrU5JisdPdbsPbR/RL8g3/4EmQ6RTrItJo+Leb/Y9+GNpanNd9KLHYVjyEj6xNiko
-	 Yqj6fx8OZPTKS4GeXCaP6XNzsG+Ixozp+WNlr8jktEfZ1W15pYlOSSVv3q3kqmZ+K0g==
+	bh=PbjT/SNeSABiKPHhU/26yJL7DzQi7iZ9qCoRMAIsfig=;
+	b=wAIA4WD5gYoLIaKgoqTFX2PwiGihHQMARkZn7mZUovQxhdG8M+ODuyO/XTuTv6SfXXs6
+	 zMg8QTeZgrXjkDI/oQYlDP1qRB9JJe2/uJowYUzrfO/TYUfzFjCa3CgMbQ768slK679PL
+	 Ks5/5ohnIjxyv+idi3g08ZYraQYCqHvDy/xff76q5cPvwa6qMXI/FGjM5oyiOCPthkTAo
+	 EbxZzVH1km2u/Kyhohj+vvPmTjAlOEZfIqnOC5XNVxErAuHVfWmAzM2GyJ0bZdu7gtvS6
+	 SqYv6w5tHwNGpE4iusWK9zxWDRRBb/gAmqb3KLYS0yG80/IpRSHmk9TYpdJoc93J2gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRWdbE89;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ik5Mkr42;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092EB606A32D
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 09:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 092EB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C45606A32D
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 09:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C45606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XRWdbE89
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso438185b3a.1
-        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 01:20:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ik5Mkr42
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so866420b3a.1
+        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 01:20:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894437; x=1797499237; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796894440; x=1797499240; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bemt+1bVgZ2Ap4aYEJb3e5q+rvcpGsyexh1ASidR/Jg=;
-        b=XRWdbE89A6JHf3lD3v8d/6L2v357e53d95zBQCM2RZdH//HYLMNH3fO+dK3uRU82tP
-         2fT6XwwfqQWBXf39DeIoOpz3yHs1XUTKpninpdMpgzkGjz3tK2J1I9djScOKaMRk3u1F
-         dVuf0RjMO5ziYixvjCI7TTqzYxLikfHrOG+lv+yEkzLuSv0BaaeDCP0UcmwgfWyKJzbq
-         JMvZBOoGBAemRaZl6eD96Fmn3K59cTAYvQoOFkSJs4gfhBhVCv88N1tuo2OcPb/zOCZt
-         HZYqzNt6+QY+kMYY/nyZTwTwcDZdLUkN84NEF+Pl7RmlP6AXwe0ll6MYAi0Ihr2Nvc42
-         gb8g==
+        bh=PbjT/SNeSABiKPHhU/26yJL7DzQi7iZ9qCoRMAIsfig=;
+        b=ik5Mkr424BasTewmz9q6EKWAHU8yaeN0pKp9YzQTxB0L39STZI0evSBwjkN4JMxSp4
+         R6v5+zgBluI95ChIMhU9kawIsX3A8nxilGDf/WSmYq+5gY7gFgwE5Yq4dc+c82rufMC8
+         /rk/+Bn5rjiUrNf7qunUzzlPQaX4QNlPP8U45VAtpCO25HQhTQVkWvUBFHJIFGfz6BMF
+         O43A8xw/RBdQ44zBSf/k+uuKZm0l7enoaW2BER7r4V0qlPNDyQkLOE7qXddMQlkhM4AN
+         ID0nPXbxuzbtxaUq3EW9Y7xAiRciZuuZ0jjnqlLQnVSU62QwwIPM6wbv/235u6rhgIrO
+         QNOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894437; x=1797499237;
+        d=1e100.net; s=20260707; t=1796894440; x=1797499240;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bemt+1bVgZ2Ap4aYEJb3e5q+rvcpGsyexh1ASidR/Jg=;
-        b=yUDsCXiviRbGZnh8NF3rHz7400n30lhesces/tFVNsIYU4JKHPNB+UrLIUWPtlTXHL
-         l0GI3wzrZL+a8kF107V0GGQmClL/998OPMEski/PrICoA75/pz40NEytTjGQdpJG8fcv
-         Kjk0bqJgowIfXbRdWrtkKpBke2Fkmnp+f787DmhoMKIWSwtxmYkS+KLWGJLZM6pfoQbE
-         u4+W2sgeUBPeDKhiQ+yLgu/Js7kKcPVOL6k6hzSwrvnahznsyvNLAhli/e0sA9GcGBPB
-         7FRR7id4xxEYT46jICHJkTKf3l+QayBJHsbJ92FFywOmGeIm2oE5oWbVLS0xZvJFEYIZ
-         zmTA==
-X-Forwarded-Encrypted: i=1; AL+hErH5tvI/2N0aatUOiqBz2CLN2/9Gyc8GOticRy5brtaul7S8qeoW7UYR0QTlGbEJ3n4Uuvo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHBKgOy7XbAmGQXOemqnX8Ktu+D9P8KaUcnsmI4JZbwteP4yNmN
-	NkF+LWzOuniUOe7FxcV0gh+xer75cGSWQhGdBIjlP7MTZ3USQC0HQABv
-X-Gm-Gg: AZFdTZdD8uRxK1GKrE+bMlCSym30rEuHTbMr9weJLTNjNaDXswFdM6ehJWpbaVAgBYK
-	vk1f6+IAk9YNKf3s8/y10vBHHGvGaUmJqTfkWUe4GjjDmQZHYjKq4hu9n/Q9z5XBPHCSHzU/qzB
-	lsTIA1h4G5Lftr9p6MkUBB6B5aLdp3n2t/i+f2yHL1RN2pZwZ3aYYijVNoa9ihT+YcGS31J13hY
-	OXxlRwWT7bcgJMA4ojNG7BzGywqt5RH9Djey1ZoplTkSBaDAUGD+zHhV6OxL2v9C8CwM9pITl18
-	KLRfcYtMpJLJhEf8a3t7WrzoiI4HAJvQHrJwjK+xwRFH6FlWbnWysPE2yTmpp7h591MpBlGBrrp
-	gbe82wMcQ0ju7Ouv26HzssgLL4G0PHi52oG9FAOFfCkYDwaQqK9vBy2b2g0ebF4HtYji1fcLFLa
-	zb/E2kwQdXDUNdOz+Z2MFq9EjRbCmI+uoFdwpa5qU0jL/hsjOJun9kI5pLYnovWPBjMl9GG0dHo
-	cVEezE9qQgFzhSXy8/J0lnZvoP9Xy1EBADUxBAcRRrOAQrsP9mgWdMey8F8XBrfCdyvZX+qxagm
-	kr8gnoSN6ZqX0ds9Oty919m7uo/wKtojibialYBvaK3JBIDjT1QOyPwJgd9b58ZNLMg83fo=
-X-Received: by 2002:a05:6a00:450b:b0:8df:9f99:edee with SMTP id d2e1a72fcca58-8e6678c129emr1617458b3a.16.1796894437367;
-        Thu, 10 Dec 2026 01:20:37 -0800 (PST)
+        bh=PbjT/SNeSABiKPHhU/26yJL7DzQi7iZ9qCoRMAIsfig=;
+        b=G1qL3H6DN9ucRk+7ct6ikr0Jw6UARKpRmy/2G+O9ZAY4syxBcMtRn1+GQUITYFc3AK
+         5I6FeCZwL0RcTRKsOzrxPb9N1XOfhCsy1mg+ECymzEVHw39Zb1L1+INyUHyQ+MvlLIIh
+         q9CmaeFt+cWjm28QaEVETldw72wfqsdTKKaHSYfeskVz+O+7njR2dHp2N+sCby74dbnD
+         w/8f6WqAWJ59tbo0lU3LfjNfmziWrzIHUYPeUguZTBv8NyR21Gf353NVIxzRUUsptrqP
+         ArUB/QbyaCZNPvQ8iOfEQOmDyq7qip72KZNzlLdfM2LzbyAatlfkknbGENYyy9LjVjYP
+         eaEw==
+X-Forwarded-Encrypted: i=1; AL+hErF3O7IUXvvFg+RKIns1JHoFx/T00wjbnKtqgkvkW+iHL29h2VsNfCSl++Nya02BAqcyXUM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFjPtfC7T0u9qjUY+YROIKn/sJUPYwytlFxpolATS0xjCpwW+0f
+	oXxkX0JfZPW6fZS7ZedsdGn61REFfXyzSE02F5PZqj2hOLhECdd79UvV
+X-Gm-Gg: AZFdTZd/QfXRpV+12ZxutJjMW4VpsY5pEElAOMf34Ghyt0C/5qBUpKhwsfVw/HCC/2I
+	7HsDDFsjSRQ8vpuAGaD1unIR545k403fzbIVbIaKPfSO4iSLirCxHT3GRqPVV94qL97QLkU0kPO
+	qNkwtAsNrN/EG8VgeSsb5uonbvywblJjSSIPJqzrYHkoLDezVPC8StjlsbraN8d1Kbw7ovfNz38
+	amkNsM1YrRBzA4hKrMwC+DZd6+WJ1GlZLPCIfuysXzJjfng6HQizXAATjJC583A9Cj923UDn9wv
+	ShLKcqlAuiK0aTTocFmNSP5kajV7IX1ZepWUjNpUnkGs4eB2dH1LftEDFeV8T6MmBYGhk+zTNnn
+	94oVNAL9lH8q2lQX54HcepY4TIQi77TdLCUn1Bn/9CAPV38koguAR5VOW4czBqIWlOlK04RryAD
+	YfbfLy0H/Mq0hUvYx2ChB5NOJO9sGuxKhGA2CtKW5P+mJnftVXajNDtKey0haSJGQ9Ci+wYyU0g
+	8RRkq6TTAEwbyFENnvAcU7aFn2ugZpugYKq/HBR5A8jfAovS1bY3cNYmYn8+0eHdHb6rXwwLS9L
+	Z1MgcOaRBRLsC5S8fbW60UXEdPNSvYwmz9+5vBjiohVpd5XlNlrO05b8S5DBHiSytTXcG8I=
+X-Received: by 2002:a05:6a00:2e91:b0:89f:37a0:b2cb with SMTP id d2e1a72fcca58-8e5004a08e5mr6302508b3a.49.1796894440126;
+        Thu, 10 Dec 2026 01:20:40 -0800 (PST)
 Received: from hcdev-d520mt2.. (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm3367425b3a.54.2026.12.10.01.20.35
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm3367425b3a.54.2026.12.10.01.20.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:20:37 -0800 (PST)
+        Thu, 10 Dec 2026 01:20:39 -0800 (PST)
 From: a0282524688@gmail.com
-To: Lee Jones <lee@kernel.org>,
-	Ming Yu <tmyu0@nuvoton.com>
+To: Ming Yu <tmyu0@nuvoton.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Lee Jones <lee@kernel.org>
 Cc: Ming Yu <a0282524688@gmail.com>,
-	linux-kernel@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
 	mfd@lists.linux.dev
-Subject: [PATCH v11 10/13] mfd: nct6694: Extract core device management into a separate module
-Date: Thu, 10 Dec 2026 17:18:10 +0800
-Message-Id: <20261210091813.2572606-11-a0282524688@gmail.com>
+Subject: [PATCH v11 11/13] mfd: nct6694: Introduce regmap-based transport abstraction
+Date: Thu, 10 Dec 2026 17:18:11 +0800
+Message-Id: <20261210091813.2572606-12-a0282524688@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210091813.2572606-1-a0282524688@gmail.com>
 References: <20261210091813.2572606-1-a0282524688@gmail.com>
@@ -103,296 +104,360 @@ Content-Transfer-Encoding: 8bit
 
 From: Ming Yu <a0282524688@gmail.com>
 
-Move the IRQ domain and IDA handling, which do not depend on the
-transport, from the USB driver into a new nct6694-core module. The
-core retrieves struct nct6694 from the driver data of the transport
-device, and the transport keeps registering its own MFD cells.
+Sub-device drivers call into the USB transport directly, so a second
+transport cannot be added without touching all of them.
 
-The USB driver now creates the IRQ domain before submitting the
-interrupt URB, and kills the URB before the domain is removed.
+Wrap the transport behind a regmap bus. The command header is mapped
+onto a single 32-bit register by packing the host control byte, the
+module id and the 16-bit offset, so that the sub-device drivers can use
+the regmap bulk accessors. The access_lock is dropped as regmap already
+serialises the bus accesses. Transfers larger than the transport buffer
+are rejected, as the length field of the command header is 16 bits wide.
 
-No functional change.
+Add nct6694_write_read_msg() for the commands that send a request and
+read the reply back in the same firmware message, and use it for the
+I2C deliver command.
 
+Acked-by: Andi Shyti <andi.shyti@kernel.org>
 Signed-off-by: Ming Yu <a0282524688@gmail.com>
 ---
 Changes in v11:
-- Rebased on the dummy_irq_chip change in patch 5.
+- None.
 
 Changes in v10:
-- Rebased on top of "mfd: nct6694: Drop the unused IRQ enable mask";
-  the irq_chip moved to nct6694-core.c no longer has
-  .irq_enable/.irq_disable.
+- None.
 
 Changes in v9:
-- None.
+- Rejected transfers larger than NCT6694_MAX_DATA_LEN in the regmap bus
+  callbacks, as the length field of the command header is 16 bits wide.
+- Added Andi's Acked-by.
 
 Changes in v8:
-- Pass only the transport device to the core and retrieve struct nct6694
-  from its driver data.
-- Let the transport register its own MFD cells.
-- Rename nct6694_core_{probe,remove}() to nct6694_device_{init,exit}().
-- Return -ENOMEM when the IRQ domain cannot be created.
-- Folded in the v7 patch "Submit the interrupt URB after the core is
-  registered", whose issue no longer arises.
-- Moved the Kconfig split to a later patch.
+- Renamed the transport buffer arguments to tx_buf/rx_buf.
+- Dropped max_raw_read/max_raw_write from the regmap_config, as they
+  are ignored when a regmap_bus is provided.
 
 Changes in v7:
-- None.
+- Made the USB transport helpers static and gave nct6694_usb_write_msg()
+  separate @tx/@rx buffers, so a SET command only copies the firmware
+  reply back when the caller asks for it.
+- Documented in the shared header why nct6694_write_read_msg() is
+  expressed as a read of a SET register.
 
 Changes in v6:
-- Reordered to sit before the transport-abstraction patch; no functional
-  change.
+- New patch. Replaces the v5 function-pointer abstraction with a
+  regmap_bus based transport: the firmware command header is packed into
+  a single 32-bit regmap register and sub-device drivers use the regmap
+  bulk accessors. Adds nct6694_write_read_msg() for request/response
+  commands and drops the per-transport access_lock (regmap already
+  serialises bus accesses).
 
-Changes in v5:
-- Split from the monolithic v4 patch to follow the single logical change
-  principle.
+ drivers/i2c/busses/i2c-nct6694.c |   2 +-
+ drivers/mfd/Kconfig              |   1 +
+ drivers/mfd/nct6694-usb.c        | 108 +++++++++++++++++++------------
+ include/linux/mfd/nct6694.h      |  53 ++++++++++++---
+ 4 files changed, 114 insertions(+), 50 deletions(-)
 
- MAINTAINERS                 |  2 +-
- drivers/mfd/Makefile        |  1 +
- drivers/mfd/nct6694-core.c  | 76 +++++++++++++++++++++++++++++++++++++
- drivers/mfd/nct6694-usb.c   | 64 +++++++------------------------
- include/linux/mfd/nct6694.h |  3 ++
- 5 files changed, 95 insertions(+), 51 deletions(-)
- create mode 100644 drivers/mfd/nct6694-core.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0177c783dabd..94fe3fdd7427 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20062,7 +20062,7 @@ S:	Supported
- F:	drivers/gpio/gpio-nct6694.c
- F:	drivers/hwmon/nct6694-hwmon.c
- F:	drivers/i2c/busses/i2c-nct6694.c
--F:	drivers/mfd/nct6694-usb.c
-+F:	drivers/mfd/nct6694-*.c
- F:	drivers/net/can/usb/nct6694_canfd.c
- F:	drivers/rtc/rtc-nct6694.c
- F:	drivers/watchdog/nct6694_wdt.c
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index af81e00b3573..20a5de726071 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -124,6 +124,7 @@ obj-$(CONFIG_MFD_MC13XXX_I2C)	+= mc13xxx-i2c.o
+diff --git a/drivers/i2c/busses/i2c-nct6694.c b/drivers/i2c/busses/i2c-nct6694.c
+index d3e2316ff53c..113171ddb3ef 100644
+--- a/drivers/i2c/busses/i2c-nct6694.c
++++ b/drivers/i2c/busses/i2c-nct6694.c
+@@ -77,7 +77,7 @@ static int nct6694_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int
+ 		deliver->addr = i2c_8bit_addr_from_msg(msg_temp);
+ 		if (msg_temp->flags & I2C_M_RD) {
+ 			deliver->r_cnt = msg_temp->len;
+-			ret = nct6694_write_msg(data->nct6694, &cmd_hd, deliver);
++			ret = nct6694_write_read_msg(data->nct6694, &cmd_hd, deliver);
+ 			if (ret < 0)
+ 				return ret;
  
- obj-$(CONFIG_MFD_PF1550)	+= pf1550.o
- 
-+obj-$(CONFIG_MFD_NCT6694)	+= nct6694-core.o
- obj-$(CONFIG_MFD_NCT6694)	+= nct6694-usb.o
- 
- obj-$(CONFIG_MFD_CORE)		+= mfd-core.o
-diff --git a/drivers/mfd/nct6694-core.c b/drivers/mfd/nct6694-core.c
-new file mode 100644
-index 000000000000..288a6960657f
---- /dev/null
-+++ b/drivers/mfd/nct6694-core.c
-@@ -0,0 +1,76 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Nuvoton Technology Corp.
-+ *
-+ * Nuvoton NCT6694 core driver providing the IRQ domain and IDA pools
-+ * shared by all transport drivers.
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/idr.h>
-+#include <linux/irq.h>
-+#include <linux/irqdomain.h>
-+#include <linux/mfd/nct6694.h>
-+#include <linux/module.h>
-+
-+static int nct6694_irq_domain_map(struct irq_domain *d, unsigned int irq, irq_hw_number_t hw)
-+{
-+	irq_set_chip_and_handler(irq, &dummy_irq_chip, handle_simple_irq);
-+
-+	return 0;
-+}
-+
-+static void nct6694_irq_domain_unmap(struct irq_domain *d, unsigned int irq)
-+{
-+	irq_set_chip_and_handler(irq, NULL, NULL);
-+}
-+
-+static const struct irq_domain_ops nct6694_irq_domain_ops = {
-+	.map	= nct6694_irq_domain_map,
-+	.unmap	= nct6694_irq_domain_unmap,
-+};
-+
-+/**
-+ * nct6694_device_init() - Set up the resources shared by all transports
-+ * @dev: transport device whose driver data points to the struct nct6694
-+ *
-+ * Return: 0 on success or negative errno on failure.
-+ */
-+int nct6694_device_init(struct device *dev)
-+{
-+	struct nct6694 *ddata = dev_get_drvdata(dev);
-+
-+	ida_init(&ddata->gpio_ida);
-+	ida_init(&ddata->i2c_ida);
-+	ida_init(&ddata->canfd_ida);
-+	ida_init(&ddata->wdt_ida);
-+
-+	ddata->domain = irq_domain_create_simple(NULL, NCT6694_NR_IRQS, 0,
-+						 &nct6694_irq_domain_ops,
-+						 ddata);
-+	if (!ddata->domain)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(nct6694_device_init);
-+
-+/**
-+ * nct6694_device_exit() - Release the resources set up by nct6694_device_init()
-+ * @dev: transport device passed to nct6694_device_init()
-+ */
-+void nct6694_device_exit(struct device *dev)
-+{
-+	struct nct6694 *ddata = dev_get_drvdata(dev);
-+
-+	ida_destroy(&ddata->wdt_ida);
-+	ida_destroy(&ddata->canfd_ida);
-+	ida_destroy(&ddata->i2c_ida);
-+	ida_destroy(&ddata->gpio_ida);
-+	irq_domain_remove(ddata->domain);
-+}
-+EXPORT_SYMBOL_GPL(nct6694_device_exit);
-+
-+MODULE_DESCRIPTION("Nuvoton NCT6694 core driver");
-+MODULE_AUTHOR("Ming Yu <tmyu0@nuvoton.com>");
-+MODULE_LICENSE("GPL");
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 87ed55c155f0..3c59ef8768e2 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1182,6 +1182,7 @@ config MFD_MENF21BMC
+ config MFD_NCT6694
+ 	tristate "Nuvoton NCT6694 support"
+ 	select MFD_CORE
++	select REGMAP
+ 	depends on USB
+ 	help
+ 	  This enables support for the Nuvoton USB device NCT6694, which shares
 diff --git a/drivers/mfd/nct6694-usb.c b/drivers/mfd/nct6694-usb.c
-index 6387e2e49794..8f9c7b7d9471 100644
+index 8f9c7b7d9471..e8299ef71931 100644
 --- a/drivers/mfd/nct6694-usb.c
 +++ b/drivers/mfd/nct6694-usb.c
-@@ -11,7 +11,6 @@
+@@ -9,6 +9,7 @@
+  * CAN, WDT, HWMON and RTC management.
+  */
  
++#include <linux/bitfield.h>
  #include <linux/bits.h>
  #include <linux/interrupt.h>
--#include <linux/idr.h>
  #include <linux/irq.h>
- #include <linux/irqdomain.h>
- #include <linux/kernel.h>
-@@ -283,23 +282,6 @@ static void nct6694_usb_int_callback(struct urb *urb)
- 		dev_warn(ddata->dev, "Failed to resubmit urb, status %pe",  ERR_PTR(ret));
+@@ -17,7 +18,9 @@
+ #include <linux/mfd/core.h>
+ #include <linux/mfd/nct6694.h>
+ #include <linux/module.h>
++#include <linux/regmap.h>
+ #include <linux/slab.h>
++#include <linux/unaligned.h>
+ #include <linux/usb.h>
+ 
+ #define NCT6694_VENDOR_ID	0x0416
+@@ -35,7 +38,6 @@ union __packed nct6694_usb_hdr {
+ 
+ struct nct6694_usb_data {
+ 	struct nct6694 core;
+-	struct mutex access_lock;
+ 	struct usb_device *usb_dev;
+ 	struct urb *int_urb;
+ 	union nct6694_usb_hdr *hdr_buf;
+@@ -108,21 +110,9 @@ static int nct6694_usb_err_handling(struct nct6694 *ddata, unsigned char err_sta
+ 	return -EIO;
  }
  
--static int nct6694_irq_domain_map(struct irq_domain *d, unsigned int irq, irq_hw_number_t hw)
--{
--	irq_set_chip_and_handler(irq, &dummy_irq_chip, handle_simple_irq);
--
--	return 0;
--}
--
--static void nct6694_irq_domain_unmap(struct irq_domain *d, unsigned int irq)
--{
--	irq_set_chip_and_handler(irq, NULL, NULL);
--}
--
--static const struct irq_domain_ops nct6694_irq_domain_ops = {
--	.map	= nct6694_irq_domain_map,
--	.unmap	= nct6694_irq_domain_unmap,
--};
--
- static int nct6694_usb_probe(struct usb_interface *iface,
- 			     const struct usb_device_id *id)
+-/**
+- * nct6694_usb_read_msg() - Read message from NCT6694 device
+- * @ddata: NCT6694 device pointer
+- * @cmd_hd: command header structure
+- * @buf: buffer to store the response data
+- *
+- * Sends a command to the NCT6694 device and reads the response.
+- * The command header is specified in @cmd_hd, and the response
+- * data is stored in @buf.
+- *
+- * Return: Negative value on error or 0 on success.
+- */
+-int nct6694_usb_read_msg(struct nct6694 *ddata,
+-			 const struct nct6694_cmd_header *cmd_hd,
+-			 void *buf)
++static int nct6694_usb_read_msg(struct nct6694 *ddata,
++				const struct nct6694_cmd_header *cmd_hd,
++				void *rx_buf)
  {
-@@ -344,26 +326,12 @@ static int nct6694_usb_probe(struct usb_interface *iface,
- 		return -ENOMEM;
+ 	struct nct6694_usb_data *usb_data = to_nct6694_usb_data(ddata);
+ 	union nct6694_usb_hdr *hdr = usb_data->hdr_buf;
+@@ -133,8 +123,6 @@ int nct6694_usb_read_msg(struct nct6694 *ddata,
+ 	if (data_len > NCT6694_MAX_DATA_LEN)
+ 		return -EINVAL;
  
- 	ddata = &usb_data->core;
+-	guard(mutex)(&usb_data->access_lock);
 -
--	ddata->domain = irq_domain_create_simple(NULL, NCT6694_NR_IRQS, 0,
--						 &nct6694_irq_domain_ops,
--						 ddata);
--	if (!ddata->domain) {
--		ret = -ENODEV;
--		goto err_urb;
--	}
+ 	memcpy(&hdr->cmd_header, cmd_hd, sizeof(*cmd_hd));
+ 	hdr->cmd_header.hctrl = NCT6694_HCTRL_GET;
+ 
+@@ -168,26 +156,15 @@ int nct6694_usb_read_msg(struct nct6694 *ddata,
+ 		return -EIO;
+ 	}
+ 
+-	memcpy(buf, usb_data->data_buf, data_len);
++	memcpy(rx_buf, usb_data->data_buf, data_len);
+ 
+ 	return nct6694_usb_err_handling(ddata, hdr->response_header.sts);
+ }
+-EXPORT_SYMBOL_GPL(nct6694_usb_read_msg);
+ 
+-/**
+- * nct6694_usb_write_msg() - Write message to NCT6694 device
+- * @ddata: NCT6694 device pointer
+- * @cmd_hd: command header structure
+- * @buf: buffer containing the data to be sent
+- *
+- * Sends a command to the NCT6694 device and writes the data
+- * from @buf. The command header is specified in @cmd_hd.
+- *
+- * Return: Negative value on error or 0 on success.
+- */
+-int nct6694_usb_write_msg(struct nct6694 *ddata,
+-			  const struct nct6694_cmd_header *cmd_hd,
+-			  void *buf)
++/* @rx_buf may be NULL when the reply to the SET command is not needed */
++static int nct6694_usb_write_msg(struct nct6694 *ddata,
++				 const struct nct6694_cmd_header *cmd_hd,
++				 const void *tx_buf, void *rx_buf)
+ {
+ 	struct nct6694_usb_data *usb_data = to_nct6694_usb_data(ddata);
+ 	union nct6694_usb_hdr *hdr = usb_data->hdr_buf;
+@@ -198,11 +175,9 @@ int nct6694_usb_write_msg(struct nct6694 *ddata,
+ 	if (data_len > NCT6694_MAX_DATA_LEN)
+ 		return -EINVAL;
+ 
+-	guard(mutex)(&usb_data->access_lock);
 -
+ 	memcpy(&hdr->cmd_header, cmd_hd, sizeof(*cmd_hd));
+ 	hdr->cmd_header.hctrl = NCT6694_HCTRL_SET;
+-	memcpy(usb_data->data_buf, buf, data_len);
++	memcpy(usb_data->data_buf, tx_buf, data_len);
+ 
+ 	/* Send command packet to USB device */
+ 	ret = usb_bulk_msg(usb_dev, usb_sndbulkpipe(usb_dev, NCT6694_BULK_OUT_EP),
+@@ -240,11 +215,59 @@ int nct6694_usb_write_msg(struct nct6694 *ddata,
+ 		return -EIO;
+ 	}
+ 
+-	memcpy(buf, usb_data->data_buf, data_len);
++	if (rx_buf)
++		memcpy(rx_buf, usb_data->data_buf, data_len);
+ 
+ 	return nct6694_usb_err_handling(ddata, hdr->response_header.sts);
+ }
+-EXPORT_SYMBOL_GPL(nct6694_usb_write_msg);
++
++static int nct6694_usb_regmap_read(void *context, const void *reg_buf,
++				   size_t reg_size, void *val_buf,
++				   size_t val_size)
++{
++	struct nct6694 *ddata = context;
++	u32 reg = get_unaligned_be32(reg_buf);
++	const struct nct6694_cmd_header cmd_hd = {
++		.mod = FIELD_GET(NCT6694_REG_MOD, reg),
++		.offset = cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg)),
++		.len = cpu_to_le16(val_size),
++	};
++
++	if (val_size > NCT6694_MAX_DATA_LEN)
++		return -EINVAL;
++
++	if (FIELD_GET(NCT6694_REG_HCTRL, reg) == NCT6694_HCTRL_SET)
++		return nct6694_usb_write_msg(ddata, &cmd_hd, val_buf, val_buf);
++
++	return nct6694_usb_read_msg(ddata, &cmd_hd, val_buf);
++}
++
++static int nct6694_usb_regmap_write(void *context, const void *data,
++				    size_t count)
++{
++	struct nct6694 *ddata = context;
++	u32 reg = get_unaligned_be32(data);
++	const struct nct6694_cmd_header cmd_hd = {
++		.mod = FIELD_GET(NCT6694_REG_MOD, reg),
++		.offset = cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg)),
++		.len = cpu_to_le16(count - sizeof(reg)),
++	};
++
++	if (count - sizeof(reg) > NCT6694_MAX_DATA_LEN)
++		return -EINVAL;
++
++	return nct6694_usb_write_msg(ddata, &cmd_hd, data + sizeof(reg), NULL);
++}
++
++static const struct regmap_bus nct6694_usb_regmap_bus = {
++	.read = nct6694_usb_regmap_read,
++	.write = nct6694_usb_regmap_write,
++};
++
++static const struct regmap_config nct6694_usb_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 8,
++};
+ 
+ static void nct6694_usb_int_callback(struct urb *urb)
+ {
+@@ -329,9 +352,12 @@ static int nct6694_usb_probe(struct usb_interface *iface,
  	ddata->dev = dev;
  	usb_data->usb_dev = usb_dev;
  
--	ida_init(&ddata->gpio_ida);
--	ida_init(&ddata->i2c_ida);
--	ida_init(&ddata->canfd_ida);
--	ida_init(&ddata->wdt_ida);
--
- 	ret = devm_mutex_init(dev, &usb_data->access_lock);
- 	if (ret)
--		goto err_ida;
-+		goto err_free_urb;
+-	ret = devm_mutex_init(dev, &usb_data->access_lock);
+-	if (ret)
++	ddata->regmap = devm_regmap_init(dev, &nct6694_usb_regmap_bus, ddata,
++					 &nct6694_usb_regmap_config);
++	if (IS_ERR(ddata->regmap)) {
++		ret = PTR_ERR(ddata->regmap);
+ 		goto err_free_urb;
++	}
  
  	int_pipe = usb_rcvintpipe(usb_dev, NCT6694_INT_IN_EP);
  	usb_fill_int_urb(usb_data->int_urb, usb_dev, int_pipe,
-@@ -371,27 +339,27 @@ static int nct6694_usb_probe(struct usb_interface *iface,
- 			 nct6694_usb_int_callback, ddata,
- 			 usb_pipe_endpoint(usb_dev, int_pipe)->desc.bInterval);
- 
--	ret = usb_submit_urb(usb_data->int_urb, GFP_KERNEL);
-+	usb_set_intfdata(iface, ddata);
-+
-+	ret = nct6694_device_init(dev);
- 	if (ret)
--		goto err_ida;
-+		goto err_free_urb;
- 
--	usb_set_intfdata(iface, ddata);
-+	ret = usb_submit_urb(usb_data->int_urb, GFP_KERNEL);
-+	if (ret)
-+		goto err_device_exit;
- 
- 	ret = mfd_add_hotplug_devices(dev, nct6694_usb_devs, ARRAY_SIZE(nct6694_usb_devs));
- 	if (ret)
--		goto err_mfd;
-+		goto err_kill_urb;
- 
- 	return 0;
- 
--err_mfd:
-+err_kill_urb:
- 	usb_kill_urb(usb_data->int_urb);
--err_ida:
--	ida_destroy(&ddata->wdt_ida);
--	ida_destroy(&ddata->canfd_ida);
--	ida_destroy(&ddata->i2c_ida);
--	ida_destroy(&ddata->gpio_ida);
--	irq_domain_remove(ddata->domain);
--err_urb:
-+err_device_exit:
-+	nct6694_device_exit(dev);
-+err_free_urb:
- 	usb_free_urb(usb_data->int_urb);
- 	return ret;
- }
-@@ -403,11 +371,7 @@ static void nct6694_usb_disconnect(struct usb_interface *iface)
- 
- 	mfd_remove_devices(ddata->dev);
- 	usb_kill_urb(usb_data->int_urb);
--	ida_destroy(&ddata->wdt_ida);
--	ida_destroy(&ddata->canfd_ida);
--	ida_destroy(&ddata->i2c_ida);
--	ida_destroy(&ddata->gpio_ida);
--	irq_domain_remove(ddata->domain);
-+	nct6694_device_exit(ddata->dev);
- 	usb_free_urb(usb_data->int_urb);
- }
- 
 diff --git a/include/linux/mfd/nct6694.h b/include/linux/mfd/nct6694.h
-index 24cfe6a03ef0..26e9034daa53 100644
+index 26e9034daa53..92949f182e2f 100644
 --- a/include/linux/mfd/nct6694.h
 +++ b/include/linux/mfd/nct6694.h
-@@ -89,6 +89,9 @@ struct nct6694 {
- 	struct irq_domain *domain;
- };
+@@ -9,6 +9,9 @@
+ #ifndef __MFD_NCT6694_H
+ #define __MFD_NCT6694_H
  
-+int nct6694_device_init(struct device *dev);
-+void nct6694_device_exit(struct device *dev);
++#include <linux/bitfield.h>
++#include <linux/regmap.h>
 +
- int nct6694_usb_read_msg(struct nct6694 *ddata,
- 			 const struct nct6694_cmd_header *cmd_hd,
- 			 void *buf);
+ #define NCT6694_HWMON_MOD	0x00
+ #define NCT6694_PWM_MOD		0x01
+ #define NCT6694_I2C_MOD		0x03
+@@ -82,6 +85,7 @@ struct __packed nct6694_response_header {
+ 
+ struct nct6694 {
+ 	struct device *dev;
++	struct regmap *regmap;
+ 	struct ida gpio_ida;
+ 	struct ida i2c_ida;
+ 	struct ida canfd_ida;
+@@ -92,25 +96,58 @@ struct nct6694 {
+ int nct6694_device_init(struct device *dev);
+ void nct6694_device_exit(struct device *dev);
+ 
+-int nct6694_usb_read_msg(struct nct6694 *ddata,
+-			 const struct nct6694_cmd_header *cmd_hd,
+-			 void *buf);
+-int nct6694_usb_write_msg(struct nct6694 *ddata,
+-			  const struct nct6694_cmd_header *cmd_hd,
+-			  void *buf);
++/*
++ * Each firmware command is mapped to a single 32-bit regmap register, so that
++ * the sub-device drivers use the regmap bulk accessors and each transport only
++ * implements a regmap bus:
++ *
++ *   bits [31:24]  host control (NCT6694_HCTRL_GET / NCT6694_HCTRL_SET)
++ *   bits [23:16]  module id
++ *   bits [15:0]   offset (low byte = command, high byte = selector)
++ */
++#define NCT6694_REG_HCTRL	GENMASK(31, 24)
++#define NCT6694_REG_MOD		GENMASK(23, 16)
++#define NCT6694_REG_OFFSET	GENMASK(15, 0)
++
++static inline u32 nct6694_cmd_to_reg(const struct nct6694_cmd_header *cmd_hd,
++				     u8 hctrl)
++{
++	return FIELD_PREP(NCT6694_REG_HCTRL, hctrl) |
++	       FIELD_PREP(NCT6694_REG_MOD, cmd_hd->mod) |
++	       FIELD_PREP(NCT6694_REG_OFFSET, le16_to_cpu(cmd_hd->offset));
++}
+ 
+ static inline int nct6694_read_msg(struct nct6694 *ddata,
+ 				   const struct nct6694_cmd_header *cmd_hd,
+ 				   void *buf)
+ {
+-	return nct6694_usb_read_msg(ddata, cmd_hd, buf);
++	return regmap_bulk_read(ddata->regmap,
++				nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_GET),
++				buf, le16_to_cpu(cmd_hd->len));
+ }
+ 
+ static inline int nct6694_write_msg(struct nct6694 *ddata,
+ 				    const struct nct6694_cmd_header *cmd_hd,
+ 				    void *buf)
+ {
+-	return nct6694_usb_write_msg(ddata, cmd_hd, buf);
++	return regmap_bulk_write(ddata->regmap,
++				 nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_SET),
++				 buf, le16_to_cpu(cmd_hd->len));
++}
++
++/*
++ * Some commands, such as the I2C deliver, send a request and read the reply
++ * back in the same firmware message. Express this as a read of a SET register:
++ * @buf holds the request on entry and the reply on return. This relies on the
++ * regmap being uncached and byte sized, so that @buf reaches the bus as is.
++ */
++static inline int nct6694_write_read_msg(struct nct6694 *ddata,
++					 const struct nct6694_cmd_header *cmd_hd,
++					 void *buf)
++{
++	return regmap_bulk_read(ddata->regmap,
++				nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_SET),
++				buf, le16_to_cpu(cmd_hd->len));
+ }
+ 
+ #endif
 -- 
 2.34.1
 
