@@ -1,69 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890703;
-	b=wOPpF5xi6YvWVy8o3guD4VYg/hdhBBAbvzuZsHA6ydHWQ8WmU7nnIQJKwwuuOHW9BivA
-	 DNrAPP19NowpzTR7pOcm5E3+OIG4HitT22XGGMkvT612mRkwEblnT4VznJxbhyC5BIf05
-	 iTvVIvNXeIOE+M26smp9vyYyg7e/oylObPr8Z2WgWDgFZsRgTSVymycDUUVQgbTLMvwsb
-	 ievVA6YQOxeNM12W59VJdag8VvvuMVZmnu3Nks3JwvjCL17UL81W9SoJncuiAySKCBNYv
-	 0Z5b2He9xhDfdr0QIUzTq+2j1vEUyqTtzN1OYekj7FUawXZnj2z1/EEPa2EUtsF1Gzg==
+	t=1796892245;
+	b=aRZOPvTx2wsrVbL3f9jVpvIhGvLJUaG3leABIewtaZBjqUg1gsE4+isObGP1cLEcKZf3
+	 i5dPxVqxCWWRWAMbawTP5580blTqDhgvLITgM+xGE1dj3wQw/uJMA+HJP2dsgZ7Xzlgur
+	 uPJxHlNYaHnX4gdjByrX9m3k8vtWPwOgRv3hi3yDYd3hvZSJC3WbDsk3ltJWIFGfJToWm
+	 ScXzGX4bVyOnX8Qs55WTq/QxIQbQJhPmQdLlwXA6+5E5eAjA3zLECyzWq77ENX1Dszsjx
+	 VgTFlxiZQNqGjVhSC665UvmAzLIZMihzI8F7ONBgo4szLdK1ffQJBhrVnF6BOlRe7gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890703;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=ZRY0t2mtdHIexsEwdnsb+xqT2UGddiyBTC1rTMm7LEg=;
-	b=NKJ36JJcPiyZK5eBvvsZ8dfZcEcFNEpdg/9NdUdrX81fz1CI8QxV9CcDUSE7A+q84+G5
-	 TspvOFSX/mBgve2iTZ1osR4CLd1Q9o+IQ3YOaxCzFHDIBPqN1UuCrEfGMLDVEoRliZWrk
-	 7cGUjsEvgC/NY8ukcvCgdhoG+IGhVrmv0sc9OYwjtmMKg6Y14unvDbkberGugGjRGDSw5
-	 /F2+y02/bFCMaaBs0NHt9uhuIWLlMX1byCQ7URVMhHQt+TvfP9S4UOCi3FZHWNSZ9meik
-	 Xz4zakFL3KUqJuhe5yjxHc4UMk3H7QHHbsH1JaHQ21iNzte4U43IfME5oE6oYyweKNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892245;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4LV2GBZu70zTbc1jiMCWbhNVln7nhY4PsMEQZi3HCwE=;
+	b=EoBeJ5qttQqpm4DQZPGi2q4az5prYny9dhSe7ouXtda0bIHOQ53b2Px1wBzTd+CrX4qO
+	 2OCF6dQDKcChgUFLDavWrNWA2qcgCk4koTKIHWQT39B7siV2ITYSHK5D+df/k/EboCFhR
+	 56mqF0e/oJyW6SBsVRCDabIIZ4kI5v2QcBXhfsMPVo7+OSglK6ZGqyDeFVAKmg+06+2Hc
+	 cul20aT1EeN0Q4Xsy5s1EDpYI2NfOgjeoU7jKG2OeBLVBv8jYL4BQybIIaWYRMkMoNswB
+	 vkDAwvIJNoqpajKwf3j2669Ss8yUd36I9WmdZu4bGDOp2zrZpeL3NflBAzXrxHTSxJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=HqtTvFPB;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RB1PDaHK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45112606A327
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 08:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45112606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06B7606A31D;
+	Thu, 10 Dec 2026 08:44:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=HqtTvFPB
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jlQZJ2LmHz5B7RB;
-	Thu, 10 Dec 2026 16:18:16 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796890696;
-	bh=ZRY0t2mtdHIexsEwdnsb+xqT2UGddiyBTC1rTMm7LEg=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=HqtTvFPBpTZtLI93r+XyNcfKluC4wmVywamZC0tWvA5OMcgEM+fukZPazmItOQZWh
-	 0RhyS8RIJV8bF7wmBeIo2of88ob229XAiAY5v5LX+lpvl8n1ppcX9R9toif7AYISMs
-	 Y3QStKkOLTV4+OPEA/YTf2WvyemcpNjiCfsojFpqZwkYu8XZGQPA/fiuIP1Jo9LNfv
-	 1Fl8yKcvn81rIqtoSYpVTFFkNV7KNd3DzHylhOhDu3/LfQhtSz29xRk6Vn4zMODb2o
-	 gUBdCR+ZRlXAMHmO0k2nhbREXB7CHiYT+fA1QthEWRo+8aVQTO0QK6RuRs3DFASOUZ
-	 F5OdVCIHQ01TQ==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6BA8ICih017249;
-	Thu, 10 Dec 2026 16:18:12 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 10 Dec 2026 16:18:14 +0800 (CST)
-X-Zmail-TransId: 2afa6b1a6046b9c-a4b16
-X-Mailer: Zmail v1.0
-Message-ID: <20261210161814912HQ4inLah5W2gbv43xPF6J@zte.com.cn>
-In-Reply-To: <20261208191514.GC12361@kernel.org>
-References: 20261127121734430rp7P_HaHukJyZYs7OMQjx@zte.com.cn,20261127121741073W2BoV0DVn2BMW3wTrqImO@zte.com.cn,20261208191514.GC12361@kernel.org
-Date: Thu, 10 Dec 2026 16:18:14 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RB1PDaHK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972E61F0092B;
+	Thu, 10 Dec 2026 08:44:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796892245;
+	bh=4LV2GBZu70zTbc1jiMCWbhNVln7nhY4PsMEQZi3HCwE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RB1PDaHKncPxxB5Y/Ene4+tLHxgbGxUWtj6k7+dzFXk9+13apBlEREv8qBo/TJrRr
+	 4pBoNUtF4wKHmXUl5NVGDy/5Ebldwbjmn1EvMEGd3JRjjmOhglyj58WFj63X4mGjro
+	 THTvwfLbilz17tYk70fHTqNzqViaq0ns+KTLCPsr6TrDTKl/c5ESIttbUhwM7JKXG+
+	 awSxxMyRYGolnefs/PGR3c9SkyCeFQLk5SmFhaaiYCN1Kcqi6q9WuclQ5zWYPIsyxM
+	 1N8+sWq39MSPvqsO1UT3r2rRz54ml0DU9e787Jckr1zQYI2i6Bg/yKVRQYf+rWsvdm
+	 DZMGf+Hv0wEVA==
+Date: Thu, 10 Dec 2026 09:44:01 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+	Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, lei.dong@airoha.com, 
+	Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-pwm@vger.kernel.org, mfd@lists.linux.dev, Rajeev.kumar@airoha.com, 
+	upstream@airoha.com, Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Subject: Re: [PATCH v2 1/3] dt-bindings: mfd: airoha: add #pwm-cells to
+ AN7589 gpio-sysctl
+Message-ID: <20261210-artificial-hyrax-of-merriment-cfaae6@quoll>
+References: <20261204193857.3801624-1-john@phrozen.org>
+ <20261204193857.3801624-2-john@phrozen.org>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -72,31 +62,26 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <lee@kernel.org>
-Cc: <mfd@lists.linux.dev>, <tony@atomide.com>, <linux-omap@vger.kernel.org>,
-        <support.opensource@diasemi.com>, <patches@opensource.cirrus.com>,
-        <ckeepax@opensource.cirrus.com>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2MiAzLzNdIG1mZDogZGE5MDUyOiBCYWxhbmNlIHRoZSBwYXJlbnQgSVJRIHdha2UgcmVmZXJlbmNl?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BA8ICih017249
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 10 Dec 2026 16:18:16 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1A6048.001/4jlQZJ2LmHz5B7RB
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204193857.3801624-2-john@phrozen.org>
 
-Hi Lee,
+On Fri, Dec 04, 2026 at 08:38:55PM +0100, John Crispin wrote:
+> The AN7589 PWM controller sits in the GPIO system controller. It has
+> no resources of its own, so it gets no child node. The system
+> controller node is the PWM provider.
+> 
+> Signed-off-by: John Crispin <john@phrozen.org>
+> ---
+> Changes in v2:
+> - None.
+> 
+>  .../devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml  | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
 
-> Suggest da9052->irq_wake_enabled = !enable_irq_wake(da9052->chip_irq);
-> With a supporting comment perhaps.
-> -NOSQUISH - pop a new line here please.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Agreed; v3 will fold the assignment into one line with a short comment,
-and add the blank line before regmap_del_irq_chip().
+Best regards,
+Krzysztof
 
-Thanks,
-Shao
