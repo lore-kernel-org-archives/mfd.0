@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912424;
-	b=TdJEzGNflFk8i2UbH3+VLSsp66D7x9rq0RtPgHMICeXvs2lSLQGg9vC1Q7eGMkwYNwc2
-	 aThUpupi2iR9GL1ODoE79Qp6i1CCDSBjLuNQd7tdusE3CmCt9AXIjOgGElwg7bsl+Ui74
-	 UNv9a0T8xIX8fkobdlbUwzZf7fbVnQnZHhgUw4J0WwhdM/YITSBc2iuEmbsCmGU5G4kEl
-	 1BydmzJ9JwRAUI1A4OGpcDarDsgoniLIApw2BdVHhCDiMXxEdVcSnWUsnNF1gcslP8Li+
-	 7bgjfaR1J6CY4FIRFulEd8wZ+isjaYTrORmbHV/xQSRz00svPfPwf4/cy4kaHcVM03A==
+	t=1796914819;
+	b=5Qu/5Q2NabTns5pMZvIOkjq3FtqokXuh/y7pISkb16lMf/vMq6axjSVB7TRlp3iu81jl
+	 M0e1Z9c1phvCf1K8jL15Jyg1hjPAhvf4yPLOlTh2CRx0oO24L80TNhDBmzhdCkPWCdQhv
+	 UjO9/l9a9yTtd7Pz1u8ZbzqYKRKkSbSjcLTlI/eiqW3Z35Wrb6IemHndukrTQ0S0CyIxV
+	 WGuy1ls/a0opzpX0Z9CYTFq83/NbjK1Zd6QhSVQLQxo1gAOC4Pl5UlwLtioRtTvOsPHuR
+	 3Przgy3hf8ExS8rFIFPBSMyzM4PfGb07+8ljP3vw2dUfXdgNlNZ+Wl77KpiR8u80zMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912424;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
-	b=pyzpflBtMxGhGb/ogr9uT3AcxKB1h3i8a2Neyp/hVCbnD2a7rpE8OYLEJyHE0KzYw81t
-	 aYh1RQLCxiYn8YGO+9PUTAQKd5tsXL7XKKUsxk8lRTil8V+G6WJDgyAKelEWpKUKPYLmO
-	 CVSO8RodFgooF5WN3Hts46UDWsHMeq445nt5I3wTlkPIZ62YBwT6vhVzkhGYH14ra1uqF
-	 qPtSJq13BdFvoOJ9XDVByvWnkdy08DhQFNi5LPdBUrhJmmsrwEgvSYWPE3lFx3nasdV6P
-	 1uhFkbdccRwZJGNYaPGs7wKisKJun2MJgpmLZvAJSgmmB1yEwoKyEhzX1DkvhofD0rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914819;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=sHIobdeydt8PgoghMbKPPgneSG7MJ0tgnE61eXHOxWc=;
+	b=I4Qqz1Lx8tcsRjDQOGLpskqzRHgKQ4criXnuLG3dKFmPSutpMJ5GQuvnGaEjSByyzVEb
+	 9iR4cfdp1k60xKYEGfTfA58hsYSgXRpYXZbSXLfhCYTvoWynEK+5BAEF4cZIW9zixcahR
+	 rV+PpEUhMWPxBukuQn5O5y8Elw9oZ+FiRUnWxxzYjThEddauKBVrxxiKIFfWzKEP7vQRB
+	 KI92pb4p81lrjX7RaAbB6iw+FabbaGLBSkeWye2qpXW1mIIw1DRL5wSk7mOUxjNNzKtm6
+	 LJFqx3vedYw9UNiA7fpLOk4VPeZ+0jvCC4knNMKf233Jmfug0mjkR3Ti/ED2GDNoKeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCYdWZGI;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC0C4606A687;
-	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EF660A381A
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 15:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EF660A381A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283ED1F00A1D;
-	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912424;
-	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=k6xBap2rUjnHQVKKLB2NZJ/zgfrMSZwdkgq6JcwT0byZaUEqv2Iknlq8734u/JcnK
-	 l25Yhj8KNKtQiIut+gLXrdPJY7JS84eFkt+omeqq0sQdK86f19U1xTdbRXb2Xlvcco
-	 eBRnMEx8xxL4cC/V+H82fxhMdO2gZU5wCA50valU7SI49Td26+cr7qBeIG9nmiSl1B
-	 pXJSeNAhKmuoEE658L+nzdSjdGid1kziqTWr2iadzGoy9jwKOFUSgFo59dh7oLvY1m
-	 RDo1EkC1tjAPJiBemNFyi9m2AYSllCqRQCxsPmHsO3ka6tM3N5FuCbkqVtB1SmE5ge
-	 U2r7Uu8YeqpIQ==
-Date: Thu, 10 Dec 2026 08:20:23 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCYdWZGI
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso323473a91.1
+        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 07:00:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796914818; x=1797519618; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sHIobdeydt8PgoghMbKPPgneSG7MJ0tgnE61eXHOxWc=;
+        b=BCYdWZGImAI/y2jiB7FAJRwVaShjGKlkF6OBrQ4JRt/ycaGEwwpgoFUf3urgK7R7NL
+         DcbhojvHms93XScQ4AHRhdC3IcoH9AfRjgrYxWWpv+arutpQNYzYB6RyFvrZwtVflxS1
+         U3nPwVK9QzoLOzc/a+QVzuSC6+p6SJTyd6AZapV/96Mimx0/8GljO8ahDDCeBf7Ocjy2
+         ZPJIB69CV0eHyliocqtfdf8EQdDiec/QI3Y24ZIF2D0qHPVYPaiPJbbY/++Kd5rB3hPG
+         oCDWkaSOySW7kqtSo2RKhIUPuEfaTM6+/IwZkIOMxz7Y2m91W3rvSjnvDh6oI/Ybx1i/
+         lX5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914818; x=1797519618;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sHIobdeydt8PgoghMbKPPgneSG7MJ0tgnE61eXHOxWc=;
+        b=Vb3cTxpaEMunp+aTUD5Oiw4m0QDaNrT6V5DlK6MZjIM+vEvDbwCXgzJQNA3BirdU3H
+         h26Vpso2VsjIiq2M1W91vnip5P/EjiNJjWOL4tbpShTh/WdJmdnrJohnCk2zrAptiY83
+         6XgKb9QAy2ICno6P2gE+6+1ZwZTu8qJXcwO4Ubh+mOmXf9wNriTZNjxapW3/kmbdE2bz
+         zeEvLJzMzdR08Oy6m+08Gv83Jl3q+hPTkilgyOMyihXC2JeM/Xeb/QyhDwoDR5O7ylcl
+         k4EhEbvSB08dS3fzqjEjhTBSZYSNsdQ34bDM49GfxTNN4HoKKXZni4r7692k6quOzSEP
+         mg4A==
+X-Gm-Message-State: AB4q+uFMbBiSlnLqKQuirmaD7is3CN3xegHmF/ciJKL+0RtEwNGsJcZ/
+	MiBrciFjeroeK1Xn+SFPLyd6oZTBZ31NAp9oNXqlPAocZ6gwDYFn+23t
+X-Gm-Gg: AZFdTZfQ8pu0YKdnkhPYUqo6ploqutUJnaBGQM7xlzpN3BqyrGiYH9XXbgs+pGnoqOM
+	pKLkBiiMfHC4QfbePKNHrsPl1ARRLcK1ln+liSmyJHQ5KtFDJixTh1LRC1HupPkU7fI6X3Cmfsn
+	bj25d0wsFiqg1mWIWNUJBRQxtFwBpkhzcGUEyFPN+DuRbqzwuUdLjdllNMMsKRrrugJ4MvWbMcN
+	6Oeza0FomL1yU3ujDvL/Z1LYcBwAj3huVfbr6DOEDlP0UjyQXMFVDq1t8yvarf8EzqAMB0GrWF5
+	cn7UNvpIJ/qCv0ihTnJE7ypE71G37yPFZ+upeHgFRdsp485Em/8AtN+J013kbCYIpyBZ/iYB5rd
+	WWdchN7xzOpwJO90Op5UQqouIuVKPfvdZoZmDq43fo9EzHIGWCZt+fpdqVB7jy2jYtzez9uXpIW
+	w4OyHeVvUPvGAcNwE1mYW1y7i71krSgCdk5GGcjA4ALDOgiJS+vW24JmadwnDNwHCo0AN5Uyv1m
+	zEawC4QWiNY9OLD0nsxkaSSuLcrJSymas+kM3iHQlm4+U7sD7VmhHmKxsem7nDCnn2UPMm8jRmv
+	K0GhfZL2IVrYul3J9+r9MeNE8DTVD01uYN1rItmIazhYqu7M24mSa+TQh/kkduJGkG6QctjiTYo
+	S8OT+ZEto/qHM9jC/kr4/H++91JMq3dHeutU1LG0n
+X-Received: by 2002:a17:90b:5646:b0:3b0:99f8:eba8 with SMTP id 98e67ed59e1d1-3b86f3b71famr6790900a91.66.1796914816624;
+        Thu, 10 Dec 2026 07:00:16 -0800 (PST)
+Received: from arch.localdomain (ec2-18-162-110-22.ap-east-1.compute.amazonaws.com. [18.162.110.22])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05273b4sm3782502a91.6.2026.12.10.07.00.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:00:16 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v2 0/8] mfd: bq257xx: Add support for the Southchip SC8886S
+Date: Thu, 10 Dec 2026 22:59:55 +0800
+Message-ID: <20261210150003.853955-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -51,113 +102,48 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Michael Riesch <michael.riesch@collabora.com>, 
- Amin Gattout <amin.gattout@gmail.com>, linux-rockchip@lists.infradead.org, 
- linux-pwm@vger.kernel.org, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, 
- William Breathitt Gray <wbg@kernel.org>, 
- Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, mfd@lists.linux.dev, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-iio@vger.kernel.org, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org
-To: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261210100131.2726134-2-damon.ding@rock-chips.com>
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
- <20261210100131.2726134-2-damon.ding@rock-chips.com>
-Message-Id: <179691238994.3053604.12460640284617696113.robh@kernel.org>
-Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
+Content-Transfer-Encoding: 8bit
 
+The SC8886S is register-compatible with the TI BQ25703A battery charger,
+though some registers differ. Its charge voltage DAC is 12 bits at 8 mV
+per LSB instead of 11 bits at 16 mV, and its OTG voltage DAC has a wider
+range with an extra range-select bit.
 
-On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
-> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> several new features, and consequently differs in its bindings.
-> 
-> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> and other functions share the same register range, clocks and
-> interrupt. Model the shared resources in the controller node; only one
-> function may be active per channel at a time, selected by the
-> "rockchip,pwm-mode" property.
-> 
-> The controller can use the "pwm", "osc" or "rc" clock as its working
-> clock. And the interrupt is used to signal events of the individual
-> functions, such as the end of a capture.
-> 
-> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
-> takes over maintainership of the existing pwm-rockchip driver and its
-> binding.
-> 
-> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> 
-> ---
-> 
-> Changes in v6:
-> - Model the PWMv4 block as a multi-function controller node with
->   function child nodes instead of a single PWM controller node.
-> - Add child bindings for the PWM generation and capture functions.
-> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->   "ROCKCHIP PWM".
-> - Describe the clocks as controller working clocks, and select the
->   source statically via "rockchip,clk-src".
-> - Drop the Reviewed-by tags, as the binding was substantially reworked.
-> 
-> Changes in v7:
-> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->   the channel function out of the six hardware functions (default PWM
->   generation). "#pwm-cells" is tied to the PWM mode in the schema.
-> - Drop the now unnecessary #address-cells and #size-cells properties.
->   (Sashiko)
-> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->   the channel node carries the pinctrl of the active function.
->   (Sashiko)
-> - Move rockchip,clk-src after the standard properties. (Sashiko)
-> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->   remaining files to it together with the patches introducing them.
->   (Sashiko)
-> - Drop Nicolas from the maintainers of the new binding and the
->   MAINTAINERS entry; he is welcome to be added back if he wants to
->   continue maintaining Rockchip PWM.
-> ---
->  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
->  MAINTAINERS                                   |  10 ++
->  2 files changed, 157 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> 
+The first two patches add the Southchip vendor prefix and the DT binding.
+Patch 3 adds the register and type definitions shared by the sub-drivers.
+Patches 4 and 5 add the part-specific charger and regulator support.
+Patch 6 adds the MFD support, including a manufacturer/device ID check so
+the SC8886S can be told apart from the BQ25703A. The last two patches add
+platform device ID tables so the sub-devices are auto-loaded.
 
-My bot found errors running 'make dt_binding_check' on your patch:
+Changes in v2:
+- Report the OTG output voltage through .get_voltage instead of mapping
+  it to a regulator selector.
+- Keep the current OTG voltage range where possible, and order the range
+  and DAC writes so changing it cannot overshoot VBUS.
+- Document that raising the shared maximum voltage does not affect the
+  other devices, as each supported compatible defines its own range.
+- Add the Acked-by tags from Conor Dooley to the dt-bindings patches.
+- Add Fixes and Cc: stable tags to the platform device ID table patches.
+- Link to v1: https://lore.kernel.org/all/20261208150146.591931-1-jerrysteve1101@gmail.com/
 
-yamllint warnings/errors:
-./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
+Link: https://www.southchip.com/next/tool-file/0b4d6e2e-4867-4dde-bba7-4eb980a4929f?filename=SC8886S_datasheet_v1.2.0_en.pdf
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
-	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
+Jun Yan (8):
+  dt-bindings: vendor-prefixes: Add Southchip prefix
+  dt-bindings: mfd: bq25703a: Add Southchip SC8886S
+  mfd: bq257xx: Add SC8886S register and type definitions
+  power: supply: bq257xx: Add SC8886S support
+  regulator: bq257xx: Add SC8886S OTG voltage range support
+  mfd: bq257xx: Add support for Southchip SC8886S
+  power: supply: bq257xx: Add platform device ID table
+  regulator: bq257xx: Add platform device ID table
 
-doc reference errors (make refcheckdocs):
-
-See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
+ .../devicetree/bindings/mfd/ti,bq25703a.yaml  |  31 ++-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ drivers/mfd/bq257xx.c                         |  42 ++++
+ drivers/power/supply/bq257xx_charger.c        |  74 ++++++-
+ drivers/regulator/bq257xx-regulator.c         | 183 +++++++++++++++++-
+ include/linux/mfd/bq257xx.h                   |  23 +++
+ 6 files changed, 351 insertions(+), 4 deletions(-)
 
