@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901704;
-	b=J08LEq0/4PGET3+GRrjVu6OKxv8b/eCLWjp2dn9TyKuQdsAW3M3k/G08Wol673wRNQap
-	 1lWalNzRa/dj00gO7eNIK0x8y/qOA2CjOhBycK9UPmGdnsbjkWZYSAMUwyfUJ8HzcMUyT
-	 Wf7QyUsqxWJ1khhFQEwLumWD0j8MoRCHVrBI3VWmKGgsjROfHHzUxhwRZ5xVjr4Hj4ppY
-	 OQkSPlJIiYuMp3f5p2ELY8odT4qfQfGw7J9cLLn+BxhDWCKGjL6U+m6rqh7NTFZs/bM1P
-	 Sev0fqv9MrdxhH723By0lIQvJh0PK13M13DMhNxDnjT9eV8WvOo2zm09J/M9vCaMrOQ==
+	t=1796902696;
+	b=EOSNqJYwf0crpQ9ExpguLYn45MmlcFzI99J/11GXGVEBl8CpzR9D0xFGWqDxH1CavneZ
+	 KlEpQqdE1uz2ne+IBeeOq3I58cmzVAhpoFHGSEFUQdGhgiiA3Rj07j8LViYypBL6aIwTa
+	 doh3JAfqpW3POqMvho6kW3f5av3WKjVg91EK63hocMveq8lCLXzOBizIN2tb/799Surgt
+	 uISSPBHfQ44+QHR1GFQS7ZJiWAftyFRAvOeiiHXQUSlX9VE7cn+2+UU2P5WStkNBaN2nS
+	 GW8NpRr5gMuY+YmHSK4CFrq2gHOxZvN+zFhMaq8/GVgijm0iO1IK/56JfCmTWLSatUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901704;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sG3//NA8NzZaX6o0MPvYwK1fWasHK7DIAIw5XhwiYvY=;
-	b=EFISe+HukbVlXSB1ze3O+qk5M0GoiRY3SvIYm/ZRHsO9Owrky92taravyT7hoCZqg8LF
-	 tFT5mm6XVQALXLDevVU8GuoZcHw97SDOdEXVdUmwTRBpr8WE+bJbGPStm/V1Mv+ZqglN3
-	 rZYNXOouLf9Bh8CfJQTSIAkACLUo9sbqQ6ILmT/L0MHAgBbcLZ8AJkOyzmfJsSbjFwANt
-	 X8dMzuQUvgSBIuSLQibiJrlg2rKYhw1aKTnSTRUAZQfVX8HduN4vytWZlsy6pee6mBDHc
-	 vGfX/eJ+WiWWnDuzQAtd/Vu3GECGSTwllMwgfc+BIKvetytTszQ8mtzN+T003XqGhWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902696;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
+	b=qkXH1HTiWwJx/axbPnwBMW3iSFjaLYKeghXD3cADp5O/aH+9yhoJ6rBlPP8bvA4Gw3zf
+	 /mTC+Up5UPgr0pAwGDhlgZzWX348/JYcq2NLbtu20SLShZ2DhBLFCyk+UwxU8oNJys0R4
+	 QsuV3RTPv3bi7W1GmE477ZoTORcbXLLm6e+ZTT5UCPjpy+FoEg2PBuE+3hx423F3d5Xy5
+	 8rW85BwuxR9N9bWvgdnPH9zVxpQe4RPEV0EQqPAHfYXTpwjeAO859i2agHluD+yoOjYXv
+	 c7KIzuqQlm9NOLSC2jpEygST6Gu1ClL+viI1L8xv2OFU4BNHqGZoad6QtOVsDvG7M2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrDWIdbC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEsBYRuO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wqzg+jhX;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457F4606A31A
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 11:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89285606A323;
+	Thu, 10 Dec 2026 11:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89285606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrDWIdbC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3A6F1F0092B;
-	Thu, 10 Dec 2026 11:21:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901704;
-	bh=sG3//NA8NzZaX6o0MPvYwK1fWasHK7DIAIw5XhwiYvY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HrDWIdbC3xL42r7ezM7GEKaXQzvPQvbGbpsXZxR23Qz0xJvYAG1YU7Q0NxhhROdKw
-	 UKL7+rRELtmESd1BCbgDH5OfrmoLUnOD+fow44ffHSIfHxbA8tYwlB1Srlx9hbbiDp
-	 d7W/fmIefz+LfIX2ar1iTJIvRRw7HXjPbt+nT00C/EvPdEX3FHHUMyXaPiUB1OIAlW
-	 H0iQEuTZSdhWDIwfdXaVL5RYJ2ZOB6984gOpN2Sw0JJokraq96qQkolUST2IRb7jg9
-	 edMXOdmqB2a9hqnXoEiMgbyk8cn2P1UyLds1yRMbVeB4DIYABnNSYbGE+Fucea2I2O
-	 CqGruwujc3F/g==
-Message-ID: <sashiko-outbox-260901@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/3] mfd: Fix an out-of-bounds IRQ map and error-path
- bugs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shao.mingyin@zte.com.cn, mfd@lists.linux.dev
-Cc: lee@kernel.org
-In-Reply-To: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
-References: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pEsBYRuO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wqzg+jhX
+Date: Thu, 10 Dec 2026 12:38:12 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796902693;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
+	b=pEsBYRuORRarOJy+4+sh22loeDuSTvi2/O0blekem2hqmtpsLoUcOY1hCG2zxBzpDrTaY/
+	BHJpZuPOjl3vmugsmcYR/GeQIr/I0E+2v+UqGL+I7XrcoAC0V5CcRlNJElfZrHJ458bWAR
+	iYh7IldiHN0T0ddzgilSL9bhUHEu4tFLZMfXMEWxAGX5gLZU7amhrDjvBiFK2v6N4AVi0Q
+	YqVgkKZQJHupa8Rnm+5EMiPfSMaGJRIlRHruwaDurz7ij8UXACsf1mB0DA4v84TFRiNQBQ
+	n8NncGGWUagLAFP9N28K4tGPPdE3Foh2HhOYsrZeVkRoE58JFeHUOyVLnr4NWQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796902693;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bMdcfNwr3ouOU9HTD2Tsyo7pjjHtAPrrF0T1rM0DaAg=;
+	b=wqzg+jhXyG8o0yWW72N1XynN/mcJrguC114dwYL9ieVlkK1FSQrprsXZLIrzYUvYM6dStL
+	LQiSjHfX/4cayrDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: a0282524688@gmail.com
+Cc: Lee Jones <lee@kernel.org>, Ming Yu <tmyu0@nuvoton.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>, mfd@lists.linux.dev,
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH v11 05/13] mfd: nct6694: Drop the unused IRQ enable mask
+Message-ID: <20261210113812.3dRtn6aE@linutronix.de>
+References: <20261210091813.2572606-1-a0282524688@gmail.com>
+ <20261210091813.2572606-6-a0282524688@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,10 +76,23 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:21:43 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261210091813.2572606-6-a0282524688@gmail.com>
 
-Sashiko has reviewed this 3-patch series and found no issues.
+On 2026-12-10 17:18:05 [+0800], a0282524688@gmail.com wrote:
+> From: Ming Yu <a0282524688@gmail.com>
+>=20
+> The .irq_enable and .irq_disable callbacks only update the irq_enable
+> bitmask under irq_lock, which is a spinlock_t. Nothing ever reads that
+> bitmask, so the callbacks do not mask anything. They also take irq_lock
+=E2=80=A6
+>=20
+> Fixes: 51dad33ede63 ("mfd: Add core driver for Nuvoton NCT6694")
+> Suggested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+> Signed-off-by: Ming Yu <a0282524688@gmail.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210190917080--=
-DFrRQ4TMHC4y8RAiusa@zte.com.cn
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+Sebastian
