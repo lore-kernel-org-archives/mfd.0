@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898102;
-	b=EJqLhG7NeisQyxFvL9QDZ77c3UXwEI+uJgFqG4aQW1Ss9JgECbGvkBUPeFd0oV/qABkY
-	 0mRHciAwwjN4/0ML+dkQXppTPhcMZ850vTiDBPJcUTxRdCEZfEhKGuesKHpXugyagdgP0
-	 zGH2iZmoeU0c7XRpj6n8qJpQLmPaZ6J6HCbxJXunKXPlzzfcFH+eQqMW76aovZehEVtYT
-	 QM/mk3B/Et6D3o86b66m7ax3+XSOZ6pDJ3azVPQMs2boCzWCLaDv1+o/YWupEsMryTbAD
-	 Hcn7mKgM//59M6YO8c9Rcnr3JTRKUlJzV7lyfpFy4l4jKBZ9eBmEzJ8sKAY8QyAGHLQ==
+	t=1796899114;
+	b=szin+O12qEmOKGRTp/ZsLKcPNLMUK9N1zHaO0DJyifCTsUNF4jZ6RfDU/ACT55wKc57S
+	 RB6uq/NvB9pSEqe5wlmRByjeSDVTX0Y2FE1f1pMiqxp3hkmtxra9rFA1tPYMM9cjMI+MW
+	 N3K1ARka+D5ROvTpJWKWOQbKcIJPQLxpGZwxbRO3TPiJS0/dWuM3qCo4jxo/SpD5etfxh
+	 o1oanoXgFcpvAuYTBYdiXZQB+fzKDdAzHTN89x+dS6Yxg+72vUtfy1OJEodv6D3xtsIKo
+	 qly6WhSkivFE8wlHB8Mhnj1QwakgsACTautz9Dx3qvOPh1nVPXnYaLsHF56yKByhHgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898102;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WGdh/souxcqsbRRCnSXRQ/eqvaRpY5CI9/LuEBeDshQ=;
-	b=aOpdsp3nYURRYnyHWNOJgm7YunfaXO4aEZrCSwtpqJTXXQ6ntEt3hYmNyRi1WQVxEGor
-	 D6jMHftFWIxYY6ctbhrOlHZrOIloXM+/y2r+7KoFHZkSNTm3kqhwm9zvnexpo28B8VoMi
-	 8a2/evZARwa2USj5U8cUUWiCEdxQdvdUZ8cHpw0RYnLi9NC7sc6IXAlUD6me+jw8O0F6R
-	 RkjdXls55W94ViMrFtB2gtQgEQGh532nh7o/C15l9FaKz7Gf+dZ2AdTSZvRd5Q2bM9MZ6
-	 mYZVvufGdk8IfhXWrXfHa5ShSTXT5QyOY2MEGacKGJXbyEvFqjR4b3k0kMpVCmFxS3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899114;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wzw3CNIhkb9z6E8mHWIxmxn5T09oLFdjNWqiivM8t9Y=;
+	b=DzYNanh3iBnWgnqnANc41wY5ZCloCZ1qsbRYr9DxFsDUDBCjJkvL/hFJ+N0y35e+Ygf/
+	 GTz8Xfm7Yb6xI6Tr+pI06ACNJoZR5Wa7+RH7nRKXVDxIQCC+AEjoGebu69Sd1210r5q9s
+	 o1QSvfKXagA8aUA9pswkDohxPTmlcn8HxON7k6WcN9d+ZDL8HEP4jBOY9PB576ipLcCPz
+	 GD1Et0MAk10EZyT4Zn4X4Y59XnbqbZrttPCAsUrKbkjcWA+fRWeRDQtXUfciCo990nTtg
+	 hwfnKE9EIVmNOd82daEQMx6rea9FbLm97wjGxKjpSg23chjaCr98ybTixTRBYMiHH4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otrdE7Ye;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/p6fyHo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6863E606A31A;
-	Thu, 10 Dec 2026 10:21:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D0C606A685;
+	Thu, 10 Dec 2026 10:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otrdE7Ye
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED8111F0092B;
-	Thu, 10 Dec 2026 10:21:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/p6fyHo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3851F0092B;
+	Thu, 10 Dec 2026 10:38:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796898102;
-	bh=WGdh/souxcqsbRRCnSXRQ/eqvaRpY5CI9/LuEBeDshQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=otrdE7YeDSY6zo4OfXoXgsVUzwwUD/VbrtLvNf9gEycfIGffz/9EA1UXlC/bQI8oC
-	 zhqVRd9CNGZzcKYnEo6y0XHbP0HrZ5sEK7FWxvwDX26fgsHHaFZSYeTWSINUkL9bIm
-	 u5bO6bmcsuVUUxF27z+CchT6MS2IyoK6S5Jr0mG8Z2ENOWMNr03sHnpSTpESIEDBpi
-	 Qh7Bf/t4/jeaWpMC68GZJoCYjzY4r4Jyk8Q+/NSKJHdwjxlHiIcKTIRfBySVcfRoIT
-	 0UUnJ7zkiGl6DOQdvJ7hiyZWVjEaFx/H2btt20zK22JBUO7lQg7C28ij4HlsqxfXDg
-	 SIl6BHQEZ+KQw==
-Message-ID: <sashiko-outbox-260793@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 4/5] counter: Add rockchip-pwm-capture driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261210100131.2726134-5-damon.ding@rock-chips.com>
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
- <20261210100131.2726134-5-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796899113;
+	bh=Wzw3CNIhkb9z6E8mHWIxmxn5T09oLFdjNWqiivM8t9Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n/p6fyHonBg4UMm8qCgGbYo2jrnOYjRcUc9OmQAAlll2rkWnYC5olRHPGJGM0y9x4
+	 hGf5+/S3nrZzXiMvTxUjGi06CurmuOdFUHorP7tetKjrkZsSeNuE24T2AuMS/XoabU
+	 Lp4h/ADsG1jFkxs4VByr1pFv7znpmDt0x0cH5QuFMOsEPZ9s9qSgepPWHixHkDbuLH
+	 wma/WXgZ7nDq6+DI9iwRWvncdkzVlMYYKjT6Ax+dEIC5Jax0Wc1h7dNEp89t4oYJZe
+	 94fxKEEkbBB20b1Kybh7Nb1rBgXTN+88+vN+v5BpupcFncmrVnrxy116Z1gD1i6/hs
+	 rTXam9h3YMi/A==
+Date: Thu, 10 Dec 2026 10:38:28 +0000
+From: Lee Jones <lee@kernel.org>
+To: Lakshay Piplani <lakshay.piplani@nxp.com>
+Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
+	alexandre.belloni@bootlin.com, broonie@kernel.org,
+	mfd@lists.linux.dev, Frank.Li@nxp.com, lgirdwood@gmail.com,
+	vikash.bansal@nxp.com, priyanka.jain@nxp.com,
+	aman.kumarpandey@nxp.com
+Subject: Re: [PATCH v23 2/5] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub
+ and on-die regulator
+Message-ID: <20261210103828.GB49569@kernel.org>
+References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+ <20261129090506.101213-3-lakshay.piplani@nxp.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,286 +61,428 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:21:41 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129090506.101213-3-lakshay.piplani@nxp.com>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] counter: rockchip-pwm-capture: IRQ freed before disabling
-  capture on remove
-- [Medium] counter: rockchip-pwm-capture: enable IRQ before setting
-  pc->enabled
-- [Medium] counter: rockchip-pwm-capture: unquiesced IRQ in probe and
-  raw INTSTS check
-- [Medium] counter: rockchip-pwm-capture: missing synchronize_irq() and
-  INTSTS clear
-- [Medium] counter: rockchip-pwm-capture: missing platform MODULE_ALIAS
-  for autoloading
-- [Medium] counter: rockchip-pwm-capture: unconditional IRQs without
-  events_configure
-- [Medium] counter: rockchip: missing PWMV4_CTRL_UPDATE_EN in
-  rkpwmc_enable_write()
-- [Low] counter: rkpwmc_enable_write() mixes guard(mutex) with goto
-  error unwinding
---
+On Sun, 29 Nov 2026, Lakshay Piplani wrote:
 
-commit a3adb2e5ce04f4d8550d145eff4964245b21b954
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> From: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+> 
+> Add core MFD support for the NXP P3H2x4x (P3H2440/P3H2441/P3H2840/P3H2841)
+> family of multiport I3C hub devices. These devices connect to a host via
+> I3C/I2C/SMBus and expose multiple downstream target ports.
+> 
+> All variants share the same register interface. Read the implemented
+> target-port count from DEV_CAPAB, so no per-compatible driver data is
+> required.
+> 
+> Signed-off-by: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+> Signed-off-by: Vikash Bansal <vikash.bansal@nxp.com>
+> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> 
+> ---
+> Changes in v23:
+>  - Rebase onto v7.4-rc4.
 
-counter: Add rockchip-pwm-capture driver
+This has probably gone on long enough, so I'm going to apply this.
 
-This commit adds a Generic Counter driver for the capture function of
-Rockchip's PWMv4 hardware block, exposing low and high polarity cycle
-counts and capture events to userspace.
+However, I would like you to follow-up with the following changes please:
 
-> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
-kchip-pwm-capture.c
+> Changes in v22:
+>  - Factor common I2C and I3C MFD probe initialization into
+>    p3h2x4x_probe(), removing duplicated initialization logic.
+>  - Keep transport-specific device validation and regmap initialization in
+>    the respective probe functions.
+>  - Use dev_set_drvdata() in the shared probe path to publish the common
+>    MFD device state.
+>  - Rename the I2C device ID from "nxp-i3c-hub" to "p3h2x4x" for
+>    device-specific naming.
+> 
+> Changes in v21:
+>  - Rebased onto v7.4-rc2; no functional changes
+> 
+> Changes in v20:
+>  - No change
+> 
+> Changes in v19:
+>  - Retain only nxp,p3h2840 in the OF match table because the other
+>    variants use it as their fallback compatible
+> 
+> Changes in v18:
+>  - Rebased onto v7.3-rc1; no intended driver behaviour changes
+> 
+> Changes in v17:
+>  - No change
+> 
+> Changes in v16:
+>  - Use a named initializer for struct i2c_device_id
+>   ({ .name = "nxp-i3c-hub" })
+>  - Keep the shared header in include/linux/mfd/ (struct p3h2x4x is shared by
+>    the mfd parent and its regulator/i3c-hub children). The i3c_hub_priv
+>    back-pointer is retained for IBI routing, with documented publish/clear
+>    ordering
+> 
+> Changes in v15:
+>  - Read the device capability register to determine whether the device has
+>    four or eight target ports
+>  - Store the detected target-port count in the shared MFD data
+>  - Add OF match entries for all P3H2440, P3H2441, P3H2840 and P3H2841
+>    variants
+>  - Add a shared hub-context pointer for use by the IBI handler without
+>    overwriting the MFD parent's driver data
+> 
+> Changes in v14:
+>  - Clean up MFD driver comments, formatting, variable names and author
+>    information
+>  - Define and document the I3C hub DCR value in hexadecimal form
+>  - Use direct regmap bit-width values instead of local macros
+>  - Add a shared protected_reg_lock for protected register accesses across
+>    P3H2X4X child drivers
+> 
+> Changes in v13:
+>  - Use i3c_device helpers (i3cdev_to_dev()) instead of direct struct access
+>    to maintain API abstraction
+>  - Avoid including internal I3C headers and use public device headers instead
+>  - Ensure proper device matching by relying on manufacturer ID checks in probe
+> 
+> Changes in v12:
+>  - No change, added Reviewed-By tag
+> 
+> Changes in v11:
+>  - Use MFD_CELL_NAME() for child device registration
+>  - Rename local variables for consistency
+>  - Rename driver names to follow subsystem conventions:
+>    - Use '-' instead of '_' in driver names
+>    - Drop the "_drv" suffix from driver names
+> 
+> Changes in v10:
+>  - Drop redundant is_p3h2x4x_in_i3c flag
+> 
+> Changes in v9:
+>  - Renamed macros to follow consistent uppercase naming conventions
+>  - Made REGMAP selects in the P3H2X4X MFD Kconfig conditional,
+>    to avoid I3C/I2C dependency issues
+> 
+> Changes in v8:
+>  - No change
+> 
+> Changes in v7:
+>  - Use new config I3C_OR_I2C
+> 
+> Changes in v6:
+>  - No change
+> 
+> Changes in v5:
+>  - Corrected the ordering in the Makefile and Kconfig for MFD_P3H2X4X
+>  - Updated dev_err_probe() for regmap_init failure.
+>  - Updated module description
+> 
+> Changes in v4:
+>  - Split the driver into three separate patches(mfd, regulator and I3C hub)
+>  - Added support for NXP P3H2x4x MFD functionality
+> ---
+> ---
+>  MAINTAINERS                 |   2 +
+>  drivers/mfd/Kconfig         |  13 +++
+>  drivers/mfd/Makefile        |   1 +
+>  drivers/mfd/p3h2840.c       | 156 ++++++++++++++++++++++++++++++++++++
+>  include/linux/i3c/device.h  |   2 +
+>  include/linux/mfd/p3h2840.h |  41 ++++++++++
+>  6 files changed, 215 insertions(+)
+>  create mode 100644 drivers/mfd/p3h2840.c
+>  create mode 100644 include/linux/mfd/p3h2840.h
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 44540a1eb2b8..39a773e392f9 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -20330,6 +20330,8 @@ L:	linux-kernel@vger.kernel.org
+>  L:	linux-i3c@lists.infradead.org
+>  S:	Maintained
+>  F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
+> +F:	drivers/mfd/p3h2840.c
+> +F:	include/linux/mfd/p3h2840.h
+>  
+>  NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
+>  M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f0..680d81a0e572 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -631,6 +631,19 @@ config MFD_MX25_TSADC
+>  	  i.MX25 processors. They consist of a conversion queue for general
+>  	  purpose ADC and a queue for Touchscreens.
+>  
+> +config MFD_P3H2X4X
+> +	tristate "NXP P3H2X4X I3C Hub Device"
+> +	depends on I3C_OR_I2C
+> +	select MFD_CORE
+> +	select REGMAP_I3C if I3C
+> +	select REGMAP_I2C if I2C
+> +	help
+> +	  Enable Support for NXP P3H244x/P3H284x I3C HUB device using I3C/I2C
+> +	  communication interface.
+> +
+> +	  This driver provides support for I3C hub and regulator, each subdriver
+> +	  can be enabled independently depending on the required functionality.
+> +
+>  config MFD_PF1550
+>  	tristate "NXP PF1550 PMIC Support"
+>  	depends on I2C=y && OF
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index f8101d2a9ce9..f3780584e97e 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -122,6 +122,7 @@ obj-$(CONFIG_MFD_MC13XXX)	+= mc13xxx-core.o
+>  obj-$(CONFIG_MFD_MC13XXX_SPI)	+= mc13xxx-spi.o
+>  obj-$(CONFIG_MFD_MC13XXX_I2C)	+= mc13xxx-i2c.o
+>  
+> +obj-$(CONFIG_MFD_P3H2X4X)	+= p3h2840.o
+>  obj-$(CONFIG_MFD_PF1550)	+= pf1550.o
+>  
+>  obj-$(CONFIG_MFD_NCT6694)	+= nct6694.o
+> diff --git a/drivers/mfd/p3h2840.c b/drivers/mfd/p3h2840.c
 > new file mode 100644
-> index 0000000000000..850f5f326c296
+> index 000000000000..54eb078a3906
 > --- /dev/null
-> +++ b/drivers/counter/rockchip-pwm-capture.c
-> @@ -0,0 +1,362 @@
-
-[ ... ]
-
-> +static int rkpwmc_enable_write(struct counter_device *counter,
-> +			       struct counter_count *count,
-> +			       u8 enable)
+> +++ b/drivers/mfd/p3h2840.c
+> @@ -0,0 +1,156 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright 2025-2026 NXP
+> + *
+> + * Authors:
+> + *	Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+> + *	Vikash Bansal <vikash.bansal@nxp.com>
+> + *	Lakshay Piplani <lakshay.piplani@nxp.com>
+> + *
+> + * NXP P3H2x4x multi-port I3C hub.
+> + */
+> +#include <linux/i2c.h>
+> +#include <linux/i3c/device.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/mfd/p3h2840.h>
+> +#include <linux/regmap.h>
+> +
+> +static const struct mfd_cell p3h2x4x_devs[] = {
+> +	MFD_CELL_NAME("p3h2x4x-regulator"),
+> +	MFD_CELL_NAME("p3h2x4x-i3c-hub"),
+> +};
+> +
+> +static const struct regmap_config p3h2x4x_regmap_config = {
+> +	.reg_bits = 8,
+> +	.val_bits = 8,
+> +	.max_register = 0xFF,
+> +};
+> +
+> +/* Read port count from the device capability register (4- or 8-port variant). */
+> +static int p3h2x4x_read_num_target_ports(struct device *dev,
+> +					 struct p3h2x4x *ddata)
 > +{
-> +	struct rockchip_pwm_capture *pc =3D counter_priv(counter);
-> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +	unsigned int val;
 > +	int ret;
 > +
-> +	guard(mutex)(&pc->lock);
-> +
-> +	if (enable =3D=3D pc->enabled)
-> +		return 0;
-> +
-> +	if (enable) {
-> +		/*
-> +		 * Capture interrupts require the APB clock to stay enabled, so
-> +		 * keep a reference for as long as capture is running.
-> +		 */
-> +		ret =3D clk_enable(v4->pclk);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D clk_enable(v4->core);
-> +		if (ret)
-> +			goto err_disable_pclk;
-> +
-> +		ret =3D clk_rate_exclusive_get(v4->core);
-> +		if (ret)
-> +			goto err_disable_core;
-> +
-> +		regmap_write(v4->map, PWMV4_REG_INTSTS, RKPWMC_INT_MASK);
-> +		regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false));
-> +		regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CAP_FLAGS);
+> +	ret = regmap_read(ddata->regmap, P3H2X4X_DEV_CAPAB, &val);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret,
+> +				     "Failed to read device capability\n");
 
-[Severity: Medium]
-Does PWMv4 hardware require pulsing PWMV4_CTRL_UPDATE_EN in PWMV4_REG_ENABLE
-to latch PWMV4_REG_CTRL here?
+Unwrap this and everywhere you can fit in to 100-chars.
 
-In commit "pwm: rockchip: Add support for PWMv4", rockchip_pwm_v4_write_wf()
-unconditionally writes PWMV4_CTRL_UPDATE_EN right after PWMV4_REG_CTRL even
-when starting from a disabled state.  If capture mode has the same latching
-requirement, omitting it prevents PWMV4_CTRL_CAP_FLAGS from taking effect,
-producing no counts or capture interrupts.
+> +	ddata->num_target_ports = (val & P3H2X4X_TARGET_PORT_COUNT) ?
+> +		P3H2X4X_TARGET_PORTS_8 : P3H2X4X_TARGET_PORTS_4;
 
-> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
-> +			     PWMV4_INT_LPC_W(true) | PWMV4_INT_HPC_W(true));
-> +		regmap_write(v4->map, PWMV4_REG_ENABLE,
-> +			     PWMV4_EN(true) | PWMV4_CLK_EN(true));
-> +
-> +		pc->enabled =3D true;
-> +
-> +		return 0;
-> +	}
+Line this up with the (
 
-[Severity: Medium]
-Can unmasking interrupts and enabling capture before setting pc->enabled =3D
-true cause initial capture events to report 0?
-
-CPU0                                CPU1
-rkpwmc_enable_write(1)
-  regmap_write(..., PWMV4_REG_INT_EN, ...)
-  regmap_write(..., PWMV4_REG_ENABLE, ...)
-                                    rkpwmc_irq_handler()
-                                      counter_push_event()
-                                        ...
-                                          rkpwmc_count_read()
-                                            if (!pc->enabled) <-- returns 0
-  pc->enabled =3D true
-
-pc->enabled is also read without locking or READ_ONCE() in rkpwmc_count_rea=
-d()
-and rkpwmc_enable_read(), creating a data race with rkpwmc_enable_write().
-
-In addition, PWMV4_REG_INTSTS is cleared before PWMV4_EN(false) stops the
-channel, so an edge arriving in between can latch a stale status bit that
-fires as soon as PWMV4_REG_INT_EN is unmasked.  Stopping the channel first,
-configuring PWMV4_REG_CTRL, clearing PWMV4_REG_INTSTS, publishing
-pc->enabled =3D true with proper ordering, and then unmasking interrupts and
-enabling capture avoids both startup races.
-
-> +	regmap_write(v4->map, PWMV4_REG_INT_EN,
-> +		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(=
-false));
-> +
-> +	clk_rate_exclusive_put(v4->core);
-> +	clk_disable(v4->core);
-> +	clk_disable(v4->pclk);
-> +	pc->enabled =3D false;
-> +
 > +	return 0;
-
-[Severity: Medium]
-Can disabling capture without synchronize_irq(v4->irq) and without clearing
-PWMV4_REG_INTSTS race with an in-flight rkpwmc_irq_handler()?
-
-CPU0                                CPU1
-                                    rkpwmc_irq_handler()
-                                      regmap_read(..., PWMV4_REG_INTSTS, ..=
-.)
-rkpwmc_enable_write(0)
-  regmap_write(..., PWMV4_REG_INT_EN, ...)
-  regmap_write(..., PWMV4_REG_ENABLE, ...)
-  clk_disable(v4->core)
-  clk_disable(v4->pclk)
-  pc->enabled =3D false
-rkpwmc_enable_write(1)
-                                      counter_push_event()
-                                      regmap_write(..., PWMV4_REG_INTSTS, c=
-lr)
-                                        <-- clears new capture IRQ
-
-Any capture edge latched in PWMV4_REG_INTSTS just before PWMV4_EN(false)
-also remains pending and can trigger a spurious 0-valued event on a later
-shared interrupt.  Clearing pc->enabled only after stopping capture and
-disabling v4->core also allows a concurrent rkpwmc_count_read() to read
-hardware registers after capture is stopped.  Clearing pc->enabled first,
-masking interrupts and stopping capture, calling synchronize_irq(v4->irq),
-clearing PWMV4_REG_INTSTS, and only then releasing the clocks avoids these
-races.
-
-> +err_disable_core:
-> +	clk_disable(v4->core);
-> +err_disable_pclk:
-> +	clk_disable(v4->pclk);
-> +
-> +	return ret;
 > +}
-
-[Severity: Low]
-This isn't a bug, but rkpwmc_enable_write() mixes scope-based
-guard(mutex)(&pc->lock) with goto-based error unwinding.  Per
-include/linux/cleanup.h, a routine should either use scope-based cleanup (or
-inline error returns) throughout or use explicit mutex_lock()/mutex_unlock()
-with goto.
-
-[ ... ]
-
-> +static const struct counter_ops rkpwmc_ops =3D {
-> +	.function_read =3D rkpwmc_function_read,
-> +	.action_read =3D rkpwmc_action_read,
-> +	.count_read =3D rkpwmc_count_read,
-> +	.watch_validate =3D rkpwmc_watch_validate,
-> +};
-
-[Severity: Medium]
-Should rkpwmc_ops implement .events_configure instead of unmasking both
-PWMV4_INT_LPC and PWMV4_INT_HPC unconditionally in rkpwmc_enable_write()?
-
-rkpwmc_count_read() reads the hardware registers directly and
-rkpwmc_irq_handler() keeps no software state, so enabling capture without
-active /dev/counterX watches (for example when polling sysfs) triggers two
-wasted hard IRQs on every input period.  Because the parent MFD creates
-v4->map via devm_regmap_init_mmio_clk(), each regmap_read() and
-regmap_write() in hardirq context also calls clk_enable()/clk_disable() and
-contends on the global clock enable_lock spinlock.
-
-[ ... ]
-
-> +	ret =3D devm_request_irq(dev, v4->irq, rkpwmc_irq_handler, IRQF_SHARED,=
- pdev->name, pc);
+> +
+> +/*
+> + * Shared probe path for both transports. The bus-specific probe functions
+> + * validate the device and initialize the regmap, then hand over here.
+> + */
+> +static int p3h2x4x_probe(struct device *dev, struct regmap *regmap,
+> +			 struct i3c_device *i3cdev)
+> +{
+> +	struct p3h2x4x *ddata;
+> +	int ret;
+> +
+> +	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
+> +	if (!ddata)
+> +		return -ENOMEM;
+> +
+> +	ret = devm_mutex_init(dev, &ddata->protected_reg_lock);
 > +	if (ret)
 > +		return ret;
-
-[Severity: Medium]
-Can rkpwmc_irq_handler() fire immediately on capture state left active or
-pending by firmware or kexec?
-
-Neither rockchip_pwm_v4_probe() nor rockchip_pwm_capture_probe() masks
-PWMV4_REG_INT_EN, stops PWMV4_REG_ENABLE, or clears PWMV4_REG_INTSTS before
-requesting the shared IRQ, while pc->enabled starts as false.  Because
-rkpwmc_irq_handler() checks raw PWMV4_REG_INTSTS without checking
-PWMV4_REG_INT_EN or pc->enabled, any pre-existing or stale bit immediately
-pushes spurious 0-valued events without clock references held, cannot be
-stopped via sysfs (since enable =3D=3D pc->enabled returns early), and can
-falsely return IRQ_HANDLED on another device's shared interrupt.  Quiescing
-capture before devm_request_irq() and checking enabled interrupt state in
-rkpwmc_irq_handler() avoids this.
-
-[ ... ]
-
-> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
-> +{
-> +	struct rockchip_pwm_capture *pc =3D platform_get_drvdata(pdev);
-> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
 > +
-> +	devm_free_irq(&pdev->dev, v4->irq, pc);
-> +	counter_unregister(pc->counter);
+> +	ddata->regmap = regmap;
+> +	/* The hub child driver retrieves information from i3cdev. */
+
+This is expected of dddata - you can drop this comment.
+
+> +	ddata->i3cdev = i3cdev;
 > +
-> +	if (pc->enabled) {
-> +		regmap_write(v4->map, PWMV4_REG_INT_EN,
-> +			     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-> +		regmap_write(v4->map, PWMV4_REG_ENABLE,
-> +			     PWMV4_EN(false) | PWMV4_CLK_EN(false));
+> +	ret = p3h2x4x_read_num_target_ports(dev, ddata);
+> +	if (ret)
+> +		return ret;
 > +
-> +		clk_rate_exclusive_put(v4->core);
-> +		clk_disable(v4->core);
-> +		clk_disable(v4->pclk);
-> +		pc->enabled =3D false;
-> +	}
+> +	/* Child drivers fetch the shared state from their parent. */
+
+As above.
+
+> +	dev_set_drvdata(dev, ddata);
+> +
+> +	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
+> +				   p3h2x4x_devs, ARRAY_SIZE(p3h2x4x_devs),
+> +				   NULL, 0, NULL);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to add sub devices\n");
+> +
+> +	return 0;
 > +}
-
-[Severity: Medium]
-Does freeing the shared IRQ before disabling capture and unregistering the
-counter leave hardware interrupts unhandled during remove?
-
-If pc->enabled is true when rockchip_pwm_capture_remove() starts,
-devm_free_irq() detaches the handler while level-triggered
-PWMV4_INT_LPC/PWMV4_INT_HPC interrupts remain unmasked across blocking
-counter_unregister(), risking an unhandled interrupt storm on a shared line.
-Even if pc->enabled is false, sysfs remains live until counter_unregister()
-completes, so a concurrent rkpwmc_enable_write(1) can unmask interrupts and
-start capture after devm_free_irq().
-
-Because counter_chrdev_release() frees counter->events_list without
-events_list_lock once counter_unregister() clears counter->ops, remove
-should serialize under pc->lock to block further enables, mask
-PWMV4_REG_INT_EN, stop PWMV4_REG_ENABLE, and clear PWMV4_REG_INTSTS before
-devm_free_irq(), then call counter_unregister() and release the clocks.
-
-> +static struct platform_driver rockchip_pwm_capture_driver =3D {
-> +	.probe =3D rockchip_pwm_capture_probe,
-> +	.remove =3D rockchip_pwm_capture_remove,
-> +	.driver =3D {
-> +		.name =3D "rockchip-pwm-v4-capture",
-> +	},
+> +
+> +static int p3h2x4x_device_probe_i3c(struct i3c_device *i3cdev)
+> +{
+> +	struct device *dev = i3cdev_to_dev(i3cdev);
+> +	struct i3c_device_info devinfo;
+> +	struct regmap *regmap;
+> +
+> +	i3c_device_get_info(i3cdev, &devinfo);
+> +	if (I3C_PID_MANUF_ID(devinfo.pid) != I3C_MANUF_ID_NXP)
+> +		return -ENODEV;
+> +
+> +	regmap = devm_regmap_init_i3c(i3cdev, &p3h2x4x_regmap_config);
+> +	if (IS_ERR(regmap))
+> +		return dev_err_probe(dev, PTR_ERR(regmap),
+> +				     "Failed to register HUB regmap\n");
+> +
+> +	return p3h2x4x_probe(dev, regmap, i3cdev);
+> +}
+> +
+> +static int p3h2x4x_device_probe_i2c(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct regmap *regmap;
+> +
+> +	regmap = devm_regmap_init_i2c(client, &p3h2x4x_regmap_config);
+> +	if (IS_ERR(regmap))
+> +		return dev_err_probe(dev, PTR_ERR(regmap),
+> +				     "Failed to register HUB regmap\n");
+> +
+> +	return p3h2x4x_probe(dev, regmap, NULL);
+> +}
+> +
+> +static const struct i3c_device_id p3h2x4x_i3c_ids[] = {
+> +	I3C_CLASS(I3C_DCR_HUB, NULL),
+> +	{ /* sentinel */ },
 > +};
-> +module_platform_driver(rockchip_pwm_capture_driver);
+> +MODULE_DEVICE_TABLE(i3c, p3h2x4x_i3c_ids);
+> +
+> +static const struct i2c_device_id p3h2x4x_i2c_id_table[] = {
+> +	{ .name = "p3h2x4x" },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, p3h2x4x_i2c_id_table);
+> +
+> +static const struct of_device_id p3h2x4x_i2c_of_match[] = {
+> +	{ .compatible = "nxp,p3h2840", },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(of, p3h2x4x_i2c_of_match);
 
-[Severity: Medium]
-Will rockchip-pwm-capture fail to autoload when built as a module?
+Move this match table so it's above p3h2x4x_i2c.
 
-The parent MFD registers this child via
-MFD_CELL_NAME("rockchip-pwm-v4-capture") without an OF compatible string, so
-platform_uevent() emits MODALIAS=3Dplatform:rockchip-pwm-v4-capture, but th=
-is
-driver provides neither MODULE_ALIAS("platform:rockchip-pwm-v4-capture") nor
-a platform_device_id table exported with MODULE_DEVICE_TABLE(platform, ...).
+> +static struct i3c_driver p3h2x4x_i3c = {
+> +	.driver = {
+> +		.name = "p3h2x4x-i3c",
+> +	},
+> +	.probe = p3h2x4x_device_probe_i3c,
+> +	.id_table = p3h2x4x_i3c_ids,
+> +};
+> +
+> +static struct i2c_driver p3h2x4x_i2c = {
+> +	.driver = {
+> +		.name = "p3h2x4x-i2c",
+> +		.of_match_table = p3h2x4x_i2c_of_match,
+> +	},
+> +	.probe = p3h2x4x_device_probe_i2c,
+> +	.id_table = p3h2x4x_i2c_id_table,
+> +};
+> +module_i3c_i2c_driver(p3h2x4x_i3c, &p3h2x4x_i2c);
+> +
+> +MODULE_AUTHOR("Aman Kumar Pandey <aman.kumarpandey@nxp.com>");
+> +MODULE_AUTHOR("Vikash Bansal <vikash.bansal@nxp.com>");
+> +MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
+> +MODULE_DESCRIPTION("NXP P3H2X4X I3C HUB multi function driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+> index e30ea2cb13cb..24b8819db6ef 100644
+> --- a/include/linux/i3c/device.h
+> +++ b/include/linux/i3c/device.h
+> @@ -86,9 +86,11 @@ struct i3c_xfer {
+>  /**
+>   * enum i3c_dcr - I3C DCR values
+>   * @I3C_DCR_GENERIC_DEVICE: generic I3C device
+> + * @I3C_DCR_HUB: I3C hub device
+>   */
+>  enum i3c_dcr {
+>  	I3C_DCR_GENERIC_DEVICE = 0,
+> +	I3C_DCR_HUB = 0xC2,
+>  };
+>  
+>  #define I3C_PID_MANUF_ID(pid)		(((pid) & GENMASK_ULL(47, 33)) >> 33)
+> diff --git a/include/linux/mfd/p3h2840.h b/include/linux/mfd/p3h2840.h
+> new file mode 100644
+> index 000000000000..eb4792de5440
+> --- /dev/null
+> +++ b/include/linux/mfd/p3h2840.h
+> @@ -0,0 +1,41 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Copyright 2025-2026 NXP
+> + */
+> +
+> +#ifndef _LINUX_MFD_P3H2840_H
+> +#define _LINUX_MFD_P3H2840_H
+> +
+> +#include <linux/bits.h>
+> +#include <linux/mutex.h>
+> +#include <linux/types.h>
+> +
+> +/* Device Information Registers */
+> +#define P3H2X4X_DEV_CAPAB					0x0a
+> +#define P3H2X4X_TARGET_PORT_COUNT				BIT(3)
+> +
+> +/* Downstream target port counts per variant. */
+> +#define P3H2X4X_TARGET_PORTS_4					4
+> +#define P3H2X4X_TARGET_PORTS_8					8
+> +
+> +/* Device Configuration Registers */
+> +#define P3H2X4X_DEV_REG_PROTECTION_CODE				0x10
+> +#define P3H2X4X_REGISTERS_LOCK_CODE				0x00
+> +#define P3H2X4X_REGISTERS_UNLOCK_CODE				0x69
+> +#define P3H2X4X_CP1_REGISTERS_UNLOCK_CODE			0x6a
+> +
+> +#define I3C_MANUF_ID_NXP					0x011b
+> +
+> +struct p3h2x4x_i3c_hub_dev;
+> +
+> +struct p3h2x4x {
+> +	struct i3c_device *i3cdev;
+> +	struct regmap *regmap;
+> +	/* Number of downstream target ports (4 or 8). */
+> +	u8 num_target_ports;
+> +	/* Serializes protected register unlock/lock sequences across MFD children. */
+> +	struct mutex protected_reg_lock;
+> +	/* Hub context for the IBI handler to reach hub state via the parent i3cdev. */
+> +	struct p3h2x4x_i3c_hub_dev *i3c_hub_priv;
+> +};
+> +#endif /* _LINUX_MFD_P3H2840_H */
+> -- 
+> 2.25.1
+> 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210100131.2726=
-134-1-damon.ding@rock-chips.com?part=3D4
+-- 
+Lee Jones
