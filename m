@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892304;
-	b=S+B6eQo/b9W8F9E6Gm9iwuqLndvATjgLePaHFRIvgatkpIwPwiRYy0PE6Wq7yI/PiZGE
-	 tA5XkpVNlyUVPL5Z12RRV/ukXQ93nN0y9Sw93YX5xpJzhwGHXS096gAWppgKbYs0PAye5
-	 bnWABldwJ6aec80fIx40RO105tW70JHmKsfgAaLS7WYiKczwbnK4C7f2kHTL6yPs8JZm9
-	 PA1Kq68eBKxwnhtsJ58TwmQaq9vvJ4AEvU62RlnCrZrNGkHg4jvPyi+JG1QJPJMTX497X
-	 o5f8iQEP0fzoB1YAjRpG4tT2a/VB2C9Aqn5MAqZnvHViwA4HRCL41UWBz21N6k6oBxQ==
+	t=1796894013;
+	b=HQ4NLIsKSV+fUyOeViIH57BHE4IPGANHA9r4/JyOKPeZAMyEBF9/4aCCPXJFGK9dbk2a
+	 SWyJ8/Nx6x1CRv2m2HNOc+CpjpQTz5fSQ5F2O+k0bgqHCtbDskvnf9BrTv+4p/4hzjwSI
+	 OpyPUPRqQCE6gfLfsK20AN7pC8mH1nnGaV7L7MLxB5bk1qd7Kvlvn2DBwOFKZv0qkcNcN
+	 y/eE4xEIYBO1YnRBjxJZJC8urdDJx5bjzDCv5tMbyENWaCiUxJGX4giGP4UIZ8PX2gQFj
+	 Sj9NF7YzSUATbAyywY7kLzNuq1/gyQNf/gqLB7oJ2BcCN4gi0gFXQt8D2qZzGJFrtZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892304;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iiOa9ke833IFDwNFUr5AdDxL7zuFpIGjO1nZeAWArG8=;
-	b=ASBUOMBteBEQf9AcIQ9CvJg9BtisGrretjvu8hswI7iP+5S8yq7MEJldGGzNHBcvEspl
-	 PDRsO2RXXnBHPyOaPSCKwMNcUTeO4bJfsAmAkakXUR82uUNaw9GMJI8EGb+rmv4/PFAw3
-	 nT5JjfgWNBMTomoUhW5CoENPk6MWimp4ywwV6yYReS9c9mud9t/djXpWn6+IJMIbnbdYL
-	 V3algB7jJivKB7Swvm3iEecHLZtJLbW4MStTd4vGHpa8V28jzqGgRlsdaOkzYCe2EMqiq
-	 wr2ER6fnK8/0Jf4bN3A20NEqmZyAgwOuqb2TU533ajNdhDTpz29GGQO46oKipTwIing==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894013;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=lBZsxW9apBAZX4c2RCP31bSljhVf92CsDDxcYOgESQQ=;
+	b=3Tf1e7yXXgpRr/3WFrDq3apBR435pIKDo35QW+iTnhNSIosUHUyn9woc2JRReTr2fXLu
+	 rMAIFFql4H7T2VAW4M50kH4c+hHks89ZBwBdmnVqVj7/hNQ5tiQaS0+MOSEB7JhfEffeY
+	 UeT2OqJ69SCtEV6XK62ur9qP0eRs2NI95jSIzY69cUAK208Ri6vOL1oP156aNfB+HfPDc
+	 0Ccalm/h1CpnpyPAXz2acpshztz8IM5XOfRQ7WdJGyKDb1nOIQ32H+CH+Y9RDm9FaRd/O
+	 ixfzcwvutKAaP7z7YhkbZt97U8uG2coMAWyUsLLccMGn9Fdsyg3TlXed8hlJT46Kquw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVVx4OyA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Lnt83h30;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B38606A338;
-	Thu, 10 Dec 2026 08:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E6A606A31A;
+	Thu, 10 Dec 2026 09:13:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E6A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVVx4OyA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490791F00936;
-	Thu, 10 Dec 2026 08:45:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892304;
-	bh=iiOa9ke833IFDwNFUr5AdDxL7zuFpIGjO1nZeAWArG8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IVVx4OyAwlbGVmRi0jcszZpN6XxcWbDMCbwew3RLYRYdfAZ7M6YaYOsCh+CDuP6Ia
-	 8L43b1uCkS0xm3IBknjbPSeAeU0N8wWiAkfQ2Vr1weKy5MVn/FIQUOYM17QvGHI9V0
-	 csX6+jmV96gKP0Y6uayDtQ3vH32WJLa80veOn+CkxVsKx2rIKccD2dlOgrEx8y0/7w
-	 gCAX7pkTTy/jMA8pMQUY9na+iLJ8Fr63bYBHye1ql6pyIgtPFICB2Z6Jhf25jgLTDD
-	 xQkRMblCPQyKpb58dsEnd/rGysY/eY7WjshShbqLOA/XJ0v6zgmBxwsLqMKFsRnxEj
-	 0Et38jRDvZz9A==
-Date: Thu, 10 Dec 2026 09:45:00 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Shaunak Datar <shaunakkdatar@gmail.com>
-Cc: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, nicolas.ferre@microchip.com, alexandre.belloni@bootlin.com, 
-	claudiu.beznea@tuxon.dev, devicetree@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to
- DT schema
-Message-ID: <20261210-secret-doberman-of-piety-bc2e81@quoll>
-References: <20261207213950.415419-1-shaunakkdatar@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Lnt83h30
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=lBZsxW9apBAZX4c2RCP31bSljhVf92CsDDxcYOgESQQ=; b=Lnt83h30G2xLHSXI2G4Ym1VGTL
+	MepOrGHuBzvgksAmj1gIbmKksYXcfvYXMLmm4odgYNgqQBwDrJl/yHvWp+Yjr/BB0kK+IThf5+gnD
+	mjpTDHVhAt9OqupMRWGWDZCIrt0l5xslT/X1VIZklqfEiBvJ6TXA7Lnq2xq7eFOuiwNvDk+l8/9g+
+	r7XxfU452fSqIzoIf7QHzZ9kN56nSCZjks2ffWQRsFnUkJRpvDngsRyXCVgtvbq4l7mR01MOcpEbn
+	TByXJxokSm8KxC6+D8pUaGnfknq7vplOscWDS+eUCKss0n2PaHkrrjMVuNazdrj1G1gKujX9kT14J
+	aZe2LLPw==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Lee Jones <lee@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Eric Anderson <ejona86@gmail.com>, mfd@lists.linux.dev,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Weihong Guan <weihong.guan@gmail.com>
+Subject:
+ Re: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
+Date: Thu, 10 Dec 2026 10:13:25 +0100
+Message-ID: <3L_JAPuKRd6vUV2gKjd6UQ@sntech.de>
+In-Reply-To: <20261210014155.1436295-1-weihong.guan@gmail.com>
+References: <20261210014155.1436295-1-weihong.guan@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,32 +63,56 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207213950.415419-1-shaunakkdatar@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 08, 2026 at 03:09:50AM +0530, Shaunak Datar wrote:
-> Convert the Atmel SMC binding to DT schema format.
-> 
-> Changes during conversion:
-> - Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
-> - Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
->   ranges and the ecc-engine child node, as used on sama5 SoCs
-> 
-> Signed-off-by: Shaunak Datar <shaunakkdatar@gmail.com>
-> ---
-> Changes in v2:
-> - Drop the ecc-engine child from the example, its compatible is not yet
->   documented in DT Schema
-> 
->  .../bindings/mfd/atmel,at91sam9260-smc.yaml   | 99 +++++++++++++++++++
->  .../devicetree/bindings/mfd/atmel-smc.txt     | 22 -----
->  2 files changed, 99 insertions(+), 22 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/mfd/atmel,at91sam9260-smc.yaml
->  delete mode 100644 Documentation/devicetree/bindings/mfd/atmel-smc.txt
+Hi,
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Am Donnerstag, 10. Dezember 2026, 02:41:55 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Weihong Guan:
+> Since commit a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in
+> atomic phase") rk808_power_off() runs in the final power-off stage, with
+> interrupts disabled and from an atomic notifier chain. That is right for
+> the I2C PMICs, as the Rockchip I2C driver does atomic transfers, but the
+> RK806 is on SPI, and the Rockchip SPI driver always sleeps on its
+> transfer. Every power-off of an RK3588 board with an RK806 now warns:
+>=20
+>   reboot: Power down
+>   Voluntary context switch within RCU read-side critical section!
+>   WARNING: kernel/rcu/tree_plugin.h:330 at rcu_note_context_switch+0x39c/=
+0x3e4, CPU#0: shutdown/1
+>   Call trace:
+>    rcu_note_context_switch+0x39c/0x3e4 (P)
+>    __schedule+0x9c/0xddc
 
-Best regards,
-Krzysztof
+[...]
+
+> Keep the I2C PMICs in the final stage, and register an SPI-attached
+> one in the prepare stage, which may sleep, as it was before that
+> commit. Sebastian Reichel proposed the same split in 2024 [1].
+>=20
+> Seen on a YourLand CodeBook (RK3588, RK806 on SPI).
+>=20
+> Link: https://lore.kernel.org/linux-rockchip/20240730180903.81688-1-sebas=
+tian.reichel@collabora.com/ [1]
+> Fixes: a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic pha=
+se")
+> Assisted-by: Claude:claude-opus-5.5
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+
+
+We have had that back and forth for a while now. First going to the
+prepare stage for all, then recently back for all, with a patch trying
+to handle things differently for i2c and spi.
+
+With a recent change to the SPI framework [0], we now can also do atomic
+transfers - so this late poweroff for example natively.
+
+So this is definitly not needed.
+
+Heiko
+
+[0] https://lore.kernel.org/all/20261119135808.2377849-1-heiko@sntech.de/
+
+
 
