@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907146;
-	b=ucB1qoeuSAfFLELh90UPOBuVZ9Vol2VxpPqx2V10H8+HHoAdzmhZxtZPsCeqq71M8LFM
-	 m+GBvFoGx4CIVl5llkF6lqfU98nCPZbZSlKdpfP8hmHHapFOaLq5s5DZTXFjI++zl4lQH
-	 n+l9UXl4knHak+2AR/RufKg146STCpvV09laJXE9WgxC521lQbGg2bAUk+DAOW4Npz9oq
-	 54+/E6bEgVWr9aHhI/X6CgBrXemfqLfcfdbaZDUK6mKizShDZ0csvzMsoc39xuA4kp2qP
-	 i/BMDxwki/l6UF4nrK1dPLOuIvBk9Oe/6lpu9VK3BVxi0ICrZo1Y1IDby+fL0wqguBA==
+	t=1796907394;
+	b=YSLCik3KQa3FzEg0bBKEKtKx6rsipoGzpvK0RK5ej3wdx7BhkoThx02ZdwngqK2Eid8g
+	 aDuMdliIHLkVOu30kPqvrgTppoq3tuQ4TEOwDcoBJyoMdW5I0nm0p1TXLxPa5Gwb/cZFa
+	 aAIHgnK6EGe++SeRkCgMGaTpVgOY5CzB2qvDPC5KQV9MPYErR70Ulq4rqOkTrwcc5+yf8
+	 1OFfP1uKPsSQ2+15UHcxZLEilvNDQzGovQi4rFFD0dLyQ++7VLTfQj2jk7aTGMEMos/0g
+	 dzWvV6cS5h0hC636wTKOHweyWZBMQWhTiWO6X5T+Kehrf9N2ruFh+VBi7NePV322OIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907394;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=;
-	b=FG3VBDfvXZz2zwl1UlGlR8fVFemDc5gAC62dOZ3soHcJ3w2dqxRcIgWCY6G78kjyjzSd
-	 O5vDMxLC39aSeTmyk8Vw79PYDVnxKC9gKbXkP4xpIon+ORP8RzYykUsOgWPtJw/a9o0N9
-	 8jFQC8IkvkAVEyhcKmN80lgq4UiDJZn5CnkU7s2iBtC5YiInbWk7s5UE1ABC1I3sHzGnA
-	 4r09omp5QGernOy6cmINvhEp/2YNcP8D91CXrPnhVN2v+MoERLvuvoplkHj8oRZLjygor
-	 TEdmECj70hQEEC7bH37w4PuCDMYRIPdAsZBtxrRuMHgJB6fIkF/AUH3xFEs6dygNS+A==
+	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
+	b=QuoOo0EVDdDOEB050lFZA2G/mQ+MSURC5XAI5mhNNglTZWBC5Rk1GghNRGqncVI+my7I
+	 Yys2UUUYAlZiFth27sOrbvMQy1sCkIo3ERC2w3lhNzsAxZkEiqO+Clxw1WjgUpyxlvyR2
+	 4lbrBdr2slhjhaqHrm1HtZH4/Ti4l2RxJrnv8TiVTmzYtZ1VHfsCUfe3U0Vhx0T3cDTq+
+	 XpIUHmRDBjtDj/yRK/WpXNtGd4oR2qsD301s2EA66S97nz0h/IK6vmsSu/WSPPHD9WryU
+	 BJ4DQfRy/5pwk4nSycyEcjWVxnutTk2nKOMtSN0+zvA/eq5RYgvLe3CwVZRqyx3CtKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbOa4L7H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66EF606A329
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD0E8606A32E
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbOa4L7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822041F00A21
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:52:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F24B1F00A12
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907146;
-	bh=Ojr5eOEDDoPdhdAqRj+MymgdgxsbV6dQAt+PusuAEjM=;
+	s=k20260515; t=1796907394;
+	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VbOa4L7Hxh/ebMqUxqZlo79hqSGiucfCTocOL7znCYt3SqEUH8PMe5YjMNUZ/aMfO
-	 ug59v/zfC87ZuL3Mjm9EJ+bYRami7qEq8KanBghAX0mMkOPLSsQi7lXNT/sFUcZson
-	 pJ6w/4rNac75J5wnBjyFdCqZhGxVHQ70Lu9M0GTZo4byF3iS80bG7DQcRaTv9OMI8k
-	 beJwrOdX6PATJdvcc6IwBRustJN+C4zDEmE+z7t76g//PXNAGkiuAVZwcMvazWh2Wh
-	 2HDqL/OKtRNrK4GQYs3M7SDI7OVGDcizvYbvjU82E0C4opPI/I0wWxyLBOoc6RQVPr
-	 aeDYotvlb5v8w==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so6041191fa.1
-        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 04:52:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFHT5cW8lNhfG0E3zgUW/JdVJsqZ16A0qCqAZJ06Mqh8HFnDtVmpsTQpynbv5a38SF9IdI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHcMfU2vpCjAonR7Gy5Nv3XAcv3sliMYqPsDf00gYIKACOmrLBK
-	iOcX342yuAc4Bo0pPHRnBd2mhUrWsR6aPEpAFh+ZLi/eKst8EfQmn/gJwxgdH/1kjL3x1F3ag3d
-	gGOr4cah+dNj+Gg7PWXu/Oa2AZHjSRzU=
-X-Received: by 2002:a05:6512:128b:b0:5c1:ae60:9b12 with SMTP id
- 2adb3069b0e04-5c3b4c1a6e0mr1547179e87.60.1796907145332; Thu, 10 Dec 2026
- 04:52:25 -0800 (PST)
+	b=jyCTcXP2GNYzRSB23QQ6ORkCzp7VwN1nOzKUZkfk5ELi63txXco9iQyqShdLtn5fI
+	 GJaQ5tvbcjYqm+M4NyxEnaBvV6gIFqjSnTaDf1LWi3dEAL9RbMUs88t3C4vxc0YPxN
+	 cdpOGUu5trnRJ5BqrjBvm5/82Wjt0vUiF4JojcMFAmryDzjiMNAuFRMjNEodbT4eAM
+	 7kFl3J0EekbcKTOuXgTcV0OWkeq7plSvvKveXxbM9lrjK8tDJk+mSkvAzvd+uph7SR
+	 lltcaMKJkNJi6Ypb77jQqhyeSCXtiHXv+JRKDuF29j91fanQiUHMj/PEYWFMp4Dnk4
+	 fSByR8C2mTYjA==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso372211e87.0
+        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 04:56:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH0c/+7Puf0HteQTfclRYqY7/P+Rf4uXhocqjQFuNpuVXZ5hc/WNy0/0ykTZVE8kWnTJko=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFIWybaS8Vj6pUPHNrhsClHJQIQ/xP0CIX/j7V5likJa73I6DF1
+	S8RJKvRPs+B7lregFOcAnNFQfMEwhbd2jd/JYavzq6H3jsNHZGVtfCEkpxXQqDIcXmbIqfgBZDd
+	Py2BFdXcv4dKJQ6nndBKLkJjqGDEIur8=
+X-Received: by 2002:a05:6512:ba1:b0:5c1:4e30:7632 with SMTP id
+ 2adb3069b0e04-5c3b4b621a3mr1442527e87.26.1796907393329; Thu, 10 Dec 2026
+ 04:56:33 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,41 +59,97 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-5-jszhang@kernel.org>
-In-Reply-To: <20261204140732.31223-5-jszhang@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-9-jszhang@kernel.org>
+ <sashiko-outbox-250237@kernel.org>
+In-Reply-To: <sashiko-outbox-250237@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:52:12 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
-X-Gm-Features: Aa3M54rxu477uVeVoyalwh2ihgvOQFPlEcsY_PmAT1gv3ZfBpT0L99vD-IDykDU
-Message-ID: <CAD++jLkrXpjaL74bkG+JhnY29O7=Gy=BhmhLXsms_O4z3M62Mw@mail.gmail.com>
-Subject: Re: [PATCH v4 04/13] pinctrl: berlin: add optional pinconf support
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+Date: Thu, 10 Dec 2026 13:56:19 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
+X-Gm-Features: Aa3M54q4BPEiFMSEq39K2ny5Aijdo96MtpkNNLyBzZ3cvjHMfZBfVeezGzFgt-s
+Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
+Subject: Re: [PATCH v4 08/13] pinctrl: berlin: add Synaptics SL2610 pin
+ controller support
+To: sashiko-reviews@lists.linux.dev
+Cc: Jisheng Zhang <jszhang@kernel.org>, devicetree@vger.kernel.org, 
 	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
-	Richard GENOUD <richard.genoud@posteo.net>
+	robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Jisheng,
+On Fri, Dec 4, 2026 at 5:51=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 
-thanks for your patch!
-
-On Fri, Dec 4, 2026 at 3:28=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> w=
-rote:
-
-> Add pin configuration support for newer Synaptics SoCs.
+> > +static int sl2610_pinctrl_probe(struct platform_device *pdev)
+> > +{
+> > +     struct device *dev =3D &pdev->dev;
+> > +     const struct berlin_pinctrl_desc *desc =3D
+> > +             (void *)platform_get_device_id(pdev)->driver_data;
+> > +     struct regmap *regmap;
+> > +     int ret;
+> > +
+> > +     regmap =3D syscon_node_to_regmap(dev->parent->of_node);
+> > +     if (IS_ERR(regmap))
+> > +             return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get=
+ syscon regmap\n");
+> > +
+> > +     device_set_node(dev, dev_fwnode(dev->parent));
+> > +     ret =3D devm_add_action_or_reset(dev, sl2610_pinctrl_clear_node, =
+dev);
+> > +     if (ret)
+> > +             return ret;
 >
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-(...)
+> [Severity: Medium]
+> Can reusing the parent syscon node with device_set_node() and clearing it
+> in sl2610_pinctrl_clear_node() misreport the device modalias and race wit=
+h
+> driver binding to cause a NULL pointer dereference?
 
-Look into Sashiko's comments on this patch especially the
- [Medium] ones. They look relevant.
+Eh seems esoteric.
+
+> > +
+> > +     return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+>
+> [Severity: Medium]
+> When pinconf map allocation fails for these BERLIN_PINCTRLCONF_GROUP
+> controllers, does berlin_pinctrl_dt_node_to_map() leak the reserved
+> pinctrl_map array and any previously duplicated config arrays?
+
+Look into this one.
+
+> drivers/pinctrl/pinconf-generic.c:pinconf_generic_dump_one() {
+>     ...
+>                 if (ret =3D=3D -EINVAL || ret =3D=3D -ENOTSUPP)
+>                         continue;
+>                 if (ret) {
+>                         seq_printf(s, "ERROR READING CONFIG SETTING %d ",=
+ i);
+>                         continue;
+>                 }
+>     ...
+> }
+>
+> Reading the pinconf-groups debugfs file will therefore print error messag=
+es
+> for every unsupported generic parameter on SL2610 groups and for all
+> parameters on legacy Berlin SoCs.
+
+Who cares.
+
+> > +static struct platform_driver sl2610_pinctrl_driver =3D {
+> > +     .probe =3D sl2610_pinctrl_probe,
+> > +     .id_table =3D sl2610_pinctrl_ids,
+> > +     .driver =3D {
+> > +             .name =3D "sl2610-pinctrl",
+> > +     },
+> > +};
+> > +module_platform_driver(sl2610_pinctrl_driver);
+>
+> [Severity: High]
+> Can unloading pinctrl-sl2610 or unbinding its platform device via sysfs
+> cause a use-after-free in bound pinctrl consumers?
+
+Just use .suppress_bind_attrs if the module is never meant to
+be unloaded after insertion. At least Sashiko will stop
+moaning about "unbinding from sysfs".
 
 Yours,
 Linus Walleij
