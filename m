@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895526;
-	b=wm7aWVWG3ots/QMVwixj2JLppKDympSNn05XKGbZQt5oa10GfoFRlJTSJI5lEXJOttCl
-	 fvST2oVzzdK5u68+rqpmfYz9fAyoYax5piHHnf7O389AqS2NPbQs3oYFOmHKyogDlH8Y4
-	 FgU/e+TO/b8dE/1UsN6XZYQdbOlvywisrLwvIMns9Np7LKZ+ZpYrWB2Jn3ebiQiphVN4X
-	 EpGL2iXbR/IwFLuV9vdmJWtWtHh5aqjXUqqGKba3OsDFSk0/g+y+MxjHcB8AlkfGMrX9F
-	 opgq4gIPwcpryXXuJAiCLLJKJdVc4IfmeD7tz72AFHxSmo0YohjcvBWrYshgUUEoa4w==
+	t=1796895840;
+	b=UmL0Ybwgpc/oZAmcRiDI61WEMLbQWJpc6uEJxrJfYDHbXAgG6p/FC1bIugb/GDh9SU7d
+	 JVZVaIbA8txPdob6eIc8ZUR5vzhSie1Bmpgud7FiA5Sc0z9/TNiRBYSc7+TlOeqotNaXY
+	 l0oga1CGCsjn7x061gxEwCnA/TYRejYI8yVMeQ6/rFlLFL5U+l/dzS0d7VC9iLArNlwHo
+	 fSqyQXT0K8PVAsw3CuYW6m7WcwXbNp3iINyBJpNZ45Gd+LnRMc9OyTMo5PUBcSTIA6v5p
+	 lp+5xccGvu0oQw/Inhnrnd1S2FPHQaE7OVpq4/5XJMgpC/cBjqUcbDwoZ086AoLrJkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895840;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RMHMgNZubz0KoETo/36dJZxMSpGjsUNFDABZAH7NvkE=;
-	b=cE/+knQnFr/aMBXpHc6rRY2k6ZlW37Bq/NoAkBjFBNsklvv7gzFBkcUPnOjPV8DvZlca
-	 qfKlbA0zTLP0MfSaj64HsjCJhp6gO++gXXNRWoN1ZXG5Dy6KIArNu4LATg3XbRd5MIQCi
-	 JUEKP8oW0L9DN695e4KFMQs6SlyrU2tMxDhz/kUSiTld7soQI4uCBcMTvkJDrLqD77KiU
-	 Sza+nqgwWH144u/tT1YzSigXwhTvm7MO01a6Aph0D4LhIehpz2h0a8fSMdHw8ou35hWBA
-	 RmI6Gk2S3iJkN6DO3OPabFRNgtujhwdSBJQpOecU8nfgMjPgQV022O7MLx7Qc/Kdd9w==
+	bh=CRVsHiikiKpRvqtbxfsLDaUygBNNNKi0yDzPK/vvKuY=;
+	b=htJCsGrn8DMqM934PfhkQNQcTqw5/aYekDC+SdJ9sTK+LzE1U8vop9Vy0rejX6/hvJFT
+	 RRSJeUCEXLo6WpXF5u7p9GERSVv2ZYyVd7W2ypPmFx3YzW1kuFEuypsTZS1chbVGpJTf2
+	 A1KoQgJmCidHgc77A87+3blHFe3uM2s7Fx+qh1MJ8nE19pMTgpJRrZT+H/sKfgHGZDkHQ
+	 BklFyiP3V3O7mdkHsPwFajDaxHQY9l156F62LfepdG3GrUIaul2/KedBLZtsvnaMTSs+i
+	 ooPtH2Bc/W/64TRVtajfuyU8LACSbo47u8rRbUP7inm2bexEkl6M2r0QY+IH0DAFvPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1r2w525;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jz6zt+1J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F62D606A325
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 09:38:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2972606A31A
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 09:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1r2w525
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601641F0092B;
-	Thu, 10 Dec 2026 09:38:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jz6zt+1J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5446B1F0092B;
+	Thu, 10 Dec 2026 09:44:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895526;
-	bh=RMHMgNZubz0KoETo/36dJZxMSpGjsUNFDABZAH7NvkE=;
+	s=k20260515; t=1796895840;
+	bh=CRVsHiikiKpRvqtbxfsLDaUygBNNNKi0yDzPK/vvKuY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T1r2w525cByQookcz+cATiCtITJCU+X5sdZdLHO5P6wW2/QEI072KVipaibO9jrq6
-	 wKEQkL5Y3xlxkJFjjmI1khpGgNJl3S1fGR3dlT5zTanT9iD/t+gZNIfQX9L1goRGIv
-	 1avXSPSwxn0jdcyLcr817qMGAUnBrzRU2SJQGynTinvO3mrc5E4thB6amW2P14WhMF
-	 Ll3Co5CBjpxcoJkaxs6vocPCA6/3Phn8/hx77fypEYDpWwxfzTEy7aMtVgAU9PxHo4
-	 qht+oJHjFl/BjVpbKrzaePeTKRUJDl2XOERlxfS33u/KDmzOAT7EK/Wbt9L+KgnAQt
-	 fuzDxEA7/NyOg==
-Message-ID: <sashiko-outbox-260697@kernel.org>
+	b=Jz6zt+1JNgeeoHx2vFAkTQWNlPQjyRopXoDIwNpUoJV0eu+G4OQCgCExeDVxL4ngw
+	 aa3R4+s/wRpnRk0b+5XU7CQIWejaVRVquun8I5+2fRVFUt3vTdONySPY9Wsxk4iDZ9
+	 vpLkkwKpW98VDUbEitbHAJRAqFgcigNJ4RvFM0nOfpCV//pEU0UKBiu0SHsU426iyn
+	 8JMYxw0HvJ1r0FjRkY6K6OSJpCSeyti6tHW8Sm5r/HpJZ01ixy5+8LlxwgBJaNOisQ
+	 kU7ifS8Vb1+Pf3VDr5oVlS77rX5VYDC67JECo1WhbpG+Leg+z22rlTSl8fZPxnqkyR
+	 NSDoSfGsQCIYg==
+Message-ID: <sashiko-outbox-260712@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 11/13] mfd: nct6694: Introduce regmap-based
- transport abstraction
+Subject: Re: [PATCH v11 13/13] mfd: nct6694: Add Host Interface (HIF) eSPI
+ transport driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: a0282524688@gmail.com
 Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261210091813.2572606-12-a0282524688@gmail.com>
+In-Reply-To: <20261210091813.2572606-14-a0282524688@gmail.com>
 References: <20261210091813.2572606-1-a0282524688@gmail.com>
- <20261210091813.2572606-12-a0282524688@gmail.com>
+ <20261210091813.2572606-14-a0282524688@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -61,41 +61,110 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:38:45 +0000
+Date: Thu, 10 Dec 2026 09:43:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] mfd: nct6694: unnecessary allocations and copies in regmap
-  bulk transfers
-- [Low] mfd: nct6694: nct6694_usb_regmap_read() accepts invalid HCTRL
-  via debugfs
-- [Low] mfd: nct6694: devm_regmap_init() allows USB I/O after
-  disconnect()
+- [High] mfd: nct6694: 10 ms poll timeout in nct6694_hif_xfer_msg()
+  breaks slow I2C
+- [Medium] mfd: nct6694: invalid SIRQ setup in nct6694_hif_irq_init()
+- [Medium] mfd: nct6694: SIRQ routed before masking IRQ in
+  nct6694_hif_irq_init()
+- [Medium] mfd: nct6694-hif: threaded-only IRQF_ONESHOT breaks shared
+  ISA SIRQs and doubles wakeups
+- [Medium] mfd: nct6694-hif: report MMIO accesses serialize behind msg
+  regmap mutex
+- [Low] mfd: nct6694: CAN_NCT6694 depends on USB despite HIF transport
+- [Low] mfd: nct6694: duplicate error handler nct6694_hif_err_handling()
 --
 
-commit 06e1c0285d8f884a9f57c85687dfca3effa549e0
+commit a0eda8b41277103628ce2de42716ecbf73862d8d
 Author: Ming Yu <a0282524688@gmail.com>
 
-mfd: nct6694: Introduce regmap-based transport abstraction
+mfd: nct6694: Add Host Interface (HIF) eSPI transport driver
 
-This commit wraps the NCT6694 USB transport behind a regmap bus so
-sub-device drivers can access it through regmap bulk helpers, and adds
-nct6694_write_read_msg() for request/response commands such as I2C
-deliver.
+This commit adds the eSPI Host Interface (HIF) transport driver for the
+Nuvoton NCT6694, configuring the Super-I/O shared memory window and SIRQ
+and implementing a regmap_bus for firmware commands alongside a separate
+MMIO regmap for report accesses.
 
-> diff --git a/drivers/mfd/nct6694-usb.c b/drivers/mfd/nct6694-usb.c
-> index 8f9c7b7d94718..e8299ef71931d 100644
-> --- a/drivers/mfd/nct6694-usb.c
-> +++ b/drivers/mfd/nct6694-usb.c
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 8b969dc37312a..82ba54d74319c 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -1194,6 +1194,19 @@ config MFD_NCT6694
+>  	  Additional drivers must be enabled to utilize the specific
+>  	  functionalities of the device.
+> =20
+> +config MFD_NCT6694_HIF
+> +	tristate "Nuvoton NCT6694 HIF (eSPI) interface support"
+> +	depends on MFD_NCT6694 && HAS_IOPORT && ACPI
+> +	select REGMAP_MMIO
+
+[Severity: Low]
+Can CAN_NCT6694 be selected when MFD_NCT6694_HIF is enabled without
+CONFIG_USB?
+
+nct6694_hif_devs[] registers two nct6694-canfd cells, and nct6694_canfd.c
+uses only the MFD regmap interface with no USB calls.  However,
+CAN_NCT6694 lives inside "menu \"CAN USB interfaces\"" in
+drivers/net/can/usb/Kconfig, which has "depends on USB", so CAN-FD
+support cannot be built on USB-less HIF configurations.
+
+> diff --git a/drivers/mfd/nct6694-hif.c b/drivers/mfd/nct6694-hif.c
+> new file mode 100644
+> index 0000000000000..9e07cf3442f46
+> --- /dev/null
+> +++ b/drivers/mfd/nct6694-hif.c
+> @@ -0,0 +1,543 @@
 
 [ ... ]
 
-> +static int nct6694_usb_regmap_read(void *context, const void *reg_buf,
+> +#define NCT6694_POLL_INTERVAL_US	10
+> +#define NCT6694_POLL_TIMEOUT_US		10000
+
+[Severity: High]
+Is a 10 ms poll timeout long enough for synchronous I2C commands?
+
+nct6694_hif_devs[] registers six nct6694-i2c adapters, and i2c-nct6694.c
+allows up to 64-byte synchronous transfers at baud rates down to 25 kHz.
+A 64-byte transaction at 25 kHz takes at least 23.4 ms on the wire
+(11.7 ms at 50 kHz), and modest clock stretching can also push 100 kHz
+transfers past 10 ms.
+
+When readb_poll_timeout() in nct6694_hif_xfer_msg() aborts with -ETIMEDOUT
+while firmware is still running the transfer, hctrl remains non-zero and
+stalls subsequent HIF commands while holding ddata->regmap->mutex.  The
+sibling USB transport uses a 1000 ms timeout (NCT6694_URB_TIMEOUT) for the
+same firmware commands.
+
+[ ... ]
+
+> +static int nct6694_hif_err_handling(struct nct6694 *ddata, unsigned char=
+ err_status)
+> +{
+> +	switch (err_status) {
+> +	case NCT6694_NO_ERROR:
+> +		return 0;
+
+[Severity: Low]
+Can nct6694_hif_err_handling() share an implementation with
+nct6694_usb_err_handling() in nct6694-core.c?
+
+The two functions are identical, and both transport modules already depend
+on nct6694-core.c.  Exporting a single helper from the core avoids keeping
+the firmware status decoding in sync across two files.
+
+[ ... ]
+
+> +static int nct6694_hif_regmap_read(void *context, const void *reg_buf,
 > +				   size_t reg_size, void *val_buf,
 > +				   size_t val_size)
 > +{
 > +	struct nct6694 *ddata =3D context;
+> +	struct nct6694_hif_data *hif_data =3D to_nct6694_hif_data(ddata);
 > +	u32 reg =3D get_unaligned_be32(reg_buf);
+> +	u8 hctrl =3D FIELD_GET(NCT6694_REG_HCTRL, reg);
 > +	const struct nct6694_cmd_header cmd_hd =3D {
 > +		.mod =3D FIELD_GET(NCT6694_REG_MOD, reg),
 > +		.offset =3D cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg)),
@@ -105,156 +174,109 @@ deliver.
 > +	if (val_size > NCT6694_MAX_DATA_LEN)
 > +		return -EINVAL;
 > +
-> +	if (FIELD_GET(NCT6694_REG_HCTRL, reg) =3D=3D NCT6694_HCTRL_SET)
-> +		return nct6694_usb_write_msg(ddata, &cmd_hd, val_buf, val_buf);
-> +
-> +	return nct6694_usb_read_msg(ddata, &cmd_hd, val_buf);
-> +}
-
-[ ... ]
-
-> +static const struct regmap_config nct6694_usb_regmap_config =3D {
-> +	.reg_bits =3D 32,
-> +	.val_bits =3D 8,
-> +};
-
-[Severity: Low]
-Can reading the regmap debugfs registers file send a malformed USB command
-for NCT6694_HWMON_CONTROL?
-
-With max_register, readable_reg, and rd_table unset in
-nct6694_usb_regmap_config, regmap_readable(map, 0) returns true and
-regmap_debugfs_init() creates the registers debugfs file.  Reading it calls
-regmap_read(map, 0, &val), which passes reg =3D 0 (hctrl =3D 0, mod =3D 0,
-offset =3D 0) and val_size =3D 1 into nct6694_usb_regmap_read().
-
-Because nct6694_usb_regmap_read() only checks for NCT6694_HCTRL_SET, it
-falls through to nct6694_usb_read_msg(), which overwrites hctrl with
-NCT6694_HCTRL_GET and issues a 1-byte GET for NCT6694_HWMON_CONTROL.  That
-command expects a 64-byte payload, so a root debugfs read can trigger a USB
-bulk-IN overflow or stall other sub-device I/O for NCT6694_URB_TIMEOUT
-under the regmap mutex.
-
-Validating that hctrl is NCT6694_HCTRL_GET or NCT6694_HCTRL_SET in
-nct6694_usb_regmap_read(), or providing a readable_reg callback that
-rejects register 0, would prevent this.
-
-[ ... ]
-
-> @@ -329,9 +352,12 @@ static int nct6694_usb_probe(struct usb_interface *i=
-face,
->  	ddata->dev =3D dev;
->  	usb_data->usb_dev =3D usb_dev;
-> =20
-> -	ret =3D devm_mutex_init(dev, &usb_data->access_lock);
-> -	if (ret)
-> +	ddata->regmap =3D devm_regmap_init(dev, &nct6694_usb_regmap_bus, ddata,
-> +					 &nct6694_usb_regmap_config);
-> +	if (IS_ERR(ddata->regmap)) {
-> +		ret =3D PTR_ERR(ddata->regmap);
->  		goto err_free_urb;
-> +	}
-
-[Severity: Low]
-Can devm_regmap_init() allow USB I/O to be submitted after
-nct6694_usb_disconnect() returns?
-
-Because the regmap is devm-managed, regmap_exit() and
-debugfs_remove_recursive() do not run until device_unbind_cleanup() after
-usb_unbind_interface() returns.  During a software unbind,
-usb_unbind_interface() re-enables altsetting 0 endpoints before devres
-teardown runs:
-
-CPU0                                CPU1
-usb_unbind_interface()
-  nct6694_usb_disconnect()
-  usb_enable_interface(..., false)
-                                    regmap_map_read_file()
-                                      regmap_read(map, 0, &val)
-                                        nct6694_usb_regmap_read()
-                                          usb_bulk_msg() <-- live URB
-device_unbind_cleanup()
-  devres_release_all()
-    regmap_exit()
-      debugfs_remove_recursive()
-
-A concurrent debugfs read in that window submits live bulk URBs after
-disconnect() has returned, violating the USB disconnect contract and
-stalling debugfs_remove_recursive() under the device locks for up to three
-NCT6694_URB_TIMEOUT intervals.
-
-Allocating the regmap with regmap_init() and calling regmap_exit() in
-nct6694_usb_disconnect() would drain any regmap debugfs I/O before
-disconnect() returns.
-
-> diff --git a/include/linux/mfd/nct6694.h b/include/linux/mfd/nct6694.h
-> index 26e9034daa538..92949f182e2ff 100644
-> --- a/include/linux/mfd/nct6694.h
-> +++ b/include/linux/mfd/nct6694.h
-
-[ ... ]
-
->  static inline int nct6694_read_msg(struct nct6694 *ddata,
->  				   const struct nct6694_cmd_header *cmd_hd,
->  				   void *buf)
->  {
-> -	return nct6694_usb_read_msg(ddata, cmd_hd, buf);
-> +	return regmap_bulk_read(ddata->regmap,
-> +				nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_GET),
-> +				buf, le16_to_cpu(cmd_hd->len));
->  }
-> =20
->  static inline int nct6694_write_msg(struct nct6694 *ddata,
->  				    const struct nct6694_cmd_header *cmd_hd,
->  				    void *buf)
->  {
-> -	return nct6694_usb_write_msg(ddata, cmd_hd, buf);
-> +	return regmap_bulk_write(ddata->regmap,
-> +				 nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_SET),
-> +				 buf, le16_to_cpu(cmd_hd->len));
-> +}
-> +
-> +/*
-> + * Some commands, such as the I2C deliver, send a request and read the r=
-eply
-> + * back in the same firmware message. Express this as a read of a SET re=
-gister:
-> + * @buf holds the request on entry and the reply on return. This relies =
-on the
-> + * regmap being uncached and byte sized, so that @buf reaches the bus as=
- is.
-> + */
-> +static inline int nct6694_write_read_msg(struct nct6694 *ddata,
-> +					 const struct nct6694_cmd_header *cmd_hd,
-> +					 void *buf)
-> +{
-> +	return regmap_bulk_read(ddata->regmap,
-> +				nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_SET),
-> +				buf, le16_to_cpu(cmd_hd->len));
->  }
+> +	if (cmd_hd.mod =3D=3D NCT6694_RPT_MOD)
+> +		return regmap_bulk_read(hif_data->rpt_regmap,
+> +					FIELD_GET(NCT6694_REG_OFFSET, reg),
+> +					val_buf, val_size);
 
 [Severity: Medium]
-Does using regmap_bulk_write() and regmap_bulk_read() without
-.gather_write on nct6694_usb_regmap_bus add unnecessary heap allocations,
-copies, and per-byte indirect calls to every transfer?
+Does dispatching NCT6694_RPT_MOD inside the regmap_bus callbacks serialize
+fast MMIO report accesses behind firmware polling?
 
-With val_bits =3D 8, regmap_bulk_write() duplicates the payload via
-kmemdup_array() and loops val_count times calling
-map->format.parse_inplace() (regmap_parse_inplace_noop()) before calling
-regmap_raw_write().  Because nct6694_usb_regmap_bus does not implement
-.gather_write, _regmap_raw_write_impl() then allocates a second buffer with
-kzalloc() to linearise the 4-byte register header and payload, only for
-nct6694_usb_regmap_write() to split them apart again.
+regmap_raw_read() and regmap_raw_write() take ddata->regmap->mutex before
+calling the bus callbacks.  Because gpio-nct6694.c uses NCT6694_RPT_MOD
+for GPIO operations and its IRQ handler, fast MMIO accesses block behind
+millisecond-scale I2C or CAN-FD polls in nct6694_hif_xfer_msg().
 
-Every write now performs two GFP_KERNEL allocations (introducing a new
--ENOMEM failure path on writes such as GPIO IRQ clearing and watchdog
-pings) and two extra full-payload copies, while every read and write runs
-val_count no-op indirect calls (72 per CAN-FD frame, 144 per I2C message).
+rpt_regmap is an independent MMIO region with its own fast_io spinlock and
+is already read without ddata->regmap->mutex in nct6694_hif_irq_handler().
+Storing an optional rpt_regmap in struct nct6694 and dispatching
+NCT6694_RPT_MOD directly in nct6694_{read,write}_msg() would avoid this.
 
-Using regmap_raw_write() and regmap_raw_read() here and implementing
-.gather_write on nct6694_usb_regmap_bus (while retaining .write) would
-eliminate both allocations, both redundant copies, and the per-byte loops.
+[ ... ]
+
+> +static int nct6694_hif_irq_init(struct nct6694_hif_data *hif_data, int i=
+rq)
+> +{
+> +	struct nct6694_sio_data *sio_data =3D hif_data->sio_data;
+> +	struct irq_data *irq_data;
+> +	irq_hw_number_t hwirq;
+> +	int ret;
+> +
+> +	/* The chip is programmed with the SIRQ line, not the Linux irq number =
+*/
+> +	irq_data =3D irq_get_irq_data(irq);
+> +	if (!irq_data)
+> +		return -EINVAL;
+> +
+> +	hwirq =3D irqd_to_hwirq(irq_data);
+> +	if (hwirq > SIO_SHM_IRQ_NR_MAX)
+> +		return -ERANGE;
+
+[Severity: Medium]
+Can irqd_to_hwirq() program 0 or the wrong SIRQ line into
+SIO_REG_SHM_IRQ_NR?
+
+On legacy 8259A PIC x86 systems (such as noapic or !CONFIG_X86_IO_APIC),
+acpi_register_gsi_pic() returns the ISA IRQ without an irq_domain and
+init_ISA_irqs() leaves irq_data->hwirq at 0.  Because 0 is not rejected,
+SIO_REG_SHM_IRQ_NR is programmed with 0, which silently disables SHM
+interrupts.
+
+On multi-IO-APIC systems, mp_irqdomain_alloc() stores the per-IO-APIC pin
+index rather than the global GSI in irq_data->hwirq.  A GSI >=3D 24 on a
+secondary IO-APIC with local pin 1..15 passes this check and routes SHM
+interrupts to the wrong ISA SIRQ line.
+
+[ ... ]
+
+> +	superio_outb(sio_data, SIO_REG_SHM_IRQ_NR, hwirq);
+> +
+> +	superio_exit(sio_data);
+> +
+> +	if (!devm_request_region(hif_data->core.dev,
+> +				 hif_data->shm_base + NCT6694_SHM_COFS_STS,
+> +				 NCT6694_SHM_COFS_LEN, "nct6694-hif"))
+> +		return -EBUSY;
+> +
+> +	/* Keep the device quiet until the IRQ domain is ready */
+> +	nct6694_hif_irq_disable(hif_data);
+> +	outb(NCT6694_SHM_COFS_STS_COFS4W, hif_data->shm_base + NCT6694_SHM_COFS=
+_STS);
+
+[Severity: Medium]
+Should SIO_REG_SHM_IRQ_NR be programmed only after claiming the COFS ports
+and masking the interrupt?
+
+Routing the SHM interrupt before masking COFS4W_IE and clearing stale
+COFS4W status opens a spurious-IRQ window on a shared SIRQ line if
+firmware or kexec left them set.  If devm_request_region() then returns
+-EBUSY, probe aborts with SIO_REG_SHM_IRQ_NR already modified in hardware.
+
+Exiting Super-I/O after reading shm_base, claiming the COFS region, and
+masking and clearing COFS4W before writing SIO_REG_SHM_IRQ_NR avoids both.
+
+[ ... ]
+
+> +	ret =3D devm_request_threaded_irq(dev, irq, NULL, nct6694_hif_irq_handl=
+er,
+> +					IRQF_ONESHOT | IRQF_SHARED,
+> +					dev_name(dev), hif_data);
+
+[Severity: Medium]
+Why is nct6694_hif_irq_handler() registered as a threaded-only
+IRQF_ONESHOT handler when it never sleeps?
+
+The handler only performs inb()/outb(), a regmap_bulk_read() on the
+fast_io MMIO rpt_regmap, and generic_handle_domain_irq_safe().  Using
+IRQF_ONESHOT | IRQF_SHARED causes __setup_irq() to fail with -EBUSY if the
+ISA SIRQ is shared with any non-ONESHOT hardirq driver.
+
+In addition, child drivers (nct6694-canfd and nct6694-gpio) already run
+threaded IRQ handlers on the domain virq, so running the parent dispatcher
+in a thread doubles kthread wakeups per interrupt.  Requesting the IRQ
+with devm_request_irq() and IRQF_SHARED avoids both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210091813.2572=
-606-2-a0282524688@gmail.com?part=3D11
+606-2-a0282524688@gmail.com?part=3D13
