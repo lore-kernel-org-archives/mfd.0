@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867896;
-	b=KJuaYaQhm4RibJN5d31SOzls0GzMh+PpTEoeU2NQnGHB7W1xfH0IxuaFByWm7WBgnNLm
-	 WFQmybL+wiWfF4lj2U4JJkOvCq1hz/i5/3dMV9OtiB5V3PU07DBmDos05QVRa3fERBEGF
-	 fO1/eYtwjPZiRJstl7q0OL/LkmjT1iCRjxjUyik8xzQBjNR9ikRoVLsfK+5+7kOwPxRdp
-	 vdWvn8MH54JWqGsX9owKIjcpunvyq4O3305b1/h5Sf2vQBqiAjb1q6o2NX6ZCvPy6SPQ1
-	 NGXY5NWpFgR2wzU6fu1CmsWouuvJeLrADikP+NOE2Tdd0zkXyb452+aZKF87JdRHiPA==
+	t=1796872904;
+	b=1nC7N9FPGS61LnhOmkSuS1l49+DrMU8IkBpZNx1m/YtM5CWl4L7XBYoBQe8WmOkHNhmE
+	 xCsEcapVzuPP53D2cKHIKvrDnK0UuJt4wMD1Umfra7jjdC8s9W5a5NYivbDjxk3shv3ZU
+	 J0Snjva92oKJ9/JUgtP+ScQ7jqhYsR8k3FBeP2XUUks2P9CQRrvTyCzVTVp0MtPIErr+q
+	 aCjHGecGxsgr3NN71Enb0WmeA33WlPKvZYeLXzuXBNbb8I80KLo9vXzbn6THVm3F0GW/f
+	 90AdP9czr3kd0IT2+695+1AdcJ20sCNGNxqpQiuLcS50jWqz/MXM1Sz2AYtkxysGY7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867896;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZAMiLbS53SuRfO5VHbPiooy6mlsh+LM5ClbXrIjVv8o=;
-	b=X2JTyW/i9DsGItaY4qNNyVQv54VLYNX+ZIvZdjcp9Vlf6YNeiPOIaopY/2GQ1jAhO2Jr
-	 mS6rXYSUpBdUMH48Aw9tdfr6PX0fQAIcWSb8JkQz7GRQmlyPmila5EqhAwaUP5VUm0TPa
-	 yBlDjpkj6mgyRKKeOwnOi70Hf12OgZX4rdF9RbKd00WOm2m32hyrndTpv+gBYaWp6dqWK
-	 GGmDF0xiAAiJxR2xxCiBCb7fUjL0nVy4TvQrXvNNYjT94PBjqXEUdXgfq/WN/o02Ct9Ea
-	 K6o75aepJahFSJCb/hCjI9b9/Gv1j363Mkhal1gl+KFhr8bCZCeg394+5PCxTDxzYxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872904;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=YbzvXjQjbwdpC+70KvP9YyIRT/URD/ZXMEEydTAv9Mw=;
+	b=XH2OXhXkrRujaGmXgmV4ZJepLg8OeqTVFxMAXhRdqGrX+iuXYGM1zrvh8KLpKeaJv6Kp
+	 ABnymSYOxaOiCJiHmDvYdv3RRoVFyRnFH0HdGM7mnUe1K1rZMmimZ4JYobAg0P/rP9FxE
+	 nJOVJ6cJo7UVUZp66HFBHowzivKqtCIgqPUkhQk4WzbSbj+5ViJ5miPoUWPRQD5KWs0f8
+	 HhQLEl7yXMPjVSboAsxx8gOXa9oyGQx4fAxvtYxJmf0DK1wd6GbdwmvrBmdkm8K8Hotz/
+	 5lcNjoQ+drbbJ5vFmnGOBgz8nKgdokzwXTdB7s8ybcNhm/TfOohfaMdGGKYMfXX8i2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn+Zdg5a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=T1w0vFzA;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF7606A31A
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 01:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E8E606A31D
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 03:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E8E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn+Zdg5a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4621F0092B;
-	Thu, 10 Dec 2026 01:58:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867896;
-	bh=ZAMiLbS53SuRfO5VHbPiooy6mlsh+LM5ClbXrIjVv8o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tn+Zdg5aNCU1GpYZ/TQrzN2PFUVPhk78tD0ZVDYQZ9pYG979ut/7CuOexlZEx2owe
-	 dEN/hPdxq8PSKiOPAteeR05NNvIwBfyitIusFSfnw+nijDRA6++cuuZ6djY87jBrl6
-	 Odf/opOSnnly3ZEHpGRGwiRUMxJhSLe08T0vEji4djWio+FCN/Y9AAcAzQtOgRHWzI
-	 cc7feUGD1Pmv/WGdbDVFAwcCO73TzzhEhXNyCi6w1H+r9mZTERLH53m/K4UjV1OD8W
-	 iLEoJtHoelk5JeAKq+r/Ke87PqlJjwO6LPHnwYhvqclefz5cT7aTpLCaIuDZTPCd9y
-	 e2qKlLR1s6kIg==
-Message-ID: <sashiko-outbox-259976@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the
- prepare stage
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weihong Guan" <weihong.guan@gmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261210014155.1436295-1-weihong.guan@gmail.com>
-References: <20261210014155.1436295-1-weihong.guan@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=T1w0vFzA
+Received: from PC-202605011814.localdomain (unknown [58.241.16.34])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706353809;
+	Thu, 10 Dec 2026 11:21:38 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Samuel Ortiz <sameo@linux.intel.com>,
+	Milo Kim <Milo.Kim@ti.com>,
+	runyu.xiao@seu.edu.cn,
+	jianhao.xu@seu.edu.cn,
+	stable@vger.kernel.org,
+	Siying Cheng <chengsiying@seu.edu.cn>,
+	Xiaohan Li <xiaohan-li@foxmail.com>
+Subject: [PATCH] mfd: lp8788: Free IRQ with the registered dev_id
+Date: Thu, 10 Dec 2026 12:21:11 +0900
+Message-Id: <20261210032111.360429-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,74 +60,62 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 01:58:15 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25df8874003a1kunm030d18c3726a3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSk8eVhoZSR9NSBhISUkdTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJT0pVSk1VSE9ZV1kWGg8SFR0UWUFZT0tIVUpLSEpPSE
+	xVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=T1w0vFzAUR5jOxkObk2WTfiY0BwPALRSievtZ4mttahPZedcOKuxP93M8Ht85WaKgav0lol+FRESmLfvQ1/A9tw5aGPLo1T8ZfnfDzCq7zsyK68zVQW/S4Fg/F2OLaUAyVr+z/Jsg/HfwFpSBXkC+Q7MgVhwA8MGaMM1lAvJN+c=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=YbzvXjQjbwdpC+70KvP9YyIRT/URD/ZXMEEydTAv9Mw=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mfd: rk8xx: Fixes trailer cites non-ancestor commit a9c8cbec9f5d
---
+lp8788_irq_init() passes the struct lp8788_irq_data pointer (irqd) as
+the dev_id cookie to request_threaded_irq() and stores it as host_data
+on the IRQ domain. However, lp8788_irq_exit() calls free_irq(lp->irq,
+lp->irqdm), passing the struct irq_domain pointer instead of irqd.
 
-commit 68559b4a34b1b9a0d3077901a0cfcdc3f84e05e2
-Author: Weihong Guan <weihong.guan@gmail.com>
+Because the dev_id cookie does not match, free_irq() warns about freeing
+an already-free IRQ and leaves the threaded IRQ handler active while
+lp8788_remove() or the mfd_add_devices() error path in lp8788_probe()
+destroys the IRQ domain and devres frees irqd, regmap, and lp. A
+subsequent interrupt can then cause a use-after-free in
+lp8788_irq_handler().
 
-> mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
->
-> Since commit a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in
-> atomic phase") rk808_power_off() runs in the final power-off stage, with
-> interrupts disabled and from an atomic notifier chain. That is right for
-> the I2C PMICs, as the Rockchip I2C driver does atomic transfers, but the
-> RK806 is on SPI, and the Rockchip SPI driver always sleeps on its
-> transfer. Every power-off of an RK3588 board with an RK806 now warns:
->
->   reboot: Power down
->   Voluntary context switch within RCU read-side critical section!
->   WARNING: kernel/rcu/tree_plugin.h:330 at rcu_note_context_switch+0x39c/=
-0x3e4, CPU#0: shutdown/1
->   Call trace:
->    rcu_note_context_switch+0x39c/0x3e4 (P)
->    __schedule+0x9c/0xddc
->    schedule+0x34/0xe0
->    schedule_timeout+0x80/0x104
->    wait_for_completion_timeout+0x74/0x154
->    spi_transfer_one_message+0x3c4/0x640
->    __spi_pump_transfer_message+0x1ac/0x480
->    __spi_sync+0x2a4/0x428
->    spi_write_then_read+0x11c/0x200
->    rk806_spi_bus_read+0x54/0x88
->    _regmap_raw_read+0xf4/0x174
->    _regmap_bus_read+0x44/0x9c
->    _regmap_read+0x60/0x108
->    _regmap_update_bits+0xfc/0x14c
->    regmap_update_bits_base+0x54/0x80
->    rk808_power_off+0x64/0xfc
->    sys_off_notify+0x40/0x6c
->    atomic_notifier_call_chain+0x5c/0x88
->    do_kernel_power_off+0x54/0x6c
->    machine_power_off+0x18/0x24
->    kernel_power_off+0x80/0x90
->
-> Keep the I2C PMICs in the final stage, and register an SPI-attached
-> one in the prepare stage, which may sleep, as it was before that
-> commit. Sebastian Reichel proposed the same split in 2024 [1].
->
-> Seen on a YourLand CodeBook (RK3588, RK806 on SPI).
->
-> Link: https://lore.kernel.org/linux-rockchip/20240730180903.81688-1-sebas=
-tian.reichel@collabora.com/ [1]
-> Fixes: a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic pha=
-se")
-> Assisted-by: Claude:claude-opus-5.5
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+Pass lp->irqdm->host_data (with a NULL check on lp->irqdm) to free_irq()
+so the handler is properly unregistered and synchronized before removing
+the IRQ domain.
 
-[Severity: Low]
-Should both the commit message body and the Fixes: tag reference
-128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
-instead of a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic
-phase")?
+Fixes: eea6b7cc53aa ("mfd: Add lp8788 mfd driver")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Co-developed-by: Siying Cheng <chengsiying@seu.edu.cn>
+Signed-off-by: Siying Cheng <chengsiying@seu.edu.cn>
+Co-developed-by: Xiaohan Li <xiaohan-li@foxmail.com>
+Signed-off-by: Xiaohan Li <xiaohan-li@foxmail.com>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+ drivers/mfd/lp8788-irq.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-The cited commit is not an ancestor of the current tree, which breaks
-automated stable backport tracking and history lookups.
+diff --git a/drivers/mfd/lp8788-irq.c b/drivers/mfd/lp8788-irq.c
+index 476bda247ec5..359f4f445b0d 100644
+--- a/drivers/mfd/lp8788-irq.c
++++ b/drivers/mfd/lp8788-irq.c
+@@ -187,8 +187,9 @@ int lp8788_irq_init(struct lp8788 *lp, int irq)
+ 
+ void lp8788_irq_exit(struct lp8788 *lp)
+ {
+-	if (lp->irq)
+-		free_irq(lp->irq, lp->irqdm);
++	/* The domain's host_data holds the dev_id used to request the IRQ. */
++	if (lp->irq && lp->irqdm)
++		free_irq(lp->irq, lp->irqdm->host_data);
+ 	if (lp->irqdm)
+ 		irq_domain_remove(lp->irqdm);
+ }
+-- 
+2.34.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210014155.1436=
-295-1-weihong.guan@gmail.com?part=3D1
