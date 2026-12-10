@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941904;
-	b=XBZHSXIfbUXsjZaicetCgH/U8YM8/RgTgkxCz9SNh2emzfCjYeNNLv/6kBjvkKNg720Z
-	 lF6wwEDxffckdJhRehzxnbDwqyWuNSx7yoWJ8Nw4tqs6NTth4Hz1ikWNeZd3O/4K197Vq
-	 xLl2h8bnuNln/RhBInM0a8V1ZH75Exwcq3VRhJEpMk+Zjh+1paurhqw+wIf8z2jCOSGVC
-	 f8xrHJe8ToeN9+VBt3WD1XhFT4Eq2R7Ry2e3XosELJqlMlxqWaJn/Az91TRgYOCRFZ8Eq
-	 jQNYkaCPxDgGPrxKS46ShBlzSuWDBWIwnK27EpBG4L40r7kOR0b5zRkhof7KMBjzH6Q==
+	t=1796943168;
+	b=Ws18/7PTfQwl6ujtpx5WcujP0AyN7p2kvwEzDQI9/xYRY9CTTuKCwhKp0HwmDDrSp24R
+	 Dv9hmBjGn7A0sPzXmJv+WHirFdPYiojegEpb3VInHUkqcmkqu69531JGzVHbZN0FXZBBR
+	 rbuqaVF/qWhkBm5WLnoGNID2KqGM2nNWNeFrpPU1eP/AxUw1ZfpIHNaDG7MCuzEpaxCpH
+	 C8qENkdAb0yh0nRD9/YNMJJ53OQkF/pTPa0fHEMIKChaMl0eybF1DMHmZUdR3GcHt3UCb
+	 pWhkKciagM6+1gkEr3v+r7vTnnA+OOmVtU70nlW9aM9zcGhAlCwdxKnkFoOV+4YPWDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941904;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=y9SZmDD/Vq9JB4L5FqKou7CG5l0V1Sg4H/cDOnXngJ8=;
-	b=GCVOcoT5yTTG4Mt9JtWSQSW8PX+xJhUWryHyVofeOXr92QPIwegL2t4tIYOH1qkeKS4K
-	 km+CPxTN7MqQhD5/yMh+YhCOU1pvl2ftTqcaGABJDTUAMJkX+qD0vH0zu2aNJidpFRwV6
-	 w78KCp5rpVQRZ5ypROVK6hlQHPlRuCd0BJZgMHstWnE+k39yiojmYWmbIBKAvykqTm+DD
-	 ezl1nDx0DxP+C0veTF0DTmoTaTTy6bk3NIJ+ZISUxKaxsxs1gjR9JnxXKXKdE+zHrsrEC
-	 PmCiToUPcUfCUK4GiJzhC9oiyXXDxbFzCGdVgOwLp/kJ54HW8dZnf6um4BfYnOsZ5Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943168;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4kimT4wBZ2L/cd8YtwrEjwIbNOUOCCSFWNRNPgArtcM=;
+	b=DL8ZSkwpfrwIsaphU2lSFqOIfCSZe/8kK8E5IQaumeWhX/a2cH30b/+n8acCDmx7C5R3
+	 wn7fe0Nd5cS9bOfv3pBZ/tLepCXpImRIReTscosJNdbXyEKPMPTQ0oVsYXPkymiyAGoER
+	 /td2mKEI8KfqUuQAWUDfrN/06gBhrOxfACO5oVQlpCGylR2A12pnuKnVLixunk9J0EkO6
+	 HSLTrPmHAbd5hrrCPR3OYt2Di5HSERykZ2xjbT2XrN2BhOP5BGBdW1LPoFSS9lIkT8e7r
+	 yFe6U7gZMZ7dYffDhEWul+esso40JY0UKPmvcBUf3LbqVLvGIj1A9psoga/MYmNJ04Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=aw+cIJKS;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdnxL245;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693F9606A31D
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 22:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 693F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE55606A325
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 22:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=aw+cIJKS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=y9SZ
-	mDD/Vq9JB4L5FqKou7CG5l0V1Sg4H/cDOnXngJ8=; b=aw+cIJKSnM01aajWK5Vf
-	b2usJEAL6J87zcBatbwRFgkH+7pykDiDshs92yZzJ7LlIF2oQ0dOYIL0OWb/sY/I
-	wI9HhVR7ElOqAeak/JNspLyK7t48qhD5tliTsCXm4aL/njWnJ9UZLnZZzoIo8CRN
-	W65EAySmp/BXv6L6ymgbsHFJDiknK6+Eg6Y4kF4LKz4QHUJ+44x9PwS6bOVKy5vc
-	Z1lJvsumWNFbLR+m6xOzNy1AtFsnpye0nDnzKDkz6TUNbg4YXfc51ZkS8n3gPi8o
-	elTu8sR1aybCFzKv6gcIQlNHf/N0/s/ST+EeKalZ/V/D1k348BfpXs4IDhAk5fza
-	fg==
-Received: (qmail 937947 invoked from network); 10 Dec 2026 23:31:41 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:31:41 +0100
-X-UD-Smtp-Session: l3s3148p1@A9OsI09iFtUujnuq
-Date: Thu, 10 Dec 2026 23:31:40 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
-	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH v2] i2c: add subsys_i2c_driver() macro
-Message-ID: <axsoTGWMI7uXJoLC@shikoro>
-References: <20261202-add-i2c-subsys-mfd-v2-1-56f2cb2ac752@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdnxL245
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B870B1F00A14
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 22:52:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796943167;
+	bh=4kimT4wBZ2L/cd8YtwrEjwIbNOUOCCSFWNRNPgArtcM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=JdnxL2459eez89g1Bu300uP3mm4KYbaijbI7+BUzA6ooARCF1KhpDFrYawzaJr13+
+	 X6MChU/yzDaB9ufD3kqRikNGoW4+BGGd6S+OkPg/3BtslSHiTE7LoxEGyblLK4nQyx
+	 SmvFAceCLJVtka8xMNh1/+xOCofZbqDF0ncw2Tk+sHrZhhKizmIvR+zMaZRzRmpsEl
+	 2psET3ywPUvZPPYE0skFyFL5AZh2XM1MBjI1moqAlsmPV28l6HM3uWkL/8lhPH7Y8F
+	 YyJTFd+i5YdPvhNLjyxaSHMrSL5nvoxib6yNdXP78N0s9pXALx1u6CYpHx6gpqo4ow
+	 cktUkOEUyTHPw==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso10993e87.0
+        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 14:52:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHqcHqnWl+uoPadMVYa2+2ZsegYJHUYGtrrQojSakuqBz40YBE3z9Sg1a7o89YIxfxfbSc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEb5pPuSMY7rwqpAHYWfY/WxsJo7/cxCAGL8zDTUjUQMmcByTOc
+	c/Ym9gzDr01p6l18pg8PHKFP++YWor68R3cPpylNY/iUe/GymCAU3gJYh0oD2ml+O52LI7aYaxJ
+	sSbsWnl9cAag50UL1IpEG/vuBs1sqMh8=
+X-Received: by 2002:a05:6512:224b:b0:5c3:17b3:3772 with SMTP id
+ 2adb3069b0e04-5c5055696f7mr144872e87.63.1796943166544; Thu, 10 Dec 2026
+ 14:52:46 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -64,48 +59,71 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sS2FZy5h4YNQiQJ+"
-Content-Disposition: inline
-In-Reply-To: <20261202-add-i2c-subsys-mfd-v2-1-56f2cb2ac752@nxp.com>
-
---sS2FZy5h4YNQiQJ+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-3-wafgo01@gmail.com>
+In-Reply-To: <20261209080629.24676-3-wafgo01@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 23:52:34 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
+X-Gm-Features: Aa3M54oqKC2CWJfs4XwuK0FraitRp3nsQ5x7uxDkHAZopd2juwZBwmq8ldEl9Vo
+Message-ID: <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/4] ARM: dts: broadcom: bcm47622: Add TWD and MDIO
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
+	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 05:43:21PM +0800, Peng Fan wrote:
-> From: Peng Fan <peng.fan@nxp.com>
->=20
-> Add subsys_i2c_driver() so that I2C drivers registered at the
-> subsys_initcall() level can avoid the open-coded init/exit boilerplate.
-> It replaces subsys_initcall() plus module_exit() and is a parallel of
-> module_i2c_driver() with the init call promoted to subsys_initcall() when
-> built in.
->=20
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Hi Wadim,
 
-Replaced the old version with this one in my for-andi branch, thanks!
+thanks for your patch!
 
+On Wed, Dec 9, 2026 at 9:06=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> wr=
+ote:
 
---sS2FZy5h4YNQiQJ+
-Content-Type: application/pgp-signature; name=signature.asc
+>         axi@81000000 {
+>                 compatible =3D "simple-bus";
+>                 #address-cells =3D <1>;
+> @@ -126,6 +134,19 @@ bus@ff800000 {
+>                 #size-cells =3D <1>;
+>                 ranges =3D <0 0xff800000 0x800000>;
+>
+> +               twd: timer-mfd@400 {
+> +                       compatible =3D "brcm,bcm47622-twd", "simple-mfd",=
+ "syscon";
+> +                       reg =3D <0x400 0x100>;
+> +                       ranges =3D <0x0 0x400 0x100>;
+> +                       #address-cells =3D <1>;
+> +                       #size-cells =3D <1>;
+> +
+> +                       watchdog@80 {
+> +                               compatible =3D "brcm,bcm6345-wdt";
+> +                               reg =3D <0x80 0xc>;
+> +                       };
+> +               };
 
------BEGIN PGP SIGNATURE-----
+Is the watchdog really inside the timer like that?
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsbKEwACgkQFA3kzBSg
-Kbbs2RAAtPfO5Cyx8JiFJNoOLoWpRh5iPDx05uu2ZRRM91gqJuXAnnOzTSAuk3jG
-Yip3y5DAwzIbT5KV1RLs1fkNco3L5GJfnVLXHdZhKzvdDmujb8udGkt0yCvXjspI
-IbBW7KvJ35RhfY44GB9UoVinBwXDzCJE8pLJufNT6/Tqh3jLaORElWflt3EahKRK
-RQ9IGPVse/hQtzXR6QLoJLOSwjIrckIyCqjNAYnCf8sIUN3VhV+0scnpJg6+nGPR
-oP5Nhi9Y77OcHpmsigjygbIiLkNuapC0kv/6nnFlokJ5T0jH3/gUleLRPSMHd9rg
-gQjWYHdvDJ8sB/Zzb8cpw48uGX+A/nk4w6q+4QD8rDZw3hG7VulZ6Cc7TT3iwe6k
-ORqa7/iQPujIWZ28gP2MaIT1RlfyBeNUbH00oalB170QU+whax5izvnxtfYYM59G
-UPYAjsUtwgp49Tzv1vLnEUcPnW8CwKD1SEiegjs6LUBV4nwtKM4Eya82wvMY/TSn
-wxLRtJi/flMlpvJk8Yw3hIQ5PYx/QkGyoXgacfI9y6BtbmCMjfs/vg5ZScryuhEF
-+qX9CHKWyfWnYKl/m6fi9Ld1p2JjncuRjQDSlyJvqsz0E6JaO2koQh1+omsnSGJP
-2IrEgKat4eNo4cIM9EcDsaTJU6c1YvmySJDol8eU/Q9Or8NHkwo=
-=RjQy
------END PGP SIGNATURE-----
+Other BCMBCA platforms do this:
 
---sS2FZy5h4YNQiQJ+--
+                watchdog@480 {
+                        compatible =3D "brcm,bcm6345-wdt";
+                        reg =3D <0x480 0x10>;
+                };
+
+There are indeed a timer at 0x400 as well but no-one
+bothered to register it yet.
+
+The Broadcom people should confirm whether the watchdog
+and timer are really related or separate units, because if this
+is better all other device trees should look like this as well.
+
+Yours,
+Linus Walleij
