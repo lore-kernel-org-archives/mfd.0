@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899181;
-	b=lm0iGVLqg7d9mgnlS8pVdbTamk7+jtoFn1fd2p1RPlTDI+nx6XLXegR65vyjilZjBpqI
-	 gW+L2F5vXZgyBP2u0NQcXPgALv6ERjVHN+kCYvGo9Quz98mMM0cFXZxmebn17bZUmedEB
-	 By7pdwiH33rEbqdtfU5n81aLaXrxesE4avMwEG5en2KO9DW9TeJTLKG4MbK98AmHPCK2x
-	 iH4WTg5ZmyeLy/Qc5iMF0ahrzXRWGo6jpjLOMizwi9zzCRPa9o5sS71eeLX5j0TesrF/y
-	 C7qhIs5Ons3jiW3FNQPEtrHQJun9vLQMbhYHoTfYy1Ow2Zyod1wOGBXK7cUjbtyOJ+w==
+	t=1796900972;
+	b=4b+cxBtjiHQPe83qnWaJq1LSmzOsPOv7P/iGtpCe8RzYEWmp/FbJFvbbbd2u4EBIdKyJ
+	 yJv3+nGV6VJBlcFQmV7R5nlxt7U14/TZv+ov87GuzifrKAeOW0b0Qrrl3uq6rY8jvorn6
+	 kp8KQY4MdFT9O11BRcwdgBYgvQhBnI/B36d0/rreE7jWiJ7iz/gzRoiyn3Es8KKpFD4VC
+	 MSjnLG8VMBoeJRu2w3Nk4pTWKPQ9VA3+DkiPMP6NbCsbiDxpCTi7H3r1DA/NsE+xEMrZ+
+	 OHp57naHqhCEqAYfsKyHspi/Kz5ms03xpri4ShupBhoBGJ5CVQTo8OQkZmdbfDk6xyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899181;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5Puui+ORyQ1ie1mSYvASjIOaxgE7idvquWhYxND+gYg=;
-	b=Ygi982QD0E14uPoGUiLWZz9iVXjxBAbb0Jx+Y8OrwT2GxYvWlDE45UT9UEulNdJXnoaQ
-	 Rl9VRpJlTuwhIzJLR8gXlzzBEWstbp8lMst5DbKyPVAkS/HIOmwSUXDPzse84Ri0bw5TG
-	 r9wrxJeiCDgxn9zv+Nq56UpFmqxo+CGehd1ALWzb7OvdeCXY4tE5UMQ1eUXoxrXQXBzNZ
-	 h6W15amq8ojYTk/tUSaCICx42SDlnkMIR+0BYpJ8eRABZWzV+/gv6WD4GOn9cq3+wWdIS
-	 kay+ID5JFLs5kn2R7J/to9alr1Sbpc14J5oWT9XySPJZlWC2mT5jPC7AC6o033oiDng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900972;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=0CFczmd9w+gZtNhryJI4cx69gQKtx9NBBYn4D+9PoUI=;
+	b=jQE2Os9AoQB5ny8jQYAOw5UWWJhU3O/4Lh9O3E45J1Mk7yX2RnvMwKLkoWvjQ+oP+FF1
+	 GKz7p/N1Fee9gmw7FT01aN604+9idrtnoS8hFDwziiCVGYnx3HOAe9fH+RWrc6b5YViXF
+	 hUJ+/9pmKY+maH+THQLqaIavgRzyJyXXLdaBD7zsR5Gpr4U0YL0pefaT/e35tN8UtAjvD
+	 2/g8aUTMw4c36tjBhkdx48VPBWAGXsL9NRkVrLFshbWpBv0P2HJBeCZp7x88DUQK+vNVy
+	 2oM66rF37YlUkkl26sHixuWgo7kfKb4pCepUu8STRMYCW+HCTIjdRVcLFb/7JjNSBBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od3RHyci;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=lDplD2Ky;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC1B606A31A;
-	Thu, 10 Dec 2026 10:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5566C606A339
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 11:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5566C606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Od3RHyci
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2C71F0092B;
-	Thu, 10 Dec 2026 10:39:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796899181;
-	bh=5Puui+ORyQ1ie1mSYvASjIOaxgE7idvquWhYxND+gYg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Od3RHyciscIwN7BhuisgJlrU/rG+yzfTgrZcrbH1jBTtpZF2/CGt5csn4FsDS3yld
-	 nphkjWx3SawJpxjE9JFGBusyM66DdoiKJ7058GsujU4YmrfQ+hRiatGUuvQxzonoy+
-	 4HiMOCxqls3bYpcBqXMWJ3JL47hoKcmWufli0qJSaldkLj9gqZxfhFNNUnR1yfS7Dg
-	 kWEO3tfPce3mN+9Sd3ps7vt1fUF9VouV8Sy2K4wJO5DQalnBUyB8NJg43EZ+ouFqlo
-	 zOjD64YNfDxkjb54LpCn1ubYCx8jXVXzLk1bDMdPzb2xK7AFhuSn9vXavdUPxsdmm/
-	 T8RFQV397WlnQ==
-Date: Thu, 10 Dec 2026 10:39:36 +0000
-From: Lee Jones <lee@kernel.org>
-To: Lakshay Piplani <lakshay.piplani@nxp.com>
-Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
-	alexandre.belloni@bootlin.com, broonie@kernel.org,
-	mfd@lists.linux.dev, Frank.Li@nxp.com, lgirdwood@gmail.com,
-	vikash.bansal@nxp.com, priyanka.jain@nxp.com,
-	aman.kumarpandey@nxp.com
-Subject: Re: [PATCH v23 2/5] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub
- and on-die regulator
-Message-ID: <20261210103936.GC49569@kernel.org>
-References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
- <20261129090506.101213-3-lakshay.piplani@nxp.com>
- <20261210103828.GB49569@kernel.org>
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=lDplD2Ky
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jlVMb4M6Lz5B7RT;
+	Thu, 10 Dec 2026 19:09:15 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796900955;
+	bh=HdgJVo9r1x2YWd3pws53T7GGUTnIrXHluv4lKZBNleU=;
+	h=Date:From:To:Cc:Subject;
+	b=lDplD2KyPbEh+wM2dC98bf8AyKsL2Rd8+8NqDYFLZALrsYiig+7HeIgKSogO5J2C3
+	 pDSgPli0w4x+w6PVgtk8TubrsFKu/37tX8JJTEwpi3UX31N5S1hWEdfN1gFIdcvOO5
+	 UYCjSo0XHnb0acBK0eAuFHqFLS9Jr32xAPgWyZZ5lNpArz4L8LyNbttc769F0kYiRD
+	 tm1QBNBiSrrocMA9wOtcDjjNu+0gxC/nEAqJIUeSHpL5sPdrk1+qQZlcq3guRxvUYI
+	 akFbNyHa8mt2i0++Xk8QbYvV4IE05oy2J+qQRVGZImJsIaFOQFq+7ArjETtrhOn8a4
+	 fH49oiVzLK5EQ==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6BAB9EsO018641;
+	Thu, 10 Dec 2026 19:09:14 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 10 Dec 2026 19:09:17 +0800 (CST)
+X-Zmail-TransId: 2af96b1a885d866-e669f
+X-Mailer: Zmail v1.0
+Message-ID: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
+Date: Thu, 10 Dec 2026 19:09:17 +0800 (CST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,41 +69,51 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210103828.GB49569@kernel.org>
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <lee@kernel.org>, <mfd@lists.linux.dev>
+Cc: <tony@atomide.com>, <linux-omap@vger.kernel.org>,
+        <support.opensource@diasemi.com>, <patches@opensource.cirrus.com>,
+        <ckeepax@opensource.cirrus.com>, <alexander.sverdlin@siemens.com>,
+        <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYzIDAvM10gbWZkOiBGaXggYW4gb3V0LW9mLWJvdW5kcyBJUlEgbWFwIGFuZCBlcnJvci1wYXRoIGJ1Z3M=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BAB9EsO018641
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 10 Dec 2026 19:09:15 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B1A885B.000/4jlVMb4M6Lz5B7RT
 
-On Thu, 10 Dec 2026, Lee Jones wrote:
+This is the third revision of three fixes from the [PATCH 0/5] mfd
+series posted on November 7.  The 2/5 twl6030 change was not commented
+on and is not resent; the 5/5 gateworks-gsc change was applied as v4.
 
-> On Sun, 29 Nov 2026, Lakshay Piplani wrote:
-> 
-> > From: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
-> > 
-> > Add core MFD support for the NXP P3H2x4x (P3H2440/P3H2441/P3H2840/P3H2841)
-> > family of multiport I3C hub devices. These devices connect to a host via
-> > I3C/I2C/SMBus and expose multiple downstream target ports.
-> > 
-> > All variants share the same register interface. Read the implemented
-> > target-port count from DEV_CAPAB, so no per-compatible driver data is
-> > required.
-> > 
-> > Signed-off-by: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
-> > Signed-off-by: Vikash Bansal <vikash.bansal@nxp.com>
-> > Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-> > Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> > 
-> > ---
-> > Changes in v23:
-> >  - Rebase onto v7.4-rc4.
-> 
-> This has probably gone on long enough, so I'm going to apply this.
-> 
-> However, I would like you to follow-up with the following changes please:
+Shao Mingyin (3):
+  mfd: tps65219: Fix the TPS65214 main IRQ bit mapping
+  mfd: arizona: Free only registered diagnostic IRQs
+  mfd: da9052: Balance the parent IRQ wake reference
 
-Sorry, I missed that Frank had comments.
+ drivers/mfd/arizona-core.c        | 48 ++++++++++++++++++++++++++++++++--------
+ drivers/mfd/da9052-irq.c          | 12 ++++++++--
+ drivers/mfd/tps65219.c            | 15 ++++++++-------
+ include/linux/mfd/arizona/core.h  |  1 +
+ include/linux/mfd/da9052/da9052.h |  1 +
+ 5 files changed, 59 insertions(+), 18 deletions(-)
 
-Please fix this up in the next version instead.
+Changes in v3:
+- 1/3: add a comment for the reserved bit 6 entry (Lee); pick up
+  Alexander's Reviewed-by.
+- 2/3: separate the struct definition from the array declaration and
+  declare the loop variables inside the for() statements (Lee); pick up
+  Charles's Reviewed-by from v2.
+- 3/3: assign the result of enable_irq_wake() directly and add a
+  supporting comment, and add a blank line before
+  regmap_del_irq_chip() (Lee).
 
--- 
-Lee Jones
+v2: https://lore.kernel.org/all/20261127121734430rp7P_HaHukJyZYs7OMQjx@zte.com.cn/
+v1: https://lore.kernel.org/all/202611071607376342uPiYA9rHRC7ZI9Ix-8xh@zte.com.cn/
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
