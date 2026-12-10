@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906516;
-	b=qnJZ8ZC23pGN7eSkGMrzPrM11oJjXCn6eobrqVeHirY4ER5rMhwtJelKATDVoW2bcZbk
-	 rLvvLlCbpnzVfqawMGuPl93V410HF6vYcn9mzLOSAqYQLoApVtEHWvLHYQNpOs4upRAhO
-	 P06e9HbIZJwL8rmD2W1Fz9RWqG89Rl5cxw0Wkr63EIL1cYNp0pnrlWm6XpWrMwW4x+Gsz
-	 c3gGebYYKj8Ln3c6ieU9hzc2tMSzsIfej51pL/UIbn65mNtydffUUx5BP6fXqmtInkLK0
-	 fHQUwO1OnlMp9xRIcwb7fd25oZgUO+jjMrIEaqG74E0s2uhql+nWGxyCy7LLrErJQwQ==
+	t=1796906627;
+	b=NvxgsDet1f12ywGYBizBIVz0tSTQRHfOzBTXQYqyBbqn3mpaD0qw5Q5flDLtJ7prB2Ib
+	 kgnvyLVd8Sae0CDW1MH/LM8XBVFOksZ+nVoUBd2Gcu9DbcVx6kuYSyd4OyIb3YkO0La/o
+	 ZEDaZ+EYvUsZ8C8WQNAooJhGmtptYijdHGJdarVLBlY0FbEMCA9JO+Yf2E5Wc2emNMq5l
+	 b5zd7ETKva29e9i/ot7qYVgQLVq7Ekxpieqk1bMia32O9t1f98Yma0pg3COUVpbm3Q7LK
+	 X7oMIbkqKf2da0g/Qykh6e7U0JZnhDkF690K+qPeOUpGp+PVwBdb6S5VZK2Cr3iR7Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906516;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=23ml3ycINYIFevoyXsanRO1jXREn9SvBwR5oMxWHGI8=;
-	b=g55m5HoWIXVaeelkd0m30Q8finArKkKeI719JcI3VnZ8eXNcoujiWZ6XsN3VKQSZ8Msw
-	 uKJVAxlz7WCsJsjLWRBBljNpOS7w4XYyjAJvrsDfQU7NnmfhyDLKKKVllCn6/Pcdi7Vlz
-	 moWffWN7Tjt80UmykvRSMOhDJSJTMnuUoB/n9DCqJg0SxZRTnxKkPm4ohMTYA1LxbrIZv
-	 JYUUQQDYh9ZMgMbMLLgeMqheN1eLWqp4LLHI0kKjzrZ3zyE2k32ypMgvchhSs81TBvGNr
-	 sQ9OmoXsoc3hcYuNs9YuWlICbofkTtQqQ8WCzMWtGjotzlUyrde62uRae6XIAbxaSaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906627;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=wOZrxeVStya+igWIptccyprufdVvnsuMIbkmWjz5DYc=;
+	b=R4jk1WeVxEi8Y3NSUJAytOijeO7kNmK2oho13SDAjsdqIfccse9Ow1G7/Mfm8+Kijh6p
+	 i8L/NrtQe60T7lZGTOjj7NdAzKFws0xDCE6c7OJmrWklSqk4o68NEKnv89EaCcrW8e2yA
+	 i+lL3Yp5srkrT1G3PDvRgYmUpOojSihEAYbTzFLe4RcTWRznBRYCwVkCxNxppjA1ocIva
+	 8BLkPGNaAEWIZ9u+yeICh/e9FTloKyxgquv7XrD106rYa3Fao9WYulyYaAxRG3nkog4LQ
+	 aqgSW7oboIi72bs/jytZu3kkkLNoaPk5Zd2QclZ9Tfptwevk3R8lq3pIoWp2vHOeL4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irvgBU8r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RPcjENxj;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B7D9606A31D;
-	Thu, 10 Dec 2026 12:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A717606A31D
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A717606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irvgBU8r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EA051F00936;
-	Thu, 10 Dec 2026 12:41:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906516;
-	bh=23ml3ycINYIFevoyXsanRO1jXREn9SvBwR5oMxWHGI8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=irvgBU8rEFivev76S/nutgS+pIMWyTVDC4okvhNFjIfdHRnOMWPaQ3gEjbZVsBXRU
-	 TMEOBwItaqPvQYt8sGBKI2SxjLA3tO4bCEn6IZfmt2CpPbgR4YDNwfmbkgcviCWtMp
-	 yesULpZ+d55zGT5EJhxoU4Ij5CYLjHlXG+YpBP6+XTyVbfi2L8uvvvlxxfQGAekJCq
-	 h49Q/sXlqQNoghT/1EL0LdvKP1Aaa+kch4LX/aKuUTGY+Fs0+Z8EcnDn/JrBhrbiG+
-	 gxG8fh22C+SRceu5qYG9VJs3eAG0mZALL/oTNDjiCAmKoBZeKd1RuGS/3X8YrQA6Zz
-	 PKVsj7XI3Fycw==
-Date: Thu, 10 Dec 2026 20:41:52 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Daniel Balint <dbalint@google.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/2] mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-Message-ID: <axqeEA4zaDk4Bt1X@tzungbi-laptop>
-References: <20261208115556.3427527-1-dbalint@google.com>
- <20261208115556.3427527-3-dbalint@google.com>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=RPcjENxj
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 707699a48;
+	Thu, 10 Dec 2026 20:43:42 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: andreas@kemnade.info
+Cc: aaro.koskinen@iki.fi,
+	khilman@baylibre.com,
+	rogerq@kernel.org,
+	tony@atomide.com,
+	lee@kernel.org,
+	gg@slimlogic.co.uk,
+	sameo@linux.intel.com,
+	grygorii.strashko@ti.com,
+	linux-omap@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH] mfd: twl6030: Fix potential stale IRQ data on removal
+Date: Thu, 10 Dec 2026 20:43:41 +0800
+Message-ID: <20261210124341.149796-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202131202.529b502c@kemnade.info>
+References: <20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn> <20261202131202.529b502c@kemnade.info>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,14 +65,30 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208115556.3427527-3-dbalint@google.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25ffb1d5b03a1kunm99193cd79325f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGB4YVhgYQk1LQx8YH0wYS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=RPcjENxjLB//vwEuD0EHfyodWvpxn06G4s6HXb1uGHVD8jREay2Gpbv7itWSvQlXFDNNvhmZpAybYiW8mJgBPMfLsGfDIg7lVBU341Lt4U+jorRd/0BWI+E/10Qvj/Py/4JdiWVB8uVWtIsVL5jN+JfMct+iN/pAAohSHNOnQoM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=wOZrxeVStya+igWIptccyprufdVvnsuMIbkmWjz5DYc=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, Dec 08, 2026 at 11:55:56AM +0000, Daniel Balint wrote:
-> Load cros_ec_pwrmon driver when the ChromeOS EC advertises
-> EC_FEATURE_PWRMON.
-> 
-> Signed-off-by: Daniel Balint <dbalint@google.com>
+Hi Andreas,
 
-Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+> Can you point to the commit invalidating that note?
+
+Yes, it's c7a29ed399bb ("mfd: twl-core: Clear twl_priv pointer on
+teardown and probe failure"). It added of_platform_depopulate() and,
+for TWL6030, mfd_remove_devices() before twl6030_exit_irq() in
+twl_remove().
+
+I should have mentioned that dependency in the commit message.
+I'll include it in v2 and move the loop variable into the for
+statement as Lee suggested.
+
+Thanks,
+Guangshuo
