@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866937;
-	b=HZHm2pY7deLdY6QdaSymPqV76uYyMOAPzTR4P1ccPVyvx1K3sUQaImsjGOUi8ncHuKv8
-	 cS8wthpYiF1L9iP2q0Krn/0yj+NduUzbSwQOZNY+306jquib0lpyHyTCczojPYlDU+bFq
-	 iAm72+TraHdaVGCUPV5dqCWeQtSC5qHfR/+uuqE7D9E5AOBSSZ/+zz5WKAHAOyIWfQUeF
-	 PpLeZbIJxRE9+op1SCnsxoTUYbbIozMzoZtdGystqiq6OQcFgSEzzPgfafK+znpcj/aR/
-	 QPCBS+EhT5bTcw4nu4UYeQN43GdInxpODwc/SzXxAG3GFI8ZdapLGeOWAYt6AaybWlQ==
+	t=1796867896;
+	b=KJuaYaQhm4RibJN5d31SOzls0GzMh+PpTEoeU2NQnGHB7W1xfH0IxuaFByWm7WBgnNLm
+	 WFQmybL+wiWfF4lj2U4JJkOvCq1hz/i5/3dMV9OtiB5V3PU07DBmDos05QVRa3fERBEGF
+	 fO1/eYtwjPZiRJstl7q0OL/LkmjT1iCRjxjUyik8xzQBjNR9ikRoVLsfK+5+7kOwPxRdp
+	 vdWvn8MH54JWqGsX9owKIjcpunvyq4O3305b1/h5Sf2vQBqiAjb1q6o2NX6ZCvPy6SPQ1
+	 NGXY5NWpFgR2wzU6fu1CmsWouuvJeLrADikP+NOE2Tdd0zkXyb452+aZKF87JdRHiPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
-	b=vuKt+/oHyLfHXUcz7A3Hc1tTwSknjTKp50ofe5KUHJ1sPTu75+co5FHfLliSRC+c9ycb
-	 sVZ9Rb5gYLch7ldTQv+QinLlXwFZoFfV0Jhm+6nvs5ccBvFXg5BN6znb2ELW+0wLLvitL
-	 y+8OZleTkC6uSVb1bjLzi+gSXB2tZ39g64fazmpT0+Li2acWRfM901j5Wi7C0VaKQvcAV
-	 5HSOh2WbLtY/gpyPKis53Syu5BP/daV05sGeOxjdXu5qpuHWmuh6+gv2G4kW00d3pb89h
-	 eGrIJHz0kdV/J2NKHFwldcplaFOwcY93g3cfeqqX4pUX6DAEdWX+KZsi3LizdNHbn0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867896;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZAMiLbS53SuRfO5VHbPiooy6mlsh+LM5ClbXrIjVv8o=;
+	b=X2JTyW/i9DsGItaY4qNNyVQv54VLYNX+ZIvZdjcp9Vlf6YNeiPOIaopY/2GQ1jAhO2Jr
+	 mS6rXYSUpBdUMH48Aw9tdfr6PX0fQAIcWSb8JkQz7GRQmlyPmila5EqhAwaUP5VUm0TPa
+	 yBlDjpkj6mgyRKKeOwnOi70Hf12OgZX4rdF9RbKd00WOm2m32hyrndTpv+gBYaWp6dqWK
+	 GGmDF0xiAAiJxR2xxCiBCb7fUjL0nVy4TvQrXvNNYjT94PBjqXEUdXgfq/WN/o02Ct9Ea
+	 K6o75aepJahFSJCb/hCjI9b9/Gv1j363Mkhal1gl+KFhr8bCZCeg394+5PCxTDxzYxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzzIxb6F;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn+Zdg5a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6745606A31D
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 01:42:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6745606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF7606A31A
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 01:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzzIxb6F
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33fb4680717so260102eec.1
-        for <mfd@lists.linux.dev>; Wed, 09 Dec 2026 17:42:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796866935; x=1797471735; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
-        b=OzzIxb6F+18BWPg6KyEZzCE4DqHQcv+T0mGnKPJrkgr7uNobRglSLYSSay83Nz6qYC
-         JeAmH/YQLE5eNd5w6a9gQqadje7gZRpqPUGiJrMGe3IOoieDNAEHYHkSqWl3LNYIhr5z
-         tii0m/A0E7DyJYBQMM2NxhMQF3MWRPBpKm9BrcFocda1Z/LDJB03LKma5oLQMrVxZYjl
-         qR5ivuPhxhQQK/yzyrGBBVASzen1G5cQjbMavzLdFLyvqfmnuPw6Q0GFRRoO+PoD0Xuf
-         tqaAgDAahKDl6op0Rfz7pzdX5Vd06tIJuOVl1u3ZQk4Dk5uwbLlPuzGHvERz8kXuyDcL
-         0i9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796866935; x=1797471735;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aUSj+71LuQS8cLnawRJXygvQDwqNzGJnPmigcYzJPbs=;
-        b=x5BHlmcQdFLOQywPnzIQe0Ug9gPwG/9Impg0BKeFempxNSVI7TFyT0jUNoTGO4P3wi
-         aBr4z3Joh8388cH5DtD+twerEdToJ1lS/TqdkWb3xoXy4qbrKdE4Qa66jDLKOQf7/IzQ
-         +ELbXmZRYeeAWQrbJbQt7EwNHUFs8sOkcQrxSv+q7PTAwq+gtp+kodHW7dziJbMUyWPR
-         cy9Bky1AdLbO2esq31+DkZudy/REMru8i6X8KdfR4le2DdFWiVSlWCl1GwGg+5oda1gM
-         LSWSWhkOZq24VvYr31xYPx8mPoi17yJRINJD4thDBtU43W4+tebHjzTf7BV3WYSCiAf+
-         LsQA==
-X-Forwarded-Encrypted: i=1; AL+hErHCokJQyYJo5eTVWqbBskh8RShe6s/+b87o1P+f5vEBcSbqJTJ9SnUx0spdY8xnB/4NG60=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG95/1pPRD4eqn/Xbdm4BdvK3JxMYR/KK8mgIxDIFw+rZd6LyEs
-	aAoSVVdg39m971omQC6gxwVntme8kPGgJfgIrfynOqmYjsFLQ+X5iU3x
-X-Gm-Gg: AZFdTZearTeEFc/15yH8QIQ5XC9JRaU5/v2JRfEk8CN1YAfDgcXeNTQpdrXm99uvgiO
-	NzutwJsqHXKMf2qWRrEvmbCCaHAdHEGtQxrodSuyqT+kcBV4MAeecadM0jwcSdnXCU7wsvv22AZ
-	/EOFwtwrfdMlbUwGkP/okjRgrUREsLo/qfE92FidvwU1H2z60qtuHphVeDXH3FDCp8g9+3gTYCp
-	ha3G5bptlaKEqEm0FXtFKCas1dcwzyxslOtqa94EHF7ERxpmfJ17doQpWRB2pp/19gApyt4i8iQ
-	cBx5YIEWKDXFPUz6eeAT3AKgCAWt7ZrhNw+riacBF94jW+QMG8BT8hWSL21CWcpX+suxiqh27OM
-	+Z6pZtjx7W50vayo98D/KomS/ArI4bOxF+FsKIvAe4di6Reg0hiXsFn0f553QBmclaO1t/HDl9+
-	IxBmMxDauc+ZQTQJzxJIuda+nBKl16kEHEmlt3XTIzirjlspXeEMdDDWHEvDwTOeyAnCQVz3i2r
-	nQRkHQrGy3qu/d5dCs35EpVQwdqorNR/ZDpUSPX53efSqVzm+8tg45kIgzWXvEBfYwHuAPIIDug
-	o8FjJIeAqhVEXMW1VrgT+8U2/sPz+bNE7yfmaf07S3BhcMlbmzfRPCPtMNAKk0Z0+nZLAy7sgDo
-	=
-X-Received: by 2002:a05:7301:d813:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-389bc346eb9mr4540979eec.20.1796866934732;
-        Wed, 09 Dec 2026 17:42:14 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befeb416sm15943566eec.29.2026.12.09.17.42.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:42:13 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Eric Anderson <ejona86@gmail.com>,
-	mfd@lists.linux.dev,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
-Date: Thu, 10 Dec 2026 01:41:55 +0000
-Message-ID: <20261210014155.1436295-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn+Zdg5a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4621F0092B;
+	Thu, 10 Dec 2026 01:58:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796867896;
+	bh=ZAMiLbS53SuRfO5VHbPiooy6mlsh+LM5ClbXrIjVv8o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Tn+Zdg5aNCU1GpYZ/TQrzN2PFUVPhk78tD0ZVDYQZ9pYG979ut/7CuOexlZEx2owe
+	 dEN/hPdxq8PSKiOPAteeR05NNvIwBfyitIusFSfnw+nijDRA6++cuuZ6djY87jBrl6
+	 Odf/opOSnnly3ZEHpGRGwiRUMxJhSLe08T0vEji4djWio+FCN/Y9AAcAzQtOgRHWzI
+	 cc7feUGD1Pmv/WGdbDVFAwcCO73TzzhEhXNyCi6w1H+r9mZTERLH53m/K4UjV1OD8W
+	 iLEoJtHoelk5JeAKq+r/Ke87PqlJjwO6LPHnwYhvqclefz5cT7aTpLCaIuDZTPCd9y
+	 e2qKlLR1s6kIg==
+Message-ID: <sashiko-outbox-259976@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the
+ prepare stage
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Weihong Guan" <weihong.guan@gmail.com>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261210014155.1436295-1-weihong.guan@gmail.com>
+References: <20261210014155.1436295-1-weihong.guan@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -100,134 +60,74 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 01:58:15 +0000
 
-Since commit a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in
-atomic phase") rk808_power_off() runs in the final power-off stage, with
-interrupts disabled and from an atomic notifier chain. That is right for
-the I2C PMICs, as the Rockchip I2C driver does atomic transfers, but the
-RK806 is on SPI, and the Rockchip SPI driver always sleeps on its
-transfer. Every power-off of an RK3588 board with an RK806 now warns:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: rk8xx: Fixes trailer cites non-ancestor commit a9c8cbec9f5d
+--
 
-  reboot: Power down
-  Voluntary context switch within RCU read-side critical section!
-  WARNING: kernel/rcu/tree_plugin.h:330 at rcu_note_context_switch+0x39c/0x3e4, CPU#0: shutdown/1
-  Call trace:
-   rcu_note_context_switch+0x39c/0x3e4 (P)
-   __schedule+0x9c/0xddc
-   schedule+0x34/0xe0
-   schedule_timeout+0x80/0x104
-   wait_for_completion_timeout+0x74/0x154
-   spi_transfer_one_message+0x3c4/0x640
-   __spi_pump_transfer_message+0x1ac/0x480
-   __spi_sync+0x2a4/0x428
-   spi_write_then_read+0x11c/0x200
-   rk806_spi_bus_read+0x54/0x88
-   _regmap_raw_read+0xf4/0x174
-   _regmap_bus_read+0x44/0x9c
-   _regmap_read+0x60/0x108
-   _regmap_update_bits+0xfc/0x14c
-   regmap_update_bits_base+0x54/0x80
-   rk808_power_off+0x64/0xfc
-   sys_off_notify+0x40/0x6c
-   atomic_notifier_call_chain+0x5c/0x88
-   do_kernel_power_off+0x54/0x6c
-   machine_power_off+0x18/0x24
-   kernel_power_off+0x80/0x90
+commit 68559b4a34b1b9a0d3077901a0cfcdc3f84e05e2
+Author: Weihong Guan <weihong.guan@gmail.com>
 
-Keep the I2C PMICs in the final stage, and register an SPI-attached
-one in the prepare stage, which may sleep, as it was before that
-commit. Sebastian Reichel proposed the same split in 2024 [1].
+> mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
+>
+> Since commit a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in
+> atomic phase") rk808_power_off() runs in the final power-off stage, with
+> interrupts disabled and from an atomic notifier chain. That is right for
+> the I2C PMICs, as the Rockchip I2C driver does atomic transfers, but the
+> RK806 is on SPI, and the Rockchip SPI driver always sleeps on its
+> transfer. Every power-off of an RK3588 board with an RK806 now warns:
+>
+>   reboot: Power down
+>   Voluntary context switch within RCU read-side critical section!
+>   WARNING: kernel/rcu/tree_plugin.h:330 at rcu_note_context_switch+0x39c/=
+0x3e4, CPU#0: shutdown/1
+>   Call trace:
+>    rcu_note_context_switch+0x39c/0x3e4 (P)
+>    __schedule+0x9c/0xddc
+>    schedule+0x34/0xe0
+>    schedule_timeout+0x80/0x104
+>    wait_for_completion_timeout+0x74/0x154
+>    spi_transfer_one_message+0x3c4/0x640
+>    __spi_pump_transfer_message+0x1ac/0x480
+>    __spi_sync+0x2a4/0x428
+>    spi_write_then_read+0x11c/0x200
+>    rk806_spi_bus_read+0x54/0x88
+>    _regmap_raw_read+0xf4/0x174
+>    _regmap_bus_read+0x44/0x9c
+>    _regmap_read+0x60/0x108
+>    _regmap_update_bits+0xfc/0x14c
+>    regmap_update_bits_base+0x54/0x80
+>    rk808_power_off+0x64/0xfc
+>    sys_off_notify+0x40/0x6c
+>    atomic_notifier_call_chain+0x5c/0x88
+>    do_kernel_power_off+0x54/0x6c
+>    machine_power_off+0x18/0x24
+>    kernel_power_off+0x80/0x90
+>
+> Keep the I2C PMICs in the final stage, and register an SPI-attached
+> one in the prepare stage, which may sleep, as it was before that
+> commit. Sebastian Reichel proposed the same split in 2024 [1].
+>
+> Seen on a YourLand CodeBook (RK3588, RK806 on SPI).
+>
+> Link: https://lore.kernel.org/linux-rockchip/20240730180903.81688-1-sebas=
+tian.reichel@collabora.com/ [1]
+> Fixes: a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic pha=
+se")
+> Assisted-by: Claude:claude-opus-5.5
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 
-Seen on a YourLand CodeBook (RK3588, RK806 on SPI).
+[Severity: Low]
+Should both the commit message body and the Fixes: tag reference
+128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
+instead of a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic
+phase")?
 
-Link: https://lore.kernel.org/linux-rockchip/20240730180903.81688-1-sebastian.reichel@collabora.com/ [1]
-Fixes: a9c8cbec9f5d ("mfd: rk8xx: Register poweroff handler in atomic phase")
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
- drivers/mfd/rk8xx-core.c  | 16 ++++++++++++++--
- drivers/mfd/rk8xx-i2c.c   |  2 +-
- drivers/mfd/rk8xx-spi.c   |  2 +-
- include/linux/mfd/rk808.h |  3 ++-
- 4 files changed, 18 insertions(+), 5 deletions(-)
+The cited commit is not an ancestor of the current tree, which breaks
+automated stable backport tracking and history lookups.
 
-diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
-index 058cd4ed6..97b585354 100644
---- a/drivers/mfd/rk8xx-core.c
-+++ b/drivers/mfd/rk8xx-core.c
-@@ -761,8 +761,10 @@ void rk8xx_shutdown(struct device *dev)
- }
- EXPORT_SYMBOL_GPL(rk8xx_shutdown);
- 
--int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap)
-+int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap,
-+		bool is_spi)
- {
-+	enum sys_off_mode pwr_off_mode = SYS_OFF_MODE_POWER_OFF;
- 	struct rk808 *rk808;
- 	const struct rk808_reg_data *pre_init_reg;
- 	const struct mfd_cell *cells;
-@@ -874,8 +876,18 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
- 
- 	if (device_property_read_bool(dev, "system-power-controller") ||
- 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
-+		/*
-+		 * The power-off stage runs with interrupts disabled. The
-+		 * Rockchip I2C driver has atomic transfers for it; the
-+		 * Rockchip SPI driver always sleeps, so an SPI-attached PMIC
-+		 * (RK806) is turned off from the prepare stage, which may
-+		 * sleep. Drop this once the SPI driver can transfer atomically.
-+		 */
-+		if (is_spi)
-+			pwr_off_mode = SYS_OFF_MODE_POWER_OFF_PREPARE;
-+
- 		ret = devm_register_sys_off_handler(dev,
--				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
-+				    pwr_off_mode, SYS_OFF_PRIO_HIGH,
- 				    &rk808_power_off, rk808);
- 		if (ret)
- 			return dev_err_probe(dev, ret,
-diff --git a/drivers/mfd/rk8xx-i2c.c b/drivers/mfd/rk8xx-i2c.c
-index 161b25fbe..f6e137ba3 100644
---- a/drivers/mfd/rk8xx-i2c.c
-+++ b/drivers/mfd/rk8xx-i2c.c
-@@ -243,7 +243,7 @@ static int rk8xx_i2c_probe(struct i2c_client *client)
- 		return dev_err_probe(&client->dev, PTR_ERR(regmap),
- 				     "regmap initialization failed\n");
- 
--	return rk8xx_probe(&client->dev, data->variant, client->irq, regmap);
-+	return rk8xx_probe(&client->dev, data->variant, client->irq, regmap, false);
- }
- 
- static void rk8xx_i2c_shutdown(struct i2c_client *client)
-diff --git a/drivers/mfd/rk8xx-spi.c b/drivers/mfd/rk8xx-spi.c
-index bb85fe605..fba4b0582 100644
---- a/drivers/mfd/rk8xx-spi.c
-+++ b/drivers/mfd/rk8xx-spi.c
-@@ -94,7 +94,7 @@ static int rk8xx_spi_probe(struct spi_device *spi)
- 		return dev_err_probe(&spi->dev, PTR_ERR(regmap),
- 				     "Failed to init regmap\n");
- 
--	return rk8xx_probe(&spi->dev, RK806_ID, spi->irq, regmap);
-+	return rk8xx_probe(&spi->dev, RK806_ID, spi->irq, regmap, true);
- }
- 
- static const struct of_device_id rk8xx_spi_of_match[] = {
-diff --git a/include/linux/mfd/rk808.h b/include/linux/mfd/rk808.h
-index 7ffc904c8..1c3ac851c 100644
---- a/include/linux/mfd/rk808.h
-+++ b/include/linux/mfd/rk808.h
-@@ -1469,7 +1469,8 @@ struct rk808 {
- };
- 
- void rk8xx_shutdown(struct device *dev);
--int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap);
-+int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap *regmap,
-+		bool is_spi);
- int rk8xx_suspend(struct device *dev);
- int rk8xx_resume(struct device *dev);
- 
--- 
-2.47.3
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210014155.1436=
+295-1-weihong.guan@gmail.com?part=3D1
