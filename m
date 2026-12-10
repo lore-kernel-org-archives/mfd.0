@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906126;
-	b=mEpPxvWwdUUczCWqTWguXMvedLRtqM+3dySOrrO3WoR6CoowJ4T0QKFrBX6D5aVqttqJ
-	 86YtEZBIB3FNS1/V2wpnH9EBi4+iXMdbadQTmGxstvoGQUI6M/WzfnOGaFJU5KdSTpbW7
-	 JL85PjS71NMuVuARcUTaINyGVxaSkx2L32F1CkbVVIHXRA/IK95rVqFvJ/iCLtdk119Jo
-	 G4zVEdVp56gfD4v3GKq6Rv9111KyLSo5Vl4N5u1QybtUaghhTgimd4bw0kNLKfIDMZdjY
-	 yAbX1RUKLnRU+1xirrRkRAK1FlEqqgGiu1btiUVH1ZR1R9Hhth0lmGgjtgIGcJBKJSA==
+	t=1796906482;
+	b=SCiFYW7IzIg7ij+jfO1gCW4YbKUGx1Sf7C1P5hgo6LCZIAheCoK7xSLk0V1ZqAUE9rjJ
+	 5bQbWTZx48o14S6Ig9sv+j+WXBDWiPvR3MwnX+Cvb+IbUreDfprQ8FOOW/+gGi4O/daNV
+	 /cq+j7Gz1v7y+czKWSWJ26WNWM427yUkymGlG10QfBs3vTpbclbDU1WoXvDZH+slt68/r
+	 6dciBSQzmFjKb+k46nEucTBC/j6hb4TUHsg8w8iRhXtd7JEs2P/rf2gVpw7ZWmWuiMl9q
+	 9FnivcLNcV8rKi9anwmeBCDbOl5q0yBMRGJYeRmcxh/H0EAft0419GIxlkAhWQa+0PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7qDvg7qutKZ78nYtGaqwaBS68lN995Zy6VnTYSUCJwA=;
-	b=xt+X2XV8hynFQN+JqOnecN5lopYrmXpteGPs8A2OFN+o45ShTjK11l6h1aWGcfNumRo9
-	 p4IKou0kLp0u98h9k6NYCaKmoxy/BHVv5Zdab0Qhy7SRu4j+NQk6ERINwJRpGRWc5B610
-	 gfJjyuZmMS57obEdYlSFow+UqrW0E4TZbmtH1qxFtJh7FH8wkWZESPahac2jMt6Tt1K+B
-	 hUz+0WBGIe0QXbL8285sY3qZysvgXfVe4ZTNnYzo4WJ+BGE/5HhlpXMa+nphNDj2ds+nf
-	 jvnYOKyREcdIESjOSEgxFb4eQQ4XDQG893Czs5sVAXZqPE+IOwUFjVHZJ+LJv5QQ4Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906482;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bz0ZET2vi2fhSyX177wxAY5jAfUXHe0mzwGb+MTpWT4=;
+	b=xnvLo2hSSToU3K0TXO3BajYc5ShTyLBxBxj5+ynIy7441LNZmD8LaffDh4CNXMBaKvMC
+	 zurGXA/jaf8MyN/1bpEGb/XcMLDNwP/HLAnlrvrsPgDPpK/1ARKP9N2AYyd/oC/kVPtS6
+	 8qsrX6qeWX+8lu8GLmcnfTV45bop0yxEjqIwsTFMb4RPNADhE5MXe8VoGUn8GrYTFrvhT
+	 JPVLoYsgDh6TqFnyYB4yz6WTqd2CJGau264ESbEX8xK/3WmWO/WFdY5LFTUrN9HIBIlFK
+	 jzKnU57W/C4zqxSmOnasK2gmOTSqZXXooT+J99XR81vUxYOE5uJ54Lc/olT4RKth8FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rq58RIGN;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNJOrAdl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45694606A6A8
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45694606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CB1606A31A;
+	Thu, 10 Dec 2026 12:41:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rq58RIGN
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-389abda70cbso2768789eec.0
-        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 04:35:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796906125; x=1797510925; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7qDvg7qutKZ78nYtGaqwaBS68lN995Zy6VnTYSUCJwA=;
-        b=Rq58RIGNlw4LtfPoNPrwQr1Qk/yEjafT0mOMrCoyd2HPW7h6eNcTa9di0v6U0fXhdo
-         h08xcz2YDU+pKJK4OHW+iHsaUvCItmHdJjAD9gjBcVpMFD8S9DVRFYSJfl16DqA3pNOf
-         /yEgF1o5JlKaOrNqlLZKc3XL+Mn0vJYMQPgp/gOvctxcHXO2P6o32b9QYV09xVReN9sa
-         avdzyOU6Qn8cNF4TK37fByQz4O9Tps5vzr83FAEzeUyngkxAm96FvsSCPIYfBqiMRdqI
-         yrl5m1rN7Jk8X70yiMBMgyhssqghw9VOjzM49izmqEDp5HcVRO/Vk5LUYzcApHrpAr3K
-         lRcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796906125; x=1797510925;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7qDvg7qutKZ78nYtGaqwaBS68lN995Zy6VnTYSUCJwA=;
-        b=A0BRQVuUJ48i1Mm8V4xKCzu7v+ZT9Gfron8ZKqCOxcET9N0sO2PvtWyrCgZsUDS0Z4
-         tgQcrXlcqJymWJPML2AEU2x68VlrgvPm7IaSTHBSiMFEpTcV6Rnv0DC8FikU/KqNytB4
-         fIKeogWqjVe3wAlxNSHO/mENsfLxAEUewF5+jo3obb6QWLMe7yrxJdmu4G3EMmTFrnmz
-         5FyNwI9xaiqVINNMQ1HFB3cXkQlmaMQ6HWcNhS//3zORvfodmXenYG6tMmoqCPYDIqK7
-         tETvRTykyFDAj8oJRWJfoVZXBGVI40rCbLLadBJ9ELwU1EeJ4m7WI1D7aCqDGsRcUtYd
-         5Q+w==
-X-Forwarded-Encrypted: i=1; AL+hErFBwZNzWthmxUjeQA9CmD1o+hggdKgjTLwq1mHbaMRJVeQUL1CBwnqCqfBBSt3drEY/n1U=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHgBL1B2voI+0kXsOOK4wEBiIH8FV8XKvefYTOrDQlfAJPPGKrr
-	xM2tjxh1udhxE2M3sOudG9PXruN7uisP3moHvl9/1aD+lwI4sCh77XAz
-X-Gm-Gg: AZFdTZfMSLEe8cr0tPA6lsgiqauVhR1+CxRWab4tb42jdMbmdcxjZQAmD5fWIe8F7Ll
-	JmiqgYrj3imjvXRyDa8X42ouGt4Wx5q6Gk7OVy1Ql9qKqkcSC6Hv38AAVWY5uKTCvvUPXrSpvC4
-	i+191Kvdg2ZA+1p3E95Pt+ho7BSc6oH4G0LJbhjtPiotLJonttvI8yGDGy9buN0jRkcj8/xNRMD
-	2flPpn00vB1rdhn5Oz588GTLI8ykCjBLdoWsUtPIlHOuR4rZvB+v9bA+hXsr5aZtqz+qd58XnYO
-	98Xg7P+JtLizUqhc/U1CDwauGIurChDg1nHoSKr4PJ1QZmSdVta5e97fP4h5gB6D27O0cvuYpYD
-	T07FpE2I6K7nXN0vXOwLrwsOa3iYohdpTde+2eES5I9Wh6DSR/7NZtgnbAI+z9KeeHhEaju1gb4
-	wxJqDHeVuCiHkldWTwhAEtaKApzxzhBhrMmWuQ+E0OjHock06dgR07AX+F5ZeXPakkVK80+tCVk
-	cKE/+PC3JXzsgS25sdXEeyTGCzoScaR1x3aGZWbkCCMsFBwc7dj6/n4rM3E9epbEaQI9YOqq9Vd
-	D8JTC9vnKlspoaphmawpZM5+0xx1WPpEJlmeDeOQgL2Dq4Sz3VpgiQl/s9JmXVYNsnjaid5Ja5W
-	bPb0/JzaJ5/QKhcAvI7iHMQ==
-X-Received: by 2002:a05:7300:42d3:b0:386:319b:fb0f with SMTP id 5a478bee46e88-389bc6597ebmr6158876eec.38.1796906125279;
-        Thu, 10 Dec 2026 04:35:25 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23cdbsm17294653eec.4.2026.12.10.04.35.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 04:35:24 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Eric Anderson <ejona86@gmail.com>,
-	mfd@lists.linux.dev,
-	linux-rockchip@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNJOrAdl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFA4B1F00936;
+	Thu, 10 Dec 2026 12:41:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796906482;
+	bh=bz0ZET2vi2fhSyX177wxAY5jAfUXHe0mzwGb+MTpWT4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VNJOrAdloyU8TvELCYJagYghkxgDqoHjWPz5Dy9A3O3O4E+7CSBxf20ElbbsNveh1
+	 flLNk3ebOUMlhcIUifEGkueCApgZiUdOMzobyIoz2Jr3uT94EZMDCb/V+oGmtkahOq
+	 76A4xKJ8H+C3HznWzOyGelgHGaNX7gjpfGQ1jFhB9lROUO0OUw3aji0oVnogbTRJcy
+	 BVnuGYrPLvwqXlIFSFJY5zVrC4BtyhD/6ibuQpAPV+Ny5nxXXTSWhyt2SxQEOqClyT
+	 Kxt+7U3hxchxzmtVOgQOJqot+KFjr5+xXm+7bdhrsctPskKFANdee8YeXyCRwt77fa
+	 d4Q/mpu1GCwPw==
+Date: Thu, 10 Dec 2026 20:41:17 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Daniel Balint <dbalint@google.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
+	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mfd: rk8xx: Power off an SPI-attached PMIC from the prepare stage
-Date: Thu, 10 Dec 2026 12:35:09 +0000
-Message-ID: <20261210123512.1471995-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <3L_JAPuKRd6vUV2gKjd6UQ@sntech.de>
-References: <20261210014155.1436295-1-weihong.guan@gmail.com> <3L_JAPuKRd6vUV2gKjd6UQ@sntech.de>
+Subject: Re: [PATCH v4 1/2] iio: adc: add cros_ec_pwrmon driver
+Message-ID: <axqd7QKlal1MZ8Rt@tzungbi-laptop>
+References: <20261208115556.3427527-1-dbalint@google.com>
+ <20261208115556.3427527-2-dbalint@google.com>
+ <axk87KPkjKPdnHep@tzungbi-laptop>
+ <20261210111106.1332754-1-dbalint@google.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -104,22 +64,50 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210111106.1332754-1-dbalint@google.com>
 
-Hi Heiko,
+On Thu, Dec 10, 2026 at 11:11:06AM +0000, Daniel Balint wrote:
+> On Wed, Dec 09, 2026 at 07:35:08PM +0800, Tzung-Bi Shih wrote:
+> > The patch looks good to me, but Sashiko raised [1] a few issues worth
+> > addressing:
+> >
+> > - [Medium] iio: adc: cros_ec_pwrmon: stale MKBP events corrupt subsequent
+> >   latches
+> >   - I'm not sure there is a good way to prevent delayed MKBP events from
+> >     corrupting subsequent latches given the current protocol.
+> >   - Skipping in cros_ec_pwrmon_notify() when queued_during_suspend is a way
+> >     to handle the suspend/resume case.
+> >
+> > - [Medium] iio: adc: cros_ec_pwrmon: PWRMON MKBP events trigger spurious
+> >   wakeups
+> >   - Avoid treating EC_MKBP_EVENT_PWRMON as a wakeup source.
+> >
+> > - [Medium] iio: adc: cros_ec_pwrmon: missing PM ops allows latch during
+> >   EC suspend
+> >   - Stop latching during system suspend.
+> >
+> > - [Low] iio: adc: cros_ec_pwrmon: timeout race discards complete latch
+> >   snapshot
+> >   - Check received < st->num_channels instead of !ret, in case the last
+> >     event arrives right at the timeout.
+> 
+> Hi Tzung-Bi and Jonathan,
+> 
+> Sashiko findings have some relevance, mostly when it comes to
+> userspace triggers tied to suspend events, which we don't implement yet,
+> but plan to. Since for both of you the driver looks good, should I
+> address these findings in a separate follow-up series and apply v4
+> as-is, or would you prefer these folded into a v5?
+> 
+> I was planning to send a dedicated suspend/resume-related follow-up at a
+> later date after the initial driver lands. This would keep the initial
+> series focused while cleanly covering wakeup filtering,
+> queued_during_suspend handling, device PM ops separately, and let us
+> test our userspace pre-suspend latch flow end-to-end.
 
-On Thursday, 10 December 2026, Heiko Stübner wrote:
-> With a recent change to the SPI framework [0], we now can also do atomic
-> transfers - so this late poweroff for example natively.
->
-> So this is definitly not needed.
+That plan sounds reasonable to me.  I'm fine with addressing these in
+follow-up patches.  I'll defer the final call to Jonathan.
 
-Thanks, I had missed your series. I've tried it since: on 7.4-rc6 with
-this patch reverted and your v4 applied, the CodeBook (RK806 on SPI)
-powers off from the final stage without the warning, and the board does
-switch off; restart is clean as well. So please consider this patch
-withdrawn.
-
-Thanks,
-Weihong
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
