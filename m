@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920509;
-	b=XJBjg9jR94ilv1rk11BIoOMBzqtApM9yt4U0vWuz+maVjpbBOQ3O0O4bw3s1dJvW1qn5
-	 yaTE/pEvbKmdpBZMQNgBZYmlYKizMy9pCpV0EcUQA1xUdXkhWIHMTkhMpZi4/wiaF4OqC
-	 Mj4HNEKbmYOI7wIwUi9MzbO87JXbroYcKO2Lw7FNAt7CPiEtm8NpENoC5JzPx546q53nQ
-	 wu3OP+p3PUj9Dpd6sqIHQm8BRwpxcDsbyJsGkR6GsFhc675Lvz4X8hwx5siJfY0Fl4fuD
-	 8P9EoCwIn6MnALjJP+4HSoiCiSLQVIg9lNkdzClopjk5wHoRGtCKyu/xmMUkqcYOXlA==
+	t=1796922097;
+	b=PKfEUAEmeqKZgnUuc9qP7yKWZe3X4+COPv0V9TwCjpfxYuz5v2EJapBWcRbKq2zs22qX
+	 ukH/qYB6yVbwAS5GBmeAw0nmXgQ/F33ROEgGxLfKOSJGphtZjsifpmos5TEZv4mFxZtxJ
+	 2JGd1lhrssGDC6F4alv9GTyMM89je7aLP4gN1fxe5AZ9+JRTll8xocmQzMOhndFN9LFhQ
+	 DsJTJPsZYSQ0q9HqE6Y9/GKm3vAjBMkNKQAH77f+nlrzg9+WvG9mCFkRP3ldt9WUYIrc0
+	 Je8I1AbH3gYLy9YQ3E8uY+CvQVV2P5YwcvMjhqVIt1AQraqBSC/NKrVX59Te13njIHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BfnEymCp17J/b8a89yR3WOMa5xAs8fANPRT00lKF5g4=;
-	b=2LY29dI2Y50DNSJM3IAV/bGyT91qsnHrw7VLcxz0hl4upv0hVzMiL7AGTgqLBKqoS5fW
-	 UpMb1LZiTwtKfISrikTlfXyzvibhDVjB129M1EdBCm+CBZ+aqLbuNWLmGzdCEAsbTTB++
-	 1UsuwXLUy1eQx1M+aeIun66fRfEw9MbtuyGq3QvPbH7XeE0uhNCK0Uxs67RuNUSIwPJ4z
-	 Sy9TMheYf599W4k0Ol6M5ZZtJOvX9dX7Ct48xflULUMAM9Vw+Ld97bPzjHMipA+whYKiT
-	 IFAIgn/Az2byCk54jetui/V76jUMj00Igi7uxUGLWa9UEFpd1FEANObqZ2OXuPSaBmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922097;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lfUhLF1oU87QzQ+e0hlx0dKLbfEDVq9OgokgFP1OVKY=;
+	b=pvAct1SXTQkXwJkGnY6iwu5dkoW8OUo4ed2lU25dh7iGbYnb78WJ+OHfamUoMGXKMjS6
+	 D90OXLIvnue2+6etyCrMYCIH/V1jVV0UJD4PRWPA0NUGLnZRHNShWxHxlyhNTq4E4nzcn
+	 8NVyjFBE2RMDtxCLAkivZx9SDB1kGy5gtzN38vxFhtLmXBJwaCZiqpz6b4FdrftXcpvJh
+	 WGRdDiqP/m4rakQzovAK/9yQLGfRgN5O178/BHWNO3AJrON7hzaQgimq1++4BRo0gfqXc
+	 oCDEUzJvCw8DXu8iaWWbLQeXBUss80N524DjH4RSfWvrepiM/v6FElU7lscJxpwuGrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNfHjnIN;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoThQdNM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2719606A327
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 16:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2719606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5C9606A33E;
+	Thu, 10 Dec 2026 17:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nNfHjnIN
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3866a784546so3398693eec.0
-        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 08:35:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796920508; x=1797525308; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BfnEymCp17J/b8a89yR3WOMa5xAs8fANPRT00lKF5g4=;
-        b=nNfHjnINU9GaO7kPc8ylfzoiN4oR2j19CEGxa9vWx/zSQ+VMsqmU18rE54OisBNaGj
-         2cGlhdCSmpJaOx5gbUKRxL5/cP+kNbGJaXYnoWPTGs8nQ0kXW4k3S+HjipAX/c0XF7dg
-         yjbZuhUQCRkeM/Yd6nyZZFdi0fK8Kxymj41mjn28DzEYz72KiKhQnJryPqI/OxW6QvlV
-         XM+Be1L9WC0ShZqwCbv6/urndGqjQddbtZzYlI6FIzODCdTyaQdAH+n9EzhwSlBqhvdp
-         Vn2CspNK1ecIML0WMz9PGOEiUYFByTxNDIR/WBkgdOtNWgPg8jx7rChNOIKqbXTCnhwR
-         wcbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796920508; x=1797525308;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BfnEymCp17J/b8a89yR3WOMa5xAs8fANPRT00lKF5g4=;
-        b=PK1pGOWz9oZ6bCPT/wcx14OJxnHNhNUWXQ2XMucP2hatd6RicvIv/F+rpl/Fijpjjo
-         YYP33GMRtEj1ND7Z8YRIEjrsRJCVVkpjpE1hcj7Yk1ew+2uWTARG6Psqlv9TdCC0HzDk
-         yRz2CIY20PqTP5n3C6N3ljHI0VsutUN94i0hfWXactKFy12U/ZGCHUEcp9DdXWyY5iBg
-         /mClk1ygWqUPJH6ANFZaXcRsUZc4/gvFB8Gv6BnJwKgLhumT7EHrM37G7UAoYs2U/apN
-         TJH1DinFBEb2Ec+W/wip5spFK0Wb7ZL52F6KdGWsvuisvDT+RhxjqSL8KLcQ9A71HnJ3
-         eJZQ==
-X-Forwarded-Encrypted: i=1; AL+hErFY5xQiT+AVbRXGjT/KkaZQ8JoaZCK20V/zYWdKLWKFsj81iBk0CLpgfa4caHFMVpj4Px4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHJRDmm1n+Seqylcw9MovS2vgbZpxI/DaPo35GVbOufMDxiF6Pe
-	NI8VC2z1f7GzeVm7jtp1G9z4qqF5zTxX+YBW71DVIoQ2kptODTOBrNIT
-X-Gm-Gg: AZFdTZeqNUiB7WWfn56bSlrU1b1eAfpQ6WffE03FkjCQQxP4/rx+lBNQ/jDI7Z1nU7h
-	RIEkeA8qd6j6T5wfSzuFoJLAwJO30W9BECDPWAyJjBRBOmriiQBpMh/5JNZeaZTJfDviv6glewz
-	M5b+PWJS4rMR0xKagZG/CatDGKboeuLG7iQOiALZdmhvfopqquDURTzhs7jSeJNSvl792IUvu7q
-	EBKLf+gO2DrP28KWNyxMkmgrxkzO26+4K9bQaVFoPZn4b/yMuuuHLKtuHR2mLF/DWvQVOE8G0eG
-	Lrk1hoR1KCxopvsJdDA1wKAU8YjU1+8AZI9gXQ4/YNRTqryCe093tmr5A4UELEUv13WMfNLRja1
-	bnjydsON8Evc71NXqIBcDWDwADH7EnSKPrZyyMCPuaapPLKWKh27ailbX5SW1zamUBJJkZTyUrN
-	s+fM+cphi8dGfRCIPlChAuIZJ2dbEJvufBizRDC2Escx8kIrfp0wsiYLEB9lvUNEP4dI5u1Cro6
-	m/neEkJYGwMG8x5ayb8Ol2/9IwxBHIL3qjhfEg/92dyhFvGw2qsGPDJL2FAPZqNvptiNrCtL4/y
-	40kqTlOswr0ziAzCsFEpb5X1HLOvsEJpYLofUVnFQVysUStgUw3NKrY9BmLcVRpXQIl0COL/B+E
-	=
-X-Received: by 2002:a05:7300:8cac:b0:383:600a:4577 with SMTP id 5a478bee46e88-389bc3749b3mr8377410eec.23.1796920507693;
-        Thu, 10 Dec 2026 08:35:07 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef931a7sm22636391eec.15.2026.12.10.08.35.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:35:07 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 6/8] mfd: bq257xx: Add support for Southchip SC8886S
-Date: Thu, 10 Dec 2026 16:34:47 +0000
-Message-ID: <20261210163450.1573095-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210150003.853955-7-jerrysteve1101@gmail.com>
-References: <20261210150003.853955-1-jerrysteve1101@gmail.com> <20261210150003.853955-7-jerrysteve1101@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoThQdNM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545F11F0092B;
+	Thu, 10 Dec 2026 17:01:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796922096;
+	bh=lfUhLF1oU87QzQ+e0hlx0dKLbfEDVq9OgokgFP1OVKY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZoThQdNM1Z0meiF/OQ8vUqTuwjcIvAliBBtXRqnZ4QIFlbhJqZ80vblXMjjACl9hu
+	 urKyulhC5wXmNFrY7WHlgGytOD2p5VH+MVTWJk4QkpCtmOx83wVdNJWbdZ9iNH19Pn
+	 v2Ch673sXQUFSzvv1nI4R5USszoEo4aUkIT3BRCxyUZULKoVSd+Nf+4Xk22ezUWz8O
+	 xM4TI64FwMQv79579nPNMgs0cE79KYN5etifKHfLbkRdlPYAHlJGdfn1UlOLvLhVA/
+	 PgXuj2bSWpcFTlupDjSmQTcIrUexQzCutk5fmevT/92j9IcGG0Xd4MU0IvTwPn9wpU
+	 bbL8+9nJDYP4g==
+Message-ID: <sashiko-outbox-261698@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/7] ASoC: codecs: madera: Add SLIMbus streams for
+ the CS47L35
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabricio Akio" <fabricioakio@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261210-madera-slimbus-v2-4-dab7c9fbcab1@gmail.com>
+References: <20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com>
+ <20261210-madera-slimbus-v2-4-dab7c9fbcab1@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -108,35 +61,96 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 17:01:35 +0000
 
-Hi Jun,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ASoC: madera: crash in qcom_slim_ngd_xfer_msg() from
+  madera_slim_remove()
+- [Medium] ASoC: madera-slimbus: madera_slim_id only matches SLIMbus
+  instance 0
+--
 
-On Thursday, 10 December 2026, Jun Yan wrote:
-> +	if (manufact_id != SC8886S_MANUFACT_ID)
-> +		return dev_err_probe(dev, -ENODEV,
-> +				     "Unexpected manufacturer ID 0x%02x (expected 0x%02x)\n",
-> +				     manufact_id, SC8886S_MANUFACT_ID);
+commit de6614ed32bf1433af158d38be207b255fa07047
+Author: Fabricio Akio <fabricioakio@gmail.com>
 
-A data point from a related part: the YourLand CodeBook, an RK3588
-laptop, has a charger at 0x6b that its vendor kernel describes as a
-Southchip SC8886 ("southchip,sc8886", "ti,bq25703"). Registers 0x2e and
-0x2f read 0x01 and 0x66: the SC8886S's device ID, but manufacturer ID
-0x01, not 0x03.
+ASoC: codecs: madera: Add SLIMbus streams for the CS47L35
 
-With your series on 7.4-rc6 (this patch's id-table lines added by hand,
-as our base still has the older table style) and the node switched to
-"southchip,sc8886s", the probe stops here:
+This commit adds a snd-soc-madera-slimbus module that binds to the
+CS47L35 SLIMbus device, manages SLIMbus stream lifecycles in DAI
+callbacks, and switches FLL1 to the SLIMbus clock while a stream is
+enabled.
 
-  bq257xx 2-006b: error -ENODEV: Unexpected manufacturer ID 0x01 (expected 0x03)
+> diff --git a/sound/soc/codecs/madera-slimbus.c b/sound/soc/codecs/madera-=
+slimbus.c
+> new file mode 100644
+> index 0000000000000..4743544dd4514
+> --- /dev/null
+> +++ b/sound/soc/codecs/madera-slimbus.c
+> @@ -0,0 +1,429 @@
 
-We have been driving it as "ti,bq25703a": it charges, and its charge
-voltage register reads 0x21f0 (8688 mV), which decodes the same at
-16 mV or at 8 mV per step. I don't have an SC8886 datasheet, so I can't
-tell whether it has the SC8886S's 12-bit charge voltage DAC and OTG
-range. Do you know whether the two differ beyond the ID? If they don't,
-a "southchip,sc8886" compatible (with "southchip,sc8886s" as its
-fallback) would cover this laptop; I can test it.
+[ ... ]
 
-Thanks,
-Weihong
+> +static void madera_slim_remove(struct slim_device *sdev)
+> +{
+> +	struct madera_slim_stream *stream, *tmp;
+> +
+> +	guard(mutex)(&madera_slim_lock);
+> +
+> +	list_for_each_entry_safe(stream, tmp, &madera_slim_streams, node)
+> +		if (stream->dev =3D=3D sdev)
+> +			madera_slim_release(stream, &sdev->dev);
+> +}
+
+[Severity: High]
+Can madera_slim_remove() crash the kernel when the SLIMbus controller
+tears down during an active stream?
+
+On qcom-ngd-ctrl, no runtime PM reference is held while a stream runs, so
+autosuspend calls qcom_slim_ngd_exit_dma() and sets ctrl->tx_base to NULL
+without resetting ctrl->tx_tail.  On ADSP SSR/PDR, qcom_slim_ngd_enable()
+calls qcom_slim_qmi_exit() before slim_unregister_controller().
+
+madera_slim_remove() calls madera_slim_release() -> madera_slim_stop(),
+which sends transfers via slim_stream_disable() and
+slim_stream_unprepare().  With ctrl->qmi.handle NULL,
+qcom_slim_ngd_runtime_resume() returns 0 without reinitializing DMA.
+
+qcom_slim_ngd_tx_msg_get() then computes a non-NULL offset from NULL
+ctrl->tx_base, and *pbuf =3D 0 in qcom_slim_ngd_xfer_msg() triggers a
+kernel oops.  Should madera_slim_remove() avoid issuing SLIMbus transfers
+once the controller is tearing down?
+
+> +
+> +static const struct slim_device_id madera_slim_id[] =3D {
+> +	{ 0x01fa, 0x6360, 0, 0 }, /* CS47L35 */
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(slim, madera_slim_id);
+> +
+> +static struct slim_driver madera_slim_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "madera-slimbus",
+> +	},
+> +	.probe =3D madera_slim_probe,
+> +	.remove =3D madera_slim_remove,
+> +	.id_table =3D madera_slim_id,
+> +};
+
+[Severity: Medium]
+Will madera_slim_driver fail to bind if a Device Tree uses a non-zero
+SLIMbus instance ID?
+
+Commit "ASoC: dt-bindings: Add the SLIMbus device of the Cirrus Logic
+CS47L35" constrains only the first reg cell (device index) to 0, leaving
+the instance cell unconstrained.  slim_match() requires an exact match on
+instance, and madera_slim_driver sets no of_match_table.
+
+With a non-zero instance in reg, the driver will not bind and
+madera_slim_hw_params() will return -ENODEV, breaking SLIMbus audio.  If
+CS47L35 supports non-zero instances, madera_slim_driver should match them;
+otherwise the binding should constrain the instance cell to 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-madera-sli=
+mbus-v2-0-dab7c9fbcab1@gmail.com?part=3D4
