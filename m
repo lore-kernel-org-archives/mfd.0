@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900975;
-	b=CO6SZS+/mUHzrgzeZyt58MKp3vWH1wXVl6kMODM1UBgOiHNsZhIH9EYXP8mTgzsuRQmA
-	 II+P7zaWygc4nBHBW1WjZVa4RYM7ClhNvN0DWURT8SZ46kt3j8Z0BRJV+h5FvnllmwtKP
-	 KY10gIVRGBa4APloTerqAZhuwzc9wcQ54lKvUGBRPNxS8S555IQKpjeKmQHDqmIna41Fs
-	 n5YjPpbCMKgZJHh7RtpjCUqLXJDjLGm8tKWVrwIzrVOoqdPMnYmH2l9um/L5PFVDy3ntM
-	 WaEq9pbpcrcMPO7Zk0sEPerN4dmeMhZOTaeb3rnIoK8jbY7wBMpQsyVkTsiCo+/w4FA==
+	t=1796900977;
+	b=npndFCKLK0AYA3Cf5PWzVbyp+K1pBGO9MbtAi8F+kVbj8PB0tvPT4YS18HtABIYoloL2
+	 XTe48JuY17+EuPWigXV3xwypUOllkg/M38YztnIdfViAkLXbUgza5z4ftQUbTPAAoWR65
+	 m/UvODkcjQ5JcT8TnApV9G1L3ThC/4ZzroMpFG0YVxGZG6IfR14RRt9UpxkAeV7e0HziD
+	 LcFHrsdREFqXW216I+z8oHN4IaS5kYml5emLKCVpI+S+kk12rx6cBv1J3SnHKG878APSy
+	 97q7dMe6LK9Z3ap1kzvc18sOi1gUbimHm9xMv+ZjaXZxtNhvT950MtBeGc9XfqzPDkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900977;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
 	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
 	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
 	 X-Fangmail-MID-QID;
-	bh=xjYSDQZ70OQUn2/U4CaFE7+R+KGtCqq6FU8H+ghpIgE=;
-	b=oR7oblZWnHIfgFG6cIkRl3M1cC/se7WejfAZtIs10nOSWFzX4t5SAJSc8RCNgVqb9iLU
-	 pr8mfBJPv4/DhW+T+RzGi/4p7UPUSaF6qfNcJSkc/TmoiTWY5X5JebG0FTh55lmhyfvCg
-	 zyEnyE2Fg0RmJLWSxZGDpXku1lR86F9vocvrWYXHw5hzx2dbmZGDC91nKr4hmNci0E6uo
-	 WGk7sP3JwoLlyCerHavTERsDFYDfnCKOA8HMbRGhs3HgSYztYdfYhkiqrKjVlQczlZL5w
-	 X7juQ4WDX3csF0zo5hF0Alkv6LeXmzaqQoeEg2+mfHm5asH/4IYrNCBmS1GC487kkcg==
+	bh=it29L4Bu7SBcMiZSQBgcmWEHaO+r2YNL0i4jcXSQYq4=;
+	b=nC8Mao5LtFTHhJEhxIkH/GilQ3JZfSHU4kgY8YzjHGZSRyFTGkJnFoIgJolbXUDCqPos
+	 wjFS9y5DCvejjbXeHf0hZWRDlp6jcEEDWAoaa0RIDTxp3yNn/7pDId0HvFObQKOIbc9o6
+	 sxOzsj9a0YFUItR6I0pN3IqR398vtao56pVZbpUN8xulOu8IrZCk4RJRYjhOFc7umMRPS
+	 K8400S4tOPt88J14zpFAPFmEutOOob7dst4+6cNlLxfXwjcgNIJw//BwPQdDzUTjHYIzM
+	 Zg1UopjjJ0WknC+2cY+3n/5PhFrGhUD7RDTS2Fk/SgfIH6KwSdkpihkaCDYiRk5wljA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=j0iRE6MK;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=dylIM6vx;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC6B606A68B
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 11:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC6B606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D08E606A6A1
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 11:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D08E606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=j0iRE6MK
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=dylIM6vx
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jlVMn5YNcz5B7RY;
-	Thu, 10 Dec 2026 19:09:25 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jlVMt0DTnz5B100;
+	Thu, 10 Dec 2026 19:09:30 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796900965;
-	bh=X/1u4WvkyQu5YyUzrWN5BzYMnwDrcT4J7OnC1wSBMA8=;
+	s=z202610; t=1796900970;
+	bh=l9I/nlVYTKd8tvU7BADfKC08V1IFWzNRNnkOI09rZSQ=;
 	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=j0iRE6MKOoUpo2UeAS6Z4O5qF1w2C+Ws+6Rgz1aXeIxkhtHgj0yi9kKUOgHVO/avQ
-	 scAA1BhWPcwzEkeFHzQ86JFBo2ES3KgF3bOPb8LLwYu9g2CTx08zFPprYV6EsQMCv8
-	 Z4jcl2L9d7xvwr6nDQa8WlYScQKIK/uhuobp+YfJ/CT29+D6hAGww4MHvQqsaWxDhC
-	 ZVuvDA9KVZ0SWs1gGCxq6KqjN6jmyQJhrXUL6MhRSlpPrwkqoUx3Dd7AUPQc+oU7AN
-	 x89a9uPxTaxHOsTYK07URVh+x8h5mRbACCIRXY1upHQThF28XG111grBUl6QKWdrhQ
-	 m3fPvOepA5oRw==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6BAB9JkO037985;
-	Thu, 10 Dec 2026 19:09:19 +0800 (+08)
+	b=dylIM6vxtHYwMUBvBrDlW2hW+zkF9+lNMTWE7qNyJX5LEBjDS9LVmwNnKSFhRznG4
+	 rlwNORuMIXadaFAIX4rrIudQoOeijOpPdGhnfNwuBRWcOrSRqJI5uRVN0ecPTcZSCU
+	 AA3QCSBVyrJpVZ818SgM2DNJF6pZf6sD/SA28c+im+ujoqowW051rMDv+wNhaea8MJ
+	 b8tt0+JQMcSSTkuH72DN6myPpzZ4VoG5/rfZPXANMlEarkeBM+q/z/A/geZPc9NXlJ
+	 QBidW8xNcfzmQ86LYE5cws9JlQlWNKo3R5JDAWD5NdUkZDoXWvLIvJD3jLedvLrc/P
+	 reuZe+tengw1w==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl1.zte.com.cn with SMTP id 6BAB9LS6018701;
+	Thu, 10 Dec 2026 19:09:21 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
+Received: from mapi (xaxapp04[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Thu, 10 Dec 2026 19:09:21 +0800 (CST)
-X-Zmail-TransId: 2af96b1a8861a62-e689b
+	Thu, 10 Dec 2026 19:09:24 +0800 (CST)
+X-Zmail-TransId: 2afb6b1a8864ed6-dbd1a
 X-Mailer: Zmail v1.0
-Message-ID: <20261210190921930Nnh1FVHqi5DMR_dS88kZy@zte.com.cn>
+Message-ID: <202612101909243706oJaEMkw0xhXtL7Ab3Y1h@zte.com.cn>
 In-Reply-To: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
 References: 20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn
-Date: Thu, 10 Dec 2026 19:09:21 +0800 (CST)
+Date: Thu, 10 Dec 2026 19:09:24 +0800 (CST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -79,136 +79,91 @@ Cc: <tony@atomide.com>, <linux-omap@vger.kernel.org>,
         <support.opensource@diasemi.com>, <patches@opensource.cirrus.com>,
         <ckeepax@opensource.cirrus.com>, <alexander.sverdlin@siemens.com>,
         <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYzIDIvM10gbWZkOiBhcml6b25hOiBGcmVlIG9ubHkgcmVnaXN0ZXJlZCBkaWFnbm9zdGljIElSUXM=?=
+Subject: =?UTF-8?B?W1BBVENIIHYzIDMvM10gbWZkOiBkYTkwNTI6IEJhbGFuY2UgdGhlIHBhcmVudCBJUlEgd2FrZSByZWZlcmVuY2U=?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BAB9JkO037985
+X-MAIL:mse-fl1.zte.com.cn 6BAB9LS6018701
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 10 Dec 2026 19:09:25 +0800
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 10 Dec 2026 19:09:30 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1A8865.001/4jlVMn5YNcz5B7RY
+X-Fangmail-MID-QID: 6B1A886A.000/4jlVMt0DTnz5B100
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-arizona_dev_init() requests three diagnostic IRQs before adding MFD
-children. If adding the children fails after any of those requests
-succeed, the probe error path tears down the IRQ mappings while the
-diagnostic IRQ actions are still registered.
+da9052_irq_init() enables wake on the chip IRQ before requesting ADC_EOM.
+The error path and da9052_irq_exit() leave a successful wake enable
+unbalanced, so the IRQ retains its wake reference after probe failure
+or device removal.
 
-Record which requests succeed and free those IRQs before IRQ teardown
-on probe failure and on removal. Diagnostic IRQs remain optional, and
-a failed request never leads to a call to free its action.
+Enable wake after requesting ADC_EOM, and record whether the enable
+succeeded. Drop that reference before tearing down the parent IRQ
+chip. The device can still probe when wake is unavailable.
 
-Fixes: 3cc729869475 ("mfd: arizona: Core driver")
+Fixes: ed05be56643e ("mfd: da9052: Register ability of device to cause a wake-up interrupt")
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 ---
 Changes in v3:
-- Separate the struct definition from the array declaration (Lee).
-- Declare the loop variables inside the for() statements (Lee).
+- Assign the result of enable_irq_wake() directly and add a comment (Lee).
+- Add a blank line before regmap_del_irq_chip() (Lee).
 
-Previous version: https://lore.kernel.org/all/20261127121738923LHjBUaCxdDRPGTYPDZBDV@zte.com.cn/
+Previous version: https://lore.kernel.org/all/20261127121741073W2BoV0DVn2BMW3wTrqImO@zte.com.cn/
 
 Build-tested on Linux-next next-20261204 with GCC 8.4.1 for x86_64.
 
- drivers/mfd/arizona-core.c       | 48 ++++++++++++++++++++++++++++++++--------
- include/linux/mfd/arizona/core.h |  1 +
- 2 files changed, 40 insertions(+), 9 deletions(-)
+ drivers/mfd/da9052-irq.c          | 12 ++++++++++--
+ include/linux/mfd/da9052/da9052.h |  1 +
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mfd/arizona-core.c b/drivers/mfd/arizona-core.c
-index 91975536d14d..57ed6acb2e61 100644
---- a/drivers/mfd/arizona-core.c
-+++ b/drivers/mfd/arizona-core.c
-@@ -231,6 +231,42 @@ static irqreturn_t arizona_overclocked(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
-+struct arizona_info_irq {
-+	int irq;
-+	char *name;
-+	irq_handler_t handler;
-+};
-+
-+static const struct arizona_info_irq arizona_info_irqs[] = {
-+	{ ARIZONA_IRQ_CLKGEN_ERR, "CLKGEN error", arizona_clkgen_err },
-+	{ ARIZONA_IRQ_OVERCLOCKED, "Overclocked", arizona_overclocked },
-+	{ ARIZONA_IRQ_UNDERCLOCKED, "Underclocked", arizona_underclocked },
-+};
-+
-+static void arizona_request_info_irqs(struct arizona *arizona)
-+{
-+	int ret;
-+
-+	for (unsigned int i = 0; i < ARRAY_SIZE(arizona_info_irqs); i++) {
-+		ret = arizona_request_irq(arizona, arizona_info_irqs[i].irq,
-+					  arizona_info_irqs[i].name,
-+					  arizona_info_irqs[i].handler,
-+					  arizona);
-+		if (!ret)
-+			arizona->info_irq_mask |= BIT(i);
-+	}
-+}
-+
-+static void arizona_free_info_irqs(struct arizona *arizona)
-+{
-+	for (int i = ARRAY_SIZE(arizona_info_irqs) - 1; i >= 0; i--)
-+		if (arizona->info_irq_mask & BIT(i))
-+			arizona_free_irq(arizona, arizona_info_irqs[i].irq,
-+					 arizona);
-+
-+	arizona->info_irq_mask = 0;
-+}
-+
- #define ARIZONA_REG_POLL_DELAY_US 7500
- 
- static inline bool arizona_poll_reg_delay(ktime_t timeout)
-@@ -1355,12 +1391,7 @@ int arizona_dev_init(struct arizona *arizona)
- 	pm_runtime_set_autosuspend_delay(arizona->dev, 100);
- 	pm_runtime_use_autosuspend(arizona->dev);
- 
--	arizona_request_irq(arizona, ARIZONA_IRQ_CLKGEN_ERR, "CLKGEN error",
--			    arizona_clkgen_err, arizona);
--	arizona_request_irq(arizona, ARIZONA_IRQ_OVERCLOCKED, "Overclocked",
--			    arizona_overclocked, arizona);
--	arizona_request_irq(arizona, ARIZONA_IRQ_UNDERCLOCKED, "Underclocked",
--			    arizona_underclocked, arizona);
-+	arizona_request_info_irqs(arizona);
- 
- 	ret = mfd_add_devices(arizona->dev, PLATFORM_DEVID_NONE,
- 			      subdevs, n_subdevs, NULL, 0, NULL);
-@@ -1373,6 +1404,7 @@ int arizona_dev_init(struct arizona *arizona)
- 	return 0;
- 
- err_irq:
-+	arizona_free_info_irqs(arizona);
- 	arizona_irq_exit(arizona);
- err_pm:
- 	pm_runtime_disable(arizona->dev);
-@@ -1417,9 +1449,7 @@ int arizona_dev_exit(struct arizona *arizona)
+diff --git a/drivers/mfd/da9052-irq.c b/drivers/mfd/da9052-irq.c
+index abbdbf0337e2..4d5832218c63 100644
+--- a/drivers/mfd/da9052-irq.c
++++ b/drivers/mfd/da9052-irq.c
+@@ -259,8 +259,6 @@ int da9052_irq_init(struct da9052 *da9052)
+ 		goto regmap_err;
  	}
  
- 	mfd_remove_devices(arizona->dev);
--	arizona_free_irq(arizona, ARIZONA_IRQ_UNDERCLOCKED, arizona);
--	arizona_free_irq(arizona, ARIZONA_IRQ_OVERCLOCKED, arizona);
--	arizona_free_irq(arizona, ARIZONA_IRQ_CLKGEN_ERR, arizona);
-+	arizona_free_info_irqs(arizona);
- 	arizona_irq_exit(arizona);
- 	arizona_enable_reset(arizona);
+-	enable_irq_wake(da9052->chip_irq);
+-
+ 	ret = da9052_request_irq(da9052, DA9052_IRQ_ADC_EOM, "adc-irq",
+ 			    da9052_auxadc_irq, da9052);
  
-diff --git a/include/linux/mfd/arizona/core.h b/include/linux/mfd/arizona/core.h
-index 6d6f96b2b29f..3a9881a1c0c9 100644
---- a/include/linux/mfd/arizona/core.h
-+++ b/include/linux/mfd/arizona/core.h
-@@ -136,6 +136,7 @@ struct arizona {
- 	struct irq_domain *virq;
- 	struct regmap_irq_chip_data *aod_irq_chip;
- 	struct regmap_irq_chip_data *irq_chip;
-+	unsigned int info_irq_mask;
+@@ -269,6 +267,13 @@ int da9052_irq_init(struct da9052 *da9052)
+ 		goto request_irq_err;
+ 	}
  
- 	bool hpdet_clamp;
- 	unsigned int hp_ena;
++	/*
++	 * Wake is optional: some parent irqchips reject the request, so a
++	 * failure here must not fail the probe. Remember whether the
++	 * reference was taken so it can be dropped again.
++	 */
++	da9052->irq_wake_enabled = !enable_irq_wake(da9052->chip_irq);
++
+ 	return 0;
+ 
+ request_irq_err:
+@@ -281,6 +286,9 @@ int da9052_irq_init(struct da9052 *da9052)
+ int da9052_irq_exit(struct da9052 *da9052)
+ {
+ 	da9052_free_irq(da9052, DA9052_IRQ_ADC_EOM, da9052);
++	if (da9052->irq_wake_enabled)
++		disable_irq_wake(da9052->chip_irq);
++
+ 	regmap_del_irq_chip(da9052->chip_irq, da9052->irq_data);
+ 
+ 	return 0;
+diff --git a/include/linux/mfd/da9052/da9052.h b/include/linux/mfd/da9052/da9052.h
+index 9cb2fc2938ce..ba155de6bf24 100644
+--- a/include/linux/mfd/da9052/da9052.h
++++ b/include/linux/mfd/da9052/da9052.h
+@@ -92,6 +92,7 @@ struct da9052 {
+ 	u8 chip_id;
+ 
+ 	int chip_irq;
++	bool irq_wake_enabled;
+ 
+ 	int fault_log;
 
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
