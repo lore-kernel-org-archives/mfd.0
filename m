@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900972;
-	b=4b+cxBtjiHQPe83qnWaJq1LSmzOsPOv7P/iGtpCe8RzYEWmp/FbJFvbbbd2u4EBIdKyJ
-	 yJv3+nGV6VJBlcFQmV7R5nlxt7U14/TZv+ov87GuzifrKAeOW0b0Qrrl3uq6rY8jvorn6
-	 kp8KQY4MdFT9O11BRcwdgBYgvQhBnI/B36d0/rreE7jWiJ7iz/gzRoiyn3Es8KKpFD4VC
-	 MSjnLG8VMBoeJRu2w3Nk4pTWKPQ9VA3+DkiPMP6NbCsbiDxpCTi7H3r1DA/NsE+xEMrZ+
-	 OHp57naHqhCEqAYfsKyHspi/Kz5ms03xpri4ShupBhoBGJ5CVQTo8OQkZmdbfDk6xyw==
+	t=1796900973;
+	b=WZH9M4ZYG0Ng2fGDA6tWryJHXrWvky9Zb2eiXxt7QWQPRm0eAYtYnHTMkjqw/2RlKavY
+	 d8O36dJtONC9spB7FcaEbB1erK7B+ldgDavo9zkfUk/iB5B6STQSiV3woWoOSgCm/uzMt
+	 /vBpb6Uul/Do8VxyBpAnlPGwIMMS2mm5cdoC9bdCsyJrooZrFEenwmRLdBo/0SlIjfXU5
+	 ZDJK75bNzvIdlEd3HB7b7EDhHq8eQVwIUj5Ca12PGEHMB++JaPPp8vJOjzsED/AWI8uS4
+	 XtvT0fxBCTAM7YXWfOoPjtcTtbguCbtXynuxkBb9mvy4XyjkSNdXMWfuZHRnIpQhCiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900973;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=0CFczmd9w+gZtNhryJI4cx69gQKtx9NBBYn4D+9PoUI=;
-	b=jQE2Os9AoQB5ny8jQYAOw5UWWJhU3O/4Lh9O3E45J1Mk7yX2RnvMwKLkoWvjQ+oP+FF1
-	 GKz7p/N1Fee9gmw7FT01aN604+9idrtnoS8hFDwziiCVGYnx3HOAe9fH+RWrc6b5YViXF
-	 hUJ+/9pmKY+maH+THQLqaIavgRzyJyXXLdaBD7zsR5Gpr4U0YL0pefaT/e35tN8UtAjvD
-	 2/g8aUTMw4c36tjBhkdx48VPBWAGXsL9NRkVrLFshbWpBv0P2HJBeCZp7x88DUQK+vNVy
-	 2oM66rF37YlUkkl26sHixuWgo7kfKb4pCepUu8STRMYCW+HCTIjdRVcLFb/7JjNSBBA==
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=0AQIoEYxbhx0cFgyS0Ophq3WJdfAPCCIcPowadyOM4Y=;
+	b=k4wHI/Re45chT5+MbVp+wukOfw8E9u0RKemLP7m4WjXx2Rw+pBbg6z6hQkKYA7q3A/mB
+	 xrzs+qAaHcJstgkPd2z59BrycJZIQ/ytN9Z5rF5pT3aiZOTurGpsfZ5dOCa+ZHCRM5WIo
+	 nixa6CLuo8whKO6/x+VUmE8euJ0u+KEEpg6OCOQMqNWgt/i9wMjj/DJYiMMkJYiTq027O
+	 ya66q/UWkPhXZ/XxlegCYfNkFWgOFtFT24pFsAv7p/pUksnf3EyLpL/MByBlfyckexmYF
+	 xwIMBoNeE9Me9UKsWjkLhRWQ6PubPEiDzWWxnLxeaC00qGkcA1unURKNvDfSSR6jXGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=lDplD2Ky;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=UZHfq9qp;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5566C606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C91606A329
 	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 11:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5566C606A339
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52C91606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=lDplD2Ky
+	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=UZHfq9qp
 Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jlVMb4M6Lz5B7RT;
-	Thu, 10 Dec 2026 19:09:15 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jlVMm69RVz5B0yy;
+	Thu, 10 Dec 2026 19:09:24 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796900955;
-	bh=HdgJVo9r1x2YWd3pws53T7GGUTnIrXHluv4lKZBNleU=;
-	h=Date:From:To:Cc:Subject;
-	b=lDplD2KyPbEh+wM2dC98bf8AyKsL2Rd8+8NqDYFLZALrsYiig+7HeIgKSogO5J2C3
-	 pDSgPli0w4x+w6PVgtk8TubrsFKu/37tX8JJTEwpi3UX31N5S1hWEdfN1gFIdcvOO5
-	 UYCjSo0XHnb0acBK0eAuFHqFLS9Jr32xAPgWyZZ5lNpArz4L8LyNbttc769F0kYiRD
-	 tm1QBNBiSrrocMA9wOtcDjjNu+0gxC/nEAqJIUeSHpL5sPdrk1+qQZlcq3guRxvUYI
-	 akFbNyHa8mt2i0++Xk8QbYvV4IE05oy2J+qQRVGZImJsIaFOQFq+7ArjETtrhOn8a4
-	 fH49oiVzLK5EQ==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6BAB9EsO018641;
-	Thu, 10 Dec 2026 19:09:14 +0800 (+08)
+	s=z202610; t=1796900964;
+	bh=p7J2CIb4WOzACeX6UsFeiX4CInCgq19N0r7eNjbjIHc=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=UZHfq9qp/C49tL/YRBxOHVJ93Xw7KA/PXNXkSkc54J7rtUeEk93Q9tfaRL3m3TTgE
+	 BTh6zCdgKjL/5+K+9LFqF6UGCOXK6wY8EgpWkjuFG2i5F9YDGFyEH9NsLi2Zuwm9Ya
+	 jEctugfD5k29cs64E5hIuPD/tiTSsV19sXN8Xg91aj12aqdGudOR6/mHQ5TQBXNttC
+	 ZokKV70T2NSDaE6UKfm/2yNOnYDJd3kvYancT63uz5D0wwvjZC2islIa1prnLLBisu
+	 jiVUn3D2OVb9LbfUbs5cS/K0XsngsQpuXd7aWNuPFqgpSpn12rKkKLQ30tdTD5gzLr
+	 CB1uNJ1NM8NdA==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl1.zte.com.cn with SMTP id 6BAB9Geg018669;
+	Thu, 10 Dec 2026 19:09:16 +0800 (+08)
 	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
+Received: from mapi (xaxapp02[null])
 	by mapi (Zmail) with MAPI id mid32;
-	Thu, 10 Dec 2026 19:09:17 +0800 (CST)
-X-Zmail-TransId: 2af96b1a885d866-e669f
+	Thu, 10 Dec 2026 19:09:19 +0800 (CST)
+X-Zmail-TransId: 2afa6b1a885fed0-ddd12
 X-Mailer: Zmail v1.0
-Message-ID: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
-Date: Thu, 10 Dec 2026 19:09:17 +0800 (CST)
+Message-ID: <20261210190919513Kf5i8mu7QQmOJabHc_5fB@zte.com.cn>
+In-Reply-To: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
+References: 20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn
+Date: Thu, 10 Dec 2026 19:09:19 +0800 (CST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -76,44 +79,68 @@ Cc: <tony@atomide.com>, <linux-omap@vger.kernel.org>,
         <support.opensource@diasemi.com>, <patches@opensource.cirrus.com>,
         <ckeepax@opensource.cirrus.com>, <alexander.sverdlin@siemens.com>,
         <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYzIDAvM10gbWZkOiBGaXggYW4gb3V0LW9mLWJvdW5kcyBJUlEgbWFwIGFuZCBlcnJvci1wYXRoIGJ1Z3M=?=
+Subject: =?UTF-8?B?W1BBVENIIHYzIDEvM10gbWZkOiB0cHM2NTIxOTogRml4IHRoZSBUUFM2NTIxNCBtYWluIElSUSBiaXQgbWFwcGluZw==?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BAB9EsO018641
+X-MAIL:mse-fl1.zte.com.cn 6BAB9Geg018669
 X-TLS: YES
 X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Thu, 10 Dec 2026 19:09:15 +0800
+X-SOURCE-IP: 10.5.228.132 unknown Thu, 10 Dec 2026 19:09:24 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1A885B.000/4jlVMb4M6Lz5B7RT
+X-Fangmail-MID-QID: 6B1A8864.000/4jlVMm69RVz5B0yy
 
-This is the third revision of three fixes from the [PATCH 0/5] mfd
-series posted on November 7.  The 2/5 twl6030 change was not commented
-on and is not resent; the 5/5 gateworks-gsc change was applied as v4.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Shao Mingyin (3):
-  mfd: tps65219: Fix the TPS65214 main IRQ bit mapping
-  mfd: arizona: Free only registered diagnostic IRQs
-  mfd: da9052: Balance the parent IRQ wake reference
+The TPS65214 sub-IRQ table has seven entries because INT_SOURCE bit 6
+is reserved. Regmap IRQ indexes the table by bit number, so the power
+button status on bit 7 accesses the table past its end.
 
- drivers/mfd/arizona-core.c        | 48 ++++++++++++++++++++++++++++++++--------
- drivers/mfd/da9052-irq.c          | 12 ++++++++--
- drivers/mfd/tps65219.c            | 15 ++++++++-------
- include/linux/mfd/arizona/core.h  |  1 +
- include/linux/mfd/da9052/da9052.h |  1 +
- 5 files changed, 59 insertions(+), 18 deletions(-)
+Initialize each entry at its hardware bit index. Bit 6 is implicitly
+zero-initialized, so regmap IRQ skips it without reading a status
+register.
 
+Fixes: 7947219ab1a2 ("mfd: tps65219: Add support for TI TPS65214 PMIC")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+---
 Changes in v3:
-- 1/3: add a comment for the reserved bit 6 entry (Lee); pick up
-  Alexander's Reviewed-by.
-- 2/3: separate the struct definition from the array declaration and
-  declare the loop variables inside the for() statements (Lee); pick up
-  Charles's Reviewed-by from v2.
-- 3/3: assign the result of enable_irq_wake() directly and add a
-  supporting comment, and add a blank line before
-  regmap_del_irq_chip() (Lee).
+- Add a comment for the reserved bit 6 entry (Lee).
 
-v2: https://lore.kernel.org/all/20261127121734430rp7P_HaHukJyZYs7OMQjx@zte.com.cn/
-v1: https://lore.kernel.org/all/202611071607376342uPiYA9rHRC7ZI9Ix-8xh@zte.com.cn/
+Previous version: https://lore.kernel.org/all/202611271217367487h3LD_GuX64e0UExSRdAR@zte.com.cn/
+
+Build-tested on Linux-next next-20261204 with GCC 8.4.1 for x86_64.
+
+ drivers/mfd/tps65219.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
+index caabb84fc740..36a4b6a20f4d 100644
+--- a/drivers/mfd/tps65219.c
++++ b/drivers/mfd/tps65219.c
+@@ -262,13 +262,14 @@ static const struct regmap_irq_sub_irq_map tps65215_sub_irq_offsets[] = {
+ };
+ 
+ static const struct regmap_irq_sub_irq_map tps65214_sub_irq_offsets[] = {
+-	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit0_offsets),
+-	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit1_offsets),
+-	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit2_offsets),
+-	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit3_offsets),
+-	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit4_offsets),
+-	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit5_offsets),
+-	REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit7_offsets),
++	[0] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit0_offsets),
++	[1] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit1_offsets),
++	[2] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit2_offsets),
++	[3] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit3_offsets),
++	[4] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit4_offsets),
++	[5] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit5_offsets),
++	/* INT_SOURCE bit 6 is reserved, so this entry stays zero-initialized. */
++	[7] = REGMAP_IRQ_MAIN_REG_OFFSET(tps65214_bit7_offsets),
+ };
+ 
+ #define TPS65219_REGMAP_IRQ_REG(int_name, register_position) \
 
 base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.27.0
