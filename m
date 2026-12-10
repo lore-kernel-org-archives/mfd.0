@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907394;
-	b=YSLCik3KQa3FzEg0bBKEKtKx6rsipoGzpvK0RK5ej3wdx7BhkoThx02ZdwngqK2Eid8g
-	 aDuMdliIHLkVOu30kPqvrgTppoq3tuQ4TEOwDcoBJyoMdW5I0nm0p1TXLxPa5Gwb/cZFa
-	 aAIHgnK6EGe++SeRkCgMGaTpVgOY5CzB2qvDPC5KQV9MPYErR70Ulq4rqOkTrwcc5+yf8
-	 1OFfP1uKPsSQ2+15UHcxZLEilvNDQzGovQi4rFFD0dLyQ++7VLTfQj2jk7aTGMEMos/0g
-	 dzWvV6cS5h0hC636wTKOHweyWZBMQWhTiWO6X5T+Kehrf9N2ruFh+VBi7NePV322OIw==
+	t=1796908085;
+	b=pt/eocJ6Pm4KUyv2Qum2FqLhKh3FAPW/voGopzXC4gAKABzDfFIvCVRBG1WzlmQam1De
+	 DGj6Ukc4KEuYVLpX3HN4dqe/YfLLLrG2QDoJ3q4hna187kG3g+hGw3t2i/jDjW1DC24DL
+	 CgdcCn+6GCZmhSiBgwvAJ+tz0hbsGj/rMfkc9w28W35alzQh+zU7nT2YgjERStw4hnwMD
+	 mAmAZhkc0tUGlKZITSp2bnOc1sGS8VG/e3RBK09JwumGJnXqGdhCacRkFCBfcjSIJ5hfd
+	 O5DHKaCoKQHdgV/R0hSCgPtRuZ6wgPkUjGQBB5sXK1GejCyMRp43Pjv/ESNsZt28gwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907394;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
-	b=QuoOo0EVDdDOEB050lFZA2G/mQ+MSURC5XAI5mhNNglTZWBC5Rk1GghNRGqncVI+my7I
-	 Yys2UUUYAlZiFth27sOrbvMQy1sCkIo3ERC2w3lhNzsAxZkEiqO+Clxw1WjgUpyxlvyR2
-	 4lbrBdr2slhjhaqHrm1HtZH4/Ti4l2RxJrnv8TiVTmzYtZ1VHfsCUfe3U0Vhx0T3cDTq+
-	 XpIUHmRDBjtDj/yRK/WpXNtGd4oR2qsD301s2EA66S97nz0h/IK6vmsSu/WSPPHD9WryU
-	 BJ4DQfRy/5pwk4nSycyEcjWVxnutTk2nKOMtSN0+zvA/eq5RYgvLe3CwVZRqyx3CtKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908085;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=6phDQeYkTcRs6r5VDEHvuj1wzhOMxDSL/vtQ+HacJVU=;
+	b=rTo0yoTFA8mIwUr7th9VfYw+rs5Ou3OVdEW/BlfQICx+qXjivIdmMUbyy8uaWcEPi/Rw
+	 NBIy54LcqFiyScTpXsSAmk5oCz7tBI8zZ5t4gv3lhQHxwwnHAOw0mbZNCVTe4LfWSy5cp
+	 3zK/Tpj2WuxTzWhMbXzKFtjs9fBO44AADHAd8PgmBfaw44t3/K8hZvr2t+qTo8irZOT5t
+	 PaGkrMvvZadctUCI0yDlITwV7uL5DDXDzaeYPz4RetOLbrfl19hnj99W8BwQDmI3KjEby
+	 cG0vSPGL60SifrEBrs6oIsiKqsO1pP6pDYwn3fBjAsTrENw8vDJ9kB60oEF2cFiPHFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhWBMXjv;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD0E8606A32E
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B852606A32D
+	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 13:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B852606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F24B1F00A12
-	for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907394;
-	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jyCTcXP2GNYzRSB23QQ6ORkCzp7VwN1nOzKUZkfk5ELi63txXco9iQyqShdLtn5fI
-	 GJaQ5tvbcjYqm+M4NyxEnaBvV6gIFqjSnTaDf1LWi3dEAL9RbMUs88t3C4vxc0YPxN
-	 cdpOGUu5trnRJ5BqrjBvm5/82Wjt0vUiF4JojcMFAmryDzjiMNAuFRMjNEodbT4eAM
-	 7kFl3J0EekbcKTOuXgTcV0OWkeq7plSvvKveXxbM9lrjK8tDJk+mSkvAzvd+uph7SR
-	 lltcaMKJkNJi6Ypb77jQqhyeSCXtiHXv+JRKDuF29j91fanQiUHMj/PEYWFMp4Dnk4
-	 fSByR8C2mTYjA==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso372211e87.0
-        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 04:56:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH0c/+7Puf0HteQTfclRYqY7/P+Rf4uXhocqjQFuNpuVXZ5hc/WNy0/0ykTZVE8kWnTJko=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFIWybaS8Vj6pUPHNrhsClHJQIQ/xP0CIX/j7V5likJa73I6DF1
-	S8RJKvRPs+B7lregFOcAnNFQfMEwhbd2jd/JYavzq6H3jsNHZGVtfCEkpxXQqDIcXmbIqfgBZDd
-	Py2BFdXcv4dKJQ6nndBKLkJjqGDEIur8=
-X-Received: by 2002:a05:6512:ba1:b0:5c1:4e30:7632 with SMTP id
- 2adb3069b0e04-5c3b4b621a3mr1442527e87.26.1796907393329; Thu, 10 Dec 2026
- 04:56:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=EhWBMXjv
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 707720703;
+	Thu, 10 Dec 2026 21:07:59 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: aaro.koskinen@iki.fi,
+	andreas@kemnade.info,
+	khilman@baylibre.com,
+	rogerq@kernel.org,
+	tony@atomide.com,
+	lee@kernel.org
+Cc: sameo@linux.intel.com,
+	grygorii.strashko@ti.com,
+	linux-omap@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: [PATCH v2] mfd: twl6030: Fix potential stale IRQ data on removal
+Date: Thu, 10 Dec 2026 21:07:57 +0800
+Message-ID: <20261210130758.209367-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,97 +60,68 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-9-jszhang@kernel.org>
- <sashiko-outbox-250237@kernel.org>
-In-Reply-To: <sashiko-outbox-250237@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:56:19 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
-X-Gm-Features: Aa3M54q4BPEiFMSEq39K2ny5Aijdo96MtpkNNLyBzZ3cvjHMfZBfVeezGzFgt-s
-Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
-Subject: Re: [PATCH v4 08/13] pinctrl: berlin: add Synaptics SL2610 pin
- controller support
-To: sashiko-reviews@lists.linux.dev
-Cc: Jisheng Zhang <jszhang@kernel.org>, devicetree@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
-	robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2601157ae03a1kunm34bd40c79472b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGE1MVhhLQx4ZGR8fGEsYSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=EhWBMXjvaBmwwpvnaGnteXjMeYzyCnL01Wl0bBhCq+5A034lmJYn26llaOEit2nrHvWfIL9l5m/QM02t9t04WQ0apnu1bivHlx0Z7QF9dUl6DaoAehcptwwKMYkcLsx0b3up2MIwC+CPFgtTGbKqp3719UyyG7PYT/lifzrthnM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=6phDQeYkTcRs6r5VDEHvuj1wzhOMxDSL/vtQ+HacJVU=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 4, 2026 at 5:51=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+The TWL6030 IRQ domain remains registered after its managed data is
+freed. The parent IRQ is also freed with a different dev_id from the one
+used at registration, leaving its handler installed.
 
-> > +static int sl2610_pinctrl_probe(struct platform_device *pdev)
-> > +{
-> > +     struct device *dev =3D &pdev->dev;
-> > +     const struct berlin_pinctrl_desc *desc =3D
-> > +             (void *)platform_get_device_id(pdev)->driver_data;
-> > +     struct regmap *regmap;
-> > +     int ret;
-> > +
-> > +     regmap =3D syscon_node_to_regmap(dev->parent->of_node);
-> > +     if (IS_ERR(regmap))
-> > +             return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get=
- syscon regmap\n");
-> > +
-> > +     device_set_node(dev, dev_fwnode(dev->parent));
-> > +     ret =3D devm_add_action_or_reset(dev, sl2610_pinctrl_clear_node, =
-dev);
-> > +     if (ret)
-> > +             return ret;
->
-> [Severity: Medium]
-> Can reusing the parent syscon node with device_set_node() and clearing it
-> in sl2610_pinctrl_clear_node() misreport the device modalias and race wit=
-h
-> driver binding to cause a NULL pointer dereference?
+Since commit c7a29ed399bb ("mfd: twl-core: Clear twl_priv pointer on
+teardown and probe failure"), twl_remove() removes both the OF and MFD
+children before calling twl6030_exit_irq(). The comment about live
+children no longer applies.
 
-Eh seems esoteric.
+Free the parent handler with the matching dev_id, dispose of the child
+IRQ mappings, and remove the domain after the children have been removed.
 
-> > +
-> > +     return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
->
-> [Severity: Medium]
-> When pinconf map allocation fails for these BERLIN_PINCTRLCONF_GROUP
-> controllers, does berlin_pinctrl_dt_node_to_map() leak the reserved
-> pinctrl_map array and any previously duplicated config arrays?
+This issue was found by our static analysis tool under development.
 
-Look into this one.
+Fixes: 0aa8c6853121 ("mfd: twl6030-irq: Create struct twl6030_irq")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+Changes in v2:
+  - Explain why the children are gone before IRQ teardown.
+  - Declare the loop variable in the for statement.
+  - Link to v1: https://lore.kernel.org/r/20261202-561e10a4ba-mfd-twl6030@mail.sdu.edu.cn
 
-> drivers/pinctrl/pinconf-generic.c:pinconf_generic_dump_one() {
->     ...
->                 if (ret =3D=3D -EINVAL || ret =3D=3D -ENOTSUPP)
->                         continue;
->                 if (ret) {
->                         seq_printf(s, "ERROR READING CONFIG SETTING %d ",=
- i);
->                         continue;
->                 }
->     ...
-> }
->
-> Reading the pinconf-groups debugfs file will therefore print error messag=
-es
-> for every unsupported generic parameter on SL2610 groups and for all
-> parameters on legacy Berlin SoCs.
+ drivers/mfd/twl6030-irq.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Who cares.
+diff --git a/drivers/mfd/twl6030-irq.c b/drivers/mfd/twl6030-irq.c
+index b3e9fbeb5acb..c95f3066d00e 100644
+--- a/drivers/mfd/twl6030-irq.c
++++ b/drivers/mfd/twl6030-irq.c
+@@ -366,16 +366,11 @@ void twl6030_exit_irq(void)
+ {
+ 	if (twl6030_irq && twl6030_irq->twl_irq) {
+ 		unregister_pm_notifier(&twl6030_irq->pm_nb);
+-		free_irq(twl6030_irq->twl_irq, NULL);
+-		/*
+-		 * TODO: IRQ domain and allocated nested IRQ descriptors
+-		 * should be freed somehow here. Now It can't be done, because
+-		 * child devices will not be deleted during removing of
+-		 * TWL Core driver and they will still contain allocated
+-		 * virt IRQs in their Resources tables.
+-		 * The same prevents us from using devm_request_threaded_irq()
+-		 * in this module.
+-		 */
++		free_irq(twl6030_irq->twl_irq, twl6030_irq);
++		for (int i = 0; i < TWL6030_NR_IRQS; i++)
++			irq_dispose_mapping(irq_find_mapping(twl6030_irq->irq_domain, i));
++		irq_domain_remove(twl6030_irq->irq_domain);
++		twl6030_irq = NULL;
+ 	}
+ }
+ 
 
-> > +static struct platform_driver sl2610_pinctrl_driver =3D {
-> > +     .probe =3D sl2610_pinctrl_probe,
-> > +     .id_table =3D sl2610_pinctrl_ids,
-> > +     .driver =3D {
-> > +             .name =3D "sl2610-pinctrl",
-> > +     },
-> > +};
-> > +module_platform_driver(sl2610_pinctrl_driver);
->
-> [Severity: High]
-> Can unloading pinctrl-sl2610 or unbinding its platform device via sysfs
-> cause a use-after-free in bound pinctrl consumers?
-
-Just use .suppress_bind_attrs if the module is never meant to
-be unloaded after insertion. At least Sashiko will stop
-moaning about "unbinding from sysfs".
-
-Yours,
-Linus Walleij
+base-commit: 19c6e65d6dacf69c1cbc2abaa7c653c0228603c0
