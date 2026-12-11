@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980323;
-	b=JDFQ2ao1wrH0IPKbgn9KjKWGVB8CAaXjstikECWcBelJihQLCNpT6cHX9vyLAVkKyzx1
-	 lyIMVvgmoxuOQjWg6P0I+NszfropQasNdPE6EhUVVcPWdu1Clo6MRFqqxd+as7/Npxzpt
-	 1ctud8N8QhaCj9KP44pcUzT+G/vey+tIj/j8k7E1+FoJi0Bq426JjJlbooCmg2C8LMB2W
-	 Ghe7h3CXpnwyveaG/AiMXDifzwOVL9tAYc1Mh5PgTmueH8eLyhG0iMZISZEzbU+5lQ4fq
-	 WK+DlNJhfRVbS2mA7SSY1WMQYVEhMTRj5ttMpkNlmB3EV3UZCkZ2ge6hKUPjs14qGhA==
+	t=1796983047;
+	b=GyOm+2x4XXRLaC3qJMuxBC9Qrpr7MeWOmia9PX5wLhrEpPppuevVKQ3Zs5WN2eY/wO24
+	 HNsSKwW5ovgBPsFF8JTjVmIhsQf/rA0kTu092VGCHUXdiWcIwJ7c0ny7CH/h79OL/fea5
+	 GrVXLRZkP82dyRkVkThLA3e/oAejavCBio2fi4wBCTEwpBBWuzV3UjriNNDRp1tH0alt2
+	 45ZcJp169vQSHJF8b/gUxupu4AmNIOYhPqmnuiigSXSM9C0JYzEia6CFP3FG4pxNfr47O
+	 Zh4sro4W+tt4E/PUPk6PZqC0oxvLGVPVlaW7LGD0MZXJsmk2SiKm0Q8s91GDX6ckioQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980323;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L/VtSscsrIn3Z4Qbc32j/+bx6+3ZZ+Nco8H8n8nN7mM=;
-	b=eatZCkKGBvvPFhdzd4KQa50iwIqci56ACKMdg9J/1taBGdzSy4U07wc+O73Vh5i4AiL0
-	 pj7ltRreiZxkZbjkQf4yoXwRpZdnr3Ul+nfwI5BRyw1xVw6L4dSssgoNrQTfJQzpXg+X2
-	 /2X0md1WsNCPPKAkcOodQpRjFpWc+q9XtVaVEDqsKxgIBtH7Dlm9KivBWH5zx+bxMBjuS
-	 0J2FLa+wCbdkAyYkZ+DlMAOqBdYyJEfq3EApXNqx1ICi6qxvPgfr8TF80Kja+7TDnhWGH
-	 bBqjU9pfctxUYYIQAT2VZ3nbJHQy5GD5av/LL7sBSYcXjzQqON8oW8qJMiB7FRkiMHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983047;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jBGJtWZGThhsaBRy6aPJCn+aL8V1IVzlF2lXGgpGHyg=;
+	b=xm3l9SNj3ESI6KEAePuDLn+iNWkH+lBikb5o2qKlGHagUNKQSUL5o/xSL8CwrB2buk2I
+	 9R+ZGpUuG0wUpWR5e9/1lU2zQTMy71Wf1qzaa+RLtd+qwzgBAypCXmd9b66hiPMSGzy9w
+	 tlC5a1EXQVOQhWivqPdAQ+7rnd90wP0R18oJIrbviWRDrQtqp5NDabd1ynQ0JsQ8lydOq
+	 xjgarBzyz5MwkU4wvPMX/op8iaIzg1cP8lE4sS1+TEsZi3LlEhjYzZJUyuuFBJriwpZHI
+	 qmuTQvJuEs8N1SeDMqKM+bWgZqxRdR9OnlN/pOr44lEnCtix6tNNsBBlHiQaVyxNlIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHONipDr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="rnTh8M//";
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 638A1606A31A;
-	Fri, 11 Dec 2026 09:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D8A606A33A;
+	Fri, 11 Dec 2026 09:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D8A606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHONipDr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800831F0092B;
-	Fri, 11 Dec 2026 09:12:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796980323;
-	bh=L/VtSscsrIn3Z4Qbc32j/+bx6+3ZZ+Nco8H8n8nN7mM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nHONipDrm7Y7M6iEcnZME/nxa9AUpIQK7+eCKmw773wW4kwWxlE8Zkh05i9Yh+yb+
-	 ANUKq4nfovhVOJN0rzycTJrIh6NS+k4KpXKh+eT2sYInw9uPmkUk0jYR5kfVyYY5ca
-	 4H6Wjkx4f102qHHKVZ8Djsrx1xL7l4lhIMiMTMq2wdT1t/4I18IsZSr9a5hmx5/jJu
-	 InhK6w01hQYpAvrKNnSBRKgGwCeuLfuHFkkO7vd7fevgrTjiDnUQ1x1ZIYahTJPGPv
-	 CpNPnaj5Y7oO6oNPUb1C4MYF9v4xUVuaq5kEQGMHasgZrI5SBw2VtDIqne+3Dekicy
-	 Fe46poyzKXaSg==
-Date: Fri, 11 Dec 2026 09:11:58 +0000
-From: Lee Jones <lee@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] Immutable branch between MFD and Regulator due for the
- v7.5 merge window
-Message-ID: <20261211091158.GI49569@kernel.org>
-References: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=rnTh8M//
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 24BEF407A6;
+	Fri, 11 Dec 2026 20:57:22 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796983042;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=jBGJtWZGThhsaBRy6aPJCn+aL8V1IVzlF2lXGgpGHyg=;
+	b=rnTh8M//5FHm3WDLSBkX2hth9OrwQMTARzkc5xq7Gw9a71ScmPWwo6+4ubv0Es1uydF/Uq
+	f0OSJcGUNRH70dlIpA5W+bpWbHtJ49TgyIApb6REOyRzPY3UAy8S2y0aAPIJuztlnDqI85
+	6xqaEJa04oOiYWVtUL5dXLUTFrxjW9eGSq68sDcEhxR3eMaWlFImj81sQ/0fw9nWvazZOm
+	bywDt2G2+aNGvw4Q4anAeQ4nqbclPXPYcyCC3Qc20P5jP//zNclhDwd4BbZS7YIzO4rLuL
+	3KxZmU5B/5BftB1rCNGZJ8+qUUoaSeyVBLgFYODKaTuA6QNUOocix2WJF8gm7g==
+Message-ID: <fb8593014bf0788ca6d27fe056a1583a4e5bd12f.camel@d-silva.org>
+Subject: Re: [PATCH v2 2/9] phy: allwinner: Add Allwinner A733 Cadence Combo
+ PHY driver
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Jernej =?UTF-8?Q?=C5=A0krabec?= <jernej.skrabec@gmail.com>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof
+ =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Vinod
+ Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,  Samuel Holland
+ <samuel@sholland.org>, Lee Jones <lee@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, Liam Girdwood
+ <lgirdwood@gmail.com>,  Mark Brown <broonie@kernel.org>, Enzo Adriano
+ <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 20:57:21 +1100
+In-Reply-To: <OA4p68yPQAmPSl3Nd8Jg0Q@gmail.com>
+References: <20261130052450.177136-1-alastair@d-silva.org>
+	 <20261130052450.177136-3-alastair@d-silva.org>
+	 <OA4p68yPQAmPSl3Nd8Jg0Q@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,60 +104,39 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
 
-Enjoy!
+On Thu, 2026-12-10 at 20:27 +0100, Jernej =C5=A0krabec wrote:
+> Hi Alastair,
+>=20
+> Dne ponedeljek, 30. november 2026 ob 06:24:43 Srednjeevropski standardni =
+=C4=8Das je Alastair D'Silva
+> napisal(a):
+> > Add a generic PHY driver for the Allwinner A733 (sun60i) Cadence Combo
+> > PHY in PCIe Gen3 mode.
+>=20
+> thanks for working on this. Before going into details, two architectural
+> points. They also apply to the combophy0 part of your USB3 series.
+>=20
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Hi Jernej,
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Thanks for the detailed review and for sharing your a733-serdes branch.
 
-are available in the Git repository at:
+Reusing phy-cadence-torrent.c with a single allwinner,sun60i-a733-serdes
+glue driver makes much more sense, and resolves Rob's syscon feedback.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-regulator-ux500-v7.5
+On your two open questions:
+- Power domain: In my testing on Orange Pi 4 Pro, placing PD_PCIE on
+  comb1 and pcie (and none on serdes) works on both cold and warm boot.
+- USB3 PIPE routing: 0x6100/0x6104 are indeed used by comb0 in our USB3
+  bringup, so keeping both PHYs under one SerDes node avoids lock
+  splitting.
 
-for you to fetch changes up to cd78a5e6eac2b5aa356f67aa7a24bbad41ec44cb:
+I plan to rework this series onto your Torrent/SerDes structure as an RFC
+v3 against current mainline phy-cadence-torrent, and rebase once
+phy-cadence-torrent-ng lands.
 
-  mfd/regulator: db8500-prcmu: Remove EPOD regulators (2026-12-09 15:41:52 +0000)
+Cheers,
 
-----------------------------------------------------------------
-Immutable branch between MFD and Regulator due for the v7.5 merge window
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsbvjoACgkQUa+KL4f8
-d2GhHw//Z9MRKJ6k17SOkBEJhtSWnCpxn4Pfp/fnHkn59SBcJ2Pi2sVx6e4zvaQK
-3p3+fg6wYocbJHC4JCHb9pvi7eNMXQOtrl4LmcZVvB28wI9WIt6pjJvF12V2L6I1
-Mv+gR29Gf+jjhKK6543jcwPutEej0nyr6kgqUBrhcQH8JMVSD3VnHgKDGn6qcuvx
-ehXGSZ+sVPY6687oNY/irE9Wp6H3gN7IQjgkCDPFcHT2PbO7Diu3V63h7X+lftje
-PWTV4vFzAe3CuH5Pds/FLUtuKLj+PAgrE/ARCgXMLzmWYrceJBt1OAZ+Z6Dq4LB8
-azTKJWMwPa+nGMez7Ojuay6ZV2EtBq/rr53gg5w8ubY7+4iTNM+ve40H6C7dskbU
-Qce78EotW86epU9s9SP9rKwvK3Y37ibTLA7iMUeHplUzu4GJBEDpzAQ2nBYOk8pl
-uwYKzqvRtfYYZ7fhdPjSiNYMsTKTS+1sqlQmnt8eDrWuYpmaTL3MkdC6XD08HGhR
-H4jvB+62DaRMCcOBJodmh8tLOmXWmMI48KIcRh13bS03+mAJmRbkUG4IFLhLVFdy
-nUVyZZyo7tCNUyRbIAEFH6AZN3VMasykerZE3P74NkgxE7z1hHeA+JdPBo+b5KRi
-wUWn90ItgrR45rB+EcCUMIm56+YOR0b2+PjVOp6O4crohuiyzk8=
-=Fg8n
------END PGP SIGNATURE-----
-
-----------------------------------------------------------------
-Linus Walleij (1):
-      mfd/regulator: db8500-prcmu: Remove EPOD regulators
-
- arch/arm/mach-ux500/Kconfig            |   1 -
- drivers/mfd/db8500-prcmu.c             | 239 ----------------
- drivers/regulator/Kconfig              |  11 -
- drivers/regulator/Makefile             |   2 -
- drivers/regulator/db8500-prcmu.c       | 501 ---------------------------------
- drivers/regulator/dbx500-prcmu.c       | 155 ----------
- drivers/regulator/dbx500-prcmu.h       |  55 ----
- include/linux/regulator/db8500-prcmu.h |  38 ---
- 8 files changed, 1002 deletions(-)
- delete mode 100644 drivers/regulator/db8500-prcmu.c
- delete mode 100644 drivers/regulator/dbx500-prcmu.c
- delete mode 100644 drivers/regulator/dbx500-prcmu.h
- delete mode 100644 include/linux/regulator/db8500-prcmu.h
-
--- 
-Lee Jones
+--=20
+Alastair D'Silva
