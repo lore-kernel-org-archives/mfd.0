@@ -1,94 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955951;
-	b=drT4DuId0gYW3z7cb99+duyZrPG+UfcSCsgINL7gEct6yzfHumUhmvw3rY5bbwtW5S6h
-	 vPh6XLJJrCIssHJkYEJvyoaX2SYOAC0BiMa00nyoByB8GjOZphOvzMt7OyRZsle4idULj
-	 /vjbmEevAjOOuqEZFuINJEmwLMRXh5OulpnBnNBO2wFF0O8H/KGMf+ijXy+SApnnLo9N+
-	 PvxGVelrYpgcHOMJVzM+JjXhXsLwxQUTBfzLhSfBXt4/KpoulEKemZCkOA02zpsc3Fzzg
-	 /XRzqW6KTm2vgF0BDidjUhfQ5rGK9vP9Nob7kNW7oNKa1NLf/b3L+pTfrl3bRdisC0A==
+	t=1796966263;
+	b=HBGlugYvkwtcmou5SIjxMvle7KfA+byEO25pATRM9dqm0nDTZ59eYAMd9v4AZBXz43ev
+	 CBj3DaMzn6P6JxyvS5ijlpZSJjf2EcxICnSL+JoWyEGeJWnPhnHRUEHav/vIevL3KiNng
+	 9q2EJ+RywUB4CzqKF1Ue4IOFKfTEE28VwlvryYtlrxFzob2DTcZAFxTzjLTb0xZ5KKr/c
+	 LybLzUmaS2UESxXLdSzcLHUzb7wxNJ/EHFiYzldLhBudMwCTHYdpolB7Mgelsw4BErmoa
+	 MfC3BdcdDRkn8L2b7qUjnLe5fVKOc+t6PT12FA08kOVQYsHEYhMmvIbEr/6rJD25xOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955951;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=Q8NZqaMNGRnmSvxQ4FQ0cr+sx3SQN13LqbNoijtf6E4=;
-	b=CWb41toUhmpfJ/iJiEemLAycexxOzaPV073GeH7BHFz/E/+lkjqYavXiXORjSIZmLO7Q
-	 Ib4dWS6TxTevOyzqqT80RsDVt8juAwwX2Iirk8Vfbr+mtxxvVRyTGpCQ3KhV4n+jq0Arv
-	 rBkGC6V2562wpMUOt+NXK0sa1KeYuNv2pibxhOx8H5o6ieemYcZJwnZ4wO5AIbL6gQCmf
-	 JnHblLBKOU7eOyu9n4nFDliWjc6aPaKQTXHHmQndwR+kLaW8oHKUkstTSgV9ByqQaWOaB
-	 ht7Akxgte7hGiUqL7wYmasb02bybMEl9IuuNWtbp01J4N/iXspbwcCifmXG0iKvSMBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966263;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
+	b=SIyDofR4fFDUMl4yvEX8oGOMdzYqqhG8Pp3+YifEVoDSsz7nxbzKEaaJRfVPQHsmSlQJ
+	 auPkEx7Oc7fHenfqkqRW/oLwWrcPnNwsMO3fRCWP8aoQzLQR5f1eYpYrDfI40zynCGj/r
+	 pIzjC7G78zNcl2QTOew+f2TS5Aqw91bcGiqTCfAN/xI193bM8EzSvbZ3yKt4vV+tnDXBn
+	 SYUieMObKHyjjlqoSCZyu5UkQwQLPgnjc4C4bh6wUPh6u5pD6iep4eSt7r+GRqp4X5gsf
+	 ABQQdaHrRRFk3u4pK6sqGxSLdG/Lo7G8j/8BdM+zNZ8eF5Fnwm+nmwR+h+kejfScemQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Oh0+YsVV;
-	arc=none smtp.remote-ip=209.85.210.228
-Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gs9E1V6x;
+	arc=none smtp.remote-ip=74.125.229.130
+Received: from mail-dl2-f2.google.com (mail-dl2-f2.google.com [74.125.229.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B17E606A31A
-	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 02:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B17E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877D1606A327
+	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 05:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 877D1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Oh0+YsVV
-Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so96668b3a.2
-        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 18:25:50 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955950; x=1797560750;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q8NZqaMNGRnmSvxQ4FQ0cr+sx3SQN13LqbNoijtf6E4=;
-        b=jSGtcrYfEioYqUKK6y3HDBHjWhmlFCY4LijBzq5+/ydO0N9KMVOk9HoFQ6atSIe9RR
-         P3JiBGDvuLok6UR6Afmlja5HMOqMCiHUTKqV4Ny3JuUIK8ROmlBf/NLsJaOFiv+aKREv
-         5rzQyKpzzZpPvEQwymj9hsKYgsMFEe+JPqpPCMVD13kkT3BZ3LhpDeoyKja3uuciXpZD
-         PjAGAeZMTEynfUvBpx+41ndQRhvKfDyw+ZoCT7L+uAD3CFucL4+MiEXcpdpMO2MlYKnC
-         Miwwjw5cSXNa87ULETRjWZNNT275qT8hgfgFK8sNMqumXgaN2Yg/Qr2T5QqqtYvDJX5V
-         ZlVA==
-X-Forwarded-Encrypted: i=1; AL+hErHhv+rnv6f8btUFggGbnsJ3eRmvCkDumoHX9yLfcBOrv1PBcvwuDCiSlsQysRKXY5a0l3I=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHPMZflyXR1r7sQr9cRjS+y9B7eiSt6Sd6kWU1XYS8/HQSk6ujA
-	s7KXE+ksfCMCiMYxsjYrHFJD2bjTpj/WSEc9qclYj/GPDWu3Rhkxm5ht5rE/KPhNeTpCnDwREVc
-	0ek0L3Obplg6Lpt/GLxONvmrKNPO28uFO0qTIGKT2bmeNVZytoj2gmAm2aFqjSDlEBMpvyyEEox
-	EzaNxRF2W7Nv5VsVne42qqg22ybNOW4WDPFPX/lehiWJsIBnuGuPb7P5bQTdre226wWBw3rXenS
-	YZTkQvn
-X-Gm-Gg: AZFdTZdjaLT0vUDNQJElBebGR5bar6w3UsfoAzFYLpne2T0A6OQouM6cRgNTzA7HNOP
-	Jp0y1YvT4iDQhgzTFFWiJfaT68FJgfFbuQVpNnzufomvqjqOYBUNRxIdaVH9Kh8HkZn4PLGD8l2
-	DRD5Yv7EWjHr1WDfGvHPmEjOTjEjGoNO749ncRd93ykR80lGK2ky/46Rt1obkJCBE0qcbgVEPgu
-	N0knFhDRuaxZ8Hm8BqBWMixTXwT0wNXhcCJIe3LNCmUVcTlVJJnTmvJhS2zNvZrhAnhTiVmyaSO
-	BTKcoZI6R4X7w0rvv/EqIaVSlSaKn0a3jMu4vK8p8qK9FWnmpd1efx3eRX1VtFdKQRZ2T60GL6Y
-	z2b76IqPM0HSFHNjBLE4kYKOXtfvjAW173Ob3uzsqnPxaaIeY3COA8VmWz2S7ybmmY6wb4CIzxu
-	MhCkAk6ZrEq9/u6Wq1j679X6eFDAFCWK3/cbKzWm0=
-X-Received: by 2002:a17:90b:4c43:b0:3b3:a74d:f848 with SMTP id 98e67ed59e1d1-3b8ba6d5646mr723840a91.15.1796955949494;
-        Thu, 10 Dec 2026 18:25:49 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf38f7a4sm310133a91.6.2026.12.10.18.25.49
-        for <mfd@lists.linux.dev>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 18:25:49 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b7560321e0so2014487b3.2
-        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 18:25:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gs9E1V6x
+Received: by mail-dl2-f2.google.com with SMTP id a92af1059eb24-1b5d97b9de1so47368c88.0
+        for <mfd@lists.linux.dev>; Thu, 10 Dec 2026 21:17:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796955948; x=1797560748; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796966262; x=1797571062; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
+        b=Gs9E1V6xOucOqboEjwWtNPVJMZZR2r237ixmRKIGvms7GyFF277OmBqrv0JjhzuXZT
+         ron1G9tlzJgmjq49mgzr16r7+y4JmRYTSV3Qb00rDoasnMloPP61FZdOXtVxIeKfJwH4
+         C8CFArJsr0VcZiPAgGJLZlz4LBQ2Sea2hzFvzDsXjQewptW733b8i5sjwR+MW5t9lmQJ
+         YnrJ7SDt5ekBLcQubPPlKxE4O6KtYpqa8eYw1/Cktc1Cif7a4NEgzHX5JQdC/+ydEnEu
+         uERPXEp/dxe8A23T4Chu8QPC80rsPhk8GQ8jLKdIbAgB4sxOuKXTV7icn53vLxz9/h4q
+         CKwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796966262; x=1797571062;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q8NZqaMNGRnmSvxQ4FQ0cr+sx3SQN13LqbNoijtf6E4=;
-        b=Oh0+YsVVScpscy9AORFpEBufYO4qPMqyj0HUvqoluFNfXv6CB8qMvIKYoR82EEEO37
-         M9oq67vDcQSf2HZH0zJmDjWLPyHWHnwvkf9b94KVFMoROZR+Hbf8M74zajZxuoQ5ogAY
-         xCICbjfZOPpSryN4v16HfS32/xm+2yWpFuCvI=
-X-Forwarded-Encrypted: i=1; AL+hErHM3b3Dcb3GqrnGIPNTSY2wir7iQlCzdLcGoW6rPatSY3YtsB5jmLtqEoxnfcy1JR4qWj0=@lists.linux.dev
-X-Received: by 2002:a05:690c:c513:b0:8b7:5954:a729 with SMTP id 00721157ae682-8b75e981aa6mr7854987b3.2.1796955948498;
-        Thu, 10 Dec 2026 18:25:48 -0800 (PST)
-X-Received: by 2002:a05:690c:c513:b0:8b7:5954:a729 with SMTP id
- 00721157ae682-8b75e981aa6mr7854907b3.2.1796955948117; Thu, 10 Dec 2026
- 18:25:48 -0800 (PST)
+        bh=rLeMlzLUyH1B0BgIZOnGAvIKwFQpe46q6zRlnLQ0cXM=;
+        b=YaluJW2GETjScT1DVMRVN7z+AVG0jnjbFOUlmOF4xci9KpDEJ9irYXrznAAe4ml1Ej
+         3bJdQmADVK7Wb6/zQILj+YCPV4l168DUX4T3dickBbsILD/kQvo3SOwuEPdGBYRlbkjL
+         zNbi9wfI/l+oJPqCv//MCrqpAF8rlknPVlBpwPZupbO32CWnNcQYp1EJ9Rw4rmIcIskm
+         aKyLzvUDVZ/MARcGr4M37JkcqbHovr1bdK2wbACiQK9l+oDVAAl/qoYo4yXKS/SGRZiB
+         FMu7xXc5gQrif0ucMotQlF1T/UvFrJQB8qIqKBxeMnYvgfp3iH2hKXM1z5C2t2gtW7gR
+         NNSg==
+X-Forwarded-Encrypted: i=1; AL+hErG+rJPJlhAq3y3PKemmCwsJRnMGXBAuHA/8a8c94ASWQGWgu9KSma4K0ExSgEZzU7p/tL4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8/9lY2oYzK0ZvgZdLzYPCccZr5e+5b+BWRLvup8IDYfzTqTw9J
+	J5hWtAh0K/3J0MMCLCmkQanm2aCwwtz3nbBEhDtZkydQUhNKXvwFvbIO
+X-Gm-Gg: AZFdTZdFkyIfERMPLIgV5Ukh5Acj/LFpRF0erN/1GwNyZMXf+EWvO5ERnGTLH3DiPjc
+	8O8WR3eUjTlAOvNDzDq2Tp89holA66F8MSf79Df34A2MvoUg7r6m42b2Om5Fh5xQR4UpBpGNSh9
+	MiiZ77J+/0vHRFA65s6yn0oZ9Prk4ZUPipNrRFwkLZcpRXQQQyiE/+wSyYmN68KXahne06eNWtE
+	Czs/GYMJ8gQCV/OoBEgWbZ0OpyF0CcApm2WYzy5j7+qFU8cWHWZfHVRdn0PVujwh8CcWBO7mr2Q
+	xvtq6Y+AuEtZQ38Kfuv34vwTyU+m4VV6Ai4I0DTVBt0Xi7nrAYMv4MgqxcaEtHmN8KLrbz6ioXO
+	VwgyFSZitIjHWWer0tGhqLak3oJBKk52VXNbVc1QJ9DvLgQQvgSeHjrv5vOFAKajfe0lnHwZO/R
+	03IvOv+UEM15tvg7ExWt+n6Mq3vqlJIQy4V5cN2FhwwokUQO14jGELoGLymH/IfocWqNnSE5Z0f
+	IsQkb1UVFmfRAP02ShJRUJhVTS00nLzFtILwI4yuCi9TM+0JAZX3FVa9OeiZ7HbP/e//osjmicq
+	JVMUUc+JG+uZQm7dpf7dk2Xc1FpXMaem51Iww9gRG2Ob9ZE9FimNw5uJ2NiOsw1cqW5XK4ofRiF
+	A8Fa3/m+fbRNDHCBUbWE7F7ly22utUw==
+X-Received: by 2002:a05:701b:4203:20b0:1b5:49da:b969 with SMTP id a92af1059eb24-1b614e06fbbmr1445234c88.36.1796966261451;
+        Thu, 10 Dec 2026 21:17:41 -0800 (PST)
+Received: from shan-YTG-XXX.. (ec2-46-137-213-216.ap-southeast-1.compute.amazonaws.com. [46.137.213.216])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941210sm2221900c88.2.2026.12.10.21.17.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 21:17:41 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-kernel@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodms.org>,
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	stable@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-gpio@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
+Date: Fri, 11 Dec 2026 13:17:29 +0800
+Message-ID: <20261211051729.542007-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210074442.386124-1-shanshanzhang711@gmail.com>
+References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -98,186 +113,226 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-3-wafgo01@gmail.com>
- <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
-In-Reply-To: <CAD++jLkM7FfaDj2SMDYO=_Q2DJBTyhjBmpZ3cVnYwTJtSVJgwA@mail.gmail.com>
-From: William Zhang <william.zhang@broadcom.com>
-Date: Thu, 10 Dec 2026 18:25:36 -0800
-X-Gm-Features: Aa3M54qey0sLcFV6Q51KX98vOTed_fQ7DozfbrlST7aromNAq6ixBZ3o-cRUPug
-Message-ID: <CAHi4H7GmEmaPwHnyWZZTF7xjt+rLzxRu=xnoM4boCWkEc=Sc0g@mail.gmail.com>
-Subject: Re: [PATCH v3 2/4] ARM: dts: broadcom: bcm47622: Add TWD and MDIO
-To: Linus Walleij <linusw@kernel.org>
-Cc: Wadim Mueller <wafgo01@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="00000000000000aa410662526943"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---00000000000000aa410662526943
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+The EN7581 GPIO system controller is described as a generic syscon.
+The pinctrl and PWM children fetch their shared regmap from the parent
+DT node. Child probe order therefore determines which driver creates
+the regmap.
 
-On Thu, Dec 10, 2026 at 2:52=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
-rote:
->
-> Hi Wadim,
->
-> thanks for your patch!
->
-> On Wed, Dec 9, 2026 at 9:06=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> =
-wrote:
->
-> >         axi@81000000 {
-> >                 compatible =3D "simple-bus";
-> >                 #address-cells =3D <1>;
-> > @@ -126,6 +134,19 @@ bus@ff800000 {
-> >                 #size-cells =3D <1>;
-> >                 ranges =3D <0 0xff800000 0x800000>;
-> >
-> > +               twd: timer-mfd@400 {
-> > +                       compatible =3D "brcm,bcm47622-twd", "simple-mfd=
-", "syscon";
-> > +                       reg =3D <0x400 0x100>;
-> > +                       ranges =3D <0x0 0x400 0x100>;
-> > +                       #address-cells =3D <1>;
-> > +                       #size-cells =3D <1>;
-> > +
-> > +                       watchdog@80 {
-> > +                               compatible =3D "brcm,bcm6345-wdt";
-> > +                               reg =3D <0x80 0xc>;
-> > +                       };
-> > +               };
->
-> Is the watchdog really inside the timer like that?
->
-> Other BCMBCA platforms do this:
->
->                 watchdog@480 {
->                         compatible =3D "brcm,bcm6345-wdt";
->                         reg =3D <0x480 0x10>;
->                 };
->
-> There are indeed a timer at 0x400 as well but no-one
-> bothered to register it yet.
->
-> The Broadcom people should confirm whether the watchdog
-> and timer are really related or separate units, because if this
-> is better all other device trees should look like this as well.
->
-> Yours,
-> Linus Walleij
+The pinctrl driver calls device_node_to_regmap() on its parent node.
+The IRQ core holds the raw interrupt descriptor lock and then calls
+the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
+and write helpers, so the access path is:
 
-Timer and watchdog are two different blocks in the bca chips.   Agree
-watchdog@480 is the right way to define it.
+  raw desc->lock
+    -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
+      -> regmap helpers
+        -> generic syscon regmap lock
 
---00000000000000aa410662526943
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
+syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
+regmap only in the pinctrl probe is not robust: any child can create
+the generic regmap first, in which case
+of_syscon_register_regmap() fails with -EEXIST.
 
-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
-PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
-48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
-/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
-6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
-7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
-w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
-fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
-4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
-nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
-TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
-drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
-TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
-/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
-WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-D2a+yW4CY/JdI5iGbA6s9MsVaTtoaayjJLDahLb9vUswGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjExMDIyNTQ4WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAPF9RAecM1zMht/NR5ddEVFFoB9tpGN8tZbQI
-1gYAZaz11fpa+VX2MmM2LUUFRP+tOC4Wcol32mpCOuGLigN9PNv+GJ88rGd1sk34iaJ1zgBoOivU
-eaDc8w1VMccQ+L4OUy3mxNTA/K3AGtIpFhguj3QXhfCcN9zBmbfC66Z58VD7zAr44iKt0YV9m2Bu
-XS0iVvwOIAwtQzniKYI9USQy798cgnfYmZg3QIl1Q+A46wxhI1HmMIPF/IjxmEzZwKUR5WBVEJGm
-Qab/Rc9jS0SeRcOb5EkqYjwW9D65ownVAWEoJI2PiKl9ou5ajpVrGc9gp2p+wyX6j3KK7/fcr5cw
-xQ==
---00000000000000aa410662526943--
+Add a dedicated SoC provider driver and register a raw-spinlock regmap
+before the pinctrl and PWM platform drivers probe. Force its probe to
+be synchronous and select it from the EN7581 pinctrl so disabling the
+provider cannot silently restore the broken generic map. Restrict the
+driver to ARM64 Airoha platforms to avoid enabling it for unrelated
+32-bit Airoha SoCs.
+
+Keep the generic syscon DT ABI by accepting any reg window of at least
+one 32-bit register and deriving max_register from its actual size
+instead of requiring exactly 0xc0 bytes.
+
+Cc: stable@vger.kernel.org
+Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
+Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+Changes in v3:
+- Accept DT reg windows other than 0xc0 bytes and derive max_register
+  from the actual resource size.
+- Move the regmap-only provider to drivers/soc/airoha/.
+- Add HAS_IOMEM to the selected EN7581 pinctrl dependency.
+- Include linux/ioport.h directly.
+
+Link: https://lore.kernel.org/all/20261210074442.386124-1-shanshanzhang711@gmail.com/
+Link: https://lore.kernel.org/all/sashiko-outbox-260471@kernel.org/
+---
+ drivers/pinctrl/airoha/Kconfig                |  2 +
+ drivers/soc/Kconfig                           |  1 +
+ drivers/soc/Makefile                          |  1 +
+ drivers/soc/airoha/Kconfig                    | 13 +++
+ drivers/soc/airoha/Makefile                   |  3 +
+ .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
+ 6 files changed, 107 insertions(+)
+ create mode 100644 drivers/soc/airoha/Kconfig
+ create mode 100644 drivers/soc/airoha/Makefile
+ create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+
+diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kconfig
+index 0f0986c81219..172678e65d9f 100644
+--- a/drivers/pinctrl/airoha/Kconfig
++++ b/drivers/pinctrl/airoha/Kconfig
+@@ -33,7 +33,9 @@ config PINCTRL_AIROHA_AN7563
+ config PINCTRL_AIROHA_AN7581
+ 	tristate "AN7581 pinctrl"
+ 	depends on ARM64 || COMPILE_TEST
++	depends on HAS_IOMEM
+ 	depends on PINCTRL_AIROHA
++	select AIROHA_EN7581_SYSCTL
+ 	help
+ 	  Say yes here to support pin controller and gpio driver
+ 	  on Airoha AN7581, AN7566, AN7551 and other compatible SoCs.
+diff --git a/drivers/soc/Kconfig b/drivers/soc/Kconfig
+index 483cbdcae153..5bf95fb61972 100644
+--- a/drivers/soc/Kconfig
++++ b/drivers/soc/Kconfig
+@@ -2,6 +2,7 @@
+ menu "SOC (System On Chip) specific Drivers"
+ 
+ source "drivers/soc/amlogic/Kconfig"
++source "drivers/soc/airoha/Kconfig"
+ source "drivers/soc/apple/Kconfig"
+ source "drivers/soc/aspeed/Kconfig"
+ source "drivers/soc/atmel/Kconfig"
+diff --git a/drivers/soc/Makefile b/drivers/soc/Makefile
+index 5a3efd68355c..af315899dfed 100644
+--- a/drivers/soc/Makefile
++++ b/drivers/soc/Makefile
+@@ -4,6 +4,7 @@
+ #
+ 
+ obj-y				+= apple/
++obj-y				+= airoha/
+ obj-y				+= aspeed/
+ obj-$(CONFIG_ARCH_AT91)		+= atmel/
+ obj-y				+= bcm/
+diff --git a/drivers/soc/airoha/Kconfig b/drivers/soc/airoha/Kconfig
+new file mode 100644
+index 000000000000..587f805026fa
+--- /dev/null
++++ b/drivers/soc/airoha/Kconfig
+@@ -0,0 +1,13 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++config AIROHA_EN7581_SYSCTL
++	bool "Airoha EN7581 GPIO system controller"
++	depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_TEST)
++	select MFD_SYSCON
++	select REGMAP_MMIO
++	default ARM64 && ARCH_AIROHA
++	help
++	  Register the EN7581 GPIO system controller as a regmap provider
++	  before the pinctrl and PWM child drivers probe. The shared regmap
++	  uses a raw spinlock so it can also be reached from GPIO interrupt
++	  callbacks on PREEMPT_RT kernels.
+diff --git a/drivers/soc/airoha/Makefile b/drivers/soc/airoha/Makefile
+new file mode 100644
+index 000000000000..2173aa01d0ff
+--- /dev/null
++++ b/drivers/soc/airoha/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0
++
++obj-$(CONFIG_AIROHA_EN7581_SYSCTL) += airoha-en7581-gpio-sysctl.o
+diff --git a/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+new file mode 100644
+index 000000000000..0223d2c28b3e
+--- /dev/null
++++ b/drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Airoha EN7581 GPIO system controller
++ *
++ * Copyright (C) 2026 ShanShanZhang <shanshanzhang711@gmail.com>
++ */
++
++#include <linux/init.h>
++#include <linux/io.h>
++#include <linux/ioport.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++
++static int airoha_en7581_gpio_sysctl_probe(struct platform_device *pdev)
++{
++	const struct resource *res;
++	struct regmap *regmap;
++	void __iomem *base;
++	resource_size_t size;
++
++	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (!res)
++		return -EINVAL;
++
++	size = resource_size(res);
++	if (size < sizeof(u32))
++		return -EINVAL;
++
++	base = devm_ioremap_resource(&pdev->dev, res);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	const struct regmap_config config = {
++		.name = "airoha-gpio-sysctl",
++		.reg_bits = 32,
++		.reg_stride = 4,
++		.val_bits = 32,
++		.max_register = size - sizeof(u32),
++		.max_register_is_0 = size == sizeof(u32),
++		.fast_io = true,
++		.use_raw_spinlock = true,
++	};
++
++	regmap = devm_regmap_init_mmio(&pdev->dev, base, &config);
++	if (IS_ERR(regmap))
++		return PTR_ERR(regmap);
++
++	/*
++	 * The pinctrl and PWM children fetch the parent regmap. Registering
++	 * it here makes the lock type independent of child probe order and
++	 * lets the GPIO interrupt callbacks run on PREEMPT_RT.
++	 */
++	return of_syscon_register_regmap(pdev->dev.of_node, regmap);
++}
++
++static const struct of_device_id airoha_en7581_gpio_sysctl_of_match[] = {
++	{ .compatible = "airoha,en7581-gpio-sysctl" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, airoha_en7581_gpio_sysctl_of_match);
++
++static struct platform_driver airoha_en7581_gpio_sysctl_driver = {
++	.probe = airoha_en7581_gpio_sysctl_probe,
++	.driver = {
++		.name = "airoha-en7581-gpio-sysctl",
++		.probe_type = PROBE_FORCE_SYNCHRONOUS,
++		.of_match_table = airoha_en7581_gpio_sysctl_of_match,
++		.suppress_bind_attrs = true,
++	},
++};
++
++/*
++ * Register before the pinctrl and PWM platform drivers probe. The forced
++ * synchronous probe type keeps the provider ahead of any child that can
++ * create a generic regmap for the same node.
++ */
++static int __init airoha_en7581_gpio_sysctl_init(void)
++{
++	return platform_driver_register(&airoha_en7581_gpio_sysctl_driver);
++}
++subsys_initcall(airoha_en7581_gpio_sysctl_init);
++
++MODULE_DESCRIPTION("Airoha EN7581 GPIO system controller");
++MODULE_AUTHOR("ShanShanZhang <shanshanzhang711@gmail.com>");
++MODULE_LICENSE("GPL");
+-- 
+2.43.0
+
