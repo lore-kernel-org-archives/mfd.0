@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992720;
-	b=2ZNXHzmi6XKmjboEo92X27qMOf+ztz0L3UntQ4Xxie3n8xjIX+RbkXuv8ynNsO/x5uoe
-	 k0dojZb2Mr1qujI1zHr6YDVl9S26YnItmj8Wz/0ycuqwCw9sryhG7ehh112dUsuDDUCAp
-	 Bka9CFCTjwrKJG7xvDLieLMJZ40rGhEdzDKSFP7pA6rbY2hCajOk4n7qkSierWXH8BkYn
-	 eSVu15NJ5VHRFSprrdUxtn7AvictZIpK1F7i5i2F0W69ouGmxPmRVxGF+ciXosUqtNSIL
-	 jCuRmjDNy7DwMCxc7gb41V0NHLZ9yglwnMKrivbFNMnl73B6x+Hx5dUfVEYG1CBL/4w==
+	t=1796994979;
+	b=SdewDOuAl5yRKW1ztsmGfT+fL4lcp4CEnkIBCGumL0lZYZN9edws6SJ7nlN/3j5RdSwZ
+	 EW/hSUwjTbkSv/WYT4KT/MJDQ/3e5+mKMcCk07wv20B/qY2p3TdtYPyfeYqDRqpFmnDS3
+	 af941SU+B4eh8G8NxyWyvmG0LAIz6+j1JhQAHnZ84Fajht4toSf9Ib1yjlo0p2XjdCwKZ
+	 eikLTOtcPWXySM2uXkB2cESiNuzUIqwDW7/r/IT8Ak7pyD6OhUKz7n6JKt1Rw7NHecgl2
+	 55bE8IlJ8gfiS0IZxFXt+UpejPwq/UVM8hWmj7O1CPA+sSqTGvmMLGUZr/GWUWsiarw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992720;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=v3XaApnla8Uk/9X44SxHP5HYhOxwZIvuPvaOMqIPWzI=;
-	b=xk7lp6w5/5LEBwZovY4e4RfQ1iFU5A8mFm2Xd/bSyu+VJb7QEKPayaXn6qDi+R2KFyrN
-	 +FOTujXPbvXvBqNR+9Gf07oDcksxNtDutis2mw387QWMCORAatR4l85V56YwnOfOAFGqK
-	 dpJhboqYHLPndMOedfKgCVBYJ9f+gCgDXozf6wbydM5EbV5So6SimEd6sXuKFUerTovRq
-	 n6CgitMTAPzUuESXi++N0gftR41QajMCoXSd8DfLgEhKzMZL8spDWoNKLCVFe4eok5hOv
-	 0uO5Ws1AIyCySWlZD+p5O9y7PBhqAeqY4tOX74qlsxkpLBZxMUCIXRnH/MPCxJlSzuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994979;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
+	b=M1r8TrZ0qWBZNjUa+YE2+EdtglCohS9Q9UXx8ciDyTevjdrfr2l3v6ctupDeVQxkY8vn
+	 rUrvTfc0tTQiC7/Dn7tYv1VnQ1Eh2iXorOlgs9bO1UBNLE4YHzG1iTj4BXJHCIWvL0TnT
+	 FHd9DBZq6mxrV3K2Tg0P/B9awKVtgH/2v2MAdVKznpmZNZ4lnFE+D8duWNQGTjuqIhLXR
+	 B5kiOiQ8c8jomK7dfXDdnQmYyvLBQF2oZGO6K5pqRZ52fe42s+P8nPIkv5AKOszggUIEP
+	 lFspARb1KmWk+oZjscYrXYkzQAllTtsvqAgeS+nNnEz+QuzdqFlC+3hdgLPpv1o49yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=QBOdanG5;
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsUIJDZr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEA8606A32F;
-	Fri, 11 Dec 2026 12:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FEA8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A22606A329
+	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 13:16:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=QBOdanG5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
-	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=v3XaApnla8Uk/9X44SxHP5HYhOxwZIvuPvaOMqIPWzI=; b=QBOdanG5MymZUAI9FxSwTOPde+
-	b+H44z1RxS3SPxznEhgk88gB9oOSYXX/j6YpWj8qApg4seDvAp7dptX2IcJX2zM1g95bjcNIsdtSi
-	t25fqPrQL8va3WARxsq77D9dLvbgOzZSsgT5BO+2D3w1tjD33xnwu2QlZ/371Hg+GbdY=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xbztI-0000000GYJz-3WoZ;
-	Fri, 11 Dec 2026 15:38:26 +0300
-Message-ID: <4d46cb27-8680-41a8-af96-e83102ced255@minlexx.ru>
-Date: Fri, 11 Dec 2026 15:38:23 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gsUIJDZr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC851F00A11
+	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 13:16:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796994979;
+	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gsUIJDZrH+QOR0UsSbAB6f6IFOtQyM0yCGHYa1ZiIW8MHgFSx6CpXXJBodK7sNBBb
+	 fsIy3k+mYxiDksmnj5u+Vp2jKMFhnomF+2b1TGu+oWvNKSIbgHBjgAOrAtjS7YW2OU
+	 xe+vDjwMIh+PMuaIZYb2rnqHjvxjKnmqzK2rd1ff8dm6PwVy/yrhJ1AMYJaW7SKaeo
+	 6DKDwhF+9lSYxMuxYt4UdLK0Ve/2PsXdcjqCOJ8SdPSgxx92xH1ZI/CK1e/sEAM6tq
+	 SyURYLvD3gOx/XBgsm4GRjSeAX97QFlm747y1SE27YiAlkJvA95L8+JPKm6HUOGeYc
+	 IMa9xRuBJiJKw==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso624174e87.2
+        for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 05:16:19 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHVsibICPXrpjpP/sNjOklcRyBltq3zHY4Y+T8vqbseNtz0AXbNOZ3SzqGx2aioysl7tUg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH4ejSlbsZyXef1Fmt06KgUGw3k0VJXGFDr7WJHo00MaVV3osVw
+	UzPaz8V0pSh879K5ayMrKibGoy7QJj3gbzurWE7ZeE3SpIMocEftTNRHNzrJb1EDuxDwNjT+H2r
+	/nR/jjE2KpwbCkbwLaOGseL6a67bl9g8=
+X-Received: by 2002:a05:6512:b94:b0:5c3:99f8:fb6d with SMTP id
+ 2adb3069b0e04-5c50552ac61mr614256e87.22.1796994977707; Fri, 11 Dec 2026
+ 05:16:17 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,64 +59,57 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/10] arm64: dts: qcom: pm660: Add fuel gauge node
-To: david@ixit.cz, Sebastian Reichel <sre@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org
-References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
- <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
-Content-Language: en-US
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
+ <20261211090722.GH49569@kernel.org> <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
+In-Reply-To: <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 14:16:04 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
+X-Gm-Features: Aa3M54qLbrNjaDvMPBa0nmDK9QxNSyGb3gx6oOv3nIPKmMgGdqQMVXgKNBSMvVg
+Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
+Subject: Re: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain
+ and Reset due for the v7.5 merge window
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Rafal Milecki <rafal@milecki.pl>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 09.12.2026 04:15, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
-> 
-> Add the full Gen3 fuel gauge node (fuel-gauge@4000) to PM660 including
-> BATT_SOC, BATT_INFO, and MEM_IF register regions, all 16 hardware
-> interrupts, and the RRADC batt-id and die-temp IIO channels.
-> 
-> 
+On Fri, Dec 11, 2026 at 12:29=E2=80=AFPM Ulf Hansson
+<ulf.hansson@oss.qualcomm.com> wrote:
 
-Hi!
+> Alright, so it looks like you decided to pick up the bcm pmdomain
+> changes as well. I still don't have anything queued for that, so this
+> should be fine as is.
+>
+> Rather than pulling this, I will just defer to queue anything for the
+> bcm pmdomain until the next release cycle, to make sure we prevent
+> conflicts.
 
-So I've tested this on sony-pioneer (Xperia XA2), with battery described
-like this:
+The driver is pretty simplistic so I don't foresee any urgent fixes
+for it this year.
 
-        /* Either tdk_4380mv or send_4380mv, both similar */
-        battery: battery {
-                compatible = "simple-battery";
+Maybe this was the first MFD driver with a power domain cell?
 
-                charge-full-design-microamp-hours = <3300000>;
-                voltage-min-design-microvolt = <3400000>;
-                voltage-max-design-microvolt = <4380000>;
-        };
+I'm kind of used to Lee's large-ish immutable branches since there
+are often GPIO and pin control in the MFDs. If I see conflicts or
+new development I just take a deep breath and pull it all in and
+put some fixes on top.
 
-With your own provided test script [1], results are in [2]. Despite few
-FAILs reported, it shows the correct capacity (the same number as
-reported in android, if reboot to android recovery). Even after module
-reload, despite these errors in dmesg coming from rradc:
+The only problem is that all the other commits from that branch
+end up in my shortlog in the pull request to Torvalds, but I usually
+just write that in my pull request letter and that's fine.
 
-   qcom-spmi-rradc 800f000.spmi:pmic@0:adc@4500: Channel '(null)' is not 
-ready
-   qcom-spmi-rradc 800f000.spmi:pmic@0:adc@4500: Battery ID conversion 
-failed:-110
-
-Not sure how to fully interpret your script's test failures, but it
-seems to work fine, in general?
-
-[1] https://paste.sr.ht/~okias/edb431cf55c45485e05371dca8acf5d297a09cc0
-[2] https://paste.sr.ht/~minlexx/64e09cb3605a1076d508623ad83a6d42cab29a86
-
---
-Regards,
-Alexey Minnekhanov
+Yours,
+Linus Walleij
