@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004372;
-	b=ZC+AN7L0up38sax2P1RMoAhyo3KFgCRR626ty3092d32gc/vqDMD9O63M4L+pQBMsBv6
-	 6WcOn4McTiX0adndoEuT3laSwDn5pe9lUxVxn9Bxqig1TzHCCBQyuEdBwQfSqyjqOtyBY
-	 HKtGl1rKs/kzQz9YiK9JDyOKicGXX3iid8bN1fauotbXPmloyLhal6EHs7xOG0bf1x1s8
-	 I7izRY6ivUVM7Gn5K36ZuLSA0pIDn0oj/03acj01ojE8hkM24W7OQ3o5D9CWvWPWT3O7o
-	 gOsO5NMbqpxQhmACUtIQjtf6CX9O5mrw9UbehsSkOV6+rs2gyA92EOPAQHRewm7ZHmQ==
+	t=1797016681;
+	b=TxoSdB8VfHZI349F1NU7KVGMpFvbIyaA3FUN4SXoS+ReK2W8sDT7q2Z85j2IwzAf1W3h
+	 kh5bDbu2bjb68qaAZsTDDjgTgp+7JqgIJtOpFUswyIRTLLYH+Q3R3COuCvKxpwYm+94/L
+	 2nKuuGtfINuLlyqpmhvKNURcrlRWwdywWJ2dV9ZVsIc1QchRWCfXKQfAgn0YWR+62ieDC
+	 2emPaeUar5LktqEtrJa4yr9PyvNRL/9DUcctCo3BT1Ux9HehEkQTnhSwV2frvk08cGDOe
+	 /oaZ9UBi3BQkzhXQf5rv+Pz/lkecCiHAkVLDWoMx+A5MXSQsYIiF1OZYa/JQuZXTOIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004372;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 User-Agent:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=9z++vuyRm2rq7bdtzW9t+uaup1EX9v9KIPImb+UK6k0=;
-	b=C9Sjs9a5dAiCd8vqyfohL3OqXLaaabYmH8fa1qXToLndzze3giy8E16NkRhwyjU5MeU7
-	 QU+bm5IMdnnxpkkTDGBV6rqUfvavaJ1FTuNUu6uPaJ+8qWr0D87h/FtBysHvMGtW2hUur
-	 STmyMFu5L1zSfcxjCi1Wb+y1PDP2XiNFIF4SBTw2ERZ2tgHmRa/ulrjPjrXWb9cfZaNgX
-	 CSf+ogXSe/N3DQ5BkqbY/fqQ6oJFsQITlUYkYCwxK30YcNIutMDwVpe2dNQAdMfMoTwwl
-	 elz7zF4qAQfKsy96i2Mr9JQewGrfwiA5LdA3bU40+eOEJQsJ1kMRZJVCABs2UQnD7wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016681;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Q5KGjzu2wJruwKgeubX4XGpLgH4Yqx7vKNx6Jq2HBjk=;
+	b=kR79J6Wz+y5N43yc+T+BnrFkU13ZVb2/P6NV70beMWFXhDFQNB5a2cOj/TWQStDWiUTx
+	 TpEWDczzXcZr5jRlZSpYbgVTVqrfECjdjX+xkFL4bitEtZbdwv9BqH/CnebOlRAe8Gchf
+	 QW6ALFFEednaIXeU9JEO5XC9FLaRM8WTMmc/ElGs7VRxSopi1MUothDDpRz+Is/YIjpMP
+	 cVxnOjZxytk7q5x3t7YvpuMvGhPEV5yzl8cZnXuYM0iUL9277/ZJ+R1eHpFWcfTijMyS+
+	 JPByy8xcsazqeDg6asINdbOcwQKOfOYIhBeFGxbzPw7oGYkJEgF07i2yyaZ/kavX1Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="G52EIJ/w";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lgw78Tov;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE1F606A31A
-	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 15:52:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE1F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0A3606A325
+	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 19:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA0A3606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G52EIJ/w
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lgw78Tov
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9BD771A1A51;
-	Fri, 11 Dec 2026 15:52:50 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 407914E41972;
+	Fri, 11 Dec 2026 19:17:58 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6F39960223;
-	Fri, 11 Dec 2026 15:52:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 546CE11ED0BEB;
-	Fri, 11 Dec 2026 16:52:47 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E7B8460223;
+	Fri, 11 Dec 2026 19:17:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DF6A11ED0DEE;
+	Fri, 11 Dec 2026 20:17:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797004368; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=9z++vuyRm2rq7bdtzW9t+uaup1EX9v9KIPImb+UK6k0=;
-	b=G52EIJ/weLoF+QK71kKvC7IiwZNP+zMg9R6sJl90CrGHs0aA5XSQsKUg2W41dgyxjK9VpZ
-	kpjJ2Lh/VRSRjartqEnxo3jT/HU9+H1mUzx62xtlCqNqZLYSwXmNjZkaFgrNPRW9Zpfgak
-	YV0FIVVSA7NrCs7v27bBzAnRPoCWWUEIuGOeQA9wuj7JK0OVZVkhM3rEtAx7Dn1PMItzzG
-	BJDAllKaAHuQ0zD+KdHAqhLyslzdq2mnx7Ueocn976zhLYE4Hl4os1uMueSjtkuxr+zq8X
-	kGvsL8AyOB25+elGpF+6Zv1AweK3SUYkIAgzzBTWeaK2MgJqaMboerVPF1xIRA==
-From: Romain Gantois <romain.gantois@bootlin.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Romain Gantois <romain.gantois@bootlin.com>,
-	Pascal PAILLET-LME <p.paillet@st.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	mfd@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] mfd: stpmic1: Do not ignore main IRQ mapping failure
-Date: Fri, 11 Dec 2026 16:52:29 +0100
-Message-ID: <20261211155229.40840-1-romain.gantois@bootlin.com>
-In-Reply-To: <179622729872.84330.5432911497731383038@kernel.org>
-References: <20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com> <179622729872.84330.5432911497731383038@kernel.org>
+	t=1797016673; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Q5KGjzu2wJruwKgeubX4XGpLgH4Yqx7vKNx6Jq2HBjk=;
+	b=lgw78TovCiwu7s+E4r2QT7rQGvmJyO6WxcZkb2TfpgeeT+wW0pj8VdlF2CYbKvZnZKWo1m
+	21n30KHTK02tC2/yC6OSahd2tUgB4t7b3eO26UOuZ9NtueAjgw7W1RZamkI0lQLOHUpjtM
+	caeCF1lnYjKopukwxnT0DUiHpwzXdjn26JvahPmwOACWe7Dg7XrUDsBHpdDsn6AWi/K9m0
+	e0j/1toZfDMaxDSBWiRNYj3TqfdVQ6q2dDCeALlx4rL8NrsCAOFsR2tU4EAOTosBRT/WOh
+	wOOA9xkGmGuYp8JNfkXj7qmcO1tsFVHBCUoT/w3ZoWdFDyRW6Yhmd+iaZ1YY5g==
+Message-ID: <f0be6c87-4afc-4fe6-9fa0-a9264a9fed94@bootlin.com>
+Date: Fri, 11 Dec 2026 20:17:50 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -71,29 +62,57 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: koshi/0.3.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
+ support
+To: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+ Markus Haberlander <markus.haberlander@rosenberger.com>
+References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
+ <axnkqKsmb_ktFwGj@zenone.zhora.eu>
+Content-Language: en-US
+From: Thomas Richard <thomas.richard@bootlin.com>
+In-Reply-To: <axnkqKsmb_ktFwGj@zenone.zhora.eu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hello Lee,
+Hi Andi,
 
-On Wed, 9 Dec 2026 17:08:37 +0000, Lee Jones <lee@kernel.org> wrote:
-> > -	if (ddata->irq < 0) {
-> > -		dev_err(dev, "Failed to get main IRQ: %d\n", ddata->irq);
-> > -		return ddata->irq;
-> > +	if (ddata->irq <= 0) {
-> > +		ret = ddata->irq ? ddata->irq : -EINVAL;
-> > +		dev_err(dev, "Failed to get main IRQ: %d\n", ret);
-> > +		return ret;
+On 12/10/26 12:32 AM, Andi Shyti wrote:
+> Hi Thomas,
 > 
-> Since of_irq_get() can return -EPROBE_DEFER, we should use
-> dev_err_probe() here.
+>> Lee Jones (1):
+>>       i2c: cgbc: Propagate hardware errors when polling read status
+>>
+>> Markus Haberlander (1):
+>>       i2c: cgbc: Fetch the status of a write transfer
+>>
+>> Thomas Richard (congatec GmbH) (9):
+>>       mfd: cgbc: Fix use of negative error code as valid session handle
+>>       i2c: cgbc: Use real I2C bus names
+>>       mfd: cgbc: Add I2C platform data
+>>       i2c: cgbc: Use platform data to get bus ID and adapter name
+>>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+>>       i2c: cgbc: Add support for fixed frequency buses
+>>       mfd: cgbc: Add virtual I2C bus support
+>>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+>>       i2c: cgbc: Register known I2C devices on the bus
+> 
+> as I didn't receive any decision, I took patch 2 and 11 in
+> i2c-fixes. They will be sent for rc7.
+Thanks for taking these patches.
 
-ACK, I'll do that for v2.
+@Lee, do you plan to take the remaining patches in your 7.5 PR? If yes
+you'll need to merge rc7 in your tree to avoid conflicts as Andi picked
+PATCH 2 and 11.
 
-Thanks,
+About new Sashiko's complains, they are legit but can be fixed after
+next rc1.
 
--- 
-Romain Gantois, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Best Regards,
+Thomas
+
