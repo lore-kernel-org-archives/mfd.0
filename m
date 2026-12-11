@@ -1,57 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796966968;
-	b=hNGZxrqRYIj/YM3x7VZz2KbtNbw887CY3slz52v8G0TzFwGtGiJC2p+fxBberaoiDH/b
-	 eJPbAaXMCvn44NNPUGLtl6w/v9u46FZbkfnHNYRdeX455zoOASVTjubsxQS/liVRzoIXB
-	 GoalLiSsdWIJzLCC+7s4EMozcO5bUbNlk1HKhTn1U+r7KUDmp9lRwxZ/IwnR3HfZm6m6J
-	 kaYxLHbbIjWN6rFNDKHX8k6sWwZbeSF5pw1QUUxLEi5blJaBON9X9X8ombN5GN4c552Lo
-	 9OPIa7hH3GPm43Zsfq1756ybr41p4sDzye0L41FWrSprL4Q9LfjjMFCbJK1igzfmxHQ==
+	t=1796980049;
+	b=YrS0XI5+PMlfNZADqZNenauX6afGbYt5yLbSbCylGCkcYTXznHky3XXYmss482giH+tz
+	 j3zNnRkSpkj+BhJ2OvYTKh7e7t73S0P38SBr72vi86oMcv5NxKtOoSQ+oUZzl7K7wIrSM
+	 icl0kcuZ69QBXc7OPOgDN2SN13NcqD87HxpX0qcYhhWpWf8dXCEXTVbOa1CWnPACgPq6d
+	 /kINMb/wEsqF1iCxjvdN6S/UgFSdZ4NyTubZOrSQXvpWXIWjC3a0So3940UgUMhzg2Zrt
+	 rV7XACY+5CxPZBA3qzmW8+owXcDRyNzaC16QkPO0ragG8f4cpkHx/KJOapEc0jF5PRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796966968;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lChTqdf7Wl0fKUI5ZE7Ll7Ii2EFwvBuVK66YM3TS4rg=;
-	b=tiaHelM4tltXVmucr48CY5akXPjqB1KxKs+sUgUafrGsEuzTpsXJliJWqyu4aBwkdw52
-	 vL0fNA+HiIHJ5j5c5AhXVL3RkBSL5ESixbhbi/9IUCUFzDmTreJ+MBMlbDJx+uVmtgc2q
-	 z3Pauc6KkC7mzYOAsw688Aeef9QGGCYXnXkoZ8hH1Yz0kICLI1qq1g9Tj/Qip9vYChf2W
-	 ma6RJjfCY9V0yDlBQ7xeemp4zYOiRlhrsCAlyjnK4Eye2PPc/mymhEpUdk5YAeLuq+456
-	 iUPtWZrm0m6j4PXa7QnDwDDLfJWG8GN5g6u92MVnnYTWJtmg3Y9B254aoJG5C16RIEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980049;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
+	b=p5euBMjpqQ3YeV3EW6ThwAiOUJ7LFSYBntlKfiFkieq9KfPU74NXoMpb+WFn1B2yYSVJ
+	 ygL4bgd+EHBUEi8jUDJ9TkbUxci5xqWH6Nw8ecWw0m2QFwysnFFrlKQDY3fDHjSBF7jPi
+	 xpPoxCUyRrCMP+CzkE3FkUVemzxYB6Jb6nQeu1Nl9Jl2+klB4Kl2d7cF7XN3D0Qd6ZQDi
+	 0T3ER6Gz/Wt//hRRyX8FhLd3Vv0GTgrq4yzFbTpgRi9IuplHwf83LlEKNAzdsmTxRj1ud
+	 /7rd1Agx5Bv1BlIE3wW/uUfnkqQAUpo6sI5PXQalB8g1bPDUJuqjboRP0NipWAZoR4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYJG5Ov+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE2C606A31A
-	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 05:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E10606A31A;
+	Fri, 11 Dec 2026 09:07:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYJG5Ov+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C10E1F0093B;
-	Fri, 11 Dec 2026 05:29:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwN3b9+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8851F0093B;
+	Fri, 11 Dec 2026 09:07:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796966967;
-	bh=lChTqdf7Wl0fKUI5ZE7Ll7Ii2EFwvBuVK66YM3TS4rg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KYJG5Ov+Bx15BGnwiC4quVQGWi8Dlol3pKZpPZH09sXrQr6p+C8cWCRvDzByR9k3T
-	 qgl+PxTvtImXjdt4/DjQ9ayhTyWFpBRDJ0wOPcJZUJs3nMq4bTqUJnn9FZEFamZY3T
-	 /iwx8mNcqGU/Nz5Lo9DROHTS32SGTcBJTV3fx3/VMCDQETTHzLkTbYbwRiqbpGyhaq
-	 DpMKHtxJX6+TKGDQyX62pPCqmFDvQp5Pf4CGiTTHmF5nqeDnEbWruSKfuD+EC7ShLI
-	 y1ihGTq7FL9bldV6Snbu8+sGsg9c8REOD+og0CgKTBVktkyCyV1QbFvMSmqR2bTUhf
-	 qapw6ciD/jAJQ==
-Message-ID: <sashiko-outbox-262602@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
- provider
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
- <20261211051729.542007-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796980049;
+	bh=ggUGmzZoGLNaFPHzz8KBLd+BjnahBF5mngW2JN7jsxQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YwN3b9+8DWtkHwNLpXOxk3nfCmHXXqOPLjntXh+PoYEBuCfLcv5e14Y8+q246XvOh
+	 CsPcvZeKIUwr/Solk6BU+z2+OAUR59TVmCqdgOcFAAoPpzSZ2Wbul2geJl04F3DrLd
+	 /BVbxhsWmcQAFWz0U6G1MFG7emj6elct0IMmqqaVZT5LrsV17+OIpPnCTzJPXAQlTi
+	 lQcjB/lXWDtuaONxnBBQj8oC1PMkd4A5lPd8efi8dBvAriOT7Xy1th1AKr3fV8KbUz
+	 dOfGEAVM6mOkbVJs7wFJKur5bP5E6WHSVmN5LJYt1WchEww+/NtV5PAU3dBdWblVMM
+	 n+V9AI7d1GzwA==
+Date: Fri, 11 Dec 2026 09:07:22 +0000
+From: Lee Jones <lee@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	=?iso-8859-1?Q?Rafal_Milecki?= <rafal@milecki.pl>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Subject: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain and
+ Reset due for the v7.5 merge window
+Message-ID: <20261211090722.GH49569@kernel.org>
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,32 +74,87 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 05:29:27 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
 
-> The EN7581 GPIO system controller is described as a generic syscon.
-> The pinctrl and PWM children fetch their shared regmap from the parent
-> DT node. Child probe order therefore determines which driver creates
-> the regmap.
->=20
-> The pinctrl driver calls device_node_to_regmap() on its parent node.
-> The IRQ core holds the raw interrupt descriptor lock and then calls
-> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-> and write helpers, so the access path is:
->=20
->   raw desc->lock
->     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
->       -> regmap helpers
->         -> generic syscon regmap lock
->=20
-> [ ... ]
->=20
-> Cc: stable@vger.kernel.org
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Suggested-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Enjoy!
 
-Sashiko has reviewed this patch and found no issues.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211051729.5420=
-07-1-shanshanzhang711@gmail.com?part=3D1
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-clk-hwmon-pmdomain-reset-v7.5
+
+for you to fetch changes up to dfd4a7553060162cdc220ef82fad72e2b3133abe:
+
+  hwmon: Add Broadcom PMB PVTMON monitoring (2026-12-11 09:04:06 +0000)
+
+----------------------------------------------------------------
+Immutable branch between MFD, Clk, HWMON, PM Domain and Reset due for the v7.5 merge window
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsbvSAACgkQUa+KL4f8
+d2FOXQ/8CJhtdiYI+2nkez5ldqpKgtHXpcm1EVkFVj/meZRjxkv7GxHkog3yVzyD
+nd9mro18Ex0ZFeeSLF9J9nOORwxuAyq2DcHMJ6oou32S5ZB8QId3HUDkY4fx5dji
+Lz9I28HnB/iYz3z0c7La6/p3a12RCeyzh3zZpd0KQaxk1/W5tz7rL3YW68L2zKh5
+l19227qB8oAbTHwWx65dyDsaFNZy/xO8y8C5/uRiQ+Hcy0FqEbsZN8VtszuCIuPZ
+XzgtEo556A1ld/Gq5OQ8VFLflWzo9M6kIbAoPIniLlv5T70WoGFUlLpCM0a7qD0y
+IbEZJaGLZCqfveB00O7SB/4uMcVhZ2V5JaRamDVBDrZVY1DUjpvDAZZgM+TKg02D
+J2JeiDyc/4kKew9zCyH7yFVTuPUra7n4BCrpmY00AiU5dk4i1rjBhbBBzKnUnuwD
+Mr6I83KOlQO665IXGSaetu+1+mQyekxmVSZbjnPI0K2KFDqAERbY2SD16JF8pMzA
+WMKTgTI3hTY8CL7jRegPvwLgIa8dB5Hn1hhpaZhQH5Q1YCcqC7vnIbALspb8a1EE
+Kl34ujuBx5h3pa8fLN+qzyqqjOpOAyL06Spjn5OzQKvv6JWRMX/PedyiRfrzpzfJ
+c9oSr7whuh01R4OHEWTbQF1UoEpttNNxmhz49gVmAGpjlR3HI+c=
+=z4AM
+-----END PGP SIGNATURE-----
+
+----------------------------------------------------------------
+Linus Walleij (6):
+      dt-bindings: mfd: Describe the BCM6846 PMC complex
+      mfd: bcmbca-pmb: Add a shared BCMBCA PMC3 PMB transport
+      pmdomain: bcm: Add BCMBCA PMB power domains
+      reset: Add BCMBCA block resets through the PMB
+      clk: bcm: Add BCMBCA PMB clocks
+      hwmon: Add Broadcom PMB PVTMON monitoring
+
+ .../devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml  | 238 +++++++++++++
+ Documentation/hwmon/bcm_pmb_pvtmon.rst             |  53 +++
+ Documentation/hwmon/index.rst                      |   1 +
+ MAINTAINERS                                        |  15 +
+ drivers/clk/bcm/Kconfig                            |  11 +
+ drivers/clk/bcm/Makefile                           |   1 +
+ drivers/clk/bcm/clk-bcmbca-pmb.c                   | 382 +++++++++++++++++++++
+ drivers/hwmon/Kconfig                              |  18 +
+ drivers/hwmon/Makefile                             |   1 +
+ drivers/hwmon/bcm_pmb_pvtmon.c                     | 231 +++++++++++++
+ drivers/mfd/Kconfig                                |  12 +
+ drivers/mfd/Makefile                               |   1 +
+ drivers/mfd/bcmbca_pmc3_pmb.c                      | 291 ++++++++++++++++
+ drivers/pmdomain/bcm/Kconfig                       |  10 +
+ drivers/pmdomain/bcm/Makefile                      |   1 +
+ drivers/pmdomain/bcm/bcmbca-pmb.c                  | 279 +++++++++++++++
+ drivers/reset/Kconfig                              |  13 +
+ drivers/reset/Makefile                             |   1 +
+ drivers/reset/reset-bcmbca-pmb.c                   | 227 ++++++++++++
+ include/dt-bindings/clock/brcm,bcm6846-pmb.h       |  42 +++
+ include/dt-bindings/power/brcm,bcm6846-pmb.h       |  12 +
+ include/dt-bindings/reset/brcm,bcm6846-pmb.h       |  11 +
+ include/linux/mfd/bcmbca-pmb.h                     |  11 +
+ 23 files changed, 1862 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml
+ create mode 100644 Documentation/hwmon/bcm_pmb_pvtmon.rst
+ create mode 100644 drivers/clk/bcm/clk-bcmbca-pmb.c
+ create mode 100644 drivers/hwmon/bcm_pmb_pvtmon.c
+ create mode 100644 drivers/mfd/bcmbca_pmc3_pmb.c
+ create mode 100644 drivers/pmdomain/bcm/bcmbca-pmb.c
+ create mode 100644 drivers/reset/reset-bcmbca-pmb.c
+ create mode 100644 include/dt-bindings/clock/brcm,bcm6846-pmb.h
+ create mode 100644 include/dt-bindings/power/brcm,bcm6846-pmb.h
+ create mode 100644 include/dt-bindings/reset/brcm,bcm6846-pmb.h
+ create mode 100644 include/linux/mfd/bcmbca-pmb.h
+
+-- 
+Lee Jones
