@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065976;
-	b=4k1o855I9DXvVsaBupKF7+lcZpyMsfllAe8LmQr2DJdrcSgopHeMv+1GV7WERCWMNo1g
-	 3K5xy/BIHzPCnug3zZQHKrkIHy2y5sscsQlQyYeOzRR8N36317u/mHorVxk40XMBiz59c
-	 G1IUz/ca62cwI3/EfkQhkuJuc/8LpbTM7DMau6MWdQeokMYadEz5aJljl+WsxUuNzUSV7
-	 4ky1SUBxGwfoGCB/EoX5h7ekZlVeBSWT+J2Y2C6jRoPY5Y8of/RWp/hvxPjkZ3GlkG7X8
-	 MdRvcdmd9qeYd2ixH4xTxCJfY6a3rB/sds8YCS0/DCbSbOUIFhDnF5iFtdFCK2BZNcQ==
+	t=1797066321;
+	b=a2JagXdrBgzg5GIhv4p7ecaenTzr3P+pwwm/SHMhuPmRMQrbuwbGaueJyvvy6qv6j7jI
+	 V+Wka//ZLXsgQjxwosjQjwa5skZ3xlDUyq2kpr21TqIQBL+cwt6nUxVE9hP8/ZGkA8uYz
+	 PJHjfqHLrkmq2Q2x+wWFuOvlNq01gbecmbNFcGluwEv7fpyHOEDTYsYvdRxdMJlZzxyth
+	 v4SIeWOhGutqe0ApBzqR/if9PqLwrfYz4j9yfBEcd1JA/NERxzl0V0aFjIha+OTPudmjk
+	 J0sLaoYGNnv6Hb3UBptKSTcnK2F0alhiOAue4TJggD3+dRX2MzJqbbqYzgFx23soh9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065976;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tpFsgyeiZdDMm6VMjI/+ZpFdFFPFsexDnx3mkXxAvbs=;
-	b=ATkULS2Jl2gZUp1m7qyWr99cxNIUYwFxQke3bAnagWNJum7O6UVf2ta1JUjf277Bn1AS
-	 r3og4WrnJ18xC6Afqhe8aYwYR+aWgKSoyLs1PflaWTNrYkq9rUQRX+mZm3czaBsgTIo9g
-	 kguWczjjBTlynZQSIwXV1A3KCV2mcLEJnz3VHR7dOWrm1EI/mWI6WrfLS03z/ug8/eiYk
-	 ZOgjdfS42ngBxRMYKY8rN+JZrnnFWLzkcNEzVnWSN9lDhMhHubYHeRRl8JbM5cgBLWItE
-	 x3jHsR8UhwnOFl7Kc/X9CVDtHKbUXLgJIwCXG8x4jey7voDvplxpnuTMn/3eD1LJh7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066321;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZVc6/q5HhfXOVRgtBClef0NzI89/OIEWRVTh3k2QKZA=;
+	b=yJkmt6yWA3sJgmA/TxuqMyHd+7ISE3VipsedZem8XJjOoZ3u7uTCTEdcLpB9wjTlrP3W
+	 mhPbuJj1sUeH6+k71qZB0yLFywrYB2p+4lEbadlsQUo4GSdSrVrgIrcRQkUhabNn1wjIe
+	 MM2vip+QlCbpwjLeVGSeMwLvK4S9/9RWBD9KhOhe83Kn3FoxVOiUYLST91y2By2Jy+5qZ
+	 8ZkDu2b0ZRrM0P88w8ojMB/poTFMUxeCh+wZ99xwsVQZQ67RhpYcSuO/9cqyKX6sQThZu
+	 gV16+5iZbvZnSfYBh/+ETEoyGoV6sldha5s7jYXTLvRK+354HFMuw0SkkEedqLhgEsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWihdWnQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNwIpEh7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C16606A31D;
-	Sat, 12 Dec 2026 08:59:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F95606A31A;
+	Sat, 12 Dec 2026 09:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWihdWnQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D8A1F01562;
-	Sat, 12 Dec 2026 08:59:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797065975;
-	bh=tpFsgyeiZdDMm6VMjI/+ZpFdFFPFsexDnx3mkXxAvbs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eWihdWnQzHHJ4nfu47Yk+jxU/QyZ3Nw3Px/0J2lD7ArPrfI7cHphH978XoOyT6e3T
-	 2auG93cZuW8etA+jE17qL4tZZA8F9BZmWLhTTWbiGpzVyggwdld57LPey1QY+30RI+
-	 r0nUGgywUP1FmakhBc5ZyRg/E2S+7/KMfvkKYoGc=
-Date: Sat, 12 Dec 2026 09:59:33 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNwIpEh7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07F081F00936;
+	Sat, 12 Dec 2026 09:05:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797066321;
+	bh=ZVc6/q5HhfXOVRgtBClef0NzI89/OIEWRVTh3k2QKZA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iNwIpEh7emOGWXL3FrA0TVkJ3tZqNNE3uJCK2ajsrrz1NDNsJtiitPU/ZzO6NDwYh
+	 EFT4oC2kURouznFERxQ8FCyPEoDfIoRDN72XFumX2D6v3HTrW0duCuBvSfK2E75vUA
+	 xKiK05fAEUGQuVfZbcKNF9ebtm+rx9L15kc/r4uqrr697mJcJwMkXqFuA6srtt6ibc
+	 Wr02dEfGotUdHPmCL9XBn20Uu5gj//N0845/XxvBjIzIuNBvUBSPeqttiwPUO9Jnym
+	 RqPCwxiOCAO6UHl68sFhgACgGETLs0LDXP5KcN57rSqghbfszt1RKSGyE0UZFIpw1L
+	 DfExawJcpYrrg==
+Message-ID: <sashiko-outbox-265258@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] spmi: hisi-spmi-controller: Use raw spinlock
+Reply-To: sashiko-reviews@lists.linux.dev
 To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	Lee Jones <lee@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	linux-kernel@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev, mfd@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH 0/3] Hi6421v600: Make IRQ chip access RT safe
-Message-ID: <2026121222-handiness-petty-9989@gregkh>
+Cc: linux-rt-devel@lists.linux.dev, mfd@lists.linux.dev, linux-kernel@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261212085118.67875-2-shanshanzhang711@gmail.com>
 References: <20261212085118.67875-1-shanshanzhang711@gmail.com>
+ <20261212085118.67875-2-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,65 +60,43 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212085118.67875-1-shanshanzhang711@gmail.com>
+Date: Sat, 12 Dec 2026 09:05:20 +0000
 
-On Sat, Dec 12, 2026 at 04:51:15PM +0800, ShanShanZhang wrote:
-> The Hi6421v600 PMIC IRQ chip callbacks run with the genirq interrupt
-> descriptor raw spinlock held.  A static-analysis report identified the
-> driver's private spinlock in that context, but source inspection shows
-> that the private lock is only the outermost problem: the parent regmap
-> and the Hisilicon SPMI controller also use sleeping spinlock_t locks on
-> PREEMPT_RT.
-> 
-> Convert the SPMI controller transfer lock to a raw spinlock, select a
-> raw lock for the PMIC's fast-io regmap, and replace the redundant
-> private driver lock in the IRQ chip with regmap_update_bits().  The
-> patches are ordered so the bus becomes atomic-safe before the regmap,
-> and the regmap becomes atomic-safe before the child IRQ chip relies on
-> it.
-> 
-> Base commit: c283b6cbdd9c ("Merge tag 'char-misc-7.4-rc7' of
-> git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc")
-> 
-> ShanShanZhang (3):
->   spmi: hisi-spmi-controller: Use raw spinlock
->   mfd: hi6421-spmi-pmic: Use raw spinlock for regmap
->   misc: hi6421v600-irq: Use regmap update bits
-> 
->  drivers/mfd/hi6421-spmi-pmic.c      |  3 ++-
->  drivers/misc/hi6421v600-irq.c       | 32 ++++-------------------------
->  drivers/spmi/hisi-spmi-controller.c | 12 +++++------
->  3 files changed, 12 insertions(+), 35 deletions(-)
-> 
-> -- 
-> 2.43.0
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] spmi: hisi-spmi-controller: Fixes tag cites move commit instead
+  of origin
+--
 
-Hi,
+commit 77363992421f77d08bd39ae6eeca1c540fd96c37
+Author: ShanShanZhang <shanshanzhang711@gmail.com>
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
+> spmi: hisi-spmi-controller: Use raw spinlock
+>
+> The SPMI transfer lock protects the controller registers and the bounded
+> MMIO polling loop used to complete a transfer.  This operation is reached
+> from PREEMPT_RT atomic contexts through child PMIC drivers; for example,
+> the Hi6421v600 IRQ chip callbacks run with the genirq descriptor raw
+> spinlock held and access the parent regmap, which forwards register I/O
+> to this controller.
+>
+> On PREEMPT_RT, spinlock_t becomes a sleeping lock, so taking it in these
+> paths is invalid.  Use a raw spinlock because the critical section only
+> performs MMIO and never sleeps.
+>
+> Fixes: e562cf3aea3e ("spmi: hisi-spmi-controller: move driver from stagin=
+g")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
-You are receiving this message because of the following common error(s)
-as indicated below:
+[Severity: Low]
+Commit e562cf3aea3e ("spmi: hisi-spmi-controller: move driver from
+staging") only moved the file out of staging with no code changes, while
+the spinlock_t locking was introduced in commit 70f59c90c819 ("staging:
+spmi: add Hikey 970 SPMI controller driver").  Should the Fixes tag be:
 
-- It looks like you did not use your "real" name for the patch on either
-  the Signed-off-by: line, or the From: line (both of which have to
-  match).  Please read the kernel file,
-  Documentation/process/submitting-patches.rst for how to do this
-  correctly.
+  Fixes: 70f59c90c819 ("staging: spmi: add Hikey 970 SPMI controller driver=
+")
 
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
-
-thanks,
-
-greg k-h's patch email bot
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212085118.6787=
+5-1-shanshanzhang711@gmail.com?part=3D1
