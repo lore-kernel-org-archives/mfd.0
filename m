@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065491;
-	b=0JV0pmKrshA5bGVFK6cT7d5iHtp1Mpor+Y5HC6ri3IaIjguTZBcvXMSgc3G1vsfeVBgy
-	 8YT1x3/GJFQ+NnYNqWkwr9TYjoGRvJdCGomw3hd5twgiP/S6eQSrj84R3vyZLsMANAqvI
-	 VASfvfd2oJB+tyzXaPDsM8DkKcWcFHHT4k3AnKtSbFhctfJ1Wpv02EK55B2/1maeMlDV9
-	 DH8AGYmxu7uD4wk+NvWG72sxwyYg4I5Q3NbUnEv8v+q6pS8vGVc6euvotvY3iENNuB40F
-	 b7S/UIWfZOQjjNdSJOwBT6euT4bWE8IykZfy3J0RtN9zuZMYfE1o/mN4mCrF4wwF4pQ==
+	t=1797065498;
+	b=o1lrVELd3AN3uXrCU8mh3uC++Yz8SM1H0/2EqjIkPRlXe7IA2ZdBukhwp/XJeaGPsIyk
+	 43H0o46UsMUGUQTUir/0hF8s1zYbZGv6mTrZwDivo6r+b8nr1Lj0AQA2B6p7Se9o++p5X
+	 faWfUg7f3nQmM6Q8SeJ0v35PakFFitlT/fiqE7x1SOtRw6Jvdzilh5+O0XBfEw56eWbrB
+	 KmbzK/wcouK+rei/ja08lFJoVUXRS2o6DSdGn5S9Dz0RiXqnJubTsTFvzK4WhFVYPan8P
+	 kLnebyDEgrKXTFU86tuDAreIDTjkVVwNn8aWWtRvEhab4PUNJ2xSkjsj54YU9Km/aZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
-	b=UeYeE2bwxp3fSm9U9F/Cj3yeToRrJhxpvzbvBjDxweD7YSF6tz+V2pfRNuVva0q3zlBo
-	 5D65YFdzYemV6BgUF4/0NhZklSl2T1kKXYNgYYve3aXy7NeG6TvttGd9O9Tflg0KaaL3u
-	 2e30pfKUjAsrRXKs4ZJpjMGRqnuGL8rNx+YYunMjMTC5Ds4tJXHoWC0MpU8FcozN2XE7/
-	 17KWDJhdSWOiguIxs6zuP7aWRUlQf8lKKUlkYMijDe+lonNBuJb+aU+TDAuqMoX7geB8u
-	 /bxayZ038tfu2sbLe3IY4OFp5RazNXNiF3wPaMS/d6UPMR6GeGHm4XLvFNlYIzgID+g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7fZLEfQSeibqDYPs0Wr2qXCG5FzOdtrYQMYdFGxG2uU=;
+	b=Ur/OnS257BmUPIbNFMRVGTjU7hjfCiB7bx/kNwk4GZdU8J/oNa75QBolCF5ae9Kd83WH
+	 gulDit9MkmlbSMr3z8EQSHthXUlVeBT9Ijflx8artqHO7amU/tDdvF5RqHh17ws4H2+z6
+	 1O65SflNMJDExzlGHGKNgXTAZ0N70SswPPt+a0K9d3kq1UAF7zUxPJezDigjfN52IeDuV
+	 WKTlZi+onXXto9DGxygCOzuQig7ux0mfjrgjRE+IFXhwKFI2A2X5LGxqxq6q+6KiGXj9S
+	 yfo8p7nd1yC8QatAV3d3JFvqZRigO7clGDEYr2IHg7YwAmL0+0D/klMdjmZ12/qe/Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnsvObqS;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7qsidVH;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002C2606A31D
-	for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 08:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 002C2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0AA606A32E
+	for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 08:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0AA606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnsvObqS
-Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b426133d98so583380a91.1
-        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 00:51:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7qsidVH
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso967086a91.3
+        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 00:51:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797065490; x=1797670290; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
-        b=qnsvObqStSG+nBfcnis7rxhuBZNs8jH9smbRbfwR39SxwVQ4LvMSotyjtGANbV4kpu
-         9ACx3Q18ika0etUmo1wMxIqp0/tC4P0/VQaoF+Sa3DzF6K4ijig3FIBHks/crxMCYQJ/
-         MisNWQyIVH4x/8/15Lb4AACyTkfwpb1WqZ8N6GGl1GCT0cTXF6OzcqtCtTjmLluqadJ6
-         nm0Jr/MlSFE/E4Rl3PoHQYN/PeeDehsJ26k8s1Ta2N95u8BUJpcJC4pViiOxj2J5JA2H
-         JDJjydq+UQmi7gA5ZwSN7LM3N5m9KfRsUQFQF1x9Tvg7+28t4QaGJJ7CayzfcVebICui
-         P2Zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797065490; x=1797670290;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797065498; x=1797670298; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
-        b=r3YGq42r2sY47a2x+D31DT88v9Ai3K079XTWJ3/Al44d+qt+8FIrh6pRGvVN/3RUNi
-         NI7irZoHEmSQzGFgfcblzMU7OzZ2FunQW/H5vWRyedbxZtfnTpIhwzESjQCf2/G+h5Gf
-         IMS8Nd6A0FAq7dvoFbbbeOU3vD8R4W16e0ZjURw57MbK5PPeoaAvxHLq1INrupGBgeOO
-         mpgMIOBe0SN0wqXBrCNFx2c3ewTEeCEZEFgC2Qzt+LAYMBxEXq9cRXsORZcL2VrvsRVd
-         sJm5nCWVKGB6Czxj5dveKK3zlP19EkPOOQKQr7id7UK3gQ7wKkt3oVU29AU9w5ZkRs3e
-         9W8Q==
-X-Forwarded-Encrypted: i=1; AL+hErEaw3AJD02nxW1crXJ2r+CL7jGKDbbb6tOvEj7+JXSvwmuGP12XshXGKWNdqWvRvjPtiJk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uED+MqK0GHuEzyTWITDYM7ncJqa4QnzQSNxmfLfpVrwJWkX17bx
-	mDh7f9l7OJCYWR9jbhYBt6UDWXcWjtzP8HWi5xXhhq844TPYpKObNv2A
-X-Gm-Gg: AZFdTZdOhL3EV2FEKpsbotcIMpfkQLXxsvtIeYtI+SQwIvby+p8Aaf4miRQ2EIyuP8v
-	v1zoe2KLwjl7bIje/BFv43E8zpU3ADOg5ifUJc/4cn+PqylhpwuiIv+xxHNkicq1Gt/FGlAhR3c
-	/Y1IVHpUA3woe3vjoyZ/Z54ONM6IMGPmQmJC1vISvI5195l8Dz2p2lDx6yvolHMuPqDpPFxznWl
-	XqOBcp9SJsnXgMyHswgBjC9kQTSamiMIOH7e6aDjTLJwrpozyXwu+p3+wXWBH36jvE8gwIVSTGa
-	2f2mamdLARTRBFwKklLonaBOkbYHqiYMMCCMl5ggffmBCWkKmY5ZqOUoNAAQfh15Btz8OqKGacO
-	TyYZfeJigMLUYuoiF2GY/L7QNhoZU/KikkC0mMHhF4x75SQz6brSjyAb2pBl5d+uKtTJjaLMTgk
-	8X+oW33NsTClXAHxEDlpv2Rb72Ftzfc2CKqSO2VP/Ca/OuTv5AkwuDB9Uf+u/UFWY8Lr5gcbdjM
-	6gweKkj5gYay3jbVpPWG6DtPUtBqWQtE0NiyAvLSComler3EOsljJjPBwwhqbjTBFeMqsT+eDMt
-	3UJ4XdIyZCGkgy7L2XRxrR2SUKF1Quw3X9GGEcpnXVVGFrfp9wEmec+eJKv93g==
-X-Received: by 2002:a17:90b:3f8f:b0:3b1:64d3:f308 with SMTP id 98e67ed59e1d1-3b8ea02d948mr223665a91.43.1797065490313;
-        Sat, 12 Dec 2026 00:51:30 -0800 (PST)
+        bh=7fZLEfQSeibqDYPs0Wr2qXCG5FzOdtrYQMYdFGxG2uU=;
+        b=W7qsidVH99ctjhXGYRNiE4pv5XXSWUet3+iDkzVOAAKHs+k9AnjJFTDp976wSYIKnw
+         uduNY70ea+AkBnTrRk4N1ohbDFLRbX1SZv0oKgsO185YLK8JBiIYDkadJUKeDUCWd9Lz
+         dALs/dnUgoFXysZzonBLW6K5zsniJ6gbitWFD5lqesG2QBuPt7VRktddyZgbv+WFl0u/
+         RqbySvLf015Zzen082xTsLtGoI6mQRDfhF5myYvrW7j0U/cof0j/BHIYQibPyeqC6/i0
+         K7sh2zS8/MkPd3saezYWR8zxZRf448R0IgH46NT12NDqax5gm9Ig2fCrNqvlt8U83BDv
+         Wl9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797065498; x=1797670298;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7fZLEfQSeibqDYPs0Wr2qXCG5FzOdtrYQMYdFGxG2uU=;
+        b=z50UmH/8fXyLk/477M+9E7+Vm3K+omOg+2kHQnjep1tK0+KDnQ/PfgOm1M9gJE5QBr
+         AZCcPpgCfqfb3b6Ks7Kvd2cSb2gg9LoFC1jf5XCBJSoaMp36oNVUAlH9kuaXycwes0JB
+         cEvu53IHqaHFU0Y+cGHgdVj1ONPdHulvZwIVnqJ6gmc2T2PkhXNvrpR052Do+GwBvKFh
+         juzb7ERCAF+VGtzhuy8+O6soDBb/832XkoTVJS8jvSZNPgpdK4TmEWfLjFqUo/Qxu93U
+         YdNEvdRMM2cgkYtr6dhmJEklE3rlCiAc8d9WX3iKQEz94HCZqdvZRwdHbud0s/tz7lXO
+         LlKw==
+X-Forwarded-Encrypted: i=1; AL+hErFTC/S2H/mCdLhTDd0DsiojzW+mrAIRgWMWmqAkd9kiV/fWR/jSxxJbsxulh0afu8BYpC4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHex9t7+iIPg/tkE+G7KWJxn8sIGV+BsjUegsG5ODuBr1BXmiWg
+	9Ng9i4/pvLkUYY79ApubeXws8k42+jX36QW+tAaUmRwHqzqJDm/fCtvU
+X-Gm-Gg: AZFdTZfXkiDimrBWcDWnCG1MGa7OoogmfALGBse/2spA4wTaxc4yJ5JlpR7f+fvwoYW
+	rbhv01rRx07qoJd8VwMOS6esf7awQWCX9jON3cjzss7e7yyBgaEmlorNAw4X5GXP5Vxr0ihSI7d
+	3gqvScsieMeUTZtP8TMM/dHtkwya/ong5QALxH1+0928JKhE7n3Z3aJHBLADEK4kVAWL+B1r2Hl
+	jS0pkx2NEK5d53yM9kCYeBZKNMdRD3NImtSZGYSIsn6ko057cIYedYXKW68k5s6IqstI/1036Yw
+	1bA/21XFP5xgiitPscy998AL8rMIyc8AhEMZ+cj3DPiqmBo6ZDwVxa4KM58/Gl1cbBGtMZqKJ2Q
+	eWNnJh7mjvZKq1H4P2lGMlo9yTaSZtwtzmuyH4be2JLcIuL9nQeBiJBNYrnztEzGrQdmGIBRZp5
+	q2YqoGoRPmngEnZLHtbIGEGFRx0lIu64d7bK+ujF0B4uODWql7gt58z1ECVN5v0QNBYc+evTBde
+	9Tc8nHYioRkkh9ICYtQYGKdwJQ+jBosuCICBOyyVejY0HiqYY6g4Raj5IzLID5wFhNmtDhJm5pR
+	7EUZ07+wu7nIr705x4LcqajiVmIcPI9K9cj9WmGY
+X-Received: by 2002:a17:90b:5348:b0:3b3:b595:2473 with SMTP id 98e67ed59e1d1-3b8e066ea99mr919700a91.24.1797065497675;
+        Sat, 12 Dec 2026 00:51:37 -0800 (PST)
 Received: from shan-YTG-XXX.. ([23.151.104.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ad4943ffsm1806125ad.6.2026.12.12.00.51.23
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ad4943ffsm1806125ad.6.2026.12.12.00.51.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:51:30 -0800 (PST)
+        Sat, 12 Dec 2026 00:51:37 -0800 (PST)
 From: ShanShanZhang <shanshanzhang711@gmail.com>
 To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -91,10 +92,12 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	linux-rt-devel@lists.linux.dev,
 	mfd@lists.linux.dev,
 	baijiaju1990@gmail.com
-Subject: [PATCH 0/3] Hi6421v600: Make IRQ chip access RT safe
-Date: Sat, 12 Dec 2026 16:51:15 +0800
-Message-ID: <20261212085118.67875-1-shanshanzhang711@gmail.com>
+Subject: [PATCH 1/3] spmi: hisi-spmi-controller: Use raw spinlock
+Date: Sat, 12 Dec 2026 16:51:16 +0800
+Message-ID: <20261212085118.67875-2-shanshanzhang711@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212085118.67875-1-shanshanzhang711@gmail.com>
+References: <20261212085118.67875-1-shanshanzhang711@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -106,32 +109,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Hi6421v600 PMIC IRQ chip callbacks run with the genirq interrupt
-descriptor raw spinlock held.  A static-analysis report identified the
-driver's private spinlock in that context, but source inspection shows
-that the private lock is only the outermost problem: the parent regmap
-and the Hisilicon SPMI controller also use sleeping spinlock_t locks on
-PREEMPT_RT.
+The SPMI transfer lock protects the controller registers and the bounded
+MMIO polling loop used to complete a transfer.  This operation is reached
+from PREEMPT_RT atomic contexts through child PMIC drivers; for example,
+the Hi6421v600 IRQ chip callbacks run with the genirq descriptor raw
+spinlock held and access the parent regmap, which forwards register I/O
+to this controller.
 
-Convert the SPMI controller transfer lock to a raw spinlock, select a
-raw lock for the PMIC's fast-io regmap, and replace the redundant
-private driver lock in the IRQ chip with regmap_update_bits().  The
-patches are ordered so the bus becomes atomic-safe before the regmap,
-and the regmap becomes atomic-safe before the child IRQ chip relies on
-it.
+On PREEMPT_RT, spinlock_t becomes a sleeping lock, so taking it in these
+paths is invalid.  Use a raw spinlock because the critical section only
+performs MMIO and never sleeps.
 
-Base commit: c283b6cbdd9c ("Merge tag 'char-misc-7.4-rc7' of
-git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc")
+Fixes: e562cf3aea3e ("spmi: hisi-spmi-controller: move driver from staging")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+ drivers/spmi/hisi-spmi-controller.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-ShanShanZhang (3):
-  spmi: hisi-spmi-controller: Use raw spinlock
-  mfd: hi6421-spmi-pmic: Use raw spinlock for regmap
-  misc: hi6421v600-irq: Use regmap update bits
-
- drivers/mfd/hi6421-spmi-pmic.c      |  3 ++-
- drivers/misc/hi6421v600-irq.c       | 32 ++++-------------------------
- drivers/spmi/hisi-spmi-controller.c | 12 +++++------
- 3 files changed, 12 insertions(+), 35 deletions(-)
-
+diff --git a/drivers/spmi/hisi-spmi-controller.c b/drivers/spmi/hisi-spmi-controller.c
+index 122140b97579..e9476ee631cc 100644
+--- a/drivers/spmi/hisi-spmi-controller.c
++++ b/drivers/spmi/hisi-spmi-controller.c
+@@ -75,7 +75,7 @@ struct spmi_controller_dev {
+ 	struct spmi_controller	*controller;
+ 	struct device		*dev;
+ 	void __iomem		*base;
+-	spinlock_t		lock;
++	raw_spinlock_t		lock;
+ 	u32			channel;
+ };
+ 
+@@ -147,7 +147,7 @@ static int spmi_read_cmd(struct spmi_controller *ctrl,
+ 	     ((slave_id & 0xf) << SPMI_APB_SPMI_CMD_SLAVEID_OFFSET) |  /* slvid */
+ 	     ((slave_addr & 0xffff)  << SPMI_APB_SPMI_CMD_ADDR_OFFSET); /* slave_addr */
+ 
+-	spin_lock_irqsave(&spmi_controller->lock, flags);
++	raw_spin_lock_irqsave(&spmi_controller->lock, flags);
+ 
+ 	writel(cmd, spmi_controller->base + chnl_ofst + SPMI_APB_SPMI_CMD_BASE_ADDR);
+ 
+@@ -172,7 +172,7 @@ static int spmi_read_cmd(struct spmi_controller *ctrl,
+ 	}
+ 
+ done:
+-	spin_unlock_irqrestore(&spmi_controller->lock, flags);
++	raw_spin_unlock_irqrestore(&spmi_controller->lock, flags);
+ 	if (rc)
+ 		dev_err(&ctrl->dev,
+ 			"spmi read wait timeout op:0x%x slave_id:%d slave_addr:0x%x bc:%zu\n",
+@@ -224,7 +224,7 @@ static int spmi_write_cmd(struct spmi_controller *ctrl,
+ 	      ((slave_addr & 0xffff)  << SPMI_APB_SPMI_CMD_ADDR_OFFSET);
+ 
+ 	/* Write data to FIFOs */
+-	spin_lock_irqsave(&spmi_controller->lock, flags);
++	raw_spin_lock_irqsave(&spmi_controller->lock, flags);
+ 
+ 	for (i = 0; bc > i * SPMI_PER_DATAREG_BYTE; i++) {
+ 		data = 0;
+@@ -248,7 +248,7 @@ static int spmi_write_cmd(struct spmi_controller *ctrl,
+ 	rc = spmi_controller_wait_for_done(&ctrl->dev, spmi_controller,
+ 					   spmi_controller->base, slave_id,
+ 					   slave_addr);
+-	spin_unlock_irqrestore(&spmi_controller->lock, flags);
++	raw_spin_unlock_irqrestore(&spmi_controller->lock, flags);
+ 
+ 	if (rc)
+ 		dev_err(&ctrl->dev, "spmi write wait timeout op:0x%x slave_id:%d slave_addr:0x%x bc:%zu\n",
+@@ -298,7 +298,7 @@ static int spmi_controller_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, spmi_controller);
+ 	dev_set_drvdata(&ctrl->dev, spmi_controller);
+ 
+-	spin_lock_init(&spmi_controller->lock);
++	raw_spin_lock_init(&spmi_controller->lock);
+ 
+ 	/* Callbacks */
+ 	ctrl->read_cmd = spmi_read_cmd;
 -- 
 2.43.0
+
