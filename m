@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.140
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797022735;
-	b=bXrKvHMnskAbJua0m5JIkID2whEVopjBI3Qb9ccWdPYwuc3Tafxy/oHwyLHiU2n/PSI/
-	 EJDwmhFAo7HXpH01L2H9gUeLrKqFhuzlc5uqELKrStz+a3ae5w9xUXctCQlGJAJT4wFfi
-	 Ahtd2PaxJkTE0WAjmlBGwf5ABlOBSxBKr/8D184LzKJgzYRfVLLy5wW051sXQ/d4mbl/d
-	 4DOEY6OAHC3gL2El+zI92lQdg1Wd9QhkWm5ftcXe8/JqwcdXr9g87t71OIr0lOvdgAQBD
-	 8tYekrQE2VevOj49WTkv9e09vTcAU+TTKvI5I2L+35Qu1UCYRLu3V/F7PFjP88LYrBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797022735;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=J0hMaj+IyJNhkw14Jh16JKt2CAdzy3u3pddoiwPi9/M=;
-	b=ztgTt8QXYuPHU6NLwjL2rAPR1VYW3buydNg/xrgZQ60qUMdGlZPVxY1PoRd3yMV+q6yZ
-	 gIoniurbeMO+BuNxSFjk5Q0NMlLeK8h6PTWK9Ui1/YG4qAAhLuY+LM2WEdYC12+F+W4Os
-	 NE8txB1qSo1VIsaxqXHi9XyGUT5Xpy1/qdLxzHsYxFLdyBPDNgwArT2NtAndMze5OsdoX
-	 x1bjpswq+t+Xum2p5GniLxrvI1nP86azwxWp7HkaoWJaV3Bo6Jwo3h7bm31qeZ//nMvJ9
-	 Xr0dAy+s3GmhFfnKRzHiXOm1mkXk1utJs2AEQbD0quNSbHXwS/gZw8wIsv34Z9JVP+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=in-advantage.com;
-	spf=pass smtp.mailfrom=in-advantage.com;
-	dkim=pass header.d=in-advantage.com header.i=@in-advantage.com header.a=rsa-sha256 header.s=selector2 header.b=RGQrAqIH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.140
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11022140.outbound.protection.outlook.com [40.107.209.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797065491;
+	b=0JV0pmKrshA5bGVFK6cT7d5iHtp1Mpor+Y5HC6ri3IaIjguTZBcvXMSgc3G1vsfeVBgy
+	 8YT1x3/GJFQ+NnYNqWkwr9TYjoGRvJdCGomw3hd5twgiP/S6eQSrj84R3vyZLsMANAqvI
+	 VASfvfd2oJB+tyzXaPDsM8DkKcWcFHHT4k3AnKtSbFhctfJ1Wpv02EK55B2/1maeMlDV9
+	 DH8AGYmxu7uD4wk+NvWG72sxwyYg4I5Q3NbUnEv8v+q6pS8vGVc6euvotvY3iENNuB40F
+	 b7S/UIWfZOQjjNdSJOwBT6euT4bWE8IykZfy3J0RtN9zuZMYfE1o/mN4mCrF4wwF4pQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065491;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
+	b=UeYeE2bwxp3fSm9U9F/Cj3yeToRrJhxpvzbvBjDxweD7YSF6tz+V2pfRNuVva0q3zlBo
+	 5D65YFdzYemV6BgUF4/0NhZklSl2T1kKXYNgYYve3aXy7NeG6TvttGd9O9Tflg0KaaL3u
+	 2e30pfKUjAsrRXKs4ZJpjMGRqnuGL8rNx+YYunMjMTC5Ds4tJXHoWC0MpU8FcozN2XE7/
+	 17KWDJhdSWOiguIxs6zuP7aWRUlQf8lKKUlkYMijDe+lonNBuJb+aU+TDAuqMoX7geB8u
+	 /bxayZ038tfu2sbLe3IY4OFp5RazNXNiF3wPaMS/d6UPMR6GeGHm4XLvFNlYIzgID+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnsvObqS;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F83606A329
-	for <mfd@lists.linux.dev>; Fri, 11 Dec 2026 20:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F83606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=in-advantage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=in-advantage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002C2606A31D
+	for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 08:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 002C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=in-advantage.com header.i=@in-advantage.com header.a=rsa-sha256 header.s=selector2 header.b=RGQrAqIH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dPWQ7xDMnZjhjNwbQEJcv72yY8hD24/Utn/T2Pqd8HglnRL9lafrqWKhbzG1kHrAXhYuHAUcLnsPeISabG3fv7m27Nm6sJGRdCUGvD5VG6Meorzwk0CSC69c8VD5iyx2/MOjhyeS9/w8AAICgApoj/Ka1rJxJjxVfzY7deRTYm0uy+Fz4nh+5EndeuHmjoOW5Jo4Pv9BdJ/ENigXqmHVxe7ZmFB40MuPJIl7Jxvf9X1VCAhixtmDJh6IVJVXwr0JVfxAIHmRcFcu53PR3Pr+vWEh6vd/mmpNCCyG4lwVqIfJbHIVy1hVLXNu81s1Lp7kfrJFgRYlzhSH3ib/DFRgBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J0hMaj+IyJNhkw14Jh16JKt2CAdzy3u3pddoiwPi9/M=;
- b=WmXRsKDR+pWwAvQ+Un2NBv+LLKEHitbhMas+b+DPFb0XiChxgCuG/l0xx9wLT9jFAqaMnjJXck+fBHFz3R2ZRx4TUzEe7vGxdwoBnyIKl5IwNl/97ck7trAhk76mEJNmf7DkMo7mYOufs2y4+43mcxwlHARpnq9m5D9Lr10aQs6WxBKCAwMRJ+mhLDAsIRxtHU9kuHnr0R/xurSrKT3XelzGBtTag153GJXtjlVMFcdhqTXGkpzBbO+h2KH6tmzZNvV5uz9fza/H/vT6F9V3LdT0mu9pM4CC3VWVX4JTzsf3WDgySHgAXv3Iw7sJOd5mfvDC2qaEN3jcUXJnS1hcPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=in-advantage.com; dmarc=pass action=none
- header.from=in-advantage.com; dkim=pass header.d=in-advantage.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=in-advantage.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J0hMaj+IyJNhkw14Jh16JKt2CAdzy3u3pddoiwPi9/M=;
- b=RGQrAqIHSJ+ldRhcRMBApKuLWlmX8jU4a7ZM5u/AP+0Mn0ONb9KSEdb6DHcxcEBW0Y5rzi+svoj0Gkuyjw7HLjYPhY+VlmEHR6em78fcuZ+bD8G7XESmLOhwqbOk2T71lAbhg5tPJrAsuc8fkfHhtya62nsCc2Z4ZKVwXsaFEhgNTjw5PS7xHpMdlmCYaZD+GPeT833hwxgvgzQQXbUtkfDH83TxDmd5aL8VIxu7PN7J5Erhel4DzJsM+4h5CVDxEKTjMus6iFFI3VZwglQL4F/G/q7RhKNYICvZ5kjftff+unaxjkmTcBl6XfBQtTYDXn3SmKgRraT1GzCJo+Zr4Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=in-advantage.com;
-Received: from CH0PR10MB5290.namprd10.prod.outlook.com (2603:10b6:610:dc::14)
- by SA2PR10MB4585.namprd10.prod.outlook.com (2603:10b6:806:11c::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 20:58:53 +0000
-Received: from CH0PR10MB5290.namprd10.prod.outlook.com
- ([fe80::fd87:b9a4:818d:5ef5]) by CH0PR10MB5290.namprd10.prod.outlook.com
- ([fe80::fd87:b9a4:818d:5ef5%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 20:58:53 +0000
-Date: Fri, 11 Dec 2026 14:58:49 -0600
-From: Colin Foster <colin.foster@in-advantage.com>
-To: Jens Emil Schulz =?utf-8?Q?=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>
-Cc: Lee Jones <lee@kernel.org>, UNGLinuxDriver@microchip.com,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 5/5] mfd: ocelot: Read LAN9645x registers in a single
- SPI transfer
-Message-ID: <axxkCUlkoIFC23AN@colin-ia-desktop>
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com>
- <20261204-mfd-ocelot-add-lan9645x-support-v2-5-d0b811aebfbf@microchip.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-mfd-ocelot-add-lan9645x-support-v2-5-d0b811aebfbf@microchip.com>
-X-ClientProxiedBy: MN2PR08CA0007.namprd08.prod.outlook.com
- (2603:10b6:208:239::12) To CH0PR10MB5290.namprd10.prod.outlook.com
- (2603:10b6:610:dc::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnsvObqS
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b426133d98so583380a91.1
+        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 00:51:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797065490; x=1797670290; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
+        b=qnsvObqStSG+nBfcnis7rxhuBZNs8jH9smbRbfwR39SxwVQ4LvMSotyjtGANbV4kpu
+         9ACx3Q18ika0etUmo1wMxIqp0/tC4P0/VQaoF+Sa3DzF6K4ijig3FIBHks/crxMCYQJ/
+         MisNWQyIVH4x/8/15Lb4AACyTkfwpb1WqZ8N6GGl1GCT0cTXF6OzcqtCtTjmLluqadJ6
+         nm0Jr/MlSFE/E4Rl3PoHQYN/PeeDehsJ26k8s1Ta2N95u8BUJpcJC4pViiOxj2J5JA2H
+         JDJjydq+UQmi7gA5ZwSN7LM3N5m9KfRsUQFQF1x9Tvg7+28t4QaGJJ7CayzfcVebICui
+         P2Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797065490; x=1797670290;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LkxkbbMt58oTYcQqV1pNmcgH30TTi6+268PrrY7gNCs=;
+        b=r3YGq42r2sY47a2x+D31DT88v9Ai3K079XTWJ3/Al44d+qt+8FIrh6pRGvVN/3RUNi
+         NI7irZoHEmSQzGFgfcblzMU7OzZ2FunQW/H5vWRyedbxZtfnTpIhwzESjQCf2/G+h5Gf
+         IMS8Nd6A0FAq7dvoFbbbeOU3vD8R4W16e0ZjURw57MbK5PPeoaAvxHLq1INrupGBgeOO
+         mpgMIOBe0SN0wqXBrCNFx2c3ewTEeCEZEFgC2Qzt+LAYMBxEXq9cRXsORZcL2VrvsRVd
+         sJm5nCWVKGB6Czxj5dveKK3zlP19EkPOOQKQr7id7UK3gQ7wKkt3oVU29AU9w5ZkRs3e
+         9W8Q==
+X-Forwarded-Encrypted: i=1; AL+hErEaw3AJD02nxW1crXJ2r+CL7jGKDbbb6tOvEj7+JXSvwmuGP12XshXGKWNdqWvRvjPtiJk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uED+MqK0GHuEzyTWITDYM7ncJqa4QnzQSNxmfLfpVrwJWkX17bx
+	mDh7f9l7OJCYWR9jbhYBt6UDWXcWjtzP8HWi5xXhhq844TPYpKObNv2A
+X-Gm-Gg: AZFdTZdOhL3EV2FEKpsbotcIMpfkQLXxsvtIeYtI+SQwIvby+p8Aaf4miRQ2EIyuP8v
+	v1zoe2KLwjl7bIje/BFv43E8zpU3ADOg5ifUJc/4cn+PqylhpwuiIv+xxHNkicq1Gt/FGlAhR3c
+	/Y1IVHpUA3woe3vjoyZ/Z54ONM6IMGPmQmJC1vISvI5195l8Dz2p2lDx6yvolHMuPqDpPFxznWl
+	XqOBcp9SJsnXgMyHswgBjC9kQTSamiMIOH7e6aDjTLJwrpozyXwu+p3+wXWBH36jvE8gwIVSTGa
+	2f2mamdLARTRBFwKklLonaBOkbYHqiYMMCCMl5ggffmBCWkKmY5ZqOUoNAAQfh15Btz8OqKGacO
+	TyYZfeJigMLUYuoiF2GY/L7QNhoZU/KikkC0mMHhF4x75SQz6brSjyAb2pBl5d+uKtTJjaLMTgk
+	8X+oW33NsTClXAHxEDlpv2Rb72Ftzfc2CKqSO2VP/Ca/OuTv5AkwuDB9Uf+u/UFWY8Lr5gcbdjM
+	6gweKkj5gYay3jbVpPWG6DtPUtBqWQtE0NiyAvLSComler3EOsljJjPBwwhqbjTBFeMqsT+eDMt
+	3UJ4XdIyZCGkgy7L2XRxrR2SUKF1Quw3X9GGEcpnXVVGFrfp9wEmec+eJKv93g==
+X-Received: by 2002:a17:90b:3f8f:b0:3b1:64d3:f308 with SMTP id 98e67ed59e1d1-3b8ea02d948mr223665a91.43.1797065490313;
+        Sat, 12 Dec 2026 00:51:30 -0800 (PST)
+Received: from shan-YTG-XXX.. ([23.151.104.235])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ad4943ffsm1806125ad.6.2026.12.12.00.51.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:51:30 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	mfd@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH 0/3] Hi6421v600: Make IRQ chip access RT safe
+Date: Sat, 12 Dec 2026 16:51:15 +0800
+Message-ID: <20261212085118.67875-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -103,96 +104,34 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR10MB5290:EE_|SA2PR10MB4585:EE_
-X-MS-Office365-Filtering-Correlation-Id: d839287a-9b21-4957-daf4-08df57c99028
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|366016|23010399003|376014|10067099003|56012099006|261022075727099003|18002099003|22082099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	yEq79cMOnAdM3hCdEYxRvB2eplsHo4I717l8kFwHRDTOHIkqmtXuwDZ315laZ9Uf8sTCFkyQutWypaqXzBNzyiZXnlvC7UyKbGoc2ZsuY58wQCuhl7mjL3CDre3XwiD24P9EbDsng6dARRoydmdMT90Y2FPIrM3xNydWskpKKsQKbBchQ/fubJ/h2mRXVyFn7mpb1J/aHsLdHoqozMSJX0/Gx7++cUejWxSXeTG+1JoVUrsJesSwJtL3W0PEg86zywUPgK12vQx7LFsQGz+G9LihFRgK3xceoD1khpSUup49cRiWZv6QcqgM6IKIFuGH7E1KMYdXD2CBZ4Wefn6IvirQxR8E1INEGuwItzu+wqs/SBfxQt8vvCakW8ZRcXz6vAx3P/hZKsPnp4g5us2Z3SiDaoycZz2hRRkbqbgZWUNxncAHrrLmYR0bzrJiEl3P3i0IXmrlIwYtAEzBLNoDqEXYfk5+hw8Xui5maMUynnQRFPGtD757ES2Hq2PgieBJ03QfDhV2IrND4cBa+PPyHTuKdPFoQDbpTvnnWk6bUup5dtNfclQqWVJkP8qk1TJkGV22zxRb4o07HhSN/1DH5QhIyX2r/O2UwRkEzIzO/X9hsu7cQecJcEAVlPJEaE8CnZjXAh0RJogeGaNJ9v2yWOrEwtX1UUh7RnNG4+u4uDU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR10MB5290.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(366016)(23010399003)(376014)(10067099003)(56012099006)(261022075727099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dTd3R2kxdUlFRTdia0QwanlNdUNSUit1VWJXUWI0VmdMUGtZQ3dGRzExaDhn?=
- =?utf-8?B?Sk5BRzMxczhOZEwxUFlDTDZrWjIwVHpZS0pkS2MxdUtQSS90WkluL1NiOEYw?=
- =?utf-8?B?dWpGbGQ3NnlSZm5MZmJXdENTd1dtR3RqYWlkSmw5SDlYMjZFTE1tVGhWbDAx?=
- =?utf-8?B?b01EdkJSQmhiMkt4Y2VXeGNMUTJqRXJjbmhxNEh0NU5mMGUrRjFvaTJoYjJ3?=
- =?utf-8?B?MlpkODIzRGs0Z2F0UEJqb0FPWVlSbW1ZZXhqdzRwTHJybjZNZkRoT016RmdB?=
- =?utf-8?B?S0dIdm14VHkxUUN4cVRBckI3ZS84U1BnTHVQRlR1OE1oZ2RieXpyZkt5dllT?=
- =?utf-8?B?V21CZ3FGa05YRjl1OTZCYStoM2UwSEVyV2p1clorQnNWZnl5eEMxYVgySEJY?=
- =?utf-8?B?eE95VzloQXRKb0ZhLzJZTUZwTTZacVM3QzJnMlNnang3QVpSaTFTQnMxUGFi?=
- =?utf-8?B?cVY4WXZzKzZmYk1pV25tREFpNGVBTWpzYys3VVBRNXAxUFBabGd5OU02TW93?=
- =?utf-8?B?Y2I4bGljWDRHajVzV1hXN29xdjdDRUtydmVlLzA5ajhQbE00M3BENWRZZnpO?=
- =?utf-8?B?S1V3SXAvanUzNHVyMHhxWkE1OTIzcVFDVDJ4V1NTR0FYamltbndqM3dnSzUy?=
- =?utf-8?B?a3BYdmY3eWQwdStCQnR3ZjNDam9FdXpYK3hKdzlVa1hWbzYwWVpwdlVrYTYx?=
- =?utf-8?B?NlBzRWV1N2lENEpTTklMdlkyVVljaHNZSUE1T1BNbDVtaUE2eG9pa1dzMGdq?=
- =?utf-8?B?Z1ZaaUlHMUpLajJmaEREc3RWVVpoT0t5dlBzT2V6b2hmay8vTUFaWjB1ZTJh?=
- =?utf-8?B?dzJGcTNFRGh2SDVpOVUvb2VLOHlFelhWRHIwRmdpNmlQb0lCQ1YwM2NzSW9X?=
- =?utf-8?B?L0p2SlFBZDFvbkthVEhxdHg5cTV2VVVTM0lBcmVEdUozVG5iQVM2dmtiL3dz?=
- =?utf-8?B?TVFKSGFldklYa0NDNVlJeDVFTVhSZzl5OGgwTUZIU21jdmxySGE1VGlFM2JM?=
- =?utf-8?B?MVY0NkgwTGZNY2dOekR5Z05QZndaakNlMjZCNDl2RThPV2I0dm82blQ2Yzdk?=
- =?utf-8?B?R1hGVmVCamcyTStvVUgwQXU2TkdkODErNUxrbUZ5UmYyUVpwTEdsRWsvQ0tk?=
- =?utf-8?B?Q3ZTQnBxRHdiM0g0TEhiWkI1NW5LdXRYK3lZZ2dvOVdkb1JuSEw5WFhwTU9L?=
- =?utf-8?B?eFB5VWNidURONzhWUGJiVDAvSzdnNG9BZTh1RTIxcU11aGpUS0tROVpGeXF2?=
- =?utf-8?B?MVdzK09UQ0QvWldoaWpJeHh0MDR2ZjhPWFhsVVU0MUJhZ05lVlU1bFNNMWFZ?=
- =?utf-8?B?bnJoYUwvNjYyZXFBb2tLbGE2c1NqZUJiZXAvK3hnS1NGNDNuNDc1L3cxSDZh?=
- =?utf-8?B?WGxFWU83WG1oVit3RUdiRW5pSFhvWkhvSHNuZFQ4enU2UUE4MGNzNnErR1R0?=
- =?utf-8?B?bHV1QzdxK0hmV1VpeXJ3Z01ITDF4OE1TcGViUmVuVzl3NVZEaXYzcmpvd2p4?=
- =?utf-8?B?ODJkVkpYOU5QY1p3OUR4VS9UY0NwQlZHTTRQMkVzWjhPaUp3cXBwM1d6NEtT?=
- =?utf-8?B?WkxRQ2pnbURRbHFYZi8zZkJFend4eFRqZTBjWnpJYXdwdWxuVGdiM1pOc0to?=
- =?utf-8?B?Y3hNbitwQjg1SlRpYnQxRC9kTmFTUHArTWtmNkhKYW8yNHNFZVFlYXI2VlR6?=
- =?utf-8?B?MTI1Q0FnQlJuYkhGS2JCK0JQNGQyb1VmMERkYXlmREFETWlGZUZQSXIwVG9M?=
- =?utf-8?B?ZFBONDJwS3FwMldJeG5WelpLK3dvWE1ROFdEdzhHRGVtbnBaM2FmbmdBRUs3?=
- =?utf-8?B?ZHhSRmxESG8vZzgyU0txYVEwSjFxRlk2cDA0ejFKQ1V1c1VQczJSTk5ZaW1R?=
- =?utf-8?B?Z1hLUWozZlc2Y2JNdTNyM2RoekZtUGhScDl5UXN0NnhrU0E2eUNLbzBxNE9H?=
- =?utf-8?B?RkE1ZmNTOUE4Nm93TG5Rb3kvMXhMOXFoWmhGcVZmQWxsRGhCdjVzWmoyMU4z?=
- =?utf-8?B?aXA1ak53RXpMSFY4SXlpNGNoWGNzZjlyRFZORk11L0VVdzMwaExLYUU3blpt?=
- =?utf-8?B?SnNpYkdjbjdEK252djVCeUpBaHVZRk1DdmF1dk1vM2thR2pmcHprNWpveFAy?=
- =?utf-8?B?L09CTzF0UzhGZWJtUE1aMjlRSzZiT0Q5SU93bzNIcUZkT3Z4OHFsVEFSMlVW?=
- =?utf-8?B?TkJHUmJCa0RXZXh6Z292VkdSZ1I4ZytzcHRNUzltR1QrMGdvK0pHdzM2OTlP?=
- =?utf-8?B?cTg4UDRTY25Qa2ZSMXZPRGRGa3lSQ1JsQzlXczVaZkwxZlYva2FTelVaMWgy?=
- =?utf-8?B?YlVmRktrN3FLRHFGWXQ0d3lTZXFjWkdBYXZGdVRzcHlrckdXcGlPTlZraDZQ?=
- =?utf-8?Q?Wsgvd6rKyQQggsSU=3D?=
-X-OriginatorOrg: in-advantage.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d839287a-9b21-4957-daf4-08df57c99028
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR10MB5290.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 20:58:53.0250
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 48e842ca-fbd8-4633-a79d-0c955a7d3aae
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KrBvGoW1kcMvikHsbyI6PcNL6TTc44Y7BSAg8/w9NhM0wiq2FBFnq+TjOtJOvUBE/yozkEm3GLvNN7Slyo3HS5zFmfd2C6glW3IlhQnFKVg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR10MB4585
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:02:40PM +0100, Jens Emil Schulz Østergaard wrote:
-> A register read is three SPI transfers: the address, the padding bytes
-> and the value. The SPI controller handles each transfer separately, with
-> its own setup and interrupt.
-> 
-> Read the address, the padding bytes and the value of a LAN9645x register
-> in one full duplex transfer instead, which removes the handling of two
-> transfers from every read. The three transfer read works on the
-> LAN9645x as well, this only reduces the cost of a read. The transmit
-> and receive buffers are allocated per regmap, so the regmap lock
-> serializes their use. The transmit buffer stays zero after the
-> address, so a read only copies the address into it.
-> 
-> With the interrupt driven Atmel SPI controller of a LAN966x host at
-> 25 MHz and a GPIO chip select, a register read takes 35.8 us instead of
-> 62.2 us, with a standard deviation below 0.1 us over seven runs of
-> 13800 reads.
-> 
-> Half duplex controllers and devices in 3-wire mode cannot transmit and
-> receive in one transfer, so fall back to the three transfer read for
-> them.
-> 
-> Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+The Hi6421v600 PMIC IRQ chip callbacks run with the genirq interrupt
+descriptor raw spinlock held.  A static-analysis report identified the
+driver's private spinlock in that context, but source inspection shows
+that the private lock is only the outermost problem: the parent regmap
+and the Hisilicon SPMI controller also use sleeping spinlock_t locks on
+PREEMPT_RT.
 
-For the 7512
+Convert the SPMI controller transfer lock to a raw spinlock, select a
+raw lock for the PMIC's fast-io regmap, and replace the redundant
+private driver lock in the IRQ chip with regmap_update_bits().  The
+patches are ordered so the bus becomes atomic-safe before the regmap,
+and the regmap becomes atomic-safe before the child IRQ chip relies on
+it.
 
-Tested-by: Colin Foster <colin.foster@in-advantage.com>
+Base commit: c283b6cbdd9c ("Merge tag 'char-misc-7.4-rc7' of
+git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc")
 
+ShanShanZhang (3):
+  spmi: hisi-spmi-controller: Use raw spinlock
+  mfd: hi6421-spmi-pmic: Use raw spinlock for regmap
+  misc: hi6421v600-irq: Use regmap update bits
+
+ drivers/mfd/hi6421-spmi-pmic.c      |  3 ++-
+ drivers/misc/hi6421v600-irq.c       | 32 ++++-------------------------
+ drivers/spmi/hisi-spmi-controller.c | 12 +++++------
+ 3 files changed, 12 insertions(+), 35 deletions(-)
+
+-- 
+2.43.0
