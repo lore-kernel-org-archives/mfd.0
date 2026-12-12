@@ -1,56 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067975;
-	b=UnDsn54+fV2kywRvt5F4n1jxgMyy06yylJcb1ad0JmMhiNCeh9/1mRRP6orNFw3aC9t/
-	 k6KfoBtR3T0Ups6HzGnnyDmvIjNqqQyiKWn9VP3RQxTu6C7p02oRbnMP616ET45FDzYyj
-	 QV4cPW5hZLoaiVjkyeQRkEX/fpBXa93Fwmf7yllyQ0fM4c3Em/C0znQoctm/ub/snVueA
-	 c3EMitXKkdBXs0hMyqvg7C8NNdP1MCzI3LUZ7YFCYKNLJv0SeEeWk4FZcetcdfTY88PIA
-	 P2fIq+A8CizZsG+kQEMkH7YCs1YNbH+IrPfBCY8tm1UJNkFDpOlFEMwQYBnQxLqZz+A==
+	t=1797079751;
+	b=tv3or95tbo25Cqxm62JJ3xCGRAwca/Ku9kA26AHga3LIkRlLkN9Q51nYZ9VvSZ4kkb12
+	 sgB6I0HQaNeinItb6+r2OWZruoYumTJquMYQUYjosneIFUmLu8e+Nnn8PwXCnpMmbXZXH
+	 T7vlaEKFDDmBAfQZbdX7/ckYpbdYPtTOc4KgCaf2WDWSY2yj0E0r2Zx5OHU7OU6+FUEVs
+	 fmNjL5PuAQL8kHF0zwmxST4e1KGVtZzsjm9ZsYD45zE6PlCdxh2qsyagRpJdeIKqov55k
+	 WvTP+IaegKQKdbl56P7zXRoluqq7GnbfC2mg6jqxrfLVikS0rbWWLvqxrMLa2PpGH5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067975;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DBtrYxux/6U2UZfpjA7gTqRvH08VrL1QmRJmaOhQGp8=;
-	b=o1WwSVuOmn39TwbA5IpwSHj68FZGBFsF2nk2+nkt9gIx/9QHpPgk8TJm1aE7SOZpdEiB
-	 gds4pfkB3JyGxdcK17p0nNbuJirk52E6J7QdXoLPiKvT5/8Gs7xSqo4iGYdQ9AXpP84SE
-	 fHkw94zISD/qEJuQ0qRwFB/MBP5TAb7yQSjx15spJssCLLPDRJyjMmv5xk0d1BrTzQcop
-	 BVp4JltP+WZ9mM6EPgF4smAORWtGtnnTj5ZLCic3NzVISEDmF+B9Qe7RdA3EAno+ayVKc
-	 okpnQcVdASImY47bBMerMcMphAFCx1bL7MPUlcOuvZFNRl/bfv0DvGeI78i6aW5NIDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079751;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vATJd6lm5P5tlPbPDSCS93JQXiGnDX++fk7KDm7ptnA=;
+	b=VcPANr42xg9t5I0TPXd0hDoUd/CbtmFni9yufv2W4ETMXi3NDw4aZeWxG4urpa7z2ULG
+	 SRi/GLiXRQAsMsmJKXIphdB/hcc6Lic2vPq9cjfdQOY+MakQxDaL4bRS6U0C9EI1RYLzv
+	 G82KsajWP2fPcdr+rdrrLo0XeavKkU5b68oPOFWeh3Fk+ouKhLs+5vs5T17zGGSG3VBAF
+	 PkYRhuh8FJrSSFBclPTpfGFzIBp8XBY3ByNPuPchj7Y7PXNISdziOW5keVSknSMd0Z2IT
+	 vORbx0GuKtFk964tKfBwVjohDRKcfIscjtxJdX+PBlQB7Tqlt9XbSJwGIDLLhVn/yug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJKyqphr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Al+Ne8uh;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F60606A331;
-	Sat, 12 Dec 2026 09:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C676606A325
+	for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 12:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C676606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJKyqphr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 602051F01564;
-	Sat, 12 Dec 2026 09:32:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067974;
-	bh=DBtrYxux/6U2UZfpjA7gTqRvH08VrL1QmRJmaOhQGp8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CJKyqphrGZNXugltSqN0dIPRJ+Mf6YmSP3xvOQnJU8jNi5ioYny8Quqb5wtAoYUdZ
-	 q6tmxA7amMImqvNuE7hW4RjEoxBQNToVV3s6FjOnmJlAcJOvDnteX22NWOKRk/BRUL
-	 lOWWKAuxU1aH6gZjpVwV5l7ZPUr5nY1eNtCtEouAr2pkp9kHz46FHnI3NpqcdCIvO+
-	 PRcDYnpMCLGLEoYR8LFIU8Q6yIGoF2UCFbu/RaVqilyX7VAEiRexd1WWx385BPHFbr
-	 93VPO1IJR7sni9lQC015u6Lk98GkTAKNH6VIJmuOTy5VnvfISjCW87N048Rurshizn
-	 Y4fIiB0y0u48w==
-Message-ID: <sashiko-outbox-265278@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 3/5] pwm: rockchip: Add support for PWMv4
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261212091332.2885891-4-damon.ding@rock-chips.com>
-References: <20261212091332.2885891-1-damon.ding@rock-chips.com>
- <20261212091332.2885891-4-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Al+Ne8uh
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so2342691a12.3
+        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 04:49:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797079748; x=1797684548; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vATJd6lm5P5tlPbPDSCS93JQXiGnDX++fk7KDm7ptnA=;
+        b=Al+Ne8uhdENB+g64p10ILymkFEN8gozn0QUrLEOaTjmkj7sPP1dvGnezAzGPc5ph/q
+         jhwjW0QiMbbF2q2HMu0/RufRECIE1grk76eb8/GRsYGSiyo9LtOV6s2OBr216HMjlJYx
+         lp9qmRI4HAdWWBsYCtidd1wAsKvQIk3slq7+LN8wFCy+sGLDEV33V6+NEfRXCo0whvlX
+         TOXli2VGinpTI8bY1CXgPmihC0X/lOubYNVCw7PT1A2k69XjRryepG6RsSnYFhSFPO26
+         Vrp+e8jqDB1B6GXRHNz5WY9t0IUqN3YaVGB2fBR8seqrXJsKlW9XSTAKjGfBtq7TMtpP
+         bzWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797079748; x=1797684548;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vATJd6lm5P5tlPbPDSCS93JQXiGnDX++fk7KDm7ptnA=;
+        b=PRUn8qL6TRsRQL57Hv+cbdLl4PxlYjbsoCgyZizY2KPUOyEQp0Pn2R4bUCKIFJdxbS
+         Z01f2oPV+39oyFaBQeIoXnmTMWUyhkgSyQKj/o8YubN5B1HnVH8vqENiR3L6+zk683XR
+         yC9OljogwgwkZqkun3SkNd6arr11GT/x8vJqwysxHjgxXH2Ti5HfnquTDgUDKkEOG9YJ
+         yEjCgD1ZbsjOt2BCPSYMYRH0d1b8I1Kt2K9b2rwivglE5T8KAWw+8dskjc5YkYG+ap2V
+         EGH/l+HMK8VNpT6jXvAteTdmpSBir7pujinapH27RVSY7Yyy4uS+S+Qs7fShoBe0abE0
+         0JwA==
+X-Forwarded-Encrypted: i=1; AL+hErEfZKjbc86PNrwNCtnleC1c04hPIL4MI4AjU2Jga0DVJlAgO2n4ItlSqqQUEVE0yGzpNvA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFBnVpM7W10Hp66k1QO7eErZuI8MxXyz5XvNDGcyMPFYar9VWTy
+	9ht3/PYHdEcORJaiXdEQ7s+3QVHQRVSo2rQsm5YfqLYP31TSZ1UVSVUp
+X-Gm-Gg: AZFdTZeB6NIICkv2204g/jHq+urhyvef+jDzOiDedLIYDPki9JebqnRbTiVimpK+YpG
+	oCDma4Fcf837TYtyM68A8w4b7/587gtRqpnpyLc/nSZR6wITiKbkrzbp9dub9HpPzWCmDOYYVJ9
+	hd4lWfB/dJgUNdOhQ8eaI2uxxX49aJ4mIsLDaxDNdnxtzGMyKUa62O8B887c2qW9GOh0KYstPDw
+	PaPMd9OqsWjyNZzvBWpNSoANwoDzHcIFosM7IRthVwgR58GT5KCmOW5lNT7ZAOn7FwKMRHzm+Kr
+	um2o8YkT0d6zEdLv+eknI2Uf70/s231lzZ8DC5E1/mRi+VKHSelmCCB2wYb5d7t0vRwmOfXBzFH
+	qaPZ8DymRFvmwvQ20iBsGJIM27ACmiqgWfx2BCuJGc/nUH56ogyL3udTgsE7yYRVYH2m6yZRgkH
+	BYMh7De8a93VBsAZQ6aO2QfnCDAmqktmm1tDEe/edanaAU8lEc7G9Lg5psG6CLybRNDYNGTS4xg
+	EOI1PbtmhyMfWW4I9ALkzPVXWRWWJQRTAqRN5Au8ISWjD7h17wkjZ+TYKeJ8pLxkOPv4noJ6l8m
+	1ztMO5lIL8OteKeN8i/csbzMSwF38six3qfEhLDvwIt3aK+JGeLm7dGoBmSqwc8UbNw40nJmyg=
+	=
+X-Received: by 2002:a17:906:c14c:b0:c49:9231:5518 with SMTP id a640c23a62f3a-c55edda97e4mr102476566b.21.1797079748357;
+        Sat, 12 Dec 2026 04:49:08 -0800 (PST)
+Received: from localhost (ip-084-119-181-099.um24.pools.vodafone-ip.de. [84.119.181.99])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0950074sm189118566b.15.2026.12.12.04.49.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:49:07 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Linus Walleij <linusw@kernel.org>,
+	Jie Feng <hjf3108@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] dt-bindings: mfd: brcm,twd: Add BCM47622
+Date: Sat, 12 Dec 2026 13:48:57 +0100
+Message-ID: <20261212124900.1492494-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210-loutish-brass-spoonbill-dfa9ea@quoll>
+References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-2-wafgo01@gmail.com> <20261210-loutish-brass-spoonbill-dfa9ea@quoll>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,214 +117,16 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:32:53 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] pwm: rockchip: clock/rate-lock leak in
-  rockchip_pwm_v4_write_wf() on disable
-- [Medium] pwm: rockchip: unchecked regmap_write() calls in
-  rockchip_pwm_v4_write_wf()
-- [Medium] pwm: rockchip: rockchip_pwm_v4_read_wf() ignores CTRL
-  polarity and alignment
-- [Medium] pwm: rockchip: PWMv4 ignores PWMV4_REG_CLK_CTRL divider and
-  global bits
-- [Medium] pwm: rockchip: of_node refcount leak in
-  rockchip_pwm_probe_v4()
-- [Medium] pwm: rockchip: OF node refcount leak from
-  device_set_of_node_from_dev()
---
+Hi Krzysztof,
 
-commit e2586b3bdae5d6db25f06dfd320e406f1a67a191
-Author: Damon Ding <damon.ding@rock-chips.com>
+On Thu, Dec 10, 2026 at 09:16:52AM +0100, Krzysztof Kozlowski wrote:
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-pwm: rockchip: Add support for PWMv4
+Thanks! But I will drop this patch in v4: Linus and William said the
+watchdog is a separate block at 0x480, so there is no TWD node for
+BCM47622 anymore.
 
-This commit adds Rockchip PWMv4 support to the existing pwm-rockchip driver
-by binding to the rockchip-pwm-v4-output MFD child device and implementing
-the PWM core waveform API using the parent device's regmap and core clock.
-
-> diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
-> index 050ca8aad0cad..7c943ba15f2bd 100644
-> --- a/drivers/pwm/pwm-rockchip.c
-> +++ b/drivers/pwm/pwm-rockchip.c
-
-[ ... ]
-
-> @@ -236,6 +250,278 @@ static const struct pwm_ops rockchip_pwm_ops =3D {
->  	.apply =3D rockchip_pwm_apply,
->  };
-> =20
-
-[ ... ]
-
-> +static int rockchip_pwm_v4_read_wf(struct pwm_chip *chip, struct pwm_dev=
-ice *pwm,
-> +				   void *_wfhw)
-> +{
-
-[ ... ]
-
-> +	ret =3D regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (rockchip_pwm_v4_is_enabled(val) &&
-> +	    (ctrl & PWMV4_MODE_MASK) =3D=3D PWMV4_MODE_CONT) {
-> +		if (wfhw->duty > wfhw->period)
-> +			wfhw->duty =3D wfhw->period;
-> +		if (!wfhw->duty)
-> +			wfhw->offset =3D 0;
-> +		else if (wfhw->offset > wfhw->period - wfhw->duty)
-> +			wfhw->offset =3D wfhw->period - wfhw->duty;
-> +
-> +		wfhw->rate =3D clk_get_rate(v4->core);
-> +	} else {
-> +		wfhw->rate =3D 0;
-> +	}
-
-[Severity: Medium]
-Should rockchip_pwm_v4_read_wf() also check PWMV4_DUTY_POL,
-PWMV4_CTRL_OUT_MODE, and PWMV4_CTRL_UNALIGNED in PWMV4_REG_CTRL?
-
-If firmware leaves a continuous-mode channel configured with active-low duty
-polarity, centre-aligned output, or aligned offset mode, reporting the raw
-PERIOD, DUTY, and OFFSET registers misrepresents the active waveform.
-
-Because pwm_device_request() caches that readback in pwm->state, a later
-pwm_apply_might_sleep() requesting the same normal-polarity state matches
-the cached state in __pwm_apply() and returns 0 without calling
-rockchip_pwm_v4_write_wf().
-
-[ ... ]
-
-> +static int rockchip_pwm_v4_write_wf(struct pwm_chip *chip, struct pwm_de=
-vice *pwm,
-> +				    const void *_wfhw)
-> +{
-
-[ ... ]
-
-> +	if (wfhw->rate && !pc->rate_exclusive) {
-> +		ret =3D clk_enable(v4->core);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret =3D clk_set_rate_exclusive(v4->core, wfhw->rate);
-> +		if (ret) {
-> +			clk_disable(v4->core);
-> +			return ret;
-> +		}
-> +
-> +		pc->rate_exclusive =3D true;
-> +	}
-> +
-> +	if (wfhw->rate)
-> +		enable =3D FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, PWMV4_EN_BOTH_MASK);
-> +	else
-> +		enable =3D FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, 0);
-> +
-> +	if (wfhw->rate) {
-> +		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
-> +		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
-> +		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
-> +	}
-> +	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
-> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
-> +	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
-
-[Severity: Medium]
-Can these regmap_write() calls fail and leave the clock state out of sync
-with hardware?
-
-The parent MFD driver initializes v4->map with devm_regmap_init_mmio_clk(),
-so regmap_mmio_write() calls clk_enable() on pclk and can return an error
-without writing the register.
-
-Ignoring those errors returns 0 to the PWM core while leaving newly acquired
-v4->core enable and exclusive rate locks unreleased on an enable failure, or
-gating v4->core while the hardware enable bit is still set on a disable
-failure.
-
-[Severity: Medium]
-Does PWMV4_REG_CLK_CTRL need its prescale, scale, and global clock bits
-cleared or accounted for?
-
-rockchip_pwm_v4_set_clk_src() in drivers/mfd/rockchip-pwm-v4.c only updates
-the write-masked PWMV4_CLK_SRC bits, leaving PWMV4_CLK_PRESCALE_F,
-PWMV4_CLK_SCALE_F, and PWMV4_CLK_GLOBAL untouched.
-
-If firmware or kexec leaves any of those bits set, rockchip_pwm_v4_write_wf=
-()
-programs PERIOD, DUTY, and OFFSET assuming an undivided v4->core clock,
-producing the wrong output timing; rockchip_pwm_v4_read_wf() and the disable
-settle delay also miscalculate timing for the same reason.
-
-> +
-> +	if (!wfhw->rate && was_enabled) {
-> +		/*
-> +		 * In continuous mode, disabling only takes effect at the end
-> +		 * of the current period. Wait for it before gating the clock,
-> +		 * so the output settles at the configured inactive polarity.
-> +		 * Cap the wait so a very low frequency cannot stall the PWM
-> +		 * subsystem for minutes.
-> +		 */
-> +		delay_us =3D min(delay_us, 100000ULL);
-> +		if (delay_us)
-> +			fsleep(delay_us);
-> +
-> +		if (pc->rate_exclusive) {
-> +			clk_rate_exclusive_put(v4->core);
-> +			clk_disable(v4->core);
-> +			pc->rate_exclusive =3D false;
-> +		}
-> +	}
-
-[Severity: Medium]
-Can nesting the pc->rate_exclusive cleanup inside the was_enabled check leak
-the v4->core clock enable count and exclusive rate lock?
-
-PWMv4 loses register context across suspend (rockchip_pwm_v4_resume() only
-restores PWMV4_REG_CLK_CTRL), and pwm_class_suspend() skips non-sysfs
-channels.  After resume, PWMV4_REG_ENABLE reads 0 while pc->rate_exclusive
-is still true, so disabling skips clk_rate_exclusive_put() and clk_disable(=
-).
-
-That keeps v4->core enabled and blocks rate changes on sibling PWMv4
-channels sharing the clock.  Only the settle delay depends on was_enabled;
-the rate_exclusive cleanup should run whenever !wfhw->rate &&
-pc->rate_exclusive.
-
-[ ... ]
-
-> @@ -300,10 +594,67 @@ static const struct of_device_id rockchip_pwm_dt_id=
-s[] =3D {
->  };
->  MODULE_DEVICE_TABLE(of, rockchip_pwm_dt_ids);
-> =20
-
-[ ... ]
-
-> +static int rockchip_pwm_probe_v4(struct platform_device *pdev,
-> +				 struct pwm_chip *chip)
-> +{
-
-[ ... ]
-
-> +	device_set_of_node_from_dev(dev, dev->parent);
-
-[Severity: Medium]
-Does device_set_of_node_from_dev() leak a reference on dev->parent->of_node
-when the MFD child platform device is released?
-
-device_set_of_node_from_dev() calls of_node_get() and sets dev->of_node, but
-leaves pdev->dev.fwnode NULL.  When the child device is destroyed (after
-normal probe or a failed pwmchip_add()), platform_device_release() only puts
-pa->pdev.dev.fwnode, leaking the parent node reference.
-
-Using platform_device_set_of_node_from_dev(pdev, dev->parent) instead also
-sets pdev->dev.fwnode so platform_device_release() balances the refcount.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212091332.2885=
-891-1-damon.ding@rock-chips.com?part=3D3
+Wadim
