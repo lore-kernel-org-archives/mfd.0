@@ -1,93 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171721;
-	b=LklVUZoUutyHonPaEeNOKa7LbR53NlEGdm2Y9740F2QF/kicfWUnEq87Bn5RzXubradF
-	 wVhAwSl6JYPWKwyNlfw/kpOf/s6jqQaedxprU8zjAHxV+XPKCxATcUywyTX5bPsr4YLhc
-	 sqj1SIkt0mXztZRY7as65qP1XJRA64h9TrC7jJlPmfMIkp+NYZ1vvvzOdrZQfcNBdt6zM
-	 R1NAJm1Nw4cl8yV7ZD+BDGnh4OYOxj92WHWE/KMrxL8vS/RWJPlm6X/c3DHw93NrX9E7s
-	 J0SnAtXOagf3orJ0Y3CVW0dhMBVQNFumWiYprIO/FqYHhDV5kPtcjGTAE3w/lRVVIZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171721;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=9fL5Qn8ZY/xjBabeiFKx8dCAXj1YC4Wc0v1bi72hiNU=;
-	b=HVrl4sC6epOfeO3a1Olipm9e53HKwVVT2WNNeisMa3u6Gfby/d+E3xBerwtPLLwOZjio
-	 DxpaQWgSxSiooxx7C8uIqwoPIpYTaXDQzh1PIbtK/AspudpY0u5NVd9z9cDabBozfQrH2
-	 YMZX6tRYSARL9SF3KC0s0JvNzX6rby6cevo+IOWfS0N/J+COXIPbBRgXpn8b9qNfRckb+
-	 F4UrDcbwGWkxUCPU3IJmfOdfWzxfTOGk6Yldi+PoHyYI/6KLBLBM9R0bg69tnJTWITlgB
-	 xRxf+8zF4q7UVjCyj0GzI2tq1qmgsE9cJAGoXm88ey64l+rH98vDpLwqC+ItW2PHx3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FOxTQub5;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797175586;
+	b=h6+3z9WIEaIF5Cpw4PGssA1RVYzakWQDqxjOM2w+55cQrjQRJACH1Etn8eGHL5AK7K1E
+	 L/BVXL01jXRK2Mp2X1UXK4WCbFcpRyNYEcPupYFdmK8aSjGHUpija+0CkPpY9oyJn2GyE
+	 I30QGorV/6I3z45pVxZqihaDoS7zpe2MlZz+e6KJ1z1VoXB/W8W5u0u0Z07qACYok2GOP
+	 GevI+JiL5goUvE7w1qwvHH5Fr1xVkzfZKMi7yKfwcSVxfDKKt+1X0DbWPtgVNQ0edsi+H
+	 qhk5m+QXx3vZadTfiNVOhjOr0N1maE4X+8z6SVUBFIfA8aGYQj5sc6YwHnjS2Kldm6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175586;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=8KCNmWJUaQKRhDqN9gKlWaeRCpV4hwwPwKBhV8NJXCE=;
+	b=0NGwzBU/XfcXD4N/I1aSOBr9nT5zoqRqB5xzngKfINl6cExc4YUsxOJTTAuO0turvRTW
+	 CCly+CNEmYdatAJB2hg6834Y/5s72YIUKiJmrZPXAVXwgOzT/Y2PFwumuFAxC8YTawgj7
+	 v3Qafn7N6ATj++aaS33ZQbnR6g1YAeAuq/6/INtm5nHpkpyGtTmdCM9s1EWAGJnuol0wO
+	 8OJj+jM7IbRwsRhwRuH9/prg5//g+DcczqIfoNdG6OhCwgjT+xakbZtoNH0nHcLk42XC6
+	 vA7lHPBIvuUHugW/lZ49JUZCIl7f8UIZ3wGgJf/1YkcZV4V6TnLzDCrhBdloM3cViuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCjwiclS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7D1606A31D
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 14:22:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7D1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E8A606A31D;
+	Sun, 13 Dec 2026 15:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FOxTQub5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797171720; x=1828707720;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tIJsm/8Yro7Zdhya2w/I8Liv8MJJXCEWj2Lz172Gh6k=;
-  b=FOxTQub5WLQwmtDn3Wwc8kSbR8KHcPzBt9X6MonJV9EKyMBfTY+cxw95
-   b69XwcTRTbwA48SIpGcS5aQGYUXVORBHB42esDRZ2ScQ0lziRWwXrjcv1
-   31f7eGxTyWHsXGdrLNH1KRVeEK1y+3eK6HMkM+IptRIuNRwe6hT3po79J
-   5tB5+hqxD1CT2xLTFYPC4Suoe60lhFK82iGQxNjHCEYxg8RvrDONPgQ2Q
-   WqMLwHO8GqGgLJ8Y+MFryNYJ9Ij8DkoYjjiMDZDjQo2M9bv7HoO0ZGXE8
-   dsIlSAGdd9tXhkFxR0+PkEwUWKD7NItN2xdqNEMKy1+yyaKELy6/3DW1A
-   g==;
-X-CSE-ConnectionGUID: BwFMPgRDQWCMv72k0yuUag==
-X-CSE-MsgGUID: C+q0uYcIQu2nEj6rkFFSEA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="119168"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="119168"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:22:00 -0800
-X-CSE-ConnectionGUID: QXGsINiAQeSk5S5X6eu3Eg==
-X-CSE-MsgGUID: aqLIzN3DQwqqdHGIauv77Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16970514"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:21:55 -0800
-Date: Sun, 13 Dec 2026 16:21:52 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Badhri Jagan Sridharan <badhri@google.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 06/11] iio: adc: Add MediaTek MT6375 ADC
-Message-ID: <ax6qALX3TuNvfTcT@ashevche-desk.local>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-6-ec9d2d66f980@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCjwiclS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797175585;
+	b=mml2c70o0jcQ6DvplGMVxd0RIpyjwvmkXBUIm8ksXPYPSvL2Bd6c+C0a7J9erpRpe6JS
+	 LR+K5Wdyty8J+52SLUsLkauhzlGD0m+0lOXS2mVRm67zFXm2hUeRK/wNWHxoncb9tT935
+	 ZTW7PgZvDqvTr9JMJ3MU/D/ScPqgV3fuBaen0HR79QqozxPtqgarePuSlk4eNWwZwY/CJ
+	 yHdN1bBNMOdUimUT8RROvM9BpkCjzl86HoNsXRtwipp+I8KQbyVs1JdWbOnDlAvi3P5I2
+	 0e5Tzm3aNOS+09BJbQPO5Kdx9qCLA9Ke4ggJmbF7wKLxNa75SRE2Inrrg3TGASNzxOA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797175585;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=8KCNmWJUaQKRhDqN9gKlWaeRCpV4hwwPwKBhV8NJXCE=;
+	b=ondMNArbR2BoTMyWJsIZX644bACYqSndGm6e4mMguunfq6BD98hCuohOJ7Ac3pZIsI4X
+	 7ZJOwYcfuIq1jjgahmJCHYrRDmdohbUl8kHv7PO7vzfhiUdW0LpK9TT3tVSxTavLlCoJh
+	 BHI5LyK2ryAFHSsuXqJnoFYSN6lBTf/WkQcXouF6VJiFaLEK0qBfpr6Gbn3Xx2bfedjxT
+	 zLpj1sdgaOc2xjwjkcJlYQ0//6Tsed308CAVzfeXJk5O5GTRrJBvJpm+x17ETIvyuv5G3
+	 sIa2tQWNvlV1htSFlRwF5y2i1Ozyp9uDgtg4JBUVLCgnjz7zminbWW013k6IKnW2dcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D572A1F00936;
+	Sun, 13 Dec 2026 15:26:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797175585;
+	bh=8KCNmWJUaQKRhDqN9gKlWaeRCpV4hwwPwKBhV8NJXCE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jCjwiclSlZv6XRC03UYMDS4+zgACYfM3Bcbm4+EFWnMKfzl4dxWTuX8VEQ6cwcczM
+	 pCez/9QW5xS43oNyLTIZ6vFBlqCp3nlP5kKwRfg4y+DxZj9NOL5ttpcWKr+P/iX6KM
+	 L83tGaJ9L2HIKofxSV69nPYNoufDbkuJygeSh5WUuh/s2JxcN6Rkflcob0Z742G7qF
+	 y/JFmO7fcFP1r9XRZdnRKWkydfwPdxAasIDznEbZZU8T80K4MEhNyB6K44YSrsH7es
+	 fHw6y6lVXkKHq6GZLMbi1hmzpAeTMi8WQsiaOY+7gCdfsK4JQMie4yXg1esAP+QnVQ
+	 7N5khtKBxbtWA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 342D45353F;
+	Sun, 13 Dec 2026 15:26:24 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Subject: [PATCH 0/5] pmdomain: mediatek: Move MT6797 to the new power
+ domains driver
+Date: Sun, 13 Dec 2026 15:26:08 +0000
+Message-Id: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -97,28 +84,72 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-mt6375-v1-6-ec9d2d66f980@yahoo.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywrCMBBG4Vcps3bAjCWlvoq4iOlfHaFJydQLl
+ L67UZff4pyVDEVhdGxWKniqaU4VbtdQvIV0BetQTbIX78QJT4vv+o7n/ELhIU9BkzHGKAit79u
+ Dp5rOBaO+f9vT+W97XO6Iy/dF2/YBT0UjyXgAAAA=
+X-Change-ID: 20261212-mt6797-power-domains-efc2ea469436
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>
+Cc: Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
+ linux-pm@vger.kernel.org, Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797175583; l=1839;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=t/h98J5PnPX0oeh8AMOwLFRi0KyzmAaSWJEDkRVNVxk=;
+ b=Ejrka9D2YETrvC1+xQ6GKL1WxQo0SAj8v7mfefkcA4/iBqKxKv/3yB5XRHFcAh+a5Zbfk+iRj
+ aa+9tfgfTJoCzIOYlwdP8Ny03OGTaebL/fQR++hO9zY79JUg5TToqwq
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Reply-To: bengris32@protonmail.ch
 
-On Sun, Dec 13, 2026 at 02:04:29PM +0530, Venkat Yadlapati via B4 Relay wrote:
+This series moves MT6797 from the legacy mtk-scpsys driver to the
+mtk-pm-domains driver, and adds the MFG and MFG_COREx power domains,
+which the legacy mtk-scpsys driver did not support on this SoC.
 
-...
+Existing device trees will keep working as the mtk-scpsys driver
+still matches the mediatek,mt6797-scpsys compatible with the older
+single node definition. The binding now only documents the new syscon
+and power-controller definitions, as was previously done for MT8173.
 
+The MFG domains are kept off by default for now, as they need the
+VGPU and GPU SRAM supplies, which will be added in a later series
+together with their regulators.
 
-> +	ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3, regval,
-> +				       !(regval & MT6375_ONESHOT_MASK),
-> +				       MT6375_ADC_POLL_US, MT6375_ADC_TIMEOUT_US);
+This series has been tested on a 96boards Helio X20 development board.
 
-> +	if (ret && ret != -ETIMEDOUT)
-> +		return ret;
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+Ben Grisdale (5):
+      dt-bindings: power: Add MediaTek MT6797 power domain controller
+      dt-bindings: mfd: mediatek,mt8195-scpsys: Add mediatek,mt6797-scpsys
+      pmdomain: mediatek: Support separate SRAM control registers
+      pmdomain: mediatek: Add support for MT6797
+      arm64: dts: mediatek: mt6797: Switch to the new power domain binding
 
-One more thing, what is this?
+ .../bindings/mfd/mediatek,mt8195-scpsys.yaml       |   1 +
+ .../bindings/power/mediatek,mt2701-scpsys.yaml     |  17 ---
+ .../bindings/power/mediatek,power-controller.yaml  |   1 +
+ arch/arm64/boot/dts/mediatek/mt6797.dtsi           |  99 +++++++++++-
+ drivers/pmdomain/mediatek/mt6797-pm-domains.h      | 170 +++++++++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c         |  21 ++-
+ drivers/pmdomain/mediatek/mtk-pm-domains.h         |   6 +
+ 7 files changed, 284 insertions(+), 31 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261212-mt6797-power-domains-efc2ea469436
 
--- 
-With Best Regards,
-Andy Shevchenko
+Best regards,
+--  
+Ben Grisdale <bengris32@protonmail.ch>
 
 
