@@ -1,55 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154556;
-	b=N0UNSi+JdcD9dLhY+FDdZ9xAwg+6qd8lYGf47/D8WrObUZ2Mj7KCiB0DC+qIRN+pXKbm
-	 8NdSNM+7xMNcWHTkwFVr9Fwhb5brVal7Ak3eHEsSSHdNvqwiZ5FtMl1wIsD1VqLsQ2b00
-	 3VdHVIl+vvOJLvQm1tKQLX1MacFrwQEIpN+JH+Qf4qAVMG1JW33ojCMXoaZ6w9cCbcYAK
-	 MPRrkuQJfTgwKmCB0a/HF2P/4C6TMgFNlNa+fYJQSvjSr7Vxh/2fjHff7gdLbtqh8Df/x
-	 PjpICcsBToKOJIjY/7csQhhmlvs1qJQX5YHjB7YsQxqd3p9TgaboJThoDPEfm0PHWgQ==
+	t=1797156268;
+	b=vW/Y4ShtTELhkAA+BtCG9Wu38K1CynBzMRf4nR+V4V17b/IYFotXw7CK0w3wwRa/jpwx
+	 UT/eKX9bceG7OJsrLR5t6gnYWuzh4ewNe7WNis+KgtQSyS3uReHeNe/iL1H6lQDIB/Wmf
+	 5T0+snCaUvFMrqSfYz/3UJBG4rud+CkZuVb1xgD9BXpvJKa4u7gzrj8bK5ixfB4tV7bDO
+	 +lajFsw2WAh0kqQc/gN2pax13YtO7kIDQgwgJ8lYw/zTaoTBC3GRzjKhH8IF91MLHStcl
+	 d2/NAfgYdll5ntr4yJGDlpGuJr+j73161T2YTvn5Pofn2FR1HkCXTnyTMy+1Cs/hOog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154556;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=brIbP1NDuOEspYobFF2ExeHK73M1PPGIHKXuMa3vJs4=;
-	b=uMD45PZhXiRUQZde7/aBnUyNxi17Bhnl0bcvwLrIIM40eflLoBfoyRhtFFjaOs43SIcs
-	 FUvH/pJLAmaZdj4/MK071vlR/x4JXOqmFlaRWXCbPh2tNrAED7+Q4Fx0nzqiV7DNqFF1q
-	 dyvR+ZlBQKbUQ2J9tffFKvWKzbxsgSYPvP4H66S4RglFNFoS4jhqko5sfFxVATwcomxwa
-	 PKELLnH1OEPk3zDlfmX0noBz4o5kg9nRwVN70AORTMe9ADr8KOgkTYokwCxec9inq/V+2
-	 iNLeBKd3Fy2/6yRE+7CwFEfVTrTSSX68xAQsTWn9bSK+pjFgimXZVe+TsOePO3wlqlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156268;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YQi0UIemCNvk/52r71n7Ko3k1LthVAwF8hnSVRIMFkE=;
+	b=F5dXOkaBTzzmNEC+h1ZJOVv2mLefduq68RAg8s5RzwvVjt/tM8+EqyaeLLWboXZP5B6C
+	 jFsBwETEwu3wM2ySJUWxZI6KSPrmbndChfbSyAKIBvaci03/s6IQ9dBOivexKVoEDTbyJ
+	 ku2RjmICyXubzbJNNJrnYJZ9uwc6Wr0c4ZYiSeNXAkADFn8PLXx2J9XfgiPOMMw+KtXhS
+	 KaTqaxUSgqcnt+NkHo1ijrKyq9+k7dVJ8wn9+1RIidnaJvUmO7w8KVAqUOO2ouH5NSBY1
+	 uivPil93R0Xw0dAbxdedNLgdlDEPfp3gs+/jslknRHy81sFqv8oMLBRChy/s5H9H49Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOmmB2sF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0259606A32F;
-	Sun, 13 Dec 2026 09:35:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOmmB2sF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 355261F01563;
-	Sun, 13 Dec 2026 09:35:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797154556;
-	bh=brIbP1NDuOEspYobFF2ExeHK73M1PPGIHKXuMa3vJs4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iOmmB2sF50vl8bwZ1ufWu8R52Ej2RlJb6ZnMY04TcupQxjPSmFj0QHVRWppE4iI/4
-	 wITjMSQ7tVAOVgi1Msndg89yQ1ZFQxc381V2yaNupgKIZplvByBYsyL2fdcfodVG52
-	 bnd780gxhcOIOT/K/ul3KhZKw8qzNNRThmwV0HWjnqh0kmvDEUkTvfAafEXEbuVKCt
-	 XckOE7iSttOmVj4nCl8LqyLnyTBPUpa5BM0Vos8Cj43aa4V1Pie64bqAmybqdtp3io
-	 kipKs+SusR+sl8Bmrx5MD7CAvL1VgTB3DRsj9u+08jb4QJvDZxujQyghy+JWcTHa0N
-	 G+Olct0MBnEbQ==
-Message-ID: <sashiko-outbox-266573@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 00/11] Add the MediaTek MT6375 subPMIC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-usb@vger.kernel.org, mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E906606A31D
+	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 10:04:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E906606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso25132525e9.0
+        for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 02:04:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797156266; x=1797761066;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YQi0UIemCNvk/52r71n7Ko3k1LthVAwF8hnSVRIMFkE=;
+        b=OSflWJhguM/iVjCBKYFtvbHDaKcD0lRSQm5YQs6BB8fkc1NCkpAXYZxwLcMQCkpw5X
+         WIfbWRgovy1L84iOz14lKqSsYrPQ/Fe4btFPmVnrewPgQqsg23sZ8ZhhYycLTLxyaRgl
+         DJv+Su9Z5Ft97absKZSMWoil9HCMzU03th3YZyU58S8zhFezGjHApUm9l+bCEx0jiS9O
+         0V7Gr2pUPWrks9s/eFi8ucRAwJuy6iLi79OWWHzyqPJbnv2X7KQXF4CRiFdoJNMAWBJc
+         itu3AkuL29OJ/y4m5bcngITDBPR2avzYwit4GOs4a6l4sfymnzj4yY0+aEAcBXXOevDx
+         c3tg==
+X-Forwarded-Encrypted: i=1; AL+hErF8A3I9qcarE39t2WuJJR2tFd+3qpt9BAYojdWGMiLYbLcQ76X60MPBA7KD7t3Y0huYzTU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+AF8dHVQSFTvWVUMc/LBpdrSRN/L9otU8RCEyGx9g903v0BrCG
+	DZ7SjTWdpefB5VWKbFv5xhoJo4+FWqcUPxX5n12Iqnj8Iy/j8a8pubsu
+X-Gm-Gg: AZFdTZdfNKparvm0n3jr++pe5p6UyCJ+HeXEjNEfOzHJR+lnw/TluvVAbwQgLVACQUE
+	OYvIA53ladkciRy9KaOKEZCvWr8cFCbtUlMRAl35m1HqWZNZJcRsS8euR2z7YkeOjuEsfEg90P9
+	bK39bc9K2ddWJNCp14oVMh6SQit/snYNYd+3s/1OQP1qn2I4EmfzmAopjlU3dCXoPs3aG+FntEt
+	m9V3O7eXyp0vlLkQTBJsJiBHPF3M44LvxxkR/2Tv+wMeeIgrEz1rk2WENg0XKSbpyhxzV25H2jy
+	QRrT+Sfyx+zFMfuuo+BJ2qeN5ghNEHj0I7o9lo+S/8ui851y6uJmJxdlGl2W3sjMH7mfTdmAbzN
+	tODxhJ83SyRl9PSee2xjxXmTUbpPnqgBRUe7pQm+hh4f8pS0UQzbwXGnGbInLWyP//E0tsDmIIl
+	0TIg55Ljih+2iDjEX0bo+hW6MhtUPbfHNj/yBZz18ZEHeFfcFqxRfcYmWaaI9u7eXuZZtgBWMyM
+	udWSzm27QHQsVzRQvYetoW/6BrWtCSKJA9cikqfLzIHACWp7UaIYWeIQ7PaocZ51Sf0gYLL0B5K
+	MeB+MuCxjgFW3Uq0bD1gJyrQUCaBuC8wtnKA2IVSz8WIo5AvNQnMqzZCAcOxtGDVoJ7khYJtfuD
+	hv2qoq0wjfp0AQOW3xZn+00PR8JMRlC7HGYwFoh95hvopGgM=
+X-Received: by 2002:a05:600c:8b77:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bc368a07c7mr55954005e9.27.1797156265711;
+        Sun, 13 Dec 2026 02:04:25 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:04:24 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Lee Jones <lee@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>,
+	Jian Hu <jian.hu@amlogic.com>,
+	Jianxin Pan <jianxin.pan@amlogic.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali GPU
+Date: Sun, 13 Dec 2026 10:03:59 +0000
+Message-ID: <20261213100421.907799-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,33 +107,151 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:35:55 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 11-patch series:
+This series adds display and GPU support for the Amlogic T7 (A311D2):
+a primary plane, a cursor plane and HDMI output up to 165 MHz, and the
+Mali-G52 GPU, tested on a Khadas VIM4. It is an RFC because two design
+questions should be settled before the display binding becomes ABI.
 
-- Patches 1 and 10: no issues found.
-- Patch 2 ("dt-bindings: power: supply: Add MediaTek MT6375 fuel..."): 4
-  potential issues (2 Medium, 2 Low)
-- Patch 3 ("dt-bindings: usb: Add MediaTek MT6375 Type-C port co..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 4 ("dt-bindings: mfd: Add MediaTek MT6375 SubPMIC"): 2 potential
-  issues (2 Low)
-- Patch 5 ("mfd: Add MediaTek MT6375 SubPMIC"): 4 potential issues (1
-  High, 1 Medium, 2 Low)
-- Patch 6 ("iio: adc: Add MediaTek MT6375 ADC"): 6 potential issues (3
-  Medium, 3 Low)
-- Patch 7 ("power: supply: Add MediaTek MT6375 charger"): 6 potential
-  issues (4 Medium, 2 Low)
-- Patch 8 ("power: supply: Add MediaTek MT6375 fuel gauge"): 11
-  potential issues (1 High, 5 Medium, 5 Low)
-- Patch 9 ("usb: typec: tcpm: Support BC1.2 charger detection"): 6
-  potential issues (4 Medium, 2 Low)
-- Patch 11 ("usb: typec: tcpci: Add MediaTek MT6375 driver"): 5
-  potential issues (2 High, 2 Medium, 1 Low)
+Question 1: a new driver, or an extension of meson-drm?
+The T7 VPU keeps the OSD register layout of the G12A, but the rest is
+new: an HDMI transmitter that is not the Synopsys one, a new HDMI PLL
+and PHY, encoder routing owned by the secure firmware, and a colour
+matrix per OSD layer. Extending meson-drm would add a T7 branch to
+almost every block, so this series adds a separate driver
+(meson_t7_drv.c, meson_t7_hdmi.c). Would you rather see the T7 inside
+meson-drm?
 
-Detailed reviews have been sent as separate replies to patches 2-9 and
-11.
+Question 2: one node, or a VPU node plus an HDMI TX bridge?
+The VPU and the HDMI transmitter are described by one node and driven
+by one driver that creates the connector. The transmitter has its own
+register blocks (TOP and COR), so it could instead be a separate node,
+a drm_bridge with DRM_BRIDGE_OP_HDMI, linked to the VPU by an OF graph
+port and ending in an hdmi-connector node. Which do you prefer? The
+answer changes the binding, so I would like it before a v1.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v1-0-ec9d2d66f980@yahoo.com
+The 2025 S4 display series [1] stopped on direct access to registers
+of other blocks. This series has none: clocks go through the clock
+framework, the PHY is a PHY driver, the HDMI transmitter memories are
+powered by their power domain, and the system controller is a syscon.
+
+Patches by tree:
+  1      firmware: meson_sm (encoder routing call)
+  2-4    syscon binding, pmdomain (HDMI TX memory power)
+  5-6    phy: T7 HDMI TX PHY
+  7-12   clk: HDMI PLL fix, video and HDMI TX clocks
+  13-15  drm: binding, driver, cursor plane
+  16-19  arm64 DTS and defconfig for the display
+  20-22  Mali GPU: binding and DTS
+The GPU patches do not depend on the display patches. HDMI audio is
+not part of this series; it needs the T7 audio series and will follow.
+
+Tested on a Khadas VIM4 with this series on next-20261211, eMMC root,
+Plasma desktop on Panfrost, 1920x1080 monitor. Two T7 problems outside
+this series show up in testing; their fixes are not part of this series:
+  - Without "clk: meson: t7: keep the always-on PWM clocks running"
+    [2], about one boot in three hangs or corrupts memory, because the
+    PWM outputs that set the supply voltages lose their clock.
+  - Without "pmdomain: amlogic: t7: keep the eMMC and SDIO domains on",
+    the system stops on the first eMMC access after a system resume.
+    This fix will be sent separately.
+The results below are with the PWM fix applied.
+  - HDMI on a cold start: with the cable plugged in after boot, so that
+    the bootloader never set up HDMI, the driver brings up the output.
+  - The VPP output CRC of every frame, read from the VPU, while a DRM
+    client does page flips with events, legacy cursor moves, cursor
+    on/off and cursor buffer swaps: no torn or broken frame.
+  - Cursor plane colour: the cursor plane output equals the primary
+    plane picture under it bit for bit.
+  - Broadcast RGB: FULL, LIMITED and AUTO program the right output
+    matrix and AVI quantization range; AUTO gives limited range on the
+    CTA 1080p50 mode and full range on the monitor's own 1080p60 mode.
+  - A full read of the HDMI TX TOP and COR registers through regmap
+    debugfs completes, with no bus stall.
+  - GPU: six Plasma restarts, no Panfrost fault, devfreq 250-800 MHz.
+  - Suspend with pm_test=platform: the display driver suspends and
+    resumes without error; the picture after resume is not checked yet,
+    because without the eMMC fix the system stops right after resume.
+
+Out of scope: modes above 165 MHz (no SCDC scrambling yet), YUV and
+deep colour, CEC, AFBC, video planes, and a DDC i2c adapter (the EDID
+is read through the transmitter DDC engine).
+
+[1] https://lore.kernel.org/all/20250110-drm-s4-v1-0-cbc2d5edaae8@amlogic.com/
+[2] https://lore.kernel.org/all/20261202115324.269132-1-tanure@linux.com/
+
+Lucas Tanure (22):
+  firmware: meson_sm: add the HDMI TX encoder routing command
+  dt-bindings: mfd: syscon: add the Amlogic T7 system and power
+    controllers
+  dt-bindings: power: amlogic,meson-sec-pwrc: add the T7 power
+    controller phandle
+  pmdomain: amlogic: t7: power the HDMI transmitter memories with their
+    domain
+  dt-bindings: phy: add the Amlogic T7 HDMI TX PHY
+  phy: amlogic: add the T7 HDMI TX PHY driver
+  dt-bindings: clock: amlogic,t7-pll-clkc: add the second HDMI PLL
+    output divider
+  clk: meson: pll: allow a delay between enable and reset release
+  clk: meson: t7: fix the HDMI PLL
+  dt-bindings: clock: amlogic,t7-peripherals-clkc: add the video and
+    HDMI TX clocks
+  clk: meson: vid-pll-div: add rate setting
+  clk: meson: t7: add the video, VPU and HDMI TX clocks
+  dt-bindings: display: amlogic: add the T7 VPU and HDMI TX
+  drm/meson: add a driver for the T7 VPU and HDMI TX
+  drm/meson: t7: add a cursor plane
+  arm64: dts: amlogic: t7: describe the video clocks of the peripheral
+    clock controller
+  arm64: dts: amlogic: t7: add the VPU and HDMI TX
+  arm64: dts: amlogic: t7: khadas-vim4: enable HDMI
+  arm64: defconfig: enable the Amlogic T7 display driver
+  dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
+  arm64: dts: amlogic: t7: add the Mali GPU
+  arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
+
+ .../clock/amlogic,t7-peripherals-clkc.yaml    |    2 +
+ .../bindings/display/amlogic,t7-vpu-hdmi.yaml |  179 +++
+ .../bindings/gpu/arm,mali-bifrost.yaml        |    4 +
+ .../devicetree/bindings/mfd/syscon.yaml       |    2 +
+ .../bindings/phy/amlogic,t7-hdmi-tx-phy.yaml  |   39 +
+ .../power/amlogic,meson-sec-pwrc.yaml         |   18 +
+ MAINTAINERS                                   |    1 +
+ .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts |   18 +
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi   |  219 ++-
+ arch/arm64/configs/defconfig                  |    2 +
+ drivers/clk/meson/Kconfig                     |    1 +
+ drivers/clk/meson/clk-pll.c                   |    3 +
+ drivers/clk/meson/clk-pll.h                   |    1 +
+ drivers/clk/meson/t7-peripherals.c            |  415 ++++++
+ drivers/clk/meson/t7-pll.c                    |   52 +-
+ drivers/clk/meson/vid-pll-div.c               |   66 +
+ drivers/clk/meson/vid-pll-div.h               |    2 +
+ drivers/firmware/meson/meson_sm.c             |    1 +
+ drivers/gpu/drm/meson/Kconfig                 |   23 +
+ drivers/gpu/drm/meson/Makefile                |    3 +
+ drivers/gpu/drm/meson/meson_t7.h              |  334 +++++
+ drivers/gpu/drm/meson/meson_t7_drv.c          | 1269 +++++++++++++++++
+ drivers/gpu/drm/meson/meson_t7_hdmi.c         |  454 ++++++
+ drivers/phy/amlogic/Kconfig                   |   14 +
+ drivers/phy/amlogic/Makefile                  |    1 +
+ drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c    |  132 ++
+ drivers/pmdomain/amlogic/Kconfig              |    1 +
+ drivers/pmdomain/amlogic/meson-secure-pwrc.c  |   72 +-
+ .../clock/amlogic,t7-peripherals-clkc.h       |   61 +
+ .../dt-bindings/clock/amlogic,t7-pll-clkc.h   |    1 +
+ include/linux/firmware/meson/meson_sm.h       |    1 +
+ 31 files changed, 3374 insertions(+), 17 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/amlogic,t7-vpu-hdmi.yaml
+ create mode 100644 Documentation/devicetree/bindings/phy/amlogic,t7-hdmi-tx-phy.yaml
+ create mode 100644 drivers/gpu/drm/meson/meson_t7.h
+ create mode 100644 drivers/gpu/drm/meson/meson_t7_drv.c
+ create mode 100644 drivers/gpu/drm/meson/meson_t7_hdmi.c
+ create mode 100644 drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+
+
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.56.1
+
