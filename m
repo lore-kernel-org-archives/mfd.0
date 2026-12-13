@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150797;
-	b=nP19b2OxdfOjbVIy7Fz1mS4fROtCcuEZ09hxexLPjaunXpdn3I+csCMqY+NDuQVBF1wH
-	 W3iS+vn04XxqtbP6Y+iEogndVg+Rbst6F4vCiEQIvLeOBgtntaiep1U1UF8HTuU8PE99F
-	 mFR93HwA/sTtgll7JR9RUwH0Hu4FGvjecW2jqI2M2V3tnmOs9Fbggq9Vf2uod0w9A+NKV
-	 Jaqi5KlUfevq57qwIJkUg+nifdk9Ey+zpgUH8QtBJlOdedgw/zIR1APKy+d/vJWgjPNcq
-	 k+sH3icupJ5PGLBAwkvoCg9Ukh92g1ary1VRooUjaI2tzTLLWgRNheIuQCWxlP8jZQg==
+	t=1797150825;
+	b=EuqDW+i5i9WKImGG5SjEkecKV3S/zX7TnO5fV3bBlClZlm3EFmpNaFSiyfv4w6plJ6el
+	 LL/iEo+1kS09Z0hVtjZDgbMd7MCwsfXN8qwTnBJv9Yd0WAxEXfN4ryhAx3F3f0XCxbHVu
+	 KeW5Jt244IQoJZWnnYMFyfEoO7CavChRz2w+2yndBl9O+pbffPBHqi/oJ/2M5H+LCz6oV
+	 g4rG7DfYMKr9WBmIWcQIRfVt5yxxvg9FrfUWVtMRlwf9q6vklRvxQzgqW7Si8wY0JPOAb
+	 7y/CyJE1Ob4BCYqtbhyVexZpN/iXH4jmGC3wuz9AMPf6h3UjPRy/zBMMCaRR6KXrWnA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150797;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lScJHsAWPbm4z9sdOrmWxhncDkEJUFqTp0ipqk0oXvM=;
-	b=Df5hjc0syRGkpayiP9a6GPmXRPzGY+hS1xq+ZaSg/AWkhv43k8Uy1GdYTLEI+SYxfvUY
-	 g8b6KZHOJlnEZvXfzwkPSGkI4dYevdvNCk7q/jTPjMuLH3oRXNG5mPEwGif2nTqTSizsS
-	 ClQuIjL/YLzyzsEyjq6bnHzGbs1LqEkgwOsodS4Hk+tVidNfh38aUyT40qtzTQlItAq5p
-	 3IrWQumbbiJYm6eK4klWef/pj/QG67spMqehLGhjNIyhNC8G8Eb++7o6YhSELn5Yi7Dkf
-	 vx5iQAkXz13tXEksoU1FS1p2OusuXxGb3+fKi4S1HymatipecNluOwFbU0b5CgsAI3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150825;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=TubIs8RJYMOQ0kJzYwGY8zqJqFFpnQ7vbzq+4dl79o8=;
+	b=sQFlFWyAycvN4ZXWzTFJvVEwR6XBm1E6FLf8ix9pdOPA1/gaMgStwFZ4WSzwIrB2TZwS
+	 aHKI+QaONYV+/MXESpQjpy85/i6XtuNvgJ6Q8SYxSHEBjYKbEbug+ozu7pwibsn514bdu
+	 GuxDKLGo+w5OkKxybHAbqFN1pZjAqZIR+lhO1q70cU6IVg0W0yg5jo2evCByhryIsTjMu
+	 AFD/BKKNGUuSDLbM6fTs7dUObkbBh1EjVKfsjAxJXEWvTfq9iq4K7kZvyv4JWBB7elxzK
+	 fjiB3clblFHRHj49Bx7bjDqHWZpGPe+iR/N98l3pLPTZvgIfoJsVtQpoLRp2R+x9GKw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIltdDN2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBNYz32z;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F6060A5BC7;
-	Sun, 13 Dec 2026 08:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C38606B571;
+	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fIltdDN2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBNYz32z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150797;
-	b=HDzYL4NTHtD/SgFhETLCYvnlk4TeHBj1VlYr2oITzcBuPfZRNsnZ2jJ0p8aCwrYGJ7jC
-	 ggxsEcducPiv8WbyWjjBXOXA/KjTUxniO9CnK9CFd1mAifrcpUXP6W/C/DuMykRyv8Fg+
-	 YPsvGvOfprQQAH5wETUY2sY7j0r/WLfLIw1dOY4KupslOPgY+YkHrGopOOPYyTIkcqbbo
-	 AxqwPKsbsXhoP+UFXNUjRQYC88GP29Bsd+4rJJuh0t77dotoBpGhC3tBghOquM00Pulmb
-	 +RwYIT2YehBTC+gEdC/lGj9k2fVRGr5kt4JaEY2aRebxrkNnhJh5OJs18aqzIWe3Q0g==
+	t=1797150825;
+	b=O+9Fe/knEJq3GVSEvj7LRzFPjvX3FfaN4odxCXq8NjFkmXRX4CvczX4aNoaONZFmzQv4
+	 OXiXARjC2gLNQGHGFt7gpI25BSnDEhPr6l+KyHZr3B41nGQHn5xHuSZMokm8+kQQ4xn8W
+	 +eKBWjoKG+RHt93kKNZCPngoHbiBZhqMbTqHE7tVED/6j/KvE/tCRq+am/7HDjwpY7ng5
+	 qvvB5zxrDDo8Vm3VfSZxwR7hX9WhttNUHJ2CCGT5e9sEt+kFBU117VkUOQmGY3nCQEcEY
+	 xwHKBNuqKVR8scskk6LR4Da08lG4ABK+x4xORcIL48ElliQDamxuPFaM0rAlRRDW6fQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150797;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lScJHsAWPbm4z9sdOrmWxhncDkEJUFqTp0ipqk0oXvM=;
-	b=mGHlctZL1dj0wDBYpf9B5aEdLDNDOnB143XfO0q7bOMOJ8ziwqm82iTqiR8Oodk9bg/r
-	 uG6Lt/fqu/qsrfIpyfnetJSUdm4NqRHabAQ+vJPF2uVsESUx+627Vd2RFCMIkkRETbwkP
-	 S4z03RYLeEASd72+UkgwvBE7QhOGqLyaEoJPewuSLHPcE2pHTEm2cRHb8RzKOn3k4NINP
-	 wzkh91501AKnki1LXNCzN7SvsdAh2mLIiJYSI/ZJBGDHVxSzt5UZYhG7Dez3m6Yh2Zjlc
-	 4/iNYFPLyzBTnVEmYMQIMCiKfQKln/4+ODscYnqycyYXlxnwq0rOrekS4K9tCz4nCvQ==
+	c=relaxed/relaxed; t=1797150825;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=TubIs8RJYMOQ0kJzYwGY8zqJqFFpnQ7vbzq+4dl79o8=;
+	b=hK4XgtY71Kz/HW3a1gjShEAKNk7mm2Q8PHqSRDA8jCTOB0LPTX9Ie+Bo6CPfKtq0r5Ct
+	 NrZMMdpOiim5O+cApU7RIXCQXuI7qVOFqx+1IsYlzK2OTfRotv5D6AJ51Plq9wUt+u7Zt
+	 0xweBDmJt7eXxz1ND6GKMER0Cuq60LSOlBOd+nVQx+hlb2eFA0AyCVHHV0hiTYISl9H9E
+	 DlLredIByp5Do63TETKLnUKoEFZHY+X+mfAB0OinztJlxhUWtB4YFd3D+MaDKEQqahZ9Y
+	 lvVQ3U4e0DB2drxL34FyaQgZw/xknirACLZiGNsFL0hJLwdtOr7ZG79x0JjoM/DwNQg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8AB0C1F01565;
-	Sun, 13 Dec 2026 08:33:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF08F1F01572;
+	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150797;
-	bh=lScJHsAWPbm4z9sdOrmWxhncDkEJUFqTp0ipqk0oXvM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fIltdDN2W0XBaylMjYu4hVWQA8f2wPvOZgMwZXCCJMsbIYBLfl/m0Ath0Lf/Rffwg
-	 RlCnksvYsnQCEzRDirnYHWzs6lGOKImLqc5ILXGwM7sywhbgNBePJdcicX8wn0agIb
-	 wOHFAX46IyV7am5IOStbCgKBrHyZ4QSf9ruRrcYqEIWDnE93d/c2jKPPEmMpdj7H94
-	 mROxwD4HOcDrUwLZGtGw86W3fu84syJNalXg+Zm/dqjdxzgUFPufw+QyHQEFxUhHe1
-	 YsemqlVZ42tTAZWooliCXyaBrRTIIGx0o2aib7cbVOGjAnQgRYhU0lb0gpotW1wpPC
-	 rt2Y0tmrgEJGQ==
+	s=k20260515; t=1797150825;
+	bh=TubIs8RJYMOQ0kJzYwGY8zqJqFFpnQ7vbzq+4dl79o8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hBNYz32zOb7ZrqyPLT5FJJMvueNRAnclQetFX7lyMD9Ga5bLy5si93x2SdJ4uFKjR
+	 Q5CyNfk8JhV753p4yXak03qaPqG6Ck/OEccH248CAzGPkTaEekddZ0Ue7oLtO710Yk
+	 1+gwcPS1dHMemnOftb6F2inp3SaTUcadGqDbiwW/IFG+2GR3ZVkgn06fBkciKcCSu/
+	 plQ27z7S/+PzByfs93ioNbd6Cx/RTQiQXVktFd5pUDwjk//8nDzgMSZaupSdy5VEyx
+	 e5s04unyHLwGd/wisAzoOHCI3Jq43pBDaY+f/ACHUOQSr7UGXRdiOIeVOzqXK2HPjG
+	 N+xbk5ZCNCMfw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 152E053245;
-	Sun, 13 Dec 2026 08:33:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6CDEA532BF;
+	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:16 +0530
-Subject: [PATCH] dt-bindings: mfd: syscon: Add MediaTek MT6983 VLPCFG
+Subject: [PATCH 0/6] pmdomain: mediatek: Add MT6983
+Date: Sun, 13 Dec 2026 14:03:42 +0530
+Message-Id: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -83,63 +84,79 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-syscon-v1-1-c0fb226016d3@yahoo.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWuildTlVcSi2sFYlHQQIt5ds
- fySc/4LGAMhQ51cEHAnptlHyDQBOxo/oCAXDSpTWiqZC/POBZ9sZy90ljvZVUVpsIR4WQL2dHy
- 5pv3NWzehXd8G3PcDqg0kt3AAAAA=
-X-Change-ID: 20261213-aries-syscon-603d1b978ae8
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWui07i+iliUDkaipEUk4t0Vy
+ y8557/Ak2PyUEUXODrY82IDZBxBN2o7kGATDJhgJlEqod+5WGezzJqtyFUqMStKNKggnFZHPZ9
+ fsG5++72dqNveCtz3A0ndWRdyAAAA
+X-Change-ID: 20261213-aries-pmdomain-735126892d23
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
 Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150795; l=1218;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=2418;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=YcRd2y06/iZAI4sd2L4KJAmk1IZiE5owHW3+/qIa3X4=;
- b=p04+9kAGc8GQd8s2k/V25lv3LvisCBYlfIPzqVY3ikdnHGiNa7HNOLWPjD6/rja1gLyCaFfP5
- vhK2djdDxoADVSaylvGK73PR/RfXYRWV8o3GYnDTkek3460wpZNHGvq
+ bh=FLIY/rKDjETsIbMJszSH29HEe8muXRLJHo+Sb4h5P58=;
+ b=7k+MdbdcvlsyIZsyNaXj8GJA3RgBjCwhkZ2jEJXxjGszV1zioUGxG24+qhjHBjLWlN1FujquE
+ pfCPFtiz/F7AULrmxqMD4x2Nik4clzIxR+1nIoE3DB9UQy0IdO4AUTm
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
  with auth_id=1303
 X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Add the power domains of the MediaTek MT6983 (Dimensity 9000), as found
+on the OnePlus Pad: modem, connectivity, the multimedia infrastructure,
+the two display domains, the audio DSP infrastructure and audio, the VCP
+multimedia processor, camera, and the video decoder and encoder domains.
 
-The VLPCFG block of the MT6983 (Dimensity 9000) contains, among other
-miscellaneous controls of the always-on VLP domain, the bus protection
-registers used by the power controller for the VCP domain.
+The common driver needs three things for it: an extra SRAM bank enable
+bit on some domains, bus protection blocks that are optional per domain
+(the VLPCFG ones are only used by a few domains), and room for the ten
+bus protection steps of the multimedia infrastructure domain.
 
-Add its compatible to the list of plain syscons.
+Patch 3 is a fix: when a bus protection step fails during power off, the
+steps already enabled were left on, isolating part of the bus of a
+domain that stays on. This happened with the VDE1 video decoder domain.
+
+The multimedia infrastructure and display domains are kept on for now:
+the SMI, IOMMU and display routing state isn't restored after a power
+cycle yet. With the display domain turned off in s2idle, the CRTC timed
+out waiting for a vblank on resume.
+
+Tested on the OnePlus Pad: s2idle, the video decoder and encoder,
+cameras, and the audio domains turning off when idle.
+
+I used an LLM-based coding assistant to help write and split these
+patches. I reviewed every change and tested them on the OnePlus Pad.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Venkat Yadlapati (6):
+      dt-bindings: power: mediatek: Add MT6983 power controller
+      pmdomain: mediatek: Support extra SRAM bank enable bits
+      pmdomain: mediatek: Undo the bus protection of a failed power off
+      pmdomain: mediatek: Allow optional bus protection blocks
+      pmdomain: mediatek: Allow ten bus protection steps per domain
+      pmdomain: mediatek: Add MT6983 power domains
 
-diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
-index c8bf46035913..b33205cdc720 100644
---- a/Documentation/devicetree/bindings/mfd/syscon.yaml
-+++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
-@@ -92,6 +92,7 @@ properties:
-               - mediatek,mt2701-pctl-a-syscfg
-               - mediatek,mt2712-pctl-a-syscfg
-               - mediatek,mt6397-pctl-pmic-syscfg
-+              - mediatek,mt6983-vlpcfg
-               - mediatek,mt7981-topmisc
-               - mediatek,mt7988-topmisc
-               - mediatek,mt8135-pctl-a-syscfg
-
+ .../bindings/mfd/mediatek,mt8195-scpsys.yaml       |   1 +
+ .../bindings/power/mediatek,power-controller.yaml  |  22 ++
+ drivers/pmdomain/mediatek/mt6983-pm-domains.h      | 346 +++++++++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c         |  85 ++++-
+ drivers/pmdomain/mediatek/mtk-pm-domains.h         |   7 +-
+ include/dt-bindings/power/mediatek,mt6983-power.h  |  22 ++
+ 6 files changed, 466 insertions(+), 17 deletions(-)
 ---
 base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261213-aries-syscon-603d1b978ae8
+change-id: 20261213-aries-pmdomain-735126892d23
 
 Best regards,
 --  
