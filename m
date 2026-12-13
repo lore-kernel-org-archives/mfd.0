@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156274;
-	b=N/AP9f1b1Gdlbppaya4vonY47PwiG6qc5+hnEwnRvNn3nF2VhPtYgLqiuvNkCKgFzUMB
-	 RQ+7za26eHwgZGET7l39uEZI5LIntliUoIXxr3up8Kgy/QHTX5DDxz/ETxN+01IliPAYh
-	 DVto/xHRCc3l41gQlhl/R2xsYsinodNkcc0LNuu71s1wnWXeFbm5paKpKrv4KjABKhe9f
-	 DxYlog1qGVKfjTTgi43MFJi0ic8FNgFSHMwmfEDqUiHzaVOoSEAlpIq0HhMETswMue9d2
-	 et7E2cJAWAvVrVgy0SKCc6IJIDxlotDiTO1xzi+34nt+GlXLERZlYvfOgu2+08JnPzQ==
+	t=1797156269;
+	b=yeAgBNmfhThJUr+O63FqySrlApTcND1/pRjfHuuVXQ/4f4Ons8Q51Y0GxzkWveVSABjw
+	 tkC5FV8SFh8rxJCERDt4kHmtHiBH4/yy7eRtl2b/f6Q5wd0W4wp+9AwnGkR40U8VpDKa7
+	 os5qjVKNSE6pAE69AfYLGnYWmS2aPR4Q26v/sE9QECscvfLYbys2mqGRLcwaYXAPhnOku
+	 XPNitzb6sFEcWVVda3UZgKdJBRbEptZ4k6tYSBemHDacgCILPkOfAMOesf3spjodJtdxb
+	 Ih70sPxFWysot4Cl8wVvDLpDYlXP5/zzbS/e29PQQGBYqMVtHcNsFmb7VlRU4rvR+Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156269;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rwKaC4A05Om1BI7AiAqT/2GEeC3o0ats6ZF/uIQ7ytw=;
-	b=XeWirCTX1GR69pXekk7j/wuiMq8T2Sw+2+cNHikvBxVL0CTyj8NmGqoWCnCcOpH7YQno
-	 cCTVKro/qSjzfW9wfviYs/vXmEm38yPRqwLqCC56ZT8JypvwKHXtw1GvfR4Sm5abf7qmn
-	 7xd/PBg6hGpHdznzBRiLy+gTBqiVQiAzD1hE7AfARupJtFyO3b/9XF68RORxFK9ORP6xB
-	 wpUGQUXFFdKTajZhRzJcD5nrrWt+Wq0rAMrPKU+hRJx1lCIPKQIH8IWzdsNotcz7oENR4
-	 v6ucks0+wn5CUSB1OQvUKDl57FCHGAp+2B6PFbXGs2/zNt/w1xt83VxCiLQcDWKEG2Q==
+	bh=8Vv3oRhl54y3SgAY0u9sCOhPzhyrqZq5hWLJRPe8cNU=;
+	b=zOYmywizrhYbWRniRUpg9cOCPO175NTj8AtlzvY9YCXftCJM3209pJB0FCpnnu8aKGD+
+	 kA381NZLifRi7/7npVGMlkamBpgVIXTLLbkXwYOJZlJ5sc4kAhOXBasOTUO2eW1Ps5BLq
+	 5E5vWgesLGo/bPF3uOUyPaMZoBaq2xLaOpBTIcI9v+XGOalvexRbTmWNZDz3nskTic0/L
+	 eS2KRNkCed+fBFv20u/XBkDPN2WJePybK6VxrTlRBtZtlHHwmOlv1hUDb84KSrUtx1FHz
+	 IBo3yx2Gto1FHULM6FzXXQKxRG7cvKykY1qm9lDPHQBy9oLuMEvThksaitw049azyWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976CD60A3806
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 10:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 976CD60A3806
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E704606A69B
+	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 10:04:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E704606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc368896a1so7772135e9.0
-        for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 02:04:34 -0800 (PST)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so10028265e9.1
+        for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 02:04:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156273; x=1797761073;
+        d=1e100.net; s=20260707; t=1797156268; x=1797761068;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rwKaC4A05Om1BI7AiAqT/2GEeC3o0ats6ZF/uIQ7ytw=;
-        b=fuewSIXKFtrYZe3JAKNiW6J1US5/LokInTYY+83EYWT2LegI/mAYuVf3qzKuyYgDe/
-         5gljb2LJSDRyGckIU4MrplOLU/QqdmADqJGzsmp44Q92oiMDCOm+pq4/rGDDgrW0p9F+
-         Fs01keHcA2CrQdj2sH678rpMZ/LLf0FBH+LIMOLMdFJwYuoWbEEIm1pfSK1YmsO/g9mo
-         yq1mEZ6kyuejI2ezr8xY0JTghEi+yahEw7rwJRDDl/cJB21VyGvYo4706v4B0UpQW7AB
-         FaHLHkMT1jsCUu2p4gW4V7JG+MBflRi/35U+v1lH7P+9HIvw+lw1hFPINmPAARoKxUD5
-         2xnA==
-X-Forwarded-Encrypted: i=1; AL+hErGHIiUJzao9798mX2cU/2i9fieAhzBlHAfEY/OlRRc12elQqAa6Eo7UC4uE7dvekYf3J88=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/RG8+sS8X3V/0McVrl0ddoY/zxKkzWBIqRmoJhYjSwq6eQPGe5
-	vyV17Krn5yvwnuugIFfU+uFl8/e052CJuK+7+K2CCF4lo4LYbDlq6p8s
-X-Gm-Gg: AZFdTZd9jWUy2ddeYixsfkMrK5hbfOLbPT9jZvZ9a60tyUA+cTZIG/iSmPjJp7b7cuo
-	yh1yF2NwO0rBTcI3eviIDFKpPZWtqwJSgEStVK0yaMqZ1EW2dqLfdgZvxKv2hcwnHdQ+nV/eLNl
-	thXRT8SEDBeWep1ZVX+axveCZhB3vVvOkjkcWRbCyzAxGQ4Ke+Bm1a7RrwVw7yBFuJjr9yLcNny
-	Lt10ZpOMJjKcqpwrZWlAluSu3miNa8PyiArxLwLEB2YkieV8u5lTGV80aobIDKpLSiSFx6MkoiJ
-	7tla2lIn9UpbiB/BlP5yNwkWULFFvTAe4jNOG2CHbqYjjESnDRRmZprDw7+2jz10Jjq0M63d4Xw
-	ZdAHm/PGUEMk4gPmsjMsFmOhaQReBfJBPBGLeFr1UyIt/26xgINtDZDXPBjBb3+Bg3EL2Lf+eC3
-	2ICHkRf1lHkB3G/Wqp7IrHr5/CWnYVhG6xBySJ6UPj9jxN1o6hIWc2eGoDhY2rhE30HdyBQcM4N
-	1Ya8C7ZEUSq0Kh7GfRKJo6Hx7N5+Sy+BMUk/aF+shN5ZW2FoJ9M2YOqzPEFEeSK9+aLNmfhWQu2
-	eSwqZGkfIlRrojvPgSO4U8cV0fyqSRRusgwVf1qR1YJsPlWIU/2AJmoEe2pae2w0RNoySja2G9H
-	4+cz1CO6SjCe5iBG7Yw+r7hfIdYXUM46PkehPNc5uEMnK6A==
-X-Received: by 2002:a05:600c:4e91:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bc34d25218mr63311145e9.16.1797156272991;
-        Sun, 13 Dec 2026 02:04:32 -0800 (PST)
+        bh=8Vv3oRhl54y3SgAY0u9sCOhPzhyrqZq5hWLJRPe8cNU=;
+        b=VEjbX+ryZc+8Xguy/wZV3quZyZfKVCQXe82w6MIst+qLrT1kU/26lgp0hHIEzdQGBb
+         gRpIzjbzl0S42OXPAEuBjIYw2ndu89LfUzmF/h3080Y4+u0Fj0PVxH27qWTGDJ9dFxii
+         R32MGqpN+wiV4rBwp9UNuet9lrGx3rckq6A34YtDU4mzAr8qV73BCEx8T7GPla0B65mf
+         Gz2ievEYrtY2zkR/TNnIaY8fnfI5w2zxW3mlC0nfIMXEmx4qqR6I3Se4NRBY6skj5YcB
+         M0idP3E+iV7aTdcgU8VTFFkld2V3pZl1HC0BCdAD+MBYeSfDkUJ2KrHGToHVYBQCMRKA
+         jeSA==
+X-Forwarded-Encrypted: i=1; AL+hErF/9GeiO7hFuKhK0IceHjr8uT35h+o392SL3kWAVpe32t8uJyHpISZ3LWL70m5duogAJ60=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+u7C+Ee7ud5JJtBo8lCcj1j9nJ1I6UIgn7sMeLYrNo2qhrDLro
+	Ab0hUStBFKBfTfQhWQU+QhJtyzdoNkcpObdaeKcA9L+6edpCAXQ3P2P3
+X-Gm-Gg: AZFdTZdyPFm2U67IZfIF3ASfJS1RX/OlHRxhBIxJws+gC0QSF0S/KEylJd2z8jVXwTq
+	IxcZTOEF8D1MH6Zb2VKPzVB1GJb6PDpCGz+yrEytlzYdoaCvIza6of/YLE5uw7ahpU/0C8Bb/Qn
+	3HwlNBn6x+23L2q9DYxRdVY5qWJxn4WHlNIoLGnsh1wuwukUgF2nf92eFeWHIZgh16CpfohLLpx
+	y4uS9eAkxbcS4vXmASH2TEcpzAWAzy+WP5Em0rj0vTwr4rubBI8dLTzPiSfBm7iEf50BsXwlsuC
+	r2m0wPFA+FJi+vE4mr/2IbRpBUj69kkEJkaqqWi3FW+lC1VPRDzmEy19c6fG46gYe3Xmzvg6SC1
+	EjyjNXRqj4XFJsK/RjAXfU1bL6OAle07OelbxJoe9e/UwpAyl+/u9rMtuBy/Jg8L7ZzNeDvCrTR
+	8gTA6gkGHwx97GrMRjnoFoUJ/8BYsdf2LMRrURxGQ+usVpUCLnln3Jq7TCwodDsNjrqBJLLzJJK
+	AxMN37u9I+Ax51mhxpcWS6uFaj7IPHwAvOhhSLQur+t8UKm6cY/tDVjNz8SGNJ+LdNFaXcwR2tI
+	Rb2X8HKCELvcj3aBFq+Dnf+RT4FfocfnGI9edA3IWYShH6eldV4+fgpnyq0e4rvzLz/vXQMmW1q
+	QBPCkl41+2ggX2Q6k5JFQWbO0dYVK2Q8upC1+H4cEmMHogw==
+X-Received: by 2002:a05:600c:870c:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bc350790a1mr65584685e9.32.1797156267737;
+        Sun, 13 Dec 2026 02:04:27 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.31
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:32 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:27 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 07/22] dt-bindings: clock: amlogic,t7-pll-clkc: add the second HDMI PLL output divider
-Date: Sun, 13 Dec 2026 10:04:06 +0000
-Message-ID: <20261213100421.907799-8-tanure@linux.com>
+Subject: [RFC PATCH 02/22] dt-bindings: mfd: syscon: add the Amlogic T7 system and power controllers
+Date: Sun, 13 Dec 2026 10:04:01 +0000
+Message-ID: <20261213100421.907799-3-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,29 +112,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The T7 HDMI PLL has three output dividers in series, but the clock IDs
-only cover two of them. The clock driver needs an ID for each clock it
-registers, so it cannot describe the second divider.
+On the Amlogic T7, two small register blocks hold bits that several
+drivers need. The system controller holds the secure enable of the VPU
+video encoders. The power controller holds the memory power-down bits
+of the power domains, which the secure firmware does not switch.
 
-Add an ID for it.
+With no binding for these blocks, a driver that needs one of the bits
+has to map the whole block itself, and two drivers then own the same
+registers. Document both blocks as syscon devices.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- include/dt-bindings/clock/amlogic,t7-pll-clkc.h | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/devicetree/bindings/mfd/syscon.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-index e2481f2f1163..25107d720d6e 100644
---- a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-+++ b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
-@@ -39,6 +39,7 @@
- #define CLKID_HDMI_PLL_DCO	0
- #define CLKID_HDMI_PLL_OD	1
- #define CLKID_HDMI_PLL		2
-+#define CLKID_HDMI_PLL_OD2	3
- 
- /* MCLK */
- #define CLKID_MCLK_PLL_DCO	0
+diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
+index c8bf46035913..5b811d0fd832 100644
+--- a/Documentation/devicetree/bindings/mfd/syscon.yaml
++++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
+@@ -41,6 +41,8 @@ properties:
+               - amlogic,meson8b-analog-top
+               - amlogic,meson8-pmu
+               - amlogic,meson8b-pmu
++              - amlogic,t7-pwrctrl
++              - amlogic,t7-sysctrl
+               - apm,merlin-poweroff-mailbox
+               - apm,mustang-poweroff-mailbox
+               - apm,xgene-csw
 -- 
 2.56.1
 
