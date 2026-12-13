@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176205;
-	b=hmggyNyAkSqzfzrxiUz6qBASLsBkulVMODWs4UsnYGZ61SG5uyCVapeKnueg8p2K9Vy6
-	 8GbR+usltxEHJ8NkcVjbqgohKfmR5XvtON7xNZhYwMijghNb/f1eN42glKlJMqcHzQ2K4
-	 d+JN9Skf1WsT5dMf8M4cqNA3+E6zFbtdz7WtxuBX41xJcSTVLFyczaBVVD7z8LQGSshuN
-	 tEMoF03k8yuotuo66Pd+0TcE+y1094EA/mLyQ35mtvX6kapwzUv/rDgBtA9fOsb5Km/0R
-	 /eekDb0rro0LgvVme+hQ79recjf4AAXoSYR4d98tdVSl60gB5Sq2gR4Kgp5tF2u8Pcw==
+	t=1797176360;
+	b=llbK0/06x3AgM8U88ly53fGtSekqlkJ1vszvCAFQqwleGc1Fkh0+n/ZCV0j3PSvbyCI5
+	 PSav9pNzwTtgNpBqszjTFysHM6gkB+iZuKKooPIqf5Pnm4mqA2HsGhpdVRzjLCHndR9lZ
+	 97R9GmxvtjAnmFZQsT/vFNS+RIK2BijLpoK/f3tVrZH1SqzlN2HhGIEpINtrzlQKTQGap
+	 HnsXm7NBw3R5q3xxXXogTjydXudEIGuOgdusb2CP+H6+VoEm5V1PnFaFOamMOe4rQClGL
+	 hQozAZPYrKlg4BotXypv5OInSjeaRmkz5nbsT3DEKQQP5er0mO39Mw2WntAjOk6eEyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176360;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hZKjmHQLTz0fXQOyGviNKnYMeghOoaeiT+sFMSynqZg=;
-	b=nooJn4clyx7uwWTtO8sq8b6fKOXd4IAUvkNe4fsw6kYnbcfErdoPgdsHZQBuAh0uv24I
-	 QPwtwXs7EySgeba7HCM3SdTm6uUIjZyakCw2CVpmmLaX35ffXLj9ofAjq2pB2eJmGo4oL
-	 lERICBEZVBu25A4rnc0guIl/lFzo2CYMaKQ50h65brALaVF8aRA8rjKwFelNQ4PG/y5tg
-	 7Eo2EkUzfsMYLlTWOX3Pp5OFBYpJ2eFb794nBVPBv99AFDkAihnLyypjU74Wb/sYA6QXZ
-	 slNGEBTJ65vrW7HESMU+8llulOF4vDMrxNRdu+KGNu4omKwkbgMU7FapJ8QspGw5wYA==
+	bh=et0TubGMGIIicVglZ1NAlHBIEFMum7F1vrEnkR3pLss=;
+	b=Sm1r5VSGkwrHHOyT0HenCH9QO/MUdQ/zD6wIMPvAwGP+PEAyDX0dfd2XXCPRaQwDGBQx
+	 JuJJiJttmiWox334craKFTHHsdG/m4YjYpi1ugGiD9LwRbUoLF+pC1gdsTGpCxiMtaZnr
+	 APwF8cJRO2ONHxe+WkuCMD62BCW99AYFbTI5UcnHNW9okMXXtL2N86h0PXHQVks73plQF
+	 piASK8AbfflkUslAsqXi0B/Gg4/833eFO5PVfPH1DVtWlSuOmpA3RAU/eN4m1DFGFyAlt
+	 Os9MycvSnZwBCGu/XwAdhRhh+4jW/kVRqNCEnNvcSxVbXXFPZRviSVup0M0Kp044wEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e1Gpnv/p";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsDJmXaM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6217B606A31D;
-	Sun, 13 Dec 2026 15:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A88606A31D;
+	Sun, 13 Dec 2026 15:39:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1Gpnv/p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45731F01562;
-	Sun, 13 Dec 2026 15:36:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsDJmXaM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169371F00936;
+	Sun, 13 Dec 2026 15:39:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176205;
-	bh=hZKjmHQLTz0fXQOyGviNKnYMeghOoaeiT+sFMSynqZg=;
+	s=k20260515; t=1797176360;
+	bh=et0TubGMGIIicVglZ1NAlHBIEFMum7F1vrEnkR3pLss=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e1Gpnv/pYzwDAxVTs97P1EIXRGbVTmTMmaJGU09V7ZNZsE86z9QXl3s2QRcwH7gXy
-	 F2uQr5TYnIwaac7QJ5dtas9EYGiTwgSz+Nzru6mLi66SO1PsPodj6cDqGZWrboLsLr
-	 jvhvil0sv53U5JhB4XRPdLDBIl9INjimekYvMSLJ+6UetN8Brl0GzNgf+JvsYzDaMQ
-	 T+YkeFODhRy9dNHGB3WBFCse9tAcQV5IZ3m6ep6cRrhT6ss5ze51xMqW+gcPd5a2y8
-	 Th57evRChJDwo3ZWJ+clrMdrtGMrCBSd0TSoxVkga/QJQVqHq3P/37dAdw4C3cAhWG
-	 zIla2NXvnfyIg==
-Message-ID: <sashiko-outbox-266894@kernel.org>
+	b=PsDJmXaM9BzUoQU7OAx5lDuSgSmXmbOwLPw25KduuDU//DbrgdiSXbiuxLEyu2smC
+	 wVuo8NWqy98c0OO/CVss/Je6we/yyOBXAyOv9babRk/MTTJ6StceN1G10DPlywdW23
+	 0fCQuE3GbcCSWdup8ZwaHppH2ZNhw1jQ56UhLp6KM9ujQdGHeoQFel8P5IOmbY6TTW
+	 3oewbNYHRBfEyuqAI3BofzFTlf6/LGgUimWjLhjNT5OkWp8Gjzz6TfUFT5bSWFkJGd
+	 ODIgheB5aMsBzeXj2yN9zBPtM32uoS1yO2SAmXczjYMhXZRVAc4X1AoOi1AIMlKIbB
+	 JYj4dcGmuS6og==
+Message-ID: <sashiko-outbox-266902@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] pmdomain: mediatek: Add support for MT6797
+Subject: Re: [PATCH 5/5] arm64: dts: mediatek: mt6797: Switch to the new
+ power domain binding
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Grisdale" <bengris32@protonmail.ch>
 Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+In-Reply-To: <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
 References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
- <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+ <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -60,89 +61,60 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 15:36:44 +0000
+Date: Sun, 13 Dec 2026 15:39:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pmdomain: mediatek: MT6797 MFG omits MTK_SCPD_DOMAIN_SUPPLY
-- [Medium] pmdomain: mediatek: MT6797 MFG domain omits INFRACFG TOPAXI
-  bus protection
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: mediatek: legacy mtk-scpsys binds and fails in
+  init_scp()
 --
 
-commit 12404741666c986477b4c2e4f19d89b4964c0f78
+commit e7105841aa2f3233de10bb0c899f0bbed26284dc
 Author: Ben Grisdale <bengris32@protonmail.ch>
 
-pmdomain: mediatek: Add support for MT6797
+arm64: dts: mediatek: mt6797: Switch to the new power domain binding
 
-This commit defines the MediaTek MT6797 power domains and registers them in
-the mtk-pm-domains driver.
+This commit converts the MT6797 SCPSYS node to a syscon/simple-mfd with
+a child SPM power-controller node for the mtk-pm-domains driver.
 
-> diff --git a/drivers/pmdomain/mediatek/mt6797-pm-domains.h b/drivers/pmdo=
-main/mediatek/mt6797-pm-domains.h
-> new file mode 100644
-> index 0000000000000..8062a444d77a5
-> --- /dev/null
-> +++ b/drivers/pmdomain/mediatek/mt6797-pm-domains.h
-> @@ -0,0 +1,170 @@
+> diff --git a/arch/arm64/boot/dts/mediatek/mt6797.dtsi b/arch/arm64/boot/d=
+ts/mediatek/mt6797.dtsi
+> index 28fbd4654a804..142c520d955ab 100644
+> --- a/arch/arm64/boot/dts/mediatek/mt6797.dtsi
+> +++ b/arch/arm64/boot/dts/mediatek/mt6797.dtsi
 
 [ ... ]
 
-> +	[MT6797_POWER_DOMAIN_MFG_ASYNC] =3D {
-> +		.name =3D "mfg_async",
-> +		.sta_mask =3D BIT(13),
-> +		.ctl_offs =3D MT6797_SPM_MFG_ASYNC_PWR_CON,
-> +		.pwr_sta_offs =3D MT6797_SPM_PWR_STATUS,
-> +		.pwr_sta2nd_offs =3D MT6797_SPM_PWR_STATUS_2ND,
-> +		.sram_pdn_bits =3D 0,
-> +		.sram_pdn_ack_bits =3D 0,
-> +		.caps =3D MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
+> @@ -206,15 +207,97 @@ pins-bus {
+>  		};
+>  	};
+> =20
+> -	scpsys: power-controller@10006000 {
+> -		compatible =3D "mediatek,mt6797-scpsys";
+> -		#power-domain-cells =3D <1>;
+> +	scpsys: syscon@10006000 {
+> +		compatible =3D "mediatek,mt6797-scpsys", "syscon", "simple-mfd";
+>  		reg =3D <0 0x10006000 0 0x1000>;
+> -		clocks =3D <&topckgen CLK_TOP_MUX_MFG>,
+> -			 <&topckgen CLK_TOP_MUX_MM>,
+> -			 <&topckgen CLK_TOP_MUX_VDEC>;
+> -		clock-names =3D "mfg", "mm", "vdec";
+> -		infracfg =3D <&infrasys>;
 
-[Severity: Medium]
-Will omitting MTK_SCPD_DOMAIN_SUPPLY from MT6797_POWER_DOMAIN_MFG_ASYNC and
-MT6797_POWER_DOMAIN_MFG break DT backwards compatibility when the flag is
-added later?
+[Severity: Low]
+Will keeping "mediatek,mt6797-scpsys" on the scpsys node cause the legacy
+mtk-scpsys driver to bind and log an error on every boot?
 
-In scpsys_add_one_domain(), MTK_SCPD_DOMAIN_SUPPLY calls
-devm_of_regulator_get_optional(), which returns -ENODEV if domain-supply is
-absent and fails scpsys_probe() for the whole controller.  Any DTB with
-enabled MFG nodes lacking domain-supply will break once the flag is added.
+Both CONFIG_MTK_SCPSYS and CONFIG_MTK_SCPSYS_PM_DOMAINS are built in on
+arm64 defconfig, and of_scpsys_match_tbl in mtk-scpsys.c still matches
+"mediatek,mt6797-scpsys".  On every boot, scpsys_probe() -> init_scp()
+fails to find infracfg and logs "Cannot find infracfg controller: -19".
 
-Until then, the driver also ignores domain-supply on boards that provide it
-and lets scpsys_power_on() run without enabling the GPU rails if a consumer
-attaches.
-
-Because scpsys_probe() skips disabled or omitted child nodes,
-MTK_SCPD_DOMAIN_SUPPLY can be set now while keeping the MFG_ASYNC DT node
-disabled or omitted until the GPU regulators exist.
-
-> +	[MT6797_POWER_DOMAIN_MFG] =3D {
-> +		.name =3D "mfg",
-> +		.sta_mask =3D BIT(12),
-> +		.ctl_offs =3D MT6797_SPM_MFG_PWR_CON,
-> +		.pwr_sta_offs =3D MT6797_SPM_PWR_STATUS,
-> +		.pwr_sta2nd_offs =3D MT6797_SPM_PWR_STATUS_2ND,
-> +		.sram_pdn_bits =3D GENMASK(1, 0),
-> +		.sram_pdn_ack_bits =3D GENMASK(17, 16),
-> +		.sram_pdn_offs =3D MT6797_SPM_MFG_SRAM_CON,
-> +		.sram_pdn_ack_offs =3D MT6797_SPM_MFG_SRAM_CON,
-> +		.caps =3D MTK_SCPD_KEEP_DEFAULT_OFF,
-> +	},
-
-[Severity: Medium]
-Is MT6797_POWER_DOMAIN_MFG missing its INFRACFG TOPAXI bus protection in
-bp_cfg?
-
-MT6797_POWER_DOMAIN_MM uses BUS_PROT_INFRA_UPDATE_TOPAXI(), and every other
-MediaTek SoC with SPM-controlled MFG domains (such as MT6795 and MT8173)
-configures TOPAXI protection on its MFG domain.  With bp_cfg empty,
-scpsys_bus_protect_enable() and scpsys_bus_protect_disable() are no-ops.
-
-That leaves the MFG AXI bus unisolated before power-down, risking a bus han=
-g,
-and prevents clearing any boot-time protection bits on power-on.  Unless
-MT6797 uniquely needs no MFG bus protection, bp_cfg should be populated.
+To keep compatibility with legacy DTBs without logging a boot error on
+the new binding, drivers/pmdomain/mediatek/mtk-scpsys.c could return
+-ENODEV silently before init_scp() when the node is a simple-mfd with a
+child power-controller.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-mt6797-pow=
-er-domains-v1-0-2bb5854f6ed2@protonmail.ch?part=3D4
+er-domains-v1-0-2bb5854f6ed2@protonmail.ch?part=3D5
