@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152396;
-	b=pv3T4WyJGb6inNaYFffPfuGXAV0I3/79TJmfFWSsLVlj7XbAYpAHfmp3pjHXQSts4sYx
-	 /f15O5ExEmAZAT/GtLjWOXGgQuEIWtb9+gy1SrcHfkzAWdtZQyQBUy+f4uAIH5RfDs5yT
-	 zvRZutqqaBjkzuieluAu39vXin/Pd+QnsQYC0eTgj/uj1WC6sNjfZs5HC03ucw+twldlI
-	 4LvEWmmTG8ym2NnXRxf8mDNbOXNEweAgEUOmNod8csdFdTWwBT6AHHewRxcAjqfPPMAhj
-	 5deKpyooYmF8YrHXXNuyRfCqzByNAgwp0Tx0hFgHzA00UdEDI4ruyDTg3U8qB4SmNlQ==
+	t=1797152485;
+	b=OD7s4lpqAHxa3MKtydvp/Vc9Nd8gTXYyYZRd7CjJdXIxfMOSSkeU22ihWmUCC9p3Zmfh
+	 Le7Rb5zHUfSvoXXmJuci22lu4oNcLqllVa52+xXsvr9ZSvgs0ME7xO9Gk2rVycgqmrPOP
+	 UHWOwh9upp4ibvmVhkKZ6ZLihe4jattTtF50E5lLsvp7PNyEkW4kpqypNj/uXJD0Cc6l7
+	 OAcVwvtnHLrz9De2GucXQey93Za3DAnuVKuLvjsA2mx4/aeLYyvZP8Dh6oBUw3p/AEF31
+	 4/TLt3MfEz07MCOzwmArTDSUdGTh80w5WrIhwZ4gUeLDiSln9jUeRJuITUBYFqZq7OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152485;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=akN6ekeJSFYPckZC/FJYS7GAGcnI508ZemzP1J6t9aI=;
-	b=BpM8GWUO3W051hP0JA3dXvudP9C/Xa/Sr9vcQ5dGoyglIJ6MPV3gyUi5GVF8exZ7w/84
-	 D/AERvPwSpw92Isnda/UUxvGD2fpRmqsFTLUIy6WuAXEDnqqNhyBN3o7YhQ4WIsq4QvZI
-	 oP1eX6uaJqCagtranXUA/C2jT8K///sHRMx+NzKSb9IAplklOHGAj7O3peVhBoh8rhBTZ
-	 wtnqNGEM5f3JGIkKzb3oLtVpFb1PoBzNg/z7bOSHiDsYOiiW5KdH1ldjHsaIh0olXYazm
-	 81EaYpaqUwDLpdCDrgOTlAzvECreSJ8qwoejwmQCAo8PaEj/lZgYyG5nDpVBGyzZEAA==
+	bh=tVnG0MaC/NOfjk6wNjyU248vbC4TIlAj7ppCsQq6f+A=;
+	b=dC2cs5hXCc3nnALfJaiaRSIEw7x+Au6Wa88dw8Rz6VzjrM/ZuPoyrMD74Ll9kIsS0j6n
+	 ZnlpBBnYTgRr1Wn1k2CQJL6YxNwZypG78KVNwkr+xtYn2UkFGfZr42Uq4DMzMCmKKfNVT
+	 eR2/dIHTbILeOto+CQPIj5qhj6LaFZWn7HRz3vxUlqKlO4FdSuQz6fQlkGKYM7Ce1xnHR
+	 FpM3Azm88CrkAshKwEb5nzusMn3U+xT0bgOTpULZKDS+nCFibqokIIh72xqoxEZUwx8Nc
+	 dFFqU8FYkRkau8QNWdfyScmYBtrFFNkpNkzPsZknSaeTd0zIIuWUTWhyKosFMhVSD1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgCV7lkv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYh5gp+N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6076606A31D;
-	Sun, 13 Dec 2026 08:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE30606A31D;
+	Sun, 13 Dec 2026 09:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgCV7lkv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BE51F01563;
-	Sun, 13 Dec 2026 08:59:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYh5gp+N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32B81F00936;
+	Sun, 13 Dec 2026 09:01:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797152396;
-	bh=akN6ekeJSFYPckZC/FJYS7GAGcnI508ZemzP1J6t9aI=;
+	s=k20260515; t=1797152485;
+	bh=tVnG0MaC/NOfjk6wNjyU248vbC4TIlAj7ppCsQq6f+A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CgCV7lkvCji/VIAcA8Hnm1DV3QC6MrfWZ3JAldL/sOXS+YnlTX2UUbAV2AdrodmPa
-	 YVhrj1+XpF/vuYpQsXHKsRtnu7AV4g3BYQyAYWcw7fPrPv1XAfRiBDC/LVRS6CkVPJ
-	 qj1uMkvcgO4eSyQMyaj7B4bsza+UAOhnZ/GqaY4xb1R/EYxc8pUvpuSmoudMIFAagy
-	 ebvb2p9eb3FV/JKwnjxQuN0oxL+CKs8Vdlu+KEWUs+OCGCPhlHQTMWXSBV70IggDVv
-	 U7CrUMxSp7kGxUPHWX8o2RjWBLmPc6xe7BkleLbZ3iEXb6X01zGIFnHv2jRAPwY2ni
-	 g7VrnXSLxhxmw==
-Message-ID: <sashiko-outbox-266509@kernel.org>
+	b=TYh5gp+NUgJal8b6KVkd8mL8m78Y2AVrxNNbg3+L/ax5GIWcwMVVDXLav0fEdou2r
+	 eXW7FoK37BvnqBedMboH27p89IDXhPLLyTlObhsBBH4WC/rwv09qOWxOdrzYQkNr8Q
+	 s5ONk+heiUSNRFduumCW+EGwkldU2OjTfwvrcQpMZbxZagnmMvXSK2//DMOSrE5d/1
+	 UoIfHQzWX8h8mTWqPVTe1m/ZsPy/VOK7NuPJc2CWBG7YuvSBrm/Y/7XhL7z7iduVKS
+	 AuyQ9EFpYKi4NHyWPAXrbsKQU9E8rAeWZhEV5vbS0A/qXi9cPeWtOb2IZbeHZk001i
+	 0FjJWuyOh+uIg==
+Message-ID: <sashiko-outbox-266513@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/11] dt-bindings: usb: Add MediaTek MT6375 Type-C port
- controller
+Subject: Re: [PATCH 3/6] pmdomain: mediatek: Undo the bus protection of a
+ failed power off
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v1-3-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-3-ec9d2d66f980@yahoo.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261213-aries-pmdomain-v1-3-325880e0685d@yahoo.com>
+References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
+ <20261213-aries-pmdomain-v1-3-325880e0685d@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -61,82 +61,96 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:59:55 +0000
+Date: Sun, 13 Dec 2026 09:01:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: usb: bespoke otg-vbus-supply duplicates
-  connector vbus-supply
-- [Low] dt-bindings: usb: mt6375-tcpc omits required interrupt-names for
-  BC1.2
+- [Medium] pmdomain: mediatek: scpsys_bus_protect_disable() stops
+  rollback on error
+- [Low] pmdomain: mediatek: missing Fixes trailer on bus-protection
+  rollback fix
 --
 
-commit 2fad227e773ab91acf4ba000f2a40487d0f47557
+commit f1e38011efbca9825583b825c41d299a630ea955
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: usb: Add MediaTek MT6375 Type-C port controller
-
-This commit adds the Devicetree binding schema for the MediaTek MT6375
-SubPMIC USB Type-C and Power Delivery port controller, including its
-interrupt, regulator, USB2 PHY, and connector properties.
-
-> diff --git a/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.y=
-aml b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
-> new file mode 100644
-> index 0000000000000..187f8c13874cd
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
-
-[ ... ]
-
-> +  otg-vbus-supply:
-> +    description: Regulator sourcing VBUS when the port is a source.
-
-[Severity: Medium]
-Should otg-vbus-supply be dropped in favor of the standard vbus-supply
-property on the required connector child node?
-
-The connector node already inherits vbus-supply from usb-connector.yaml.
-Existing bindings follow this convention: mediatek,mt6370.yaml places
-vbus-supply under the connector node, and qcom,pmic-typec.yaml deprecated
-its controller-level VBUS supply property in favor of it.
-
-In commit "usb: typec: tcpci: Add MediaTek MT6375 driver", otg-vbus-supply
-is added to avoid i2c-mt65xx matching a descendant vbus-supply via
-of_get_child_regulator() and deferring on a regulator behind itself.
-
-Encoding a Linux regulator-core workaround into Devicetree adds a
-permanent, non-standard ABI property and leaves other bindings using
-vbus-supply broken.  Fixing the lookup in i2c-mt65xx or of_regulator.c and
-looking up vbus-supply on the connector node avoids this.
-
-[ ... ]
-
-> +dependentRequired:
-> +  phys: [ phy-names ]
-> +
-> +required:
-> +  - compatible
-> +  - interrupts
-> +  - connector
+> pmdomain: mediatek: Undo the bus protection of a failed power off
+>
+> When enabling one of the bus protection steps of a domain times out
+> during power off, scpsys_power_off_internal() returns the error and
+> genpd keeps the domain on, but the bus protection steps that were already
+> enabled stay so. The domain is then on, but with part of its bus
+> isolated from the rest of the system.
+>
+> That happens on MT6983 when the VDE1 video decoder domain is powered off
+> while its SMI arbiter can't acknowledge the protection request:
+>
+>   vdec1: bus protection 0x100000 at 0xc1c failed: -110 (rollback 0)
+>
+> Disable the protection steps already enabled when a later one fails,
+> in reverse order, so the domain stays usable.
+>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 [Severity: Low]
-Does the schema need to require interrupt-names when phys is present, or
-unconditionally?
+This fixes a bug in the multi-step bus protection loop.  Should this
+include:
 
-In commit "usb: typec: tcpci: Add MediaTek MT6375 driver",
-mt6375_tcpc_probe() fetches the BC1.2 interrupt by name via
-platform_get_irq_byname(pdev, "bc12-done") whenever phys is present.
+  Fixes: 916d6d71ba56 ("soc: mediatek: pm-domains: Add bus protection proto=
+col")
 
-The parent MFD cell in commit "mfd: Add MediaTek MT6375 SubPMIC" provides
-no static IRQ resources.  As a result, a DT node that passes validation
-with phys and unnamed interrupts (or only one interrupt) fails probe with
--ENXIO.
+> diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomai=
+n/mediatek/mtk-pm-domains.c
+> index 29759aee51078..ae2119949e1d4 100644
+> --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
+> +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
 
-Either adding interrupt-names to required, or requiring interrupt-names
-and both interrupt entries when phys is present, would keep the schema in
-sync with the driver.
+[ ... ]
+
+> @@ -288,6 +290,14 @@ static int scpsys_bus_protect_enable(struct scpsys_d=
+omain *pd, u8 flags)
+>  			ret =3D scpsys_bus_protect_clear(pd, bpd);
+>  		else
+>  			ret =3D scpsys_bus_protect_set(pd, bpd);
+> +		if (ret && rollback) {
+> +			int undo =3D scpsys_bus_protect_disable(pd, flags, i);
+> +
+> +			dev_warn_ratelimited(pd->scpsys->dev,
+> +					     "%s: bus protection %#x at %#x failed: %d (rollback %d)\n",
+> +					     pd->genpd.name, bpd->bus_prot_set_clr_mask,
+> +					     bpd->bus_prot_sta, ret, undo);
+> +		}
+>  		if (ret)
+>  			return ret;
+>  	}
+> @@ -295,9 +305,9 @@ static int scpsys_bus_protect_disable(struct scpsys_d=
+omain *pd, u8 flags)
+>  	return 0;
+>  }
+> =20
+> -static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags)
+> +static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags=
+, int last)
+>  {
+> -	for (int i =3D SPM_MAX_BUS_PROT_DATA - 1; i >=3D 0; i--) {
+> +	for (int i =3D last; i >=3D 0; i--) {
+>  		const struct scpsys_bus_prot_data *bpd =3D &pd->data->bp_cfg[i];
+>  		int ret;
+
+[Severity: Medium]
+Can scpsys_bus_protect_disable() abort the rollback early and leave earlier
+bus protection steps enabled?
+
+Rollback starts at the failing step i, and scpsys_bus_protect_disable()
+returns immediately on the first error.  When step i polls bus_prot_sta on
+disable (entries without BUS_PROT_IGNORE_CLR_ACK, or BUS_PROT_INVERTED), a
+second timeout on that arbiter exits before clearing steps i - 1 down to 0.
+
+Because genpd keeps the domain on when power_off() returns an error, those
+earlier steps remain asserted and the domain stays bus-isolated.  During
+rollback, continuing best-effort through index 0 while recording the error
+would avoid leaving earlier steps asserted.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v1-0-ec9d2d66f980@yahoo.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-pmdo=
+main-v1-0-325880e0685d@yahoo.com?part=3D3
