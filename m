@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151966;
-	b=3odyqnE2W4ADiqSZeaRRtuzGQB2zwHnEBHSdh7po/LRKWLpx3oAHquvGVSsRtZV1NrUj
-	 O1LA1fuxwusCsn2EYlGdL3x196kI8O1B2l7XpNOvz+72QexSuRFWKbGCuIIFfRCvjomEX
-	 hcg+GStq+SWHLkfCcWhMzpnqAQSk68gIUjDJkbfiIko6/QEqvTTV/aYOZYHHd+kmavh+A
-	 EG44bGuxQ0JMAEBfFvEKL6/Tq+1z1UvWNQvK/lVG3PYk+oamzGgP67p9N+sABZXpol4Js
-	 vjV0Lu+g/MR1uDgANUcf0BgLFh0eMQRm4+PqHxNWaJHgFa3cmcVvT2Au0BZJM+RG82Q==
+	t=1797151987;
+	b=L4bXxjK4jUaN2IQWj40+0sMBi+yR3L2t3Qf8qFWm1o69pEapverThOOXha5+Y6cDuglo
+	 BpuCEWzGlcu98C/HY1R8hJtuYrWidlMc8g8+6IcgU1Xcc8HQtldIZO+SWKZKlW6ttOyqe
+	 nmYk13n5bXGF2zClpzp+FNJCjLIDhMUP0Nv4dO6zXJlmdEj2a47ImVaZZMVQK6To5jqXw
+	 ulVfS2/sGBkrw5xVuAOZtwPITlOZPmKvERn7N59UVSHfFJ6zdx64GGvbZEhsCeLdqzRS4
+	 rdxNjkpX9FEp2LOzIfHcfr8YHaY6h1UxJwRw9G2r0I3vi6LrwdQYALyaoJMnezN90rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151966;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DPZnmPAo4gDBTEK2s9AlVxYOCDVCaF+Fz8zVsa1jMIw=;
-	b=cuPXopCyqbN7kbRi3G8TIXsiGNBIMX4YZTw0kiId88Oh5tinVG7HnJ2ptJzLwYtRYbtI
-	 ytzz1U9xs3jXMHbZsfaBxzh2CTjGyj4EylmhLcS9QXC+SG8Iv5JMSHfZk4fDvNRM3G6fw
-	 NPoIJosJAbYp9XmS63efnB6NRkIrffR70QGXPQh/FdHR8D2ivFt687Dk0C8QX5a1yWi1W
-	 hnVTvfhekZk6mooHWLN6q93R80j1pWXg75mrLiDwZaX7+B0Ex22NHj4nalnX8Ba4bCpDM
-	 SKJqN1fzLzQQwyHs+0YJzXOCfqILeCUKs9fVCBoYL8Qfiy3n03drH0zOs245wocvETQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151987;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HubDJmQDF9Ic4C7troHaiBlIkRvPbT0PaJrjtvlElmM=;
+	b=RE0gmyCGAO9K34JzvnGs95I1l/tFpBwmDEMDpGekj3jZcqmcuxt7rEEjJILSi20+7+ng
+	 gaNspnRLnoXqf2LhuTgOHMu74Cd0vt5SorG6CwG0y8zUz1J2CFugtipdqevcunjGOMDzb
+	 /Q/R+BmW6UTcOdA0/0sm2T94aH78baJlZOVp71Mn1Lrr7YndCeGu9Ya1N1XripfMuaKhy
+	 9Gk3zYjiajLNrqWjVd3+jFa4idt9ZAqIjghexJTYRrOaWLRg75JODfN43nIX5S6VrfK3e
+	 vciYm0bgmSuwBbyogPdDuhnfx9OAEIGqFr6qcFN5wL7bGnXlz8t6ziQYsVa5RXsra0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1k9rZs0;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsZCW8qe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D973606A31D
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 08:52:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D973606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB054606A31D;
+	Sun, 13 Dec 2026 08:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1k9rZs0
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so2614501a91.1
-        for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 00:52:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797151965; x=1797756765; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DPZnmPAo4gDBTEK2s9AlVxYOCDVCaF+Fz8zVsa1jMIw=;
-        b=A1k9rZs0fI47khGyAIXQd0F2MAa2urbJvyJrG4zBddlDNTJDJAcNmHOEQUF+Xqt10y
-         dTklfNjeBRDlUXrWIgDQ4Alb6jIoqQnPbeKs6WFlEqjXAqSMe+t17bpVGCdvQp5ATBjJ
-         jmSQR6AYJEvfTt73y8WCGaYFvAMgyQFNHpWhF81/C6ZzIjUpyRkfE8syjlhLlr0/8xgp
-         j0cl1VBOOo98wT4TBX8lQt04WZzNC8i6N6tYHqTTBgF796ImHvNwH1+oRfo2lwcfXSNX
-         gURah2YH/MUYRavt/K9uid+n3NLXNX9TqLfz+v1EYjal4X1KUhoE5SWb5MmnXEdfMYJg
-         M3zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797151965; x=1797756765;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DPZnmPAo4gDBTEK2s9AlVxYOCDVCaF+Fz8zVsa1jMIw=;
-        b=aoH/muCAHlge+Kx0kG4lXtlVNFL0ayAmPgizPPve39GwArPBOJWtAVKX063m31qrFQ
-         9R+EuOj8Ph0ejstSxsExN1n63DRMRi1bua7T4mTqomp0u8qalpwaQ9Jw9KzJ00dhgoyY
-         6lwo4fLha+IzErlE5443gNNAWW6VqY3rLA67aYZ2JTSVAieCx53jEk3nHGOnT2xq54Xz
-         kLvAypqXyw3F1OU8KdQUuhgHS7py9sTEsK/g6Kg7IeHRdM5udWbGZu3Ap0P95+IAr9VK
-         V2Ib+qp4VuZtL2Q04FeFGq6mCwsJW+fgYasJztC1Wcy3KGadkU4La/IE8Yi24MxaFFqu
-         z/CQ==
-X-Gm-Message-State: AB4q+uFL1n6KtMgHrqEemm6dkMPhYqhR2Yjc/fTyFIMNnCV2bhd9f+vq
-	MUNPRufo9ZGR50IBPE99w3ZnwR1hZfN0vfdJMFE6NCTvtO3DxOXp6g7s
-X-Gm-Gg: AZFdTZffCenXhlt+wXeaFlSoWj4Wx4HRadRRcdIJCn+xhpO5VAjBDYx5PA/pilR/uyb
-	7WZUVKK9NxNRAi0Gv0TyiyQW6dyue1KgDu+6vNjjqfbcH6dUsXeg+SZTUXZfX7IVd+VJ4qhOSR3
-	dFvZfNKj1v9AfTasmrmFt0HIalDROB4Mq/yKpovzJPGXYCqUJmazkNOjj0ld5xtCwNQ0Z6dZMS/
-	BVSVS7UNXhoJkhmsuHfr6G42Ll/RI7SQrkEBnyd6DSk9Dgd9e5DHwcU1+mpd1hS3/P1mQU6+xHC
-	LKG9UqcKqS50GaMCeYBglKoym2O7OpS6JkNzJaP0pIgJVP5J3VS4MZXMUsb91kOlUD9tqVo2CM+
-	RUhmSj7IVYWNjYIxKBymqXk62RkRVnSB6LzcB43mAMeyNQfS5KL+DiVabPQHZxxm3BycCQRvaao
-	+gwpiS7k/jKr9/gKlDWKNg6h5T3CdRKp/RGIKfBGHeLpxVkQucFQDr8o7vL/QGYRK5sF0aWAN7/
-	DwSJfNiOHG9Azsz0z7Foci3cUVo0U6eHbvNVrP5YPd0ZGIbIzL3783lLrOS/pdC60g1t/IVUBdq
-	45iqRM7EcIHRFq7p0WP2hI/ADzjZzx4+pRYxAhd6LQtykJeiEC/KIWx6lw==
-X-Received: by 2002:a17:90b:1fc5:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b8dd5e4486mr2190284a91.2.1797151964630;
-        Sun, 13 Dec 2026 00:52:44 -0800 (PST)
-Received: from [58.206.202.11] ([104.28.215.69])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90bc98bsm7591548a91.0.2026.12.13.00.52.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 00:52:44 -0800 (PST)
-From: Haoran Wang <haoranwangsec@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, haoranwangsec@gmail.com
-Subject: [PATCH v4] mfd: stmpe: Disable regulators on probe failure
-Date: Sun, 13 Dec 2026 16:52:41 +0800
-Message-ID: <179715196167.11240.9292514264951889089@mail.zgclab.edu.cn>
-In-Reply-To: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
-References: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsZCW8qe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A101F01569;
+	Sun, 13 Dec 2026 08:53:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797151987;
+	bh=HubDJmQDF9Ic4C7troHaiBlIkRvPbT0PaJrjtvlElmM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XsZCW8qei0n/wJEA03ZtGkM3MPSf6nzyfFaKZxB1dVh8rPMb96knWXvhfoNQyOcFK
+	 pUBC6ZNkOxz40U99X+xX4B7wXTM9jcMEeK0dLQCKEZqAQo5ihO/UHax6UOeXo3axUr
+	 /jyHiJMZske6fJYNdt3M2jAfyc/Vz0OKRQMXXwbpMTZC/tH/ERDChoDzBD3eh8H6jX
+	 RM+Wuq5LpWPd45B3v7wHmaUu3PN6mJMmI1E7puHmxvmjyC9bRsYPgQlBEQltgjFae0
+	 gdQbrPfK90fRlKjhM4LRGLiAqstQq6y6MO3J6lT0SdayZct3dKIJ6+hdaKa87foa7W
+	 VxN1mvlpgEHpg==
+Message-ID: <sashiko-outbox-266491@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] rtc: mt6397: Allow other spare bytes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, lee@kernel.org
+In-Reply-To: <20261213-aries-rtc-v1-2-f47b95696e4f@yahoo.com>
+References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
+ <20261213-aries-rtc-v1-2-f47b95696e4f@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -95,103 +61,170 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 08:53:06 +0000
 
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-Date: Sun, 13 Dec 2026 10:00:00 +0800
-Subject: [PATCH v4] mfd: stmpe: Disable regulators on probe failure
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] rtc: mt6397: NULL pointer dereference of rtc->data in
+  mtk_rtc_spares()
+- [High] rtc: mt6397: regmap_update_bits() breaks keyed spare writes
+- [Low] rtc: mt6397: mtk_rtc_nvram_write() conflates empty key with
+  write trigger
+- [Low] rtc: mt6397: open-coded __ffs() shifts instead of
+  field_get()/field_prep()
+--
 
-The VCC and VIO supplies are enabled in stmpe_probe() but were never
-disabled if probing failed later, leaking the enabled regulators.
+commit 8a006c11408e4cb9d648e41cc07f331c590880ad
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Register a devm action to disable each supply as soon as it has been
-successfully enabled, and drop the manual regulator_disable() calls
-from stmpe_remove() so the supplies are disabled exactly once via
-devres.
+rtc: mt6397: Allow other spare bytes
 
-Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-Changes in v4:
-- Rebase onto linux-next. The patch previously conflicted with
-  c561dbffefb5 ("mfd: stmpe: Fix potential use-after-free during
-  removal"), which moved mfd_remove_devices() to the top of
-  stmpe_remove().
+This commit generalizes the MT6397 RTC nvmem spare bytes into a table of
+register, mask, and optional unlock key entries so SoC data can describe
+dedicated spare registers in addition to the default alarm register spares.
 
-Changes in v3:
-- Register a devm action per regulator as soon as it is enabled, using a
-  stmpe_disable_regulator() callback, instead of tracking the enabled
-  state in vcc_enabled/vio_enabled flags (suggested by Lee Jones).
+> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+> index ab402f9f85c3c..5bac0836f4fe7 100644
+> --- a/drivers/rtc/rtc-mt6397.c
+> +++ b/drivers/rtc/rtc-mt6397.c
+> @@ -249,32 +249,49 @@ static const struct rtc_class_ops mtk_rtc_ops =3D {
 
-Changes in v2:
-- Track whether each supply was enabled in dedicated flags rather than
-  consulting regulator_is_enabled(), which reports hardware state.
-- Drop the manual regulator_disable() calls from stmpe_remove() so the
-  supplies are disabled exactly once.
----
- drivers/mfd/stmpe.c | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+[ ... ]
 
-diff --git a/drivers/mfd/stmpe.c b/drivers/mfd/stmpe.c
-index 879124d..608372e 100644
---- a/drivers/mfd/stmpe.c
-+++ b/drivers/mfd/stmpe.c
-@@ -1362,6 +1362,11 @@ static void stmpe_of_probe(struct stmpe_platform_data *pdata,
- 	}
- }
- 
-+static void stmpe_disable_regulator(void *regulator)
-+{
-+	regulator_disable(regulator);
-+}
-+
- /* Called from client specific probe routines */
- int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
- {
-@@ -1408,14 +1413,28 @@ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
- 	stmpe->vcc = devm_regulator_get_optional(ci->dev, "vcc");
- 	if (!IS_ERR(stmpe->vcc)) {
- 		ret = regulator_enable(stmpe->vcc);
--		if (ret)
-+		if (ret) {
- 			dev_warn(ci->dev, "failed to enable VCC supply\n");
-+		} else {
-+			ret = devm_add_action_or_reset(ci->dev,
-+						       stmpe_disable_regulator,
-+						       stmpe->vcc);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 	stmpe->vio = devm_regulator_get_optional(ci->dev, "vio");
- 	if (!IS_ERR(stmpe->vio)) {
- 		ret = regulator_enable(stmpe->vio);
--		if (ret)
-+		if (ret) {
- 			dev_warn(ci->dev, "failed to enable VIO supply\n");
-+		} else {
-+			ret = devm_add_action_or_reset(ci->dev,
-+						       stmpe_disable_regulator,
-+						       stmpe->vio);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 	dev_set_drvdata(stmpe->dev, stmpe);
- 
-@@ -1491,11 +1510,6 @@ void stmpe_remove(struct stmpe *stmpe)
- 	if (stmpe->domain)
- 		irq_domain_remove(stmpe->domain);
- 
--	if (!IS_ERR(stmpe->vio) && regulator_is_enabled(stmpe->vio))
--		regulator_disable(stmpe->vio);
--	if (!IS_ERR(stmpe->vcc) && regulator_is_enabled(stmpe->vcc))
--		regulator_disable(stmpe->vcc);
--
- 	__stmpe_disable(stmpe, STMPE_BLOCK_ADC);
- }
- EXPORT_SYMBOL_GPL(stmpe_remove);
--- 
-2.55.0.windows.4
+> +static const struct mtk_rtc_spare *mtk_rtc_spares(struct mt6397_rtc *rtc,
+> +						  unsigned int *num)
+> +{
+> +	if (rtc->data->spares) {
+> +		*num =3D rtc->data->num_spares;
+> +		return rtc->data->spares;
+> +	}
+> +
+> +	*num =3D ARRAY_SIZE(mtk_rtc_alarm_spares);
+> +	return mtk_rtc_alarm_spares;
+> +}
 
+[Severity: High]
+Can rtc->data be NULL here and cause a NULL pointer dereference during prob=
+e?
+
+In drivers/mfd/mt6397-core.c, the mt6397-rtc cell is registered with
+MFD_CELL_OF().  When a board DT omits a mediatek,mt6397-rtc child node (for
+example arch/arm64/boot/dts/mediatek/mt8173-evb.dts), mfd_add_device() still
+registers the platform device with pdev->dev.of_node set to NULL, and
+mtk_rtc_driver binds by name.  of_device_get_match_data() in mtk_rtc_probe()
+then returns NULL.
+
+Before this patch, mtk_rtc_probe() did not dereference rtc->data, so probing
+succeeded.  Now mtk_rtc_probe() calls mtk_rtc_spares() unconditionally, whi=
+ch
+would oops at boot on those boards.  Validating rtc->data in mtk_rtc_probe()
+or providing fallback match data would avoid this regression.
+
+[ ... ]
+
+>  	while (bytes--) {
+> -		ret =3D regmap_read(rtc->regmap,
+> -				  rtc->addr_base + mtk_rtc_spare_reg[offset++],
+> -				  &data);
+> +		const struct mtk_rtc_spare *sp =3D &spares[offset++];
+> +
+> +		ret =3D regmap_read(rtc->regmap, rtc->addr_base + sp->reg, &data);
+>  		if (ret)
+>  			break;
+> =20
+> -		*buf++ =3D FIELD_GET(RTC_SPARE_MASK, data);
+> +		*buf++ =3D (data & sp->mask) >> __ffs(sp->mask);
+>  	}
+
+[Severity: Low]
+Can this and mtk_rtc_nvram_write() use field_get() and field_prep() from
+linux/bitfield.h instead of open-coding shifts with __ffs(sp->mask)?
+
+This file already includes linux/bitfield.h, which provides field_get() and
+field_prep() for non-constant masks, whereas __ffs() relies on an indirect
+include of linux/bitops.h and leaves linux/bitfield.h unused.
+
+[ ... ]
+
+> @@ -286,31 +303,48 @@ static int mtk_rtc_nvram_write(void *priv, unsigned=
+ int offset, void *val,
+>  			       size_t bytes)
+>  {
+
+[ ... ]
+
+>  	while (bytes--) {
+> -		ret =3D regmap_update_bits(rtc->regmap,
+> -					 rtc->addr_base + mtk_rtc_spare_reg[offset++],
+> -					 RTC_SPARE_MASK,
+> -					 FIELD_PREP(RTC_SPARE_MASK, *buf++));
+> +		const struct mtk_rtc_spare *sp =3D &spares[offset++];
+> +
+> +		if (sp->key[0] || sp->key[1] || sp->key[2]) {
+> +			for (i =3D 0; i < ARRAY_SIZE(sp->key); i++) {
+> +				ret =3D regmap_write(rtc->regmap,
+> +						   rtc->addr_base + sp->reg,
+> +						   sp->key[i]);
+> +				if (ret)
+> +					goto out;
+> +			}
+> +		} else {
+> +			trigger =3D true;
+> +		}
+> +
+> +		ret =3D regmap_update_bits(rtc->regmap, rtc->addr_base + sp->reg,
+> +					 sp->mask,
+> +					 (u32)*buf++ << __ffs(sp->mask));
+>  		if (ret)
+>  			goto out;
+>  	}
+
+[Severity: High]
+Does regmap_update_bits() break the unlock key sequence for keyed spare
+registers?
+
+regmap_update_bits() calls _regmap_update_bits() with force_write set to
+false.  Because the regmap does not set reg_update_bits or force_write_fiel=
+d,
+_regmap_update_bits() reads sp->reg after the key writes and skips the final
+_regmap_write() whenever the masked value is unchanged.
+
+When a caller writes the same byte back (or updates a range where one byte =
+is
+unchanged), sp->key[0..2] are sent without a following data write, leaving
+the register unlock sequence armed so the next write latches sp->key[0] as
+data.  Even when the value changes, the intervening read of sp->reg sits
+between sp->key[2] and the data write.
+
+Reading sp->reg before writing sp->key[0..2], computing the new value, and
+either skipping unchanged bytes or writing the keys followed by
+regmap_write() would keep the sequence intact.
+
+>  	/*
+> -	 * None of it reaches the always-on domain until the write trigger,
+> -	 * which commits every pending alarm register at once -- so this runs
+> -	 * under the same lock the alarm paths take, rather than landing in
+> -	 * the middle of one of them.
+> +	 * The alarm register bytes do not reach the always-on domain until
+> +	 * the write trigger, which commits every pending alarm register at
+> +	 * once -- so this runs under the same lock the alarm paths take,
+> +	 * rather than landing in the middle of one of them.
+>  	 */
+> -	ret =3D mtk_rtc_write_trigger(rtc);
+> +	if (trigger)
+> +		ret =3D mtk_rtc_write_trigger(rtc);
+
+[Severity: Low]
+Does setting trigger only when sp->key is all zero match the commit message?
+
+The commit message says dedicated spare registers "may need a key sequence"
+and that alarm registers are only committed when a spare byte lives in one =
+of
+them.  However, mtk_rtc_nvram_write() sets trigger whenever sp->key is all
+zero, so a dedicated spare register without a key would still invoke
+mtk_rtc_write_trigger(), while a keyed spare that needs WRTGR cannot be
+described.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-rtc-=
+v1-0-f47b95696e4f@yahoo.com?part=3D2
