@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171598;
-	b=Rz2ftV/hMWQGSifnUUSCGpn6VeORlK+0QQcnpMx1eUEkePKV+Zy9I4ssaM8t4qCw4un3
-	 Crx00AvfJNwy6pz2b1tXlwU2QlbP3/AcOrSGXKn+GOg1gX0+RNyelBv8uY+8I/Fs2Za8b
-	 d/8RnBEVIuNduPklqZ7vTR/LD93EwOddW0e49hNAkbMOAhZFopwQNjQXrAuqXD9AlzBCG
-	 dvcmAtRU3Giibumh/DUPoUHQhJo25cQ7oHxdrSUqYNuWS/gnRaYAtDVN+aNBlsBbQaDUI
-	 araUt+CvxVvldnjWaU/Cr2flDRypBnijuJkJggzg/4Kirl4yaM/MgjxGFpRHxLWDPlg==
+	t=1797171721;
+	b=LklVUZoUutyHonPaEeNOKa7LbR53NlEGdm2Y9740F2QF/kicfWUnEq87Bn5RzXubradF
+	 wVhAwSl6JYPWKwyNlfw/kpOf/s6jqQaedxprU8zjAHxV+XPKCxATcUywyTX5bPsr4YLhc
+	 sqj1SIkt0mXztZRY7as65qP1XJRA64h9TrC7jJlPmfMIkp+NYZ1vvvzOdrZQfcNBdt6zM
+	 R1NAJm1Nw4cl8yV7ZD+BDGnh4OYOxj92WHWE/KMrxL8vS/RWJPlm6X/c3DHw93NrX9E7s
+	 J0SnAtXOagf3orJ0Y3CVW0dhMBVQNFumWiYprIO/FqYHhDV5kPtcjGTAE3w/lRVVIZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171721;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=+2PWxnav/dQWEIM2GaGMtF2LlypG1GI8oERZ27rV+D0=;
-	b=CNPrWJVPU+r/MGuy+Od7kzB6gmgiUfLNyOlXigIqNIvJ6Wk+EMRfVHy358MHtiVw+ePm
-	 J+jQlrBnTUFVDLTZEtlnvIc+fSTm6U1deJ4avbqxWyZYwqwG8x4C1gxeK6xD+p5Lmm9jh
-	 hIpiR7INwlW97OWjUvfLEUbDoWjSBkc8xu/R9HCscXgDODr78NU6tbmhaMequJlhKkIUR
-	 orsMm1vc7ZTuL0fXTPpaCwaxa+Lj/ZKkG147fHP4PFrbqH/4usM89ztpursAvDwJU+Sr2
-	 PiQTP2X405XxUGlbyWG+7cKCgXwb/e+CEh8zA37GypiaCfqTBWXvz27fL2CZBf+ivGg==
+	bh=9fL5Qn8ZY/xjBabeiFKx8dCAXj1YC4Wc0v1bi72hiNU=;
+	b=HVrl4sC6epOfeO3a1Olipm9e53HKwVVT2WNNeisMa3u6Gfby/d+E3xBerwtPLLwOZjio
+	 DxpaQWgSxSiooxx7C8uIqwoPIpYTaXDQzh1PIbtK/AspudpY0u5NVd9z9cDabBozfQrH2
+	 YMZX6tRYSARL9SF3KC0s0JvNzX6rby6cevo+IOWfS0N/J+COXIPbBRgXpn8b9qNfRckb+
+	 F4UrDcbwGWkxUCPU3IJmfOdfWzxfTOGk6Yldi+PoHyYI/6KLBLBM9R0bg69tnJTWITlgB
+	 xRxf+8zF4q7UVjCyj0GzI2tq1qmgsE9cJAGoXm88ey64l+rH98vDpLwqC+ItW2PHx3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cK8RC014;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FOxTQub5;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A889606A334
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 14:19:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A889606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7D1606A31D
+	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 14:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7D1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cK8RC014
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FOxTQub5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797171599; x=1828707599;
+  t=1797171720; x=1828707720;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=+2PWxnav/dQWEIM2GaGMtF2LlypG1GI8oERZ27rV+D0=;
-  b=cK8RC014raM5hxjrZ1xh4rSnosLsWLuv4b5t6zLfoFGGtOEU5tFpyddk
-   jt7Qq11NVx950O0ViviLfq6Cy8EpeLZ1t4u2vHEGBuDh05aGTZJ+vfFHN
-   AvNidjHqDR79tq0mLelMBhZcnE/z4GHtw9zS5hYBk+hdC/qHWHW//CF30
-   lV/KSkNd0aVxOfP/L+/W6za1vxrGZpPOqro3v3Q4nn2AZPO00R3Z0E3Tc
-   JM0dFVQwSJzbpV+zUjZeovdn2tEE0Af95pjzFFkT8HMoQ2SeRh+NoIP0J
-   bn+hvByoo5sg1uH3y1Ej13He7xpvypshlPUYGs5t4ps/1bQb/4KmEEhcA
-   Q==;
-X-CSE-ConnectionGUID: HkjsMjhkRzO40RsN7myvHQ==
-X-CSE-MsgGUID: eXliIcNeTZi6a0fpHTutrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6082097"
+  bh=tIJsm/8Yro7Zdhya2w/I8Liv8MJJXCEWj2Lz172Gh6k=;
+  b=FOxTQub5WLQwmtDn3Wwc8kSbR8KHcPzBt9X6MonJV9EKyMBfTY+cxw95
+   b69XwcTRTbwA48SIpGcS5aQGYUXVORBHB42esDRZ2ScQ0lziRWwXrjcv1
+   31f7eGxTyWHsXGdrLNH1KRVeEK1y+3eK6HMkM+IptRIuNRwe6hT3po79J
+   5tB5+hqxD1CT2xLTFYPC4Suoe60lhFK82iGQxNjHCEYxg8RvrDONPgQ2Q
+   WqMLwHO8GqGgLJ8Y+MFryNYJ9Ij8DkoYjjiMDZDjQo2M9bv7HoO0ZGXE8
+   dsIlSAGdd9tXhkFxR0+PkEwUWKD7NItN2xdqNEMKy1+yyaKELy6/3DW1A
+   g==;
+X-CSE-ConnectionGUID: BwFMPgRDQWCMv72k0yuUag==
+X-CSE-MsgGUID: C+q0uYcIQu2nEj6rkFFSEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="119168"
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6082097"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:19:58 -0800
-X-CSE-ConnectionGUID: ySoYUbdXSZ6XJcCBfk+waA==
-X-CSE-MsgGUID: alDmvxj+TMW81JW1TrIZug==
+   d="scan'208";a="119168"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:22:00 -0800
+X-CSE-ConnectionGUID: QXGsINiAQeSk5S5X6eu3Eg==
+X-CSE-MsgGUID: aqLIzN3DQwqqdHGIauv77Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16133291"
+   d="scan'208";a="16970514"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:19:50 -0800
-Date: Sun, 13 Dec 2026 16:19:48 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:21:55 -0800
+Date: Sun, 13 Dec 2026 16:21:52 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: venkat.yadlapati@yahoo.com
 Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -85,7 +85,7 @@ Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
 	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
 	phone-devel@vger.kernel.org
 Subject: Re: [PATCH 06/11] iio: adc: Add MediaTek MT6375 ADC
-Message-ID: <ax6phPVExzLUwas0@ashevche-desk.local>
+Message-ID: <ax6qALX3TuNvfTcT@ashevche-desk.local>
 References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
  <20261213-aries-mt6375-v1-6-ec9d2d66f980@yahoo.com>
 X-Mailing-List: mfd@lists.linux.dev
@@ -104,121 +104,18 @@ Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
 On Sun, Dec 13, 2026 at 02:04:29PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> 
-> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
-> the charger input, battery and system voltages, the input and battery
-> currents, the USB Type-C pin voltages, the battery NTC and the die
-> temperature.
-> 
-> The scales are the ones of the MediaTek downstream driver.
 
 ...
 
-> +config MEDIATEK_MT6375_ADC
-> +	tristate "MediaTek MT6375 ADC"
 
-Make this text be closer to the top comment below, id est
+> +	ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3, regval,
+> +				       !(regval & MT6375_ONESHOT_MASK),
+> +				       MT6375_ADC_POLL_US, MT6375_ADC_TIMEOUT_US);
 
-	tristate "MediaTek MT6375 SubPMIC ADC"
+> +	if (ret && ret != -ETIMEDOUT)
+> +		return ret;
 
-> +	depends on MFD_MT6375
-> +	help
-> +	  Say Y or M here to support the ADC of the MediaTek MT6375 SubPMIC,
-> +	  which measures the charger input, battery and system voltages, the
-> +	  input and battery currents, the USB Type-C pin voltages and the
-> +	  battery and die temperatures.
-
-...
-
-> +#include <linux/bits.h>
-> +#include <linux/delay.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-
-Follow IWYU principle, for example, cleanup.h and asm/byteorder.h are missing.
-There are more.
-
-...
-
-> +static int mt6375_adc_read_raw(struct iio_dev *indio_dev,
-> +			       struct iio_chan_spec const *chan,
-> +			       int *val, int *val2, long mask)
-> +{
-> +	struct mt6375_adc *adc = iio_priv(indio_dev);
-> +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW:
-> +		return mt6375_adc_read_channel(adc, chan->channel, val);
-> +	case IIO_CHAN_INFO_SCALE:
-> +		/* IIO wants mV / mA (and milli degrees C) */
-> +		if (chan->type == IIO_TEMP) {
-> +			*val = 1000;
-
-MILLI from units.h?
-
-> +			return IIO_VAL_INT;
-> +		}
-> +		if (chan->channel == MT6375_ADC_BATON ||
-> +		    chan->channel == MT6375_ADC_BIF_VREF) {
-> +			*val = 2760;
-> +			*val2 = BIT(12);
-> +			return IIO_VAL_FRACTIONAL;
-> +		}
-> +		*val = mt6375_adc_scale(chan->channel);
-> +		*val2 = 1000;
-
-Ditto.
-
-> +		return IIO_VAL_FRACTIONAL;
-> +	case IIO_CHAN_INFO_OFFSET:
-> +		*val = -56;	/* die temperature: raw - 56 = degrees C */
-> +		return IIO_VAL_INT;
-> +	}
-> +
-> +	return -EINVAL;
-> +}
-
-...
-
-> +static int mt6375_adc_xlate(struct iio_dev *indio_dev,
-> +			    const struct fwnode_reference_args *iiospec)
-> +{
-> +	unsigned int i;
-
-This is local to the loop.
-
-> +	if (!iiospec->nargs)
-> +		return 0;
-> +
-> +	for (i = 0; i < indio_dev->num_channels; i++)
-> +		if (indio_dev->channels[i].channel == iiospec->args[0])
-> +			return i;
-> +
-> +	return -EINVAL;
-> +}
-
-...
-
-> +#define MT6375_ADC_CHAN(_idx, _type, _extra) {			\
-> +	.type = _type,						\
-> +	.channel = MT6375_ADC_##_idx,				\
-> +	.datasheet_name = #_idx,				\
-> +	.indexed = 1,						\
-
-> +	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |		\
-> +			      BIT(IIO_CHAN_INFO_SCALE) | (_extra),	\
-
-Better to format in this way:
-
-	.info_mask_separate = (_extra) |			\
-		BIT(IIO_CHAN_INFO_SCALE) |			\
-		BIT(IIO_CHAN_INFO_RAW),				\
-
-> +}
+One more thing, what is this?
 
 -- 
 With Best Regards,
