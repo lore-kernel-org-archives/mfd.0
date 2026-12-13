@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181558;
-	b=r/pQf7WUsl2wHimk5oMIwL5p8sW7jaEvMggJ2MTIbOob7IGMrneQh+wSBIBif2r+nOUu
-	 qX//8f88gGNNO5QzMOkgm0qbQQxS3lnhhTMI6zheSNdnl9XNdD79a+CA5sA2d+Y09HfHv
-	 myVnTYBUmpyCRmzvpyzTGxBs+U4dLRO7aippsMOTV0eBNRh4f+VpWlX7V7t01QC6uqza3
-	 zCm9pX18SeiFMDetv9WJhBp3WoQ9bmuZ2EaB80OOrxBWQrRvcJ0mGFcpxFJzvIBmzhm9m
-	 qlrR9cNevEisLbm+Gbd8meRYmoS+O/fA4fm26BVKBYthl8Dac+YTjncnWUKXLKjCfkQ==
+	t=1797181727;
+	b=4rPWugztcgm/sQYLW7WUQjGovs2GudEtdLvkNM5+8W2ygy/nLBikgZ+8almtAVzdfi3b
+	 Pr6miZM+nyj7JgVi+u/k3sbVSjeeI5X10vzKSS9p0Lu2/GGWkFjntIxwM1+TdmOH3SV2F
+	 pAFARa81ha3oLPE3xoBW2ps2+G+6K7NnAKRvMwP7ECfe4TdpyZ2C1YYpxPjlike5x85Na
+	 Io+ND67MgYpWMZYQ2Cm0Sw02TRdDDuqn8yK1VimOsgAesiHzSke4vIIKdFc6OyII9aajT
+	 PUZQWDcXhY3s9RaeBVBigi9zcEJhZbUfbRNn0RUNZ/JThMiCNRqEW1XKaumIAVpFpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181727;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UFLwdfigYNUq7T1rV3CuV92tFvlU9vHv1zkkazXqiD0=;
-	b=rQ3gLX7KPvhSOLc8EuuvjgvZrX/OJjw/dKeQYgLajahe3VJz9cp/gRepue1ka7Gmg7u6
-	 fBM4vcVV70jDusPE2injktX34Xd+BV734yOUvvqovfEgL7dL4f9MP+zyaQFHgPQD3cZ73
-	 JMpBzZ4J8jQx6YzmCERwptdkPHNsvNlLMyGl8WaoV50UEz6R3tD5p5uo9/C/f0QaM4Y1c
-	 dZxVcuSuQtsnmjIvK6egWshenN+TLVJyFU3in6Wull/KEWXTyqpnmI4hlZkldWCo83SXf
-	 s8WgAv7YD010ForTGxZx/pPvtDFusxW/75i4MGPaFpgMvkhOOIrTCVTa3n82340SL5Q==
+	bh=oM/ytTPunUKlC6antoxObqXEBWVXidyVrsaNmofhxRM=;
+	b=qibjt2riQc3SMHKh7sG3MYdufsUu3DAZzkq+FAxPBNNouiuaEYHdVHzBDzf+mKmEdB9s
+	 p8+DFG3SSO5aMlQ+bunrT/zrFiGH3gsoQ/G9sEl1KatZ5qStNIuQeH4CYKADyf1k0voQQ
+	 4g74JaK0LWaKCEiBGF8Y0BXbvHoSaxZjjC1YtrFxOG0tVEz6qm0UQL9R23Twx4vVOuzH6
+	 /A9UmAA1hGf/0Asg1l7e/K0BynswqXo2IERjOW2GPaXWvwjGHQkGNdr/i3NUa+YffjF3E
+	 W79Xd/FsSoKC1TALIBCpmJJGBzloRxj1aj+FXv16P6uhPqcUyzI2qD/us4pdsPu4iDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0Hp8YWp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USGfEXYq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F54C606A31D;
-	Sun, 13 Dec 2026 17:05:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87679606A31D;
+	Sun, 13 Dec 2026 17:08:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0Hp8YWp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF411F00936;
-	Sun, 13 Dec 2026 17:05:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=USGfEXYq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30371F01562;
+	Sun, 13 Dec 2026 17:08:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181558;
-	bh=UFLwdfigYNUq7T1rV3CuV92tFvlU9vHv1zkkazXqiD0=;
+	s=k20260515; t=1797181727;
+	bh=oM/ytTPunUKlC6antoxObqXEBWVXidyVrsaNmofhxRM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k0Hp8YWppI/T43IDIEwVwEUHpjrNwBUAa/5Vzn7ERODlVqP+uexXfrremDzGya6Lr
-	 tBGvr3IojbDOq3OupY+NK/oWTq1hfJRzQuYDCInqXCWILxi09YVk0m3TA4dUgntKrw
-	 xFvuRRP+6scxiTPISeapbKhansoB/68J28ypB/5pj8BSqSjbzHg9vez305ij/imSoY
-	 e/F8Q0hKoLozGC3RJ2uWL56KCph+KcTA3PVMzAt6KYCYCUBwaUnaOGY1yCva9uqblR
-	 3n1KKnawFSUbJ1wqHks6A9LkPOhWgFOsWnIdBlVFLC61iRkcnYHRA+3DjkpWWOEH3U
-	 ZgOizHqB5XIQg==
-Message-ID: <sashiko-outbox-267032@kernel.org>
+	b=USGfEXYqDyZUcheiYWXHyt3IXJITbMf2NV8kGD1hGnXAYqUcBHCniLHC5TC+zcLIi
+	 f15BsvXbUYdxpdM5LinuFNlCNn5+f1L7bf6qtNyTqqhkqynC7znVu43mr/mEZKEFZE
+	 7P+ffs4gkGOI0aV0zlouyEcuU5MaFO+VPqAdNJOJe/FYvb+n05C1oTfXTf1Jm1PHyy
+	 jIbKWRXMdfYBlDWGvsgNnXB+DOFhFfkteinfm7thlT7n08yn8/SpnXN2MGDL3kftX8
+	 96zhBtq3Y15c1vuFzElQdc2ZI3xEFSk1PaMR7Wa8p5otJTTuQ1C6pRdJSfjBPbVc7d
+	 auNBBPETXV83A==
+Message-ID: <sashiko-outbox-267040@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/12] power: supply: Add MediaTek MT6375 charger
+Subject: Re: [PATCH v2 08/12] power: supply: Add MediaTek MT6375 fuel gauge
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v2-7-622da5156ad6@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v2-8-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-7-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-8-622da5156ad6@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -60,125 +60,223 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:05:57 +0000
+Date: Sun, 13 Dec 2026 17:08:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] power: supply: mt6375: stale AICR race in
-  mt6375_chg_update_aicr()
-- [Medium] power: supply: UAF of parent and desc in
-  mt6375_chg_update_aicr()
+- [High] power: supply: mt6375-gauge: missing IIO_CONSUMER namespace
+  import
+- [Medium] power: supply: mt6375-gauge: gauge->psy publication race in
+  probe
+- [Medium] power: supply: mt6375-gauge: uncanceled work in
+  mt6375_gauge_shutdown()
+- [Medium] power: supply: mt6375-gauge: unfreezable work can access
+  suspended I2C bus
+- [Low] power: supply: mt6375-gauge: deprecated system_wq in
+  external_power_changed
+- [Low] power: supply: mt6375-gauge: regmap_update_bits() may skip
+  trigger writes
 --
 
-commit 943c9af017e6613405ac35f43fbd947a03bb8fd5
+commit 059a6d5cec6d700147c62d542d2bde5981aa9576
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-power: supply: Add MediaTek MT6375 charger
+power: supply: Add MediaTek MT6375 fuel gauge
 
-This commit adds a battery charger driver for the MediaTek MT6375 SubPMIC
-that sets charge limits from the monitored battery, tracks input current
-limits from the sibling TCPM power supply, and provides the USB OTG VBUS
-boost regulator.
+This commit adds a fuel gauge driver for the MediaTek MT6375 SubPMIC that
+tracks battery state of charge via OCV estimation and coulomb counting, and
+reports battery voltage, current, and temperature.
 
-> diff --git a/drivers/power/supply/mt6375-charger.c b/drivers/power/supply=
-/mt6375-charger.c
+> diff --git a/drivers/power/supply/mt6375-gauge.c b/drivers/power/supply/m=
+t6375-gauge.c
 > new file mode 100644
-> index 0000000000000..f2ffae421753d
+> index 0000000000000..014feff3c1c54
 > --- /dev/null
-> +++ b/drivers/power/supply/mt6375-charger.c
+> +++ b/drivers/power/supply/mt6375-gauge.c
+> @@ -0,0 +1,702 @@
 
 [ ... ]
 
-> +static int mt6375_chg_update_aicr(struct power_supply *psy, void *data)
+> +static int mt6375_gauge_release_latch(struct mt6375_gauge *gauge)
 > +{
-> +	struct mt6375_chg *chg =3D data;
-> +	struct device *tcpc =3D psy->dev.parent;
-> +	union power_supply_propval val;
-> +	int ua =3D MT6375_AICR_DEFAULT_UA;
-> +	int ret;
+> +	unsigned int st;
+> +	int ret, ret2;
 > +
-> +	if (!tcpc || tcpc->parent !=3D chg->dev->parent ||
-> +	    !strstarts(psy->desc->name, "tcpm-source-psy-"))
-> +		return 0;
+> +	ret =3D regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
+> +				 MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
+> +				 MT6375_FG_SW_CLEAR);
+> +	if (!ret)
+> +		ret =3D regmap_read_poll_timeout(gauge->regmap, MT6375_REG_FGADC_CON2,
+> +					       st, !(st & MT6375_FG_LATCHDATA_ST),
+> +					       50, 1000);
+> +	ret2 =3D regmap_clear_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
+> +				 MT6375_FG_SW_CLEAR);
+> +
+> +	return ret ?: ret2;
+> +}
+> +
+> +/* Latch and read the current (uA) and the raw coulomb counter */
+> +static int mt6375_gauge_read(struct mt6375_gauge *gauge, int *ua, u32 *r=
+aw_car)
+> +{
+> +	unsigned int st;
+> +	__le32 car;
+> +	__le16 cur;
+> +	int ret, ret2;
+> +
+> +	lockdep_assert_held(&gauge->lock);
+> +
+> +	/* Data still latched from an earlier failed read would be stale */
+> +	ret =3D regmap_read(gauge->regmap, MT6375_REG_FGADC_CON2, &st);
+> +	if (!ret && (st & MT6375_FG_LATCHDATA_ST))
+> +		ret =3D mt6375_gauge_release_latch(gauge);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
+> +				 MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
+> +				 MT6375_FG_SW_READ_PRE);
+
+[Severity: Low]
+Can regmap_update_bits() skip writing MT6375_REG_FGADC_CON3 when recovering
+from a failed read or latch release?
+
+If polling MT6375_FG_LATCHDATA_ST fails in mt6375_gauge_read() and the
+subsequent regmap_update_bits() in mt6375_gauge_release_latch() also fails,
+regmap_clear_bits() only clears MT6375_FG_SW_CLEAR, leaving
+MT6375_FG_SW_READ_PRE set while MT6375_FG_LATCHDATA_ST is still clear.  On
+the next read, regmap_update_bits() sees the register already matches the
+target bits and skips the bus write.  A similar skip happens for
+MT6375_FG_SW_CLEAR if mt6375_gauge_release_latch() fails both the poll and
+regmap_clear_bits().
+
+If the GM30 hardware requires a bus write to trigger latching or clearing,
+subsequent gauge reads will fail to recover.  Using regmap_write_bits() and
+clearing both control bits on release avoids skipping the write.
+
+[ ... ]
+
+> +/* Report the new charging status soon after the charger input changes */
+> +static void mt6375_gauge_external_power_changed(struct power_supply *psy)
+> +{
+> +	struct mt6375_gauge *gauge =3D power_supply_get_drvdata(psy);
+> +
+> +	mod_delayed_work(system_wq, &gauge->work, MT6375_SUPPLY_SETTLE);
+> +}
+
+[Severity: Low]
+Should this use system_percpu_wq instead of system_wq?
+
+system_wq is flagged __WQ_DEPRECATED, so queueing onto it triggers a
+pr_warn_once() deprecation warning in __queue_work() on the first external
+power change.  It also mixes system_wq with system_percpu_wq, which
+schedule_delayed_work() uses for gauge->work in mt6375_gauge_probe() and
+mt6375_gauge_update().
+
+[ ... ]
+
+> +	/* The supply may report changes as soon as it is registered */
+> +	gauge->last_capacity =3D -1;
+> +	INIT_DELAYED_WORK(&gauge->work, mt6375_gauge_update);
+> +
+> +	gauge->psy =3D devm_power_supply_register(dev, &gauge->desc, &cfg);
+> +	if (IS_ERR(gauge->psy))
+> +		return dev_err_probe(dev, PTR_ERR(gauge->psy),
+> +				     "Failed to register the battery\n");
+> +
+> +	/* Stopped before the supply goes away, and kept from being requeued */
+> +	ret =3D devm_add_action_or_reset(dev, mt6375_gauge_stop_update, gauge);
+> +	if (ret)
+> +		return ret;
+> +	schedule_delayed_work(&gauge->work, MT6375_UPDATE_PERIOD);
 
 [Severity: Medium]
-Can this dereference a freed tcpc or psy->desc when mt6375_chg_probe()
-scans existing supplies with power_supply_for_each_psy()?
+Can mt6375_gauge_update() pass a NULL gauge->psy to power_supply_changed()
+during probe?
 
-power_supply_for_each_psy() iterates via class_for_each_device(), which
-holds a reference only on &psy->dev and does not synchronize with
-power_supply_unregister().  In device_del(), klist_del() returns without
-waiting for active iterators and put_device(parent) drops the parent
-reference without clearing dev->parent:
+__power_supply_register() increments psy->use_cnt and enables supplier
+notifications before returning psy to mt6375_gauge_probe():
 
-CPU0                                  CPU1
-mt6375_chg_probe()
-  power_supply_for_each_psy()
-    ... (holds &psy->dev ref)
-                                      hid_destroy_device()
-                                        power_supply_unregister()
-                                          device_del(&psy->dev)
-                                            klist_del(...)
-                                            put_device(parent)
-                                        put_device(&hdev->dev)
-                                          kfree(hdev)
-    mt6375_chg_update_aicr()
-      tcpc->parent                    <-- use-after-free
+CPU0                            CPU1
+mt6375_gauge_probe()
+  devm_power_supply_register()
+    __power_supply_register()
+      mt6375_gauge_init(psy)
+      device_add()
+      atomic_inc(&psy->use_cnt)
+                                power_supply_changed(charger_psy)
+                                  ...
+                                  mt6375_gauge_external_power_changed()
+                                    mod_delayed_work(..., &gauge->work, ...)
+  ...                           mt6375_gauge_update()
+                                  power_supply_changed(gauge->psy)
+                                    <-- NULL pointer dereference
+  gauge->psy =3D psy;
 
-Any concurrently unregistered hot-pluggable supply (such as a USB or
-Bluetooth HID battery) can trigger a slab use-after-free on tcpc->parent.
-Similarly, if the sibling mt6375-tcpc device unbinds concurrently, its
-devres teardown frees port (embedding psy_desc) and psy_name right after
-power_supply_unregister() returns, causing a use-after-free on
-psy->desc->name.
+Because gauge->last_capacity starts at -1, the first update always calls
+power_supply_changed(gauge->psy).  Once gauge->work is queued by
+mt6375_gauge_external_power_changed(), the later schedule_delayed_work() is
+a no-op and provides no ordering with the plain store to gauge->psy.
+Assigning gauge->psy =3D psy inside mt6375_gauge_init() before device_add()
+eliminates the race.
 
+[ ... ]
+
+> +/* Keep the latest capacity for the next boot */
+> +static void mt6375_gauge_shutdown(struct platform_device *pdev)
+> +{
+> +	struct mt6375_gauge *gauge =3D platform_get_drvdata(pdev);
+> +	int uah;
 > +
-> +	if (!power_supply_get_property(psy, POWER_SUPPLY_PROP_ONLINE, &val) &&
-> +	    val.intval &&
-> +	    !power_supply_get_property(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &val=
-) &&
-> +	    val.intval > 0)
-> +		ua =3D val.intval;
-> +
-> +	scoped_guard(mutex, &chg->lock) {
-> +		chg->aicr_max_ua =3D ua;
-> +		ret =3D mt6375_chg_set_aicr(chg, ua);
-> +	}
+> +	if (gauge)
+> +		mt6375_gauge_charge_now(gauge, &uah);
+> +}
 
 [Severity: Medium]
-Could a stale input current limit overwrite chg->aicr_max_ua and
-MT6375_REG_CHG_AICR here?
+Should mt6375_gauge_shutdown() stop gauge->work before returning?
 
-mt6375_chg_probe() registers chg->psy_nb with power_supply_reg_notifier()
-before calling power_supply_for_each_psy(), so the initial scan and an
-asynchronous mt6375_chg_psy_notifier() callback from
-power_supply_changed_work() can run mt6375_chg_update_aicr() concurrently.
-Because ua is read before taking chg->lock, an older read can win the lock
-after a newer update:
+device_shutdown() only invokes driver .shutdown callbacks and does not run
+devm release actions, so mt6375_gauge_stop_update() never runs on reboot or
+poweroff.  Without calling disable_delayed_work_sync(&gauge->work) first,
+gauge->work can fire or be re-armed by mt6375_gauge_external_power_changed()
+and issue regmap/I2C transfers or NVMEM writes after parent devices have
+already shut down.
 
-CPU0 (probe)                          CPU1 (notifier)
-power_supply_for_each_psy()
-  mt6375_chg_update_aicr()
-    read ONLINE=3D1, CURRENT_NOW=3D3A
-                                      mt6375_chg_psy_notifier()
-                                        mt6375_chg_update_aicr()
-                                          read ONLINE=3D0 (ua=3D500mA)
-                                          lock(&chg->lock)
-                                          aicr_max_ua =3D 500mA
-                                          mt6375_chg_set_aicr(500mA)
-                                          unlock(&chg->lock)
-    lock(&chg->lock)
-    aicr_max_ua =3D 3A                  <-- stale overwrite
-    mt6375_chg_set_aicr(3A)
-    unlock(&chg->lock)
+[ ... ]
 
-Both chg->aicr_max_ua and the hardware AICR register then remain at the
-stale limit until another Type-C power-supply event occurs.  Extending
-chg->lock around power_supply_get_property() would risk an ABBA deadlock
-with the TCPM supply lock via the OTG regulator callbacks, so serializing
-AICR updates through a dedicated mutex or a single work_struct avoids both
-issues.
+> +static struct platform_driver mt6375_gauge_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "mt6375-gauge",
+> +		.of_match_table =3D mt6375_gauge_of_match,
+> +	},
+> +	.probe =3D mt6375_gauge_probe,
+> +	.shutdown =3D mt6375_gauge_shutdown,
+> +};
+
+[Severity: Medium]
+Can gauge->work run while the parent I2C bus is suspended?
+
+mt6375_gauge_driver has no dev_pm_ops to stop gauge->work across suspend,
+and the work is queued on unfreezable workqueues (system_percpu_wq and
+system_wq).  If the periodic or supply-settle timer fires after
+mtk_i2c_suspend_noirq() marks the parent I2C adapter suspended,
+mt6375_gauge_update() attempts an I2C transfer via regmap_read(), triggering
+a "Transfer while suspended" dev_WARN() in __i2c_check_suspended() and
+failing with -ESHUTDOWN.
+
+[ ... ]
+
+> +MODULE_DESCRIPTION("MediaTek MT6375 fuel gauge driver");
+> +MODULE_LICENSE("GPL");
+
+[Severity: High]
+Is MODULE_IMPORT_NS("IIO_CONSUMER") missing here?
+
+devm_iio_channel_get() and iio_read_channel_processed_scale() are exported
+in the IIO_CONSUMER namespace, so building CONFIG_BATTERY_MT6375=3Dm fails =
+at
+modpost without it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v2-0-622da5156ad6@yahoo.com?part=3D7
+75-v2-0-622da5156ad6@yahoo.com?part=3D8
