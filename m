@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185350;
-	b=fRE5vh4M9+Tr7q5TpWWcxobFPR130Ul9wOnLLxRzax1LVKApgQsNdhzXXLgmZ+9SK6yI
-	 eMFJNHHFnccXAKt7jIy2A9hqCjdew2j5m/tL4VxPEhhsFIsBnGgRes04gH2PLl/tDZ38l
-	 bUUPr/iWqEIhFQkmHliYCPjJgc51/EOAjXL3asM594fo//xzw8jseEcA5X8ZsLG9GVXc9
-	 9NXzFJegCe+DGqzHXkISeYlk+gGkHWJ2ZbgUUTz5g/uV8bWW5vfQRsWQzGIa0FgDHuA10
-	 PnvJr7V3rngK8HsLfmTiG2cIbcYqNj2aanH3NSb4OyopIfousvCAJqw/Su7XWa/pSWQ==
+	t=1797188594;
+	b=gm1Wmvq6ftwVqYO4thNyaDw9ne0CbO/Ryfrfrg3UeSJQW2fjzhyJws/5nuQQ527ZIyTh
+	 7xwvDYmRSvYFddFxlduvjKA9PEfBnOvNMqksLnjg004t5wBUF4k2YwiA5RmzKBjLuILrH
+	 A88XVrH5bx00bRYqhFZysZrvzNDp8jAzfqa5JEbP1dHcmslWUhcV3W6vNfsEQq+qoXIOi
+	 8bXtw6ihoc4GphOPqfDuULQgFxsTsfSg9MGqJr/yxaDtEEy92yvFufPNVE8rCzm2PGetC
+	 gufhe98Zpoub00/wlW2U8YV8xgwd9WuuWIx1xwv+Wq46Lw/mC3HkRlCcvWekduY9YVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185350;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
-	b=yJVShs3SZJiJkgaiWxZpXVcuGXt/d+aLY7pMCw36PkKSlF5LwMiGS6IeVGcMjuc5VWhp
-	 YMi062tZFCBDDS1wHzRjIelxAm/b/Dvmlfo6L7zcKJRygbXqlC+ndj16M4yxlKrlNuapN
-	 Fq3m9LlElfPOvr1xxPsW81HvoZzI352d9wdiH4JLS4X+1kvitCNgjJ0ZLuju57ohK6XCx
-	 gC6t0moGik2BRdzQSW47XAIdoxH1n/XMbuXex4IbU2IcgDOowChuBCAqz0hEYGwBK7LBI
-	 4TPYjsB3Jv93DLwjJQBqavJLBrgYlaJ1Ucs1zlt93UJOqTyKDDklvQP1f7u5TjNW+AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188594;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=78NzWPTW1lxyA4brbT4a4UKG2mmIwDtJ5lRJKqcOOgQ=;
+	b=KG5zDej9H9haySWAB0WR3vj+ez+LbM5RqsVxLt5jcodP+z7Wrxeh+cE/DHXAAM4fFEsP
+	 lanWf/xpt4ZQ1z18mbMRPaF5+M5TES7yoYWSCzjqPYxAHKuu8kKC15LjrVyNw3VqHqODb
+	 ofSQBOnsIRT2S5e03Cq+tqaBlA6GgnOXjWUpSxUgrtgZrSZrUGinQ+15fk8QBj/k+uBA+
+	 /mALBRyBGg8R/ggexcYejFywXg65mX2bXb43Q6eiPA/An8yAGgnsSYvjGg/83t2SlfNao
+	 YZaONAYJ2EjsYIQv4/MwTZz/AE6ASPvKWMzXvvlUI3AzfjnPWWrGkFu+1/V35krv1fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Xn3oGTvV;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643F1606A32D
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6313D606A31D;
+	Sun, 13 Dec 2026 19:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6313D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pojc85bw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084A71F01569
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 18:09:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185350;
-	bh=Al9xXD0cj/L8Lvk8uPzRGGmpKWUqvd1lpOW7DPnRdAE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Pojc85bwpmn05ZdKR2QYEt8h60XiFL5osOWuxqjYIWgcQiYiAdqF9ar6kPlF/h+5Z
-	 kkdHIBjXw11v4CLfBS1TTmykQKYskwBmYGJsUp6wmIPPSKmDt9oZmJf8R8VbYNauyF
-	 RL0mRPG3krSqzx/dnc4y3DX/51dt3JI33EVpnh0mWTdLgH/da+oYSMokreTlaB2NbC
-	 pX7YbkaMq9kS4lCb+kABMU5au1ZxxLiQa5U4nmF9YAUnNZ9r5qlZZijKKTgLeLIFzt
-	 M31bPBb1FeyGLXUBLOH8o/xlFQXeaKNy5DR4glS/0N9q5F0rP6fNm5QWHCosSl3wVM
-	 djzGl8zdjV6aA==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c344258d79so2039456e87.0
-        for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 10:09:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF900+ehoDOZttVtL8zuDx3dBzoQaSMjsbQ9ohcN9WtSAxrRA8TDQ/CZsQ/Nzc3QMimR4o=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHeZEYHPVUbD4mZz2bJwBMnle6jjQ3E2TGf5ACfgQ52AK2Z8RY+
-	1ZD2nosQtTbZ8BIaWD1coSXfW8GYwBc4xng7FlB1xXh4Ewbc+N8zBSEBX/MYz4Qr+cgHIUdP/Dr
-	XPmP6ZingFoqLFZcAxu51OYGftSvWvto=
-X-Received: by 2002:a05:6512:159f:b0:5c3:9bae:199c with SMTP id
- 2adb3069b0e04-5c5129e651bmr996579e87.19.1797185348784; Sun, 13 Dec 2026
- 10:09:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Xn3oGTvV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
+	bh=78NzWPTW1lxyA4brbT4a4UKG2mmIwDtJ5lRJKqcOOgQ=; b=Xn3oGTvVjny5KurBZD5mBcfM0n
+	w8uyBM3zkKTIRH7V8IaKH0erwuYBzzz+JDqcXxdRY6enm7Xr2748SzW6MyJuroCVi3V0+LxzASDaO
+	mV7/d7AqLjHIGJtsN9+mvNd7fLh+2tMgeuO0Evkh9NEdLNwFooGHdu9KrE6w3ItZatd5gK2APFwN2
+	l8+fQ5i67ina7yY6PTme4VsQR8srzmnCjqxuQdS7lKhb6MipbaHfvaIpYnM+cA/d6nnQtJ1rwclGv
+	w3k9g6KVixiq508Y0Gml2v2IuHeidkK0qSgN8ES2HfGZmUe/EpW1cuUmrbJhXWGl5lfmcBDzKQs2o
+	FYi0KAcQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: lee@kernel.org
+Cc: heiko@sntech.de,
+	linux-rockchip@lists.infradead.org,
+	ejona86@gmail.com,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	sallysocial-int@yahoo.com,
+	diederik@cknow-tech.com,
+	sebastian.reichel@collabora.com,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [PATCH] mfd: rk8xx: Move the poweroff handler before efi_power_off
+Date: Sun, 13 Dec 2026 20:02:40 +0100
+Message-ID: <20261213190240.3476278-1-heiko@sntech.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,131 +66,61 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com> <20261211051729.542007-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sun, 13 Dec 2026 19:08:55 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pk0pusvaXYoJxDhUXf2vK0J6cRrghS3jKiUbKaKAJWUl4poKNuh_jHUrU
-Message-ID: <CAD++jLmMrot1mf9EQPeyZf7pzf40-taDz3eihsTs+gUgKhLCjQ@mail.gmail.com>
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller provider
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodms.org>, Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
-	Christian Marangi <ansuelsmth@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	stable@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi ShanShah,
+The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
+platforms released so far do not provide firmware-based poweroff
+functionality in trusted-firmware-a or any other firmware-parts.
 
-thanks for your patch!
+On ARM64 platforms the EFI driver will always register its power-off
+handler if firmware simply reports that efi_runtime_services are
+available. Having basic EFI support i.e. from U-Boot helps of course
+for things like booting generic images.
 
-On Fri, Dec 11, 2026 at 6:17=E2=80=AFAM ShanShanZhang
-<shanshanzhang711@gmail.com> wrote:
+So with the current status, if EFI is enabled in U-Boot, efi_power_off
+will run before the rk8xx-based power-off, preventing actual power-off
+and instead the system will just spin in the final empty psci_power_off
+call to TF-A.
 
-> The EN7581 GPIO system controller is described as a generic syscon.
-> The pinctrl and PWM children fetch their shared regmap from the parent
-> DT node. Child probe order therefore determines which driver creates
-> the regmap.
->
-> The pinctrl driver calls device_node_to_regmap() on its parent node.
-> The IRQ core holds the raw interrupt descriptor lock and then calls
-> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-> and write helpers, so the access path is:
->
->   raw desc->lock
->     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
->       -> regmap helpers
->         -> generic syscon regmap lock
->
-> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-> regmap only in the pinctrl probe is not robust: any child can create
-> the generic regmap first, in which case
-> of_syscon_register_regmap() fails with -EEXIST.
->
-> Add a dedicated SoC provider driver and register a raw-spinlock regmap
-> before the pinctrl and PWM platform drivers probe. Force its probe to
-> be synchronous and select it from the EN7581 pinctrl so disabling the
-> provider cannot silently restore the broken generic map. Restrict the
-> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
-> 32-bit Airoha SoCs.
->
-> Keep the generic syscon DT ABI by accepting any reg window of at least
-> one 32-bit register and deriving max_register from its actual size
-> instead of requiring exactly 0xc0 bytes.
->
-> Cc: stable@vger.kernel.org
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Suggested-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
+acpi_power_off() when necessary") the EFI firmware-driver already solved
+a similar problem with acpi-power-off and simply set the EFI poweroff
+handler to SYS_OFF_PRIO_FIRMWARE + 1 .
 
-Aha OK...
+So while not the most classy solution, use the same mechanism to move
+in front of efi_power_off, by setting the rk8xx priority to
+SYS_OFF_PRIO_FIRMWARE + 2 .
 
-> diff --git a/drivers/pinctrl/airoha/Kconfig b/drivers/pinctrl/airoha/Kcon=
-fig
-> index 0f0986c81219..172678e65d9f 100644
-> --- a/drivers/pinctrl/airoha/Kconfig
-> +++ b/drivers/pinctrl/airoha/Kconfig
-> @@ -33,7 +33,9 @@ config PINCTRL_AIROHA_AN7563
->  config PINCTRL_AIROHA_AN7581
->         tristate "AN7581 pinctrl"
->         depends on ARM64 || COMPILE_TEST
-> +       depends on HAS_IOMEM
->         depends on PINCTRL_AIROHA
-> +       select AIROHA_EN7581_SYSCTL
+The rk8xx poweroff handler is conditional on the system-power-controller
+property and if set we can be very certain that "we" are supposed to be
+in control of the system power-off.
 
-So if we have pin control we select sys control?
+If future firmware variants want to do power-off-handling themself, we
+should simply expect that the devicetree handed to the kernel does not
+contain the system-power-controller property.
 
-Why?
+Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
+Cc: stable@vger.kernel.org
+Cc: regressions@lists.linux.dev
+Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com/
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+---
+ drivers/mfd/rk8xx-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> +config AIROHA_EN7581_SYSCTL
-> +       bool "Airoha EN7581 GPIO system controller"
-> +       depends on OF && HAS_IOMEM && ((ARM64 && ARCH_AIROHA) || COMPILE_=
-TEST)
-> +       select MFD_SYSCON
-> +       select REGMAP_MMIO
-> +       default ARM64 && ARCH_AIROHA
+diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+index 058cd4ed671a..5c2af8ddf97b 100644
+--- a/drivers/mfd/rk8xx-core.c
++++ b/drivers/mfd/rk8xx-core.c
+@@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
+ 	if (device_property_read_bool(dev, "system-power-controller") ||
+ 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
+ 		ret = devm_register_sys_off_handler(dev,
+-				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
++				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 2,
+ 				    &rk808_power_off, rk808);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret,
+-- 
+2.53.0
 
-Look this is selected for ARCH_AIROHA anyway,
-and I bet PINCTRL_AIROHA us default for ARCH_AIROHA
-right? Otherwise make it.
-
-
-> +static struct platform_driver airoha_en7581_gpio_sysctl_driver =3D {
-> +       .probe =3D airoha_en7581_gpio_sysctl_probe,
-> +       .driver =3D {
-> +               .name =3D "airoha-en7581-gpio-sysctl",
-> +               .probe_type =3D PROBE_FORCE_SYNCHRONOUS,
-> +               .of_match_table =3D airoha_en7581_gpio_sysctl_of_match,
-> +               .suppress_bind_attrs =3D true,
-> +       },
-> +};
-
-This never is removed?
-
-> +/*
-> + * Register before the pinctrl and PWM platform drivers probe. The force=
-d
-> + * synchronous probe type keeps the provider ahead of any child that can
-> + * create a generic regmap for the same node.
-> + */
-> +static int __init airoha_en7581_gpio_sysctl_init(void)
-> +{
-> +       return platform_driver_register(&airoha_en7581_gpio_sysctl_driver=
-);
-> +}
-> +subsys_initcall(airoha_en7581_gpio_sysctl_init);
-
-Use subsys_platform_driver().
-
-But can't you use just platform_driver()? Have you tested?
-
-Yours,
-Linus Walleij
