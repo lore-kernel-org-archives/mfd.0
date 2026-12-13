@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181359;
-	b=NCc9xvVN0APClTRpc0VIZphRs6A3csT8W4WUwfIUkJZ2XCWyeJ7g8Fz300Ol8DWNJXcM
-	 KTG2tA3Ha20JCxraZNirnATwPwCdW3GlXMdC7C5191OUupV2tQBU1C4B+AhhdPQetcUie
-	 KVhsJG9Bf/cwIX5z4hcx5NdXuyCqz2ogowf8EiAhXTeNdemyontjfcVv3453peamuGj9y
-	 w7SrvSqpjeGpdxUW9Ff60zFR7YlFKBAl/yPLTOh8Ts+g2b6uijzBcv4Z//951t34DkGxh
-	 UNf2K8NnvW8KNWTcLu6WIgnHhVMXsnMiXzCoDHqrDK5Js1J3urOvSIMRL5mqjOKeQ6w==
+	t=1797181396;
+	b=y9PWMUXK6JQlarde/IUvYJGkid52fM04HzPXEXwHFHpGwxO0ho9sD9zR3rXKiCXI2BxF
+	 BP8g3tewDnCjO8HsmUIcmPyweuO599A3n7Dokr0VeWUAhCZ27DDGn12CzEJibdXHYMziG
+	 nLmGmn0vopwKH/J8txvTixK7GbCbAOjeeBlHS+UZJDKf+ryQnqlHkmg6T7L0yVVyX4zYM
+	 EZenO8wfI/TwebptAhEDRbFRxmda9jGy4hZTMqwGTI0P9T5n2ICUXZbyF60IEGKX0ASmN
+	 8TaoB8byPyg1e0nXR6vvhGFMgQnG+qtvujNIpWpeBf4EtkrrGvEzeUoa0sbN7T5N3rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181396;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lzIECHpQLOjTzd9QZ5yngFAWnhs72UkvDiE/87uK2Gc=;
-	b=K6c1CH4KP+8xdmhhsuq6JXVugU8YBkV5fZFQ1IUsp7BdJ7u0k0wJ3UoWRDWPo5ZZwczz
-	 nbYiV+s/b0eaVfLJ7QfqZtRxhZOVhPjwxrCx7T0gXulXhUSSMIhq9Dhu+L+wAnU0oaOm9
-	 ocj2ab24ehhMWgsxWXvMPX+NKmxOv0vTwQOMYyO28rUi7ZiAIQTwbvx25thKINiy62vA7
-	 e5dCIE46hEuXBLkObaxQB4IT7yRaCIdTnorVRdftm95UmBUyIP9ptgCwWuzfsuggvfts1
-	 wcXNMIoe7afZBGnG+4PcghPC8rThCWBs0jEp8iljKnfgOyyzJ6znL1dwB4Z2p0LQRAg==
+	bh=UjMM/a2GinnQdvMDIMZk0U2jsmQuTmZ3yYgSnWO/uA4=;
+	b=GsOe2YJgtxdocdDxy5S/AnRT/YKSxEeK3flx0C/6jiJP8GfP4ePFWL4tTPbAFxUmNbRz
+	 Ftdhn+s0qdoDevp3WQYeyAkhKZjhbeqFEBY3dJ3iKNWpO8XdLRjFlLM/qjoBbQIiSQ2fY
+	 Pz1Icp7xdDKm26DZXpjqXQgatTODipQQugpHdcv/pdhSAIqPxtBaLY8qdPgQkr5lm+se7
+	 bEFgKDukcSot2Nywj8jeeWGESR4kkxXw87Ln5qSPB2F4TFkwPaXgKmnnSQQ9n65JcrFCl
+	 BJGT8U+JKJTRAXxWvOtH2BHtDY+CR6FTNkPVPpyiXcOgAwLq1hVmxt5fOvze0NgVYOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/F9EQqO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7JX9a8s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B067A606A31D;
-	Sun, 13 Dec 2026 17:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE7F606A330;
+	Sun, 13 Dec 2026 17:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/F9EQqO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7A8A1F01562;
-	Sun, 13 Dec 2026 17:02:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7JX9a8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0907F1F01562;
+	Sun, 13 Dec 2026 17:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181359;
-	bh=lzIECHpQLOjTzd9QZ5yngFAWnhs72UkvDiE/87uK2Gc=;
+	s=k20260515; t=1797181396;
+	bh=UjMM/a2GinnQdvMDIMZk0U2jsmQuTmZ3yYgSnWO/uA4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P/F9EQqO0lZFfE3BeB7nJwnvSvOD+B55ctj0RESyt/PqVTsnhq5q+8Vb4tXQZHlMh
-	 TB96ifNIUwePGFTMHAWcxH7LLw0CLfJ7BwD5CpQB52GEpPqe7OyW8DgaLbPo25SwpG
-	 LaMJaooeoOJY4CYkyJtMvQa//hW5jyaNb67S4oG6S/RU7lqi0A7oZzZxBN/1KZuFvb
-	 AS4SJ2pYbaEmaDsCoHjVGT4IF8SW6rQSusM32fb9zCvcI1nGKWODDqrGaeRJocth6C
-	 dRd2dslCUZp+dhAJ8d7iWd71CGpgSW6OIsuqV7/Ww1We7cxjFtrYdv4M+ojdQXALMU
-	 RBTOsegPoU2Kg==
-Message-ID: <sashiko-outbox-267020@kernel.org>
+	b=c7JX9a8sq+b6ZXP2XMIeMEoxZUKIC1MjYCu15guFu1MiTBSX7UqDBTJPa39ANFqdW
+	 lhKCx0UAO2HmNp4MdkMKnYTzvGQIJj9dhZjIkS1qf9nBVikwjgJmJQldEOuGqiOopl
+	 qwd7vPFhFRGySRZCwLOKVGNTieJwYUNQFAZifjZEzjJQL+z6owRGDvxDjM6aqBmhfx
+	 2k9avoSmaNzP93wAEGXYTMlBpuK1kdjJ3zHOSIUH3sTQSodwLTJoxkxNJMKKJFhWUr
+	 PESoo5vpWqBO+LRwDmQsyQo4mbLuNmqrO15xfqwoqOqVkRZsHqscWGF7ctrtQVT6Nz
+	 pzhqzvZMPVRrA==
+Message-ID: <sashiko-outbox-267022@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
+Subject: Re: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -60,139 +60,53 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:02:38 +0000
+Date: Sun, 13 Dec 2026 17:03:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] iio: adc: mt6375-adc: regmap_update_bits() can skip one-shot
-  trigger write
-- [Low] iio: adc: mt6375-adc: ADC left enabled if CHEN write fails in
-  probe()
-- [Low] iio: adc: mt6375-adc: mt6375_adc_xlate() accepts invalid nargs
-  counts
-- [Low] iio: adc: keep MEDIATEK_MT6375_ADC sorted alphabetically in
-  Kconfig
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: mt6375: missing readable_reg/writeable_reg filtering for
+  unmapped banks
 --
 
-commit 7874cad90a78be19fc574c515e51b02a41169883
+commit 7052786d18063a43a599f1a785985b2638256d77
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-iio: adc: Add MediaTek MT6375 ADC
+mfd: mt6375: Add MediaTek MT6375 SubPMIC
 
-This commit adds an IIO ADC driver for the MediaTek MT6375 SubPMIC covering
-charger, Type-C, battery thermistor, and die temperature channels.
+This commit adds the core MFD driver for the MediaTek MT6375 SubPMIC,
+providing a shared multi-bank I2C regmap, a regmap IRQ chip, and child
+MFD cells for its ADC, charger, Type-C controller, and fuel gauge.
 
-> diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-> index 560f7c16d84f7..160d947dd28a5 100644
-> --- a/drivers/iio/adc/Kconfig
-> +++ b/drivers/iio/adc/Kconfig
-> @@ -1312,6 +1312,15 @@ config MEDIATEK_MT6360_ADC
->  	  is used in smartphones and tablets and supports a 11 channel
->  	  general purpose ADC.
-> =20
-> +config MEDIATEK_MT6375_ADC
-> +	tristate "MediaTek MT6375 SubPMIC ADC"
-> +	depends on MFD_MT6375
-> +	help
-> +	  Say Y or M here to support the ADC of the MediaTek MT6375 SubPMIC,
-> +	  which measures the charger input, battery and system voltages, the
-> +	  input and battery currents, the USB Type-C pin voltages and the
-> +	  battery and die temperatures.
-> +
->  config MEDIATEK_MT6370_ADC
->  	tristate "MediaTek MT6370 ADC driver"
->  	depends on MFD_MT6370
-
-[Severity: Low]
-Should MEDIATEK_MT6375_ADC be placed after MEDIATEK_MT6370_ADC to keep
-drivers/iio/adc/Kconfig sorted alphabetically? The MediaTek entries here
-and in drivers/iio/adc/Makefile follow alphabetical order.
-
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
+> diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
 > new file mode 100644
-> index 0000000000000..732a755189981
+> index 0000000000000..f8fd878b25dd6
 > --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
+> +++ b/drivers/mfd/mt6375.c
+> @@ -0,0 +1,279 @@
 
 [ ... ]
 
-> +	} else {
-> +		ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					 MT6375_ONESHOT_MASK,
-> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
-> +		if (ret)
-> +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
-> +
-> +		ret =3D regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					       regval,
-> +					       !(regval & MT6375_ONESHOT_MASK),
-> +					       MT6375_ADC_POLL_US,
-> +					       MT6375_ADC_TIMEOUT_US);
-> +		if (ret)
-> +			return ret;
-
-[Severity: Medium]
-Can regmap_update_bits() skip the one-shot trigger write here?
-
-If a previous conversion times out in regmap_read_poll_timeout(),
-MT6375_ONESHOT_MASK stays set to chan. Because regmap_update_bits() uses
-force =3D false, a subsequent read of the same channel skips the I2C write
-and keeps returning -ETIMEDOUT until another channel is read.
-
-Using regmap_write_bits() to start the conversion and clearing
-MT6375_ONESHOT_MASK on poll timeout avoids skipped trigger writes.
-
-[ ... ]
-
-> +static int mt6375_adc_xlate(struct iio_dev *indio_dev,
-> +			    const struct fwnode_reference_args *iiospec)
-> +{
-> +	if (!iiospec->nargs)
-> +		return 0;
-> +
-> +	for (unsigned int i =3D 0; i < indio_dev->num_channels; i++)
-> +		if (indio_dev->channels[i].channel =3D=3D iiospec->args[0])
-> +			return i;
-> +
-> +	return -EINVAL;
-> +}
+> +static const struct regmap_config mt6375_regmap_config =3D {
+> +	.reg_bits =3D 16,
+> +	.val_bits =3D 8,
+> +	.reg_format_endian =3D REGMAP_ENDIAN_BIG,
+> +	.max_register =3D MT6375_REG_MAX,
+> +};
 
 [Severity: Low]
-Should mt6375_adc_xlate() reject specifier counts other than 1?
+Should mt6375_regmap_config define readable_reg and writeable_reg
+callbacks (or rd_table and wr_table) to exclude the unmapped banks?
 
-The mediatek,mt6375.yaml binding fixes #io-channel-cells to 1, but
-returning 0 when !iiospec->nargs silently binds a 0-cell specifier to
-channel 0 (MT6375_ADC_VBATMON) and extra cells are ignored. Checking
-iiospec->nargs !=3D 1 and returning -EINVAL enforces the binding.
+mt6375_bank_client() only maps banks 0x00..0x05 and 0xf2, returning NULL
+for banks 0x06..0xf1.  With max_register set to MT6375_REG_MAX (0xf2ff)
+and no register access filtering, regmap treats all 60,416 addresses in
+0x0600..0xf1ff as readable and writeable.
 
-[ ... ]
-
-> +	/* Enable the ADC with only one-shot conversions */
-> +	ret =3D regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
-> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
-> +			       &(__le16){ 0 }, sizeof(__le16));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-Does this leave MT6375_ADCEN_MASK enabled in hardware if the
-MT6375_REG_ADC_CHEN write fails?
-
-mt6375_adc_probe() returns before devm_add_action_or_reset() registers
-mt6375_adc_disable(). Registering the devm action right after enabling
-MT6375_ADCEN_MASK, or clearing MT6375_REG_ADC_CHEN beforehand, keeps
-teardown balanced on error.
+Reading the regmap debugfs registers file then iterates through every
+address in that gap via regmap_next_readable_reg(), calling
+mt6375_regmap_read() 60,416 times only to fail with -EINVAL and flood the
+output with placeholder entries instead of skipping the unmapped range.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v2-0-622da5156ad6@yahoo.com?part=3D6
+75-v2-0-622da5156ad6@yahoo.com?part=3D5
