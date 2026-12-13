@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797144582;
-	b=T1SHm2ekktfAVzNVVEwNgnUuhA1jpOOe2pidS1yd3cZKZjWmjXuvB2NqObZ2IfgvzfkV
-	 nwKu2h1guXNx8Q3yjsIXLXwvJo4KEAcJkb6ggrJTfwMS6sD3P/XT9gzDKbWnspYNFkZxo
-	 XWB6I+NGV2R/3TY0Tkv2+xR2fo5H3S4NPEIz7+t4bqpbYqh/I5TDTx49kp97C+4ThDVuF
-	 nIR9Nvv2dUNJpSZCW80rpijjXOQ186H9bW8zqEHo9u7nYV+rx37h1Z19R4KAI3OX6e+14
-	 EvAcZ9JkY+2uld7dXsyMSv6mB7nHUBamqiwBjPPD9PLQEOJoFglZxEGxedxYXpdmEGw==
+	t=1797144628;
+	b=eaKkSGQConBrP3eoj80uiwoTlbSHU6MyPbf+zQXTp6JJ+qPJ26KB8EVIog66PWsbzWiT
+	 oCxEPLU9eHjWqkmP5yofkyX+e62jMj573r7HWGA3AcuEreUI+EeJiGBb2JdhZPejPnRwe
+	 gnLLy0SPJ/M2lJMTJ4NA7XNMrh9fyoIX8bjsOOXONYqUOBaoTL5WqzHMQhDJie84AAZYn
+	 u5UqHxqjKzgQ6zQELg/9QbGOKtX3Nyxk8OYWvk2LSx4ues6pzZ9IP1JvS+VwQ5wGKP+td
+	 X14L4KmNibWjRR6mqIjKk7MtkBKT7Ys4i2T3OrRlItduIYK7EPdRdSdTLTv2zHSw49w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797144582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797144628;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
 	 Content-Type;
-	bh=29cclr18Rohftzcj/17IxRvlIO7fjwKkP4pMbWlycBo=;
-	b=xOo6QnqpvCbjW0gKl4juKN2n3Bitrs5meuGGAWOkqJiQmgx+r6t3/VevZ2hwAHaobb61
-	 9RO8Z5+TjQVJ2fXWkjqSNBHD2kaAncy09cErxW8+xdZRHrxOzmpwCHPUjxiwoV8OG0DHD
-	 gDOWzrXsvlv+kny6cRnEKHjAA+FHbiFCdX0pjnZHQzCr019UdVZJAAXSjqd2gGnx6FokT
-	 Ak0IzcnTpdlK9LSjFg/MEv6zDBhnsNDXt6Q3JMnvmYGW3nxa7ltbVcv4d9sZZ3F3zgh6M
-	 NuZmpKIM30uB5p8Fzx3Q2NH/5b2MPtQhv0Qzu7Vw7c7YABIg9OsW76qQ7uxx4Uyko/A==
+	bh=qQzOwoDZVaCF9X7Nz7NgR3Bn/Ls3zHtdVUldCpJvF3Y=;
+	b=xHhGm5+VUZ5ce7vhD7G37gBOAFBisSXkyabSgv6HptZawakhMPmHrAY29Y7oOom/GRKE
+	 d97qy+P7vcFlQV1/j/5446VWZg6QkrTUW/IoZ2YDw7oBxIviBIzdrO008fDIgCdwVgGKd
+	 Hjk0399BB4OUP3fx7yomFcdpTFV8iZU8z1XWM491htywo5aphp799IYctii9nfg60CtCF
+	 ZgCNhpT0sm4J4eGRR+BAitFHOVSjHbjp94Eg00kHAyvG1qzRibqSGWXsSFtgVj84betsi
+	 Qz2ZIP02Mo/T4j4lsKkCuRe1DZP3SWF8/sGt1PGpa3epw5XqEePr44qneturz2J8aNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EJNJ548U;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="Cdu/HA3B";
+	arc=none smtp.remote-ip=209.85.214.227
+Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C28606A329
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 06:49:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81C28606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E56606A327
+	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 06:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E56606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EJNJ548U
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1069504a91.1
-        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 22:49:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Cdu/HA3B
+Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2f045b921caso13518405ad.3
+        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 22:50:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797144581; x=1797749381;
+        d=1e100.net; s=20260707; t=1797144627; x=1797749427;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=29cclr18Rohftzcj/17IxRvlIO7fjwKkP4pMbWlycBo=;
-        b=b/YMQ8WaaACGjoDjynF/0oshybtPPkQdewpOgiePrdDqL5f1Wkx+c8v5Ycbr4A7ZKx
-         73EBZF02pPlUARmqZKOyhiDSXOrLlFiI7N0qr0bYlG+OLwKlNyV08jgi4untiC1g335T
-         qPrXL+e5UzOi20mvrovaUFCxnEnZNwqiUFhOYyrS7TqN4u6+O1US7XEiveayyuZpC23B
-         oPlYL7O9lfI/UNLXQPOMRhwYl8fhvonKt4cYh07kTVgtl1tzEpyo4fzfXTgnwzG16sUA
-         MWzWzY9j4TG/W63B8opv76Lau/KyTbLo7lTfhFyttCidmpORkRbyxeBmbxycU4QAAHop
-         uPvg==
-X-Forwarded-Encrypted: i=1; AL+hErEoXhcM8UPUo0u0kZbOR7VkPD9sKMaZ1R2wBTier2Lm8139Zy9GClpOKkew6kUIs96RBOQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGVtnxkfeFN6bUriCfzaw26FLZJ0f4dJsRA0RSiNaKM9P9HBG1V
-	5M3PnxhFShEGr+7Gwha7t9ENoqAvF9OV1suJMD1LTmfVoZBGHidbMl4/F3ntVYBthzmJhZ6DtL5
-	+08LT7bFmi5xtIKA4x5wN5QdRz6sUmkcEv3z4t7mlxyNzM+p3DWazL3HmjApOJPHGcOuZqmvLvU
-	w6lF+nlX2R/zR1nfxR0LGec7lzu3DTZw5OD9UCz5Le4I5+Jro1C6OfuphtglIHmoWEZD4qW82JX
-	5kynEal
-X-Gm-Gg: AZFdTZdRQA7V3cavXliFFL/cdCc7aJF1yHJeLXJVnYNYB4OAp5gehsGG4m5qddt481N
-	PJ4hvD/i+qAmJ3rvAIutIbxwPsYXZfovSbQ1BfMizDXhAsC0ETz5OzcOtcnxWmFJieRGpDr+Ct9
-	OeOy5IPJrmnK4GtP6Qaf31XvcTFjNYKwIn1y1QtB98NX1T8D2DAUOOUrqgKbyOeRJLh8VqZd3hD
-	yo8jb6k1ZTicM8xzBGurPtWsFakwxG70JPNskRXjtHHEebA+rP2coXFIz4aP7TERvvYj2jlZjSJ
-	SZAFPRRQ2+zZul3bujEPbHedt6TIMw6O/KeyNRQmGLrP6G1IqvvKvTCnRUP3w4gdDEEEpsqQkLI
-	77MRSLhS8/4ohHv7VI4MMHwUbIwt5DuIYz3GtKLTs312FXXkWCy/qZ7W4HIOnmzxfrgzB4m271s
-	MQFxFNSa7cd7u016M96PD9kf41eYiLol9udJXL
-X-Received: by 2002:a17:90b:3901:b0:3ac:b867:81df with SMTP id 98e67ed59e1d1-3b8ea011428mr1992445a91.39.1797144580641;
-        Sat, 12 Dec 2026 22:49:40 -0800 (PST)
+        bh=qQzOwoDZVaCF9X7Nz7NgR3Bn/Ls3zHtdVUldCpJvF3Y=;
+        b=fI5mEEikJdr88z4c+cNVhB3jxbqR96mKFPEi5jpvTr3kA3rffLda/RLISxV/er7+qH
+         uPM3osFxwaVhTNwPZmnrK6H9I3JxSiMMm8aTKy/Z59rS+EG6JFIBp1Rvkff5oZuzmKdj
+         kGA88d8UpbQXzgXQof/rzyw/TjLqF3pTRh5U3kiydjOxBcsezBPGGuGetA+l++QCuNB9
+         ASoYYBetC7yHKelFP8DEus/7GMhXLt+I9vi45ES3a8MpiL2iFatpZuRPcUxPex+XG7FC
+         6FgW3wNhxPvGjvJSYg9pQoNm027Ogx4dLGglvMmjyqJBKdGjkb4JdRxo8FI5+8jWudJn
+         KXuw==
+X-Forwarded-Encrypted: i=1; AL+hErHjsnKBXzBzhR39X0+nOMqCyZIBUla1lFb2YBOpFHhzSHb1+TKvLLqA9VVykOAynYcUAl0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFn8JtB0IK/5tXsmdE67+EdNuB7uUkrKFq8p+uBnHcGjGQwGwZe
+	qAI92MLlhqXWm46CIXexW4pcQSjKnclvbjQOhhQWXhyV1org5MqZdjd9wzdDjBHg1Gc4bD6cHaH
+	u0v8x4Ub4bvx7GvE/Kc7mHt9YbuBSoNd+/1u5akVizzvWvCsR52CGLzNcQ1uY2AkXS89d38ovs7
+	ytFi+wAknBLf/390BUyrnGol5BXR5xeWF8jMRwlCF1SQht00i+ZNeku5eB5vePMUF3iHUXdDnKy
+	UTIpKF5
+X-Gm-Gg: AZFdTZe1aGK3Lzzj503X/EBYWT4S8lu6iPvyIHxhNyWVEviMLkb4Njk9nDDYj+NRDKq
+	bcjbEF1Cv8l7P6ELurG2MZnuVolqgKiBooX7Efi3KABKMpA4FomOhVsjciEqD/+agPtdYkoulWt
+	gF+cmwAXZ9cEKPWCH3m3Wmu8UfI3NtOrk9wA7G9QV/EML2RCUi2a6Lgkk6KoIe2VljOfqTIluqk
+	tHEV/Bo7lqaxvUp4VPEyFLk0jj3S8lc2Ce7Q3weDwaPWDxQMZyYhuOu9FMiN6R6EfFp8Sey0XH6
+	xbAUIpwH86TQj4XTw4dsDhlnjaEdFoJTg8gbUNzFg0cdnHUAKUdzGN2CujabzXk+EbdnJ8yhqcE
+	rTNUaNa7NCzPxHM4jzcJrkp+Vmir5I4QkrjRa+fXnfBrZLEXcSf+TXEqY/LP/i4bh++UH6MTel2
+	wN4AIbSWQDgamFAqJMI4hmk7sgJLl5CDC97wiI
+X-Received: by 2002:a17:902:ce81:b0:2f0:3a37:c12b with SMTP id d9443c01a7336-2f4a92b714amr20862935ad.25.1797144626494;
+        Sat, 12 Dec 2026 22:50:26 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8beffc62fsm3205970a91.3.2026.12.12.22.49.40
+        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f4b3b71a24sm944575ad.34.2026.12.12.22.50.26
         for <mfd@lists.linux.dev>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sat, 12 Dec 2026 22:49:40 -0800 (PST)
+        Sat, 12 Dec 2026 22:50:26 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b4ed72293aso31507157b3.2
-        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 22:49:40 -0800 (PST)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b4ed72293aso31511557b3.2
+        for <mfd@lists.linux.dev>; Sat, 12 Dec 2026 22:50:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797144579; x=1797749379; darn=lists.linux.dev;
+        d=broadcom.com; s=google; t=1797144625; x=1797749425; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=29cclr18Rohftzcj/17IxRvlIO7fjwKkP4pMbWlycBo=;
-        b=EJNJ548UpDDFxodwCDBNbIwOoGD3tReq7sRQecYLlf/9fusVrO30chswyU9T5SK2jO
-         MvwA2Ct65eCfsAdiJPEd0oQUiCIufNXZ8AdIncazYRPFVnI7dRZiFtOYfS+KmfRW13/E
-         yTbtrR7Je5thcq4hQdP6s9zg/hL/AML95lymo=
-X-Forwarded-Encrypted: i=1; AL+hErEPmrPAgN1VdwRIOBNfjXuyqBWCUdK2TEzhr3j1yAVl008BGEPJ8rcv0TJfyXlZNdTvpM0=@lists.linux.dev
-X-Received: by 2002:a05:690c:a0c8:10b0:8ab:40c4:ed5 with SMTP id 00721157ae682-8b77781d3f7mr4312917b3.111.1797144579558;
-        Sat, 12 Dec 2026 22:49:39 -0800 (PST)
-X-Received: by 2002:a05:690c:a0c8:10b0:8ab:40c4:ed5 with SMTP id
- 00721157ae682-8b77781d3f7mr4312847b3.111.1797144579200; Sat, 12 Dec 2026
- 22:49:39 -0800 (PST)
+        bh=qQzOwoDZVaCF9X7Nz7NgR3Bn/Ls3zHtdVUldCpJvF3Y=;
+        b=Cdu/HA3BbpUSRsmZ+j/3XbEIF0u8XFVH4/iz8UXLuGFQDj6GMrR1cEgTlgCSTYmHoz
+         GOy1b933LmhID3RXQftAZrINs+eoDPSWTtKP3fWyMe9SFf63Fvv72SwT/rLydNSfVFf0
+         mXx0XBBWBGgykLS9xT6AdMRe/AHqI8MnQwcUY=
+X-Forwarded-Encrypted: i=1; AL+hErHGdJE4cRfQjFypGrgC5yK/4/OuD31bCInqAeUd2STCMMoQmWtXTtLiRWK5j1L8WDASBSA=@lists.linux.dev
+X-Received: by 2002:a05:690c:698b:b0:8b7:84cb:c0c5 with SMTP id 00721157ae682-8b784cbcc66mr1586567b3.110.1797144625245;
+        Sat, 12 Dec 2026 22:50:25 -0800 (PST)
+X-Received: by 2002:a05:690c:698b:b0:8b7:84cb:c0c5 with SMTP id
+ 00721157ae682-8b784cbcc66mr1586487b3.110.1797144624942; Sat, 12 Dec 2026
+ 22:50:24 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -98,13 +98,13 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212125311.1494299-1-wafgo01@gmail.com> <20261212125311.1494299-2-wafgo01@gmail.com>
-In-Reply-To: <20261212125311.1494299-2-wafgo01@gmail.com>
+References: <20261212125311.1494299-1-wafgo01@gmail.com> <20261212125311.1494299-3-wafgo01@gmail.com>
+In-Reply-To: <20261212125311.1494299-3-wafgo01@gmail.com>
 From: William Zhang <william.zhang@broadcom.com>
-Date: Sat, 12 Dec 2026 22:49:25 -0800
-X-Gm-Features: Aa3M54pea3bY_-sklz97WT70qTWwQOgyF_SuCg7BqVAvKH5Ai2xo7Xncu10s8hE
-Message-ID: <CAHi4H7EJZNmOBiarYob-SOLFvT96ZWrC5BYO2p_rkyQBAQ4RVQ@mail.gmail.com>
-Subject: Re: [PATCH v4 1/3] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
+Date: Sat, 12 Dec 2026 22:50:12 -0800
+X-Gm-Features: Aa3M54rvctBgPPt9zA94NuAdp2GP8CTAOB3HtD8CFyEB8Y0ew49baVETZJuJUE0
+Message-ID: <CAHi4H7GFw3UPk4EG=WtQJLHbFpSzBb_s-EJkn2QO=sopLKb9Ww@mail.gmail.com>
+Subject: Re: [PATCH v4 2/3] ARM: dts: broadcom: bcm47622: Add watchdog and MDIO
 To: Wadim Mueller <wafgo01@gmail.com>
 Cc: linux-arm-kernel@lists.infradead.org, 
 	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
@@ -117,47 +117,62 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000004bdc5a06627e5454"
+	boundary="00000000000003650a06627e57ce"
 
---0000000000004bdc5a06627e5454
+--00000000000003650a06627e57ce
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Sat, Dec 12, 2026 at 4:53=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> w=
 rote:
 >
-> RT-AX56U is based on BCM6755 from the BCM47622 family. Add it to the
-> BCM47622 entry and allow brcm,bcm6755 as SoC compatible there.
+> Add the watchdog and the MDIO controller. The watchdog is a separate
+> block at 0x480, like on the other BCMBCA SoCs. Reboot is done by the
+> watchdog.
 >
 > Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 > ---
->  Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  arch/arm/boot/dts/broadcom/bcm47622.dtsi | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
 >
-> diff --git a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml b=
-/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-> index 354bb1420cdd..62f0ca8e1775 100644
-> --- a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-> +++ b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-> @@ -25,8 +25,11 @@ properties:
->        - description: BCM47622 based boards
->          items:
->            - enum:
-> +              - asus,rt-ax56u
->                - brcm,bcm947622
-> -          - const: brcm,bcm47622
-> +          - enum:
-> +              - brcm,bcm6755
-> +              - brcm,bcm47622
->            - const: brcm,bcmbca
+> diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts=
+/broadcom/bcm47622.dtsi
+> index 485863f9c420..acaa19bc858d 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
+> +++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
+> @@ -102,6 +102,14 @@ psci {
+>                 method =3D "smc";
+>         };
 >
->        - description: BCM4906 based boards
+> +       mdio: mdio@80411300 {
+> +               compatible =3D "brcm,unimac-mdio";
+> +               reg =3D <0x80411300 0x10>;
+> +               #address-cells =3D <1>;
+> +               #size-cells =3D <0>;
+> +               status =3D "disabled";
+> +       };
+> +
+>         axi@81000000 {
+>                 compatible =3D "simple-bus";
+>                 #address-cells =3D <1>;
+> @@ -126,6 +134,11 @@ bus@ff800000 {
+>                 #size-cells =3D <1>;
+>                 ranges =3D <0 0xff800000 0x800000>;
+>
+> +               watchdog@480 {
+> +                       compatible =3D "brcm,bcm6345-wdt";
+> +                       reg =3D <0x480 0x10>;
+> +               };
+> +
+>                 hsspi: spi@1000 {
+>                         #address-cells =3D <1>;
+>                         #size-cells =3D <0>;
 > --
 > 2.56.1
 >
 Reviewed-by: William Zhang <william.zhang@broadcom.com>
 
---0000000000004bdc5a06627e5454
+--00000000000003650a06627e57ce
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -251,13 +266,13 @@ TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
 WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
 BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
 IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-zF+Zx4NVjXZJpIUMsLrkwA9d5pJOByrbSmrzFLf2iLgwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjEzMDY0OTM5WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
+YeuG57P/d5js3otqqWj3dpG4Xo0IaGtbFXMePX4+4pAwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
+ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjEzMDY1MDI1WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
 AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAO2YEZnKknuTZ0kxWq0EFSCgFPpVcgxuRBk9I
-DO5A7rUVR9+eUDBfmNzBQBCc9VJtaWupzd8eA7x8zB2m7ZFpnoppuo0rpmGujx0lMury0UeY8nqF
-d+fFmzSnoIGn2XavyFbOrjaEbExr5HmLfI0V+YBzRUWDhaEwKCw9yn8pn8bB7eWfBl7X/St6y8cw
-QdAMgrpOQadW18F0RZp74LhPhdJngx8fq1xBejLUZcwGDArsFsnmyAUog+XwMmnwecRdD6OoVpuG
-+lW6m/n3BqH1uHPzsMRxi759Z6GfpCwZWG+rlCX6wPNuVTXg6IN3ldQPkzSaKATdSg5qIrXvjQez
-NA==
---0000000000004bdc5a06627e5454--
+BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEADjmUMTHq4eDQEWCD/La8LfNNg7sa3QFS18rF
+HzABssGDD6ksust801LC2Tbi9VxRcrs7FQHG89aOxjA5F0VExhh+FEGlxTucNHlCKY0ZC3RF8c6v
+SC73bMLLY5pWCd88jMybQV5slrg6boA1STPD97t7DHCFA60wrD6pBaU0UE1wsSoqg/q3yb7zN3ec
+W0/6JQzy7yxkz74QJVAPfipenYpwepRRIJqwZ+vJazRfTwE/RJVvCFQW0okMrmNKvRp6qL+1MIO3
+G3++UaUbjGChalKxkQucyVxvoZ7EQejO9NaH7CF/Ny5W4kqRYLjH9FF1q6loJw8Ub07LH3Ut7uhn
+OQ==
+--00000000000003650a06627e57ce--
