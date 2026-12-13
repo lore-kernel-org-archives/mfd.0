@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797153700;
-	b=bU8gvEmRUkqyuAv+15vDc/IkYe7J2rAj9HYOKfcHem5nVkbYm95X+6hKExy65JcDz5S9
-	 IIEf/7ziVcZbZc+VECGRrUCSmO9fNG1W5sbYqRcQKqQ9gwWR3ovN0wWHI/L0DoCWGJ1qZ
-	 Tjh/wRxSJP73RJ/saSkSpSTuyvG+uIgg9zJp234aVtKrHmL7q4XC41ZpBsFGYrC5CYa7m
-	 XfOnUAk9kVFFTmPC2e0fXItZOFhZaKroPRLVHij2qZwvtnX3tOP7lda2C+R+q+ySm37Lj
-	 16JN8IzjOkmP/ZkXD1S779+vANUMjdmI/6Xz0G0JMRY7zZUglmeV2xqvl3rgNjSh0ow==
+	t=1797153834;
+	b=o4uqQwt6S/p1dw51ReEEahlIHHxqIrKcjKbA/7xmjWJrXabJ6mIRGCP/MVEOH20LYWRu
+	 tIJhSAfOKAANommll4FZpxzYQnIsQgbccum1pO5buN95F35lZZXXb2zH4ttlOZLYClzJg
+	 nDvEnx6Htfdu8qVriqmNyyOD7YaOaX6ArqavZSKDqvF649qQbGK/HUCIPufaoD2SV21ls
+	 XoDcVcjty2Ns8RDw8dDnxw/ODnsz5BvAz2NdGIZzFFNhHOlCTuuNjULkuOKmqovlGkcUI
+	 TJgXj0HNl4gvLNZqK3qYwMKwE/avZSnl76i4cHqogzeMCQp/G8SMHloPx3gCiM69mTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797153700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153834;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4jRHgI2XWtKTF31Q2yQ3jZa1Ooqlvh6WFHMcQAZ65ME=;
-	b=K6yHMSdtxDfzZ9NdxT9GtsXU1UUU/xjMXMOxEbFb1b5ijbb/hUmeM4umGKlqfxx67NEi
-	 /Oqeq+KPfbrznyUIW4SshaG9roZCfJrl2oZelm9vS1RnlNqncFwfnfFzl/lS6iPmWyk+F
-	 W4DoCk0qEz2qQpHnbvEHStEiE4+edAojOc5LQtg8qg5exfBPvoQWv5cndzrXiulpaYMtA
-	 vDDWOZ5riCMjzerLCSpHdqCW297vmO7X/rtynWeBpGktP1wc3eduQYt4IYnj1pUdnwcTP
-	 RerdRRhMMpuy1WcZdXxORsgoO+b9BOq9q1uJAfOsWKSqBhk5Ygllgh7RlQv6awecdCQ==
+	bh=773a0SMmjURN+fVnAgDNxOCYmw3Bgc8zvacg2EFddtA=;
+	b=ayz+0IEF2G/LC/AZa162qz9DCyWtBDSeDVTl/gqeCQ9qeKC+/n+dYI87w+BTQJqfn5fE
+	 BOV6JcYof98nofRtAIAskx0hFw8MVXVcWnhV7HVcLoIPxUP+H42WWa+OK6fhtUyvJTw+d
+	 UsvYFdgRjbUXz0xMZPsyPYJUFltbMiqGabqe/vsZCsWp/psjbte+7fxxLuGBdHO8PVC4i
+	 chbrHYlKbPcvsRjLFpss4YHjom7NTb2oYo6SoiTqp9zNTLMLlgjQy/mCSojh2f2ZZ/ccb
+	 XDgR6mZR8X1srw9cnLRBLc4lDDBvt0oylBEBGVuS8BZFjt0wmGSCSagdSM4YS6d3lnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq8H8l+I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZFHKNK5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15C6606A334;
-	Sun, 13 Dec 2026 09:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35976606A31D;
+	Sun, 13 Dec 2026 09:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq8H8l+I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 396C91F00936;
-	Sun, 13 Dec 2026 09:21:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZFHKNK5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4B081F01562;
+	Sun, 13 Dec 2026 09:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797153700;
-	bh=4jRHgI2XWtKTF31Q2yQ3jZa1Ooqlvh6WFHMcQAZ65ME=;
+	s=k20260515; t=1797153834;
+	bh=773a0SMmjURN+fVnAgDNxOCYmw3Bgc8zvacg2EFddtA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Rq8H8l+I+zlyyILTFzCxE8eW4yGKbWoMFeodml/npqaGof9TveRIYXB/dgIaGFD+o
-	 VP8YUd3nWQGA0NLkd3Q6boh2jd2+zag61pCzOZSYOHdv10xigLbweLZ9V5PACH+obp
-	 OsUxkCPU621vKJ5cHTMEHQIDxzdRU0o6aYby3TTeKgOCCexiZ7pgpgmGN5L6LGQd3X
-	 z7N7AT01GgzT/o1Z/IIUKrnxTdRsIZs0mKKUi741Dx5v60J+3FkEahuSiHkJ2xPhvE
-	 ca1g9ZUE3LUPMTx0NfHYjlp7LM5JLHju1bEPEtpjBBN1Z3ZerYCXpgZdl3Wpw4hm4O
-	 dP+GeagGm55Mw==
-Message-ID: <sashiko-outbox-266544@kernel.org>
+	b=MZFHKNK5sG7YW0PZrZRrkOjAPE8InzP1NjaGiVb34S1w2r/PF60u96yv0X48W0ytv
+	 Rn6TL5f4ddOkDvFYZndOUNVghMrIPHbF7AWb40Cjeo+svcUkgdmPwMVFLEoTDS5Y3s
+	 q8cvkaZakaxLBTkRPS8KjAigDYVrde5dqittYxaP+swfF4+A7l+O2hEVXYO1i21hg0
+	 QLmv5dozL1rLq8pwNdgy1BKf3j9uMIP+0GNJ7fkQ7TMfgKa71f59Zfn3Zxb2Eq9F31
+	 wqZKDVz0uV2UGrTz/l6JE0oWhQ0dlhQHwWFPeCiTR5TwTUKRCPoAb3cMo2vI6GWrBT
+	 XMyeKVlYEeClw==
+Message-ID: <sashiko-outbox-266551@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/11] power: supply: Add MediaTek MT6375 charger
+Subject: Re: [PATCH 4/4] rtc: mt6397: Add MT6685
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: devicetree@vger.kernel.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261213-aries-mt6375-v1-7-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
- <20261213-aries-mt6375-v1-7-ec9d2d66f980@yahoo.com>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, lee@kernel.org
+In-Reply-To: <20261213-aries-rtc-v1-4-f47b95696e4f@yahoo.com>
+References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
+ <20261213-aries-rtc-v1-4-f47b95696e4f@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -60,194 +61,253 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:21:39 +0000
+Date: Sun, 13 Dec 2026 09:23:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] power: supply: mt6375-charger: validate monitored-battery
-  limits
-- [Medium] power: supply: mt6375-charger: miss initial TCPM input
-  current limit
-- [Medium] power: supply: mt6375-charger: ignore battery info errors in
-  probe
-- [Medium] power: supply: mt6375-charger: premature psy registration
-  races limit init
-- [Low] power: supply: mt6375-charger: missing
-  power_supply_put_battery_info()
-- [Low] power: supply: mt6375: OTG enable TOCTOU race in
-  mt6375_chg_get_property()
+- [High] rtc: mt6397: NULL deref of rtc->rtc_dev in
+  mtk_rtc_write_trigger() on probe
+- [High] rtc: mt6397: regmap_update_bits() breaks MT6685 key-unlocked
+  nvram writes
+- [High] rtc: mt6397: unchecked NULL rtc->data dereference in
+  mtk_rtc_probe()
+- [Medium] rtc: mt6397: missing select REGMAP breaks build when
+  CONFIG_REGMAP=3Dn
+- [Medium] rtc: mt6397: Kconfig depends on undefined symbol
+  MFD_MTK_SPMI_PMIC
+- [Medium] rtc: mt6397: mtk_rtc_spmi_init() leaves PMIC TOP_DIG_WPK
+  unlocked
+- [Medium] rtc: mt6397: alarm race between rtc_update_irq() and cleanup
+  in IRQ handler
+- [Low] rtc: mt6397: optional MT6685 IRQ contradicts DT binding required
+  list
 --
 
-commit f859d618e71b71de08191d41ebba5f50b66c4f78
+commit 19f765d1a2c1924fdc0857eeb9846b23dd0fd7fc
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-power: supply: Add MediaTek MT6375 charger
+rtc: mt6397: Add MT6685
 
-This commit adds a battery charger driver for the MediaTek MT6375 SubPMIC,
-reporting charger input status, applying battery and Type-C current/voltage
-limits, and providing the USB OTG VBUS boost regulator.
+This commit adds support for the RTC block in the MediaTek MT6685 SPMI PMIC,
+using a 16-bit regmap layered over the 8-bit PMIC regmap, key-unlocked fuel
+gauge spare bytes, and an optional alarm interrupt.
 
-> diff --git a/drivers/power/supply/mt6375-charger.c b/drivers/power/supply=
-/mt6375-charger.c
-> new file mode 100644
-> index 0000000000000..c0d8fe2f0097b
-> --- /dev/null
-> +++ b/drivers/power/supply/mt6375-charger.c
+> diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+> index 4e5faa3a0a035..9d4e9c21fbf2a 100644
+> --- a/drivers/rtc/Kconfig
+> +++ b/drivers/rtc/Kconfig
+> @@ -1970,7 +1970,7 @@ config RTC_DRV_MT2712
+> =20
+>  config RTC_DRV_MT6397
+>  	tristate "MediaTek PMIC based RTC"
+> -	depends on MFD_MT6397 || COMPILE_TEST
+> +	depends on MFD_MT6397 || MFD_MTK_SPMI_PMIC || COMPILE_TEST
+
+[Severity: Medium]
+Is MFD_MTK_SPMI_PMIC defined anywhere in the tree?  Because it does not
+exist in any Kconfig file, it always evaluates to n, so MT6685 platforms
+cannot enable RTC_DRV_MT6397 without MFD_MT6397 or COMPILE_TEST, and
+scripts/checkkconfigsymbols.py fails.
+
+>  	select IRQ_DOMAIN
+
+[Severity: Medium]
+Does RTC_DRV_MT6397 now need "select REGMAP"?  With mtk_rtc_spmi_regmap_con=
+fig
+and devm_regmap_init() added to drivers/rtc/rtc-mt6397.c, builds with
+CONFIG_RTC_DRV_MT6397 enabled and CONFIG_REGMAP=3Dn fail to compile because
+neither struct regmap_config nor devm_regmap_init() has a stub when
+CONFIG_REGMAP is disabled.
+
+> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+> index 840617635640f..ddebfdd7e64e8 100644
+> --- a/drivers/rtc/rtc-mt6397.c
+> +++ b/drivers/rtc/rtc-mt6397.c
 
 [ ... ]
 
-> +static int mt6375_chg_get_property(struct power_supply *psy,
-> +				   enum power_supply_property psp,
-> +				   union power_supply_propval *val)
-> +{
-> +	struct mt6375_chg *chg =3D power_supply_get_drvdata(psy);
-> +	unsigned int stat0;
-> +	int ret;
-> +
-> +	switch (psp) {
-> +	case POWER_SUPPLY_PROP_ONLINE:
-> +		ret =3D regmap_test_bits(chg->regmap, MT6375_REG_CHG_TOP1,
-> +				       MT6375_OTG_EN_MASK);
-> +		if (ret < 0)
-> +			return ret;
-> +		if (ret) {
-> +			val->intval =3D 0;
-> +			return 0;
-> +		}
-> +
-> +		ret =3D regmap_read(chg->regmap, MT6375_REG_CHG_STAT0, &stat0);
-> +		if (ret)
-> +			return ret;
-> +		val->intval =3D !!(stat0 & MT6375_PWR_RDY_MASK);
-> +		return 0;
+> @@ -275,6 +281,14 @@ static const struct mtk_rtc_spare mtk_rtc_alarm_spar=
+es[] =3D {
+>  	{ .reg =3D RTC_AL_MTH, .mask =3D RTC_SPARE_MASK },
+>  };
+> =20
+> +/* Fuel gauge bytes of the MT6685, each unlocked by its own key sequence=
+ */
+> +static const struct mtk_rtc_spare mt6685_rtc_spares[] =3D {
+> +	{ .reg =3D RTC_RG_FG2_MT6685, .mask =3D GENMASK(7, 0),
+> +	  .key =3D { 0xaf, 0xaf, 0x5e } },
+> +	{ .reg =3D RTC_RG_FG3_MT6685, .mask =3D GENMASK(7, 0),
+> +	  .key =3D { 0x66, 0x66, 0xf1 } },
+> +};
 
-[Severity: Low]
-Can POWER_SUPPLY_PROP_ONLINE transiently report 1 when OTG boost is enabled
-concurrently?
+[Severity: High]
+Can regmap_update_bits() in mtk_rtc_nvram_write() corrupt the MT6685 fuel
+gauge bytes?
 
-mt6375_otg_enable() sets MT6375_OTG_EN_MASK under chg->lock, while
-mt6375_chg_get_property() checks MT6375_OTG_EN_MASK and reads
-MT6375_REG_CHG_STAT0 without holding chg->lock:
+drivers/rtc/rtc-mt6397.c:mtk_rtc_nvram_write() {
+	...
+		if (sp->key[0] || sp->key[1] || sp->key[2]) {
+			for (i =3D 0; i < ARRAY_SIZE(sp->key); i++) {
+				ret =3D regmap_write(rtc->regmap,
+						   rtc->addr_base + sp->reg,
+						   sp->key[i]);
+				if (ret)
+					goto out;
+			}
+		} else {
+			trigger =3D true;
+		}
 
-CPU0                              CPU1
-mt6375_chg_get_property()
-  regmap_test_bits(CHG_TOP1, ...)
-  /* OTG_EN =3D=3D 0 */
-                                  mt6375_otg_enable()
-                                    guard(mutex)(&chg->lock)
-                                    mt6375_chg_set_boost(chg, true)
-                                    regulator_enable_regmap(rdev)
-                                    /* VBUS ramps, PWR_RDY asserts */
-  regmap_read(CHG_STAT0, &stat0)
-  /* returns online =3D 1 */        <-- OTG boost reported as online
+		ret =3D regmap_update_bits(rtc->regmap, rtc->addr_base + sp->reg,
+					 sp->mask,
+					 (u32)*buf++ << __ffs(sp->mask));
+	...
+}
 
-Taking chg->lock around the POWER_SUPPLY_PROP_ONLINE check would serialize
-it with OTG boost transitions.
+regmap_update_bits() reads the register after the three unlock key writes
+and skips the final write whenever the new byte matches the existing value.
+That leaves the register unlocked so the next write latches the first key
+byte (0xaf or 0x66) as payload data and drops the real byte.
+
+In addition, each 16-bit regmap_write() of sp->key[i] zeroes bits 15:8
+before regmap_update_bits() reads the register, defeating the GENMASK(7, 0)
+mask.  Key-unlocked spares should issue an unconditional write (such as
+regmap_write() or a read before unlocking followed by regmap_write_bits()).
 
 [ ... ]
 
-> +	psy_cfg.drv_data =3D chg;
-> +	psy_cfg.fwnode =3D dev_fwnode(dev);
-> +	chg->psy =3D devm_power_supply_register(dev, &mt6375_chg_desc, &psy_cfg=
-);
-> +	if (IS_ERR(chg->psy))
-> +		return dev_err_probe(dev, PTR_ERR(chg->psy),
-> +				     "Failed to register the power supply\n");
+> @@ -370,10 +384,103 @@ static int mtk_rtc_nvram_write(void *priv, unsigne=
+d int offset, void *val,
 
-[Severity: Medium]
-Can sysfs reads and writes race with the initialization of chg->ichg_max_ua,
-chg->cv_max_uv, and the hardware charge limits after
-devm_power_supply_register() publishes chg->psy?
+[ ... ]
 
-Once devm_power_supply_register() returns, sysfs callbacks are live while
-probe is still setting temporary defaults (2 A / 4.45 V), reading
-monitored-battery, and programming CV/ICHG without chg->lock:
-
-CPU0                              CPU1
-mt6375_chg_probe()
-  devm_power_supply_register()
-  /* psy is live; limits are 0 */
-  chg->cv_max_uv =3D 4450000
-  power_supply_get_battery_info()
-                                  mt6375_chg_set_property()
-                                    guard(mutex)(&chg->lock)
-                                    mt6375_chg_set_cv(..., cv_max_uv)
-                                    /* clamps to 4.45 V */  <-- data race
-  chg->cv_max_uv =3D info->...
-  mt6375_chg_set_cv(...)
-
-Concurrent mt6375_chg_get_property() calls can also observe 0 or the
-transient defaults.  Moving battery info parsing and initial CV/ICHG setup
-into mt6375_chg_desc.init would complete initialization before device_add()
-exposes the supply.
-
-> +
-> +	/* Charge settings from the monitored battery (as the vendor ones) */
-> +	chg->ichg_max_ua =3D 2000000;
-> +	chg->cv_max_uv =3D 4450000;
-> +	ret =3D power_supply_get_battery_info(chg->psy, &info);
-> +	if (!ret) {
-
-[Severity: Medium]
-Should mt6375_chg_probe() propagate errors from
-power_supply_get_battery_info() instead of falling back to 4.45 V / 2.0 A?
-
-monitored-battery is a required property in the DT binding.  If
-power_supply_get_battery_info() fails (for example with -ENOMEM or -EINVAL
-on malformed battery tables), probe silently programs 4.45 V and 2.0 A into
-hardware, which can overcharge a 4.20 V or 4.35 V cell.
-
-> +		if (info->constant_charge_current_max_ua > 0)
-> +			chg->ichg_max_ua =3D info->constant_charge_current_max_ua;
-> +		if (info->constant_charge_voltage_max_uv > 0)
-> +			chg->cv_max_uv =3D info->constant_charge_voltage_max_uv;
-> +	}
-
-[Severity: Low]
-Should power_supply_put_battery_info(chg->psy, info) be called once the two
-limit values are copied?
-
-info is never used again after this block, so omitting the put keeps
-struct power_supply_battery_info and any parsed OCV/resistance tables
-allocated for the lifetime of the power supply.
-
-> +	ret =3D mt6375_chg_set_cv(chg, chg->cv_max_uv);
+> +	/* The RTC needs its main clock to be accessed */
+> +	ret =3D regmap_write(pmic, MT6685_TOP_DIG_WPK, 0x15);
 > +	if (!ret)
-> +		ret =3D mt6375_chg_set_ichg(chg, chg->ichg_max_ua);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to set charge parameters\n");
-
-[Severity: Medium]
-Should chg->ichg_max_ua and chg->cv_max_uv be validated against the MT6375
-hardware bounds (300..3150 mA and 3.90..4.71 V) before storing and
-programming them?
-
-If monitored-battery specifies a limit below the hardware minimum (such as
-3.65 V for a LiFePO4 cell), mt6375_chg_set_cv() silently clamps it upward
-to 3.90 V, exceeding the battery rating.  Conversely, limits above the
-hardware maximum are clamped in hardware while
-POWER_SUPPLY_PROP_CONSTANT_CHARGE_*_MAX still reports the unclamped DT
-value.  Rejecting battery maxima below hardware minima and clamping values
-above hardware maxima would keep hardware and sysfs consistent.
-
-> +
-> +	chg->psy_nb.notifier_call =3D mt6375_chg_psy_notifier;
-> +	ret =3D power_supply_reg_notifier(&chg->psy_nb);
+> +		ret =3D regmap_write(pmic, MT6685_TOP_DIG_WPK_H, 0x63);
+> +	if (!ret)
+> +		ret =3D regmap_write(pmic, MT6685_SCK_TOP_CKPDN_CON0_CLR,
+> +				   MT6685_RTC_MCLK_PDN);
 > +	if (ret)
 > +		return ret;
 
 [Severity: Medium]
-Does registering only the notifier miss the initial input current limit if
-the sibling tcpm-source-psy-* supply is already active?
+Does this leave the parent PMIC's global digital write protection
+(MT6685_TOP_DIG_WPK / MT6685_TOP_DIG_WPK_H) permanently unlocked on both
+normal and error paths?  Sibling MediaTek SPMI PMIC drivers such as
+mt6363-regulator serialize key-protected sequences under a mutex and always
+write 0 back to re-lock the key.
 
-otg-vbus-supply is optional in the MT6375 TCPC binding and both drivers are
-tristate, so TCPM can probe and emit its initial PSY_EVENT_PROP_CHANGED
-before power_supply_reg_notifier() runs (or in the window after
-devm_regulator_register() unblocks a deferred TCPM probe).  In that case
-AICR remains stuck at the 500 mA default until a later replug or contract
-change.  Scanning existing supplies (e.g. via power_supply_for_each_psy())
-after registering the notifier would pick up the active limit.
+Without a shared lock across the unlock and write, a sibling PMIC driver
+re-locking TOP_DIG_WPK before MT6685_SCK_TOP_CKPDN_CON0_CLR is written also
+causes hardware to silently ignore the clock ungate.  These top-level PMIC
+registers sit outside the RTC child reg range and belong in the parent MFD =
+or
+clock provider rather than hardcoded in generic SPMI RTC init.
+
+[ ... ]
+
+> +	rtc->irq =3D platform_get_irq_optional(pdev, 0);
+> +	if (rtc->irq < 0 && rtc->irq !=3D -ENXIO)
+> +		return rtc->irq;
+
+[Severity: Low]
+Does treating the alarm interrupt as optional here contradict the DT bindin=
+g?
+Documentation/devicetree/bindings/rtc/mediatek,mt6685-rtc.yaml (added in
+commit "dt-bindings: rtc: Add MediaTek MT6685 RTC") lists interrupts under
+required, so any devicetree omitting it will fail dtbs_check.
+
+[ ... ]
+
+> @@ -390,18 +497,28 @@ static int mtk_rtc_probe(struct platform_device *pd=
+ev)
+
+[ ... ]
+
+>  	rtc->data =3D of_device_get_match_data(&pdev->dev);
+> =20
+> -	rtc->irq =3D platform_get_irq(pdev, 0);
+> -	if (rtc->irq < 0)
+> -		return rtc->irq;
+> +	if (rtc->data->spmi) {
+
+[Severity: High]
+Can rtc->data be NULL here?  mfd_add_device() still registers the
+"mt6397-rtc" platform device with of_node =3D=3D NULL when a PMIC DT node o=
+mits
+the optional RTC child node (for example in
+arch/arm64/boot/dts/mediatek/mt8173-evb.dts), and platform_match() binds it
+by driver name.
+
+Because of_device_get_match_data() returns NULL in that case, dereferencing
+rtc->data->spmi is a regression that causes a boot-time NULL pointer
+dereference.  Checking for !rtc->data and returning -ENODEV avoids the oops.
+
+[ ... ]
+
+>  	mutex_init(&rtc->lock);
+> =20
+>  	ret =3D mtk_rtc_reset_alarm_status(rtc);
+
+[Severity: High]
+Does mtk_rtc_reset_alarm_status() dereference a NULL rtc->rtc_dev if
+mtk_rtc_write_trigger() fails during probe?
+
+MT6685 is the first variant to set .reset_alarm_status =3D true, and
+devm_rtc_allocate_device() is not called until later in mtk_rtc_probe().
+If the CBUSY poll in mtk_rtc_write_trigger() times out or hits an SPMI
+error, dev_err(rtc->rtc_dev->dev.parent, ...) causes a NULL dereference.
+
+Allocating rtc->rtc_dev before mtk_rtc_reset_alarm_status() avoids this.
+
+[ ... ]
+
+> @@ -481,6 +601,17 @@ static const struct mtk_rtc_data mt6358_rtc_data =3D=
+ {
+>  	.wrtgr =3D RTC_WRTGR_MT6358,
+>  };
+> =20
+> +static const struct mtk_rtc_data mt6685_rtc_data =3D {
+> +	.wrtgr =3D RTC_WRTGR_MT6358,
+> +	.spmi =3D true,
+> +	/* Same year 0 as the vendor kernel, which may share the RTC */
+> +	.year_offset =3D 68,
+> +	.reset_alarm_status =3D true,
+> +	.alarm_no_oneshot =3D true,
+> +	.spares =3D mt6685_rtc_spares,
+> +	.num_spares =3D ARRAY_SIZE(mt6685_rtc_spares),
+> +};
+
+[Severity: Medium]
+Can enabling reset_alarm_status and alarm_no_oneshot here cause missed alar=
+ms
+because mtk_rtc_irq_handler_thread() calls rtc_update_irq() before cleaning
+up the alarm registers?
+
+CPU0                              CPU1
+mtk_rtc_irq_handler_thread()
+  regmap_read(..., RTC_IRQ_STA)
+  rtc_update_irq()
+                                  rtc_timer_do_work()
+                                    ...
+                                      mtk_rtc_set_alarm()
+                                        mutex_lock(&rtc->lock)
+                                        write alarm & RTC_IRQ_EN_AL
+                                        mtk_rtc_write_trigger()
+                                        mutex_unlock(&rtc->lock)
+  mutex_lock(&rtc->lock)
+  regmap_write(..., RTC_IRQ_EN,
+               irqen)             <-- disables newly armed alarm
+  mtk_rtc_write_trigger()
+  mtk_rtc_reset_alarm_status()    <-- resets BBPU after next alarm set
+  mutex_unlock(&rtc->lock)
+
+When another rtc_timer is queued, rtc_update_irq() schedules
+rtc_timer_do_work(), which can arm the next alarm before the IRQ thread
+clears RTC_IRQ_EN_AL and resets BBPU.  Calling rtc_update_irq() after
+clearing RTC_IRQ_EN, resetting BBPU, and unlocking rtc->lock avoids this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-mt63=
-75-v1-0-ec9d2d66f980@yahoo.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-rtc-=
+v1-0-f47b95696e4f@yahoo.com?part=3D4
