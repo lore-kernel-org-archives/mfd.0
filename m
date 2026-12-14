@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797223689;
-	b=y/91AHIWtiOzXIMOemg6gz0QkzW9iS9UE7gctB+uSlfsQFvFNRPuAWaZugn7l4Hm+Mjj
-	 j8dJ+UM0iRxF7DaNCKMFsCTzXEjWGOrSNUUy6uqYttjB0sFK9AXqGFWF8HWYHG3HejQ7K
-	 /kLaVf6FAGp6qeQGKTj4o8V7Ox88m77bgTTwxpAurZOg2ngcIU1GnO6l3LYwU6eaJ7o4m
-	 hMv/cnlK3xnSlPycDLHs9IbVxkoj48ZiryyRbMDA4YAxSjnGs8aE1cvD7Ujul+loySAoa
-	 dTIzebA9jWmZHL9aB1bHV3nbftYcMv2WlapusbE09Qc/yNiYIiqN9FiYjDn3iatT/uw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797223689;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=;
-	b=zHhFAe7ZbnE+8pU7ZawkiH+BQuWTxlfrnelDVX8RWt+fzt8010bqlbVCHVPzkvIRfI5S
-	 wWAIcJ7c6Ud1eIW7+PxPpTFo6P0Qes2wrItH6tzbZ4CjgeqXShOOhHqmRHfqyuqN5kK29
-	 PIE1q7IWGrNKriXMbMGbioobGixV2rWQM3NzFqyKIYoVJJBtGh6jxGNxytVr1gQImGElG
-	 tpFEBzGQplCDYAvBC5RFdPXbCql1cI7APfX9AkoPAg0V2SxopPrILWnQg2fipY1mCzvM4
-	 FudHaMI6NnLP07Gn0qzqsY3Nwqe92PIWssNYDYr0Hoi54Kvv5PeQLNLa0PDJapKW0hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=W4spIy8x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797236615;
+	b=usHQaFrij3buxDYRJ4PVpgm2p6jnUwMIRyjwZzuoaYPWftzg3ClNoCCvDdqmh83cIx9G
+	 GYSX2sksx8Cie8AUXmj9BgSGtRMUoU/DpYYeurmrdI9izPEvaxUJXKaLLlym928snD89E
+	 lhRv48tPtJDARBugb3XNFZZGHuhyxNYMPS+C44zgNOjM0fuLYRn9HacZMWuUq1fb5tlJf
+	 r78LA/f7tCOKL+u8FxJ/P9gjee/F2cx44sPuDtpM6AC7mQb6gLRDpykusIvOrEd21TRFD
+	 7Cmm2GDqoKnKcE+Uf2uKnqtsY0G9CeyHh89k3k4zdrQo4ac0UOgAo+IEZxonX8LBk2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236615;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MFyXGr7YVxCVq1ByyEjmt1bp/BjvjNnJ7XtPKHen38w=;
+	b=0pZy9AcLGQ05b9WuZlllKxUYZRn0BeP6i/kJq0JZfUIhVR/NETzx5v3oO4pKU7Vol2kT
+	 JmdQR9eBdq4lsnwrVlpV4LhP+ooNZN8Rn/p2pL3FlMrB93+9YVKQ9W2VVlzUGcMXtU+1Q
+	 H9H18eZNV5VM6/Kpha7ky5v3DZhBfGse1pok2NEzVuLVGSoA8uGhRh5lRDXKveQXjApmg
+	 YStOv4qXjSxwTFyhkh8rEOk2m/3jzNjtcTs5jetUnzCIITOx332VSSrHgh454bftmPRP4
+	 D5PidfbEqTxfCkJBr0nBd4jaoEU/AGJBBkSDfHK/1OtRQYVLcMHOi4Okrwzh76rNIlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cy8mRPj/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21043606A31D;
-	Mon, 14 Dec 2026 04:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21043606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B370606A330
+	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 08:23:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=W4spIy8x
-ARC-Seal: i=1; a=rsa-sha256; t=1797223674; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ZLL5UAGYB5NYc6KKH5+SNs4T4l+hwJJwUg6SPBwwh1JnIv1qGfmOlSsrq8Hn8fybxTNbTL3OLpCsJx8+oHTAbx5aNVOdMwJpuIqZaf5HUB39EtOvpZ6L5s06kYJVyVm5kUij037vJoGdqOAIX8eT61XpQ3imiSrfO7Hb0cNxC/k=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797223674; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; 
-	b=UHTPAnaVlfcDOM9qqpgPwKVXppn/NKHLzZ6cz2WG7CVZRq9DvHY8nMN5+JifyNjbLFF8FmZpw9umiT+Y1QPNVFuuxoRSuLxCKDIze4KLsmIQOYzUT4xWA96DP3Gls14/jaK0mejtiXpGabLtJmGkDyIpPZFSTfXbg36UutiRsCM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=W4spIy8xipSxG+fRO6u7xjgrWSW/2pzNU8QPlg1gTuloV20O0ivx8GYqJ8L846IG5j+RV4T5S+8J98cOGgBcLKhL7PNHMx98Vci3n3e6bg+uojdSmkrdvYBbfDKLOhQMbw4liERqp+AMzygvIzLcRgI9cbNa/NgzSYtN0U3lYfE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797223671748864.6838654391232;
-	Sun, 13 Dec 2026 20:47:51 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id C516EDBA308; Mon, 14 Dec 2026 05:47:47 +0100 (CET)
-Date: Mon, 14 Dec 2026 05:47:47 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: lee@kernel.org, linux-rockchip@lists.infradead.org, ejona86@gmail.com, 
-	mfd@lists.linux.dev, linux-arm-kernel@lists.infradead.org, sallysocial-int@yahoo.com, 
-	diederik@cknow-tech.com, stable@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
- efi_power_off
-Message-ID: <ax90yyw13bwP3Zh8@saturn>
-References: <20261213190240.3476278-1-heiko@sntech.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy8mRPj/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7BB1F01573
+	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 08:23:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797236615;
+	bh=MFyXGr7YVxCVq1ByyEjmt1bp/BjvjNnJ7XtPKHen38w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cy8mRPj/HZG/7Ah6/UY5V8e3mTwauwUNjdlY27hhjzIwIICr5oH2ZuRxCbK5JskW+
+	 DKIyBtdL0bt6rl0pLV47uGUHeHoUGcYYvhWe4j6zQ2u3AGw0daKAZ4tgTPb19eR4VQ
+	 q4n1W0GTNkLQgCbAGUiNB8eEe+O2KaCnbvF7WBTosobTL4rWsQ1pBLl5hNUM6R67i2
+	 4I7EQnAYmNSEUTpG5l0gU5Oiq78BnfnlJROQ/GvExNEhf/S8hzSOol5c4dzxSBVFDs
+	 3nMANw+496VBUnDE6Dr3GBlJI7RiaK+80RjsHfxfd9h9ZJvwvTIWGcAdX1EG9jT/nP
+	 HxlxDIAD4Toyw==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so1803779e87.2
+        for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 00:23:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHJSzIYcPrAGzZ4lj65pUHvJX0KJo+O4wLA/1lscydFXHMRbM8C8vGMf0UDV2+vO1PpKT4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH5e3X62F/7UQ0m3dvZLRsiWKokrzyNGAs7IVh0k7lZLFZaZ41w
+	1S9WJl3+r1wRxiy54+sVwv/r54sOY7LxZBFBfcSpWtERXJkDjyRMnQECXdL6ObOXnpE9hJoxRr3
+	qGH6qAC4UJFYoLzHlHXOOkqfifs6BeBI=
+X-Received: by 2002:a05:6512:a83:b0:5c1:a403:618 with SMTP id
+ 2adb3069b0e04-5c51894f53bmr1107952e87.37.1797236613567; Mon, 14 Dec 2026
+ 00:23:33 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -69,112 +59,38 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kwaybigy4ojkbvcq"
-Content-Disposition: inline
-In-Reply-To: <20261213190240.3476278-1-heiko@sntech.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.213.25
-X-ZohoMailClient: External
-
-
---kwaybigy4ojkbvcq
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+References: <20261212125311.1494299-1-wafgo01@gmail.com> <20261212125311.1494299-3-wafgo01@gmail.com>
+In-Reply-To: <20261212125311.1494299-3-wafgo01@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 14 Dec 2026 09:23:21 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnmZ618YBQZJerGGko=awhwc6wafPegUMGVtfxK0zPAxQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rlUsisR-61b5BVcl6BvnfFXgIIhYFb7KI1RyOzH-agtLSClmwT721ZSHs
+Message-ID: <CAD++jLnmZ618YBQZJerGGko=awhwc6wafPegUMGVtfxK0zPAxQ@mail.gmail.com>
+Subject: Re: [PATCH v4 2/3] ARM: dts: broadcom: bcm47622: Add watchdog and MDIO
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
+	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
- efi_power_off
-MIME-Version: 1.0
 
-Hi,
+On Sat, Dec 12, 2026 at 1:53=E2=80=AFPM Wadim Mueller <wafgo01@gmail.com> w=
+rote:
 
-On Sun, Dec 13, 2026 at 08:02:40PM +0100, Heiko Stuebner wrote:
-> The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
-> platforms released so far do not provide firmware-based poweroff
-> functionality in trusted-firmware-a or any other firmware-parts.
->=20
-> On ARM64 platforms the EFI driver will always register its power-off
-> handler if firmware simply reports that efi_runtime_services are
-> available. Having basic EFI support i.e. from U-Boot helps of course
-> for things like booting generic images.
->=20
-> So with the current status, if EFI is enabled in U-Boot, efi_power_off
-> will run before the rk8xx-based power-off, preventing actual power-off
-> and instead the system will just spin in the final empty psci_power_off
-> call to TF-A.
->=20
-> In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
-> acpi_power_off() when necessary") the EFI firmware-driver already solved
-> a similar problem with acpi-power-off and simply set the EFI poweroff
-> handler to SYS_OFF_PRIO_FIRMWARE + 1 .
->=20
-> So while not the most classy solution, use the same mechanism to move
-> in front of efi_power_off, by setting the rk8xx priority to
-> SYS_OFF_PRIO_FIRMWARE + 2 .
->=20
-> The rk8xx poweroff handler is conditional on the system-power-controller
-> property and if set we can be very certain that "we" are supposed to be
-> in control of the system power-off.
->=20
-> If future firmware variants want to do power-off-handling themself, we
-> should simply expect that the devicetree handed to the kernel does not
-> contain the system-power-controller property.
->=20
-> Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic pha=
-se")
-> Cc: stable@vger.kernel.org
-> Cc: regressions@lists.linux.dev
-> Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62=
-803a34da4fb.camel@yahoo.com/
-> Signed-off-by: Heiko Stuebner <heiko@sntech.de>
-> ---
+> Add the watchdog and the MDIO controller. The watchdog is a separate
+> block at 0x480, like on the other BCMBCA SoCs. Reboot is done by the
+> watchdog.
+>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Greetings,
-
--- Sebastian
-
->  drivers/mfd/rk8xx-core.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
-> index 058cd4ed671a..5c2af8ddf97b 100644
-> --- a/drivers/mfd/rk8xx-core.c
-> +++ b/drivers/mfd/rk8xx-core.c
-> @@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsi=
-gned int irq, struct regmap
->  	if (device_property_read_bool(dev, "system-power-controller") ||
->  	    device_property_read_bool(dev, "rockchip,system-power-controller"))=
- {
->  		ret =3D devm_register_sys_off_handler(dev,
-> -				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
-> +				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 2,
->  				    &rk808_power_off, rk808);
->  		if (ret)
->  			return dev_err_probe(dev, ret,
-> --=20
-> 2.53.0
->=20
-
---kwaybigy4ojkbvcq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsfdO8ACgkQ2O7X88g7
-+proDBAAmFQUWA+i11YV6wNKNtNGNap1pQz8e0bENcMrsLljrBaZzCYceM3dlkvA
-zdCSo3zQReZ4xNJjObzWXd6Zes5WZeApQMEXgVrfD+064REkDxqzoSUkg9fW3sNn
-WfUbK/0MPanmb7mCEA6PUGR2vMfQcxHUdK73RxJKTJBTghgjYlmUp9q/WQa1NwTJ
-DH7beH4g6sU2kMJlptbWO+FZaQ1zVqreetvjA8u4tbXD5KtD+enTlHSiVtJ1Tf3V
-fVgWk1H1BqXPA9+kBdvBJj4CEdkDLF00HLFOiefJ5nzzXQn0WOzAFnOJNjBR7tyK
-2mdxMk3VmcASiAm2JiJsLFcx02zyBSXwjIiPwUQ+116uWYKlYJPsiitVVEWNxiRh
-8l8kSaQXIRxj/szgSg9UuetAyrCZ8tVTvB5qncPPXX+tvAsHTKvRBoymjAwLCGNk
-Sbl7iPbvCbaHW6rFt4xV6pDFwQ3G9UuBLlu/SaiX4TIW/zLLRTs+D07tiOCE7ugA
-dBlZFCAty3ix8zRmLl8cq3EoTFL33Woi5rq87w0nm4nbqPdVSHrbjPD516DfeMcz
-x6g2y4GKIkQM4QXOHglnkzNRZ46rFOj0xuCHPi6y/d0qxvBmkoYmVezpWuG5zUXj
-MuwabHIrQPcUFUc/B6DtwDc+ljqXPHzgKu+TLdftJOaHU0o8IN0=
-=LMUY
------END PGP SIGNATURE-----
-
---kwaybigy4ojkbvcq--
+Yours,
+Linus Walleij
