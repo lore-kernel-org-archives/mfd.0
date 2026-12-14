@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257605;
-	b=tEGlD+Dx2tILe1P43WaLB/bDj3hepTXlP4pXyr1V9U1ZY4lywI4rSxrqTMVjiADYkE0K
-	 t452gACtWgUdNEF+y8EBkzo+32nEtOO1q/21w6lGfyz2eK8QuzvqpCIqc35A8qK8YvTyM
-	 EcFB+ML2ndvhU6ajjfjWfVJG3/c/ZloQ+4zLz+YWmh/qKiMxJoUhevj4ZNmIP8xvHsnn+
-	 /aKswbhlPpJa/Idii5PAi/T3mBcadQ+agz2ibBRD4cnMk+TGNChrbIILU9RpaCl+UdBPz
-	 jp6h4JE8zU+ntQeX4aQnRvhGh1d0YTg39fCES3GH5H4SUG7vDe9f2H3jBciXMY97zjg==
+	t=1797260021;
+	b=ZvyVDlDR+WmouasHCFnTji6Zlq6tI42npzl+0vwTXSP3pWOsJEQ+wgEO320CHhOvofeR
+	 s5NhCBP7TNU+4Rwc2Dp0XffwQi8cE0BvrX/25HyaBCR0Ws3zdCSSd6Nu1cUoAd6UHJ419
+	 s4NLcgTLOF9qOUxIa0a4ultjeIo8PiblAW9A0cF3nJppOchju3pZrwd3xHFw97eaxptJH
+	 xXFBi7lWHTch4y0ZdY0sSuyUj8pn5yGcnIKq9louHBQBAOAtST0IxdsCwrQ1g7G4mIGEm
+	 JFGzi0LUIP5ZVHN9R59SyilpgNmU4Fw7pkPk7Z/EiRN3AO91DLf/O2XK/DDxA2Y2PPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257605;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
-	b=wuDKmBqn811U8bG5BMH7MuEmnzclJTfoBpl4Y6fi9TBoVch9dWHqHA248XL/swwIysuD
-	 b7YQonas6oWu18Q600cVYW40vR2isDvlxCVk5Yl3k9VmtrIw/ZY3sMab1GNfkT7hcSmeV
-	 +X4PAYMrIgYSghFHV4Q4DkHwSs+0/A+mv2RDk0ZHU4bVTOE0ABz39YKFrz+EBAguU4bFB
-	 2Hy2HXM/qKIsPi9qH/mVZ8LzGr16kvn8ZJJQPPPNrGQazmLAkkPOmyAV68fXy7kLL79NU
-	 N7ZgQC1oTjbxK/PDgE8icJytCbbsQUb95FYr2ebOgQUnViNMAgwm7jcMlm+IxolUA/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=J8CJT6Kw3ogeqcxfC3YO6gLIcl1K0Pizr/9/fL+kMwI=;
+	b=HU8O7MscxBVe8gBFVl0qTSA+mqV9IUrpPoCuTFaWjMy1U28oLF0GpTb8UxCtZ6DNDJGC
+	 HTRP7a2M5srIO1aCxmymedXvFbAN5/QFWPPQ6PokYPzkEUY4H6T54fOEm+lEh9YzLwhQ9
+	 v2hsz67d6hpdfIhxB02oiXMBOcYCf5EBp2WnEcmcFXBZYB8UhVANLH/3yds9IssCgI1Yx
+	 e93PNgwVARCzp8TYMH7UHeruEdjFZY8Eq3WKhK07UU704LsjvPfV0FoC7kiuh1yAjOZOq
+	 UhSFc99rlYj3U/+06UEBHGcqswdVRaEwN7D15AVJk/AxBLSljmusL6POEcDnnZUEJuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cmr3P3gw;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2096606A68B;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FF4606A692
+	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 14:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FF4606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE7E1F01564;
-	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257605;
-	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=VzrrhV2C30q5tuSLF9sz/U7TqN2LLDJhMQu9t66BLMxbbZIHKq8Z2ErYi7tbF30+t
-	 wbr2dsrzydpn2RTbsjQgoJi+84ILyEA33MRFGQFR6XBiR+0aJJvpwfeoHgPWUrUPJz
-	 PZ4FXmLWIl34h5gYXJZJXS/ZJWetcgSFkNe9ScDJoYN36QIJ/h4XFmBR7wivxCpa47
-	 aTPXpzJ1rkt7vTlG6r7IBJrTep6ErayDd4pCTmLsMy/joNLfza+cBNnGGRUG31PGe+
-	 8TuZZCS9LXF4ZcssBfpUbymDoDHAcZ6D5gxH3y9E+9BHlZv2i9NTXORdnP8MY3Fj73
-	 Y3MxBD7a6V78g==
-Date: Mon, 14 Dec 2026 08:13:23 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cmr3P3gw
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd829e7984so8417175e9.0
+        for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 06:53:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797260019; x=1797864819; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J8CJT6Kw3ogeqcxfC3YO6gLIcl1K0Pizr/9/fL+kMwI=;
+        b=cmr3P3gwvJywhuLLU32nnEd7mupq6A4dGIU2bOfyD3DE50XcApGSBBFiQggjGSGd9Q
+         1QLhBdkOribE2f8zLKOSvccl5oxA8PR++REht3us3eDG4XYeeztBb879dKK3N6dp8o1q
+         I/OenkaZ1LnneAf9B6T8pS7Je/4HPSAZyasTag8jM3B0pIhGRBlPsmOk/B51opxqq/lT
+         JenyRomJmqgTG6JAfioPNYPA7saiwieyfBIioCWqS1dSK13844n/tge2rqPkR8P0xGIu
+         q4E5zKiFSpfqIe+ny7wDPVNDPkhGnWUl+lr8QyPiH5iNQkl6xO0fpJ5qiFfg4jYPj6EU
+         uhig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797260019; x=1797864819;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J8CJT6Kw3ogeqcxfC3YO6gLIcl1K0Pizr/9/fL+kMwI=;
+        b=cPmUqK3YeSrPZ1Ubk4tM/FCyCHbggDeNaGQ5Ip+bmyfY87utEYm3/F4mycxCOTuZrU
+         1hknwlK2NJMz0MJEtPSWMZfFf+uoVjnabPMOPgtIbZux6lcSWcUCmlV3QKirMq5vZWMC
+         BqJFTBVrcLCGJd9AUqaxCYn3C+EQKDtJ4alk11yRDLMWnHmmhUFZBYJu2RLZZUIXzm3h
+         tpwnWBXlYW7YcgzHS9gsv4FP6kvK4QvQ3uK4vmgliHwA1kltl4LVY8jATg+mUeiN6I6V
+         wXFns6f9n0c7XFzGs6Fvdh94Si7mixDoNyGjDUSyL86EzRjGP4A/GPa7cJseYfckhP8d
+         N4CQ==
+X-Forwarded-Encrypted: i=1; AL+hErHaUUzDwLcIBhQ3lk+64N2PZ3OU2Kq6Nnqtbb0tO1M6KZisKNF1W6B7GNEJ0Xl5ZXVFZPA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8+z7TQa4YfU2ywlD6uLarKc/ag3HKBGMYIhubkoR7QwUcvccia
+	iRDRWOWxQAwKYZbjHnHucHZ7AuR8lFKvbwkTW28rLw0skPkMnaUjMfr/S4u6/HHy4fA=
+X-Gm-Gg: AZFdTZeQeFk2HYwl/g6Xhesv7c/fjQWG1K6XWdN32kh9zNcVymvXC8/E7574OZQctOP
+	vIrGlK9timkfcvXh61Wq8THLntxNzwSuO2O6EPUwE+DrrLL9Vo6ZyX0OhIs8MKcxXD6VOii+gtE
+	oqta8r/dOXpCA9UFQ2OZp2nkR8hEbgWOE3mYR9Ao1FuwuWpgXFUGRj2kTxA+kE+idFexEEQj47J
+	4FyEUYTps1G9o0vt4K38iJDbyaJwmaWu7oWphAcvyn5kxb5M3Uf9uAoVlmCcPWBqxNP0nY3XMEJ
+	OU6t/6ooLaHBwoK6bACv3zIzEL5D0oY4BUgFAkzN4qEQqsLdop93q0/L8jMz5htVz6gwspzQhIm
+	C6gjtit8oinJ0w3k/BKF/OIHkmVDBgbGnjUL9tFuFgWMEUE0/ZDUL1ZoyRq4QrrHuJXMadxvo0p
+	7RvlgOiduGVGAYsJLZDEmqdGh6JUAm+vg78/KJvy+jmJOsy5bkk5hH8NF8rFwqp0xBHVh9r6ni4
+	hb+o0b9rGtzpuvwAfzJrZHP27Qbah5uwnMkMh5uRguKV3D2lJZRgaaqJPnQg94uWSYXUJOsYTGS
+	E/nzXt/xmpkr5ZGCIbeBjRVN5PMkqRdJG9YekUAaMrVRG2vYH7Go0/k9
+X-Received: by 2002:a05:600c:3e0f:b0:4bc:1564:93f6 with SMTP id 5b1f17b1804b1-4bc34d69851mr127258605e9.35.1797260018583;
+        Mon, 14 Dec 2026 06:53:38 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm3902185e9.11.2026.12.14.06.53.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 06:53:37 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:53:34 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+	linux-kernel@vger.kernel.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodms.org>, 
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Benjamin Larsson <benjamin.larsson@genexis.eu>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, stable@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
+ provider
+Message-ID: <ayACBAA_RyujMvu7@monoceros>
+References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
+ <20261211051729.542007-1-shanshanzhang711@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -51,67 +103,78 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: linux-pm@vger.kernel.org, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- phone-devel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Sebastian Reichel <sre@kernel.org>, 
- Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- linux-iio@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, mfd@lists.linux.dev, 
- devicetree@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
- linux-usb@vger.kernel.org, Lee Jones <lee@kernel.org>, 
- Badhri Jagan Sridharan <badhri@google.com>, linux-kernel@vger.kernel.org, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
-Message-Id: <179725750951.3772266.17820698587945122517.robh@kernel.org>
-Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="y7rlf3l6ifef2cit"
+Content-Disposition: inline
+In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
 
 
-On Sun, 13 Dec 2026 22:20:55 +0530, Venkat Yadlapati wrote:
-> The MediaTek MT6375 is an I2C power management IC for single cell
-> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
-> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
-> 
-> Add its binding, with the ADC described inline as it has no properties
-> of its own, and the header with the ADC channel numbers.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
->  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
->  2 files changed, 173 insertions(+)
-> 
+--y7rlf3l6ifef2cit
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
+ provider
+MIME-Version: 1.0
 
-My bot found errors running 'make dt_binding_check' on your patch:
+On Fri, Dec 11, 2026 at 01:17:29PM +0800, ShanShanZhang wrote:
+> The EN7581 GPIO system controller is described as a generic syscon.
+> The pinctrl and PWM children fetch their shared regmap from the parent
+> DT node. Child probe order therefore determines which driver creates
+> the regmap.
+>=20
+> The pinctrl driver calls device_node_to_regmap() on its parent node.
+> The IRQ core holds the raw interrupt descriptor lock and then calls
+> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
+> and write helpers, so the access path is:
+>=20
+>   raw desc->lock
+>     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
+>       -> regmap helpers
+>         -> generic syscon regmap lock
+>=20
+> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
+> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
+> regmap only in the pinctrl probe is not robust: any child can create
+> the generic regmap first, in which case
+> of_syscon_register_regmap() fails with -EEXIST.
+>=20
+> Add a dedicated SoC provider driver and register a raw-spinlock regmap
+> before the pinctrl and PWM platform drivers probe. Force its probe to
+> be synchronous and select it from the EN7581 pinctrl so disabling the
+> provider cannot silently restore the broken generic map. Restrict the
+> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
+> 32-bit Airoha SoCs.
+>=20
+> Keep the generic syscon DT ABI by accepting any reg window of at least
+> one 32-bit register and deriving max_register from its actual size
+> instead of requiring exactly 0xc0 bytes.
+>=20
+> Cc: stable@vger.kernel.org
+> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
+> Suggested-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
 
-yamllint warnings/errors:
+Did I earn that Suggested-by: because I requested to not include
+<linux/mod_devicetable.h> for v1? If so, that feels wrong. If it's
+something different, I suggest to add a Link: footer to prove the claim
+(and to remind me what I actually did suggest :-)
 
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/sound/ti,tas2557.example.dtb: audio-codec@4c (ti,tas2557): reset-gpios: [[4294967295,77,1],[4294967295,78,1]] has more than 1 item
-	from schema $id: http://devicetree.org/schemas/gpio/gpio-consumer-common.yaml
+Best regards
+Uwe
 
-doc reference errors (make refcheckdocs):
+--y7rlf3l6ifef2cit
+Content-Type: application/pgp-signature; name="signature.asc"
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com
+-----BEGIN PGP SIGNATURE-----
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsgAusACgkQj4D7WH0S
+/k6Txgf/VwuPpjvElIvx+iSes0piPfWzJaHBUOwdCVQy/NI3FgeVaQAQYHzRQOWx
+mZ4bAtOoewEM+KcP0+VlSWWc2y17iZ8SGZpSGKi8DDw+kswvZHKNFFd3mFaExuyz
+vhzkdWTZC3AakNsaotWGM/AW0EBTcJg2J7UsScWqcKkwZZQCLvecGfDZvORPfqds
+21vorIlKLVP03lZj5PAmhtd1BeFXYf3wEkoVxycnVQjn2vfGF/aYSC/ef1GkLPlo
+2ddSxKftd/PDekogoQZwQWHJB2blM2k95FYtiiDsBfmNxj46ZDEnvhjhvshgxHEh
+v20B+DcKuxREYjbHdoCzdXd9shIV4Q==
+=8rP2
+-----END PGP SIGNATURE-----
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
-
+--y7rlf3l6ifef2cit--
