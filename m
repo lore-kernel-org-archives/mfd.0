@@ -1,71 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201610;
-	b=YIld6Z9lJ/hwaRRXtPKCXLiDJLWKVMBaSg+YIw6qlsjid9uI7d//XpRjNetctWtCIxro
-	 pQJMUJai/He5A8oIiQwqJAJDUsAyMUbSvlBZWgWZUQcqWJndvYYOCcsdcYX3AHDptRURJ
-	 1nZ3Vfl7Y0vTfaYi94abmAIdRVQP+h0CFjT5K1Kk1t27FkP9QCEvQnSXKrx4RLNHFgYtQ
-	 +5RxmeQ5Ries32yvfzqJuf0jQJ81X//jgFlmSIsRSSRBiHeUvxUQpsPEwU3jFjf4syzRk
-	 ilLRhYEF6z0zemQBjQE7XbCKbcULkfegcxoH8RxPJE4+/4lq16PYblDog2U0B0zOQuA==
+	t=1797208339;
+	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
+	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
+	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
+	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
+	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201610;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
-	b=Q9IbodI6teR9mgV3FOKNYGeERrhKVX+lAoYjWDZg8PDSEi3CENTRcx6+ccS/ADc1Foqh
-	 f0sI+ilWg8cK43OQXbHTyBEwXouF2ZPxHs7O1lYtMWfLcAV3Pb5RDnY3GdUuapCshgsi7
-	 DC7Vlcbj1pwvXpwh/nCEVO8gCRyTUMcseX46QovV1NTfQBDJPU+s8GkV+BqNm//85RlS5
-	 aK0Gxpct9WNqvCYfvvFWJkQgYP6mfyxlphDE/t5SMqIJwRWyPZ4YdnQ5nT5Xw+/FrnhRA
-	 NEU5rgssRtp1hvI/O7J2skOBeGIKeJsEcYBX4NyFnlFRkDyEgYXQyyLCOGWvCB+ALag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
+	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
+	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
+	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
+	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF79606A329
-	for <mfd@lists.linux.dev>; Sun, 13 Dec 2026 22:40:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DF79606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
+	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F7cdbxHo
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 0BE4BC0A2AA;
-	Sun, 13 Dec 2026 22:40:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CBD3E60887;
-	Sun, 13 Dec 2026 22:40:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85C0211ED2ACB;
-	Sun, 13 Dec 2026 23:39:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797201605; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=U+0sP0lcrG86jdNg+ENWRxn872e9Z2ZnN1l2CYLqc3k=;
-	b=F7cdbxHozzX+jNY0cDhhoV/FH6Tu0mcTh/VQEuxP/tAPDZjm7f92mDN2kRjCv5dJELzLjW
-	fcDXwixUT/eljwRqkYJB8iCEjRJtaGlSsVMkOISI++vzmjw7eFzrNWCE+CjG4qgGuPcd8J
-	rSGxwRIAvqIrSUhX7gzfGoYwpzNld4WoiZZyl+piZ+BBC/1DlZlUfXXr4ufUAF0Obi1N5r
-	t7UXMVTSsdN0I2cZcGt+VgxTErgBGQY0X6A3cVR9JbREokuCIPvuzwzTTOU4y22NfT14uS
-	BBqxVWXI5VJDS2bfXUJhatO2QcfdcWIpzEVJfquPrNS+PWx0HNpxvXii4JZbJg==
-Date: Sun, 13 Dec 2026 23:39:58 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Eddie Huang <eddie.huang@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, Lee Jones <lee@kernel.org>,
-	linux-rtc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/4] rtc: mt6397: Add a year offset and alarm quirks
-Message-ID: <20261213223958f0b42b34@mail.local>
-References: <20261213-aries-rtc-v1-0-f47b95696e4f@yahoo.com>
- <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
+	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797208338;
+	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
+	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
+	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
+	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
+	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
+	 w7HIvybT6CeTw==
+Date: Mon, 14 Dec 2026 00:32:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Venkat Yadlapati via B4 Relay
+ <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
+Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
+In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -75,186 +73,202 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-rtc-v1-3-f47b95696e4f@yahoo.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 13/12/2026 14:04:17+0530, Venkat Yadlapati via B4 Relay wrote:
+On Sun, 13 Dec 2026 22:20:57 +0530
+Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+
 > From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > 
-> The MT6685 RTC differs from the MT6397 family in a few ways:
-> - its year counter starts in 1968, as set by the vendor software that may
->   share it, instead of 1900;
-> - the alarm status in BBPU must be reset before the next alarm can fire;
-> - in one-shot mode, the alarm enable is cleared before the alarm
->   interrupt status latches, so the alarm never raises an interrupt.
+> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
+> the charger input, battery and system voltages, the input and battery
+> currents, the USB Type-C pin voltages, the battery NTC and the die
+> temperature.
 > 
-> Add SoC data for these.
-> 
-> No functional change for the existing PMICs.
+> The scales are the ones of the MediaTek downstream driver.
+
+Ideally have a Link tag for that downstream driver source if it
+is somewhere you an point at.
+
 > 
 > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->  drivers/rtc/rtc-mt6397.c       | 49 ++++++++++++++++++++++++++++++++++--------
->  include/linux/mfd/mt6397/rtc.h | 11 ++++++++++
->  2 files changed, 51 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-> index 5bac0836f4fe..840617635640 100644
-> --- a/drivers/rtc/rtc-mt6397.c
-> +++ b/drivers/rtc/rtc-mt6397.c
-> @@ -38,6 +38,21 @@ static int mtk_rtc_write_trigger(struct mt6397_rtc *rtc)
->  	return ret;
->  }
->  
-> +static int mtk_rtc_reset_alarm_status(struct mt6397_rtc *rtc)
+
+Just a few comments. In general this seems to be in a good state.
+
+> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
+> new file mode 100644
+> index 000000000000..732a75518998
+> --- /dev/null
+> +++ b/drivers/iio/adc/mt6375-adc.c
+> @@ -0,0 +1,313 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
+> + * Type-C pins, die temperature), battery thermistor and reference voltages.
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device.h>
+> +#include <linux/errno.h>
+> +#include <linux/fwnode.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/mod_devicetable.h>
+
+The platform_device header should contain includes that mean we don't
+need this.  If we do there are more specific includes now and this
+file is going away.
+
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +#include <linux/types.h>
+> +#include <linux/units.h>
+
+> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
+> +			       unsigned int request, int *val)
 > +{
+> +	unsigned int msb;
+> +	__le16 raw;
 > +	int ret;
 > +
-> +	if (!rtc->data->reset_alarm_status)
-> +		return 0;
-> +
-> +	ret = regmap_write(rtc->regmap, rtc->addr_base + RTC_BBPU,
-> +			   RTC_BBPU_KEY | RTC_BBPU_PWREN | RTC_BBPU_RESET_AL);
+> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
 > +	if (ret)
 > +		return ret;
 > +
-> +	return mtk_rtc_write_trigger(rtc);
+> +	fsleep(1000);
+> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
+> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
+> +	return IIO_VAL_INT;
 > +}
 > +
->  static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  {
->  	struct mt6397_rtc *rtc = data;
-> @@ -52,6 +67,7 @@ static irqreturn_t mtk_rtc_irq_handler_thread(int irq, void *data)
->  		if (regmap_write(rtc->regmap, rtc->addr_base + RTC_IRQ_EN,
->  				 irqen) == 0)
->  			mtk_rtc_write_trigger(rtc);
-> +		mtk_rtc_reset_alarm_status(rtc);
->  		mutex_unlock(&rtc->lock);
->  
->  		return IRQ_HANDLED;
-> @@ -78,7 +94,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
->  	tm->tm_mday = data[RTC_OFFSET_DOM];
->  	tm->tm_wday = data[RTC_OFFSET_DOW];
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR];
-> +	tm->tm_year = data[RTC_OFFSET_YEAR] + rtc->data->year_offset;
-
-No, use start-year in your device tree.
-
->  
->  	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
->  exit:
-> @@ -120,7 +136,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
->  	data[RTC_OFFSET_DOM] = tm->tm_mday;
->  	data[RTC_OFFSET_DOW] = tm->tm_wday;
->  	data[RTC_OFFSET_MTH] = tm->tm_mon;
-> -	data[RTC_OFFSET_YEAR] = tm->tm_year;
-> +	data[RTC_OFFSET_YEAR] = tm->tm_year - rtc->data->year_offset;
->  
->  	mutex_lock(&rtc->lock);
->  	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-> @@ -166,7 +182,8 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
->  	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
->  	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
-> -	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-> +	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) +
-> +		      rtc->data->year_offset;
->  
->  	tm->tm_mon--;
->  
-> @@ -202,7 +219,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
->  				(tm->tm_mon & RTC_AL_MTH_MASK));
->  	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
-> -				(tm->tm_year & RTC_AL_YEA_MASK));
-> +				((tm->tm_year - rtc->data->year_offset) &
-> +				 RTC_AL_YEA_MASK));
->  
->  	if (alm->enabled) {
->  		ret = regmap_bulk_write(rtc->regmap,
-> @@ -217,7 +235,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
->  		ret = regmap_update_bits(rtc->regmap,
->  					 rtc->addr_base + RTC_IRQ_EN,
->  					 RTC_IRQ_EN_ONESHOT_AL,
-> -					 RTC_IRQ_EN_ONESHOT_AL);
-> +					 rtc->data->alarm_no_oneshot ?
-> +					 RTC_IRQ_EN_AL : RTC_IRQ_EN_ONESHOT_AL);
->  		if (ret < 0)
->  			goto exit;
->  	} else {
-> @@ -385,6 +404,10 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	rtc->regmap = mt6397_chip->regmap;
->  	mutex_init(&rtc->lock);
->  
-> +	ret = mtk_rtc_reset_alarm_status(rtc);
-> +	if (ret)
-> +		return dev_err_probe(&pdev->dev, ret, "Failed to reset the alarm status\n");
+> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
+> +{
+> +	unsigned int addr, regval;
+> +	__be16 be_val;
+> +	int ret, err;
 > +
->  	platform_set_drvdata(pdev, rtc);
->  
->  	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
-> @@ -405,10 +428,18 @@ static int mtk_rtc_probe(struct platform_device *pdev)
->  	device_init_wakeup(&pdev->dev, true);
->  
->  	rtc->rtc_dev->ops = &mtk_rtc_ops;
-> -	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> -	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> -	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> -	rtc->rtc_dev->set_start_time = true;
-> +	if (rtc->data->year_offset) {
-> +		/* 7 bit year counter starting in 1900 + year_offset */
-> +		rtc->rtc_dev->range_min = mktime64(1900 + rtc->data->year_offset,
-> +						   1, 1, 0, 0, 0);
-> +		rtc->rtc_dev->range_max = mktime64(1900 + rtc->data->year_offset + 127,
-> +						   12, 31, 23, 59, 59);
-> +	} else {
-> +		rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
-> +		rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
-> +		rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
-> +		rtc->rtc_dev->set_start_time = true;
-> +	}
->  
->  	ret = devm_rtc_register_device(rtc->rtc_dev);
->  	if (ret)
-> diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-> index 0f43ae61af52..019e473d6b09 100644
-> --- a/include/linux/mfd/mt6397/rtc.h
-> +++ b/include/linux/mfd/mt6397/rtc.h
-> @@ -15,6 +15,8 @@
->  #include <linux/rtc.h>
->  
->  #define RTC_BBPU               0x0000
-> +#define RTC_BBPU_PWREN         BIT(0)
-> +#define RTC_BBPU_RESET_AL      BIT(3)
->  #define RTC_BBPU_CBUSY         BIT(6)
->  #define RTC_BBPU_KEY            (0x43 << 8)
->  
-> @@ -80,6 +82,15 @@ struct mtk_rtc_spare {
->  
->  struct mtk_rtc_data {
->  	u32                     wrtgr;
-> +	/* Years between 1900 and the year 0 of the hardware, if not handled by the core */
-> +	int                     year_offset;
-> +	/* The alarm status in BBPU must be reset before the next alarm */
-> +	bool                    reset_alarm_status;
-> +	/*
-> +	 * In one-shot mode the alarm enable is cleared before the alarm
-> +	 * interrupt status is latched, so no interrupt is ever raised
-> +	 */
-> +	bool                    alarm_no_oneshot;
->  	/* Spare bytes, if not the ones of the alarm registers */
->  	const struct mtk_rtc_spare *spares;
->  	unsigned int            num_spares;
-> 
-> -- 
-> 2.56.1
-> 
-> 
+> +	guard(mutex)(&adc->lock);
+> +
+> +	if (chan == MT6375_ADC_BATON)
+Seems like a switch statement might be more natural way of expressing
+the various paths in here.
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
+> +					   MT6375_BATON_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_BIF_VREF)
+> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
+> +					   MT6375_VREF_REQUEST, val);
+> +
+> +	if (chan == MT6375_ADC_VBATMON) {
+> +		/* The battery voltage monitor runs on its own, not one-shot */
+> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				      MT6375_VBATMON_EN_MASK);
+> +		if (ret)
+> +			return ret;
+> +		fsleep(2 * MT6375_ADC_CONV_US);
+> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
+> +				      &be_val, sizeof(be_val));
+> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +					MT6375_VBATMON_EN_MASK);
+> +		if (ret || err)
+> +			return ret ?: err;
+> +	} else {
+> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					 MT6375_ONESHOT_MASK,
+> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
+> +		if (ret)
+> +			return ret;
+> +		fsleep(MT6375_ADC_CONV_US);
+> +
+> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
+> +					       regval,
+> +					       !(regval & MT6375_ONESHOT_MASK),
+> +					       MT6375_ADC_POLL_US,
+> +					       MT6375_ADC_TIMEOUT_US);
+> +		if (ret)
+> +			return ret;
+> +
+> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
+> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	*val = be16_to_cpu(be_val);
+> +	return IIO_VAL_INT;
+> +}
+
+
+> +
+> +static void mt6375_adc_disable(void *data)
+> +{
+> +	struct mt6375_adc *adc = data;
+> +
+> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
+> +}
+> +
+> +static int mt6375_adc_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct mt6375_adc *adc;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	adc = iio_priv(indio_dev);
+> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
+> +	if (!adc->regmap)
+> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
+> +
+> +	ret = devm_mutex_init(dev, &adc->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Enable the ADC with only one-shot conversions */
+> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
+> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
+> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
+> +			       &(__le16){ 0 }, sizeof(__le16));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
+This only seems to undo the effect of the first of the two calls above.
+Would it make more sense a few lines up, so immediately after that?
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name = "mt6375-adc";
+> +	indio_dev->info = &mt6375_adc_info;
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +	indio_dev->channels = mt6375_adc_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
+
