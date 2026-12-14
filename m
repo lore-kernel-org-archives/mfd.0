@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255508;
-	b=x4e/sSbBzCN/08gz3m5AKPI0fZVYArCcvZRGZ/VK5hXJE8zOtXkzs1g9zKaLITrE8yPS
-	 /DJYPf1NLBQ0nBdPTf7zhdm8lzY50ZLYSLUMpg+SR9vWDHXUnf1ADZrLv/y0h77T+xDwb
-	 pqKtz+tkmQDckj/tFQ9E6jVNN4+b1v/jm06Z3iZtXgTWLQzccp+pEw50hKh9xyeF6Y1kf
-	 rc0E1lkSFo49a8XHW37ywJwyJ4FeHiwJsCyprn+NZ9Rn+l3fvC00shsHxJgPLmpV1F44r
-	 6BxCHPGxOXBeFnSUiq15ls0bOHQjbJ2BowC0W4wEAHbuBw6QTL3HsvSdv2cdM31hNwg==
+	t=1797257605;
+	b=tEGlD+Dx2tILe1P43WaLB/bDj3hepTXlP4pXyr1V9U1ZY4lywI4rSxrqTMVjiADYkE0K
+	 t452gACtWgUdNEF+y8EBkzo+32nEtOO1q/21w6lGfyz2eK8QuzvqpCIqc35A8qK8YvTyM
+	 EcFB+ML2ndvhU6ajjfjWfVJG3/c/ZloQ+4zLz+YWmh/qKiMxJoUhevj4ZNmIP8xvHsnn+
+	 /aKswbhlPpJa/Idii5PAi/T3mBcadQ+agz2ibBRD4cnMk+TGNChrbIILU9RpaCl+UdBPz
+	 jp6h4JE8zU+ntQeX4aQnRvhGh1d0YTg39fCES3GH5H4SUG7vDe9f2H3jBciXMY97zjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255508;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:From:To:
-	 Subject:CC:X-Mailer:References:In-Reply-To;
-	bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
-	b=hBtlcbJ71CPRbRwLIZhUGe+2n2s8NNZVDWyDjxh3QzoVNgLQ/WcK2Y3hJIqCwuCFtcB9
-	 PSMDNfmcZgsxqSekRG+SaJXkjOfMGYkrMWPgbPVsHjlTY5oq25MlHBXJGye/pOpGf1xxe
-	 kj3EXSm07cofs6Jjjw7BxjNnMuoP3cEZyQooS6maUn63oO4yhDjqhmavm79QsOoJjNIsg
-	 Db+G2nIg5AYbGQoa0Gs1uoeZjPCrvY/ueTkUkzuMbP6Ms09luWr3WrpqywdzHXsVo/Tbg
-	 h5tdXZtmbWpFA5gFBgZEHGabKrY7x+rRg814Cl8Y/P++UxcuaHdhtzCFDCw+ZTrDHPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257605;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
+	b=wuDKmBqn811U8bG5BMH7MuEmnzclJTfoBpl4Y6fi9TBoVch9dWHqHA248XL/swwIysuD
+	 b7YQonas6oWu18Q600cVYW40vR2isDvlxCVk5Yl3k9VmtrIw/ZY3sMab1GNfkT7hcSmeV
+	 +X4PAYMrIgYSghFHV4Q4DkHwSs+0/A+mv2RDk0ZHU4bVTOE0ABz39YKFrz+EBAguU4bFB
+	 2Hy2HXM/qKIsPi9qH/mVZ8LzGr16kvn8ZJJQPPPNrGQazmLAkkPOmyAV68fXy7kLL79NU
+	 N7ZgQC1oTjbxK/PDgE8icJytCbbsQUb95FYr2ebOgQUnViNMAgwm7jcMlm+IxolUA/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A59E606A31D
-	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 13:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A59E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2096606A68B;
+	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797255507; x=1828791507;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   from:to:subject:cc:references:in-reply-to;
-  bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
-  b=ZR5VMSbEs6qPI0lJiiTXh95Offme/yeeUM7z//QZMX+zedf6JKILDw5T
-   e1hFviBBK+gywpjRcTOZoOYhxmYA4JKHCpRZMHuvnYCU+sV1jxszLhgCw
-   VjD4UCtzAIKvZIxjg9VI+gAuyyuQ5engewFX5bSVKVm2oNAxkBsh714Wo
-   h/G1byMa9OklljMLTCsaDA8ewQIosxmQ9uMt79e6AmmOiQCKBDjRt+25N
-   Cu47MIoTglQHlEjk1AN2TBb9ubXExGmnfIpjPVBN6TChuVK2CvYxx8Am8
-   Fk+i3Uy4DrwEUiHGC5khfu/rQeize1CtTP4+IJLxELUbl80c97yE5AaSo
-   g==;
-X-CSE-ConnectionGUID: UcrfTzXASCOAy8KDyN4+YQ==
-X-CSE-MsgGUID: FPtJVfOxRoWWufB2iIggGg==
-X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
-   d="scan'208";a="234891571"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 06:38:26 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 14 Dec 2026 06:38:25 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 14 Dec 2026 06:38:25 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzrrhV2C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE7E1F01564;
+	Mon, 14 Dec 2026 14:13:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797257605;
+	bh=pjO4BUuD/6JhMBM9EHDjJ5/m9o6X5zAn6kNpnNLnQk4=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=VzrrhV2C30q5tuSLF9sz/U7TqN2LLDJhMQu9t66BLMxbbZIHKq8Z2ErYi7tbF30+t
+	 wbr2dsrzydpn2RTbsjQgoJi+84ILyEA33MRFGQFR6XBiR+0aJJvpwfeoHgPWUrUPJz
+	 PZ4FXmLWIl34h5gYXJZJXS/ZJWetcgSFkNe9ScDJoYN36QIJ/h4XFmBR7wivxCpa47
+	 aTPXpzJ1rkt7vTlG6r7IBJrTep6ErayDd4pCTmLsMy/joNLfza+cBNnGGRUG31PGe+
+	 8TuZZCS9LXF4ZcssBfpUbymDoDHAcZ6D5gxH3y9E+9BHlZv2i9NTXORdnP8MY3Fj73
+	 Y3MxBD7a6V78g==
+Date: Mon, 14 Dec 2026 08:13:23 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -71,76 +51,67 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 14 Dec 2026 14:38:18 +0100
-Message-ID: <DNKHWHZZSMRA.2OW235QQ7QMDU@microchip.com>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: Colin Foster <colin.foster@in-advantage.com>,
-	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-Subject: Re: [PATCH v2 2/5] mfd: ocelot: Select the chip through match data
-CC: Lee Jones <lee@kernel.org>, <UNGLinuxDriver@microchip.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
-	<mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>
-X-Mailer: aerc 0.21.0
-References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-2-d0b811aebfbf@microchip.com> <axxjaB_euYx3rEcq@colin-ia-desktop>
-In-Reply-To: <axxjaB_euYx3rEcq@colin-ia-desktop>
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: linux-pm@vger.kernel.org, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ phone-devel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+ Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, linux-mediatek@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, Sebastian Reichel <sre@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ linux-iio@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
+ linux-usb@vger.kernel.org, Lee Jones <lee@kernel.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>, linux-kernel@vger.kernel.org, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
+Message-Id: <179725750951.3772266.17820698587945122517.robh@kernel.org>
+Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
 
-On Fri Dec 11, 2026 at 9:56 PM CET, Colin Foster wrote:
-> Hi Jens,
->
-> On Fri, Dec 04, 2026 at 01:02:37PM +0100, Jens Emil Schulz =C3=98stergaar=
-d wrote:
->> The SPI interface bootstrap, the chip reset and the child devices are
->> hardcoded for the VSC7512. Pass the chip through the SPI and OF match
->> data, and select the serial interface configuration target, its
->> registers, the IF_CFGSTAT readback value, the padding byte calculation,
->> the soft reset register and the child devices with a switch on the
->> chip. This prepares for adding the LAN9645x switch family.
->>=20
->> The VSC7512 soft reset defines get a VSC7512 prefix. The reset is
->> polled with regmap_read_poll_timeout(), which returns at the first
->> failed read instead of retrying until the timeout.
->>=20
->> The chip numbers start at 1, so the probe fails for a device bound
->> without match data. Otherwise there is no functional change.
->>=20
->> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaa=
-rd@microchip.com>
->
-> For the VSC7512
->
-> Tested-by: Colin Foster <colin.foster@in-advantage.com>
->
-> Also, FYI: this might be somenthing you'll see.
-> https://lore.kernel.org/all/87a599dsy7.fsf@prevas.dk/
 
-Thank you for testing the patches and the heads up. I had not seen that ser=
-ies.
-We handle the reset problem in patch 4 here. LAN9645x uses 15 padding bytes
-out of reset.
+On Sun, 13 Dec 2026 22:20:55 +0530, Venkat Yadlapati wrote:
+> The MediaTek MT6375 is an I2C power management IC for single cell
+> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
+> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
+> 
+> Add its binding, with the ADC described inline as it has no properties
+> of its own, and the header with the ADC channel numbers.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
+>  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
+>  2 files changed, 173 insertions(+)
+> 
 
-Before the reset, we configure padding bytes to 15 in the SI. This way,
-whenever the reset hits the configured padding bytes stays the same. The
-register reads 0 in either endianess, so that does not need special care.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Unfortunately this trick does not work for VSC7512, if it comes out of rese=
-t
-configured with 0 padding bytes.
+yamllint warnings/errors:
 
->
-> I never got around to updating the patch, and I believe the MDIO work
-> was dropped. It doesn't have any real observable effect on the
-> functionality, but is probably worth a clean up. If you're performing a
-> SPI reset, you might come across it.
->
-> Thanks again for the contributions!
->
-> Colin Foster
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/sound/ti,tas2557.example.dtb: audio-codec@4c (ti,tas2557): reset-gpios: [[4294967295,77,1],[4294967295,78,1]] has more than 1 item
+	from schema $id: http://devicetree.org/schemas/gpio/gpio-consumer-common.yaml
 
-Thanks,
-Emil
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+
