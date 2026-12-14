@@ -1,106 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.129.82
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214368;
-	b=iOCI6f9owbjDegsQxnkBIOC8RydHlT9Y4mIJO+XerGIRDdshDRI4qGzcfD72+W2u+4Af
-	 KOWzvNdGa9gMiP6i7pOcz26B3d4CWkP2fZvQzo+D9CgpHWDnE+yhRAJ2giCtvZyua7iBc
-	 W2JZh6meEdP1DUgfk3N522/8cbJw3J/v3Up24U2q5XFpslo9hFRz1tR8nWqua7KcZNNNI
-	 AD75ZCP8KgIbmMN2opQqP4kOjQW9WCxy4oeAAlMSYwDRIFYrkBpbmaYs67ul46FUVh8XO
-	 EKjdfPZkUCurC6moIaupc63+S1DynNMIotcWc6TSl74w11gxybsGe2GwWXREOobeAWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214368;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-Mailer;
-	bh=GDyrS0kl+fq1oRHpKdODaIyaDOk9b1UWitB8F4vPak8=;
-	b=jNJD5Q+xJ8pDAt9L8Y+wb0sQY3zY7N0iRpjHY6fzXpcruWKyKygQp52llzv8rL5fhAFu
-	 nJ0NXPkmcnrcGfZKYRQZIG/qBJ6CTD3MbPi9XirOfkN1xTxru1F4rQM7R1cWqMhTNUs5o
-	 w+eXAKfqbfUV/u2iGXGrBgyfzm7Yk8PjFeulh2Hy2L8LQ+6N2r7k7Y8ZH4WF/Utuo8mb/
-	 TBumeQ/h4cNcN9VCpdnX4veRKZMfjtYhukoLB7nhhguWtX308w4cBvedGt+ksvGM+ngCz
-	 dX2nMpsXzoymMsVnVFV1v0QNSuIwmVf+reoy3D7e8RAtfxHeTii/GAPWcmm0beUdw4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=tZ6UPSUm;
-	arc=none smtp.remote-ip=74.6.129.82
-Received: from sonic317-27.consmr.mail.bf2.yahoo.com (sonic317-27.consmr.mail.bf2.yahoo.com [74.6.129.82])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797223689;
+	b=y/91AHIWtiOzXIMOemg6gz0QkzW9iS9UE7gctB+uSlfsQFvFNRPuAWaZugn7l4Hm+Mjj
+	 j8dJ+UM0iRxF7DaNCKMFsCTzXEjWGOrSNUUy6uqYttjB0sFK9AXqGFWF8HWYHG3HejQ7K
+	 /kLaVf6FAGp6qeQGKTj4o8V7Ox88m77bgTTwxpAurZOg2ngcIU1GnO6l3LYwU6eaJ7o4m
+	 hMv/cnlK3xnSlPycDLHs9IbVxkoj48ZiryyRbMDA4YAxSjnGs8aE1cvD7Ujul+loySAoa
+	 dTIzebA9jWmZHL9aB1bHV3nbftYcMv2WlapusbE09Qc/yNiYIiqN9FiYjDn3iatT/uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797223689;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=;
+	b=zHhFAe7ZbnE+8pU7ZawkiH+BQuWTxlfrnelDVX8RWt+fzt8010bqlbVCHVPzkvIRfI5S
+	 wWAIcJ7c6Ud1eIW7+PxPpTFo6P0Qes2wrItH6tzbZ4CjgeqXShOOhHqmRHfqyuqN5kK29
+	 PIE1q7IWGrNKriXMbMGbioobGixV2rWQM3NzFqyKIYoVJJBtGh6jxGNxytVr1gQImGElG
+	 tpFEBzGQplCDYAvBC5RFdPXbCql1cI7APfX9AkoPAg0V2SxopPrILWnQg2fipY1mCzvM4
+	 FudHaMI6NnLP07Gn0qzqsY3Nwqe92PIWssNYDYr0Hoi54Kvv5PeQLNLa0PDJapKW0hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=W4spIy8x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F1A606A329
-	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 02:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66F1A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21043606A31D;
+	Mon, 14 Dec 2026 04:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21043606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=tZ6UPSUm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797214367; bh=GDyrS0kl+fq1oRHpKdODaIyaDOk9b1UWitB8F4vPak8=;
- h=Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:From:Subject:Reply-To:Content-Type;
- b=tZ6UPSUm6F0x7qHLmp12z9G1Yi6+8etTAmuftL2zZap9M5+ZRVmvxwOI3F33AEhkDsVO1j6mDD6
- B4dFRjuJWr19rOG5oh7nYAXvxdz5aT0dil7yUnVHiclFUWM2g2U407nDwEEfZAAZK5uUggpyvDFLn
- 2RbxrUqOypb1bbGe0x37QNwxfPwMbf6K4JLqenXfi6dDLfaAvNvfv0ndC/qdyl2VKCaDYt/mVYjcM
- 6w1wRQj6S1J1x1+QQ0Qk/xaEXayooGmFXeiMdYV5WRME9Ui7shHMhRrX62tb9TTd7gJbbmGynymeb
- 7FDXBdUGHFjVjWcdQFnvTPcRvIk/A9rIxYqQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797214367; bh=xKwu5Me9lbAw+CQHtxkl/4ghbrSarld3jZYHZdIjZgw=;
- h=X-Sonic-MF:Subject:From:To:Date:From:Subject; b=k2pCsPj5XowwYSbi2bb3XfDAGp4
- jWKowWIiHx6csL4NqYT20eF7z6WnvmR4e/3hq9GOsqRxT+Yrgl+xNYnZeT4UraOPZteYdE0WqzqLL
- scj1GwuL14TupfY23NQudHm1yFbhlMT5ekzNVm1I2Fdq0HmcjQCVCWjDWhEmqyyTjy8pI5VXli7/H
- IKdLZeMf+lWfDGG7Y7haxMstcuxk/FY58fg1uvlcEwOpZo/WVGyEZbFOeefsvmcgLWp3nxQzidXgm
- I7bumENYy63P8DPY9N32tCfx4ir7FE2u1c0SLi//5woUSauCkYNv20f9OgNRK7iloEkOgUMHpCel0
- IwK+A3A==
-X-YMail-OSG: QKKH4o4VM1lqLBjj9Tsv.xq1cO6sURUcs4thfpehVzS1dKIesiBWgTxdYocE3l0
- RJ_0pfXkNIhpwe3Sw5RrJWrxh7sPXLJ2zLZhEox..98tUnfz8AZmLa11rUqcQ_3BFUO2EX9A0cCi
- 9cLSj75Nuqm5yCjr9cVS66IOo1S1bCJo3xgYRXXDIXfPsXFNGvQEsuwRx8B0yBXNQjsZJ1TEzfi5
- pOxqf0tq533rn35JDHukCBiFUbms7DuP.sUo5o496WN5iMA5tkXBoNhIXX_mrXY1d8HYE.51B0Fv
- .mvEMbuQ1sGKPhG8kV3AfNBFNVZR8.fCa2JBsmNkPCDiE4qVeoAukGrk0jp0PoEFu4bVNAIBiL6j
- LWRm__LJ7xEAbDPelEryWvbNSAVY0LCZKOW56ScM.0vapgYJ9ra4_IlvCof3QDoMUVGsN3IBzXpr
- fYJBmKAAkx2UDbq5W513JE6uxuvR5LRd_Fwp02GzZZ4IdzNrOSQuLDrBnf0AIVGd3hMPUzCNGCc.
- TGOqE94cPjtBDvm2xWseJNHDxdj2DRokV3LfEqHphbwnlrQSwCRwcvFaahlwFNXEmaSMXg5jK.07
- yj4hF3Aq2ET74l1ADBm35R3IzG5Wh5woHgm6Z687TY3Xm.POOLAGdIRiK0A8G0Qoqq6B6VSJrjYA
- bXRf1hMLj5juiHK5_ZU1dSuYkM0zKABG.V6KTTR3fTq3JFzPxwrOeEiis_FBo4q142pAO7Vke.g6
- Xu7ZXhdOfcU_AnlkeUEjF64oKwquS7keywJDWSsi9VB9xKO2ys2S8RW1yKqqvdSNm9IM.Bntb9Sb
- Cxs.BUVy44HMe4qkSWkn0GTKvG6747NCLR3xlZkk3V90shV3LjCF7DGGh4VcTvSgmjV3Us68bNAi
- 9GPmXQA4VoWcOy_F8J_v6QpCTG98QdJhjsG_xYz2s4B6iSMxd_oN6eKItDprTza4ftuOqTl7ofcN
- weiYFme0W4DhkTEBfCMv6.Lw5o3vl.SU12rxL9AlZTSd7GLSrCDDkBM6_ReqVrO_dEwqG9wO1Clj
- voNoNldXOnudXgh0WVV89JkduXLRx31M9woUlcK4vFeFqbnPSg8RcimaXF87BEoiuas8MOAdBEdw
- v3tSTl67KBuNRcy0UY0.L99Ek1Su.Hm1c0N7u6LNM6xVMJIWlgDOMo3m69VoYY8QCf5uzu6Fys1X
- LK7Tj0wmRGSIH6Bk.7MPtDdKdnf.JOSrEjMP0EV6qyMjH29S5maTAq.xJ4PnrBenX6um_AV2JhFr
- mp6YH2Q2PW7aOHtEHRQBQYuLo5FxUIkL255o0YpfFXLJ9eXFxJDcaXNR57zKW4T0rNnchmYqaH4I
- qgX65VfN8_SjVmmMe8ZW1QpKo616DEvqLPrq8A7CO0AMXntoh7Bs_YJU8lMhwHbHVS6ZV.0rCeg4
- YGTN0LaASXOXzEg9pA_odL4pdjafqxFtwoBSc5cJcRxJxAWLNgboVelBz3QBvhJayc2bTe0JaS5X
- Hw5ASsQlWqylctWoP4SywgU_bfwJvcslsJGaBrESZmjSaxcIxJSwOEnhTHjjxTscAJCgJKGU5hbi
- h8SFZvyCZWI5juh374SgK3xZ3KOrnR5rxjb93wAPuWY9v.9bn99DO4PCRNl3SVwHIcp5AEIi4nmq
- OWBvEy1yd1XFBlgmtXhXIF61Szvas3LHV1W.mxCbEAlGpBnLtlWh0QxtpnzLKUyoTowxLQPbAPCp
- M3dYQ0UbHRT8NgdI4t6wvo0zX5R6_hbSP44vurs772piyBVVOHwJoSI6OIw73VP4HbP.da3pPnUu
- KzaGOqIX1CqwW0afXuk2f.Nta1YvVLattrjctRIjetwQvaDOC_5hDg__88KMMyX70aQqBXBPrLoa
- Y7nHDT8Ei1.4FlOaQi58NTP_1UtDhfQuuTRgnxU1AfK7Uk1i.ob7lPH_FO4IunWX6o_1gchIVWMm
- OIitYVEEwLuSG78Xl5C8v6A8noqVFsYk0L41MK909L4VTHZgAhZPBwsdqRYCf1ZbhrnnL4hvJuPM
- xoiWw9Ib8SVHkyVLnvxwL7FJy4JDDOqvx0OkVXS7S7Oqg5Xz8dV.6u1dOWpxp_EaOrOybNTlwtll
- l9pbp5GmS77.GM4T62MX0eYBOMILmyyt_zBk4dVzEVbkfLNjCx2oklR41OVesrcc8NZsEIqa9Ioc
- mMbk7sJfHbxYp4qmMuWtM3FK3eltRqLe1jk1plyI15XjPkZYn3FXi5PfoYIH3PJziCExO_uTHYie
- 9lBjOs.Hx7yRffUq2OMWnfKVq3snO2lYsCWLw_Ls5BdHxa9u.XdlWrQ--
-X-Sonic-MF: <sallysocial-int@yahoo.com>
-X-Sonic-ID: 5222a91e-893d-4871-ae5d-05a88bc6f4af
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.bf2.yahoo.com with HTTP; Mon, 14 Dec 2026 02:12:47 +0000
-Received: by hermes--production-bf1-8768df57c-29xxw (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5f792756697a11d1d64a523810d6fa71;
-          Mon, 14 Dec 2026 02:12:43 +0000 (UTC)
-Message-ID: <8a975535b2cdba74d301460a40bd913e1c7a72af.camel@yahoo.com>
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=W4spIy8x
+ARC-Seal: i=1; a=rsa-sha256; t=1797223674; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ZLL5UAGYB5NYc6KKH5+SNs4T4l+hwJJwUg6SPBwwh1JnIv1qGfmOlSsrq8Hn8fybxTNbTL3OLpCsJx8+oHTAbx5aNVOdMwJpuIqZaf5HUB39EtOvpZ6L5s06kYJVyVm5kUij037vJoGdqOAIX8eT61XpQ3imiSrfO7Hb0cNxC/k=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797223674; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; 
+	b=UHTPAnaVlfcDOM9qqpgPwKVXppn/NKHLzZ6cz2WG7CVZRq9DvHY8nMN5+JifyNjbLFF8FmZpw9umiT+Y1QPNVFuuxoRSuLxCKDIze4KLsmIQOYzUT4xWA96DP3Gls14/jaK0mejtiXpGabLtJmGkDyIpPZFSTfXbg36UutiRsCM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=W4spIy8xipSxG+fRO6u7xjgrWSW/2pzNU8QPlg1gTuloV20O0ivx8GYqJ8L846IG5j+RV4T5S+8J98cOGgBcLKhL7PNHMx98Vci3n3e6bg+uojdSmkrdvYBbfDKLOhQMbw4liERqp+AMzygvIzLcRgI9cbNa/NgzSYtN0U3lYfE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=tvTWFtxCn79hWh9T4i4gHW3WYHTJlFs0n7Ab/gJVe7Y=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797223671748864.6838654391232;
+	Sun, 13 Dec 2026 20:47:51 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id C516EDBA308; Mon, 14 Dec 2026 05:47:47 +0100 (CET)
+Date: Mon, 14 Dec 2026 05:47:47 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: lee@kernel.org, linux-rockchip@lists.infradead.org, ejona86@gmail.com, 
+	mfd@lists.linux.dev, linux-arm-kernel@lists.infradead.org, sallysocial-int@yahoo.com, 
+	diederik@cknow-tech.com, stable@vger.kernel.org, regressions@lists.linux.dev
 Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
  efi_power_off
-From: Sally Haj <sallysocial-int@yahoo.com>
-To: Heiko Stuebner <heiko@sntech.de>, lee@kernel.org
-Cc: linux-rockchip@lists.infradead.org, ejona86@gmail.com,
- mfd@lists.linux.dev, 	linux-arm-kernel@lists.infradead.org,
- diederik@cknow-tech.com, 	sebastian.reichel@collabora.com,
- stable@vger.kernel.org, 	regressions@lists.linux.dev
-Date: Sun, 13 Dec 2026 21:12:42 -0500
-In-Reply-To: <20261213190240.3476278-1-heiko@sntech.de>
+Message-ID: <ax90yyw13bwP3Zh8@saturn>
 References: <20261213190240.3476278-1-heiko@sntech.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -110,16 +69,112 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kwaybigy4ojkbvcq"
+Content-Disposition: inline
+In-Reply-To: <20261213190240.3476278-1-heiko@sntech.de>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.213.25
+X-ZohoMailClient: External
 
-Hi Heiko,
 
-Thanks for sending the patch. I verified this exact change on my Pine64
-Pinebook Pro (RK3399 + RK808, UEFI via U-Boot 2026.04) on top of Linux
-7.3.6, and power-off works cleanly again on both AC and battery.
+--kwaybigy4ojkbvcq
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
+ efi_power_off
+MIME-Version: 1.0
 
-Tested-by: Sally Haj <sallysocial-int@yahoo.com>
+Hi,
 
-On Sun, 2026-12-13 at 20:02 +0100, Heiko Stuebner wrote:
-> Subject:[PATCH] mfd: rk8xx: Move the poweroff handler before
-> efi_power_off
+On Sun, Dec 13, 2026 at 08:02:40PM +0100, Heiko Stuebner wrote:
+> The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
+> platforms released so far do not provide firmware-based poweroff
+> functionality in trusted-firmware-a or any other firmware-parts.
+>=20
+> On ARM64 platforms the EFI driver will always register its power-off
+> handler if firmware simply reports that efi_runtime_services are
+> available. Having basic EFI support i.e. from U-Boot helps of course
+> for things like booting generic images.
+>=20
+> So with the current status, if EFI is enabled in U-Boot, efi_power_off
+> will run before the rk8xx-based power-off, preventing actual power-off
+> and instead the system will just spin in the final empty psci_power_off
+> call to TF-A.
+>=20
+> In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
+> acpi_power_off() when necessary") the EFI firmware-driver already solved
+> a similar problem with acpi-power-off and simply set the EFI poweroff
+> handler to SYS_OFF_PRIO_FIRMWARE + 1 .
+>=20
+> So while not the most classy solution, use the same mechanism to move
+> in front of efi_power_off, by setting the rk8xx priority to
+> SYS_OFF_PRIO_FIRMWARE + 2 .
+>=20
+> The rk8xx poweroff handler is conditional on the system-power-controller
+> property and if set we can be very certain that "we" are supposed to be
+> in control of the system power-off.
+>=20
+> If future firmware variants want to do power-off-handling themself, we
+> should simply expect that the devicetree handed to the kernel does not
+> contain the system-power-controller property.
+>=20
+> Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic pha=
+se")
+> Cc: stable@vger.kernel.org
+> Cc: regressions@lists.linux.dev
+> Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62=
+803a34da4fb.camel@yahoo.com/
+> Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+> ---
+
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+
+Greetings,
+
+-- Sebastian
+
+>  drivers/mfd/rk8xx-core.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+> index 058cd4ed671a..5c2af8ddf97b 100644
+> --- a/drivers/mfd/rk8xx-core.c
+> +++ b/drivers/mfd/rk8xx-core.c
+> @@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsi=
+gned int irq, struct regmap
+>  	if (device_property_read_bool(dev, "system-power-controller") ||
+>  	    device_property_read_bool(dev, "rockchip,system-power-controller"))=
+ {
+>  		ret =3D devm_register_sys_off_handler(dev,
+> -				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
+> +				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 2,
+>  				    &rk808_power_off, rk808);
+>  		if (ret)
+>  			return dev_err_probe(dev, ret,
+> --=20
+> 2.53.0
+>=20
+
+--kwaybigy4ojkbvcq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsfdO8ACgkQ2O7X88g7
++proDBAAmFQUWA+i11YV6wNKNtNGNap1pQz8e0bENcMrsLljrBaZzCYceM3dlkvA
+zdCSo3zQReZ4xNJjObzWXd6Zes5WZeApQMEXgVrfD+064REkDxqzoSUkg9fW3sNn
+WfUbK/0MPanmb7mCEA6PUGR2vMfQcxHUdK73RxJKTJBTghgjYlmUp9q/WQa1NwTJ
+DH7beH4g6sU2kMJlptbWO+FZaQ1zVqreetvjA8u4tbXD5KtD+enTlHSiVtJ1Tf3V
+fVgWk1H1BqXPA9+kBdvBJj4CEdkDLF00HLFOiefJ5nzzXQn0WOzAFnOJNjBR7tyK
+2mdxMk3VmcASiAm2JiJsLFcx02zyBSXwjIiPwUQ+116uWYKlYJPsiitVVEWNxiRh
+8l8kSaQXIRxj/szgSg9UuetAyrCZ8tVTvB5qncPPXX+tvAsHTKvRBoymjAwLCGNk
+Sbl7iPbvCbaHW6rFt4xV6pDFwQ3G9UuBLlu/SaiX4TIW/zLLRTs+D07tiOCE7ugA
+dBlZFCAty3ix8zRmLl8cq3EoTFL33Woi5rq87w0nm4nbqPdVSHrbjPD516DfeMcz
+x6g2y4GKIkQM4QXOHglnkzNRZ46rFOj0xuCHPi6y/d0qxvBmkoYmVezpWuG5zUXj
+MuwabHIrQPcUFUc/B6DtwDc+ljqXPHzgKu+TLdftJOaHU0o8IN0=
+=LMUY
+-----END PGP SIGNATURE-----
+
+--kwaybigy4ojkbvcq--
