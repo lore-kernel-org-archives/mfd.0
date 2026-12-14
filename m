@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245845;
-	b=SMXTLs19mojPRdKvTTnuM784k/O4gL6trCfxJOTFXIxS8HcKWB5QqhyUJNNk1okqhw6n
-	 7oYaY3JQ+7zo5X1xsFGZIVrH7yuidqU5TXDuIycI5JxP3mfyqJQ+8RH/oqtMOlfUYjF3b
-	 DqjxQeGLeYUvEwaJK4KLdwL3uKQeE1BwlNyESpC8p+cwCV5Z1ZnGdv7n5+sxykdZs+jfs
-	 kyt9iWOR9Mgzw+1Xj7hqY9Bv1x1ICwF08RaNlCa7DjsgeR4RspL8Y5Rt4ra+a686Der9Y
-	 he5GqCD9DylCvrzDl5TyPyatfULRfgbaoCzQVUDcd7O8uGF1L5qNlemj0RNW9+iyc1A==
+	t=1797247547;
+	b=ZpugdqseENMiPCaA9rMqdsFLqaTHNBwwokksIhgjyyzgz4yiv/pnwhRHxTLftauP6fYL
+	 5to7pxP+rhBm/CRcVgrzCky5lMxOgVMqmJ28gnct5f9YL/dIIDJy3mH01FWzBgkuuEF9V
+	 f0WSMHSu1yv+MKW9+sNB1hYgkGaqs8HBazxw6wDDOLdERfWBjTKwfX3EDUZJfhQxx0gw8
+	 gzfqayA/drT5winwn6853IZyjBe9WGhlRma4gfiG9a7CshTynhrNikT/Sg7I4DGrnOWpN
+	 HLxLQEtOxLe/i1n+TeMIvivPEKApns0ZjWNmELiOP/WowXsU/SELsNIlyK1hhX4H+mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245845;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
-	b=ZLrCW1njo9l/eZmIig3sVcHPpZkAqq9rynjWPC+R9d25dKnrA5YSgJ0/TUfok6E9lDRz
-	 eoGWtkZHV2kwcR4zIxeaZ+El1EascMRzWQLizEUkMVyVWBYcqy+n3TKb95mP/G4gqQnb0
-	 MLpv3/x0YQbJW6zOwZSY+uiz4wvmSRkRw/L8PCHaMAGHmPQ6nf33n6Hx9KROgU/7ANDeq
-	 30z8hwUJU3ndJTqAr5BadAVZ6PRp9OEqc4no3Y9OVSEd8+wc8Og7qIRXGYMx0hBOz8z1v
-	 CbRZatLXPD8QHIC13K5Ti+3kqrJDtbye5Z5mup0OdysIt0pQ4CT5SfVVQxa4YT379iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247547;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zHMCPS7/c2r49YTyU5lqWNX8pJHkWUnL52Osorcc3oY=;
+	b=T/tTWvwXc0oyNREfMP2z9iVIbtIzdtymdLYBvdKyhiSwdcxQSEEdZ8kGTQ0oswVnh1ft
+	 4diLekErTFBB5xw+AN8zh+ggSAfqGnJQg+TK0hDMdNBfRsh4HuVXNqu8HvH1M0/pjDerA
+	 73EKG+pZ6hbYAkMJSQUxu9saqejjnC20K2WqjruFTB7pmn/3F+ftzfGe0G9PMNF86tNWu
+	 NSgYWRTq1yCTTA5UEa3O25Sm5nh6m/gpxdczxqA2jhnntfnHSDDiCCjC8GwzZDUqfCwLX
+	 poFcNg80q6zDEvTZvfE8YqN095ebl9ME856T4HZGd+ZCBXX7i7KBUiEVtM3rAmudhlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OJoOGjYU;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6DA606A31D;
-	Mon, 14 Dec 2026 10:57:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAE4606A6AA
+	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 11:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDAE4606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA111F01563;
-	Mon, 14 Dec 2026 10:57:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245844;
-	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=REyKWH48QD7bJros8vImqRdekW6ELNCMrN8ldVl5gGH1GPTaL3xv4b0OucHY8lTGk
-	 aOJcvWZh3KN5gs4k+GMROcjwMIcUOpPklVzi22N2IdqnY4SDAVq2wi6XtgwhQUjatJ
-	 5Rb+ugZd8HhUwA3IJr73ivDnrMsQgZGqFVciyezFFp7YXzG8v1D4JwOKnlkCk+qvv4
-	 fVHwqsMfS02k8jo2zyoPRi8dx98mpMffa9Zg/z+yXU6T9ppTdEODUn2m0TvMJz6YUm
-	 br/VHUHfNQDPrAfjkaI0rQ2JOla4VngOLuljHGSNoeBcXfryiScIIgexgr8cVy71cr
-	 jltyBTaLsJ9rw==
-Date: Mon, 14 Dec 2026 10:57:18 +0000
-From: Lee Jones <lee@kernel.org>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodms.org>,
-	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	stable@vger.kernel.org, mfd@lists.linux.dev,
-	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
- provider
-Message-ID: <20261214105718.GH4353@kernel.org>
-References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
- <20261211051729.542007-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OJoOGjYU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797247542; x=1797506742;
+	bh=zHMCPS7/c2r49YTyU5lqWNX8pJHkWUnL52Osorcc3oY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=OJoOGjYUcgYhWeLOhGcDIkeE7pcuBHgsI6DV4hZkCYctGoSWOfvB+Ch7kPH11XFaH
+	 QFrCQ6D8Ff0nuAPNA9jY0tpwgaKT3G8TDKYHUWmGN/P1Q1XUDjAMiOU0zlOanJPSKM
+	 W/kPG6RKmQgHKulRCAX9sekjEzstGgaLEQDu3uNMuFS03zuStKcqd4swt5tKTyk5xy
+	 EcVzTFecRYQepBUNQ7S/k81qgAKKBoQ53lWK+YWKj6CwnZrnAdyw+4Y+GY6E+vER8C
+	 I4o3AxbbMmY82n3MIzCfYtSoNLw/kuR6NaX2TV0ClyG/fLU99wENxGy5BEgiEivOS0
+	 fXdjqYF8fbrBg==
+Date: Mon, 14 Dec 2026 11:25:37 +0000
+To: bengris32@protonmail.ch
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 4/5] pmdomain: mediatek: Add support for MT6797
+Message-ID: <WgtFZzztuTet4alqG0J9cFg3JfE52viFGxyfQ6Aj9cvJcOM8Mo5KLmFU4QVTbYEN2IrK7NTgwgN5NaksJ9_GITK-Miu2p06eAqEujyZhdZQ=@protonmail.com>
+In-Reply-To: <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch> <20261213-mt6797-power-domains-v1-4-2bb5854f6ed2@protonmail.ch>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: f2a367b10923eba10e0d7aabc898fa31aaf290ee
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -70,76 +64,33 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 11 Dec 2026, ShanShanZhang wrote:
+On Sunday, December 13th, 2026 at 5:26 PM, Ben Grisdale via B4 Relay <devnu=
+ll+bengris32.protonmail.ch@kernel.org> wrote:
 
-> The EN7581 GPIO system controller is described as a generic syscon.
-> The pinctrl and PWM children fetch their shared regmap from the parent
-> DT node. Child probe order therefore determines which driver creates
-> the regmap.
-> 
-> The pinctrl driver calls device_node_to_regmap() on its parent node.
-> The IRQ core holds the raw interrupt descriptor lock and then calls
-> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
-> and write helpers, so the access path is:
-> 
->   raw desc->lock
->     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
->       -> regmap helpers
->         -> generic syscon regmap lock
-> 
-> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
-> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
-> regmap only in the pinctrl probe is not robust: any child can create
-> the generic regmap first, in which case
-> of_syscon_register_regmap() fails with -EEXIST.
-> 
-> Add a dedicated SoC provider driver and register a raw-spinlock regmap
-> before the pinctrl and PWM platform drivers probe. Force its probe to
-> be synchronous and select it from the EN7581 pinctrl so disabling the
-> provider cannot silently restore the broken generic map. Restrict the
-> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
-> 32-bit Airoha SoCs.
-> 
-> Keep the generic syscon DT ABI by accepting any reg window of at least
-> one 32-bit register and deriving max_register from its actual size
-> instead of requiring exactly 0xc0 bytes.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
-> Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+> From: Ben Grisdale <bengris32@protonmail.ch>
+>=20
+> Define the MT6797 power domains for the mtk-pm-domains driver.
+>=20
+> Compared to the legacy mtk-scpsys driver, this also adds the MFG and
+> MFG_COREx domains. The MFG_COREx domains have their SRAM power-down
+> bits in their own control registers, while their ACK bits, along with
+> the SRAM power-down and ACK bits for the main MFG domain, reside in a
+> shared MFG_SRAM_CON register.
+>=20
+> The MFG domains are kept off by default because MFG and MFG_ASYNC
+> require the VGPU and GPU SRAM supplies, which are not yet supported
+> in the tree. Later patches will add MTK_SCPD_DOMAIN_SUPPLY to these
+> domains together with their regulators, but for now they are left
+> without it so that the driver can still probe on existing boards.
+>=20
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 > ---
-> Changes in v3:
-> - Accept DT reg windows other than 0xc0 bytes and derive max_register
->   from the actual resource size.
-> - Move the regmap-only provider to drivers/soc/airoha/.
-> - Add HAS_IOMEM to the selected EN7581 pinctrl dependency.
-> - Include linux/ioport.h directly.
-> 
-> Link: https://lore.kernel.org/all/20261210074442.386124-1-shanshanzhang711@gmail.com/
-> Link: https://lore.kernel.org/all/sashiko-outbox-260471@kernel.org/
-> ---
->  drivers/pinctrl/airoha/Kconfig                |  2 +
->  drivers/soc/Kconfig                           |  1 +
->  drivers/soc/Makefile                          |  1 +
->  drivers/soc/airoha/Kconfig                    | 13 +++
->  drivers/soc/airoha/Makefile                   |  3 +
->  .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
->  6 files changed, 107 insertions(+)
->  create mode 100644 drivers/soc/airoha/Kconfig
->  create mode 100644 drivers/soc/airoha/Makefile
->  create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
 
-Firstly, please do not send subsequent versions in reply to older ones.
-They get real confusing, real fast!
+Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
+)
 
-Also, this is a complete pivot in strategy, so shouldn't really have
-been treated as a whole new submission in its own right.
-
--- 
-Lee Jones
+Best regards,
+Roman
