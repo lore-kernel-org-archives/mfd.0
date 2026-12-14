@@ -1,99 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797245319;
-	b=lfaEy5c0q+YVNDah3TBLP5qAaHV1mMrArqQaeXFCuGB2ImJzanOhOhSyrISX9qntF4ih
-	 A+c27iS3N+8qLSiqgYapbPUPU8uiJRfVlN9oVC+s+NYfE9EqNjKKwkCAZELG2WMeKdvQI
-	 7FfkZKAAyh9tTMtE/PK0ePMo5STQw+XYE5UojRnJJKuZMLgvcEZ7z/EENKFNH6Im+G7tX
-	 8lQKxwwy4tUqxH+t7qRQQX9tvypo0O0mcWOVdToQpGS7xg3sLT5CuHgNB+Pt2xkeQfCtt
-	 C8m8+KoYraLnLvXXnkRyDgstPq7JZTtdu3R4wGzPtAD0O60meC6e2MYS/rHk5hflPxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245319;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vGMAverr+LC+l4J28Nfu2c/ofN5euJ1BgCjhRb9aF1Q=;
-	b=OYzWeN1Nf5WOtKdhUx4JPZrWoARYDO6VjW60MY/ulSZCBaEjPl8tfzVfQof4fUSqVCe2
-	 Zuma5+1gg01gQc4o1X8TMZZqBkPtotUAFamkMvdDfzZYhQcf2TB4XgyrfOGCLljsr8l4N
-	 iYzAiQv95h8qDu7hBEWlGHo+hdzvW5uyIwuypLz2RsqRagOySTB+VbweDyaCUcEHm8JVc
-	 SNYRjToDUZWrslqRkLPvNqHg6pu2IqWXb+6JvpEOxo/CjyQq6rfAQDhlhUN+qGi8Ohtqj
-	 GvgAPYdZMVs3k7W7nLO7ycJWEVdzRJDxRAI3l8rA9L19EYDo0UCAKg3cO708fswqamQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=cfrgTZTY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.16
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013016.outbound.protection.outlook.com [52.101.72.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797245845;
+	b=SMXTLs19mojPRdKvTTnuM784k/O4gL6trCfxJOTFXIxS8HcKWB5QqhyUJNNk1okqhw6n
+	 7oYaY3JQ+7zo5X1xsFGZIVrH7yuidqU5TXDuIycI5JxP3mfyqJQ+8RH/oqtMOlfUYjF3b
+	 DqjxQeGLeYUvEwaJK4KLdwL3uKQeE1BwlNyESpC8p+cwCV5Z1ZnGdv7n5+sxykdZs+jfs
+	 kyt9iWOR9Mgzw+1Xj7hqY9Bv1x1ICwF08RaNlCa7DjsgeR4RspL8Y5Rt4ra+a686Der9Y
+	 he5GqCD9DylCvrzDl5TyPyatfULRfgbaoCzQVUDcd7O8uGF1L5qNlemj0RNW9+iyc1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245845;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
+	b=ZLrCW1njo9l/eZmIig3sVcHPpZkAqq9rynjWPC+R9d25dKnrA5YSgJ0/TUfok6E9lDRz
+	 eoGWtkZHV2kwcR4zIxeaZ+El1EascMRzWQLizEUkMVyVWBYcqy+n3TKb95mP/G4gqQnb0
+	 MLpv3/x0YQbJW6zOwZSY+uiz4wvmSRkRw/L8PCHaMAGHmPQ6nf33n6Hx9KROgU/7ANDeq
+	 30z8hwUJU3ndJTqAr5BadAVZ6PRp9OEqc4no3Y9OVSEd8+wc8Og7qIRXGYMx0hBOz8z1v
+	 CbRZatLXPD8QHIC13K5Ti+3kqrJDtbye5Z5mup0OdysIt0pQ4CT5SfVVQxa4YT379iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC45E606A338
-	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 10:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC45E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6DA606A31D;
+	Mon, 14 Dec 2026 10:57:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=cfrgTZTY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DEylUSkdpddCgBxYSxXPJpbU0AN+M0/0HX35Tbwi7nf1/RFqqLStPd9qLxaAqs3tFIUejUsibRaoz8QPPWjV83rdTZCDw7tszLkXcDdRZCsM9sG8rDUBFqV2HsUi6xmogJM1AhaCddUVkYv6EPduI+Gpw5FxX1PWFMu+f1wjuqwHLsXCvLZx1n/3UDX77Ngr24sEi7i+WWWxxmAR2gOxD3ak/EGpmPgMO0SQp2kqrQ1NtX63RjhbuiSDNVl+KyAZ53wCSTvAs4tM8EtZPWpC4z/L2RNOQMpw/q0i2dZW7WABijWphzrvOp28+QLBUf5OT3NCfQlXuP6A4SaVO6baZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vGMAverr+LC+l4J28Nfu2c/ofN5euJ1BgCjhRb9aF1Q=;
- b=i6drxkMlK61teFZpf7Jf7Uk1eftmSBfb8g2+Clec6UH4+0/gY7CY4QELHMiuiAa0rLpcUG11l8yBh5DO23BWQOa9lXaa4VVUdeLtk58shhIj6XAZyftvwLvWSlGmNh+QVphoJ8Y7CyhPukg/DtYOtQpiaE62QlAPjVXQ5H/lhmZPz2KN/QWItYaobO364GiElYlAyFmw+kpxnL6irSRgD9EKRnWVcUYg8+ukO2PjZ5fnjxMwK+qe2PBcX0kr1qqhfCmJ5/Cu1GsS5U9o6YShutpARzKhdN/zHy0l4Re6H+6RS/r40pAhyuVtCINwmqBrKAA4iRxiBWmJ045uTCTYAA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=teslabs.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vGMAverr+LC+l4J28Nfu2c/ofN5euJ1BgCjhRb9aF1Q=;
- b=cfrgTZTYgzG+++SJ7tjWCV337+6OikdOGny4BzG7FuO+KOsLY9q1j2AZFGLMzTY1KWRAdthWVWZU5MD5enPBLEACCUdOgKc8WQam5qbAtYhUr8WNsMnWEYSZ/S0M5xYPNMokdmQRIYkkXYtcIPfCkLHcYCj2+Sqs3V/GCG4FSdWcTFl8ojj07Ct4pfN/dLOqfJ+FYLXwVZJC8A4t6RYbxVL9jWOKEkRB4vANP138H2XlFsDs+mBYMKtQMevDoToj4VMqznchlYA2in9PoxWJTji1bX6Ms8061kzL++LAFBEBG7FZ0D8jui4b66Gp2o5cQEUJ4qR02Sjurxpqr7T2Gg==
-Received: from FR4P281CA0183.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:ca::6) by
- DU0PR10MB6225.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:3ec::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.2; Mon, 14 Dec 2026 10:48:20 +0000
-Received: from MI3PEPF0000849B.eurprd03.prod.outlook.com
- (2603:10a6:d10:ca:cafe::7b) by FR4P281CA0183.outlook.office365.com
- (2603:10a6:d10:ca::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Mon, 14
- Dec 2026 10:48:20 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MI3PEPF0000849B.mail.protection.outlook.com (10.167.240.186) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 10:48:19 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 11:49:37 +0100
-Received: from [10.48.86.251] (10.48.86.251) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 11:48:13 +0100
-Message-ID: <7e7c06e3-3d3d-4e5d-88be-9b2c339e640e@foss.st.com>
-Date: Mon, 14 Dec 2026 11:48:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REyKWH48
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA111F01563;
+	Mon, 14 Dec 2026 10:57:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797245844;
+	bh=b2fycIcmO8SU2H0OTToLagtyX3+2NjfHYpv+Nn2CcOc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=REyKWH48QD7bJros8vImqRdekW6ELNCMrN8ldVl5gGH1GPTaL3xv4b0OucHY8lTGk
+	 aOJcvWZh3KN5gs4k+GMROcjwMIcUOpPklVzi22N2IdqnY4SDAVq2wi6XtgwhQUjatJ
+	 5Rb+ugZd8HhUwA3IJr73ivDnrMsQgZGqFVciyezFFp7YXzG8v1D4JwOKnlkCk+qvv4
+	 fVHwqsMfS02k8jo2zyoPRi8dx98mpMffa9Zg/z+yXU6T9ppTdEODUn2m0TvMJz6YUm
+	 br/VHUHfNQDPrAfjkaI0rQ2JOla4VngOLuljHGSNoeBcXfryiScIIgexgr8cVy71cr
+	 jltyBTaLsJ9rw==
+Date: Mon, 14 Dec 2026 10:57:18 +0000
+From: Lee Jones <lee@kernel.org>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodms.org>,
+	Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	stable@vger.kernel.org, mfd@lists.linux.dev,
+	linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: Re: [PATCH v3] soc: airoha: Add EN7581 GPIO system controller
+ provider
+Message-ID: <20261214105718.GH4353@kernel.org>
+References: <20261210074442.386124-1-shanshanzhang711@gmail.com>
+ <20261211051729.542007-1-shanshanzhang711@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -103,83 +70,76 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: mfd: st,stm32-lptimer: add resets
-To: Gerard Marull-Paretas <gerard@teslabs.com>, Lee Jones <lee@kernel.org>
-CC: Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, <mfd@lists.linux.dev>,
-	<devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-References: <20261125132225.90891-1-gerard@teslabs.com>
-Content-Language: en-US
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-In-Reply-To: <20261125132225.90891-1-gerard@teslabs.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF0000849B:EE_|DU0PR10MB6225:EE_
-X-MS-Office365-Filtering-Correlation-Id: 22497d4b-d19c-4212-19cb-08df59cfc48d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|56012099006|11063799006|22082099003|18002099003|261021121427099003|261102123227099003|261026121527099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	nz2dWfAvlJaCiPWZbMXYCqzxyqhSW7THyDwceE36mYWXM412Di8F5+9io3m82ysuXOGk3LNMej8KuGUuDlL2osjCtMuCBq3DyLAMQ6l0ZIKK/NlZCGsmZ1Whp9xYWVBaqIHCmqO5yInGsfCQ6hDFUGyOy4FrqT3j042QnufXvfPK49in2truslGdtw2bw+taHrrHMgsEl0o16KnAiDGmWlZ1hWyb5IwHhq4PZau349IX0hhOsh5RRWY8sB08r3ASQmYzgKm3DbwiAnYSVP6nXFnpNl9XHNtYtIVq+YB8o6XYVIYDApkMI8vl/cfbA2OLVoZLeofuu4VhBwnddKtKdmjtHRhvR7Naj4JpmT/Ffo7d0T+VNrXzZXCDShWSwAQJBFynJNc6UcQeDKZkmUNU3yoWRgGdstAlFkt2/Po0cuolxSHX7xIR0LLZYOYqSnii09Y8kWn7nrgOc8UUZIIueoX7p2xQnIAlRA/JvgvJu3aectleqr0Zz4McYPKtCeMYwyvBTCaW7ok5jGIXcfa65Q8dc6oXP4UNL107sszD1o/E3dzosZthr7tdleGuDzfyxXpyRTXmiGuzln8Ep1QBZyPanJCjln5OB8H4VigjLtywD5vrh+acsEqCvuY/UXOPnaOg0kcHSSA1nyZVJB0rmzCA3m/Z+soCZPnZpmA+BNXzQOPsMMOkewGbS5hLL6tgpHfU/GpD0jySGqvBx/Zyyg==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(56012099006)(11063799006)(22082099003)(18002099003)(261021121427099003)(261102123227099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	88K0yOaQOfy59RQMKgIFzvD3+dXfrBU8p3A0d7ZHJhICSfK+7pdiF2ajr4sRZybruiz/yhd+xATdUUqkfW41eoZ3NQLSn8bNyQTTHNqnwMrX93W2kH/fQgFDyFd5HU1mdZaca/+mxZMV/DejIwCHywzPAkuQsGRAh0mTFZAywvOgkq83SRHkDFnl3a09d80PD2LqrvnfY9NdP2ffiAE6wFvikZFxDDxowIHF8vYi7ZzS+6akRa3ijMiCNa2vpqgDiDYIc155XenTJ+RK5009gOihECHRTQyH7CXGJ/4pGX+g941rNrAVqtlhdHaZJjPwxoo+V94gx0Sv2zUe409ghF39m9pLt+gpXTkBbtO6Z6A62yIzobsB8iw1ueWHYq32p2otfr58kM2bImkn+WS6ldxXo0lm+A0fEHISce+jUH3SGHJBNuhZp0CI+QcoxP/d
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 10:48:19.9864
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 22497d4b-d19c-4212-19cb-08df59cfc48d
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000849B.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB6225
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211051729.542007-1-shanshanzhang711@gmail.com>
 
-On 11/25/26 14:22, Gerard Marull-Paretas wrote:
-> The RCC has a reset line per LPTIM. The STM32H7 errata (ES0445, 2.17.1)
-> advise resetting an LPTIM through the RCC rather than clearing its
-> ENABLE bit, which may leave its interrupt stuck and keep the device out
-> of Stop. Allow a reset.
+On Fri, 11 Dec 2026, ShanShanZhang wrote:
+
+> The EN7581 GPIO system controller is described as a generic syscon.
+> The pinctrl and PWM children fetch their shared regmap from the parent
+> DT node. Child probe order therefore determines which driver creates
+> the regmap.
 > 
-> PebbleOS, whose STM32H747 port uses an LPTIM of each core as its system
-> timer, describes and uses these resets.
+> The pinctrl driver calls device_node_to_regmap() on its parent node.
+> The IRQ core holds the raw interrupt descriptor lock and then calls
+> the GPIO irq_chip callbacks. Those callbacks use regmap update, clear
+> and write helpers, so the access path is:
 > 
-> Signed-off-by: Gerard Marull-Paretas <gerard@teslabs.com>
+>   raw desc->lock
+>     -> airoha_irq_unmask()/airoha_irq_mask()/airoha_irq_ack()
+>       -> regmap helpers
+>         -> generic syscon regmap lock
+> 
+> The pinctrl GPIO IRQ callbacks run in atomic context, but the generic
+> syscon regmap uses a sleeping lock under PREEMPT_RT. Creating the raw
+> regmap only in the pinctrl probe is not robust: any child can create
+> the generic regmap first, in which case
+> of_syscon_register_regmap() fails with -EEXIST.
+> 
+> Add a dedicated SoC provider driver and register a raw-spinlock regmap
+> before the pinctrl and PWM platform drivers probe. Force its probe to
+> be synchronous and select it from the EN7581 pinctrl so disabling the
+> provider cannot silently restore the broken generic map. Restrict the
+> driver to ARM64 Airoha platforms to avoid enabling it for unrelated
+> 32-bit Airoha SoCs.
+> 
+> Keep the generic syscon DT ABI by accepting any reg window of at least
+> one 32-bit register and deriving max_register from its actual size
+> instead of requiring exactly 0xc0 bytes.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 1c8ace2d0725 ("pinctrl: airoha: Add support for EN7581 SoC")
+> Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 > ---
->  Documentation/devicetree/bindings/mfd/st,stm32-lptimer.yaml | 3 +++
->  1 file changed, 3 insertions(+)
-
-Hi Gerard,
-
-Acked-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-
-Thanks,
-Fabrice
-
+> Changes in v3:
+> - Accept DT reg windows other than 0xc0 bytes and derive max_register
+>   from the actual resource size.
+> - Move the regmap-only provider to drivers/soc/airoha/.
+> - Add HAS_IOMEM to the selected EN7581 pinctrl dependency.
+> - Include linux/ioport.h directly.
 > 
-> diff --git a/Documentation/devicetree/bindings/mfd/st,stm32-lptimer.yaml b/Documentation/devicetree/bindings/mfd/st,stm32-lptimer.yaml
-> index 4eabafb8079d..412060d3f167 100644
-> --- a/Documentation/devicetree/bindings/mfd/st,stm32-lptimer.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/st,stm32-lptimer.yaml
-> @@ -41,6 +41,9 @@ properties:
->    interrupts:
->      maxItems: 1
->  
-> +  resets:
-> +    maxItems: 1
-> +
->    "#address-cells":
->      const: 1
->  
+> Link: https://lore.kernel.org/all/20261210074442.386124-1-shanshanzhang711@gmail.com/
+> Link: https://lore.kernel.org/all/sashiko-outbox-260471@kernel.org/
+> ---
+>  drivers/pinctrl/airoha/Kconfig                |  2 +
+>  drivers/soc/Kconfig                           |  1 +
+>  drivers/soc/Makefile                          |  1 +
+>  drivers/soc/airoha/Kconfig                    | 13 +++
+>  drivers/soc/airoha/Makefile                   |  3 +
+>  .../soc/airoha/airoha-en7581-gpio-sysctl.c    | 87 +++++++++++++++++++
+>  6 files changed, 107 insertions(+)
+>  create mode 100644 drivers/soc/airoha/Kconfig
+>  create mode 100644 drivers/soc/airoha/Makefile
+>  create mode 100644 drivers/soc/airoha/airoha-en7581-gpio-sysctl.c
 
+Firstly, please do not send subsequent versions in reply to older ones.
+They get real confusing, real fast!
+
+Also, this is a complete pivot in strategy, so shouldn't really have
+been treated as a whole new submission in its own right.
+
+-- 
+Lee Jones
