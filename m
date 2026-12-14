@@ -1,69 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.129.82
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797208339;
-	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
-	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
-	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
-	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
-	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
+	t=1797214368;
+	b=iOCI6f9owbjDegsQxnkBIOC8RydHlT9Y4mIJO+XerGIRDdshDRI4qGzcfD72+W2u+4Af
+	 KOWzvNdGa9gMiP6i7pOcz26B3d4CWkP2fZvQzo+D9CgpHWDnE+yhRAJ2giCtvZyua7iBc
+	 W2JZh6meEdP1DUgfk3N522/8cbJw3J/v3Up24U2q5XFpslo9hFRz1tR8nWqua7KcZNNNI
+	 AD75ZCP8KgIbmMN2opQqP4kOjQW9WCxy4oeAAlMSYwDRIFYrkBpbmaYs67ul46FUVh8XO
+	 EKjdfPZkUCurC6moIaupc63+S1DynNMIotcWc6TSl74w11gxybsGe2GwWXREOobeAWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
-	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
-	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
-	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
-	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
-	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214368;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-Mailer;
+	bh=GDyrS0kl+fq1oRHpKdODaIyaDOk9b1UWitB8F4vPak8=;
+	b=jNJD5Q+xJ8pDAt9L8Y+wb0sQY3zY7N0iRpjHY6fzXpcruWKyKygQp52llzv8rL5fhAFu
+	 nJ0NXPkmcnrcGfZKYRQZIG/qBJ6CTD3MbPi9XirOfkN1xTxru1F4rQM7R1cWqMhTNUs5o
+	 w+eXAKfqbfUV/u2iGXGrBgyfzm7Yk8PjFeulh2Hy2L8LQ+6N2r7k7Y8ZH4WF/Utuo8mb/
+	 TBumeQ/h4cNcN9VCpdnX4veRKZMfjtYhukoLB7nhhguWtX308w4cBvedGt+ksvGM+ngCz
+	 dX2nMpsXzoymMsVnVFV1v0QNSuIwmVf+reoy3D7e8RAtfxHeTii/GAPWcmm0beUdw4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=tZ6UPSUm;
+	arc=none smtp.remote-ip=74.6.129.82
+Received: from sonic317-27.consmr.mail.bf2.yahoo.com (sonic317-27.consmr.mail.bf2.yahoo.com [74.6.129.82])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
-	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F1A606A329
+	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 02:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66F1A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
-	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797208338;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
-	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
-	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
-	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
-	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
-	 w7HIvybT6CeTw==
-Date: Mon, 14 Dec 2026 00:32:09 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Venkat Yadlapati via B4 Relay
- <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
-Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
-In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
-	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=tZ6UPSUm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797214367; bh=GDyrS0kl+fq1oRHpKdODaIyaDOk9b1UWitB8F4vPak8=;
+ h=Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=tZ6UPSUm6F0x7qHLmp12z9G1Yi6+8etTAmuftL2zZap9M5+ZRVmvxwOI3F33AEhkDsVO1j6mDD6
+ B4dFRjuJWr19rOG5oh7nYAXvxdz5aT0dil7yUnVHiclFUWM2g2U407nDwEEfZAAZK5uUggpyvDFLn
+ 2RbxrUqOypb1bbGe0x37QNwxfPwMbf6K4JLqenXfi6dDLfaAvNvfv0ndC/qdyl2VKCaDYt/mVYjcM
+ 6w1wRQj6S1J1x1+QQ0Qk/xaEXayooGmFXeiMdYV5WRME9Ui7shHMhRrX62tb9TTd7gJbbmGynymeb
+ 7FDXBdUGHFjVjWcdQFnvTPcRvIk/A9rIxYqQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797214367; bh=xKwu5Me9lbAw+CQHtxkl/4ghbrSarld3jZYHZdIjZgw=;
+ h=X-Sonic-MF:Subject:From:To:Date:From:Subject; b=k2pCsPj5XowwYSbi2bb3XfDAGp4
+ jWKowWIiHx6csL4NqYT20eF7z6WnvmR4e/3hq9GOsqRxT+Yrgl+xNYnZeT4UraOPZteYdE0WqzqLL
+ scj1GwuL14TupfY23NQudHm1yFbhlMT5ekzNVm1I2Fdq0HmcjQCVCWjDWhEmqyyTjy8pI5VXli7/H
+ IKdLZeMf+lWfDGG7Y7haxMstcuxk/FY58fg1uvlcEwOpZo/WVGyEZbFOeefsvmcgLWp3nxQzidXgm
+ I7bumENYy63P8DPY9N32tCfx4ir7FE2u1c0SLi//5woUSauCkYNv20f9OgNRK7iloEkOgUMHpCel0
+ IwK+A3A==
+X-YMail-OSG: QKKH4o4VM1lqLBjj9Tsv.xq1cO6sURUcs4thfpehVzS1dKIesiBWgTxdYocE3l0
+ RJ_0pfXkNIhpwe3Sw5RrJWrxh7sPXLJ2zLZhEox..98tUnfz8AZmLa11rUqcQ_3BFUO2EX9A0cCi
+ 9cLSj75Nuqm5yCjr9cVS66IOo1S1bCJo3xgYRXXDIXfPsXFNGvQEsuwRx8B0yBXNQjsZJ1TEzfi5
+ pOxqf0tq533rn35JDHukCBiFUbms7DuP.sUo5o496WN5iMA5tkXBoNhIXX_mrXY1d8HYE.51B0Fv
+ .mvEMbuQ1sGKPhG8kV3AfNBFNVZR8.fCa2JBsmNkPCDiE4qVeoAukGrk0jp0PoEFu4bVNAIBiL6j
+ LWRm__LJ7xEAbDPelEryWvbNSAVY0LCZKOW56ScM.0vapgYJ9ra4_IlvCof3QDoMUVGsN3IBzXpr
+ fYJBmKAAkx2UDbq5W513JE6uxuvR5LRd_Fwp02GzZZ4IdzNrOSQuLDrBnf0AIVGd3hMPUzCNGCc.
+ TGOqE94cPjtBDvm2xWseJNHDxdj2DRokV3LfEqHphbwnlrQSwCRwcvFaahlwFNXEmaSMXg5jK.07
+ yj4hF3Aq2ET74l1ADBm35R3IzG5Wh5woHgm6Z687TY3Xm.POOLAGdIRiK0A8G0Qoqq6B6VSJrjYA
+ bXRf1hMLj5juiHK5_ZU1dSuYkM0zKABG.V6KTTR3fTq3JFzPxwrOeEiis_FBo4q142pAO7Vke.g6
+ Xu7ZXhdOfcU_AnlkeUEjF64oKwquS7keywJDWSsi9VB9xKO2ys2S8RW1yKqqvdSNm9IM.Bntb9Sb
+ Cxs.BUVy44HMe4qkSWkn0GTKvG6747NCLR3xlZkk3V90shV3LjCF7DGGh4VcTvSgmjV3Us68bNAi
+ 9GPmXQA4VoWcOy_F8J_v6QpCTG98QdJhjsG_xYz2s4B6iSMxd_oN6eKItDprTza4ftuOqTl7ofcN
+ weiYFme0W4DhkTEBfCMv6.Lw5o3vl.SU12rxL9AlZTSd7GLSrCDDkBM6_ReqVrO_dEwqG9wO1Clj
+ voNoNldXOnudXgh0WVV89JkduXLRx31M9woUlcK4vFeFqbnPSg8RcimaXF87BEoiuas8MOAdBEdw
+ v3tSTl67KBuNRcy0UY0.L99Ek1Su.Hm1c0N7u6LNM6xVMJIWlgDOMo3m69VoYY8QCf5uzu6Fys1X
+ LK7Tj0wmRGSIH6Bk.7MPtDdKdnf.JOSrEjMP0EV6qyMjH29S5maTAq.xJ4PnrBenX6um_AV2JhFr
+ mp6YH2Q2PW7aOHtEHRQBQYuLo5FxUIkL255o0YpfFXLJ9eXFxJDcaXNR57zKW4T0rNnchmYqaH4I
+ qgX65VfN8_SjVmmMe8ZW1QpKo616DEvqLPrq8A7CO0AMXntoh7Bs_YJU8lMhwHbHVS6ZV.0rCeg4
+ YGTN0LaASXOXzEg9pA_odL4pdjafqxFtwoBSc5cJcRxJxAWLNgboVelBz3QBvhJayc2bTe0JaS5X
+ Hw5ASsQlWqylctWoP4SywgU_bfwJvcslsJGaBrESZmjSaxcIxJSwOEnhTHjjxTscAJCgJKGU5hbi
+ h8SFZvyCZWI5juh374SgK3xZ3KOrnR5rxjb93wAPuWY9v.9bn99DO4PCRNl3SVwHIcp5AEIi4nmq
+ OWBvEy1yd1XFBlgmtXhXIF61Szvas3LHV1W.mxCbEAlGpBnLtlWh0QxtpnzLKUyoTowxLQPbAPCp
+ M3dYQ0UbHRT8NgdI4t6wvo0zX5R6_hbSP44vurs772piyBVVOHwJoSI6OIw73VP4HbP.da3pPnUu
+ KzaGOqIX1CqwW0afXuk2f.Nta1YvVLattrjctRIjetwQvaDOC_5hDg__88KMMyX70aQqBXBPrLoa
+ Y7nHDT8Ei1.4FlOaQi58NTP_1UtDhfQuuTRgnxU1AfK7Uk1i.ob7lPH_FO4IunWX6o_1gchIVWMm
+ OIitYVEEwLuSG78Xl5C8v6A8noqVFsYk0L41MK909L4VTHZgAhZPBwsdqRYCf1ZbhrnnL4hvJuPM
+ xoiWw9Ib8SVHkyVLnvxwL7FJy4JDDOqvx0OkVXS7S7Oqg5Xz8dV.6u1dOWpxp_EaOrOybNTlwtll
+ l9pbp5GmS77.GM4T62MX0eYBOMILmyyt_zBk4dVzEVbkfLNjCx2oklR41OVesrcc8NZsEIqa9Ioc
+ mMbk7sJfHbxYp4qmMuWtM3FK3eltRqLe1jk1plyI15XjPkZYn3FXi5PfoYIH3PJziCExO_uTHYie
+ 9lBjOs.Hx7yRffUq2OMWnfKVq3snO2lYsCWLw_Ls5BdHxa9u.XdlWrQ--
+X-Sonic-MF: <sallysocial-int@yahoo.com>
+X-Sonic-ID: 5222a91e-893d-4871-ae5d-05a88bc6f4af
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.bf2.yahoo.com with HTTP; Mon, 14 Dec 2026 02:12:47 +0000
+Received: by hermes--production-bf1-8768df57c-29xxw (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5f792756697a11d1d64a523810d6fa71;
+          Mon, 14 Dec 2026 02:12:43 +0000 (UTC)
+Message-ID: <8a975535b2cdba74d301460a40bd913e1c7a72af.camel@yahoo.com>
+Subject: Re: [PATCH] mfd: rk8xx: Move the poweroff handler before
+ efi_power_off
+From: Sally Haj <sallysocial-int@yahoo.com>
+To: Heiko Stuebner <heiko@sntech.de>, lee@kernel.org
+Cc: linux-rockchip@lists.infradead.org, ejona86@gmail.com,
+ mfd@lists.linux.dev, 	linux-arm-kernel@lists.infradead.org,
+ diederik@cknow-tech.com, 	sebastian.reichel@collabora.com,
+ stable@vger.kernel.org, 	regressions@lists.linux.dev
+Date: Sun, 13 Dec 2026 21:12:42 -0500
+In-Reply-To: <20261213190240.3476278-1-heiko@sntech.de>
+References: <20261213190240.3476278-1-heiko@sntech.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -73,202 +110,16 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-On Sun, 13 Dec 2026 22:20:57 +0530
-Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+Hi Heiko,
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
-> the charger input, battery and system voltages, the input and battery
-> currents, the USB Type-C pin voltages, the battery NTC and the die
-> temperature.
-> 
-> The scales are the ones of the MediaTek downstream driver.
+Thanks for sending the patch. I verified this exact change on my Pine64
+Pinebook Pro (RK3399 + RK808, UEFI via U-Boot 2026.04) on top of Linux
+7.3.6, and power-off works cleanly again on both AC and battery.
 
-Ideally have a Link tag for that downstream driver source if it
-is somewhere you an point at.
+Tested-by: Sally Haj <sallysocial-int@yahoo.com>
 
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-
-Just a few comments. In general this seems to be in a good state.
-
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
-> new file mode 100644
-> index 000000000000..732a75518998
-> --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
-> @@ -0,0 +1,313 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
-> + * Type-C pins, die temperature), battery thermistor and reference voltages.
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device.h>
-> +#include <linux/errno.h>
-> +#include <linux/fwnode.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/mod_devicetable.h>
-
-The platform_device header should contain includes that mean we don't
-need this.  If we do there are more specific includes now and this
-file is going away.
-
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/regmap.h>
-> +#include <linux/types.h>
-> +#include <linux/units.h>
-
-> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
-> +			       unsigned int request, int *val)
-> +{
-> +	unsigned int msb;
-> +	__le16 raw;
-> +	int ret;
-> +
-> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
-> +	if (ret)
-> +		return ret;
-> +
-> +	fsleep(1000);
-> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
-> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
-> +{
-> +	unsigned int addr, regval;
-> +	__be16 be_val;
-> +	int ret, err;
-> +
-> +	guard(mutex)(&adc->lock);
-> +
-> +	if (chan == MT6375_ADC_BATON)
-Seems like a switch statement might be more natural way of expressing
-the various paths in here.
-
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
-> +					   MT6375_BATON_REQUEST, val);
-> +
-> +	if (chan == MT6375_ADC_BIF_VREF)
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
-> +					   MT6375_VREF_REQUEST, val);
-> +
-> +	if (chan == MT6375_ADC_VBATMON) {
-> +		/* The battery voltage monitor runs on its own, not one-shot */
-> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				      MT6375_VBATMON_EN_MASK);
-> +		if (ret)
-> +			return ret;
-> +		fsleep(2 * MT6375_ADC_CONV_US);
-> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
-> +				      &be_val, sizeof(be_val));
-> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +					MT6375_VBATMON_EN_MASK);
-> +		if (ret || err)
-> +			return ret ?: err;
-> +	} else {
-> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					 MT6375_ONESHOT_MASK,
-> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
-> +		if (ret)
-> +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
-> +
-> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					       regval,
-> +					       !(regval & MT6375_ONESHOT_MASK),
-> +					       MT6375_ADC_POLL_US,
-> +					       MT6375_ADC_TIMEOUT_US);
-> +		if (ret)
-> +			return ret;
-> +
-> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
-> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	*val = be16_to_cpu(be_val);
-> +	return IIO_VAL_INT;
-> +}
-
-
-> +
-> +static void mt6375_adc_disable(void *data)
-> +{
-> +	struct mt6375_adc *adc = data;
-> +
-> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
-> +}
-> +
-> +static int mt6375_adc_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct mt6375_adc *adc;
-> +	int ret;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	adc = iio_priv(indio_dev);
-> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
-> +	if (!adc->regmap)
-> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
-> +
-> +	ret = devm_mutex_init(dev, &adc->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Enable the ADC with only one-shot conversions */
-> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
-> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
-> +			       &(__le16){ 0 }, sizeof(__le16));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
-This only seems to undo the effect of the first of the two calls above.
-Would it make more sense a few lines up, so immediately after that?
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	indio_dev->name = "mt6375-adc";
-> +	indio_dev->info = &mt6375_adc_info;
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->channels = mt6375_adc_channels;
-> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-
-
+On Sun, 2026-12-13 at 20:02 +0100, Heiko Stuebner wrote:
+> Subject:[PATCH] mfd: rk8xx: Move the poweroff handler before
+> efi_power_off
