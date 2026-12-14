@@ -1,60 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247611;
-	b=bOkMhv1caACy5d2rDtSwv8A1JdxZ8+ovzKfprWYhEt+ut26mdQRt6ZisAKPaXtfzlDEu
-	 A9Gxq3enLZL5GcR3k+tZbSESEjTg4Kso4GEAGtARlPDl1CUxSp2x4LNgib3HZxWSftPJd
-	 s4GXh4R5ExtUwfygaNZ8G2uEtMjBHQai2WUEnyxjjl/w3HIRxjdL3kPFYcSa8N9wkojzp
-	 Zynwt2yDCCuiocu9PuqMrnT1BN8br1ZGYwfXtVJ5AY3oLjRtrR21hQ1OuXyY42XD7W1rR
-	 4CsdRve1INpv+g2g54UEDoGlVD5IogA5fdSsKdH6DTNrFAJdvP3+0SNYVaa6j8HP3fw==
+	t=1797255508;
+	b=x4e/sSbBzCN/08gz3m5AKPI0fZVYArCcvZRGZ/VK5hXJE8zOtXkzs1g9zKaLITrE8yPS
+	 /DJYPf1NLBQ0nBdPTf7zhdm8lzY50ZLYSLUMpg+SR9vWDHXUnf1ADZrLv/y0h77T+xDwb
+	 pqKtz+tkmQDckj/tFQ9E6jVNN4+b1v/jm06Z3iZtXgTWLQzccp+pEw50hKh9xyeF6Y1kf
+	 rc0E1lkSFo49a8XHW37ywJwyJ4FeHiwJsCyprn+NZ9Rn+l3fvC00shsHxJgPLmpV1F44r
+	 6BxCHPGxOXBeFnSUiq15ls0bOHQjbJ2BowC0W4wEAHbuBw6QTL3HsvSdv2cdM31hNwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247611;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=;
-	b=5CLkhO1YLfsxY2N3IcHQDDJiCauxxhzGBDoAdEvUNhFDnLLQLW1MpNFndk6ARs+aP3Su
-	 /JkTuz8ReJYaDKgBzjhYk4bLIlJTDEj3aJTBq0DkYWih32olyYWX4CamgumjfcXziZrry
-	 sJumf0yu0XWxTq2uwAKNNb4ncg+OBOnEh/oUzOiXP7Gy4zs3tt1pCzPxHgJn1qN7IyD4M
-	 //kLVsRrJZcjuaBkcG73jFBVHzZRfjO0lRB4WFh8FutXyYx6djYRwa/f4sOkhE1gl340t
-	 Ogh+nbw3beSaIzZ/eYap6tUgpHxTLtYU7lDy9rFiR255+s9Kkrc83+BOEFwEzjpZ+Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255508;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:From:To:
+	 Subject:CC:X-Mailer:References:In-Reply-To;
+	bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
+	b=hBtlcbJ71CPRbRwLIZhUGe+2n2s8NNZVDWyDjxh3QzoVNgLQ/WcK2Y3hJIqCwuCFtcB9
+	 PSMDNfmcZgsxqSekRG+SaJXkjOfMGYkrMWPgbPVsHjlTY5oq25MlHBXJGye/pOpGf1xxe
+	 kj3EXSm07cofs6Jjjw7BxjNnMuoP3cEZyQooS6maUn63oO4yhDjqhmavm79QsOoJjNIsg
+	 Db+G2nIg5AYbGQoa0Gs1uoeZjPCrvY/ueTkUkzuMbP6Ms09luWr3WrpqywdzHXsVo/Tbg
+	 h5tdXZtmbWpFA5gFBgZEHGabKrY7x+rRg814Cl8Y/P++UxcuaHdhtzCFDCw+ZTrDHPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dCj3ovKx;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301F4606A695
-	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 11:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301F4606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A59E606A31D
+	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 13:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A59E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dCj3ovKx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797247608; x=1797506808;
-	bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=dCj3ovKxjGHLJrtT387nENA5Nj3hwR7mANiyw7rZWjiKXqpJBGmM/JlmKwlK2iVW2
-	 UapF8VCzXu3ccjhvZiszedc2jB8i7hHLj2zRRGDNlm+k0pfdqtSIRlaNJAAu5seMSa
-	 tdMRXLEKU10Wj+qhb2+kf7AX+Qe8JxSG7LQqhrb0SpRCSGUHWg+EwgjT6Lm4OYVEpI
-	 gEFtMRHwzFBSRYK1emjvk3RZqocqPL6wp3ay5nhMtkPhq9xYVGpOcM1eThLnY8pBB7
-	 KScJTET61+gxoCavLSFo00Onu2aOGFJpq1BATp4k1uq/yjJTZkF1/FlxD2iVGMqEDo
-	 5qMCJfc5Zrh4g==
-Date: Mon, 14 Dec 2026 11:26:43 +0000
-To: bengris32@protonmail.ch
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 5/5] arm64: dts: mediatek: mt6797: Switch to the new power domain binding
-Message-ID: <xSF10JLXrXxVNk-xtdmeRgfdSOBJRAYFH2Dbld9OTeUpzCyoImTNX-SIZ_nrBFxBwWShPJOTuP_LXORrN2W9OF7im2ds471idO5EjIKfBy4=@protonmail.com>
-In-Reply-To: <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
-References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch> <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: c81042f25cc911ef8b25b801b0275f889396d94d
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ZR5VMSbE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797255507; x=1828791507;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   from:to:subject:cc:references:in-reply-to;
+  bh=kkGa6L6vkOSGAvxdxAtCchWet+IdSoAsPNyCmdhd7rE=;
+  b=ZR5VMSbEs6qPI0lJiiTXh95Offme/yeeUM7z//QZMX+zedf6JKILDw5T
+   e1hFviBBK+gywpjRcTOZoOYhxmYA4JKHCpRZMHuvnYCU+sV1jxszLhgCw
+   VjD4UCtzAIKvZIxjg9VI+gAuyyuQ5engewFX5bSVKVm2oNAxkBsh714Wo
+   h/G1byMa9OklljMLTCsaDA8ewQIosxmQ9uMt79e6AmmOiQCKBDjRt+25N
+   Cu47MIoTglQHlEjk1AN2TBb9ubXExGmnfIpjPVBN6TChuVK2CvYxx8Am8
+   Fk+i3Uy4DrwEUiHGC5khfu/rQeize1CtTP4+IJLxELUbl80c97yE5AaSo
+   g==;
+X-CSE-ConnectionGUID: UcrfTzXASCOAy8KDyN4+YQ==
+X-CSE-MsgGUID: FPtJVfOxRoWWufB2iIggGg==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="234891571"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 06:38:26 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 06:38:25 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Mon, 14 Dec 2026 06:38:25 -0700
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -64,25 +71,76 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Mon, 14 Dec 2026 14:38:18 +0100
+Message-ID: <DNKHWHZZSMRA.2OW235QQ7QMDU@microchip.com>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Colin Foster <colin.foster@in-advantage.com>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH v2 2/5] mfd: ocelot: Select the chip through match data
+CC: Lee Jones <lee@kernel.org>, <UNGLinuxDriver@microchip.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>,
+	<mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<netdev@vger.kernel.org>, <devicetree@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-2-d0b811aebfbf@microchip.com> <axxjaB_euYx3rEcq@colin-ia-desktop>
+In-Reply-To: <axxjaB_euYx3rEcq@colin-ia-desktop>
 
-On Sunday, December 13th, 2026 at 5:26 PM, Ben Grisdale via B4 Relay <devnu=
-ll+bengris32.protonmail.ch@kernel.org> wrote:
+On Fri Dec 11, 2026 at 9:56 PM CET, Colin Foster wrote:
+> Hi Jens,
+>
+> On Fri, Dec 04, 2026 at 01:02:37PM +0100, Jens Emil Schulz =C3=98stergaar=
+d wrote:
+>> The SPI interface bootstrap, the chip reset and the child devices are
+>> hardcoded for the VSC7512. Pass the chip through the SPI and OF match
+>> data, and select the serial interface configuration target, its
+>> registers, the IF_CFGSTAT readback value, the padding byte calculation,
+>> the soft reset register and the child devices with a switch on the
+>> chip. This prepares for adding the LAN9645x switch family.
+>>=20
+>> The VSC7512 soft reset defines get a VSC7512 prefix. The reset is
+>> polled with regmap_read_poll_timeout(), which returns at the first
+>> failed read instead of retrying until the timeout.
+>>=20
+>> The chip numbers start at 1, so the probe fails for a device bound
+>> without match data. Otherwise there is no functional change.
+>>=20
+>> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaa=
+rd@microchip.com>
+>
+> For the VSC7512
+>
+> Tested-by: Colin Foster <colin.foster@in-advantage.com>
+>
+> Also, FYI: this might be somenthing you'll see.
+> https://lore.kernel.org/all/87a599dsy7.fsf@prevas.dk/
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
->=20
-> Describe SCPSYS as a syscon with the SPM power controller as a child
-> node, so that the power domains are handled by the new mtk-pm-domains
-> driver. MM is the parent of the VDEC, VENC, ISP and MJC domains, as in
-> the legacy driver, and MFG_ASYNC is the parent of MFG, which is in turn
-> the parent of the four MFG cores.
->=20
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
+Thank you for testing the patches and the heads up. I had not seen that ser=
+ies.
+We handle the reset problem in patch 4 here. LAN9645x uses 15 padding bytes
+out of reset.
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
-)
+Before the reset, we configure padding bytes to 15 in the SI. This way,
+whenever the reset hits the configured padding bytes stays the same. The
+register reads 0 in either endianess, so that does not need special care.
 
-Best regards,
-Roman
+Unfortunately this trick does not work for VSC7512, if it comes out of rese=
+t
+configured with 0 padding bytes.
+
+>
+> I never got around to updating the patch, and I believe the MDIO work
+> was dropped. It doesn't have any real observable effect on the
+> functionality, but is probably worth a clean up. If you're performing a
+> SPI reset, you might come across it.
+>
+> Thanks again for the contributions!
+>
+> Colin Foster
+
+Thanks,
+Emil
