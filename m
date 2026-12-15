@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344456;
-	b=uyqrel/waIcc8A8eDhA4yM3vjhWRHbFWVaiiRoR2P17hU9dwft8Dp3PWl4JikoTTzOLf
-	 LL9xLyA6IBpnAuG9V6Fc4MPmfWVS2Dq8ehey05dRdSrXTECNL3egC6yZ5gMs474T+Caxa
-	 Jz3flU/lcgSy3t6ZV0cYGdTnbY4HyQLf4tgCmiQp8siP90nS1Y7YgFfOmK6LY3VAU2VOv
-	 UfaTn9t60JLLe5CW1NPXNDntxhr7v3goLoTTAsLqQoh1/ahO9PoFuS5Qm6M67M4CZZx2U
-	 jqmqiQo77HdRTXaihN6fqhIgIJHZpk52smySeE2icDXJ2mR3DJ+rlBsTf4TPjd6l/Rg==
+	t=1797344838;
+	b=FrlmsfQfkCAjPwAv8HbpRQ62520MsG92is/BPUWBIU6+0TignxKbbS59SevJzEo3mGmc
+	 50a5NxvQl0jg9TJUBCJtIKz8TTfep9aF2VzhoJHLhyuxcUpvbRw7bndRUrSHBkymTteq0
+	 WD/WuKaEOgf5BNmnmS5kigUJN83pu8JSBf/F/27RTeVzRALOY6KIKobeNS+LM6iX1eDeN
+	 9hO1OfgnPvWzeF7h5XtggGGN3qU3b2Qu6yycDb5zTmpAHt8oJ6rJNMwtPvymM3lzoqD1g
+	 IKioO4+bQk99u9kzh+/lVnVeO/C2JjXf98fp8x94y9ggBs9g/bIJOedxynOukrPJ/yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344456;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=N/V3JEwSoy1tttJDChAS8y7KkK33ZC9qYkH8x4cUjCE=;
-	b=OAfppz2MZnTAl2lOYhPXdK8jlAqmfXO1WaZsadwPUK26ySlKGkX44aEOfgy0RwYkmCC4
-	 54pUA53czSYf7WQB1KtJd4bv9uvWtJjjCpv4cnWASa8k158cNsmejYN05Bu+FoBk8y+LR
-	 qCUsKa5XzwgTU+AX0ZG56TXGZHSHcmJh0Gb9VQoWYr6UsfdD3EPSmjoxO095NbyAhZxrU
-	 SP7CfW6sLKH5Ud7JbstWAAlDDh8dSMlf7w2PkLMwc6kdXGSKMmoJrAyNfPAXYS09Moxj8
-	 +JF8DwAB7lz3V8ZXelOTRIm0dOziu3n+xRb0JQt5OdQ1n/D3z/fINTLNHfjEQjMLPqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344838;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4NBzmeBEa5t6HHt7E2VH3RYr4WqtCnE0mUT8lOOxVKk=;
+	b=BJrtgH+FEkkbCqtyHF2LRvte9VABnOf/ZwY6Nfz6rwk5yGHDUX6wyOgJThlUbdVVMdOG
+	 CVdN+VWcjqSRslYnqn1ti9iG/G8ic/+N3Nt0UX+NlV+J/7z2Kvjah+ClQg6FsO3ADsCwi
+	 n8zXkUqmLgaKYYpgIExOfJNM+U5Kx8cxDAIMjiFtuXczH42WBBFFQ3qGmpI+A0cqA7kRH
+	 WBPOBfRjXf6TtT64M/Wl4eYbEt2yqCG5+4UUCUxZENJXUHAiLgs/SPzmWRwBzk+6OfaWP
+	 JtVg5D3jl8HbMhRHlmhBQuH6hGM9hSLI2a8sU8E1N0flCS4ZDKJrdkgBfLd+3uKNG/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RO0P/3Vx";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irPEbrEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C4C606A31F;
-	Tue, 15 Dec 2026 14:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FDC606A31D;
+	Tue, 15 Dec 2026 14:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RO0P/3Vx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28EEA1F0156D;
-	Tue, 15 Dec 2026 14:20:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irPEbrEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954601F00936;
+	Tue, 15 Dec 2026 14:27:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344455;
-	bh=N/V3JEwSoy1tttJDChAS8y7KkK33ZC9qYkH8x4cUjCE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RO0P/3VxDRckMCKIsTYmTP1HEU2vRVi+j/ldjR1hmnMV5yiAqagZtRnZ4Ds2wEjrm
-	 GAK6/OZ5bc8JpNK/5KVAgqJPFOHPWGkQbJv/kLbUQPTW9pnKFBc2U1voWYLcyoi59d
-	 Hamvp8LiqsbAFMTFt2Wj0i+t12fdQa1Slb+LIPqbEA4dXFp75fmmuebjlZHBmj4Kya
-	 urDDmACzhQODBPQv3XLRh3WLkG8rDGjL1s1uZawtEnVZRhrGXT+dTCWDJBc9yU6lYc
-	 vl/zJJ8ntT/wihy40UBV2ij4MhYRhh/PBQvC/AKicZwTMAkWoBm0LkIuHbytoNWNqk
-	 K06lesNbvYT2Q==
-Date: Tue, 15 Dec 2026 14:20:51 +0000
-From: Lee Jones <lee@kernel.org>
-To: fabricioakio@gmail.com
-Cc: Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org,
-	patches@opensource.cirrus.com, mfd@lists.linux.dev
-Subject: Re: [PATCH] mfd: madera: Assert reset when requesting the reset GPIO
-Message-ID: <179681568742.43862.10317206818155894808@kernel.org>
-References: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
+	s=k20260515; t=1797344837;
+	bh=4NBzmeBEa5t6HHt7E2VH3RYr4WqtCnE0mUT8lOOxVKk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=irPEbrEpmY0iQ2LM6VG4YwlGWeQnyCztVWDqhguw1mSoIM8G23mLR2jSdIfC+E2pn
+	 x1IOkSoWpriSzCFrBd9mZBllYuNIn0YAls/AwOAD3OEl4kiXf5GT68wNKMr+M6G9iN
+	 yF/d7mYu89+/pzE3l3Ig2Qkup6grmcDruLGMkLnmI21E8Uv5XJBdwzdb8Fd9MSvPfo
+	 CnPbHQhovxBN+abBLeydQqejqsAynvV0eGWmo/OZbxqawQfddYjE2O/nfcyb+Rtp4m
+	 zmR2/8o1W4o8ono2qbxj+dbN6f234pqMdL2ibB2EvhhZXp3RIyG9HXyFK/1ejyA+J8
+	 kyVNCfO4wwTiw==
+Message-ID: <sashiko-outbox-270808@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG
+ voltage range support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jun Yan" <jerrysteve1101@gmail.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261215141210.617139-6-jerrysteve1101@gmail.com>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+ <20261215141210.617139-6-jerrysteve1101@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,76 +61,106 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
-X-AI-Review-Draft: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
+Date: Tue, 15 Dec 2026 14:27:17 +0000
 
-On Thu, 03 Dec 2026, Fabricio Akio via B4 Relay wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] regulator: bq257xx: unclamped 12-bit DAC field in
+  sc8886_vbus_get_voltage()
+- [Low] regulator: bq257xx: inaccurate comment on high-to-low range
+  switch voltage
+--
 
-> From: Fabricio Akio <fabricioakio@gmail.com>
->
-> The reset GPIO is set by raw value, low asserting reset, and the probe
-> releases it after turning on the chip's core supplies. It is requested
-> as GPIOD_OUT_LOW, a logical value, though, which drives it high when the
-> device tree flags it GPIO_ACTIVE_LOW, so the chip is powered up with its
-> reset released.
->
-> Request the GPIO as is, then make it an output driving the line low
-> whatever its polarity.
->
-> Fixes: 16b27467f46c ("mfd: madera: Add common support for Cirrus Logic Madera codecs")
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
-> ---
-> Tested on a CS47L35, the Motorola Moto X4, with the GPIO flagged
-> GPIO_ACTIVE_LOW and 0.
-> ---
->  drivers/mfd/madera-core.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/mfd/madera-core.c b/drivers/mfd/madera-core.c
-> index 2f74a8c644a3..461136e1425a 100644
-> --- a/drivers/mfd/madera-core.c
-> +++ b/drivers/mfd/madera-core.c
-> @@ -389,15 +389,24 @@ EXPORT_SYMBOL_GPL(madera_of_match);
->  static int madera_get_reset_gpio(struct madera *madera)
->  {
->  	struct gpio_desc *reset;
+commit 556c70cbff70381b2dc1cc77a45633d7abb7b301
+Author: Jun Yan <jerrysteve1101@gmail.com>
+
+regulator: bq257xx: Add SC8886/SC8886S OTG voltage range support
+
+This commit adds two-range OTG voltage getter and setter callbacks and
+regulator descriptors for the SC8886 and SC8886S chargers in the bq257xx
+regulator driver.
+
+> diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq=
+257xx-regulator.c
+> index 577b277efd7fc..f45c149703320 100644
+> --- a/drivers/regulator/bq257xx-regulator.c
+> +++ b/drivers/regulator/bq257xx-regulator.c
+
+[ ... ]
+
+> @@ -73,6 +75,142 @@ static int bq25703_vbus_disable(struct regulator_dev =
+*rdev)
+>  	return regulator_disable_regmap(rdev);
+>  }
+> =20
+> +/*
+> + * The SC8886/SC8886S OTG voltage DAC has an extra range-select bit:
+> + * depending on it, the programmed value either maps directly to the out=
+put
+> + * voltage or is offset by a fixed DC voltage. The setter translates the
+> + * regulator selector to the DAC field; the getter returns the actual ou=
+tput
+> + * voltage.
+> + */
+> +static int sc8886_vbus_get_voltage(struct regulator_dev *rdev)
+> +{
+> +	struct regmap *regmap =3D rdev_get_regmap(rdev);
+> +	unsigned int field, option3;
 > +	int ret;
->
->  	if (madera->pdata.reset)
->  		return 0;
->
-> -	reset = devm_gpiod_get_optional(madera->dev, "reset", GPIOD_OUT_LOW);
-> +	reset = devm_gpiod_get_optional(madera->dev, "reset", GPIOD_ASIS);
->  	if (IS_ERR(reset))
->  		return dev_err_probe(madera->dev, PTR_ERR(reset),
->  				"Failed to request /RESET");
->
-> +	/* Assert reset, driving the line low whatever its polarity */
-> +	if (reset) {
-> +		ret = gpiod_direction_output(reset, gpiod_is_active_low(reset));
-
-Would gpiod_direction_output_raw() make this cleaner?
-
-> +		if (ret)
-> +			return dev_err_probe(madera->dev, ret,
-> +					     "Failed to assert /RESET\n");
-> +	}
 > +
->  	/*
->  	 * A hard reset is needed for full reset of the chip. We allow running
->  	 * without hard reset only because it can be useful for early
->
-> ---
-> base-commit: 799dd936553182df5770dde7f38d94c8337df75a
-> change-id: 20261203-madera-reset-request-d61e537c5573
->
-> Best regards,
-> --  
-> Fabricio Akio <fabricioakio@gmail.com>
->
->
+> +	ret =3D regmap_read(regmap, BQ25703_OTG_VOLT, &field);
+> +	if (ret)
+> +		return ret;
+> +	field =3D FIELD_GET(SC8886_OTG_VOLT_MASK, field);
+> +
+> +	ret =3D regmap_read(regmap, BQ25703_CHARGE_OPTION_3, &option3);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * The low range stores the voltage directly in DAC steps; the high
+> +	 * range stores it relative to the fixed offset.
+> +	 */
+> +	if (option3 & SC8886_OTG_RANGE_LOW)
+> +		return field * SC8886_OTG_VOLT_STEP_UV;
+> +
+> +	return SC8886_OTG_VOLT_OFFSET_UV +
+> +	       field * SC8886_OTG_VOLT_STEP_UV;
+> +}
 
--- 
-Lee Jones
+[Severity: Low]
+Should sc8886_vbus_get_voltage() clamp the DAC voltage to
+[SC8886_OTG_VOLT_MIN_UV, pdata->otg_low_max_uv] before adding
+SC8886_OTG_VOLT_OFFSET_UV?
+
+SC8886_OTG_VOLT_MASK spans 0 to 32.76 V, wider than the 3.00-19.52 V
+(SC8886) and 3.00-22.72 V (SC8886S) low-range limits.  If BQ25703_OTG_VOLT
+holds an out-of-range code from reset or firmware, this reports a value
+outside the regulator range and can trigger reprogramming during probe.
+
+[ ... ]
+
+> +	/*
+> +	 * Moving to the low range: change the range bit first so the
+> +	 * intermediate voltage is below the target as well.
+> +	 */
+> +	ret =3D regmap_update_bits(regmap, BQ25703_CHARGE_OPTION_3,
+> +				 SC8886_OTG_RANGE_LOW,
+> +				 SC8886_OTG_RANGE_LOW);
+
+[Severity: Low]
+Is this comment accurate about the intermediate voltage staying below the
+target?
+
+Setting SC8886_OTG_RANGE_LOW first drops the output to V_old - 1.28 V
+while BQ25703_OTG_VOLT still holds old_field.  Whenever V_old exceeds
+V_new + 1.28 V (e.g. 5.00 V to 3.00 V passes through 3.72 V), that
+intermediate voltage is above the target.
+
+The write order keeps the intermediate voltage below V_old to avoid
+overshooting rather than below the target; the commit message has the
+same wording.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215141210.6171=
+39-1-jerrysteve1101@gmail.com?part=3D5
