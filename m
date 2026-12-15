@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337358;
-	b=UPXo3c23ftL1pfL28kUPxFNA8tViQE00NMDO7bMspsURZbjlqzxT/+/8C4/RWDDItUW6
-	 EmFzMyhGrotbKqgS25pOQB1fotC0MPKTuKAveSH6Q8n7OoK2Q6YTRJ2GGuCTkig/7veS6
-	 nLJVW6cgh/ABthwL2qQh1iDbv806/Kg1YN/BrMMw5iRkmVddb42IQCdORctCgOm6UuhmL
-	 X8dQFmY8KGazaqslILy1sp8UFharC/9AbRowUXcBBirB6lABKNVbhTvUJHLNPei5EQMUy
-	 P/y/bkurr3HMhtNZNmZ2z9YfL1ion4/o/gtaMf1FfSqUixtmOpwgz8JWVhCPWeMv+Mw==
+	t=1797337395;
+	b=SzNu2VhLfIt0MVV4uLXazamut0ZOTXjiNumXT5+q38RipHV6gaLYxurjWwdfqAPbpHpI
+	 kufNoL+QWZ7XPdE8WbYuaqIwWw4fzGFil3kWFAY74IHRNIxUwCVaVzShwvc7HavUH6/50
+	 mx1SbX9KEgDCf9+wxwxhrhC8VEz2Ipn+i0DMXgQTH40CNKbkQsWl+eAhqK/UnpnlaVM/U
+	 /dKPM9kRiAytXR68fHdA/EJpNS0cgqK82E33XDhOGGS0hN5dxwOb/oXl9t00SU/S7pzc7
+	 5i7VZwboJhez/8mSiP2R2ce5bx+Q6uAa+1CfgayWMjaRoN7LL38UFY+DTFBZEJkf3Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337358;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=o5QC+bEkY+rB8ethUiIOm0E7IMB4jX0VYf/r70qRUII=;
-	b=kCNhHDMuNidF7ZxHjEnWZX9sDs0e+/6UPsfrqG+PfYuw2b1RfMqyvo8fc0kNVcjGJtEe
-	 QR0W4C12T4OVng5tSQO27erfs2RUIBlm7f34modOGeqmFyi95N7+jxIEXBOpExJ7EspT6
-	 THnas1T0VSoKLhFyFUEzVs6/slvGiZhj1Td9+eGERPWt0tQGlv379ehNjkd8hsnOldcth
-	 CcSUCzCqFX+udRSZxt+0cLeQkR7M9gjg0zFAGYrz8bWmFfN7FbTSTEg0NNDGN+L5EjYq7
-	 dSZlTIlJPvDK2EQbtNI8JX4gB2NR/+s+XSFEMHxaQx+xO+VhG9yE1WeWi/oQC7N6Y+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337395;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=92Yqu+2TlFpcQz6kGa6y1WywHeWIPK0NmcrEn9FvxEA=;
+	b=dmuAj6gneIXeaxc2GBS6Byz9e4p043KdoaP30hZLx7/GK0DtN8NKT+vhPgY5ayc/dgRH
+	 yVoQs35ic+aichGPS9bzj6X8stpvxfOq2eQj+liT5EkaQUjd8NZfyPg7KafgJ/p/cK4xI
+	 9Em5ic0fcJ3rCDi6k6WasrR82gteQGX7wfKakbXfg2ZHuI0N2WQYv4Gu/m1kEd93BPpby
+	 lmM/UC3ykD/jLEwA5cpNX+RDMdwtDUCW2WfKhxZyfPCLPlx0TX897xwwnnW9HAepvUq4y
+	 FxP/VxF8lHxIsCieg2nRaXR9ulPYsZT+zfR5Mvzhfdixj49zlysBBDRffQ4hWdrqKyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0e4pnI7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+uaZcBT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91571606A332;
-	Tue, 15 Dec 2026 12:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012CA606A31D;
+	Tue, 15 Dec 2026 12:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0e4pnI7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BCCC1F00936;
-	Tue, 15 Dec 2026 12:22:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+uaZcBT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A241F00936;
+	Tue, 15 Dec 2026 12:23:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797337358;
-	bh=o5QC+bEkY+rB8ethUiIOm0E7IMB4jX0VYf/r70qRUII=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c0e4pnI7kO6QP+1wYVDpoKRs5ZFt+My4YBktKtiIeA7jD+jtsM1YSepO5rbrKlRwM
-	 rA4vcO+ByADyf1DCo6twVn8CtfT4A+E2g0S30YTWduNwzl+CWTgrmgDXImRtkG4SLQ
-	 rVc4ktfQ32aZHhzX+Ht//Kq6CUZ70gRZ2xJYyjnRjMsn96xhuosi81mSFFKdWWkTFp
-	 hP2dbH4yAOXxRpU6k52V9j/mdcO/loyWC8xAxVfaTggYPR0+rKHmRWDgnu0sLU3Vm2
-	 PebX/2Z02Tc6C9vK1aDBt+5IccjbRaRlNVX6oDNFIdZg3BuyyQfh/Rv0TpxFfupo9Z
-	 SzaDOdOR6lqQg==
-Message-ID: <sashiko-outbox-270578@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 5/5] arm64: dts: rockchip: add PWM nodes to RK3576
- SoC dtsi
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261215121235.3176738-6-damon.ding@rock-chips.com>
-References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
- <20261215121235.3176738-6-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797337394;
+	bh=92Yqu+2TlFpcQz6kGa6y1WywHeWIPK0NmcrEn9FvxEA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y+uaZcBTdbnWviUEKX2rV9DndkNSmUzRZLHE1V8paQofW2IuAQoFX9dDkD98SJcLo
+	 H/XukJaDw4Z4vFbURhc2djGSzUtaXYN0Tjo2pBfd9PXor4yZ2V6ANMQE5587ILDAwy
+	 DprSzCEub71XJi6YzhWiQR3i7teVcYJUId+l6MTmeg/MHuhBTpauGSa5QRIFOBTcIK
+	 VHhX9BccAA0DkwcuWUqBn5bGOGtTlUUDALHd/N0hndlf3izMv2laIRWGeoCd+jBLaq
+	 xoi96YhJ5rN7k0/bhE+tC1dLKiGDa6HLrCOUvv95d3fipfULHAxjHFR59o4uDpRpY4
+	 rvrHu5EedfUEA==
+Date: Tue, 15 Dec 2026 12:23:08 +0000
+From: Lee Jones <lee@kernel.org>
+To: Chrispine Tinega <dev@chrispinetinega.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Jerome Neanne <jerome.neanne@baylibre.com>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-omap@vger.kernel.org, mfd@lists.linux.dev,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 2/3] regulator: dt-bindings: ti,tps65219: Add
+ ti,no-warm-shutdown
+Message-ID: <20261215122308.GZ4353@kernel.org>
+References: <20261202172935.1641341-1-dev@chrispinetinega.com>
+ <20261202172935.1641341-3-dev@chrispinetinega.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,58 +69,74 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:22:34 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202172935.1641341-3-dev@chrispinetinega.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: rockchip: RK3576 PWM rc clocks orphaned with 0 Hz
-  rate
---
+Mark,
 
-commit 9a92e35693542d494719664506b5a57a73325983
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Can I just take this with no PR?
 
-arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
+If not, may I suggest that you take it in via your tree?
 
-This commit adds 16 PWMv4 channel nodes across the PWM0, PWM1, and PWM2
-controllers to the RK3576 SoC devicetree.
+No PR required on my end if you just apply it.
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/d=
-ts/rockchip/rk3576.dtsi
-> index 9d9e9d7868a0b..aedd655b5609c 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-> @@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
->  			status =3D "disabled";
->  		};
-> =20
-> +		pwm0_2ch_0: pwm@27330000 {
-> +			compatible =3D "rockchip,rk3576-pwm";
-> +			reg =3D <0x0 0x27330000 0x0 0x1000>;
-> +			clocks =3D <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-> +				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-> +			clock-names =3D "pwm", "pclk", "osc", "rc";
+> The TPS65219 has four die temperature sensors, each with a warm and a
+> hot threshold. A sensor whose warm warning is not masked makes the PMIC
+> sequence all its outputs down at the warm threshold, 110 to 130 C.
+> Masked, the warning is only reported, and the PMIC powers off at the hot
+> threshold, 130 to 150 C. Whether a board can run past the warm threshold
+> depends on its thermal design, so the board's devicetree has to say so.
+> 
+> Add ti,no-warm-shutdown for that. It is allowed on the TPS65219 only:
+> the masks are not described here for the TPS65214 and TPS65215.
+> 
+> Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
+> Reviewed-by: Mark Brown <broonie@kernel.org>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+> Changes in v3:
+> - Drop unnecessary '|' on description. (Krzysztof)
+> - Add Krzysztof's Reviewed-by.
+> 
+> Changes in v2:
+> - Drop the sentence saying the operating system decides how to react.
+> - Add Mark's Reviewed-by.
+> 
+>  .../devicetree/bindings/regulator/ti,tps65219.yaml     | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml b/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml
+> index 7c64e588a8b5..124b2e0f1490 100644
+> --- a/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml
+> +++ b/Documentation/devicetree/bindings/regulator/ti,tps65219.yaml
+> @@ -62,6 +62,15 @@ properties:
+>        where the board has a button wired to the pin and triggers
+>        an interrupt on pressing it.
+>  
+> +  ti,no-warm-shutdown:
+> +    type: boolean
+> +    description:
+> +      Keep the PMIC running when one of its die temperature sensors passes
+> +      its warm threshold. By default, a sensor whose warm warning is not
+> +      masked makes the PMIC sequence all its outputs down at that
+> +      threshold. With this property the warning is only reported, and the
+> +      PMIC powers off at its hot threshold instead.
+> +
+>    regulators:
+>      type: object
+>      description: |
+> @@ -111,6 +120,7 @@ allOf:
+>                - ti,tps65215
+>      then:
+>        properties:
+> +        ti,no-warm-shutdown: false
+>          regulators:
+>            patternProperties:
+>              "^ldo[3-4]$": false
+> -- 
+> 2.53.0
+> 
 
-[Severity: Medium]
-Can the "rc" clock source work on these RK3576 PWM nodes without a register=
-ed
-parent for clk_pvtm_clkout?
-
-In drivers/clk/rockchip/clk-rk3576.c, CLK_PMU1PWM_RC, CLK_RC_PWM1, and
-CLK_RC_PWM2 all declare "clk_pvtm_clkout" as their parent, but nothing in t=
-he
-kernel registers a clock by that name, leaving all three orphaned with a ra=
-te
-of 0 Hz.
-
-If a board DT sets rockchip,clk-src =3D "rc" on any of these channels,
-rockchip_pwm_v4_set_clk_src() selects rc_clk as the core clock and
-rockchip_pwm_v4_round_wf_tohw() rejects every non-zero waveform with -EINVAL
-because clk_get_rate() returns 0.
-
-Registering a fixed-clock provider for clk_pvtm_clkout or fixing the parent
-in clk-rk3576.c would allow the rc clock source to function.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215121235.3176=
-738-2-damon.ding@rock-chips.com?part=3D5
+-- 
+Lee Jones
