@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343949;
-	b=kFQRusZdUEAvQJ1xEbZKmhEjWvQl381Z+pY/kTeMccrqo+dahayXaMiR3dNbFZDyf4EM
-	 zvQn/eTHKcvusV/GWqa/lEIpLIqY6oOaiXs1V8vR57gV5XR5/ITwHxV1VKY6BOjlSTVAL
-	 Nk/yGvjz8yJ6BnjzJayULsFL6GKfxoO4sUcUaFkGS0tfU1ddXuGs0ghwhr6V4x5c/zOGX
-	 zfU/ET9aMSEFu2AaT4XPNDPmt7qxvbHC2OVRxPa6Fq/KakXXP9MGX/cLVGQNOSJUKxyWt
-	 o+H9yxuBZ0GUjPT5DIut+rXVt8H5EI0UkbibxNkuP4WRw1EMqEubA6ISOVrrZO9c2jg==
+	t=1797343956;
+	b=qPMe7CFQ4ZGr6Dpd6xr1B7uC+OkQhhIrKN6t3wUAGmPFDs5LHgr3J8LitOlNTKugPHGJ
+	 79h0HsEDG+NFWngrML3NC3nkFaRQb4flri3d4I6KWwLAu7vwtP+o4NCYYbPKmN3VU14o5
+	 nCaolAz7hncHHozdYePd639JF9P5vPPLLYehbN+uPAwwTBpTzXigR7wi4ihwKfhgt2WJz
+	 QcvdEEI7ldlI16TJh1W4H7seocBpjFfMTXH5YjelByOsum0jrODQTyjEn16Bllc08C28g
+	 qNBipJnHScPTytwEc5Z5+vTv7zuQgT11EfJ6CvUKHN07xFCKmzpeqXaUUmHx3nWjsPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343956;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=du9H4kO01Dt43ABjRckAw2gtAaH9SPWVQLEEoMjHeoA=;
-	b=jbakOPkwLxOazdH8vhPIFZ76/Wi1TL+N9RKf3tpkAqKzdZkb+RswjqPFgWCgugJjFtl9
-	 eKoaFdg6zbOTQr7kbXZOP8XnZVsCLr47lLmPNDy/L9KxixvamZDmLGMaWZBJROc0zxWGA
-	 nf2IEq3ho7RK7LKFTByCTILsrY1+5M/DQqzGXioI8pBrD/Wrcir+tyTQSIRTWpjQPbnYR
-	 +rt6cc9m3BeUfxcR1MkKW/SZGAQGMhJK9p2xK1ZCqFME/DBv3M6brmWYRgzO/yTTTi4Cc
-	 7B1k8QYelCcj1ilGFgLwVuFFWl15WRiTE9Noauh4Xr+wd77yAGXwoegXIZFrIOlfXug==
+	bh=vmZ4bCV4LsBE7A0G0zyire8vheOkOXG6JjQXt5QbcAs=;
+	b=XL1fPLIPcOOYxByhVLIbZMnBB1jg9Y/S7Wn58I2Nda8wkkNCAJtZUkIB7lyvjyms6T74
+	 EgOZDWWGsC9vK6n7ez2E7ilgRw5kCSVZ3ZiY6nHez+lufWN5p+d8xTSsLVXZaUWs3mb4T
+	 8GWBo1dNsbJgQ9qAHIqk0G7//k4vuAbNBY90i7ealViSXfVIH7nk0AbQ+Q6OSmBcVWiB7
+	 QdQQic2zwo7debNDjaONVRYQ/0OsBXlHCoxK06xXyCnNejmRdrU3+JBD4Ssd/huxoVPB2
+	 vBHythn4kkbltZZromHHy9O5CNjkDPD3GP9V0o93ccIAYuLr6Gyz7TuJaNT/BaesMnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHRWHEzh;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bUzSonVj;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80541606A327
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80541606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C647606A327
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C647606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHRWHEzh
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso507994b3a.0
-        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 06:12:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bUzSonVj
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so595742b3a.0
+        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 06:12:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343949; x=1797948749; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797343955; x=1797948755; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=du9H4kO01Dt43ABjRckAw2gtAaH9SPWVQLEEoMjHeoA=;
-        b=BHRWHEzhMaSseprGkekzv2BJz2y9N9cFgdp4JN+PcEGsKzSgEN8dM3zwGVc4IUEdj9
-         ipitx1BHneEUMWnNO0ZfNsjDpIRjnQNZ+tdHvS0jDuDyJz7bVfvc7RMZ6VQt+KxrB30y
-         Y617R1bNxAYGsfZ+QOF+7rBgyOk1ZQCDI0M7yhYH/mGWzJKDvYf5zMIQ9LRssCUMD2Od
-         rH3LujuAxKGcGvPMr5DI2jgVQ7hHznvCPNKt5q8TX6h63EuDD/6WlyrcfU484Q8QPhzO
-         rfAxJyNV00WbAvkBiFTJB72PGxTuzFdc+4TAjdWmiB4m1/nywfdcJURkwB9ZTzdpBqGq
-         XG/A==
+        bh=vmZ4bCV4LsBE7A0G0zyire8vheOkOXG6JjQXt5QbcAs=;
+        b=bUzSonVjegfGII3/GBTXgz+5eV02AmvE1f+g3vatLi/n/OD0FerC72eXKbALSC6j42
+         7UvxLBCNZ2wnQdc5Z7Kx6b78nWtS3M8fbEJ4+iZSrQap/KNNx6YS4GcTGiBtZjB3Zaef
+         uwkuv1j3uQDplN4dmRtgnGcjiDy4UJsgebMfQVvIjkowijR9mlyjPjhB5IKSTfOCQZRr
+         qx0lItVYDERTiZHScjLgFTfSDjehEM1OKpY7vMcOsLTFXdRmfaNMATLzX6JvlMzgzukz
+         Cp8Y77Dc0K5gkMfI57x8vDIcLFoNz7Mwf+7MZ8rRlXdccbmTgCqq7g3g1F6jrzs8RcNq
+         1urw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343949; x=1797948749;
+        d=1e100.net; s=20260707; t=1797343955; x=1797948755;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=du9H4kO01Dt43ABjRckAw2gtAaH9SPWVQLEEoMjHeoA=;
-        b=F+C1p+cxTAllKZHdo7AHF1UoGfaSob34CBZhi7IMc5Us76IF8qSYvCKNgekUw0d4Nr
-         7KeGyMMGUan931bmEWqA5qURZNTUSYFOTNsmeZhLWYoiplmBeV5tGhSk7SJ8uPVypYtA
-         tRtBhxoDSnnx4SLEt3diRh3od81AX1OnAKpHV2+Fy7hi7ma2+5suQgQs7OYz4YN7b62T
-         2nZH3uGR9lFtLKfHLgGcZlPjKkNYrIu5jqQk/Mgr5AkykQ6D54rd7kP6JAkuWkxk9gd9
-         NuCOfmsxH1q5Jp21HAuKzd4TAWu6k7mx4oXi7lQP1kyjbuJT1sf9oErS7N+zuDaw5wCk
-         qdGg==
-X-Forwarded-Encrypted: i=1; AL+hErElkb9z6rePwUPOYEGhcL0F8deBDeAQkY0C35zImRAUjpWoWK4DRjOoc2VbH/QQX9u10Wc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uE1j48B1LWkRgktwWTUsMEmjqrqz6Fizc4Dt/39S9oS3Quf5rgB
-	8k81NvC8rmI2NJuIV0ug3kV1VIoU2yHseZOHIvI9oigRmu/vnXQ9/K0F
-X-Gm-Gg: AZFdTZeGLThesppvWunaBmLDJB9TQIGJyeBbISmKg28Aa27RBqX2Ys14V8L3c/NAmBs
-	ssI5d/qRYS+4gViWE3hJj4cLDpauUNJKwBUdAS9iy2TJ+SwFmpB+m4xfAkBCLuLZ5amElAo/n05
-	0b1FM1Mdsr5y3L5oaB1eGHqHce0qxeAArH77LyBzL2JfdWQjnEogNcn6T788aPNATRJ34M5ECpq
-	Rf02jExR1NoGUDv90SWDfnPSgjV8MeKhh+VJJf7C5rrKHnp4A2xhMiRokkl0gSbT87y6JMfuFdH
-	Kh+E+6pTFuCYxWLLIVtEnI/JkohTN2313xvspRSc4Ib9VTYRB9C4Qyg9AQOc+S2AxKImPx5sJdD
-	ZaxH6gty5LPnJeO45LeRHOsBdoHNw0ZwvIQrfP8VQy9U+d/WrKGBpevdyft/gdNRdMq/jalzsAw
-	TI0IaJms3D0YgGUhRBnTbWgFMRrxNCoaNCrZIDdg4kqCcuuocjoVYW2bMpA++mwDRrQ+6YiZoM5
-	41s/rMGd6ElprnxEZPyUC+9quTDD3JdesS22r9fkYnfp7YZEbuso9sRMvR+66f14ybG/sgsdaVY
-	L7XdQVIdt1BxCD0D5OxmsJQf+5Q3VqgRqZ3xOHCDpIiLurrWB6hAhXMWYPpFx7UvY2kHS37z0Jy
-	Mnr8=
-X-Received: by 2002:a17:90b:180d:b0:3b8:a728:4536 with SMTP id 98e67ed59e1d1-3b8e9fe1df4mr8714703a91.13.1797343948599;
-        Tue, 15 Dec 2026 06:12:28 -0800 (PST)
+        bh=vmZ4bCV4LsBE7A0G0zyire8vheOkOXG6JjQXt5QbcAs=;
+        b=QhnkNCRlO88gbkhA9KfDEcixF8cDsUH5QqXPle5nM1DP7MarQceNwd6mIL7WmEF6Yd
+         LS8kuIcgf6hnAkDxWazURl9D84l6r1RDoPoC0tClaRTw0XAo6Kv2RSxd/79N4mO36dfm
+         Z4j3YyZswknj1QdqC8qGe4L9PGYUIK00wchM0Z8st2KK2YDFSP4ifIwCJZb224gbUtub
+         y7aEdCFXjpTBNJW+0qYmzkZLWtJmBJuFeehKbACOntmmmXYFHJPN9V3zLhDazKi358uT
+         pXVf/AD7sKM2EvzUwhgmyyMWNrCabeoTUYbV4ZKVubdBgNaJpN8HrI81AgBf5TyrRXuE
+         6yeg==
+X-Forwarded-Encrypted: i=1; AL+hErGQRxO0Pf0lIYhSXr0Uj4LppJ522iOy/Ql1lBstYuTfJ6zav9mMgnn2emd8szoUu7PhqAU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHnoUGRs1nhnh7avA3cxcnSKjc6VhupnycfV8D9H/+aov7F+8uh
+	SdUJBMB7FB5Z472kfm7cFrT+GygVAcpvpy4I0Hm3f9+8gJEeJ7xJhPfT
+X-Gm-Gg: AZFdTZdqhmKOFXyXVNy7EQB6AMCOoAxwHA5svx2LSAXkaa/LI1RGy5S9AmCwpPJu56H
+	6gJhat16g/c1Em8gTNngR+b5kAjPDN7vvLodOgU8pWwuKR2ZDNi1Ss+rYxKw1AGF2lEp9MhkwmK
+	KMJEiSS7fRBiae+TMkCi13eocvS7tloEEMZThD9O3QIjiSCjeZyN3PMVZb+I3rOCaQ2Yufb1iTU
+	Pyrhj7+MWL29yDj1C6Dmjr06RBAykJxnLvt+D88GgbwuHqPoGxduNo7DMRquRtFcqtuz2gXUwhp
+	WbQF41qqGFlE3VPvV2zqJJpz7avy19UyA0J6XVrx3DnXXs3vKFCdiCSyCWAn6Zj2mICyxeYngNf
+	xDeCmXmh4MOT3k/pSlIjMw+aSWvsPoYTbL1EQ2yFrMhKdEWObMO+RmJYewZ+5zmBC23hjgZcrbJ
+	0ZOgJ5V07zSv5+WCAvDvP9PVTq7CC0Z1NL0Ge/WkN5Nn4ICZ5K0u3G6WgKUQDRYhMnx+H9PP6MH
+	QzRLtg3M0pVkJUbYKWB0vTqCZuw9B8exPLcnTdEV/YS2jeIlpu/pv1TW9aHT4oByK/l1oUo9mPf
+	gRIzoyyo1pdG2B0pdC0fbMUfp0HKoxgo6YC3unvhxpszKb47hxeDzC3F+W6gkZCJkEzTUi+HauW
+	XDw==
+X-Received: by 2002:a17:90b:558b:b0:3b4:1b37:ac89 with SMTP id 98e67ed59e1d1-3b8e9fd4f9emr8135917a91.34.1797343954806;
+        Tue, 15 Dec 2026 06:12:34 -0800 (PST)
 Received: from arch.localdomain ([107.175.82.149])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.12.23
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.12.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:12:28 -0800 (PST)
+        Tue, 15 Dec 2026 06:12:34 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Sebastian Reichel <sre@kernel.org>,
@@ -92,11 +92,10 @@ Cc: Weihong Guan <weihong.guan@gmail.com>,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v3 1/8] dt-bindings: vendor-prefixes: Add Southchip prefix
-Date: Tue, 15 Dec 2026 22:12:02 +0800
-Message-ID: <20261215141210.617139-2-jerrysteve1101@gmail.com>
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v3 2/8] dt-bindings: mfd: bq25703a: Add Southchip SC8886/SC8886S
+Date: Tue, 15 Dec 2026 22:12:03 +0800
+Message-ID: <20261215141210.617139-3-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215141210.617139-1-jerrysteve1101@gmail.com>
 References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
@@ -111,26 +110,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Southchip Semiconductor Technology (Shanghai) Co., Ltd. designs analog
-and power management integrated circuits, such as battery chargers and
-DC-DC converters (https://www.southchip.com/en).
+The SC8886 and SC8886S share the TI BQ25703A register map. Add their
+southchip,sc8886 and southchip,sc8886s compatibles and document their
+OTG voltage ranges, 3.00-20.80 V and 3.00-24.00 V respectively, which
+are wider than the BQ25703A's, with separate const conditions so each
+part constrains its own properties.
 
+The generic maximum is raised to cover the wider SC8886S range. This
+does not affect the other devices: every supported compatible defines
+its own range explicitly in one of the conditions below.
+
+Link: https://www.southchip.com/next/tool-file/0b4d6e2e-4867-4dde-bba7-4eb980a4929f?filename=SC8886S_datasheet_v1.2.0_en.pdf
+Link: https://archive.org/details/sc-8886-s-datasheet-v-1.2.0-en/SC8886/
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ .../devicetree/bindings/mfd/ti,bq25703a.yaml  | 58 ++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index a7d2f773df1a..dd07f2de251a 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1619,6 +1619,8 @@ patternProperties:
-     description: Sophos Ltd.
-   "^sourceparts,.*":
-     description: Source Parts Inc.
-+  "^southchip,.*":
-+    description: Southchip Semiconductor Technology (Shanghai) Co., Ltd.
-   "^spacemit,.*":
-     description: SpacemiT (Hangzhou) Technology Co. Ltd
-   "^spansion,.*":
+diff --git a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+index 607873e270b4..fe24d72b0687 100644
+--- a/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
++++ b/Documentation/devicetree/bindings/mfd/ti,bq25703a.yaml
+@@ -13,6 +13,8 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - southchip,sc8886
++          - southchip,sc8886s
+           - ti,bq25703a
+           - ti,bq25792
+       - items:
+@@ -61,10 +63,10 @@ properties:
+             maximum: 6350000
+           regulator-min-microvolt:
+             minimum: 2800000
+-            maximum: 22000000
++            maximum: 24000000
+           regulator-max-microvolt:
+             minimum: 2800000
+-            maximum: 22000000
++            maximum: 24000000
+           enable-gpios:
+             description:
+               The BQ25703 may require both a register write and a GPIO
+@@ -79,6 +81,58 @@ properties:
+ 
+ allOf:
+   - $ref: /schemas/power/supply/power-supply.yaml#
++  - if:
++      properties:
++        compatible:
++          const: southchip,sc8886
++    then:
++      properties:
++        input-current-limit-microamp:
++          minimum: 50000
++          maximum: 6400000
++          default: 3300000
++        regulators:
++          properties:
++            vbus:
++              properties:
++                regulator-min-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-max-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-min-microvolt:
++                  minimum: 3000000
++                  maximum: 20800000
++                regulator-max-microvolt:
++                  minimum: 3000000
++                  maximum: 20800000
++  - if:
++      properties:
++        compatible:
++          const: southchip,sc8886s
++    then:
++      properties:
++        input-current-limit-microamp:
++          minimum: 50000
++          maximum: 6400000
++          default: 3300000
++        regulators:
++          properties:
++            vbus:
++              properties:
++                regulator-min-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-max-microamp:
++                  minimum: 0
++                  maximum: 6350000
++                regulator-min-microvolt:
++                  minimum: 3000000
++                  maximum: 24000000
++                regulator-max-microvolt:
++                  minimum: 3000000
++                  maximum: 24000000
+   - if:
+       properties:
+         compatible:
