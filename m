@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346782;
-	b=DQFsFuY+KF5fPPCHm2fOAjYtJOUSB6hxWlo+GyGAjo6zTH8mkEB+i3LXN9ej+RZO2rei
-	 DphrkZTzKO5PFfziQnHujEX1zrGJ0lV0mmPcaHV3bqvlwdUPeD30nti63lFkXORMG54Hd
-	 xEm9IosNJP7S6M+P84e7DePTkQGLNOX7r8DWbhD3lACgrXFCEbujWP8v4cE6tagpNwG0s
-	 zCDg90Mb/Z6T0rxbl1jpIPOnBlz8aKjA08sSAoepd7p82iz+lKEAAdLt7ujgJ4fUHDGO/
-	 3ilAza9TtOSjdrzRZhrgDnOmeqMoA4bm5Mk4m5+y7qIyzzDi0iDUNS2rk26j9UmZskg==
+	t=1797346913;
+	b=X+O2wAEtCmSdqofd4ZtVd8aa4j4nhi/k7UymfAEqCHkW6kTIPYmFMEM8Y3oE8Zp8dwje
+	 neBYv0r4yvgOMwC7TOKNltDpaTUPTiTOIjfDW3dGkNVAsxpW3RriNJMfv0EHuHqNTijqy
+	 nAbUp5ZU60YikVhs9oraIcnRY4lgksFAu0j0oE/y85B9f+9BFxiEPlr5bwwWTKwd4rZXn
+	 PmGnm0G0BZc1I8EVLnmef3sxLnK6J/5+U1QgW+KNWC7SYoylefaBORbER+J5zv/bhJs5E
+	 n6BCeTULQKnNS1Ia5AoQNM+sHrl/peqpgDinycWf3wyAI6W7RQTCpqgdYjTxfJgXLcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346913;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=akQESVYKwPGN7S9XB+YQBUQgfOeYnRZBZIIsTFl4mgc=;
-	b=en4M0TOgoC31TJ6ficTg3yUSydxj4NC5qX/Bws8EFWSQhzhB9e2n/Lwym8qE7fNRELBS
-	 w09VgSbgvWSi8nXqvJZr43brRQhg1Rj3ZxuFmQsysJLESlm8mPGV9HpeAKKJz+54Rcsex
-	 lgctHm7Ygd/QaKKVF284xWKxRmK6LRoV5RZ3WqQNDW02ermFu0Sw/nmYmyKMvI+lLVc0K
-	 ujrPwbA/nhucjq0E8ks7n1Ya/aTlZEaDSZXbpDe+Ny5E2KNzIajWfmZliqQ4mbZDdJZH7
-	 wZhpqvWXNpR0lZIH6du6+iLxeZdd3iIAjHpgbL+XiKfkUajdzOPr9hQjigx1Z95AsIQ==
+	bh=ylKa1o+jY92Z+sx9JbNaCaFMM8OAM/GQeAQ7l1pg49Y=;
+	b=RxrZbhJpdsIwxtEnofRg7BoDXNpdCV98TtPeZrNKM1DJGtt0GS6crWt8Dd8nR0Wf/BT9
+	 yGX93X7EIkDMBwwqAfEErApCyk7ba8A1oTZeB5QW3h8drLrtbaY8iUo5fMt/RfDU2+7f8
+	 K5WSPWRIrUrO1fsCi9sY6XgU0g7Bozy0hAw8WZeHxcV9o0z8WdInqF2DTSQXOzEBLNwon
+	 MODiCPP3qQ2giZo+YSQ5vu0CFmlxqqw3PgMPhM4RR/6gr3aI6CV5p00sEEFjcO8RqRrKL
+	 uaFzCTuDhm7BYcSBgbyoczCTab+0c/zvbi2I8dM9+zIIcnM7BWcGKBjlE/tbFU5gZDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgBTAY+9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWBA1Jv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54492606A31D;
-	Tue, 15 Dec 2026 14:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A68A606A31D;
+	Tue, 15 Dec 2026 15:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgBTAY+9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037B31F00936;
-	Tue, 15 Dec 2026 14:59:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWBA1Jv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C7E91F01564;
+	Tue, 15 Dec 2026 15:01:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797346782;
-	bh=akQESVYKwPGN7S9XB+YQBUQgfOeYnRZBZIIsTFl4mgc=;
+	s=k20260515; t=1797346913;
+	bh=ylKa1o+jY92Z+sx9JbNaCaFMM8OAM/GQeAQ7l1pg49Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BgBTAY+9sWs+hVwUVkYdd0WqmQU/W84zIvsDfE87v/zeHGS1UYG6U5+Njs3EzXg3F
-	 N5nvpfVyFEK/UnlKqZdbiH44a/SHFaFQWG6VTnHDfgyFKCOQ7EpObnn/Mm1TALQibG
-	 L6Xr+oF3d8h91iRAF4fkenCLxC//5hJX+VHIo7/UHYR729T3D/BOBCfYpzoklZH7/O
-	 8nplD6Rx4nxYQfzYRisRyFyng3n7d1yxTG68yJ6xbo+k+qs0m7SKK2Khnas15V1BC9
-	 MChkVFRr7bYKHDs/gn4iN34tFzSZtuHcqHvZX6E7EjW1wHQP7WHHqUHQGmQ1o+qVnN
-	 vp9mRu8NaN09g==
-Date: Tue, 15 Dec 2026 14:59:38 +0000
+	b=ZbWBA1Jvou3J4UkLnXL8EHtymeuukOa2fz3OR+FWanxALdWI+7IKv07DhSr0Z1qAR
+	 CdTIvqENOrXM5XCvWNIT2LuO1pFCN3Ou07gsmgANgfZggO5kKdgAebr7PQIrt/zZ7Q
+	 wh4tPovO5zeTFwxLyeOW8pak5UjXcY6/mOB6tNROms8LAcuv0vek4sRBCfpFchqAP7
+	 qYgYRfPUmAJ242iR88bZRLshh7MKvu3cPh10m5azaJ1wuq69YNICyDiV1SEvEnqdWe
+	 lBDLwmbQjAC8QFXXlt4xz3CLFORL9z7G4XqJZKwpx4oMQOfuQ8EHWMb4D1/we/88iv
+	 xXytoSk9ktEkQ==
+Date: Tue, 15 Dec 2026 15:01:49 +0000
 From: Lee Jones <lee@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
-Message-ID: <20261215145938.GC4353@kernel.org>
-References: <20261204060605.20688-1-clamor95@gmail.com>
- <20261204060605.20688-4-clamor95@gmail.com>
- <sashiko-outbox-249210@kernel.org>
- <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Olivier Louvignes <olivier@mgcrea.io>, mfd@lists.linux.dev
+Subject: Re: [PATCH v3 2/7] mfd: axp20x: Add support for the AXP2101
+Message-ID: <20261215150149.GD4353@kernel.org>
+References: <20261205153625.21329-1-olivier@mgcrea.io>
+ <20261205153625.21329-3-olivier@mgcrea.io>
+ <sashiko-outbox-251722@kernel.org>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,90 +58,77 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
+In-Reply-To: <sashiko-outbox-251722@kernel.org>
 
-On Sat, 05 Dec 2026, Svyatoslav Ryhel wrote:
+On Sat, 05 Dec 2026, sashiko-bot@kernel.org wrote:
 
-> пт, 4 груд. 2026 р. о 08:26 <sashiko-bot@kernel.org> пише:
-> >
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Medium] mfd: aat2870: unchecked NULL of_node in aat2870_i2c_probe()
-> > - [Low] mfd: aat2870: unused MFD_CORE select and missing OF Kconfig
-> >   dependency
-> > --
-> >
-> > commit 8eae6697bf7acb1c55037a0723f2cae6756c9ef2
-> > Author: Svyatoslav Ryhel <clamor95@gmail.com>
-> >
-> > mfd: aat2870: Convert to use OF bindings
-> >
-> > This commit converts the AAT2870 MFD core, regulator, and backlight drivers
-> > to use Device Tree bindings and gpiod helpers, removing platform data
-> > support and the MFD cell registration table.
-> >
-> > > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> > > index c7ff8997beb15..889155282b82f 100644
-> > > --- a/drivers/mfd/Kconfig
-> > > +++ b/drivers/mfd/Kconfig
-> > > @@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
-> > >       select MFD_CORE
-> > >       depends on I2C=y
-> > >       depends on GPIOLIB || COMPILE_TEST
-> > > -     depends on GPIOLIB_LEGACY
-> > >       help
-> > >         If you say yes here you get support for the AAT2870.
-> > >         This driver provides common support for accessing the device,
-> >
-> > [Severity: Low]
-> > Should MFD_AAT2870_CORE drop select MFD_CORE and add a dependency on OF
-> > (or OF || COMPILE_TEST)?
-> >
-> > The driver no longer uses the MFD core API after switching to
-> > devm_of_platform_populate().  Without CONFIG_OF_ADDRESS,
-> > devm_of_platform_populate() compiles to a stub that unconditionally
-> > returns -ENODEV, causing aat2870_i2c_probe() to always fail.
-> >
-> > > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
-> > > index 5d43fd1da96e9..f5409dd91efb3 100644
-> > > --- a/drivers/mfd/aat2870-core.c
-> > > +++ b/drivers/mfd/aat2870-core.c
-> >
-> > [ ... ]
-> >
-> > > @@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *client)
-> >
-> > [ ... ]
-> >
-> > > +     ret = devm_of_platform_populate(&client->dev);
-> > > +     if (ret) {
-> > > +             gpiod_set_value_cansleep(aat2870->en_pin, 0);
-> > > +             return dev_err_probe(&client->dev, ret, "Failed to populate cells\n");
-> > >       }
-> >
-> > [Severity: Medium]
-> > Can this populate the root Device Tree node and leak child devices if
-> > client->dev.of_node is NULL?
-> >
-> > Because aat2870_i2c_driver retains .id_table, an I2C client can still bind
-> > without a Device Tree node (for example via sysfs new_device).  When root
-> > is NULL, of_platform_populate() falls back to of_find_node_by_path("/")
-> > and populates top-level DT nodes under &client->dev.
-> >
-> > On unbind, of_platform_depopulate() skips cleanup when parent->of_node is
-> > NULL, leaking any devices populated during probe.  Dropping .id_table or
-> > returning an error when client->dev.of_node is NULL would prevent this.
-> >
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] mfd: axp20x: axp2101_cells causes NULL deref in child supply
+>   probes
+
+Please review, explain or fix the Sashiko review(s).
+
+If this is a set, this request includes the other patches too.
+
+> --
 > 
-> Should I drop .id_table? Since this driver was set for removal due to
-> lack of in-kernel users I see no benefit in keeping .id_table. The new
-> device using this driver (LG Optimus 2X P990) I am going to upstream
-> relies on device tree.
-
-No complaints from me.
+> commit 604a700c88e3e9ee6f1abdc0134b583430769798
+> Author: Olivier Louvignes <olivier@mgcrea.io>
+> 
+> mfd: axp20x: Add support for the AXP2101
+> 
+> This commit adds AXP2101 PMIC support to the axp20x MFD core, including
+> its regmap tables, interrupt chip, power-off sequence, and MFD cells for
+> regulators and USB/battery power supplies.
+> 
+> > diff --git a/drivers/mfd/axp20x.c b/drivers/mfd/axp20x.c
+> > index 4d770e7187160..96828e1e97838 100644
+> > --- a/drivers/mfd/axp20x.c
+> > +++ b/drivers/mfd/axp20x.c
+> 
+> [ ... ]
+> 
+> > @@ -1222,6 +1308,21 @@ static const struct mfd_cell axp813_cells[] = {
+> >  	},
+> >  };
+> >  
+> > +static const struct resource axp2101_usb_power_supply_resources[] = {
+> > +	DEFINE_RES_IRQ_NAMED(AXP2101_IRQ_VBUS_PLUGIN, "VBUS_PLUGIN"),
+> > +	DEFINE_RES_IRQ_NAMED(AXP2101_IRQ_VBUS_REMOVAL, "VBUS_REMOVAL"),
+> > +};
+> > +
+> > +/* No driver handles its fuel gauge yet. */
+> > +static const struct mfd_cell axp2101_cells[] = {
+> > +	MFD_CELL_NAME("axp20x-regulator"),
+> > +	MFD_CELL_OF("axp20x-usb-power-supply",
+> > +		    axp2101_usb_power_supply_resources, NULL, 0, 0,
+> > +		    "x-powers,axp2101-usb-power-supply"),
+> > +	MFD_CELL_OF("axp20x-battery-power-supply",
+> > +		    NULL, NULL, 0, 0, "x-powers,axp2101-battery-power-supply"),
+> > +};
+> 
+> [Severity: High]
+> Can registering these power-supply cells trigger a NULL pointer dereference
+> in axp20x_usb_power_probe() and axp20x_power_probe()?
+> 
+> Both drivers match the cell names via platform_match()'s name fallback when
+> of_driver_match_device() fails, and then dereference
+> of_device_get_match_data(dev) without checking for NULL.
+> 
+> This triggers on an AXP2101 with interrupts at this commit, before the
+> supply drivers add the AXP2101 compatibles (breaking git bisect or
+> cross-tree merges).  Even after they add support, omitting either optional
+> DT subnode leaves dev->of_node NULL and hits the same oops.
+> 
+> Adding NULL checks on of_device_get_match_data() in both probe functions
+> before registering these cells would prevent the crash.
+> 
+> -- 
+> Sashiko AI review � https://sashiko.dev/#/patchset/20261205153625.21329-1-olivier@mgcrea.io?part=2
 
 -- 
 Lee Jones
