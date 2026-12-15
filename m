@@ -1,103 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280408;
-	b=dwQTOgxu5xyzmQi/aQa+u0ELltfBSqxiKWvuSThbUb3TlEKR3nGqMSRm44K5vR/WrUwO
-	 4KujKXSI0SGbTAFFmmoOLPUK0qf9FVPMXNJ2kxTP5cT5D3t/x4n1PmviY9JpKUT9kw9Ao
-	 qAOnH22MfZLfVyHqDzMW0iqJRwFb0Mm0nCn97LqzUMWU/wj2x4+2aLoXU1XcZ3Dnjnz33
-	 b86JV6x/2bYVDbSWZuu6fyJwnmYQwi/6bqfYr5LyBhhWfOyB8Rl8OnM3O+9n5euYslDmk
-	 u6G1tEZvtLxH6dGv1bok2HdXQWNeapi68DeoWTZ6lXvPq29sJhJVsmeh2tqSptVLBnw==
+	t=1797302859;
+	b=izM0SSmt7LDOzK+qkeU3nY1rt4AcxjzrDqll10vCML0svIANWMXWJn3QCmCcHq4NI/ut
+	 4WXDf7tDMAM6cMlfUPtH1bcamaXtr9eaF9ZNJ3qsamD41PcpowNEDZ9ww0bJdEex1qxnC
+	 IhbooHWcq6DsWK1tm1Qww4r4J6dZxQCvnoVw55nhSN60bLIG4p2vESj8MgbwFGGxPKexS
+	 pafWuqo8t9RwNGsUDsdUAOCALm/GaNUR5mR2Rdd70SNzRXFJ4U4/K4GOGWwkmmOdrF+0G
+	 /DpMao0akKpxJ7Hg/ykTpfopvtCwxAhhp7E8hPdZGnN5H8WamffRTp+8NDUyBoRJuaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280408;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mPayMDIsu3jPdfgZum/G9kuIPA8zs8/40ghdw03SGpc=;
-	b=hHS+2WYEt5Ised1r8jrLgsEeFzTyKqEyax171qGTWwmw7mTFptRu2auVVLRBIZ8rrfiU
-	 QG4pbq0tD9DfVXd7n6zX10e9v9uHIMrcuvLK8o9fanx5Qs0zL2WNGHJ2ZWpJ4ZIbzBjOv
-	 y8puSNi5DE6HEzQMhgoibUAvI4ji/PfeqthEcDqGE1UhnrdHc8OrLQ34AZIt/PgacYHPz
-	 o0EWGaNRQWVJfNsjVkIcVj/jZ4VLq75AB4BikUhCnKghcSereNhuYm999KgEOqL6GhXni
-	 6/qrkBe/AxlwwfnIWboUeGUBel+FMVgdhGu9/XygjfmZY6UpUcSpilgkvE+LgBsSn/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302859;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
+	b=hi0aIYk5/77col2RzZQJdkJaLVJVWatf025s1AO3AsJQMasPl9T9re1e3SzwKi7erEPS
+	 Pkm6t837VndsDYYkBphpi2QHESNZ+fBAxOkcEJ3N628LzpE3UYOEDtC9nbWvqgFwAqcAM
+	 xVVEC/ckQR0XT3trGmIqf34nRedADd0sdBpQmPwx29SHM0umHKZIVfrf4CDkTPQgiczNq
+	 uWQv8dEXgaDQJkZWvH6la0nckUGIqZrSpuP6Vba1O4Znzl9r7LBvZxy0CQxY/w3+8Y2P9
+	 pRYGPanlrc7Tuafb9o20GvxAigoTKxndrjVVL345MEIscsCmYgOPmEdys/vUtHGlXUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jCRIHN08;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2DA606A32F
-	for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 20:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC2DA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5568F606A31D;
+	Tue, 15 Dec 2026 02:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jCRIHN08
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso482f8f.2
-        for <mfd@lists.linux.dev>; Mon, 14 Dec 2026 12:33:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797280406; x=1797885206; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mPayMDIsu3jPdfgZum/G9kuIPA8zs8/40ghdw03SGpc=;
-        b=jCRIHN088McD18qmKyKlFjpaj/RkXF2cj8qmR0rjwfBEivvnjVqu4cnbd3aviLDgfS
-         BItgteEbTZUbNmLqurAGZqEyU/LuJG7V7TcEwyP8pw2Caq+fHnax6Q5V9WTpxDrvW2vq
-         Dgr0WEhYKzjeH5rnBNdKByc2zVe7nkPfkUckLh5qyzaajzcyhbuuQH4gWIa9BOxGQ978
-         TIkLlYlUEX4X4/hCdcgyrfjFqN++JCrbUywkCMqhC5kfPztOG2gLQ8SqpxE498k2avHz
-         s0zr1hAA5zN61WGyCjo7fRxgwgMCVP//RB32PqhtZrPMRhn6p8fZsZ5UflCJilE2/uon
-         ezoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797280406; x=1797885206;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mPayMDIsu3jPdfgZum/G9kuIPA8zs8/40ghdw03SGpc=;
-        b=MlyXaPdWmDt2Sgx90WCWUOEyjuWPU5uiniLbrkQDBgbEbvMQvQMZjJcj+ThzEGj5Ap
-         M1ddHNbfTo8dbbqYJ9DwnR7VitFABdjyGeLCtb8XN6Fl5b3w3FwIRm7fZC23qXVlBrdm
-         93YU4RSyco9J3WS+dzg1y7N7z2EVM877dw+iLtynINkLmXGeldx9zzsPTQX8Xr0NSwBD
-         pGCAIsHQpeHllG3rdTi/X9HWgt6iVqZZ1peMn0TLm2t1spQVXiDWd3r2WoNyvvGSGrx1
-         SWRN2DNWnAQY7Q6ORKY6wrKagldqtSBnLr23EHbkbIwZxOiUX1G4zqptTAUUO/b93McF
-         jN2w==
-X-Forwarded-Encrypted: i=1; AL+hErFdsN0DnwsjsRr97lTE5KdZiX+J+UmpFNPDFCSd7bKBIY56yY9I934Au3cAoNuV7zy3E2c=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGVqhj2Uz7x8DBTrLPW7BmZK707K2Ov97PBoQg43vfp8p6QE7nu
-	uQRGFZEZdvtWHGxUDjQQgMOEer0B5YZtGQGhYqKefGuSnXNR4wlhkvV+Quu0SvVBCNE=
-X-Gm-Gg: AZFdTZf7Z84nkBGyX4NWZpaiMakqr2JavPPhZGq1uLltL7R6Lz4IaD2CgzOeMLDgqon
-	aMTgCC49pEdi0wb7bHcMLlEznGrIwGhGGQJixG8DqhXMun72SXLPqXPTkpe8VVWWaAO0Yx+1huH
-	vm0PWlom/DtTeXZGVSuUW0Yx4B7PAr/WC2XAmYfvrnxo6yBJ4QbdRu2mo5txI3vMTz8hywIShyc
-	wwShX3ZK7bjntggIj0Qu+a7oZguOqlpERW94sFMsyo+xilyDGBjdrQr37St/UZ4RlxInEzaD1re
-	Cy3S4IOtWuk/9qctL0E2IG7Q19PK/wWvjOa4jwW2JiP2TCqGnkCGncOv0Aq0YfhopiDvCTa1RIz
-	FX+crdYF9w5obYTDDvhsP4g9ztCYXCoZ40RsSgnyvtAzngq7wbBm87R/tAV9rrONA55ChZ19V4h
-	MRduz5v0dgP2099vK1XOUyogQtnduLcOkQUzO3CRFdj19i7gUy+KUhF7xF1EPQdDW2F6+nWaWFF
-	WbJDR+ZaYoxroC/EIT3peEFlUpL+NADi68GZ04qcb/IYmW5Zg3smrwGJlyIjUDvuIGZ+GFuB97d
-	9Tie5saR/2qrmWyUhQ15AZoeSebdOMzlwF+ecro5t4qt62vWVG42IoI=
-X-Received: by 2002:a5d:5d04:0:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4e4e62ee3d3mr14340965f8f.49.1797280405993;
-        Mon, 14 Dec 2026 12:33:25 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90478808esm235895f8f.45.2026.12.14.12.33.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:33:25 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:33:23 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
-Message-ID: <ayBSESG6r7Yk4n3y@monoceros>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
- <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35C41F00936;
+	Tue, 15 Dec 2026 02:47:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302858;
+	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OpM2WifJjzmLlZiLIgCV3/9431uU2ScWXepUpHNIQr6VGd2C3lA9u9WhinZnKqOmV
+	 T0iUlIEwO82+2xYKKKBlTavxu6uXBlegBIsJjVLhHZZVlBuQ8Ivf3t3J2R6i/nA6Cm
+	 BsZNEuWKKTOUMBa1bZiaxdKOvuPm56vUsdnROTXcZnX9lf6BlHTiA1/SnaquH3dRs6
+	 sOfiJaM0RCux3DzIyola1kFVwkLXgUowZTwVQx4ViUJ92vMyPCTQiNh7uIy1O2Hq7T
+	 sDVNBsri2AMdjtpsh1Fgh+aXqWflyf215G2KSUOiiwhbDsiJ4sN4FLhIqrP/kQmroX
+	 rJhc9w8NE+XVw==
+Message-ID: <df0ddc64-45d5-4de2-90bc-d8a66bfb742f@kernel.org>
+Date: Tue, 15 Dec 2026 03:47:26 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -107,55 +51,93 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vvgclze7rhwsdya7"
-Content-Disposition: inline
-In-Reply-To: <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display
+ driver
+To: Lucas Tanure <tanure@linux.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
+ Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
+ Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261213100421.907799-1-tanure@linux.com>
+ <20261213100421.907799-20-tanure@linux.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261213100421.907799-20-tanure@linux.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 13/12/2026 11:04, Lucas Tanure wrote:
+> Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
 
---vvgclze7rhwsdya7
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
-MIME-Version: 1.0
+"Amlogic Meson T7 VPU" or something similar. You are adding to
+kernel-wide defconfig, so be explicit which products are you enabling
+here. I have no clue what is T7 and whether I should search for it in
+Qualcomm (and commit msg is not enough).
 
-Hello,
-
-On Sun, Dec 13, 2026 at 10:20:56PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device.h>
-> +#include <linux/err.h>
-> +#include <linux/i2c.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/mfd/core.h>
-> +#include <linux/mod_devicetable.h>
-
-Please don't' include <linux/mod_devicetable.h>. of_device_id is already
-defined via <linux/i2c.h> and <linux/mod_devicetable.h> pulls in several
-more *_device_id that you don't use and that thus create unneeded build
-dependencies.
-
-Same for patch 6 (with <linux/platform_device.h> instead of <linux/i2c.h>).
-
-Best regards
-Uwe
-
---vvgclze7rhwsdya7
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsgUpAACgkQj4D7WH0S
-/k7/mAf/UmEYa9vNIk8qJ8D7gnmxxO8CA+7bIfXVMtqcbCtwZRp5LFYTRNtv52yr
-UL54y7aDeU66D0r1TbHDLNUQiQGIVaNI/njCqH1/zQLAWbwfATFHGZp4khl/773C
-Xtd/S0zsiua/EdeqA8b2fb1gxF+kfa3hM3W84l/zFIsbS7p6nG/4nHizZVT92PuP
-ZnaJkMxnjaYBZhsgdnKbpeO/2VVa5AVjSHvEZWHsAhntejD8Z5yIgS8e5NnW/7rD
-FdYBFpMMFXrIl1igena+/2Fw88dTMVrt1weYsIpAQhw/awpNeFdzYEuiUdZ/Xydh
-CBxLI8lOh4bVo7rs13swO6iVZXme/g==
-=UJ5+
------END PGP SIGNATURE-----
-
---vvgclze7rhwsdya7--
+> modules, for the HDMI output of the Khadas VIM4.
+> 
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  arch/arm64/configs/defconfig | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+Best regards,
+Krzysztof
