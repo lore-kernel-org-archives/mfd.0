@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366904;
-	b=b0w1XubLoKfouNYc5LyFMRxa40U6/Miuc0c2xYeZV3hlYJaNmQI7f3zpi8U6DkN/zbBr
-	 k2m8axXCRBPVvz9g9DsoaXXMx0I5l4EmTvYW1uPfTLlMpuFbcDZ6sq0Ls/l6gIu8hB2td
-	 mP4UwxzkFRXFGqkYN44i5cBZzXADCYOBXARhFXcNKkDT0Ws1+07AYjnsDgf2o6PYLABPD
-	 fUXpoe2jIxR9BwNtmyfAH66sGB+6jgCsfGjcLbedgcQFOxXfUcP1tfP6NQ24O0iacT5lG
-	 4F2TDdg7fDh5rWnaoEp0KvpdHUVPYaJp2cu+h367G5HIAsmaN1tYZpbBvMu8g6RpeEg==
+	t=1797378230;
+	b=wHGRtCE2TYd49SeuS5j2XYQ4oSiUv/jinAsmgpQjRklFawZuwyTvp7RwX4ThNWS93Jh6
+	 Xqd5eDWr0BGijDgCU2PrS+T53N+kseZ8XGO9fH5+d87fGozkTJu/AjZuA0guZ0xNrqPV7
+	 q85X+leLJrnMcCzteqRof1YigzBIrXLQy4qjGlSGwhgBGrUnZ3dtetGa5wZdYzX7+yyB4
+	 hOZNYJgI7VQv12M2pqNzXfZGWOEsVTU51ONdB0uLGVLYgyb5Dyt/+GjfSnqJ0bxP1u/WQ
+	 h7c/oZPCWn8buWcUiG+QpnQs1W9tTcLNyS+3fmPY/J2I4YpEUta3v+KL+NiRVI63B3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366904;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0E0AO2+QhT3CzU/p9yUgCfpUDAw+jFHEmIEKnfOWMpo=;
-	b=msCc7l/MOY+pFKQzMa3ZROJRH6mkxFQv90WpedRs6FM9O/Xpp7qjqNhOinWMfV/y16Me
-	 j+SWZFB+Tbnc90EIdBskHZVCTWoHWBcHShth0nxpj1XBSwzi9VCMr2iMoWN6ynd6yJa8T
-	 L3Wg16SgLdnrvFCW2PS+KHG2m8l7Kx2fYU8T5lvjZZApdpCUwV7sV1uqZsySqFQq0L504
-	 /fE41aszcKQjsZExj7BNxm0LRLKBTHK/Rt5vjXv0MXRNtn++ZyG8McmWUWb5eym2twqHx
-	 9G6mcUudkAnjThdTwTpYbkDaLiVCmsVlhHa9qitA9ZXwRYVfrHNvJbUm5r6ZXibBE1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378230;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
+	b=J5ztZuNS9ZKltypksiH7CJquQPIMohOJ9jc3Nuen1luW3mLXQ5rim9f266h4l/ns7eXi
+	 mDh8DmwmbSxcKwO+caB9VPCqhcHV4CMWB8BDuAyZkHRgLVaBVkR0sunJyK55zRRaa/+Gg
+	 R6f8YPd2+ZNEwYsPRzP8+p27zFRWKIGYa4dsuOCXxXDSi7DuOozs0Y/W0FfsdHjUSsH+v
+	 2u7U91xwtg1RjX0P1CH8sl1PXZIRMikiI/7KVItedLVLC0yR/GKt4cjv13W32mvwY9tP6
+	 gjBpYK6MOs5vrWvmyugW29wcAKlzmKYJ2pOT5atKu8iJ7jTHpJmtyVmyAZ9mxMqnOCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crkUfzbH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF9AC606A33F
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 20:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D541606A31F
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 23:43:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D541606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crkUfzbH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282051F00936;
-	Tue, 15 Dec 2026 20:35:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366904;
-	bh=0E0AO2+QhT3CzU/p9yUgCfpUDAw+jFHEmIEKnfOWMpo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=crkUfzbHMaDDJeVKKzejKfqas/aw2pZD8N+jlgqQkCvviwlsiuVYxwZgq3IKJvOli
-	 HM3ghDjkR/aiv6++1/n2t2cIXoqnloiC1U/KImvOPYOJ1jx7iFMVYR0GRCTsKy/OsW
-	 AbndlP2AM2x3c2HKIhPmD3boI8VHcz1AJAfsS8uq9D9Pmt8SdzcfeCRdVUkFWB8OaY
-	 VNF6bxu5qpVgYJF0TWL9TNsQJPuFgVCkh0y+UOEy7wvolzmwhusKY0roo7ySjIrFPh
-	 5jSWCYaKC3XMuNwjTfMz1ycDz3tCnyKrD7nPSc73Eg6AuPuXccMtbe/Kwpn6avMpWl
-	 0JGSFIvt5n+8w==
-Message-ID: <sashiko-outbox-271441@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mfd: core: Remove software node after unregistering
- platform device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cesar Cibrian" <cesarcibrian.ai@gmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
-References: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797378228; x=1828914228;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
+  b=h7BbSlyjLrljQzsaZVPnjhLH/e1CKR8IQc1ZQvhVok390VE73UNkJw6V
+   V4v+MtPblErK4gl9PkCYDWAZkcX9AzrzX0W+Bxfz8FbK9+F34xAbZutAN
+   q0tDlOVaawk8wzdrbZlh+5dWr5Ut50HBrpZvLdonnVAK/GH4I+A9li4S6
+   ExbF+xvMqzKU891I5x8d4BzQsnQwXARix3iFTeQrmTiuupe2GKkWQP0Ip
+   N90eys6EiulYRmb5KHKc2h1bbTJTRYuZAdBdh5DIGeQEnGiZWqdQCFJRu
+   nUOBmu4C3tR8uUEcrP78gpSG5n6edowjZJfaew7P+rIgSQPBnGU+GQ+LL
+   Q==;
+X-CSE-ConnectionGUID: wePqeLW6RHCBWxB1LF+15w==
+X-CSE-MsgGUID: e5g0UjS+QQK/w4PqOhbZuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6475739"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6475739"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:47 -0800
+X-CSE-ConnectionGUID: yNyxY4UIQZeOScKto7T2eQ==
+X-CSE-MsgGUID: McI60CCFTG+Qnki1xy/Uig==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17088354"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:43 -0800
+Date: Wed, 16 Dec 2026 01:43:40 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Subject: Re: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
+Message-ID: <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
+References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
+ <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,42 +92,169 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 20:35:02 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
->=20
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() =3D=3D NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
->=20
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c=
--0'
->=20
-> Move device_remove_software_node() after platform_device_unregister()
-> so the secondary software node link stays intact until the child
-> driver and any sub-devices have been torn down, while still detaching
-> cell->swnode synchronously before mfd_remove_devices() returns rather
-> than deferring to platform_device_release().
->=20
-> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> acpi_unbind_one() moves the secondary node attached by this device
-> onto dev->fwnode and clears the shared fn->secondary, so the
-> subsequent device_remove_software_node() drops the reference taken in
-> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> so device_remove_software_node() clears the secondary node directly.
->=20
-> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
-> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+On Tue, Dec 15, 2026 at 03:44:17PM +0000, André Draszik wrote:
+> The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
+> measures up to eight inputs at a time using a multiplexed 12-bit ADC.
+> Inputs are the outputs of the PMIC's buck converters and LDOs, and three
+> external rails per PMIC that are sensed across shunt resistors. For each
+> slot the PMIC provides the latest current or power sample, and it
+> accumulates the power samples.
+> 
+> Add an IIO driver for the power meter that exposes channels for all
+> regulator outputs and for the external rails described in DT:
+>   * in_powerY_raw and in_currentY_raw perform a single-shot measurement
+>     using slot 0; the meter stays stopped while idle.
+>   * in_voltageY_raw reads the voltage on the VSEN_P pin of each
+>     external rail described in DT, numbered like that rail, and the
+>     battery voltage (in_voltage0_raw). The datasheet gives the VSENP
+>     LSB as 5.4 V / 4095 and no VBAT LSB; VBAT uses the same LSB.
+>   * Buffered capture supports up to eight inputs selected through the
+>     scan elements, with power and current of the same rail mutually
+>     exclusive because one slot reports only one of the two.
+>   * Energy is exposed only as a scan element, accumulated from the time
+>     the buffer is enabled. A delayed work latches the accumulators
+>     before the 20-bit sample counter overflows. The sample period for
+>     the energy is measured from the sample counter and the time between
+>     accumulator snapshots, because the PMIC sample clock can be several
+>     percent off nominal: between -5.9 % and +7.7 % on the six PMICs of
+>     two oriole and one raven.
+>   * A triggered buffer is used because the PMIC has no data-ready
+>     interrupt. Buffered timestamps are captured after acquiring the lock
+>     and checking that the meter is running, right before the ASYNC_RD
+>     latch and bus reads, so they align with the accumulator latch
+>     without fsleep or bus-read jitter. A top half such as
+>     iio_pollfunc_store_time() is not used for them, because it does not
+>     run when a trigger is polled with iio_trigger_poll_nested().
+>   * sampling_frequency sets the internal ADC rate for all inputs, and
+>     in_currentY_sampling_frequency sets the delta-sigma rate for the
+>     external rails. Writes are only allowed while not buffering.
+> 
+> The datasheets give the bus-voltage resolution as 5.4 V / 4095 and the
+> maximum measurable shunt voltage as at least 30 mV, but do not print the
+> shunt or external power LSB. Measurements on Pixel 6 (oriole) confirmed
+> the 3-bit right shift between the I*V product and the 21-bit power
+> register against the battery voltage. For the shunt LSB, the driver uses
+> 32.5 mV / 4095 (0.7936508 mA per LSB with a 10 mΩ shunt), about 0.01 %
+> above the downstream driver's 0.7935698 mA. On-device measurements
+> favour a full scale of at least 32.5 mV: computed with a 30 mV full
+> scale, display load steps on the display rail were 0.897 (95 %
+> confidence interval 0.866 to 0.930) of the steps measured by the battery
+> fuel gauge on oriole, with all three EXT_CH_EN bits set, and 0.875
+> (0.848 to 0.904) on Pixel 6 Pro (raven), with two bits set, against
+> 0.923 expected for a 32.5 mV full scale. All other PMIC rails together
+> changed by less than 0.3 % (oriole) and by 1 to 2 % (raven) of the
+> display step. The fuel gauge's accuracy and the shunt tolerance are not
+> known.
+> 
+> The external inputs are not accurate at small currents. The S2MPG10
+> datasheet specifies an input-referred shunt offset voltage of up to
+> 100 µV RMS (about 13 LSB) and a shunt gain error of up to 3 %, and
+> marks these values as based on simulation. With a 10 mΩ shunt, the
+> offset alone corresponds to 10 mA.
+> 
+> On S2MPG10, the factory delta-sigma modulator (DSM) offset trim split
+> across S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and
+> S2MPG10_METER_BUCK_METER_TRIM3[7:6] sits too low, clipping low external
+> shunt currents to zero (measured as -26 at boot on oriole, where each
+> step shifts S2MPG10 external shunt current by about 1 LSB while leaving
+> voltages and internal rails unchanged). Following the downstream driver,
+> add 28 (saturated at 127) to the 8-bit signed trim on probe, and restore
+> the original value on unbind and shutdown so rebinding or kexec does not
+> apply the shift twice.
+> 
+> With a single EXT_CH_EN bit set, an external rail reads differently than
+> with all three bits set. On oriole and raven, display load steps with a
+> single bit set read 0.87 to 0.88 of those with all three bits set, and
+> black-screen readings were 285 to 475 mW higher. Against the battery
+> fuel gauge, the steps read 3 to 4 % low with all three bits set. With a
+> single bit set, three load cycles on raven read between 12 and 25 % low,
+> 18 % on average. The driver therefore enables all three external
+> channels whenever it measures an external rail. This does not hide the
+> other rails: on oriole, a load step of about 5 mA on the WLAN/BT rail
+> read 0.90 as much with only that rail's bit set as with all three bits
+> set.
+> 
+> After an increase of the internal sampling rate, the meter reads zero
+> for a while, regardless of the previous rate (seen on 7.8125 -> 1000,
+> 500 -> 1000 and 125 -> 250 Hz). On 500 -> 1000 Hz, waits of 130 ms and
+> 132 ms after setting METER_EN still gave zeros, while waits of 134 ms to
+> 146 ms gave none. Writing INT_SAMP_RATE before setting METER_EN does not
+> avoid this. The driver therefore waits 2 sample periods after starting
+> the meter, plus 140 ms after a rate increase. When an external rail is
+> measured, it waits at least 150 ms plus 6 periods of the external
+> sampling rate, which covers startup of the external rails and rate
+> increases from 7.628125 to 122.05 Hz.
+> 
+> The power meter is stopped during system suspend if a buffer is active,
+> because the driver can not latch the accumulators then, and on system
+> shutdown. Energy consumed while suspended is not counted.
 
-Sashiko has reviewed this patch and found no issues.
+Nice, but please, split this most likely AI generated code to a few phases.
+Start with bare minimum to support one type of the device (I see there are at
+least two supported) and add feature-by-feature in a form of a patch series.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215202713.1623=
-54-1-cesarcibrian.ai@gmail.com?part=3D1
+1700 lines is hard to review from scratch.
+
+Also make a commit message readable, and not a Dostoevsky novel.
+
+...
+
+> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
+> +#include <linux/align.h>
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
+> +#include <linux/bits.h>
+> +#include <linux/build_bug.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
+> +#include <linux/device-id/of.h>
+> +#include <linux/devm-helpers.h>
+> +#include <linux/iio/buffer.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/iio/trigger_consumer.h>
+> +#include <linux/iio/triggered_buffer.h>
+> +#include <linux/iio/types.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/jiffies.h>
+> +#include <linux/limits.h>
+> +#include <linux/lockdep.h>
+> +#include <linux/math64.h>
+> +#include <linux/mfd/samsung/s2mpg10.h>
+> +#include <linux/mfd/samsung/s2mpg11.h>
+> +#include <linux/minmax.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm.h>
+> +#include <linux/property.h>
+> +#include <linux/regmap.h>
+> +#include <linux/string.h>
+> +#include <linux/time64.h>
+> +#include <linux/timekeeping.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/units.h>
+> +#include <linux/workqueue.h>
+
+It's way too much. Read the mailing list archives of linux-iio@ to find the
+usual comments given against AI-generated contributions.
+
+...
+
+While deleting the code for this email to be shorter I briefly looked at it and
+it is not so bad, but due to length it's hard to review.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
