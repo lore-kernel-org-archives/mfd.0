@@ -1,47 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302859;
-	b=izM0SSmt7LDOzK+qkeU3nY1rt4AcxjzrDqll10vCML0svIANWMXWJn3QCmCcHq4NI/ut
-	 4WXDf7tDMAM6cMlfUPtH1bcamaXtr9eaF9ZNJ3qsamD41PcpowNEDZ9ww0bJdEex1qxnC
-	 IhbooHWcq6DsWK1tm1Qww4r4J6dZxQCvnoVw55nhSN60bLIG4p2vESj8MgbwFGGxPKexS
-	 pafWuqo8t9RwNGsUDsdUAOCALm/GaNUR5mR2Rdd70SNzRXFJ4U4/K4GOGWwkmmOdrF+0G
-	 /DpMao0akKpxJ7Hg/ykTpfopvtCwxAhhp7E8hPdZGnN5H8WamffRTp+8NDUyBoRJuaQ==
+	t=1797321837;
+	b=fQAOrHPAyga/ib24jvprArmyiM1BbuX6wNN35pBxTP92qFd+8ZtUNO6Hi9+SZ2lC5+9I
+	 fWrCJu13aIl1URTso0J+xE8+HB8Osm5JP6zctRFxenA6kdBV+5mc1Vs9MQTiG0vJQfEQq
+	 QO/bWBoe1px4u34KeFylrUyfYK7kRexx1v9zYRlprYK/5XWCkhVQ7UnRI+v9qlqG1ilxT
+	 oOnXr0HhfOqGP2FIMJjQFAlwYo7hZJ6x0ypj5YLIAIRs7Jl/aKYQP4phSOesec3l6C9A2
+	 0Brunl5kd/GiY2nqHrdHlUdrHv7gYtOQ6nakTv5NSBPniBMbI3ul8oRZpnwjFlnth+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302859;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	b=hi0aIYk5/77col2RzZQJdkJaLVJVWatf025s1AO3AsJQMasPl9T9re1e3SzwKi7erEPS
-	 Pkm6t837VndsDYYkBphpi2QHESNZ+fBAxOkcEJ3N628LzpE3UYOEDtC9nbWvqgFwAqcAM
-	 xVVEC/ckQR0XT3trGmIqf34nRedADd0sdBpQmPwx29SHM0umHKZIVfrf4CDkTPQgiczNq
-	 uWQv8dEXgaDQJkZWvH6la0nckUGIqZrSpuP6Vba1O4Znzl9r7LBvZxy0CQxY/w3+8Y2P9
-	 pRYGPanlrc7Tuafb9o20GvxAigoTKxndrjVVL345MEIscsCmYgOPmEdys/vUtHGlXUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321837;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=i1E8PxZvIAcaq6IcPxD2ZPTU1j7roJ3pjE+63QtOYy0=;
+	b=ymBFGt5VnmfUiXobOxv5IOAj2Z+q6o1rmefSOCF3EZHKAysW3e5skIq/V0dTukyeFYuk
+	 bpRGxJd1rD5WN98FZonqnU+Fp1YGkusaeJ8rttm6Vm5YhKaptG+OgNCvZavJg6dE2mns1
+	 YmVL7gLVfsgsqwcEEL8RqTiGnJhCAQVzjhqHsY/6mof38lR0rYkitXucLlTcaFmU9ezdS
+	 KUJu75pRVB+nlO7Sh+i2vC++W/YB5EbHVf5lqUTkzS+gxWkTdKoy49xqihCOfqPpjXAKY
+	 JG1EWmhDrpHVQ2+PwfxS/iUPszeGdJkhUQDIZ6F/lmoHBk7K5twt/YPZK4lCZF+F6yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SopomI+J;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LVLZtnNw;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5568F606A31D;
-	Tue, 15 Dec 2026 02:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F33606A332
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 08:03:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F33606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35C41F00936;
-	Tue, 15 Dec 2026 02:47:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302858;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OpM2WifJjzmLlZiLIgCV3/9431uU2ScWXepUpHNIQr6VGd2C3lA9u9WhinZnKqOmV
-	 T0iUlIEwO82+2xYKKKBlTavxu6uXBlegBIsJjVLhHZZVlBuQ8Ivf3t3J2R6i/nA6Cm
-	 BsZNEuWKKTOUMBa1bZiaxdKOvuPm56vUsdnROTXcZnX9lf6BlHTiA1/SnaquH3dRs6
-	 sOfiJaM0RCux3DzIyola1kFVwkLXgUowZTwVQx4ViUJ92vMyPCTQiNh7uIy1O2Hq7T
-	 sDVNBsri2AMdjtpsh1Fgh+aXqWflyf215G2KSUOiiwhbDsiJ4sN4FLhIqrP/kQmroX
-	 rJhc9w8NE+XVw==
-Message-ID: <df0ddc64-45d5-4de2-90bc-d8a66bfb742f@kernel.org>
-Date: Tue, 15 Dec 2026 03:47:26 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SopomI+J;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LVLZtnNw
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF53KF3144823
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 08:03:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	i1E8PxZvIAcaq6IcPxD2ZPTU1j7roJ3pjE+63QtOYy0=; b=SopomI+J7ATtHLgI
+	euPhPocybHZKXdoUAh5hn/e4aIrY7iC8jIRiHowiu/MTcRsCC50yxQLUQ+22b9jP
+	GMarmOzfzOSWRFJReQQ7MJONFM37ExVNXH/7e0ZAEKYE1fJJMlbLJnmmOhLOjLkU
+	0U+GUhHK2hzeOds2DlkdoUy59tOjl14jp8PcteGx4zDZM4BOfc5xd0WIvaEyvZWt
+	kqkihZP96G47KUwbUECcfMYiAak9P2pjOTsbooBvTVTv1mYMpXq3u5yaIjohrF66
+	Ch8+4koiCwkOwSKVwVlx9G5gmiVdNN3yKmRcDrO2lU9dZGjXmGJEoc4xTbixMewo
+	xwC94w==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mgmc5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 08:03:55 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so1084640eec.0
+        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 00:03:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797321835; x=1797926635; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i1E8PxZvIAcaq6IcPxD2ZPTU1j7roJ3pjE+63QtOYy0=;
+        b=LVLZtnNw65KKpoU32vPne6D3iw/iJaeFLo6ynGgkIcjSakSKqezHi5qn8Sc/n5ljFp
+         Q+wh+2E63ChW6YXkgslox/vOSmDcjuOBb/lRXZCz2aJAHN99llJhDb+SRT/Gv2SwNAeK
+         9GahjFJOLjVFZ8/Q035J357Lzna+dPc2H9csnMR9Cr1UdQQM2E76miy2RK63rkFsPDuU
+         qcdrdRPD2+tTe1XedoDcFtBaXkWX/MdD8sC4K0gtgHRUhkRi8yQqRjAfjgST83RaF/wg
+         ZwSuFn4P24DEztSIDILcVrzTXMDRjAtNjLmACVy0CgkYypJdolow91R95xESErOo+z3L
+         sBGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797321835; x=1797926635;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i1E8PxZvIAcaq6IcPxD2ZPTU1j7roJ3pjE+63QtOYy0=;
+        b=FAl0j8YrLpsfw1Sd7ilgVk6yqkcQucdKXNFuQevU87LWzg4bE7aJzIkAtFgxu/rf4a
+         8wNXR0GR+HWPWiEDlLbpUgxXyHt5JageeCFuSqqwoXIi8PlWJEH9KmZ9Uj1GHaLGErGF
+         ViTvz24qk7nkaxotepNbaJZmAXiQBDZgdO4Zb+Uvrm50phokMLHhniZHB8Jdc9Viv8Zq
+         T5eAX/EhTlF2ciPUlHN1BQQH7p+lpDtRbYhlkKcF7rnj5uDPo1MKGTpxjSxDMOW/sQZL
+         a8OyW5G5iBLfifZqGfuyoOfQLNiNkooTpFz4Py5YJsKqk02zqixuO65RlIQacxUmTbl1
+         UAUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcVoz5Q/jMrx9hQ1TuNUBeg3KrLbX2wFShnv9QjW3lgXm9g8C/xLOc+kyR0AHAdEqFJMg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF0tdC8c3uM8mFirlisaLQGbd4YduV56Km6H/3G9zjs2pN/FsjZ
+	c6OrQSBw3ztUl6mVRbrXpO/huxhdQa23sRYYItXb0rCKgsgfT9F0RDAuEcC3F69rHEmjbrltd7J
+	kW5bcFsQdIdXwh43Kx3HKtxh+qQ4oA48t/envZo95sPB9gLiMu8y4RdQ=
+X-Gm-Gg: AZFdTZfg1m6Hwt3wHA+AiyIEuwZcdfxSlRdUSyRX4pM/mQ8S+tTbFP8rme63Zrzk9Cc
+	lE2DuT50E8Zxf/nh4p50x6xovY8NraoMohz9XPGwqqs3GOuyXC5BzX/qK8jve7pKdXL3l2g8Nix
+	FiHDXhCztSP1SD6Zh9WJeIBhxtQh4REvMeY0klhHoM9jvzkfqYzOvOcl7BJXsrMU9WnRImCcJ/b
+	YWot6/550+7+dd8X3D21SB617XCjc4Ut7fkkZOs2d+0vgckAQSZQQ/eV/aLxMiEfD5R0w8tDBvX
+	F71ZOUp2K572cUypYFK5Z88vsXhWzTm8vD1lGieOkLrHiuCAYD+z+LdEFMfgXI4CKDZoEqRZJZ8
+	sshJptZYhBN/0gcIKAGiw0ApPyYbYz/YGBth6+T9fWLQwcBQ6yP7xS+YjiLRKdQ0mXyTgDAAqOg
+	uS
+X-Received: by 2002:a05:7300:c88:b0:389:e910:b742 with SMTP id 5a478bee46e88-389fc97569bmr10841787eec.32.1797321834593;
+        Tue, 15 Dec 2026 00:03:54 -0800 (PST)
+X-Received: by 2002:a05:7300:c88:b0:389:e910:b742 with SMTP id 5a478bee46e88-389fc97569bmr10841730eec.32.1797321834063;
+        Tue, 15 Dec 2026 00:03:54 -0800 (PST)
+Received: from [192.168.1.57] ([76.86.21.108])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9ee9sm2885529eec.7.2026.12.15.00.03.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 00:03:53 -0800 (PST)
+Message-ID: <fb18b912-fe75-4596-8cf3-9709a4c3f537@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 00:03:45 -0800
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -52,92 +117,122 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display
- driver
-To: Lucas Tanure <tanure@linux.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-20-tanure@linux.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH RFC 2/3] dt-bindings: i2c: qcom-cci: Document Nord
+ compatible
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>, Lee Jones <lee@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Foss <rfoss@kernel.org>,
+        Andi Shyti <andi.shyti@kernel.org>, mfd@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+        vikram.sharma@oss.qualcomm.com, nihal.gupta@oss.qualcomm.com,
+        vtumati@quicinc.com, bryan.odonoghue@linaro.org
+References: <20261105-ccu-v1-0-3accc4b901de@oss.qualcomm.com>
+ <20261105-ccu-v1-2-3accc4b901de@oss.qualcomm.com>
+ <ca83b1d4-1f2f-41eb-bbd1-32bff95e002a@oss.qualcomm.com>
+ <CAFEp6-0V2iickyOVUXeD0N49mP5dvaF2EmqdBVbZD8JBKB=D2A@mail.gmail.com>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213100421.907799-20-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
+In-Reply-To: <CAFEp6-0V2iickyOVUXeD0N49mP5dvaF2EmqdBVbZD8JBKB=D2A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: oLqEyM53Me8gcA-EDH85cKCajNFtwYYj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMSBTYWx0ZWRfX+Uoni7WCI6Y1
+ yqLt8DN68VfCSdpbLbi8IpGbCLPvhbaLns5Cq98Qiq6Tj6fBPfUyGvzkGBohZtzTY/GxIc6K9Xf
+ ewlgexUpKS4auE/AjgLTYHz7em4m9wN/cJVQJnGUp+calkunoKL521MALTgaJhcbLNhT3vv7YUe
+ v7DdvhjOGhrSGxRvUA79QXGkzcUhcmP/rqogTaKaTZaEiz6l8R32nv/nxH4ztTFL2ABPg2QXKP6
+ NklQoU3fh1cTjFGamJzJ56QMe8ckKrepqokz/a75Ai8zrc9mEAsgBOZffKEw34a61zcsviNAnMq
+ BC3au6X23+piOt8sl4qgKHH8+duqASSRAGGPg0Eqlhm6n/4ya0J+H8oOfOBuMKPdqNdFb53V+cU
+ fL4VhD4kFBUL+1NNpmYdhRh6sEMUJEcWPl3tHGFzMXTYhOgHxP4AIl866nAzxAsxKE1inllZ2Yj
+ JU++S6/gkR/KG6IQmLg==
+X-Proofpoint-ORIG-GUID: oLqEyM53Me8gcA-EDH85cKCajNFtwYYj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMSBTYWx0ZWRfX/jH5LBlc4UjZ
+ vNEPiUk3d8RnhqluCVGm1dXa2eM7C+ZSjLqnCzsBuPhllPHTz8Mauy8UeGC6Jy5/c0MKm8Yyh2d
+ ZJBMeyRPSohTNGQdEBiPWZk05mvJkMU=
+X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b20f46b cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=0jxUCcn++d1AQalQnBt6jA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=2IdAnljYjr3WpeGpE8gA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 clxscore=1011 adultscore=0 spamscore=0
+ suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150031
 
-On 13/12/2026 11:04, Lucas Tanure wrote:
-> Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
 
-"Amlogic Meson T7 VPU" or something similar. You are adding to
-kernel-wide defconfig, so be explicit which products are you enabling
-here. I have no clue what is T7 and whether I should search for it in
-Qualcomm (and commit msg is not enough).
 
-> modules, for the HDMI output of the Khadas VIM4.
+On 12/11/2026 7:08 AM, Loic Poulain wrote:
+> On Fri, Dec 11, 2026 at 3:34 PM Konrad Dybcio
+> <konrad.dybcio@oss.qualcomm.com> wrote:
+>>
+>> On 11/5/26 12:11 PM, Wenmeng Liu wrote:
+>>> Add the Nord CCI compatible. The CCI is based on the CCI v2 core, but
+>>> is wrapped by a CCU. After reset, the I2C ports are routed to the CCU
+>>> and the CCU output mux must select the CCI before any transfer can
+>>> take place.
+>>
+>> [...]
+>>
+>>> +  - if:
+>>> +      properties:
+>>> +        compatible:
+>>> +          contains:
+>>> +            const: qcom,nord-cci
+>>> +    then:
+>>> +      properties:
+>>> +        clocks:
+>>> +          items:
+>>> +            - description: Camera subsystem top AHB clock, needed by the CCI
+>>> +                register interface and to access the CCU output mux
+>>> +            - description: CCI core clock
+>>> +            - description: AHB clock of the CCU wrapper the CCI sits in
+>>
+>> It's sort of my fault for not paying more attention to this discussion
+>> earlier, but I wasn't aware that skipping CCU impacts bindings.
+>>
+>> I see there's 5 CCI hosts and a CCU next to it, all wrapped into
+>> the "CCU wrapper".
+>>
+>> Unfortunately, the CCU wrapper's SWI seems to be CCU_TOP, which starts
+>> AFTER all the CCIs' address ranges..
+>>
+>> Then, CCU and CCI are mutually exclusive, but in my reading of the
+>> doc there is a usecase (gpio control) that the legacy CCI is still
+>> useful for.. do we know if that is consumed anywhere in the real
+>> world?
 > 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  arch/arm64/configs/defconfig | 2 ++
->  1 file changed, 2 insertions(+)
+> As far as I understand, CCU is a QUP-like controller with additional
+> features for specific automotive use cases. It's not intended to be a
+> successor of CCI, but rather as a temporary solution until those
+> hardware features eventually make their way into CCI hw/design. There
+> is no plan for an upstream CCU driver, so CCI is what should be used
+> in mainline, it's a bit unfortunate though that this is not the
+> default config/routing.
+Yes, CCU is a QUP-based module with I2C masters and DMA engines feeding 
+commands to them. It shares the GPIOs with the legacy CCI instances, 
+hence the need for MUX configuration, as the default ownership is with CCU.
+
+As the architecture document states:
+
+CCU Wrapper includes 5 instances of legacy CCI and the new CCU module. 
+CCU has 2 instances of QUPV3, each supporting 5 I2C masters, for a total 
+of 10 I2C masters.
+
+However, I am not sure we can characterize CCU as a temporary solution, 
+given that it is the primary mode of operation on AUTO platforms. It is 
+just that IoT projects based on AUTO chipsets do not require CCU mode.
 > 
-Best regards,
-Krzysztof
+> Regards,
+> Loic
+
+Thanks,
+Vijay.
