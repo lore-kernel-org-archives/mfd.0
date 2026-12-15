@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361982;
-	b=XJoyiifYy8CLWFq045dMJA66HXwHAgYHilhSkTJLwdK7E5/hvCBhDZLfp7GpU1/zWWe5
-	 b5vHLIGeKxXT/NRCsLPvYY44MpsC7YKV1ZTFzrELLRjryVVWxKNSabZazv+pSDt0D42dQ
-	 rAiF0h1ODKUi1pN4N2OY/fi6OLulcegUJMuBwfYGwjfLjIpDZcBZ4uyeEm4sN1O4nF6gp
-	 EcsulwHKZBufNbK5XtHTp/aCLuU4RjrbKdT8MPQtf++zhYJmcy0jA1zXRSDkQATFmeaXK
-	 PvXUcPMu133YkTynEECrHS60DTZbjvvmuxB+XDmowoRdXo+6t0R5DiaWBlANwmxyKUg==
+	t=1797362059;
+	b=IARQ92DNZ9vT2ZeclvcneJZP1hnAD6QKboOt5B9T9XLAhSMDMyMd4VuQU+BSw43ynW8q
+	 HOstk5hzGNfJx36JiAK0emuVCwTnghnQsKe/wc4BB5z6yddhk+EbXwfzO6ek6/kAf6fJI
+	 c5IukbGM2nBitQ3jnAF8hsFmOBrLzSEj8GxDx/OVT1+om/45UwK8ymT7vwple+ogTyhUO
+	 I3IRPNnI4gLDltq11J6WlqY4EgRlbhbTQtepNriZe0nR3cvLKsjpLYKnFX0S4rIiqMnlE
+	 DMKAZMMWpQXnqDbCFg240H97T6DYaOn9fEuoonekqQ33ukThKxi87KCPSrBsa18Wsyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362059;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zQHhk0jS8g67kZiLjbX656cUwAmIsctWM1A5Qg7lBz8=;
-	b=d8YHIISlMO1uKtTPp7xhkK6j06sXT+tzAEKR95ogxzRBhorlkBxFY5CMklsMTWt33fC8
-	 1+b5makOT/8BSxOuV5fGL1qWqTpd6jdzxQUmO2YJXm1//JcrQopqsyASYM1L9KLIaheNX
-	 P1gsp650I3lRVg9mG1IsCeJBMJbDQs/GhvEf6Zkqqi470FqiaukNKO3mg8p3nZ4A+vWR7
-	 SmUh3Q2Xasm0MCtJJP4dtBjzuRjopDzRcq3BprwQTvv8W1spVNwiqay0TTFbC/qSOddrG
-	 GXg25kcHzZohdOaBlXVLG1dJFioQvc2WX0cSEId6EE5wVYFa9aKZti3q0GFW2PZY7iQ==
+	bh=JLdC/JDdPfkdDRkaorb7+4YGckZd8DTFBXSf601geIs=;
+	b=OcSfe9kjbH8+cQReb7G143z1+NsiR6kx16zYI572m+epp8iSmKGyP+AL8+ZAmNlXxtxA
+	 Vf9YBjbMd6mZjImZ6J0Xiogfn4qDLfX2tk7AKok+V9KEOl0dtuEAsiovEkskBSImrZJ1E
+	 aM9OjWubAm7hMY+h4+1AWQrM/AN3GvR7wdgAfwDqtFcg/5ErVgiCvI9ep3PjxIRV/mvme
+	 MKAgsO0l57L+1sjwk3qhbLaD4jqBkDvoQ4i1+ozWnXk2k4Tbv/0q94K9irm2f17euz46+
+	 lF2pZVLGMUhn05iPpJokqHKBc6iCaxa5fQ3mkEWyqwCkGEQs1L7/khDvpMwlQ2x40NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PK9inmB8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOuJrUTL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD0F606A31D;
-	Tue, 15 Dec 2026 19:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBD6606A339;
+	Tue, 15 Dec 2026 19:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PK9inmB8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C2671F00936;
-	Tue, 15 Dec 2026 19:12:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOuJrUTL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23F991F01564;
+	Tue, 15 Dec 2026 19:14:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797361982;
-	bh=zQHhk0jS8g67kZiLjbX656cUwAmIsctWM1A5Qg7lBz8=;
+	s=k20260515; t=1797362059;
+	bh=JLdC/JDdPfkdDRkaorb7+4YGckZd8DTFBXSf601geIs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PK9inmB8fH8bWY0n4SnTcouFlNgiVb1NaisT4cnSSLSoLDSiVroVa0lW9ybgi9vVW
-	 X5Ys/vkN709zqZgvWuNkGm52Gx/6V9bE90eGGGoGcmsulxOHgOFNj2Fo+HVyEF4SLO
-	 XWRm0cPp9kDW3EzWIFDkhufMc1GG8+d+rTko8L5M+avWt8iUNo8ixubugTiQN8xgpd
-	 zKqXPTIjhFFT5wFrrYv1e3yLufzy/EaCWLWolXsqXFgDY58Mg/6e60Pq2xuq4eQ+v3
-	 Rix+lZyQ/ODoHjgZdSykkcnXtX6zhT5Sroj+S9ZuGgMcQGDSgoyEHMJCZG7pefEsSY
-	 D2fHPK9uIDG7g==
-Date: Tue, 15 Dec 2026 19:12:56 +0000
+	b=aOuJrUTLUgCZxUA0vU+cDvSL1CvR3QtzjJh0ZpzgTKCONNEU0yLwXRMRtYFCYPw4w
+	 ViGG2iGTSLTnclNHE9Yzla6TquivMSdiL0qJANbaJlDoAQuQFd76tFPNSjY5JjaUvt
+	 3Vq5bIEqYUXvZot7Vosp6x7TMaeZBD1fxhuiSqczSosHmJWE9LLEhJw1jQ1U0P5ysp
+	 HImkHPxbCL68Ha+tbh8cijSMiB2SHGLsCcgF2HJ9+5zdVa+fQF5LawhzgiNOA5YC9t
+	 o80K9hSjJcfS2NiTHVR596jYYknSm9SQIawcM/KTwNzMcNHBp7xxiFPlrAX2/OSYvG
+	 GyLHB8c4UPg8A==
+Date: Tue, 15 Dec 2026 19:14:15 +0000
 From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: Re: [PATCH 04/11] dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
-Message-ID: <20261215-luckily-abroad-fca7305636e4@spud>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
- <20261215-s2mpg1x-odpm-v1-4-4e28d6b77caf@linaro.org>
+	Weihong Guan <weihong.guan@gmail.com>, mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/8] dt-bindings: mfd: bq25703a: Add Southchip
+ SC8886/SC8886S
+Message-ID: <20261215-dig-freeness-5c27294e8d32@spud>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+ <20261215141210.617139-3-jerrysteve1101@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -70,26 +65,26 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="poc8NzjJu2KKVWlB"
+	protocol="application/pgp-signature"; boundary="ycjUSpy0g7kCsgpz"
 Content-Disposition: inline
-In-Reply-To: <20261215-s2mpg1x-odpm-v1-4-4e28d6b77caf@linaro.org>
+In-Reply-To: <20261215141210.617139-3-jerrysteve1101@gmail.com>
 
---poc8NzjJu2KKVWlB
+--ycjUSpy0g7kCsgpz
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
---poc8NzjJu2KKVWlB
+--ycjUSpy0g7kCsgpz
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGROAAKCRB4tDGHoIJi
-0oqjAP97XGEtR9C92HOh8KEBgWuk6bAjD5WxpkgBNvjhqKEfBQD/RYVyGuQ5hW34
-4esNKyUoLo59G/D1G0aFJINCCVy2vQM=
-=rgkk
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGRhwAKCRB4tDGHoIJi
+0vFhAQCR+GuVU4CU6tTeAMWJ7tS1wixlub/NLh1hpKgUoXNuqAEAolJyUp5yWBVz
+oncOZbfCgRemjoKj/JQclWPmI6T5/g0=
+=r0OJ
 -----END PGP SIGNATURE-----
 
---poc8NzjJu2KKVWlB--
+--ycjUSpy0g7kCsgpz--
