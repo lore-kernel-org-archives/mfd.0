@@ -1,84 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343968;
-	b=dAskV19J4NKx0gNfp8ghHcAYYHE4tciEVE+qRRfl5uZ3J1TRmDpwujENrHr01qfuS2ln
-	 dfSkIYaiCbb0grWWnFGhr7Qvf3kEme7MEW31GQbUx3i20AzIY0IXWSPSPg1fEZTiGPddB
-	 7oPdIdMX3qM3/HaFFHxzkl+dFa1IUoWt1PNRb5fvqdH1XkxDvFCTcOMTOnW5TxKUG/nRN
-	 JADs2kvCtvAcF7ps/ckYUalIMtTJJIkO2IKcxQ0zquYIUV0g4L7imFqdI42BArB8DAaOe
-	 BPXz6A3saXDnCQ5L8IN77aD6YkV0dWZczuephgL2tUqcmJKexKr2N9ZiwHVD2L20auA==
+	t=1797343974;
+	b=xLUF/eFHoJBj7VFNzyznyFwNlVgQ2p3BuvNxe+1TAszYTPbrLDLOFG+OeXP6Ww+9/FrF
+	 tRDUzO/NtoKfbae6pJUskHsO8iEDMf7copgLVh7zaMopsseZEbx/WZ8GbarvxPuTwpWCc
+	 hFHkF97i+ApdO7n5IukR1hNeq8Ad+fb0hIGELjpcxqcPxG/7TqElhWKpjB8MK6ZAXCfXr
+	 GTVkTY/DprIubyRDyahXZjHdHE2iRMO7AMqrWXeUB/T2KK5yWzqBfdzFogkjb+79Hc7y1
+	 oegSbsbuCLrmrYCBKOkMm3DeBE2xcUHKQGLb5GkX/CYhRxp4w/Vc+8bspyUReCKC72A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LdRGna1zq3iTM0dfVbmEvpd7yfGzWk03lNS8g3/qHsc=;
-	b=3TRvrA/Pm12jYl7EQFNcOBf87J8JN+0DUMQp/PxMT/mTfqvT99XPejp8Poucgm44zmhf
-	 X1uALXmTrs4IbLqpgpKRAJMhUIDdx/sily78KES9B6P1kqYhUQS/CXDsvqkT5I7K5wLPn
-	 HhIzUxLJCuM+Tfkg9wpwdSgItD+x9nA4zLtdkKA8Lpb8SQP5YcLoZ4rObgxCYReLOkvXu
-	 w4ndWhwIZAeE0ljm9EUTVX7YtOM9b47KT9w2FXvH7oWiROupw0V96OrtqczOwojlEclSQ
-	 Exe1GHKE0tFysYfK06sq2Q+q+hCVZ8fuBa7kN92BZTW0sME6owQPGiFp9agEZ6JcqGw==
+	bh=jNhM99in00VJEap9uBs4ncoxY43M0hJkFjxx6+NsRzg=;
+	b=CTUv6zn4/56k42V68Wr+x1hL2tLpxv2jJRXSoqNx/X8n8ANV5gYlGcHtOx88dMVDCO3e
+	 8Pb5k8A2gv9ESFUTGeu+Lj6FONg68vNl4JIaO1ZdkaAIa9+/TsDMGmOnUH7wfpNDrQ71y
+	 zFmUgM3zf3fVvK+IeQ6IlMJ5X9RCoDz/sygFBxW+TyzrVt6s+ZBloK+B4ZsqVnHYijU9F
+	 DttXVOP8/T9PCHIOnSA4YqvziIlDVMtYroH5JftGsWMx21BSPA/6tScVXx86OL98xbxhC
+	 y1rkEcjXczJgjuiV7GWdKijjYRrUHv5tydGV8iLks71xMdWFy3aUm/Qj6ZRlpgjFyZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=re8GcxFg;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3mJruzJ;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6A1606A326
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A6A1606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C912606A321
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C912606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=re8GcxFg
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso409734a91.2
-        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 06:12:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3mJruzJ
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b931543721so413729a91.3
+        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 06:12:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343967; x=1797948767; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797343974; x=1797948774; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LdRGna1zq3iTM0dfVbmEvpd7yfGzWk03lNS8g3/qHsc=;
-        b=re8GcxFgon0ojUeNjBujpiSz9SB9lnzgUw4VGTBGzP2YVT1az2D/TLmLB9YWvkyv+I
-         Wf74Yd8S+TBQxnCTLx/cZ/tYSog2ABLiihcXqlZLHrl6IQ9TuGvVUAWMUPP14Puncddx
-         qfX3HyhVNpqQX10Mt4IavWRhxlyONC34vDuy2skeCYQtAiJ+MFCBvfHGUptxzmPRW2Mp
-         rwSEm2j6kdEDgydFLcEGmdfNRQ/exCqDazX/yFAY5di9EebFVHsl/wpo4licuZtbhpKH
-         gXtQzhjGO2iV0H6inz84w7hqXYTAC966nSRNFbH9YhwCye2ZCrrUl9LCJhYwA1BbF/kp
-         C/Xw==
+        bh=jNhM99in00VJEap9uBs4ncoxY43M0hJkFjxx6+NsRzg=;
+        b=g3mJruzJOfAH6Qp2RS/IgnZgrLPAz70Qq3kMw6A3F9PHp4CKeM/6huXaQOZXrek/LU
+         a6EeZ3S+K+kSWLPoV1k6dNkVE4EIK60j0aRJJHRrugFlGev3rCrczLOxtYPPbV7RUFKZ
+         0AEPW2j6X1rQLy4oBvps7/GmhCvG/kTwmS7pWh9EgGds5fCZwSBLXwKC9FlRsMvNV45o
+         XURYx18RtOa4yy469UGleBHK1DQHbEhvJtPQ5yZUmthFlFQ25Nxhhc5gFsBZu7t7Z1al
+         rZdVGHgVjG0nktbIEGpbTNjqV+VqR5zvsKETT2RyTl7OtQsNyQeSg/w7HGOHnRRVFrvB
+         rYAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343967; x=1797948767;
+        d=1e100.net; s=20260707; t=1797343974; x=1797948774;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LdRGna1zq3iTM0dfVbmEvpd7yfGzWk03lNS8g3/qHsc=;
-        b=SVIMitq9+R51Yrd8T2CawdV9lYamPVg1+PBkQXTnWAnVE4btbcLckhXIfzBBSyJTos
-         NRgip3eF9w8mZK5rgKx4cyNv6C4KHwxmZPLwvjVLw0IdiJwoNnVCn+/Fvwht5jYXbXrK
-         r+8KuKqQAq0NbDkAmrlUnra8CZ356AsHn9e5aQWQbaMH6suvzr7ssLgotpx5n7hedXRU
-         l5XXeIzsXG4CjIvtUkHbT5V+9lqpBquOgZ9OpO3DVhMqmzJyQzSp68vKlXg7pQn9SS9O
-         RBLSFbcy4135OWSkgBjcYVxf2TYRrX8OW9Ac0MQdYq70YiSfWfCKGDRPOYceKjEspsH6
-         Pujg==
-X-Forwarded-Encrypted: i=1; AL+hErGn9AOIJxAAIyVij1FtqxqeWzokNq2TQXg6NVKJieng5tWp0TNi1F0o38bHLovMnF2CHf8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGa/D9iTopeXgRoiw+jLZ/AwyZM02jbdpsu+IwIXcsfo/Y8GbiK
-	6gwAZj/QvsoakbUo7vXMbgO1vH9DlxxoChQR6GF6Bo5iR59C+U1hck8P
-X-Gm-Gg: AZFdTZeXHUYqac09D9Z/qV0n4ifn4MgI5cc77NREKz3KFDKE/V+livwKr723UEQ95Vf
-	fAIcKb+1HQ1n4x+5NUAmRdb+J2+WaUvWDRhBxvCC5TBWIxjAOSZTlmnAXg0utbbfGlA2VzyviYx
-	WNefxASHsSmCJcmg/3HVMpMvsjFZOs+DTo22j/HfPaG0gnwlsPL/JgNxWT7DbNyCDBjbdvmtab9
-	g4qg47o/1dB2DAhkpwwmpAAaiArjqthQqAXcwb6fIrLwp8VUT3aRhOaB81H8MHhlbvFs7wyJGgE
-	/idXnK1EGGDUayCa60Oi/xdleStCshsTGE04Bj5gpPkbztlIAaFVVP62wD2cNXXmJIGlaxgv+QQ
-	8iUtu2EreSh4L1q2Zb51tZ6tfc+9kxYYA2jZTMVeA+SvW/E8/w54xXB2inVsJH4cjz6UhfDpylS
-	VDBOkAmKWMF64EwSa+VxvNLo0y0i/g5cgtPJ3uflt9F1tFql+9yXfnDYQ9A4B7Q5YsU1HCrMWhw
-	HS9R2rvcKTCqUO8VRwD0MYoHe6We4HWeQPHLrNB56jKjanbDf1IwoAABMy3lP9ddkYhhr8voisE
-	5moqTHHvMA5bdas2P8be9jZEnitHWfFUhj0C7Th/pRxJ/SqFGQk4nHf9fPIX9KDCHNYpKDL2DdT
-	KbA==
-X-Received: by 2002:a17:90b:2550:b0:3b8:b7c8:a867 with SMTP id 98e67ed59e1d1-3b8ea025870mr8138910a91.35.1797343967301;
-        Tue, 15 Dec 2026 06:12:47 -0800 (PST)
+        bh=jNhM99in00VJEap9uBs4ncoxY43M0hJkFjxx6+NsRzg=;
+        b=0fvtRw/cERBGxVvTr0LwZsuReORHnljQUAlzpXiyQUgS9Pz8tLJXXa5V8E/zBfVwo3
+         jjQiIM/XOP4JYzs+/vFXIOC6QZ6PNDmdH0+6Xvu0gYpQcERPrl/LP8vTaMAMsUZ3HqY0
+         Y6Cuxe+ZsjFKPb262No2zGEgOJZgDsmXoK6VIyxjueEXWjMyhYkNLtAOGPqa9KI/0AQZ
+         Abj2+wcJ4ZeTwUJZZQ3s0MkVv3o1x+lDHQAI2/Y4dVzbCRVLjvx0dWZJbkcjdpj8HS92
+         tMsdL2UD0Z6QQZKfHruoNk0NE/M+XY1wyIIQJ2/qf/UAxq9v0yZ+5o63T4P6dSghr5LJ
+         a1YQ==
+X-Forwarded-Encrypted: i=1; AL+hErENDS3sX2L1ZXxcKtH/KaCcPPNZNvEUlNy3IiijJ1tCvXoqw5Zap/bW8jALXpIFtGFLWY4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHQmAtcxIIrpb/mCacgrbiIiZaj4t8kdKUNI5JeDAkWg6wXsswI
+	i9ANdkZnB9Z6xTR+rFd0/BBXGOhridITSDYyJqrjcnWMiuh2hQf0vm7R
+X-Gm-Gg: AZFdTZfce674Svhikg0T0RiqKJv1xznSMJi8EEL8AHKjxb1U35kh6SauXKM7OKXOm7H
+	fCWFxMMEfXjA0rM1NKkQfqGU6UlElCWiaRqTyWoV/NQyX+aBeOW9GjuHds7CZoL9aelcuQMi/Sf
+	ph3JTUDHIne2ZKLkjWJn/FuA/TEoZJY+U1pZRwMlJ76atWsnSPh3oTGix1972CbJ/w+6qYLoC4g
+	bnGfHJbDBcLVXuL6xRJIgGJQ/GmW0qjyBvy8SHa2Jl8CI+e2bRe7V+wXvY9b1XDLGKl0hrgm221
+	MGgiCIct6zX6CNJ/wyWq2uqiibx+S9MND79Kaucv+SaOSytNjsqbL0/G1wwbfArVqlCoztQqnBo
+	DBXd5olfz0noqXlOvFpuna/m+AEO75NI8a1O7WfcgLwawgwxYpewo2C5dJu1rLLGogXLxTKAuwB
+	93ICFHKc0YnJChins9r8g1NKP0p4gFBx/zVVHGDDxgm7Pbym4k1FwZBrL6fWvmWy17ALwP0+1mU
+	Q9F3cFzQAu7P6OQevQuafLUPPcnlYW1PZRBOTXMSPXLLZFdUOiHEVjxsdYKW4ZWR1NX
+X-Received: by 2002:a17:90b:280b:b0:3b7:e592:9817 with SMTP id 98e67ed59e1d1-3b9313192c3mr2355477a91.34.1797343973985;
+        Tue, 15 Dec 2026 06:12:53 -0800 (PST)
 Received: from arch.localdomain ([107.175.82.149])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.12.41
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.12.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:12:46 -0800 (PST)
+        Tue, 15 Dec 2026 06:12:53 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Sebastian Reichel <sre@kernel.org>,
@@ -93,9 +91,9 @@ Cc: Weihong Guan <weihong.guan@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH v3 4/8] power: supply: bq257xx: Add SC8886/SC8886S support
-Date: Tue, 15 Dec 2026 22:12:05 +0800
-Message-ID: <20261215141210.617139-5-jerrysteve1101@gmail.com>
+Subject: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG voltage range support
+Date: Tue, 15 Dec 2026 22:12:06 +0800
+Message-ID: <20261215141210.617139-6-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215141210.617139-1-jerrysteve1101@gmail.com>
 References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
@@ -110,144 +108,266 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The SC8886 and SC8886S report a Southchip manufacturer string instead of
-the TI name, and their charge voltage DAC is 12 bits at 8 mV per LSB in
-bits [14:3], while the BQ25703A uses 11 bits at 16 mV per LSB.
+The SC8886 OTG voltage DAC is 12 bits at 8 mV per LSB in bits [13:2],
+with a DC offset selected by the OTG_RANGE_LOW bit (ChargeOption3[2]):
+3.00-19.52 V at a 0 V offset with the bit set, or 4.28-20.80 V at a
+1.28 V offset with it cleared. The SC8886S uses the same DAC with wider
+ranges: 3.00-22.72 V and 4.28-24.00 V. The BQ25703A supports a single
+4480-20800 mV range instead.
 
-Select the manufacturer from the device type at probe, and add the
-SC8886 chip info with get/set selectors that program the charge voltage
-using the finer 8 mV step. Both parts share the same charger
-configuration and differ only in their manufacturer ID and OTG voltage
-range.
+Add a two-range voltage getter and a selector-based setter, plus a
+matching regulator description for each part.
+
+The setter keeps the current range while the requested voltage fits in
+it, and orders the range and DAC writes so the intermediate output stays
+below the target. The two registers are written separately, so a range
+change while OTG is enabled would otherwise step the output by the
+1.28 V offset. Restore the first write if the second one fails.
 
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 ---
- drivers/power/supply/bq257xx_charger.c | 68 +++++++++++++++++++++++++-
- 1 file changed, 67 insertions(+), 1 deletion(-)
+ drivers/regulator/bq257xx-regulator.c | 203 +++++++++++++++++++++++++-
+ 1 file changed, 202 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/power/supply/bq257xx_charger.c b/drivers/power/supply/bq257xx_charger.c
-index 569608bc0d6a..0876886a0b10 100644
---- a/drivers/power/supply/bq257xx_charger.c
-+++ b/drivers/power/supply/bq257xx_charger.c
-@@ -69,6 +69,7 @@ struct bq257xx_chip_info {
-  * @vbat_max: maximum charge voltage (uV)
-  * @ichg_max: maximum charge current (uA)
-  * @vsys_min: minimum system voltage (uV)
-+ * @manufacturer: charger IC manufacturer name
-  */
- struct bq257xx_chg {
- 	const struct bq257xx_chip_info *chip;
-@@ -89,6 +90,7 @@ struct bq257xx_chg {
- 	u32 vbat_max;
- 	u32 ichg_max;
- 	u32 vsys_min;
-+	const char *manufacturer;
+diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
+index 577b277efd7f..f45c14970332 100644
+--- a/drivers/regulator/bq257xx-regulator.c
++++ b/drivers/regulator/bq257xx-regulator.c
+@@ -18,6 +18,8 @@ struct bq257xx_reg_data {
+ 	struct regulator_dev *bq257xx_reg;
+ 	struct gpio_desc *otg_en_gpio;
+ 	struct regulator_desc desc;
++	/* Highest voltage the OTG low range can produce */
++	unsigned int otg_low_max_uv;
  };
  
- /**
-@@ -494,6 +496,28 @@ static int bq25792_get_chrg_volt(struct bq257xx_chg *pdata, int *intval)
- 	return ret;
+ static int bq25703_vbus_get_cur_limit(struct regulator_dev *rdev)
+@@ -73,6 +75,142 @@ static int bq25703_vbus_disable(struct regulator_dev *rdev)
+ 	return regulator_disable_regmap(rdev);
  }
  
-+/**
-+ * sc8886_get_chrg_volt() - Get the maximum charge voltage
-+ * @pdata: driver platform data
-+ * @intval: maximum charge voltage value
-+ *
-+ * Return: Returns 0 on success or error if unable to read value.
++/*
++ * The SC8886/SC8886S OTG voltage DAC has an extra range-select bit:
++ * depending on it, the programmed value either maps directly to the output
++ * voltage or is offset by a fixed DC voltage. The setter translates the
++ * regulator selector to the DAC field; the getter returns the actual output
++ * voltage.
 + */
-+static int sc8886_get_chrg_volt(struct bq257xx_chg *pdata, int *intval)
++static int sc8886_vbus_get_voltage(struct regulator_dev *rdev)
 +{
-+	unsigned int reg;
++	struct regmap *regmap = rdev_get_regmap(rdev);
++	unsigned int field, option3;
 +	int ret;
 +
-+	ret = regmap_read(pdata->bq->regmap, BQ25703_MAX_CHARGE_VOLT, &reg);
++	ret = regmap_read(regmap, BQ25703_OTG_VOLT, &field);
++	if (ret)
++		return ret;
++	field = FIELD_GET(SC8886_OTG_VOLT_MASK, field);
++
++	ret = regmap_read(regmap, BQ25703_CHARGE_OPTION_3, &option3);
 +	if (ret)
 +		return ret;
 +
-+	*intval = FIELD_GET(SC8886_MAX_CHARGE_VOLT_MASK, reg) *
-+		  SC8886_VBATREG_STEP_UV;
++	/*
++	 * The low range stores the voltage directly in DAC steps; the high
++	 * range stores it relative to the fixed offset.
++	 */
++	if (option3 & SC8886_OTG_RANGE_LOW)
++		return field * SC8886_OTG_VOLT_STEP_UV;
++
++	return SC8886_OTG_VOLT_OFFSET_UV +
++	       field * SC8886_OTG_VOLT_STEP_UV;
++}
++
++static int sc8886_vbus_set_voltage_sel(struct regulator_dev *rdev,
++				       unsigned int sel)
++{
++	struct bq257xx_reg_data *pdata = rdev_get_drvdata(rdev);
++	struct regmap *regmap = rdev_get_regmap(rdev);
++	unsigned int vout_mv, option3, old_field, field;
++	bool low_range, new_low_range;
++	int ret;
++
++	vout_mv = SC8886_OTG_VOLT_MIN_UV / 1000 +
++		  sel * (SC8886_OTG_VOLT_STEP_UV / 1000);
++
++	ret = regmap_read(regmap, BQ25703_CHARGE_OPTION_3, &option3);
++	if (ret)
++		return ret;
++	ret = regmap_read(regmap, BQ25703_OTG_VOLT, &old_field);
++	if (ret)
++		return ret;
++	old_field = FIELD_GET(SC8886_OTG_VOLT_MASK, old_field);
++	low_range = !!(option3 & SC8886_OTG_RANGE_LOW);
++
++	/*
++	 * Keep the current range whenever it can produce the requested
++	 * voltage: the ranges overlap between SC8886_OTG_VOLT_MIN_UV +
++	 * SC8886_OTG_VOLT_OFFSET_UV and the low range maximum, and changing
++	 * the range while OTG is enabled makes the output jump by the
++	 * SC8886_OTG_VOLT_OFFSET_UV offset.
++	 */
++	if (vout_mv > pdata->otg_low_max_uv / 1000)
++		new_low_range = false;
++	else if (vout_mv < (SC8886_OTG_VOLT_MIN_UV +
++			    SC8886_OTG_VOLT_OFFSET_UV) / 1000)
++		new_low_range = true;
++	else
++		new_low_range = low_range;
++
++	if (new_low_range)
++		field = vout_mv / (SC8886_OTG_VOLT_STEP_UV / 1000);
++	else
++		field = (vout_mv - SC8886_OTG_VOLT_OFFSET_UV / 1000) /
++			(SC8886_OTG_VOLT_STEP_UV / 1000);
++
++	if (new_low_range == low_range) {
++		if (field == old_field)
++			return 0;
++
++		return regmap_update_bits(regmap, BQ25703_OTG_VOLT,
++					  SC8886_OTG_VOLT_MASK,
++					  FIELD_PREP(SC8886_OTG_VOLT_MASK,
++						     field));
++	}
++
++	if (!new_low_range) {
++		/*
++		 * Moving to the high range: write the DAC first so the
++		 * intermediate voltage is below the target instead of adding
++		 * the offset to the old value.
++		 */
++		ret = regmap_update_bits(regmap, BQ25703_OTG_VOLT,
++					 SC8886_OTG_VOLT_MASK,
++					 FIELD_PREP(SC8886_OTG_VOLT_MASK,
++						    field));
++		if (ret)
++			return ret;
++
++		ret = regmap_update_bits(regmap, BQ25703_CHARGE_OPTION_3,
++					 SC8886_OTG_RANGE_LOW, 0);
++		if (ret)
++			goto restore_field;
++
++		return 0;
++	}
++
++	/*
++	 * Moving to the low range: change the range bit first so the
++	 * intermediate voltage is below the target as well.
++	 */
++	ret = regmap_update_bits(regmap, BQ25703_CHARGE_OPTION_3,
++				 SC8886_OTG_RANGE_LOW,
++				 SC8886_OTG_RANGE_LOW);
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(regmap, BQ25703_OTG_VOLT,
++				 SC8886_OTG_VOLT_MASK,
++				 FIELD_PREP(SC8886_OTG_VOLT_MASK, field));
++	if (ret)
++		goto restore_range;
 +
 +	return 0;
++
++restore_range:
++	regmap_update_bits(regmap, BQ25703_CHARGE_OPTION_3,
++			   SC8886_OTG_RANGE_LOW, 0);
++	return ret;
++
++restore_field:
++	regmap_update_bits(regmap, BQ25703_OTG_VOLT,
++			   SC8886_OTG_VOLT_MASK,
++			   FIELD_PREP(SC8886_OTG_VOLT_MASK, old_field));
++	return ret;
 +}
 +
- /**
-  * bq25703_set_chrg_volt() - Set the maximum charge voltage
-  * @pdata: driver platform data
-@@ -543,6 +567,25 @@ static int bq25792_set_chrg_volt(struct bq257xx_chg *pdata, int vbat)
- 	return bq25792_write16(pdata, BQ25792_REG01_CHARGE_VOLTAGE_LIMIT, reg);
- }
- 
-+/**
-+ * sc8886_set_chrg_volt() - Set the maximum charge voltage
-+ * @pdata: driver platform data
-+ * @vbat: voltage value to set in uV.
-+ *
-+ * Return: Returns 0 on success or error if an error occurs.
-+ */
-+static int sc8886_set_chrg_volt(struct bq257xx_chg *pdata, int vbat)
-+{
-+	unsigned int reg;
-+	int vbat_max = pdata->vbat_max;
-+
-+	vbat = clamp(vbat, BQ25703_VBATREG_MIN_UV, vbat_max);
-+	reg = FIELD_PREP(SC8886_MAX_CHARGE_VOLT_MASK,
-+			 vbat / SC8886_VBATREG_STEP_UV);
-+
-+	return regmap_write(pdata->bq->regmap, BQ25703_MAX_CHARGE_VOLT, reg);
-+}
-+
- /**
-  * bq25703_get_iindpm() - Get the maximum set input current
-  * @pdata: driver platform data
-@@ -962,7 +1005,7 @@ static int bq257xx_get_charger_property(struct power_supply *psy,
- 		break;
- 
- 	case POWER_SUPPLY_PROP_MANUFACTURER:
--		val->strval = "Texas Instruments";
-+		val->strval = pdata->manufacturer;
- 		break;
- 
- 	case POWER_SUPPLY_PROP_ONLINE:
-@@ -1211,6 +1254,22 @@ static const struct bq257xx_chip_info bq25792_chip_info = {
- 		.bq257xx_get_min_vsys = &bq25792_get_min_vsys,
+ static const struct regulator_ops bq25703_vbus_ops = {
+ 	.enable = bq25703_vbus_enable,
+ 	.disable = bq25703_vbus_disable,
+@@ -102,6 +240,53 @@ static const struct regulator_desc bq25703_vbus_desc = {
+ 	.vsel_mask = BQ25703_OTG_VOLT_MASK,
  };
  
-+static const struct bq257xx_chip_info sc8886_chip_info = {
-+		.default_iindpm_uA = BQ25703_IINDPM_DEFAULT_UA,
-+		.bq257xx_hw_init = &bq25703_hw_init,
-+		.bq257xx_hw_shutdown = &bq25703_hw_shutdown,
-+		.bq257xx_get_state = &bq25703_get_state,
-+		.bq257xx_get_ichg = &bq25703_get_ichg_cur,
-+		.bq257xx_set_ichg = &bq25703_set_ichg_cur,
-+		.bq257xx_get_vbatreg = &sc8886_get_chrg_volt,
-+		.bq257xx_set_vbatreg = &sc8886_set_chrg_volt,
-+		.bq257xx_get_iindpm = &bq25703_get_iindpm,
-+		.bq257xx_set_iindpm = &bq25703_set_iindpm,
-+		.bq257xx_get_cur = &bq25703_get_cur,
-+		.bq257xx_get_vbat = &bq25703_get_vbat,
-+		.bq257xx_get_min_vsys = &bq25703_get_min_vsys,
++static const struct regulator_ops sc8886_vbus_ops = {
++	.enable = bq25703_vbus_enable,
++	.disable = bq25703_vbus_disable,
++	.is_enabled = regulator_is_enabled_regmap,
++	.list_voltage = regulator_list_voltage_linear,
++	.get_voltage = sc8886_vbus_get_voltage,
++	.set_voltage_sel = sc8886_vbus_set_voltage_sel,
++	.get_current_limit = bq25703_vbus_get_cur_limit,
++	.set_current_limit = bq25703_vbus_set_cur_limit,
 +};
 +
- /**
-  * bq257xx_charger_probe() - Probe routine for charger platform device
-  * @pdev: platform device
-@@ -1239,11 +1298,18 @@ static int bq257xx_charger_probe(struct platform_device *pdev)
++static const struct regulator_desc sc8886_vbus_desc = {
++	.name = "vbus",
++	.of_match = of_match_ptr("vbus"),
++	.regulators_node = of_match_ptr("regulators"),
++	.type = REGULATOR_VOLTAGE,
++	.owner = THIS_MODULE,
++	.ops = &sc8886_vbus_ops,
++	.min_uV = SC8886_OTG_VOLT_MIN_UV,
++	.uV_step = SC8886_OTG_VOLT_STEP_UV,
++	.n_voltages = SC8886_OTG_VOLT_NUM_VOLT,
++	.enable_mask = BQ25703_EN_OTG_MASK,
++	.enable_reg = BQ25703_CHARGE_OPTION_3,
++	.enable_val = BQ25703_EN_OTG_MASK,
++	.disable_val = 0,
++	.vsel_reg = BQ25703_OTG_VOLT,
++	.vsel_mask = SC8886_OTG_VOLT_MASK,
++};
++
++static const struct regulator_desc sc8886s_vbus_desc = {
++	.name = "vbus",
++	.of_match = of_match_ptr("vbus"),
++	.regulators_node = of_match_ptr("regulators"),
++	.type = REGULATOR_VOLTAGE,
++	.owner = THIS_MODULE,
++	.ops = &sc8886_vbus_ops,
++	.min_uV = SC8886_OTG_VOLT_MIN_UV,
++	.uV_step = SC8886_OTG_VOLT_STEP_UV,
++	.n_voltages = SC8886S_OTG_VOLT_NUM_VOLT,
++	.enable_mask = BQ25703_EN_OTG_MASK,
++	.enable_reg = BQ25703_CHARGE_OPTION_3,
++	.enable_val = BQ25703_EN_OTG_MASK,
++	.disable_val = 0,
++	.vsel_reg = BQ25703_OTG_VOLT,
++	.vsel_mask = SC8886_OTG_VOLT_MASK,
++};
++
+ /* Get optional GPIO for OTG regulator enable. */
+ static void bq257xx_reg_dt_parse_gpio(struct platform_device *pdev)
+ {
+@@ -142,6 +327,7 @@ static void bq257xx_reg_dt_parse_gpio(struct platform_device *pdev)
+ static int bq257xx_regulator_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
++	struct bq257xx_device *bq = dev_get_drvdata(pdev->dev.parent);
+ 	struct bq257xx_reg_data *pdata;
+ 	struct regulator_config cfg = {};
  
- 	switch (bq->type) {
- 	case BQ25703A:
-+		pdata->manufacturer = "Texas Instruments";
- 		pdata->chip = &bq25703_chip_info;
- 		break;
- 	case BQ25792:
-+		pdata->manufacturer = "Texas Instruments";
- 		pdata->chip = &bq25792_chip_info;
- 		break;
-+	case SC8886:
-+	case SC8886S:
-+		pdata->manufacturer = "Southchip Semiconductor";
-+		pdata->chip = &sc8886_chip_info;
+@@ -151,7 +337,22 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
+ 	if (!pdata)
+ 		return -ENOMEM;
+ 
+-	pdata->desc = bq25703_vbus_desc;
++	switch (bq->type) {
++	case BQ25703A:
++	case BQ25792:
++		pdata->desc = bq25703_vbus_desc;
 +		break;
- 	default:
- 		return dev_err_probe(dev, -EINVAL, "Unknown chip type\n");
- 	}
++	case SC8886:
++		pdata->desc = sc8886_vbus_desc;
++		pdata->otg_low_max_uv = SC8886_OTG_VOLT_LOW_MAX_UV;
++		break;
++	case SC8886S:
++		pdata->desc = sc8886s_vbus_desc;
++		pdata->otg_low_max_uv = SC8886S_OTG_VOLT_LOW_MAX_UV;
++		break;
++	default:
++		return dev_err_probe(dev, -EINVAL, "Unknown chip type\n");
++	}
+ 
+ 	platform_set_drvdata(pdev, pdata);
+ 	bq257xx_reg_dt_parse_gpio(pdev);
