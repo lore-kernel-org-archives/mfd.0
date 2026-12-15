@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797351041;
-	b=ygMWJ29hyQCYctoazeC37KdBq2tIb+QZzjHaZC5gP3Z2xBJ0HpQkmdw8VW19Q8ejGh8l
-	 zm4QioP+u1vm82olY1ci3e4mjeUGgjMK6fVg4SHVxnsKVdL655VMh7torxLwzlSO1fY4s
-	 dgwwaU3AqlQMO7Kznybu8JPFRpyHlcqv0pVViI+tBfOnjBatA6kKNaLDgGPHcCn9zM6VE
-	 uSxERkLW2wsKuD9f0JeWFGxnh6wnSMOVHzf1uED9Ahb+5/X0G/Toy1Il23Lqo1LDHZOvG
-	 E2YidwbpBl7cYrFLBgq8NVP4Wua0a1MAHLKOn/Hw9VaYTpr0UhEGcSFB5mMf1YPxSJQ==
+	b=1GnYxorY+5Rq6beBHAZ5V4eZYQDVzHCxsNcnDM3OeLz/CM3RVF9AI7/vdeE3HbJw2VQJ
+	 C5/viijvnkWGhgdUcKcB8++tJafb4ieL1DrAu7l4Lk2CYQ71eqGVyC7z36CKJGVTwty2N
+	 joovVfsYReZwx+DVUxIunEDBf/gBygt/Xg0XcABN7l1PaSq60lCd0so5xBCxz2qU1DzvY
+	 jA14jef1o126eGBJ/rotBq/ZnVtltvuKx4Ry8bj9aKkv6AY2hGMCfVnv+pMk1DIJ2NcnJ
+	 3hhMYm7EW25hGOPMYga5p4+XURyaC2phm6dpEQTpM5LF8Q9mQMe0vjMbXmeoJauhDXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797351041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fgkk2/CLraKX0mWKjvZEQ1rsiNQlOt4L4clMidTIyXw=;
-	b=GTJ8vjcZPzk8woCy/wWAB2WmNW0f99bRSjFHCN000S6W+9fk8Qwu6G+i0NR/Z0O2QWpW
-	 XSWJDXaZmUs4wBFDr1Rk/RmwMJaf3uFw/saDfPbv/LnczTRj5ihU9cM+cQBcI4w53EmoY
-	 mdl1kkPONfYD+6f6b8V6gHWyAFY00DwOToHVxLpO5REkMjBrgAAsQ+q7Ghp0w4Jdzi9GG
-	 vNnpYTqvZ6/yewXaLHreQmgerys9tYQHmDkBq14Pl+XNliRuSegYC+INdR2HzRXun7vxm
-	 G8x2pWNV7XLLVUv5mR33K4p0kVy/K9EMnCpJHDdf+rt7k6Mu2qXY+Zks4xQKENGstxQ==
+	bh=9jkweRuu6IrtqlVtyZVU6MwpCIMopcNtp9DmIQyb7C8=;
+	b=4ZU5LvuaQjDd9copLQS8YrlIRz8SNarSbc0ArdEaxojwMvZCpHRnrPBQfbXVMIVwJblI
+	 WgaKz8AStt8Ev54YmWVuZ0f79P4yvuJ2T/5iaKpI/A1WxleiTe0hFZHY2nCprVtAU2Oa9
+	 V0HyCCp368pI0zQzhvwVe3q2NkA7ZCpSioY+JFaPOBltt4cXI5YWo6MMyLnyhNDQeleZA
+	 wAUUAlCifbeDE+z1C70OR1vm7gQgMyM1mwIkQ5JFWsIRaso24+/vY2T873d3n4pUCWrrp
+	 y12wMDUhmWdWoKgIgb9T3QtJ59dRA0a9GBL79Jt/wVpwWUqDAR7HbisiKhl8qL0BNcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T25Jntdi;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K42Bflf;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05ACF606A324
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 16:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05ACF606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87699606A332
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 16:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87699606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T25Jntdi
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so1865757eec.1
-        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 08:10:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K42Bflf
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso1360353eec.1
+        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 08:10:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797351040; x=1797955840; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797351041; x=1797955841; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Fgkk2/CLraKX0mWKjvZEQ1rsiNQlOt4L4clMidTIyXw=;
-        b=T25JntdisyLzxsPGNQLou7YTn/sprnczDwwxJhh2mmBf40BUVSKMnvNK8RjUxKXMvW
-         Cjkp9+3wdBVzzte9/nqe/bwkbAogcKqRSfsRcbfVAJFKak6ogm0dLFiw32WrdeAFZyMD
-         c6NxzqWHgksrxif7vpiW3cKv4CI6VI+n4bisKbJRJljPlAUAU9p4hwmVprIkTre+emYU
-         F/1u7/Si/ThkeayK94rybO0BnE2jVmI45VIu8DQ9T4GWucT6B0iNv2mw7LnAC5zFxZ2e
-         +SAQ0qd1UBckL1jyWYNyxmfiqe5HiqHJihkbzl19qKvW8Wt2tuTeTCQN7FJ2M5xpqnKp
-         1VHA==
+        bh=9jkweRuu6IrtqlVtyZVU6MwpCIMopcNtp9DmIQyb7C8=;
+        b=0K42Bflfvkijg68OXybWYzELb4DkOaPv8Q97DsviK08souItjVxpnhgBd3y+tfIYeq
+         QK3aBTks9gL/BmKsAICxNnj89uH/J5dodipel/mkcmyRcc5l77Sej9h9xDmT7ufa+dD+
+         Ajn/KWFkL+kDVdjQqXbE2yk6uPKruTRkzmGVogwD087yMxcZuRYioAtXWL7ATENm4w/3
+         d82PUs1x7SRxL9aM2fd4tq9YJo99+OsXkjNVRW9BuvhCrkH8m9vhls/mn9FnHOYv1wbM
+         5cf5kMkNOrRQ9S+M33dpGhsmx1xAxGHEoW7XxRMhOmK6WIQOIUm+X2PSh2+zp43PLmH3
+         8xQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351040; x=1797955840;
+        d=1e100.net; s=20260707; t=1797351041; x=1797955841;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fgkk2/CLraKX0mWKjvZEQ1rsiNQlOt4L4clMidTIyXw=;
-        b=sezJVHih2xlryCfKIyz8ksHWlO5kplh/UKAGQAY68o0s0ewrCwmmJvi/3Lv0vJHJlx
-         5ZQc+/5erv6gafDPl+8gNOANshkQ4qAsQ8qV5NuzSei2A+zu5qvkMHwlnea9qelKZ4F/
-         UFDb3B/SFSik8O0C5EgFf+4KGrpHn5SqVclG33Aj1Z/ogSbWPKyAXnjMNxv52Jk+IORU
-         7Jfj7dSLVOs9BNRdPQhvvSxPv9AYMZM9G91ka8pLuAht4gQn4XouwCZOQYC9WYbk6d+j
-         nC6MCL1qzCvvKMjCHr6H5utGYPgWjDwOn/KK/O/AXExAzdWsm9yb8y556vr60OMKDj1E
-         9C+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEIvwJjLRpSi5cnIEmzUaVmLKuF7nMtEiY+3cdbhgkMJ6LsMWpeTVZJKBwoEXd6x2HABeE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG+8uwG9LU6nbgZejZA9c36vXovldh5ZDEa1P/d3mpXiYTBQss0
-	iq3AFgaByXKVuabCVGpvn3oVN3bT9QnDPm3QLJac9P3KufY9xAioKJ11
-X-Gm-Gg: AZFdTZc5/fGrg5qUJsz2D660f2dJKEJ4trA3EFOqrGYJIaAtZ/SFw1Cq+N97SLmB5hA
-	pVu5cWUCcWGsd6e4zlB9irJ6NekfjlG1HtX8mr+xmDMPWDdmTCpHbbB22UAMqO95vW7p45FOtZn
-	LbRAZH8oXRm5+FkmxXE5Wbqty8ttq18XEF7Kfz0eGTPbfIk+Uxm+tCb+fRScw91uteIyUO72r77
-	ns8bANvqKL10B543NrcP/3OPjte69wceeQV8Flmi1TzHvWvXMaUF+Jr81T9OnbncsCBh4DzYavN
-	X9Rr+BVTGnfZ0kIoOVV2KgTiB/gxDgm+QB5vp3BsA7TNNuIUiI/lSWJ6j0qKPkx9bFzzhc2Xoas
-	nPya72JoOO5yghC28uN4IXQga5WKLthUZKHM59HgoThU8uzBSBL8niVww+EYM0Km/SABSPjb9Sq
-	s+TYH0NN0hrib2mDn2yy4dF5oowlVES1Pnc1L0pDpPft/kb1y42+SGCMHR6GWs0wrzTDgVoY3bf
-	zZlikHb4Y8loIdJVF9EbxaBBh1bxeHty7M9/AkHhm46t0mTb0U/0TD2sEIviCf+miMikOYlqO2e
-	HYURrwZfzanOV1qdDIw5xbnwDjZilaHGCF8zkLupIjudMCY26SlblAqOdtlwwSn/OAh3FctqX+A
+        bh=9jkweRuu6IrtqlVtyZVU6MwpCIMopcNtp9DmIQyb7C8=;
+        b=DUCIzPJG4MMgyY2heZ+Mu1+z2voT99RpK6/q4rwKu6Ee5ou+snUCgbPMoFoe4D2QaB
+         ydFbijH9Kbbjj33yHZlYnvsi0CrCviab5khYJPUQzoUf9N7am2p/NpEZWVz6ZKPomPI0
+         DV/mmVj3sgqtPBbkvTi530R3Bd1XtCs2ExGI2ozZWLixJJagDnN1nn/+diQqqijon+Pj
+         1DsIP0Dlzp2BOxosXD6o8fvbBN9LfnBxQ+mNBYuz9ecMYHAhPYOa9cpCvyhXEJrGqYqs
+         1yDfDcgdEvvudi+TwwvjC0HMqG+ygTWeojca9BfpYGnJ0qzbLWo/JGGHqoxirF5PzN1Q
+         nIMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKUV1sg17bkm7RWBvP63TNrTjJlkdI8hxFI9rfxskPS0l5dnznpO2LsLLhdoiP07C4cfM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGyuo30gVbFT3So7rrMxodF6G+oj/+EY1+3TgCJ6S9G93lWy3ow
+	sg9812GeVCgKC2IWei/oxvBO7BQ1CxbgSRUn9JwiW2OnAIzfNXXiiWbt
+X-Gm-Gg: AZFdTZccdlsZR6W8s9jPWbmJRD00Xa8uET82KGQSUhZLyJGVJt9iQfQokV6WWodx4xn
+	kmIFxG4z29OmQuldBs367sq39jzu/6q9w7s2OkybEpArqlu9CTuoobDLVg1JXBI53kamIxsudKd
+	CC7CdYTv3Vy4sJN1RrqjHjVnMGOFh7R/Yp+qAwExIMZjkjkcUHnN0K/FBY9hA+Rory5vdJqwacy
+	bjrlOVB8KyXRi3TwTQ0zLeGkJQysmjW8IBC3jj/H8FUEHxb4aKe1GNu7C0wparDFWlmvax98rDd
+	FUNqhfKT0Tyb8LPMD13HdAagsuK7LqIZnGfIMCKZJlePZquleWiioWuzqK52FYiZFLnZiheO++M
+	8JECGPJn/YL2oV1bKtvwsnRZU5Lhh3q6FBIo3+mOheKItUWJO4SLIkHnb8ZEldFAAJIsAEmbcra
+	ThYLO+Ed8SZ3RcWYHRO7HiUdcqRGdp/SGLiOJW1GRsr8JJX9VJs7kdty4ZAyH0L4CFJSs6bqHUh
+	KGDcwrtAKxqQ8akQFqo8FPr6oi+oSBt/9AslRLeMU+JBizp3YhwVj2p8+sewiStEpcDG/FdVRCS
+	s124oPKOJNf1uNtMODb1ErN35LuRguJ1na4RkHwUQbg9BEmctYTJKcWnrZG4437hF9sk4Q9rZi4
 	=
-X-Received: by 2002:a05:7301:9c95:b0:386:abe8:32b0 with SMTP id 5a478bee46e88-389fc90a02amr12085202eec.8.1797351038264;
-        Tue, 15 Dec 2026 08:10:38 -0800 (PST)
+X-Received: by 2002:a05:7300:8ba9:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-389fc4bc94fmr11792664eec.0.1797351040525;
+        Tue, 15 Dec 2026 08:10:40 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm2060113eec.15.2026.12.15.08.10.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm2060113eec.15.2026.12.15.08.10.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:10:37 -0800 (PST)
+        Tue, 15 Dec 2026 08:10:39 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Jun Yan <jerrysteve1101@gmail.com>
 Cc: Weihong Guan <weihong.guan@gmail.com>,
@@ -93,12 +93,12 @@ Cc: Weihong Guan <weihong.guan@gmail.com>,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/8] mfd: bq257xx: Add SC8886/SC8886S register and type definitions
-Date: Tue, 15 Dec 2026 16:10:15 +0000
-Message-ID: <20261215161023.2055073-1-weihong.guan@gmail.com>
+Subject: Re: [PATCH v3 4/8] power: supply: bq257xx: Add SC8886/SC8886S support
+Date: Tue, 15 Dec 2026 16:10:16 +0000
+Message-ID: <20261215161023.2055073-2-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215141210.617139-4-jerrysteve1101@gmail.com>
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com> <20261215141210.617139-4-jerrysteve1101@gmail.com>
+In-Reply-To: <20261215141210.617139-5-jerrysteve1101@gmail.com>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com> <20261215141210.617139-5-jerrysteve1101@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -112,9 +112,9 @@ Content-Transfer-Encoding: 8bit
 
 Hi Jun,
 
-On the SC8886 here the manufacturer ID also reads 0x01 (0x2e = 0x6601),
-so the comment holds. The SC8886S values were not exercised. Test
-details on 6/8 (RK3588 laptop, 7.4-rc6).
+On the SC8886: the charger reports "Southchip Semiconductor", and the
+charge voltage is set in 8 mV steps (ChargeVoltage, 0x04, = 0x21f8:
+8696 mV for the battery's 8.70 V). Details on 6/8.
 
 Tested-by: Weihong Guan <weihong.guan@gmail.com> # SC8886, RK3588 laptop
 
