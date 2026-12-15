@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341174;
-	b=hV+zeFBwRCT3CYre3fZcSYYsDBNefmcMSgTyzKOkPHu9FWTxvFoBwMLkF/DBWXTnpLjN
-	 g9aqFzHdwuwCs+Dp2TDQoiANm5vrapluBaVRSZHznLYFnREgsUd6x0rdqIe6RvPr10jvm
-	 5fHQSk+rMvN1DrHdfBKzWEpkKOZK6MODIEhs+ewHROEsp2ljo0icF81wvL/s8e0xORi9D
-	 XxNaL4E+APVroDZl34/Z9iTHdnkWE++zRM9Dfbf1gdrXdP0hYe3pwV7/f9+RqcwZ1obLI
-	 TLwg2g0y9S38V5e/UdZ2N9k6kiNKewmrAjfbMm6IyYfv2X/s9pmeRutLmV0Jm6ibAog==
+	t=1797341242;
+	b=OTXAe7FUWjpxYoQLhIReQ7a6I7WkFVqHlM2aQPsgghUgo6nKjYSVTZA7YWsmcAavhhV2
+	 enSvYkbw6ke8ZspPtQE+Ir0SB/S8oGYpFZ+aSjuJAqK198k1Cw90HrMoKnESlQbG69zRN
+	 BtRCevuTGKH1//Mh1AOpasyKO+KFt2H7mzPkJ3In+nTTmOVwL12pT1ydiIFnhmywDQJdr
+	 yIn2ekXp1UfLRebdvkZM8YnjwrGgKNcG7CcpBgYwmvpSdvEjmGhfgHT+euIe7w274HZ64
+	 WCVTqgbzAkNvEmY1NHj6oHC31TanE+WCGQyJNUJ7DwZsJUigGSA0x8JTznpjKD2n9ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341174;
-	h=Received:DKIM-Signature:From:To:In-Reply-To:References:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341242;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=5WVx42jTTfqR3+rb27JDKaVc+Ui+uHOKplcnZj6AuCU=;
-	b=1KJHbA7OdppKwkXfp6sRqkyvfg8UAo2OxtR+RfZmBmbsAGchNfrvLa8Chhix4J9FFSw0
-	 b1+cy/0C9dUoFFMpSdI+MtY2/ZIS5pgk0Gkp2DbhhK2JlM0yMlyQ7Gp7Bn/flyy89JQR/
-	 7BUVQsQN/NmglZL68XnYPorYhJmjauVMYCwch0QQa7JndVUbKEvhWNdL8dKHbbeWClCag
-	 6MqolEyjgs9KuOcbVFdSkSunzX1NwGLClVDdUiGMo3gqkG3u0TagW+wTzzDLge/ZwZj5N
-	 2oZkaZPPbwgwVxW6MPhnBOlYG0DT5ToRpHhV0TcTBz4L9/wY/B3RvPgOHMVA1DDRroA==
+	bh=g7cQgpowjQ47hqJjhRK2PcDOExSouXjFmdmIa+lyqeM=;
+	b=GYsiPJJDjaOK1R8zJ/Q5a0mX/0Ldz3ie0Z5HaQshVUk1nLWB9LHjYxCaaL0z5+vF3F+U
+	 AJPuwoopv5SDyCARopvJ/ioHl+CyllAxJoLakSxxisEClDniKMeHaaO5AcCTNbstRy8if
+	 gKJKKmdmvaA5/fHtbonWZtO0zWV4fM8479Kg/wBJo6XabBQUrTwyWZDKzl9H888iPBR1B
+	 xj5P8VcX/sG2uVBoY+PHZ39FwhuV/f5LUjvlCOaA4slUQmfuXbJI+PP4bKB/CX/kGQEN0
+	 6b2Lq52vE3w0/20fToqz0hK+rvIiGokQj8x+NyQw3ZB9qmxQ39fSmnSeOHOHbhiJ2tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3qgFNkT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iW/nCJFK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0354606A324
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 13:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8877F606A31F;
+	Tue, 15 Dec 2026 13:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3qgFNkT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB64F1F01565;
-	Tue, 15 Dec 2026 13:26:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iW/nCJFK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64AC41F01576;
+	Tue, 15 Dec 2026 13:27:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341173;
-	bh=5WVx42jTTfqR3+rb27JDKaVc+Ui+uHOKplcnZj6AuCU=;
-	h=From:To:In-Reply-To:References:Subject:Date;
-	b=j3qgFNkTn4yerBQVkFKkrUZYin5RpRXnh0Jq/oCu6b+eKByG8Thn9/uwUbTZzNAin
-	 KacjjrI3JyNiou5HWBJcpCkiVSrSZmZ8PRmzoXTzibj00I0t4dO8kC7t9RafUVT1uR
-	 lZe9yuJBroyvJ+gP7x47ClDixWULETcyqhm7TtV/plmfabn7hTP15oVuFNwY2nlT0B
-	 +zXc6GmRfUWrJmYsT6TmV8ONujkztT8LjoimvrhB9n29cexORvtkesQme4U/Bu8y0P
-	 3OEMlxfpBQ3bE8wdYeui4Jgf/tystLJmGVveMYgGRnsEyKBT8a6rH1GAdZZ6zrqSIc
-	 5QUsvauTQkTyA==
+	s=k20260515; t=1797341242;
+	bh=g7cQgpowjQ47hqJjhRK2PcDOExSouXjFmdmIa+lyqeM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=iW/nCJFKznOc/n4sIyk5U4H0oSkJqlozUf0cyCTjuqlO6dL/LMZ4+a89Qqd27DAxx
+	 2jBjgWWno8xnCq1Huueb4DRWh1j8YGOxZDGURBr7mQ8VoKDYzVBUATKREHCFd72VhD
+	 49ScE1RrQBLYvwvjSJeuKl2v1Z/ILPtaXYpEbIb90FqOs+ESgkvDmlnirBV1u/vA+v
+	 37oGb1wTmx4a174h7B779N5eg+7h2I7Y+N3jlmClMsy3LBEirvjlzXWaP7IB6DlcXp
+	 G/0S16T2dwvoM1cxdWFsaqERHV0Fvmoy3W9oXp76CvZucMohE/xQpi0vdqfoE2ZpK4
+	 BX/9yi6QXgUDw==
 From: Lee Jones <lee@kernel.org>
-To: mfd@lists.linux.dev, lee@kernel.org, sboyd@kernel.org, 
- tony.xie@rock-chips.com, Arash Golgol <arash.golgol@gmail.com>
-In-Reply-To: <20261204073756.13896-1-arash.golgol@gmail.com>
-References: <20261204073756.13896-1-arash.golgol@gmail.com>
-Subject: Re: (subset) [PATCH v2] mfd: rk8xx-core: Don't stop RTC during
- RK809/RK817 probe
-Message-Id: <179734117083.68325.2667178737256714803.b4-ty@b4>
-Date: Tue, 15 Dec 2026 13:26:10 +0000
+To: Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, patches@opensource.cirrus.com, 
+ Fabricio Akio <fabricioakio@gmail.com>
+Cc: linux-sound@vger.kernel.org, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org
+In-Reply-To: <20261203-madera-spi-props-v1-1-5a1d8e3d5289@gmail.com>
+References: <20261203-madera-spi-props-v1-1-5a1d8e3d5289@gmail.com>
+Subject: Re: (subset) [PATCH] dt-bindings: mfd: cirrus,madera: Reference
+ the SPI peripheral properties
+Message-Id: <179734123876.68702.7044474627420261260.b4-ty@b4>
+Date: Tue, 15 Dec 2026 13:27:18 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,26 +67,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev-80538
 
-On Fri, 04 Dec 2026 11:07:56 +0330, Arash Golgol wrote:
-> RK809 and RK817 have an internal RTC that is managed by the
-> rtc-rk808 driver. During probe, rk8xx-core stops the RTC by setting
-> RTC_STOP in RK817_RTC_CTRL_REG (via rk817_pre_init_reg), and
-> rtc-rk808 later starts it again in its own probe function.
+On Thu, 03 Dec 2026 22:30:06 -0300, Fabricio Akio wrote:
+> The Madera codecs sit on SPI or I2C. On an SPI bus the node carries
+> spi-max-frequency, which the schema rejects:
 > 
-> This unnecessary stop/start cycle causes the RTC to lose time
-> between the two probe functions. The duration depends on when
-> rtc-rk808 is probed. When both drivers are built-in, the interval
-> is short (about 20 ms in my test). However, when rtc-rk808 is
-> built as a module, the RTC remains stopped until the module is
-> loaded, resulting in a loss of about 1.9 seconds per boot on an
-> ASUS Tinker Edge R.
+>   codec@0 (cirrus,cs47l35): Unevaluated properties are not allowed
+>   ('spi-max-frequency' was unexpected)
+> 
+> Reference spi-peripheral-props.yaml, as wlf,arizona.yaml does for the
+> Arizona codecs.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] mfd: rk8xx-core: Don't stop RTC during RK809/RK817 probe
-      https://git.kernel.org/lee/mfd/c/6a15dc622e76
+[1/1] dt-bindings: mfd: cirrus,madera: Reference the SPI peripheral properties
+      https://git.kernel.org/lee/mfd/c/91ed36f9288a
 
 --
 Lee Jones [李琼斯]
