@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345498;
-	b=EcgIg3gTcCFeLKWuJ0ypk9I1y5MCn1Igl8SwzI/xysW6khL1uuqpGnDrSS9+Ut3QM0Mx
-	 rwcNGjRDXmH8WyUTilGiOY3mfwulHn77BuwcUeip0qH6lUA/t+dpoRO77tYXKeVKePQ0C
-	 iVEDA9v2KM9RVMgnzVD4Ihnekv/CjccOAHHdmbRYmaTR1nzkfanibl59DV/8WKWKQObkw
-	 HkDutchhlOuyEMkuLw/hnrUS6gSe649SrvL+f3CllIHNvYenUeh80O5+H+Zp3b6sOogws
-	 J+1dic2P4QK4y6dWxpEJNhvFWx5BYCWP5TYzjX00v5P/qRBsrmg3p/xANZNyyi7wNNg==
+	t=1797345504;
+	b=k7iMq/6ja2fLGL11kyzWYf2Si/uYQ4GPvbedUpFIr7rIDcAm1itthT6Zb4wFIP4z5AoX
+	 JWfrLZ2vQ7qPIbc9Q5ZKL889JGVb1z3oSRVZhXziFATc5g2LXllesVSwGlpFmga3Jaa8m
+	 GI4vDD8ax4dNC0taaNpr0klucunQdMqVVicKWVLzFBlYNqlBy3uchxCjRqhbwKizPKTqQ
+	 pYQNIIve2QSxXHcyVCkl0zsmZLqKIwyf2Mj5DGK4J7ZaAFRWgf0el++oxF76dI3jXbhDE
+	 50FBoQcTH3yE4ZiLkrSSracECWcfTBVJsRwGLGL3R+wt6Fj9dgrWXWrxtf4m6/fI7fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345504;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ameg2Xs7mx4PI0en2u9B1ll1yrWWdfEWjx2NM2cs0sg=;
-	b=cJCcbrSZgN80Sep1yvd93urCBvuU1GNBcoLfcr7kBsqKrDuf8lMg3k7zy3LCFKTNa4w7
-	 Qv6uYSbVznhU85Ia/UOfYEB0khmy4xMaA2L+v5XZ/G8ns6JsPDNZZ8SSS8/3JNhhUIPyj
-	 pwHyKwEVJcgSEW8m2G0hnsuu+/UgeZRlC+pU3Klfb0nT+BSG3s+jY1euRT+Qd+lG+RdSy
-	 DedQZJ5OpIWqFyiFY4acmGQ9MKhwwEAOI/riHyleeq7MMhyYVBLry64K4Bz79ysgmUxon
-	 9a7oWy1xpfkRsCwZLAsm+0RYhe40xGsY6l4aaPzMyJnAvEJqYdf2B0ohsSwq2b7r6jA==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=hFJbfHHVK0dGHk1TxeggrkrzbqyVZf88uYuPN3FrQtI=;
+	b=UqlP9MAQdUsbkw0xLkqO1WWfV86Zw0T1cdxgQCLosB0hvoNFinVZ9BA541Bm+ZapvO+n
+	 c59/+4XfZIUszmS6j8KZP7NPrwfCRMk9RuMgi2QRyZAe5Dy4vKQuCFiiLMPo6cfEzlROx
+	 6GYuZvrG7bcuwieWKObvu6nTSCQUXRkxDv+KeSIA4/HE4KjgGgA99v6Faqhrf8MTSsTej
+	 ytCuYz4RhJ7KU+jz+qWAJxcVaIq00fsv1lnX3R0sRb5Mxvbibp6UolZScatQ9T85AR5/8
+	 5HCB5Hs+4909zkB96JjhuEjR3CqZJ+B+htQxJr/f7YiKtYMyJiv3TudZ6MnxvggcY1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hl5NGio5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BXUbMLqG;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Dp1RZdCy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PQuLMWwg;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4A3606A681
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A4A3606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4AD3606A682
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4AD3606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hl5NGio5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BXUbMLqG
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1CFp2602842
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:38:16 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Dp1RZdCy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PQuLMWwg
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1pxP469234
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:38:20 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ameg2Xs7mx4PI0en2u9B1ll1yrWWdfEWjx2NM2cs0sg=; b=Hl5NGio53S+GvLDh
-	5PCc5QKzkyyPtGNg8drLTlIT6LLxbWMz/zK73YBhd2oKagmAndIP8jjt7PfSTp4i
-	1UZ8O/StvnzQ7mYKb2VGN/YsRcTXZBs1JIFkSZzqQPVKC32qcte6thiZvv3aeYvr
-	t/K4sMICN4JuaCy1M5LB+y+pZ/fVUzdZ2TfQmhKSSYJBwq4gg6gXPXd9GG8JQv9E
-	faxHCQJgZsUxgVcpuxjLnLk7lraAF7GNt9F7/sPEUafy7v6dF0EKvoUXHiNeT9CW
-	PxXbu4TvPI/o5GEk37Rzz4PO4MTXOUambv+OKM3DQ0GS8NdwpWXpxlhDROrikHS9
-	FGLR6w==
+	hFJbfHHVK0dGHk1TxeggrkrzbqyVZf88uYuPN3FrQtI=; b=Dp1RZdCymvtmAkbS
+	JyZyzxskr3fc/11rbLpgSDEw343TjgR8DBGG9wFLCrUiqpw/KK0Sa97S7665m5JQ
+	dt2BqfbrlnCvaHJGG/0kplLj5gCwtenoSRtVC59MB881SgkRDd9jb/y+3P8HLOK1
+	BAVlMjnpi3n6AEXtS2FcqFmwHB/CGGbfOxgj0giFGXlblDRhRsUFI9SOeAZQ0oe9
+	vSoTotkO2vstABQ4foejP77rg/QEFZpioWiRKRdUwc75QS5CnoBfpHR5mTT3WmIQ
+	sPdVElqDBQMIyjTIjIPurRfsVqCsJMuXSI6U4F5trOpyFYY2GsSbcs1JPdTyA5x/
+	5q04Hg==
 Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma21s6-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk1bgsuxq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:38:16 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so1203065a91.1
-        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 06:38:16 -0800 (PST)
+	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 14:38:20 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so862566a91.2
+        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 06:38:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797345495; x=1797950295; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797345500; x=1797950300; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ameg2Xs7mx4PI0en2u9B1ll1yrWWdfEWjx2NM2cs0sg=;
-        b=BXUbMLqG92sX09koAIQkqwp3aRDKcEqtfaE7GaDnYufyx1IL3BcJtp4R5mLTmIy03R
-         h0HuDQuGvPIkCBvjwBP6u4CvR6iSuWuIYvdGfETWgvlbdu60dZt3YaIugVRpBpy9hH5/
-         8JDZjTlXKSCqUqjNDuqktDhvUe9ul6R9NQBQs6/RfdfAIgVs6TFoHVUqMVjUZ0OIHkiN
-         BWD1Xjl5+HY3TMWwODm3Y262Hxwfh42el8c36Xr9C5uI1Ci2S05QDDOj/h1VFSIiXNeJ
-         n8p5PamATZEdpljLbsZFNVMJfqqHaQEVrIoEyG+FbfXzzEoakQ5b/KJ9kUCvdM7HUtN8
-         nmjg==
+        bh=hFJbfHHVK0dGHk1TxeggrkrzbqyVZf88uYuPN3FrQtI=;
+        b=PQuLMWwgMwskjXdD+FdjR3gPJBW9eO5X9FUx4RZtriqgU2w5RghzNjYlQyu/+uRJsB
+         v7aSRGGxLQAbNi9SRiP8AuLVyjrfoMd2MXIbxKguiCX28plKCuu0HyxSL0fETX6ghvng
+         4BDL215NmBHZpN5G12S0vNW4ei8Oh6yiEyCG/syaV4kWzq65I4JSi3XHELaXWUIcYZWP
+         YvreoUnAyD1miwJatMF/81LmmmZVPdRcPoRjb81lYess15uwmNIx070/zkkiJbG9AKWT
+         XZLQpHeFoE/OrKO5DKFfBE/6JG41Ri7TJw5NsfsZwaQTSImjRxaqxde1Su6yDzvxF44i
+         UdkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345495; x=1797950295;
+        d=1e100.net; s=20260707; t=1797345500; x=1797950300;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ameg2Xs7mx4PI0en2u9B1ll1yrWWdfEWjx2NM2cs0sg=;
-        b=HdmSJKYh08xdmxiLuqbdAGzN1bsd1OwJMjnKILJXSJjIDgDDe2dNxjUhJZiFuXDbuP
-         p7zdn2eisxJ9/pOq8Q/yJ2Z8HQhyCIyECfDeAHxBx3fi6CzWvFONNGufDCy1XTQ0QTx1
-         TiX0gUFZHcPSFknxB3n5HHIrzKbffYwrkKK4AO6MS0+ypAPTCd6H3BqIOh1EOLzrnFSP
-         W7C0+aazhpsCIi68U8nCJws59qSx4pW9sG34HjNZ9maUt5xURHvHYg7165tji1dKy0K1
-         tr0aMRwK/xFKrIsuWVptXwaly12QHe3Im7xX3LY9lZeOCoofUnXbDvmQfysOMbhLu6By
-         KJtg==
-X-Forwarded-Encrypted: i=1; AL+hErGGeeafqF6iYws0pAIjmmw0vyED+YN0eO6x+WJ6lnxOPXcN6U7ytVe8oqBqR0nIXzfcWyw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEjsKX9S18FogtVJOyhAXGynPNM/M1f5/966E7w0jLxjJ/PCS0K
-	ooWzFpZRs+fowjjxod8Id5WarUx8k4lPSH2UlInw96tZdBb/l8brrUERH6vVWQIi90lAmQXwRi7
-	LGsbG+cznef375mT6GGeZZ0PztJYEGcpPjG3UDARwQckzk07srors29k=
-X-Gm-Gg: AZFdTZcZT5/le6WhR/8NwjbpYAjsQifoYPSsQ4u8PhEcqWfWmLhnoTkjnpwWYjSXFiz
-	IRAOl17L/bjGAm3ZQIYuN3rvtYso7jo6t+3yShVVegd8+adhEcefkXdC0aumYANbUlwOmbFEaOY
-	cBx4rF3ju5YuJs0ftmFC5etUsz5kJLdXOclws8Xhx+QgcNjuFuxKubLKdH5fJfeP+1etnwgE4Kb
-	5Po19yqDWM8ZlBcpafTHQaU3/sTSen7/EMxW0N/WcQg2QJ/dkACPcTlltGzCaRwOQfoV3VP8i/8
-	nt++GU6MinQJTuL5jd2DgzXkp3bPE6U0IFLZNUPZuY9vHhm63PVkI+DLHn5fAzK7bsBkfIxS9DX
-	VTDGLwVWF5Wh2zM6UMens8jyYTGsQBcD47HHfLyckUiSk6XyMtn2yyBI9MaX43sB/7ZZpFeXNpj
-	MsXvVZnDc4Si6W4A==
-X-Received: by 2002:a17:90b:2f0c:b0:3ad:aa1a:312e with SMTP id 98e67ed59e1d1-3b931159fb6mr2682666a91.3.1797345495147;
-        Tue, 15 Dec 2026 06:38:15 -0800 (PST)
-X-Received: by 2002:a17:90b:2f0c:b0:3ad:aa1a:312e with SMTP id 98e67ed59e1d1-3b931159fb6mr2682636a91.3.1797345494593;
-        Tue, 15 Dec 2026 06:38:14 -0800 (PST)
+        bh=hFJbfHHVK0dGHk1TxeggrkrzbqyVZf88uYuPN3FrQtI=;
+        b=LjZsdv8uM7U7AMeHdK4CWmChJioqLIRRd2O2t6rGMxidF1P1ydxErlWymhSDkUyu8o
+         jNIGyQnsHuRWpgPWekMtTk2HubEPVdGLiN0tjs71zI6M5n3c8qxoZMtRcNsG23Od0OuB
+         tughB4Dh6VCdx9ZpjVeNrMnGbTlpdc7PTZfClf+erwDO1hE8cmGbouBdjnG5VAmHMnEf
+         QYAtrlpLHmfzbYCLDXcjOf+vIQ/ULBY3W0r34oJa/Lph0GqtquETfi9J3LHABvifq8io
+         p9qZfhMG6jAueFU2roWoo+YOSGrgC8vP/ggDpKJ3/t1b0/b8aVajtrUJraZfA+FUmoi3
+         6VcQ==
+X-Forwarded-Encrypted: i=1; AL+hErH6cA5G53JXpsrqIPmiwtvOJWmaLpp1nG86xsWNy+YlDALyd6ZMUJKZOvP2Y1hMA0SlsD8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGuyCb5G0AZqWUwz0G9/bVRgeUiT1pWb+tz9Soc38WlM4rOBHKP
+	nY9tCR1zK1BwW53k458vG4oNOW12Vm7VTuaAhnPWIhT2pdVGRaqX0WQDgIp3Sn3vSRV1ygdKn+J
+	1Wweul2CPTCAGdrHEjAZuqUy8d066/0MmK+YrqxN835hNVdoyUtvpm0E=
+X-Gm-Gg: AZFdTZc+OLMp8qI7g8MR6Mmu9qV1lyYltit75aRJ1lcuqZStyS3ERki1rw7F3o0/aom
+	XRvlefAkBCE3VaF8N6liB4Q2J15qUu+5nz3KQoxoFO6rVsm+OB9ooW5vLwmqZHF2JDDMvbwC0mi
+	rQdFXhcf7bskvex0oqQA5U3SJWc0wEpLy1H6ij37KmGTbmdBfHrF/GsDA+bezIrV6e3h28XNDRn
+	T75TRvhalHkXkjNhgdKlhHfetkcC81vnF4cos9SdNBK5lORjAuoTaNwJYQLJuowa3uloyu2GGLj
+	p8Fe2oYu6d5D66SKswmkC6zZ2Crq7M9iVXe++ldPZ54pXbmlkjt1XqJ9L341e7qogyhXqzb6xRr
+	jaU9ZaPIwGmBFbFNtTOK/fSXMBabLZFL4LPzbfApzlD43a2YwKjHJ2I6zRWZs8oa/rIZWc9+rCl
+	D+5hfIxC1Z6P/vlQ==
+X-Received: by 2002:a17:90b:3f4c:b0:3a7:b260:9ced with SMTP id 98e67ed59e1d1-3b8ea012902mr7901239a91.58.1797345499477;
+        Tue, 15 Dec 2026 06:38:19 -0800 (PST)
+X-Received: by 2002:a17:90b:3f4c:b0:3a7:b260:9ced with SMTP id 98e67ed59e1d1-3b8ea012902mr7901215a91.58.1797345498967;
+        Tue, 15 Dec 2026 06:38:18 -0800 (PST)
 Received: from hu-kamalw-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90bc98bsm15292878a91.0.2026.12.15.06.38.09
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90bc98bsm15292878a91.0.2026.12.15.06.38.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:38:14 -0800 (PST)
+        Tue, 15 Dec 2026 06:38:18 -0800 (PST)
 From: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 20:07:50 +0530
-Subject: [PATCH v8 2/7] regulator: pm8008: Add PM8010 support
+Date: Tue, 15 Dec 2026 20:07:51 +0530
+Subject: [PATCH v8 3/7] dt-bindings: mfd: pm8008: Add mode constants for
+ PM8010 regulators
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -118,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-pm8010_i2c_support-v8-2-bcc15d4e5c75@oss.qualcomm.com>
+Message-Id: <20261215-pm8010_i2c_support-v8-3-bcc15d4e5c75@oss.qualcomm.com>
 References: <20261215-pm8010_i2c_support-v8-0-bcc15d4e5c75@oss.qualcomm.com>
 In-Reply-To: <20261215-pm8010_i2c_support-v8-0-bcc15d4e5c75@oss.qualcomm.com>
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -129,243 +130,152 @@ To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
 Cc: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-        Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>,
-        Christian Cortner <ccortner@gmail.com>,
         Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797345478; l=8101;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797345478; l=4011;
  i=kamal.wadhwa@oss.qualcomm.com; s=20260406; h=from:subject:message-id;
- bh=2tMtfvnoldG3MpXcya1mO1NaH/l5IB60r9kY9/b1RJg=;
- b=jS9WeaFmktGCc6D6oBgDn6Sn07Kh2EbqgZzlYCEhCCVyry7+wSULA2aLno4E63zV/6jm850RF
- sHCMaEnPxhhBdIIyRpgRJ7301TiqvfEAuapfKSNgGYdruMkAUBshjSn
+ bh=BZZnulonnw1k5/rwt3ooYoprh2qPW2l/RTAB6g/GYqE=;
+ b=htbD6dt6LhXlETFbm72NtR7mrKGOrm0Y+0tl0oGNC6La2kTekHrvoKRUM7MLZyVp3v/73XryG
+ 9UBbKFMiq7oCIAYkaa9pHBmPJN8/xV+XQapigcaWbb8rcgMuuiXnokx
 X-Developer-Key: i=kamal.wadhwa@oss.qualcomm.com; a=ed25519;
  pk=ylH1NxUZkBpYsmww89g6zVxpS0q8qthtzcORkYxn/Ag=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OCBTYWx0ZWRfX4jJ7AI6B7LdY
- ddV4tUHwMJZDTVfDkHOcXYEEzDlDuqWU0SB+v1fzGv72ozDrk18l1aQbsTheAdhN+lUAiYQ0EsZ
- T7VIDR5DiF8Fhxec4n67wtzbTZDG+h0=
-X-Proofpoint-GUID: RJ1o-siP2Kp4WXWu_7r002Df2_S_83JH
-X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b2150d8 cx=c_pps
+X-Proofpoint-GUID: sE121Q_tkiIKo6JRt7hE-KjwQEZ81osg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OCBTYWx0ZWRfXw+aWSXIJaY48
+ jh+U2QTQw5oenz0GiU1vObaROWnzpDfu9vqVW8E9sF+1WhQivBnhla/OvQwmeQaBJt5MNDcEpPn
+ n+gkRFqCDx/q+Dgn3yibOBNiypvXaN8=
+X-Authority-Analysis: v=2.4 cv=X7XHu2Te c=1 sm=1 tr=0 ts=6b2150dc cx=c_pps
  a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=CF1g25cjMhU89PGl3DsA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=bbQwfC9MyMpofslKjxAA:9 a=QEXdDO2ut3YA:10
  a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OCBTYWx0ZWRfX6EHLD/V+98zS
- b5WGINiQa1i3cFoxrWrtmtDtLlmxXOL3WrXMYnfAJBUCwprOX1ZWc8T8WolB3R3cTDDtWc8uIpo
- IAtjkKoorxniVUYzY9qbhZ0+cV+Ck21gxxnkU7pCpt9MWPVvxHsHj4qoxcJgKKyzcnjwhyGMnXz
- JRg/z2z6RtJ2SC4lJG84NiwufjNVBc/LYj44E+4/6wxcMKoh8O7NgVX1eUed0NjFq20U5oPUJkh
- RXeia8jrd4z16AM5EZfm4lzxKkOXUGZ5icYnd0Duj3Kyy0OuGuEmNxEW2u6HjnusWwstaOwwuAV
- hqpTn9S0Rzg/c305x6o4ajcXBFijeCo5Y7v9BdZ6NAUljD6AHzIHdBm7NH0B6ccqKsVwab1iSsJ
- 9vIxS+oya/2s2dBCgt98q3h4dzJsrFvSqvDnphJWr+W5aqQ1eVUuZUhOVS0WTbfAIxzKks0NXtV
- 1h3+0IBK6LWxuW2WFTA==
-X-Proofpoint-ORIG-GUID: RJ1o-siP2Kp4WXWu_7r002Df2_S_83JH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OCBTYWx0ZWRfXxfVnFPYjY8XP
+ snI+tt2Cj4EQCeDZi8yh0gp64DMmsycSaMevh9bbmEAKJyqzjEnSkBN8hYYox9PstLUthpIxHIi
+ wL/Mdt7s6Sby1Y974Wgm3SC7SXi6KIj/wZ94GFQIc6N+HWFtHvobuzkrke7cTM/h6AGKeysE+a4
+ O2HZ0dVzdC8ApTqMYzYSfkQJ2VNb/MLYrjmtEyZ7ZqNxUP3xYWfyt7cRxfQdMTZOrXgIkTNo8Lr
+ dVtfV8o3ygUDVBBr6ieXaHHfALa1UY/ycd/xv2Hsf94C6HRMhD62W2H2fg/x6SarDsLe4OoLpeU
+ 2lT9Z2UL/5NtXb2xqoKB9C50n+9TO2IqhfNVrkUsjpOKlt3nDTYTeht/B82b+4gyLlJeOltkqni
+ 9qNr+yQ3kTZulfaBMmbg4yGY5NVd4PDF0yywcankvWkb18cpEvLqC4B1Mm2hipVh3cPBnaOowyM
+ TnZ7WSv2udSrWt2zv8A==
+X-Proofpoint-ORIG-GUID: sE121Q_tkiIKo6JRt7hE-KjwQEZ81osg
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
- adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150058
+ malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 spamscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150058
 
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
-PM8010 is effectively the next generation of PM8008.
+Add macros for the raw mode values to be used by the PM8010
+regulator-allowed-modes and regulator-initial-mode device tree
+properties. Document the values in the binding and note that they
+apply only to the I2C-connected PM8010 (qcom,pm8010-i2c), since
+qcom,pm8010-rpmh-regulators uses a different set of mode constants.
 
-Like PM8008, PM8010 also has 7 LDOs under it which are used to power
-camera sensors. The PM8010 LDO are of different types from the PM8008
-ones and have different voltage dropout values. PM8010 LDOs do not have
-a voltage step rate configuration register.
+Also constrain the regulator-allowed-modes and regulator-initial-mode
+properties in the qcom,pm8008 binding to the values of these new macros.
+Mode voting is supported in HW only for LDO1 and LDO2 of PM8010, so add
+constraints to reflect this too.
 
-Add the necessary changes to support PM8010 LDOs.
-
-Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Co-developed-by: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
-Signed-off-by: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
-Tested-by: Oleg Keri <okerixx@gmail.com> # Lenovo Yoga Slim 7x Gen 11 (Glymur)
-Tested-by: Burke Cates <burke.cates@gmail.com> # ASUS Zenbook A16 (UX3607OA)
-Tested-by: Christian Cortner <ccortner@gmail.com> # Asus Zenbook A16 (UX3607OA)
-Co-developed-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
 ---
- drivers/regulator/qcom-pm8008-regulator.c | 109 +++++++++++++++++++++++-------
- 1 file changed, 85 insertions(+), 24 deletions(-)
+ .../devicetree/bindings/mfd/qcom,pm8008.yaml       | 40 +++++++++++++++++++++-
+ .../dt-bindings/regulator/qcom,pm8008-regulator.h  | 22 ++++++++++++
+ 2 files changed, 61 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/regulator/qcom-pm8008-regulator.c b/drivers/regulator/qcom-pm8008-regulator.c
-index c1ebe5a0b500..0ea4ac016dc2 100644
---- a/drivers/regulator/qcom-pm8008-regulator.c
-+++ b/drivers/regulator/qcom-pm8008-regulator.c
-@@ -39,24 +39,59 @@ struct pm8008_regulator_data {
- 	unsigned int			base;
- 	int				min_dropout_uV;
- 	const struct linear_range	*voltage_range;
-+	int				n_linear_ranges;
- };
- 
--static const struct linear_range nldo_ranges[] = {
-+struct pm8008_match_data {
-+	const bool has_stepper_ctl_reg;
-+	const struct pm8008_regulator_data *regulator_data;
-+	const int num_regulators;
-+};
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+index 2701aa755f31..19db1cec4621 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
+@@ -82,9 +82,32 @@ properties:
+     type: object
+     additionalProperties: false
+     patternProperties:
+-      "^ldo[1-7]$":
++      "^ldo[1-2]$":
+         type: object
+         $ref: /schemas/regulator/regulator.yaml#
 +
-+static const struct linear_range pm8008_nldo_ranges[] = {
- 	REGULATOR_LINEAR_RANGE(528000, 0, 122, 8000),
- };
- 
--static const struct linear_range pldo_ranges[] = {
-+static const struct linear_range pm8008_pldo_ranges[] = {
- 	REGULATOR_LINEAR_RANGE(1504000, 0, 237, 8000),
- };
- 
-+static const struct linear_range pm8010_nldo_ranges[] = {
-+	REGULATOR_LINEAR_RANGE(528000, 0, 127, 8000),
-+};
++        properties:
++          regulator-allowed-modes:
++            description:
++              Values are defined in
++              include/dt-bindings/regulator/qcom,pm8008-regulator.h. 0
++              selects PM8010_REGULATOR_MODE_LPM (low power mode) and 1
++              selects PM8010_REGULATOR_MODE_NPM (normal power mode).
++            items:
++              enum: [ 0, 1 ]
++          regulator-initial-mode:
++            description:
++              See regulator-allowed-modes above for the meaning of 0 and 1.
++            enum: [ 0, 1 ]
++        unevaluatedProperties: false
 +
-+static const struct linear_range pm8010_pldo_ranges[] = {
-+	REGULATOR_LINEAR_RANGE(1504000, 0, 255, 8000),
-+};
++      "^ldo[3-7]$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
 +
-+static const struct linear_range pm8010_pldo_lv_ranges[] = {
-+	REGULATOR_LINEAR_RANGE(1800000, 0,  2,  200000),
-+	REGULATOR_LINEAR_RANGE(2608000, 3,  28, 16000),
-+	REGULATOR_LINEAR_RANGE(3104000, 29, 30, 96000),
-+	REGULATOR_LINEAR_RANGE(3312000, 31, 31, 0),
-+};
++        properties:
++          regulator-allowed-modes: false
++          regulator-initial-mode: false
+         unevaluatedProperties: false
+ 
+ required:
+@@ -103,6 +126,21 @@ required:
+   - "#interrupt-cells"
+   - "#thermal-sensor-cells"
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pm8008
++    then:
++      properties:
++        regulators:
++          patternProperties:
++            "^ldo[1-2]$":
++              properties:
++                regulator-allowed-modes: false
++                regulator-initial-mode: false
 +
-+#define PM8008_REGULATOR(_name, _supply, _base, _dropout, _range)	\
-+	{ _name, _supply, _base, _dropout, _range, ARRAY_SIZE(_range) }
+ additionalProperties: false
+ 
+ examples:
+diff --git a/include/dt-bindings/regulator/qcom,pm8008-regulator.h b/include/dt-bindings/regulator/qcom,pm8008-regulator.h
+new file mode 100644
+index 000000000000..4b4b41c2a78a
+--- /dev/null
++++ b/include/dt-bindings/regulator/qcom,pm8008-regulator.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. */
 +
- static const struct pm8008_regulator_data pm8008_reg_data[] = {
--	{ "ldo1", "vdd-l1-l2", 0x4000, 225000, nldo_ranges, },
--	{ "ldo2", "vdd-l1-l2", 0x4100, 225000, nldo_ranges, },
--	{ "ldo3", "vdd-l3-l4", 0x4200, 300000, pldo_ranges, },
--	{ "ldo4", "vdd-l3-l4", 0x4300, 300000, pldo_ranges, },
--	{ "ldo5", "vdd-l5",    0x4400, 200000, pldo_ranges, },
--	{ "ldo6", "vdd-l6",    0x4500, 200000, pldo_ranges, },
--	{ "ldo7", "vdd-l7",    0x4600, 200000, pldo_ranges, },
-+	PM8008_REGULATOR("ldo1", "vdd-l1-l2", 0x4000, 225000, pm8008_nldo_ranges),
-+	PM8008_REGULATOR("ldo2", "vdd-l1-l2", 0x4100, 225000, pm8008_nldo_ranges),
-+	PM8008_REGULATOR("ldo3", "vdd-l3-l4", 0x4200, 300000, pm8008_pldo_ranges),
-+	PM8008_REGULATOR("ldo4", "vdd-l3-l4", 0x4300, 300000, pm8008_pldo_ranges),
-+	PM8008_REGULATOR("ldo5", "vdd-l5",    0x4400, 200000, pm8008_pldo_ranges),
-+	PM8008_REGULATOR("ldo6", "vdd-l6",    0x4500, 200000, pm8008_pldo_ranges),
-+	PM8008_REGULATOR("ldo7", "vdd-l7",    0x4600, 200000, pm8008_pldo_ranges),
-+};
++#ifndef __QCOM_PM8008_REGULATOR_H
++#define __QCOM_PM8008_REGULATOR_H
 +
-+static const struct pm8008_regulator_data pm8010_reg_data[] = {
-+	PM8008_REGULATOR("ldo1", "vdd-l1-l2", 0x4000, 172000, pm8010_nldo_ranges),
-+	PM8008_REGULATOR("ldo2", "vdd-l1-l2", 0x4100, 172000, pm8010_nldo_ranges),
-+	PM8008_REGULATOR("ldo3", "vdd-l3-l4", 0x4200, 80000, pm8010_pldo_lv_ranges),
-+	PM8008_REGULATOR("ldo4", "vdd-l3-l4", 0x4300, 80000, pm8010_pldo_lv_ranges),
-+	PM8008_REGULATOR("ldo5", "vdd-l5",    0x4400, 296000, pm8010_pldo_ranges),
-+	PM8008_REGULATOR("ldo6", "vdd-l6",    0x4500, 80000, pm8010_pldo_lv_ranges),
-+	PM8008_REGULATOR("ldo7", "vdd-l7",    0x4600, 296000, pm8010_pldo_ranges),
- };
- 
- static int pm8008_regulator_set_voltage_sel(struct regulator_dev *rdev, unsigned int sel)
-@@ -100,7 +135,7 @@ static int pm8008_regulator_get_voltage_sel(struct regulator_dev *rdev)
- }
- 
- static const struct regulator_ops pm8008_regulator_ops = {
--	.list_voltage		= regulator_list_voltage_linear,
-+	.list_voltage		= regulator_list_voltage_linear_range,
- 	.set_voltage_sel	= pm8008_regulator_set_voltage_sel,
- 	.get_voltage_sel	= pm8008_regulator_get_voltage_sel,
- 	.enable			= regulator_enable_regmap,
-@@ -110,8 +145,10 @@ static const struct regulator_ops pm8008_regulator_ops = {
- 
- static int pm8008_regulator_probe(struct platform_device *pdev)
- {
-+	const struct pm8008_match_data *match_data;
- 	const struct pm8008_regulator_data *data;
- 	struct regulator_config config = {};
-+	const struct platform_device_id *id;
- 	struct device *dev = &pdev->dev;
- 	struct pm8008_regulator *preg;
- 	struct regulator_desc *desc;
-@@ -120,12 +157,20 @@ static int pm8008_regulator_probe(struct platform_device *pdev)
- 	unsigned int val;
- 	int ret, i;
- 
-+	id = platform_get_device_id(pdev);
-+	if (!id)
-+		return dev_err_probe(dev, -ENODEV, "Missing platform device id\n");
++/*
++ * These constants may be used to specify modes for the regulator-allowed-modes
++ * and regulator-initial-mode device tree properties of LDO1 and LDO2 on the
++ * I2C-connected PM8010 (compatible = "qcom,pm8010-i2c"). They do not apply to
++ * qcom,pm8010-rpmh-regulators, which uses the RPMH_REGULATOR_MODE_* constants
++ * from include/dt-bindings/regulator/qcom,rpmh-regulator.h instead.
++ *
++ * PM8010_REGULATOR_MODE_LPM: Low power mode in which a small load current
++ *				is allowed.
++ * PM8010_REGULATOR_MODE_NPM: Normal power mode in which the full rated
++ *				current of the LDO is allowed.
++ */
++#define PM8010_REGULATOR_MODE_LPM		0
++#define PM8010_REGULATOR_MODE_NPM		1
 +
-+	match_data = (const struct pm8008_match_data *)id->driver_data;
-+	if (!match_data)
-+		return dev_err_probe(dev, -ENODATA, "Missing driver match data\n");
-+
- 	regmap = dev_get_regmap(dev->parent, "secondary");
- 	if (!regmap)
- 		return -EINVAL;
- 
--	for (i = 0; i < ARRAY_SIZE(pm8008_reg_data); i++) {
--		data = &pm8008_reg_data[i];
-+	for (i = 0; i < match_data->num_regulators; i++) {
-+		data = &match_data->regulator_data[i];
- 
- 		preg = devm_kzalloc_obj(dev, *preg);
- 		if (!preg)
-@@ -145,18 +190,21 @@ static int pm8008_regulator_probe(struct platform_device *pdev)
- 		desc->owner = THIS_MODULE;
- 
- 		desc->linear_ranges = data->voltage_range;
--		desc->n_linear_ranges = 1;
--		desc->uV_step = desc->linear_ranges[0].step;
--		desc->min_uV = desc->linear_ranges[0].min;
--		desc->n_voltages = linear_range_values_in_range(&desc->linear_ranges[0]);
--
--		ret = regmap_read(regmap, preg->base + LDO_STEPPER_CTL_REG, &val);
--		if (ret < 0) {
--			dev_err(dev, "failed to read step rate: %d\n", ret);
--			return ret;
-+		desc->n_linear_ranges = data->n_linear_ranges;
-+		desc->n_voltages = linear_range_values_in_range_array(desc->linear_ranges,
-+								      desc->n_linear_ranges);
-+
-+		if (match_data->has_stepper_ctl_reg) {
-+			ret = regmap_read(regmap, preg->base + LDO_STEPPER_CTL_REG, &val);
-+			if (ret < 0) {
-+				dev_err(dev, "failed to read step rate: %d\n", ret);
-+				return ret;
-+			}
-+			val &= STEP_RATE_MASK;
-+			desc->ramp_delay = DEFAULT_VOLTAGE_STEPPER_RATE >> val;
-+		} else {
-+			desc->ramp_delay = DEFAULT_VOLTAGE_STEPPER_RATE;
- 		}
--		val &= STEP_RATE_MASK;
--		desc->ramp_delay = DEFAULT_VOLTAGE_STEPPER_RATE >> val;
- 
- 		desc->min_dropout_uV = data->min_dropout_uV;
- 
-@@ -179,8 +227,21 @@ static int pm8008_regulator_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static const struct pm8008_match_data pm8008_data = {
-+	.has_stepper_ctl_reg = true,
-+	.regulator_data = pm8008_reg_data,
-+	.num_regulators = ARRAY_SIZE(pm8008_reg_data),
-+};
-+
-+static const struct pm8008_match_data pm8010_data = {
-+	.has_stepper_ctl_reg = false,
-+	.regulator_data = pm8010_reg_data,
-+	.num_regulators = ARRAY_SIZE(pm8010_reg_data),
-+};
-+
- static const struct platform_device_id pm8008_regulator_id_table[] = {
--	{ .name = "pm8008-regulator" },
-+	{ .name = "pm8008-regulator", .driver_data = (kernel_ulong_t)&pm8008_data },
-+	{ .name = "pm8010-regulator", .driver_data = (kernel_ulong_t)&pm8010_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(platform, pm8008_regulator_id_table);
++#endif
 
 -- 
 2.43.0
