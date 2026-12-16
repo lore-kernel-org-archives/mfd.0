@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.136
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797400134;
-	b=v6hro+qM8MNuamFk3qAZOzIHOYqt1BtakfDOUcei+6Pp55SWcbzkvVXO62ENFkyUqdsV
-	 Qqha3f8o1Y8yMy5gS77qOonGhdUm4TDeypNvRtuRx8CIvwR53eX3+5R0bXAz02D8JikZz
-	 MpmwnCsDsJsdhpiuzcJYRHyMjGUD6hcX4jtHeopxSluCfxhM73u8C1TGysxUz/UO5z8m7
-	 D4gl9RcdTx9g4jyiOQng2AsstZft0RpxkHtYkRAIs4c9sKZLmJ3RWgroBzJD7IyzFIEtD
-	 w3KuUlTgcrsiyHWVjkfyFj+/1ZDczLnssSv1wcGvtxblMs6kX+48Fqeh81uO2/PowNA==
+	t=1797400135;
+	b=L6ozTBqQFMUq97nVPbgjXXK/erjV2V/e/7GisdOlkUbdkPJd3URV6DEEoVNHiRJhvLlc
+	 eDyLvtRbWBCiNhsYAinxRppK3gWOnCXDRC0qC2Wn/4OKbaHHPd+8cO/Vy5Qb0K6MfnU1p
+	 OOOY5l3mz2ixW9pAyVaIXsxtgf7KmaeBCHQ61hF8ixe2Z9bsoLT23ipJVq2c9D7kmlhOa
+	 18ibVP/Gk6cgj2y/j+9OLLjAwfK0kMoOJZqLEdIbfcvpscQuzkp+wnMCSwedRIWfN7vRO
+	 4ua4cIWwqg0ZsekBmor/6zmhM9TSFqrw1E7P8v9MC8IvmeZbVrgWp1lGFJUjr/L34xQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400135;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
 	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -23,12 +23,12 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hQEXg+4fQSXgLfsEj3A9oDaQbKrHdmTkDOIcnWAEws0=;
-	b=2+eLcMwOu9YmG7Q7TNCN0+NweYkcqzIe/ybKbqTJGb15F52LYfHlp3Oy4BUCWpSVSbA0
-	 FN0ea8Veka0MjraLEVSKI+Oa3A98oSEkUqb9vGtVzsP/rsBf8aOxbGZ3HOepgOQPfu/dm
-	 8Wm0s2kW9jFnpCzNlVpaMGIFuvR7a4LrwJ+t3TFGIsauRLwzNSYp2/SGSkBphw3RikS7w
-	 9lzuzjIItVl0OQh4X43ozHQqZ4kzartQ94lfhE3E3ZlCLbbyX1gEUFEMpQFhjJE4Wb5JF
-	 Tf2NiUzYnwzN0qH8/fK+qqNfwKi8L7r4hjto/Qn4B2OyKyFAyOiI7jAd74LZscJ9YTQ==
+	bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
+	b=J3lP7mCszhEn1gs6gtKqXjMsQP41/2G0SPFP9ryF1sq47ASBe3CjVtgrtkNauhnN0+pA
+	 7mcO2RSjcpzx87850afEg01gGfrpWwBQv6IK22EnL6x393KCJlVRuV3EjM0kauAbtpbyI
+	 r2NAWbXuSqJz8TuqiQFX23aAYUADmRauvbo9r+e+WcSLC9u5V/DfLzntom6F5gVYozSfn
+	 dQFzmU4NmMaqJM+RGqAyafItqOHjpJda6YiYphn+k9sFDtruWVB3BcIzdNgKc6zFYHgAh
+	 hMpTxCtxflMpye2sW5oaefo0dxEYrnvRKKO6GVT2wVMPUsVqa8SSdZDLwVmBGPsKVMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=starfivetech.com;
 	spf=pass smtp.mailfrom=starfivetech.com;
@@ -36,18 +36,18 @@ ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2136.outbound.protection.partner.outlook.cn [139.219.17.136])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81ED5606A329
-	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 05:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81ED5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C3E606A33F
+	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 05:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C3E606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=CqMkQtZ3hU5rCDcmWmupZcgfQv4lZN+LK1jJftZAoz2sa4+DAsQwpeEzqSEiEd3fkgQyQ7+bTRc51QhgFvvre+LmnO2teX0laEIfKWSjtHHIiERwuHTN5TqOfI2ZTjHoyG1Zf72CoZ+u9dyeQxIDddAzgcehkT+vC21brclmquyhXWLN7EL2sEF7JIZwCIcehI9eDWrohosGcly9y7E0b6gJgSQx7xDF0346qoOoHnLFkbbX191P2+n7cl04SqdWIiBY75uRJGA2YniZnnlRItXUZcwvfZ/Y6fllkkWqtrFfDzW+cyQXuYFd2hmLTnsYyoBgACH2ClNxCFOvRQCQeg==
+ b=IFVWJtaGLd8WftLH3BrjD8YQQtH4AmXzlUhONxFptFx3HTVYTXP48ViRTTsR77GjmCVDswu0O7S/CkjoqmYWivfS+UkyzaCd+edn1OdWVWWXcOKnbwH+PogyRWXwnlqiHV/6VT5i0SzJAZvtI5EPqcfduWbKyDDZ8xjCHbQ/2TrH4xnExOrR+80OE7u07VRHWrxGVNRTb/rcOxaWjtlruCZu2e41p60NzDzf0weNrPkT0Mr0ArcVvlLNFIFW/f639G24IOCOWoor9sXy/A+HQFahFZPBP++0w+Mxk7n6lCXj7Du6R+/0HSvGngkmtFLPr4evNK980OAibjOMLj+N/A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hQEXg+4fQSXgLfsEj3A9oDaQbKrHdmTkDOIcnWAEws0=;
- b=VGgueDvWdM/O5gswOwuldmnQCQ/e6zjt5qnYmenNTi1W/EYtyQ1hN+/KmWWffjYmdjiC/PV1Slp82s+75AUzfRTizNyKMxmnCgd8MLDas9NQ8KeMw5AsmClIeQ9Ke8CAzmEYX+jm1czenBosXt8Cg/PeFGqC95JNVvADFOYjYKd4yoCOjtK/87J9kWFk//nFz5Lgwqm/MiGsm5aFE/ucMbHygLy0Qa7FiFUFRwfa4z3AxOI9NGq8QW26g609DoHfob27HKgwl/RzYE8T+EWdCJBT3roGMpo+zAyUnlCfB0J2W17ZOL5Wcu1l39fv6xXa4SN1IdykjseqIEvQmnIL6g==
+ bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
+ b=jRF4xkWSpxo5sJZ37/PeyKTwf5XlQ9SIqC5Leq3TmPWAhU53efylxJrV4F2F89y29+dXGKpQ4ld1RXesqAjm2ff7y8E63fG/mqfLIvwll1DT8EQ5bERSr9wJRWcnvUpQ/+68XgYc33eyPuSBf+lhVobIC1ZJQJilj5IOfWBYI92s/n9Gt0NAKK5LXMusgNa/Sq7FBdqJ642VCPqGBdrJyXJcU6vw1e0gUhfxsCxwcSwdTlGd4TjR9L5X+5nU/N9jHIJh09wPjVVIcSeRbXbj/jSe5TMzuAB0cdzPp+iXggUOY1St0kWc41OZhw+9JoSXWfj2nS5J7FrZ2tNi3jOZ1w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -61,7 +61,7 @@ Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
 Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
  ([fe80::c362:8d6f:de71:524d]) by
  BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:37 +0000
+ with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:39 +0000
 From: Mason Huo <mason.huo@starfivetech.com>
 To: Lee Jones <lee@kernel.org>,
 	Corey Minyard <corey@minyard.net>,
@@ -73,9 +73,9 @@ Cc: mfd@lists.linux.dev,
 	devicetree@vger.kernel.org,
 	openipmi-developer@lists.sourceforge.net,
 	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v3 1/3] dt-bindings: mfd: Add StarFive JHB100 SuperIO
-Date: Wed, 16 Dec 2026 13:48:27 +0800
-Message-ID: <20261216054829.2287291-2-mason.huo@starfivetech.com>
+Subject: [PATCH v3 2/3] mfd: Add StarFive JHB100 SuperIO driver
+Date: Wed, 16 Dec 2026 13:48:28 +0800
+Message-ID: <20261216054829.2287291-3-mason.huo@starfivetech.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261216054829.2287291-1-mason.huo@starfivetech.com>
 References: <20261216054829.2287291-1-mason.huo@starfivetech.com>
@@ -95,156 +95,307 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7daf7d53-8a30-48f1-9961-08df5b383b0b
+X-MS-Office365-Filtering-Correlation-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|6133799003|56012099006|3023799007;
+	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|260925021911599003|260925021311599003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261022075727099003|261102123227099003|260925022911599003|6133799003|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	Qq9uwTNORAKsEYNnQhzE/ZhxPYU404cqvOzT+8VaGaoBBxobDUTdVRpRsbDu4dGQfbhvE8lNvvxu+6LaRV2hwEAofOzZFA4k07ctRrYSLVEiVoiQl5R0REQLL5Y4g00R4+8YiIFt0zJBWwVijvz6ghV++SRNWNBavOWz4KAMpNHvBIpYlYnYk/bwgiiSKb/m4kzAS8OwCn0DV3ZzL9Ww4xotHMKIbiZBHJMZ9noMKosDLc1JHX0dlnAqxA6WYkvrUdmuTglXvqoHFKyD2O/fuG1y8hly7A0h4/KL3+fbHaOXjcLakPNPtNeLhFXNrJ7z9ewzQ5J+tLhbuojZfc1wwk98Wv0X3dAHY9LOvXcQ8OisbWy3GDBbmAWIKAk4164/0W9o6JRc849wfudwrOisMarMcHbAaLG0t78UoKWS2DFEHRSScfBf5JIRq6AHzWRr23OgpusLRdD0kIoaqe+0erXtTUIM71+TY2LvA2DBVFlVD0m7OyN8ohMgFZA1pBMi0uAIVILwO0O0Ki8VtworT3V+hLNKXrnvXHS1m15x8UDc1sGgEFmOSeZ/yOaLEDG0
+	X15hRDOg4a824n2HWy3/Cno1QIE1LN51eaPZh+uhy/ZaxJEaN7jwKWu0M8+PUUrrLqsSnTWX5+ubJe7igV2UG1izg8qCm6zcQI5cpMVyYaLV6DgTZkklnTv5US4Hvu9nZlxmgTgCWud2q4ANg6EtpmoPl9ok9dHBid7WquucAALIZJtOUwR2ZD34eopCBcUc+2aKIVcyl+T4PiUkvNcuFqBOWQT0wJGJVZf9L9ggiQjSi9I6w3rIfPvOjnedljVMd1UXmnthcE9EyxkbFVCQo++xXqZy2AmxSxJBbhrFwKwk9VvvRGWhQ3ngFIZRIxOsZaVkGR52vhOzqr797TjUMcL545j6szeWLUdI00GG8330bEQRJm2XlXi22iDZWNaSzsj4rn087GTuJy1CIpbuwuShox/PdjZIzhXb4L8zoGf3ISCMME9tqg4TZtdpkAmsFhBkCl0jWMLXIa90i5ekGb4h08yz62/RRbArZwmRGdax8XPxXwLoedRRLdyyz9urAYPHbVxFkGsdVZ7oM9WAuZYr1cZBYiCb1lb7vgMQcP5EjxqFJXVS/bmE7JCgMD4p
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(260925021911599003)(260925021311599003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261022075727099003)(261102123227099003)(260925022911599003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?kmK75oa7dOi8KpRakTRS0/UVgRC00oYLU0hzfpUhfXkACJdLTkRPDwGy/xyJ?=
- =?us-ascii?Q?mvtfwe2Bizf7HFi9hRCn84XA7uI47tgdJyiPfZ6FKfXIjgnRuOpgj5zjMM1i?=
- =?us-ascii?Q?LMeAGl6sFdVONsCzhKMo6tRssuXfkduSSU8Nqu27/esXXadCVb1S1Cw9vjZl?=
- =?us-ascii?Q?020Ygw+i5N/+EfLgB1Oa9flAmSFEB1oVvIdx+3Za4XiS7zrcpnavyBOzfAw1?=
- =?us-ascii?Q?rLGxuuxKr1b0pIzhI0tLh7sRJTVcGK88drr/2nrR77/PLAoI8hB8I2Cx+yBl?=
- =?us-ascii?Q?bEAZanW1Sa/T0RfsObZC0lr5BO6DZinuwgf89AUQpc4xcDyK7bs0vIAcdfI/?=
- =?us-ascii?Q?wgrOzu14LC/r2VA9UQbpeIsj8yb1jKyCPKnlSlvpkEhrZbCNwF0rQfXOVPfL?=
- =?us-ascii?Q?D0xgCTAxQofGOi10RBCsl6oSMpAqb64UBtGMqMFkYi0X8/TgBU0h+8t243/e?=
- =?us-ascii?Q?PAYYkaaLLLRp/JmsKI/mpnRjHsEKlqe3ksBufhnSakMq3hN2jPnoYr46YAqE?=
- =?us-ascii?Q?cFEsVs2ZKO04uerr4IQnblDM5uDyia9NgochEf3V1Rhydgpn/BfsdybEYlpu?=
- =?us-ascii?Q?THZ2iQUQLY1C3dsNFNKxW21SP9zw7PAnD3wWGE3Jrb1FR0tHXOvlhT9H4+k4?=
- =?us-ascii?Q?5yw+VUDxll05gwTyzW4XQjo03HqzDLciNG1tqsGDs/p1YmRNWVWrh8ruewqN?=
- =?us-ascii?Q?4m0R9v2iZUAdGDUW51bMLgk8WX4Gd0wtF2HsH8Dg2IMwO3sLUEq+aLxTXxLC?=
- =?us-ascii?Q?1HMdzpK1+9m0vf9VXXBTS9adZIRuAKsEoPFhV1xR8CZuRLSCEK9yIUBCLeu5?=
- =?us-ascii?Q?2Qh5xv98+TlXD0zOn27ktMv2h3HzMCb1PX7Xmt/wEmQ4Mj4fWV3tgdnINAUW?=
- =?us-ascii?Q?vkOuNHnobKdaSx/HOvGjRJPpkCB3bJSzMGRdu29j+kKSx6xv9fbzHSm54lVy?=
- =?us-ascii?Q?El+zweko+L2dDAJ03hoewQNT86/HVkCBGlaWCkIV01sThS0wFGq42PSw7V9l?=
- =?us-ascii?Q?9ZXHkbta8KMXMscwZM81iOHIRDlCOhWOp4Uosi2m4uaAJ9NW2UcH9tCoJC67?=
- =?us-ascii?Q?uPXzDernXysB6mrxEA4lQoX/vi6u7PeuVMVBoy8JiG9qgUCammxchgaq9ble?=
- =?us-ascii?Q?ujRbHy/P1a82oRyxLksiFaA2t2NCFeuXVpOwVqq4a83cwBdnySp5JLiM8pda?=
- =?us-ascii?Q?EbPAYkvzPvfB5TUV1XmUftZaP7PXdRtsrABrdadHOOehyBjTMIvHmtyupEAR?=
- =?us-ascii?Q?J82F5ChJmaDgsuusqFkPM7v+YjSx+vUAZGn66jFdwyzHd8y8Qg8FOFeBfVtw?=
- =?us-ascii?Q?li1+Ci6c+vFo6ZxwRZXl/nDH3mTutpn/pZZJ4qZVetdTh0Ctr3Kw5rHw9ZqI?=
- =?us-ascii?Q?5vGQWKZCG/PlPU+OpEpuwDhakWe6t8xBRCWOoSuLjtftCOBDq/cRl8iyrBBs?=
- =?us-ascii?Q?eCR18BX8wL35ZStPH9BsRdaZYH+/VYe6kx7G9znZbTfC4qgWRD3teM/E7AIZ?=
- =?us-ascii?Q?5S29nBeigKllh1SxasSOaHLYj33U/Tj2ft7Z1SMQ5+h6DEmWahafORzX5dhq?=
- =?us-ascii?Q?AOWCIqdPlu0RGt+ced6Wy3x8UCJkBVDm73mCDBzFtJrjGL8DRihpmhJie0To?=
- =?us-ascii?Q?L6OIu/NgqlKREtH3sehveiELCavMt25xHDj9VedbXXbTNyhrwsKckhodWQ1e?=
- =?us-ascii?Q?RdvOzvyUNvwOlGRakNdK6yzqNBljINtsI2mPCKc0pUqc6rnxRtC702dbGbcR?=
- =?us-ascii?Q?OKar10TFnGWgjlH72lk8R+1KxPjv0MM=3D?=
+	=?us-ascii?Q?rpxec+Lcn2RYzLQz+XQ97J0ZV54HnTZ8pQVkKc0x0uQEW9x/uGEk3csLH+EK?=
+ =?us-ascii?Q?FJJYso+Km9HoiaY8+XEsBvQdFPpRxKYH7G4CQgyb58P1mfElO83IUK+a1lCJ?=
+ =?us-ascii?Q?jXs6W6l7vrx0DgSfUKtMmGsgK+ozqK8vtG2FJQvL9pGGI5nEw27AYMCCosvP?=
+ =?us-ascii?Q?G/o0GHkQP5WPq9BrLugtq+B/at82yHGSCdI3CC+MYP30oJBDQP+tlfgZBHQy?=
+ =?us-ascii?Q?u+gb0MEYoGqcbszz3YiuGpYXWs57Otyy9feOBmWHj7PvPsa812sqqz2MRgpN?=
+ =?us-ascii?Q?yp3NwRUOyeG1xmy+Aqf+t4GyN8WPHHDXdQEX2XUZEYC6v/TFlXTdZ+wocBrr?=
+ =?us-ascii?Q?grkTwe/EKCEFfHKs5YTai3KY5NcbRBBI3Egz/HxN/9ZoMW+w47wwsDmf3+HU?=
+ =?us-ascii?Q?6Q/Cl/X+jFttboIGqapx8ihwoIPPgr1AnKmbwBzhh77Y2sAMKjgJP2MpM9mF?=
+ =?us-ascii?Q?BEZS4hTu79QYsEDgtZ0x0+9VVqou+Mz1+4MlHVJpissPVbXZ74i2qkvD0W4X?=
+ =?us-ascii?Q?uBxQFm/UM+gvMRhq4062sv5tRmv4dbMcQBwX9pyQAItNRd7d+u+GieqyiwAf?=
+ =?us-ascii?Q?gRnNSY8IFRdbaEJ2EkHHL+vPa9pPcV1Is549Ntk1YDQO8HhQzMB1psp6pkkL?=
+ =?us-ascii?Q?z0k6sF1Sw7tGprqEwtKDm39f696eE1ryZBXvNcTCeENR+s3NL8HNO0y/kzkG?=
+ =?us-ascii?Q?+UYIESz+mBojzLjf1NmtgFuh7/roClmEORo5TvyiylfjdyhE2d41AjjJ8lsf?=
+ =?us-ascii?Q?BDg5GcA1aqMF8kpNvOjfCpI6wn+rEDQwtxLF+kRHaXPG00J/7YeKHBdblIWT?=
+ =?us-ascii?Q?iIHwC0lp8mNqCBczlgRMZS24QmJIsMx1/wiLwnMqmYz4CwUZtaeNFVNnvPFo?=
+ =?us-ascii?Q?0HqeaW66C6eRTCxHxniO+88U52oJ5CFVKwK3ATVNtnImNA+BbWA232YSwSLl?=
+ =?us-ascii?Q?WTGYgZTKRKVXfP2En6MJbR3rPNsFnz2jw2NiJmmfoXexEwBM/oJVWitnAuTT?=
+ =?us-ascii?Q?lKIHf/4stYFdBoGcx0n9uEL4M9EKiG4SwQMPLwRNDyorgkwvwxF27Ub2eoAK?=
+ =?us-ascii?Q?S35KR/yYWzorvwNfqypT/9B4RjcfpUFjChxI/1FKIuYGNr53ZbEopRwacWqm?=
+ =?us-ascii?Q?ZRUpMG5XXgZZ51qBQLJRjjtIsRwJDM/B5UlRKvJJM7QJizAquMTNuOHKOsMm?=
+ =?us-ascii?Q?nbEYLlV11MBNkNVyPDdXLCtA/iCOP9vEq4piA/5ThMmzwiqMYEWuk7uv3mFs?=
+ =?us-ascii?Q?NksL+UpU0tUfSpFHfdXN5HwavrOyRq3n4Q0ZmErchxcrQdg2O3BoWuT9qjik?=
+ =?us-ascii?Q?74Uxc8v+0enziV+qUAkB+pjE+XOsI8Wl3HJBndXl9fhfYvtjeFwvRPUh6Bqv?=
+ =?us-ascii?Q?IFkonpU/rCNVyAAdtgxgWXR4V7gpGoZWYwaCPjyNYHb3Vmty04f5bagEvfHp?=
+ =?us-ascii?Q?ZaOHbBqtvaz0QAJFH6N/FfgTGBDS2Blt5mSeQX3h8oDIT68WeduMIffB9gQO?=
+ =?us-ascii?Q?H05GtduMUfuqdEQeL402hBbKQIFGaZIPTrQALC6aCkr7PLIfXr2yVHgBb9Ml?=
+ =?us-ascii?Q?G262vphRZ3oePbRZPGSIwmrd9ib4b3QfXdajR0mzqW6DVJeJ6Bx21KqFm7vl?=
+ =?us-ascii?Q?lMmvHKKU1dSKZ7p4LxIoWNXo6iBXaO1bDHVZzYfCFbFJ4/IPfUj8d7ge5ect?=
+ =?us-ascii?Q?zehWFp2TNALmKXY2jJKptOBJ7lfJVf3m2jpXcuCgxDCNO5J0uiNPKBJyGd5S?=
+ =?us-ascii?Q?uZdYbHsJOUiWuEt61Dh0kXiXJ30xLgw=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7daf7d53-8a30-48f1-9961-08df5b383b0b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
 X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:37.7925
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:38.6017
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +YsL+42cTmI92JmdGXlRpVJt57MMniWudXgxapOlhT+AE9OeAR2LKn08DA5XO0rtVwpFl1PlG+c6EoizdYji1CiDZHT9i16Pncg1+MSoxvU=
+X-MS-Exchange-CrossTenant-UserPrincipalName: Xr5q4gA9+14R2PWP8Q9TJAQzm0bWzhcy2HOhgNysbWj1+ca3KX7kvw7+ubPRlzZAKuPhfl1ILK9TFAxwXo0u1VDmK2tbj9VUP26vBC6YEL8=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
 
-The StarFive JHB100 BMC SoC has one SuperIO (SIO) block per eSPI
-controller, which the host accesses over the eSPI bus. Each block
-provides two IPMI Block Transfer (BT) channels, four IPMI Keyboard
-Controller Style (KCS) channels, a mailbox, a Post Code Capture (PCC)
-unit and a watchdog interface in a single register window. Every
-function has its own interrupt, and one more interrupt signals the
-de-assertion of the eSPI bus reset.
+Add a driver for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
+It registers the functions of a block as MFD cells, for now the four
+IPMI KCS channels.
 
-The layout of the block is fixed, so describe it as a single node. Its
-driver instantiates the functions.
+Every instance of a function occupies a 0x100 byte register window of
+the block. Each cell gets its window as a memory resource, which its
+driver maps. The cells carry no interrupt resources, the driver of a
+function looks up its interrupts in the SIO node by name. The functions
+are described by a table, so adding the remaining ones only takes their
+cells and an entry each.
+
+The instances of a function in all SIO blocks are numbered
+consecutively, so the platform device id of a KCS cell is its channel
+number. The index of an SIO block follows from its address.
 
 Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
 ---
- .../bindings/mfd/starfive,jhb100-sio.yaml     | 75 +++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
+ MAINTAINERS                       |   6 ++
+ drivers/mfd/Kconfig               |  13 +++
+ drivers/mfd/Makefile              |   1 +
+ drivers/mfd/starfive-jhb100-sio.c | 166 ++++++++++++++++++++++++++++++
+ 4 files changed, 186 insertions(+)
+ create mode 100644 drivers/mfd/starfive-jhb100-sio.c
 
-diff --git a/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml b/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 67ed5e45b61d..53ee9b601dcb 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26834,6 +26834,12 @@ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
+ S:	Maintained
+ F:	drivers/soc/starfive/socinfo/jhb100-socinfo.c
+ 
++STARFIVE JHB100 SUPERIO DRIVER
++M:	Mason Huo <mason.huo@starfivetech.com>
++S:	Supported
++F:	Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
++F:	drivers/mfd/starfive-jhb100-sio.c
++
+ STATIC BRANCH/CALL
+ M:	Peter Zijlstra <peterz@infradead.org>
+ M:	Josh Poimboeuf <jpoimboe@kernel.org>
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 0a2778052519..3ffa1c2ed81e 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1633,6 +1633,19 @@ config STMPE_SPI
+ 	  This is used to enable SPI interface of STMPE
+ endmenu
+ 
++config MFD_STARFIVE_JHB100_SIO
++	tristate "StarFive JHB100 SuperIO"
++	depends on ARCH_STARFIVE || COMPILE_TEST
++	select MFD_CORE
++	help
++	  Support for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
++	  The host accesses them over the eSPI bus. This driver registers the
++	  functions of each block, e.g. the IPMI KCS channels, which are
++	  handled by their own drivers.
++
++	  This support is also available as a module. If so, the module
++	  will be called starfive-jhb100-sio.
++
+ config MFD_SUN6I_PRCM
+ 	bool "Allwinner A31/A23/A33 PRCM controller"
+ 	depends on ARCH_SUNXI || COMPILE_TEST
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 72d3944b0ad8..d4a680fe0e51 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -267,6 +267,7 @@ obj-$(CONFIG_MFD_ALTERA_A10SR)	+= altera-a10sr.o
+ obj-$(CONFIG_MFD_ALTERA_SYSMGR) += altera-sysmgr.o
+ obj-$(CONFIG_MFD_STPMIC1)	+= stpmic1.o
+ obj-$(CONFIG_MFD_SUN4I_GPADC)	+= sun4i-gpadc.o
++obj-$(CONFIG_MFD_STARFIVE_JHB100_SIO)	+= starfive-jhb100-sio.o
+ 
+ obj-$(CONFIG_MFD_STM32_LPTIMER)	+= stm32-lptimer.o
+ obj-$(CONFIG_MFD_STM32_TIMERS) 	+= stm32-timers.o
+diff --git a/drivers/mfd/starfive-jhb100-sio.c b/drivers/mfd/starfive-jhb100-sio.c
 new file mode 100644
-index 000000000000..dd618206bfe2
+index 000000000000..8c8be4a773ae
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
-@@ -0,0 +1,75 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mfd/starfive,jhb100-sio.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/mfd/starfive-jhb100-sio.c
+@@ -0,0 +1,166 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * StarFive JHB100 SuperIO (SIO) driver
++ *
++ * Copyright (C) 2026 StarFive Technology Co., Ltd.
++ */
 +
-+title: StarFive JHB100 SuperIO Controller
++#include <linux/array_size.h>
++#include <linux/err.h>
++#include <linux/ioport.h>
++#include <linux/mfd/core.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
 +
-+maintainers:
-+  - Mason Huo <mason.huo@starfivetech.com>
++#define JHB100_SIO_SIZE		0x1000
 +
-+description:
-+  The JHB100 BMC SoC has one SuperIO (SIO) block per eSPI controller, which
-+  the host accesses over the eSPI bus. Each block provides several host
-+  facing functions in a single register window, two IPMI Block Transfer (BT)
-+  channels, four IPMI Keyboard Controller Style (KCS) channels, a mailbox, a
-+  Post Code Capture (PCC) unit, which snoops the writes of the host to I/O
-+  port 0x80, and a watchdog interface, each with its own interrupt.
++/* Every instance of a function occupies a register window of this size */
++#define JHB100_SIO_FUNC_SIZE	0x100
 +
-+properties:
-+  compatible:
-+    const: starfive,jhb100-sio
++/*
++ * The cells only carry the register window of their instance. The interrupts
++ * are those of the SIO node, the driver of a function looks them up there by
++ * name: its own one, followed by the id of the cell if the block has more than
++ * one instance of the function, and "espi", the eSPI bus reset interrupt, which
++ * all functions of the block share.
++ */
++static const struct resource jhb100_sio_kcs0_resources[] = {
++	DEFINE_RES_MEM(0x200, JHB100_SIO_FUNC_SIZE),
++};
 +
-+  reg:
-+    maxItems: 1
++static const struct resource jhb100_sio_kcs1_resources[] = {
++	DEFINE_RES_MEM(0x300, JHB100_SIO_FUNC_SIZE),
++};
 +
-+  interrupts:
-+    items:
-+      - description: BT channel 0 interrupt
-+      - description: BT channel 1 interrupt
-+      - description: KCS channel 0 interrupt
-+      - description: KCS channel 1 interrupt
-+      - description: KCS channel 2 interrupt
-+      - description: KCS channel 3 interrupt
-+      - description: Mailbox interrupt
-+      - description: Post Code Capture interrupt
-+      - description: Watchdog interface interrupt
-+      - description: eSPI bus reset de-assertion interrupt
++static const struct resource jhb100_sio_kcs2_resources[] = {
++	DEFINE_RES_MEM(0x400, JHB100_SIO_FUNC_SIZE),
++};
 +
-+  interrupt-names:
-+    items:
-+      - const: bt0
-+      - const: bt1
-+      - const: kcs0
-+      - const: kcs1
-+      - const: kcs2
-+      - const: kcs3
-+      - const: mbox
-+      - const: pcc
-+      - const: wdi
-+      - const: espi
++static const struct resource jhb100_sio_kcs3_resources[] = {
++	DEFINE_RES_MEM(0x500, JHB100_SIO_FUNC_SIZE),
++};
 +
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-names
++static const struct mfd_cell jhb100_sio_kcs_cells[] = {
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs0_resources, NULL, 0, 0),
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs1_resources, NULL, 0, 1),
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs2_resources, NULL, 0, 2),
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs3_resources, NULL, 0, 3),
++};
 +
-+additionalProperties: false
++/**
++ * struct jhb100_sio_func - a function of the SIO block
++ * @cells: MFD cells of the instances of the function in an SIO block
++ * @num_cells: number of entries in @cells
++ *
++ * The instances of a function in all SIO blocks are numbered consecutively,
++ * so the platform device id of a cell is the system wide instance number,
++ * e.g. the KCS channel number.
++ */
++struct jhb100_sio_func {
++	const struct mfd_cell *cells;
++	unsigned int num_cells;
++};
 +
-+examples:
-+  - |
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
++/* Only the KCS channels are supported so far */
++static const struct jhb100_sio_func jhb100_sio_funcs[] = {
++	{ jhb100_sio_kcs_cells, ARRAY_SIZE(jhb100_sio_kcs_cells) },
++};
 +
-+        superio@10582000 {
-+            compatible = "starfive,jhb100-sio";
-+            reg = <0x0 0x10582000 0x0 0x1000>;
-+            interrupts = <280>, <281>, <282>, <283>, <284>, <285>, <286>,
-+                         <287>, <288>, <57>;
-+            interrupt-names = "bt0", "bt1", "kcs0", "kcs1", "kcs2", "kcs3",
-+                              "mbox", "pcc", "wdi", "espi";
-+        };
-+    };
++/**
++ * struct jhb100_sio_soc_data - SoC specific description of the SIO blocks
++ * @bases: base addresses of the SIO blocks of the SoC
++ * @num_bases: number of entries in @bases
++ */
++struct jhb100_sio_soc_data {
++	const resource_size_t *bases;
++	unsigned int num_bases;
++};
++
++/*
++ * The index of an SIO block is not described in the devicetree, it follows
++ * from the address of the block.
++ */
++static int jhb100_sio_get_index(struct device *dev, resource_size_t start,
++				unsigned int *index)
++{
++	const struct jhb100_sio_soc_data *data;
++	unsigned int i;
++
++	data = device_get_match_data(dev);
++	if (!data)
++		return -ENODEV;
++
++	for (i = 0; i < data->num_bases; i++) {
++		if (data->bases[i] == start) {
++			*index = i;
++			return 0;
++		}
++	}
++
++	return -EINVAL;
++}
++
++static int jhb100_sio_probe(struct platform_device *pdev)
++{
++	const struct jhb100_sio_func *func;
++	struct device *dev = &pdev->dev;
++	unsigned int index, i;
++	struct resource *mem;
++	int rc;
++
++	/*
++	 * The registers are not mapped here, the driver of each function maps
++	 * the register window of its instance.
++	 */
++	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (!mem || resource_size(mem) < JHB100_SIO_SIZE)
++		return dev_err_probe(dev, -EINVAL, "Invalid register window\n");
++
++	rc = jhb100_sio_get_index(dev, mem->start, &index);
++	if (rc)
++		return dev_err_probe(dev, rc, "Unknown SIO block %pR\n", mem);
++
++	for (i = 0; i < ARRAY_SIZE(jhb100_sio_funcs); i++) {
++		func = &jhb100_sio_funcs[i];
++
++		rc = devm_mfd_add_devices(dev, index * func->num_cells,
++					  func->cells, func->num_cells, mem, 0,
++					  NULL);
++		if (rc)
++			return dev_err_probe(dev, rc, "Failed to add %s devices\n",
++					     func->cells->name);
++	}
++
++	return 0;
++}
++
++static const resource_size_t jhb100_sio_bases[] = {
++	0x10582000,
++	0x10d82000,
++};
++
++static const struct jhb100_sio_soc_data jhb100_sio_soc_data = {
++	.bases = jhb100_sio_bases,
++	.num_bases = ARRAY_SIZE(jhb100_sio_bases),
++};
++
++static const struct of_device_id jhb100_sio_match[] = {
++	{ .compatible = "starfive,jhb100-sio", .data = &jhb100_sio_soc_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, jhb100_sio_match);
++
++static struct platform_driver jhb100_sio_driver = {
++	.driver = {
++		.name = "starfive-jhb100-sio",
++		.of_match_table = jhb100_sio_match,
++		.suppress_bind_attrs = true,
++	},
++	.probe = jhb100_sio_probe,
++};
++module_platform_driver(jhb100_sio_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Mason Huo <mason.huo@starfivetech.com>");
++MODULE_DESCRIPTION("StarFive JHB100 SuperIO driver");
 -- 
 2.50.1
 
