@@ -1,44 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.82.221
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386843;
-	b=fTkudELYIWHVYOEd5/BOAmOkJ8VwEr4a2pOedMFyPBOBormswFx40EWwe6Bb0nd5PO7F
-	 0JjwW5QK5ChWUEq2tTiVbVG6N1KoH77tRVlbSYakIrbYcs7AYIk+R51bmX46WtEqq/EfS
-	 x3zp9+UgcqKzYBeSSmr1vTVaBtgBh/0K29H6wiV/uow24k/UnH8uxWF8cZWEQeIUb2oFM
-	 vJV9NW/kbLKymz2WKFG6qfjekbNzPHIxumyrR5d8wXph+fXW8cXx/QgobOCjF6IVgcwOQ
-	 1B7eCynmPNuFjRzwzfMVf7O2WHvL+tBipIh28vdJdqyoeeaWNv8I+w68l+c5uzJ1/3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386843;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=c2byCLn/9vZ6Zt6FGyZe59EPI3jrLPR5/XM4ZI1WQyk=;
-	b=VelDD4RtXF3udbaDTj0f5+KEgj+vwhGwy/hGzpBlUYtYqMVN3eQ6eYKQ1YQrZp86xjMm
-	 6XpChUcv7dBtCbHdJpIzSmK1PAskbd1gNqx9reJxk88xTaTMwPFt2WFIY3CSZbsALkAFt
-	 BW0nHBw1dyu76ACOP7+ix23Sl3VuprRm9grqhBjt9bE4c6a2gM7jWRgDbRnTs7VoZt7mL
-	 eMS+P+nCbk+IQJfobOCP+GZd0FwsekiuQHh4OIiNO/hDrczQ+I/jwcsMQDJmXj+ml8KK2
-	 dZGDjq/HJvqpdW2FduoVBjo0knwvDaKDf1wGHStWtUIF9VHVWN1ZlnZvqWtDUR59ZCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YDuQAbKI;
-	arc=none smtp.remote-ip=156.224.82.221
-Received: from mail-m82221.xmail.ntesmail.com (mail-m82221.xmail.ntesmail.com [156.224.82.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.136
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797400133;
+	b=DLHJLlI2Ow8HZEkyuJ8sj+6q/rfm5+gj7ux5GtG36uAaW695pv0TYwfePKyMthER0j06
+	 9jFwpEBTOoryvVy8T/D97BzT/yejKX+9bgXvXqzjkXtphvSRDtF3M8o26d70DgATukEd1
+	 sNb7WWjSTfohuXTe/2TQKvWCerbQmeO1PO2WdE3M6WZ8jJOQRU0pyxJmW3ecNeveDi9IW
+	 U4C0aXEVCKrT+qdFWwTEO6DXiYKFowU9Xtag/1ZamkZ9RcI8eXhvn55OsgXybwEg6WPAR
+	 2y8dV3Kk48+ylT8BB+CjNXlF3ez6D8+KtR79T1VhN/GoGdRRRPWNcDAiR0sq8iPbc8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400133;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5+ebPMpJDtEZTffvIZWo0ybD662HbyQBm2DZ6Zf+hKQ=;
+	b=JDZv1toeeXspfTjhLkTDewh2AYDJYfQYBhqwbBDERG/jWv6yw38slkx5ki4Gf+vtB2UZ
+	 vJEnQCXEXAk4bZUAxi0CDY+qWjcmstOioQ3JUYXeBtD+d2j4bZp6yj52hV1NoK7UefTUr
+	 euEgEnLNCOI6+mOrlqvn574xz/BDIaO0ajkrA1PiF4epClreEUSj+1n9oLu2xX3Ym4rU+
+	 9VekfZy0Vr6tDKvgbzRQrH5nsAI5D9A3R+MOsQS5IIniIcxNzHcF9Q5UUlavylJowq2sR
+	 0TMRyuvtkE77St+X0511cZ0D2HJoiO42DDe0VHrcbnt1aLelrlhB5S61b6KtyS70tzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.136
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2136.outbound.protection.partner.outlook.cn [139.219.17.136])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDED7606A31D
-	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 02:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDED7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=YDuQAbKI
-Received: from [172.16.12.74] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71138bd93;
-	Wed, 16 Dec 2026 10:07:12 +0800 (GMT+08:00)
-Message-ID: <bb0ff50b-f06e-4143-a072-62819cc2bc72@rock-chips.com>
-Date: Wed, 16 Dec 2026 10:07:11 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8B5606A329
+	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 05:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8B5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=E58TNHLRZb5/z+ABmjWgdD329dTVGzvu7/1gpRKQ1QGEfzDzZeB72d9iBdyFroHHaN7mXzpUYR3NHI3lKtS6abiNdbzesTCZ59hvWPdFp6ioHcG8a+AxlJ2b50wZZq5RPwnYW6ZBY7whC8X8iYMPu+QYF1rAtZIE/3xXEL2ZXpRy9xfS11HeBJzf8oxSo0g97GiovAcO9srBHCUW4EbmRtPfmXdBfTWkJAklx2nIdB9WZvpGKQg+MGFj0+IdKG1F3aIXonnkIML5Vfcohzc9cSBrayI47S1Vi5i0eNVePMw+Ti+FjlVq1MxpwT1FjhfNYLd7pX1zgEzZyVBfGNgMnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5+ebPMpJDtEZTffvIZWo0ybD662HbyQBm2DZ6Zf+hKQ=;
+ b=MiItx6yejfsbZNJI1yTqhArdiCcO+QJGSoPFb9WqWzRKS5lPsI4SCT5e/amkOxfFVYksQmiQFTFXYhEro/EXzylFPHrqalGWgg9kvwPs0rL4mP5l38h3yE6iUR083Eee/iV4adcno9lh7HwtTtQg1h5pKrTf+LNLrO7O8SaNHU0tMfobo/yYJK0j18QzfqTrbWqZcdxZBCJkpnSJ1EJpV+qWQ8DkjYdUWKSd17+EL8UfLRAu+qetKQXHAOvzDqj/zasG8WLvfq9pR7COnMAZGvU8ukTKQrRGH5bnEeMGAk7akRxsAXMRhowpxGD18m3gZj09ang2rLO14J+XugnB1A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 05:48:37 +0000
+Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ ([fe80::c362:8d6f:de71:524d]) by
+ BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
+ with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:37 +0000
+From: Mason Huo <mason.huo@starfivetech.com>
+To: Lee Jones <lee@kernel.org>,
+	Corey Minyard <corey@minyard.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	openipmi-developer@lists.sourceforge.net,
+	Mason Huo <mason.huo@starfivetech.com>
+Subject: [PATCH v3 0/3] Add StarFive JHB100 SuperIO and KCS BMC drivers
+Date: Wed, 16 Dec 2026 13:48:26 +0800
+Message-ID: <20261216054829.2287291-1-mason.huo@starfivetech.com>
+X-Mailer: git-send-email 2.50.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SHXPR01CA0011.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c311:1b::20) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:d::12)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -48,183 +91,99 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/5] dt-bindings: pwm: Add a new binding for
- rockchip,rk3576-pwm
-To: Conor Dooley <conor@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- William Breathitt Gray <wbg@kernel.org>, Lee Jones <lee@kernel.org>,
- Amin Gattout <amin.gattout@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Alexey Charkov <alchark@flipper.net>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- linux-rockchip@lists.infradead.org, linux-pwm@vger.kernel.org,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev
-References: <20261207123026.2491912-1-damon.ding@rock-chips.com>
- <20261207123026.2491912-2-damon.ding@rock-chips.com>
- <20261207-reenter-headwear-dfdcc44f6ab3@spud>
- <575c8c31-c2ef-495e-bf1f-eee11fbc3b19@rock-chips.com>
- <20261208-friction-crabbing-cd2dc56b2358@spud>
- <ee472afd-265c-4bce-993b-422949a8d34b@rock-chips.com>
- <20261215-tycoon-object-35a3ee149be4@spud>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261215-tycoon-object-35a3ee149be4@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa27c9a88b703a8kunm5f812758479a18
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQx1CHlZKSU4dSEpKQ0
-	9KGEhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUJCSU5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YDuQAbKIpDxqurKTtc2uX9Y5+z6lfvBNXnEwHPIgc+4YB0qZTVlU/JWmjvkcQOa8mihYCVmmlgLuRWKhxUCF1BKjbNQIlZt4dIVvluc0pfell7DYrDBmJY+lVXgsf6zDfwEm/p3a7adjPAUzBo5DZL2Y8pMAJAN/yz6hsAJMv04=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=c2byCLn/9vZ6Zt6FGyZe59EPI3jrLPR5/XM4ZI1WQyk=;
-	h=date:mime-version:subject:message-id:from;
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
+X-MS-Office365-Filtering-Correlation-Id: 34d46f8e-fbe4-4164-8e50-08df5b383a95
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|10067099003|261026121527099003|38350700014|261009223027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|261021135927099003|6133799003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	g4saZKWuSkDVU9Hs54AglUeEHiGkZGNWxBlM9PY3FADaIya/aw/1SMpQMVRgan9M5yp3Hirpv2xlPZRYecNHTQEeFUfYKdyvveQJA1XMB4Qz2hheKLcrFdptoJw9sOyJcpsO/1I9LeHDoBze5LNy8/sAuLy0BnzDhqi+tfG414F0Zj4/HCpwFou3iVRway5/lD0XtZaZTbYX3CNG7wvISxZAtCpp/txLJFJDZH3fpCgAdW6TpWqDbJA+xuEEw3Fx/eapJ3Dlj7b+JCoCVWseQviz/mc2BiNmb+xb5y/FIoSFx0hsdTt/V3bmEk/XcYoOgmZB6el+uXW/1fmn0hSAJUyyw/iaMVrwkJZ7m+QsFYNlNXWkHAWnPeXXexGpx1M1CbK21BG0SO3lwMuWLhMJu+lgWGKHz7OzqUoCc8viOrLJ+i39TP/5Y0V+M9xsOhFLQ4SHH6msfnKHtmLTSki8sbNG2aNfaZyjwZ2au8/irb+5TlN4zYRuegIK5ka+4Jq2tA0qJBfL1jmGhsxFPG5uPLJi2nbAYFRXhM78w3Et3wNbAM8y3yZLoaVTg5AtL4OD
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021135927099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+fJ6QFhvdzKRnfpZani1MM3X8QkQ8uk/LMykIf11CxnksTOUKbpeoSOh/Vdi?=
+ =?us-ascii?Q?wX16g5eGDNvI7h1kgiXBmO75I5P+mh/QJbxI3c8DpeaT3e4JFXIDN8uh0+e/?=
+ =?us-ascii?Q?u6xW9j/xKcugRP40+3Yj8lQf0Q30zUxp+wPH48GX5vm6nbX97d1oWVVDr+M5?=
+ =?us-ascii?Q?sLBHiADGUjReWM6fzGFEyYnSH3RAQ+BIF7VpB9x/38HNg/pAdeC8LfCCw9g6?=
+ =?us-ascii?Q?7RRlMtsnmMO7wWB3mRgViGYbUk1Tna0OMg8yx3QNqdvsK6DFfz/NR8VVhT4x?=
+ =?us-ascii?Q?0p4n658C6FOAakcOsc3QVhmsRUOX/Nf6BXtX8gb6Qqi2Top7yAUN/5X+CdMu?=
+ =?us-ascii?Q?+3yQBV0Pa6d8d9H891yh5lFO+IxeFfDbibuLtGUmrsNC5Lbvhjz7v9tiZtKa?=
+ =?us-ascii?Q?9imxCDgxhYZ5TQEWElyXj+o6tAqav7wSc+dWk2IbGrz5gSeAFI4vQuJQ+CYF?=
+ =?us-ascii?Q?NPAiH8nfYowOZ5I7wLKrypB9bf9fNB88DB8AIDKl0ZYtfyp8AxnbcTROp4wI?=
+ =?us-ascii?Q?y7HnN/xKv6JU2tAGrA9jbnhKxOTrB2BdNmQwEcJebCpqKSy0CRwp/wxozzw+?=
+ =?us-ascii?Q?J73KkMYT6wSb6BZ5WSgFVgFXZIYEYcLvhZDzafBQEGIPO4hJJKhAyzAjxbMr?=
+ =?us-ascii?Q?ppbTXPj7TECYu+scPRRtECC+mzKFkp1lyHX6vq/vUF3qgsXjIFz2KdxSc8bX?=
+ =?us-ascii?Q?pxDyhaTHvMYZKoHmn9cTQXwIas9s25wAKJOSf514qAE95JT86UdKnLEbaIn/?=
+ =?us-ascii?Q?ARgUh2JOXxMj2GseKwVpkerNI5DojeAbJPVnrIfK+4RfJPo/s3VWa1ojddSF?=
+ =?us-ascii?Q?CDrf+/Jk+iuxFgkzRzwwSSE5Pbhf6ZAQ8k9MUcLQzEIyTGJgfsCtoNruWIrP?=
+ =?us-ascii?Q?QJtYI1gbeQvnRpV3uMqYPPa8LUlHPiANxrUihFAjDKQwSu0JY8QNnPtZfa7b?=
+ =?us-ascii?Q?87AUBmpDyk1GlvtWgx5EDK4X9gToZlAduyNdrzOKGp5DeesZfdtJxi4vKPoW?=
+ =?us-ascii?Q?Eb4YrewybrqQKENtLzejyrOElAffxjfQP29XEJx6gZ+Saj4u9piJW8rzV5vI?=
+ =?us-ascii?Q?b6Q3ZFwFlpTTaWoYR59ibjt1PWdJGy/52/AplNFW2wr6epbDgbLU5apfHRw5?=
+ =?us-ascii?Q?ArfJif1nbbkafG0dZEEh/luXG4Ek9ijH6nAzmTn3lGZrbWwbUifSTnC/LPda?=
+ =?us-ascii?Q?/ZX281r8Fo1lKz5x9KLPA00XAT1iIzXcAWJtclH6f4eQhbRo4yCUXG9rhuhE?=
+ =?us-ascii?Q?M7xOG2B6mMhX9FdNpMGTvWQm5xvTKeLivA9CZ0LuVnf3n3v090ynuknetYJe?=
+ =?us-ascii?Q?aTTP/sFUEAIb4XKgsaJ/PtMxmYdlnABpr2/4xw0KjGzyMfYIQ7vfMgaW1gmP?=
+ =?us-ascii?Q?CRoQAe5L5LcI/2+Mik77Cs2LycvGs1rhZsfY0wWWg/9etpZWPiq9HHovYScA?=
+ =?us-ascii?Q?a2oR52OgZN46ktIDqcFlkxH1J2/WDTvNZdlheWCzSMoMWmsywA/2xELMv4K7?=
+ =?us-ascii?Q?xBNGEhAuJcXvosAFQVvQYdFtIkbdPlba/8MqQmTxnM7QdBtjvM2Po7TNwuuQ?=
+ =?us-ascii?Q?k4A8NFtas/yaVZVBA67h5yCFWUG9nUuKP+NMrUOGN9+UutoQNx3+9hq/mHbu?=
+ =?us-ascii?Q?LVaEjYB3NlPkrc+Vqis6sliQrGKS/J+0G8mwSnmBD4NrLa9G2U4rB1wa7Tp5?=
+ =?us-ascii?Q?16NrVWeQMqYgS1Mu6r9eChlPfs5R4aK35Tr8V5N+AvoO/s5dHEuTVxsAwdJj?=
+ =?us-ascii?Q?vU4Dl5ps2twt6PfV3+C+/TkLzczMcVw=3D?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34d46f8e-fbe4-4164-8e50-08df5b383a95
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:36.9894
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nmlra5hGZ0mrBy1quSLUaFkabYlLdxrlOHQW1bfTdzeowtajdy+tByvluPfmAplz3/PL8OdEBQxQ1M5KoiSOfnTjx6Rr0WbvKFG15GMNBzo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
 
-Hi Conor,
+This series adds support for the KCS (Keyboard Controller Style) interface
+of the StarFive JHB100 SoC, a RISC-V SoC used as a BMC on server boards.
+KCS is used for in-band IPMI communication between the host and the BMC.
 
-On 12/16/2026 1:39 AM, Conor Dooley wrote:
-> On Wed, Dec 09, 2026 at 11:37:12AM +0800, Damon Ding wrote:
->>
->> On 12/9/2026 3:42 AM, Conor Dooley wrote:
->>> On Tue, Dec 08, 2026 at 02:54:37PM +0800, Damon Ding wrote:
->>>
->>>>>> +
->>>>>> +  interrupts:
->>>>>> +    maxItems: 1
->>>>>> +    description: Used by the individual functions to signal events.
->>>>>> +
->>>>>> +  "#address-cells":
->>>>>> +    const: 0
->>>>>> +
->>>>>> +  "#size-cells":
->>>>>> +    const: 0
->>>>>> +
->>>>>> +  pwm:
->>>>>> +    type: object
->>>>>> +    allOf:
->>>>>> +      - $ref: /schemas/pwm/pwm.yaml#
->>>>>> +    additionalProperties: false
->>>>>> +    description: PWM generation function.
->>>>>> +
->>>>>> +    properties:
->>>>>> +      compatible:
->>>>>> +        const: rockchip,rk3576-pwm-output
->>>>>> +
->>>>>> +      "#pwm-cells":
->>>>>> +        const: 3
->>>>>> +
->>>>>> +    required:
->>>>>> +      - compatible
->>>>>> +      - "#pwm-cells"
->>>>>
->>>>> Why is this not just part of the parent node?
->>>>> There's no conflict of resources, it looks like a convince to probe a
->>>>> driver rather than some actual property of the hardware.
->>>>>
->>>>>> +  capture:
->>>>>> +    type: object
->>>>>> +    additionalProperties: false
->>>>>> +    description: PWM capture function, exposed through the counter framework.
->>>>>> +
->>>>>> +    properties:
->>>>>> +      compatible:
->>>>>> +        const: rockchip,rk3576-pwm-capture
->>>>>> +
->>>>>> +    required:
->>>>>> +      - compatible
->>>>>
->>>>> Same here, no properties at all so this looks like it exists just to
->>>>> probe a driver conveniently.
->>>>>
->>>>> Why can't you drop the child nodes entirely and do your pwm v
->>>>> tach/counter decision based on whether or not there is a #pwm-cells
->>>>> property in the node?
->>>>
->>>> Agreed. Will follow your suggestion in v7.
->>>>
->>>> I think the boards can use /delete-property/ to make that choice, since
->>>> there are only two functions now.
->>>>
->>>> For the future: when we add more functions (say an A/B phase counter or
->>>> IR transmit), would a "rockchip,pwm-mode" property selecting the
->>>> function be acceptable, similar to "atmel,usart-mode" in
->>>> drivers/mfd/at91-usart.c and "atmel,flexcom-mode" in
->>>> drivers/mfd/atmel-flexcom.c, where the MFD core probes the matching
->>>> function driver based on the mode?
->>>
->>> It's going to be hard to add this after the fact though, because what is
->>> the default that no property represents? The current binding brings in
->>> two modes - counter and PWM.
->>>
->>> This kind of thing is why we like having bindings complete from their
->>> addition, even if the drivers don't make use of the features.
->>>
->>> A/B phase counter sounds more like a counter mode than a PWM mode. IR
->>> transmit on the other hand does seem like a PWM-ish thing, but how does
->>> it actually work? Seems like something that would require more
->>> properties than just a mode in order to use properly, like a carrier
->>> frequency or similar?
->>
->> Let me list all PWMv4 IP functions, all mutually exclusive. This series
->> only implements the first two:
->>
->> 1. PWM TX: standard PWM output
->> 2. Capture: measure pulse durations on input
->> 3. Frequency meter/Counter: measure input signal frequency or count
->> input edges
->> 4. A/B phase counter: quadrature encoder, motor control
->> 5. IR TX: infrared transmit
->> 6. IR RX: infrared receive
->>
->> #pwm-cells is fine for PWM TX vs capture. But 3/4 all fit the counter
->> subsystem and are mutually exclusive with capture; a generic counter
->> mode would still need extra properties to differentiate them. IR RX
->> works with the standard `linux,rc-map-name`, while IR TX has no matching
->> standard binding.
->>
->> So I'm wondering whether a dedicated `rockchip,pwm-mode` property to
->> select the mode up front would be a better fit.
-> 
-> Oh god, I let this get away from me - sorry.
-> 
-> I think doing something about this up front is the right idea, yeah.
-> foo,pwm-mode doesn't seem all that far from having different
-> compatibles, but we much prefer things to be done that way.
-> 
-> Having a mode for pwm itself feels redundant, so maybe you have
-> 
-> foo,pwm-mode:
->    type: string
->    enum:
->      - pwm
->      - bla
->      - blah
->      - blagh
->    default: pwm
-> or just made it mutually exclusive with pwm-cells (in which case my OCD
-> objects cos foo,pwm-mode then can't do the thing it is named after!)
-> 
+The KCS channels are functions of the SuperIO (SIO) blocks of the SoC,
+which the host accesses over the eSPI bus. The layout of an SIO block is
+fixed, so it is described as a single devicetree node, and an MFD driver
+registers the KCS channels. The KCS driver is a backend of the KCS BMC
+core.
 
-Thanks for the feedback. I think the design of the new v9 series [0]
-ended up aligning well with your suggestion: a single node per channel
-with "rockchip,pwm-mode" selecting the function, defaulting to pwm. I'd
-really appreciate any further comments.
+Changes in v3:
+- mfd: Drop the <linux/mod_devicetable.h> include
 
-Best regards,
-Damon
+Changes in v2:
+- Describe an SIO block as a single node, add its binding and an MFD driver
+- Drop the binding of a single KCS channel and the "starfive,sio-id"
+- ipmi: Rename the "espi_rst" interrupt to "espi"
 
-[0] 
-https://lore.kernel.org/all/20261215121235.3176738-2-damon.ding@rock-chips.com/
+v2: https://lore.kernel.org/lkml/20261204060623.2994008-1-mason.huo@starfivetech.com/
+v1: https://lore.kernel.org/lkml/20261118062526.1436893-3-mason.huo@starfivetech.com/
+
+Mason Huo (3):
+  dt-bindings: mfd: Add StarFive JHB100 SuperIO
+  mfd: Add StarFive JHB100 SuperIO driver
+  ipmi: Add StarFive KCS BMC driver
+
+ .../bindings/mfd/starfive,jhb100-sio.yaml     |  75 +++++
+ MAINTAINERS                                   |  11 +
+ drivers/char/ipmi/Kconfig                     |  16 +
+ drivers/char/ipmi/Makefile                    |   1 +
+ drivers/char/ipmi/kcs_bmc_starfive.c          | 281 ++++++++++++++++++
+ drivers/mfd/Kconfig                           |  13 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/starfive-jhb100-sio.c             | 166 +++++++++++
+ 8 files changed, 564 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
+ create mode 100644 drivers/char/ipmi/kcs_bmc_starfive.c
+ create mode 100644 drivers/mfd/starfive-jhb100-sio.c
+
+-- 
+2.43.0
 
