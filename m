@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423241;
-	b=TPzhA9bUh67kWyaAOnm+a8iugQrDLHSyi2UvynMIgp9Tp9mEpSt+EfBq0T2scqAcY4Ua
-	 HuTUM4git7wrzucJbfRi2MUCKr2RjE/CWYicblSrum/FmCSHKKEaoB9KbM3IKnWMJA68d
-	 sK/zE8mnLoV6cFniEdKsTMFgGZrr4QstmJbCamdHCntt04GwKQF8QD46IQgGYC/fvLsTW
-	 7lcdrYe7ES5oq8H9jZuazgK+w/APwCA3nSkmS5kmufqT1V87MgUQS8iA3WgxlbGw2zmxM
-	 k29gZiAtuHF6JcL83UUmMttQIvo3a6uKQX+dSB+0Iu99aT4hM59lyDGqIkldv/wPz0A==
+	t=1797423455;
+	b=PG6KeBV3qaRvscncVMua+P+355SVvMxApIJOsA8IdACiN4wN2ecNOXZcKUU6dIDaGbKQ
+	 En1X/aZkEtcF5HJ8KWvdzjav9u8dvyGC7TpYqRIMu5q9nW+TlW3iw0HXKu/7ZcrNcY3Jh
+	 sO0+NLGtuzdLbZdP77BFROHyIuCIQUtUfZ7iYhPvrJplTGkcWa9Q7CwIJCRUXh+kxV3uK
+	 Rb5OsMsCgsZgDcsICumeTLpEqbmkp04iCyHUtg4maR6Iy/xHSvUR7wSG39sdhkMSFE7+D
+	 4XPhb3sIVruoBn73eolo05oVXOXruDjKWNr5TD52PcQschW8mOn9KXGeFFj9ZbvDZOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423455;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=VeK1D+iF7Y2XH20bIl/N6C5w+hgZQoM0cQevS5zpZCI=;
-	b=hDLvzuVQiv3ZIfVvVjZ5mUUaSKdlX76887usBPZm8BbknPxnpF+i189+zrklI9QX+9JO
-	 oJygRijo9890/QZsmynUBUl6sAra5vEQm7GTucYA2Unwuj5vGy3PAiNleOWe733CZtS1K
-	 tgCiymD1ZfK+z2ghSb4R2nWZCuE9B0hY90anL+QFfpAsE3HmRO3LIsNuuV5rzr5PPv/yA
-	 7urEpeNxJwEJkt6ONoeLJEPtoOd7SorAwo8ktkUv1a1n9bcdJVKgmWp32rlEDwzcJ598A
-	 FXupFhsFk5DHwntrNLqyOBB5H7EHaINDOm408GS1tlrFJ7YX1YbnoVorT1Bdp40Yu9A==
+	bh=RZQQgGXUsXodFZSzRSJfXNZ3URSEwfU4m6JfcljyOs4=;
+	b=XLJOrr3iW+pIIDLYd6eHuMThc4ZxIfFPy4jwoeyrYvsk5PG1VCKQDN5b/TqrHbIkwfF3
+	 yovvezn0lJG9tT/qNgm4f0Lu4t4ZomySMNwyzYT+pWRdGbVgalC7Ev0VjTsJmy2lY5bOo
+	 9NQu/moqU7UnNkwnNKN6h6Xa6BiEyR4vLNI0y2Z+XDlNs2NaeVAa3LyKhDg69e3OVy5Ry
+	 30f5HPhHPoB7SRMzlWTIkek+a//HCNSIymwEsyJtzyPZdCigi1tlGxdjsJnbG+jIMjVw7
+	 xct5apaCLNPN7sG+yyFWWEWnJMkvq6uT3kOJMVtpNOo66N4qQToM9PWWyaxJ450CjYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaYirijC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAyGXEeo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69559606A322;
-	Wed, 16 Dec 2026 12:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18962606A31D;
+	Wed, 16 Dec 2026 12:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JaYirijC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A347B1F00936;
-	Wed, 16 Dec 2026 12:13:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAyGXEeo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7BC1F00936;
+	Wed, 16 Dec 2026 12:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423241;
-	bh=VeK1D+iF7Y2XH20bIl/N6C5w+hgZQoM0cQevS5zpZCI=;
+	s=k20260515; t=1797423454;
+	bh=RZQQgGXUsXodFZSzRSJfXNZ3URSEwfU4m6JfcljyOs4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JaYirijCzfgoydhMHIBn3hlL5Uowpb57rufZFMmaroyHOsWCfDQVCSEPpxl2rNCER
-	 kCT5PB8JlZC01dHJFLrm2mCKlDKQ0AHBgFzsg6OX+r+SyOwcGZrozth5h+ScYlkW8o
-	 SeqeWS53BD3xTDPqZhEhg33eT0QFFgiiUVjx2YXrSNdaWptSNaXmQEXUEN1YAUvNQ4
-	 XVXYxvlYZYWM0TtXmP5nwrbai+Pc9lHoTbh05EbiWpUjmxCX5t4XyyBoYzy9vwzJWx
-	 r3UHprA7lV6/b/m0KyIS1U+RXsP8+he0/oJ0WR4jPXekQhS9k63r0xzcVFBO7ETSIs
-	 5m5hoNxscDkJg==
+	b=ZAyGXEeouHem/FpBU0Qm9N3YZYkfiQMos5dxyN/OPqFj19fZsFhvpaB6WsNGlL5QI
+	 oTxLVyGYLA8MiMFB68xN0RHZBpzYOS+qTW69TZklXOAe2i9qRGCAYBqF/Z7kxIkUmT
+	 dWcWIvnCo4sEX/3endB2keW5aHz/WS5zCqfmLNSm+0oBfFN8cr0u4k86LpSNQXH2cQ
+	 VduP7dltNd5ab08vSpINNtzQKbd5YSqe1TD5/k6jgFcnnLa1dyO6DMtI6jUyPhq4Hz
+	 PiRT70aoDYZeT0givnIugUUV9rZL5bLRnV76uUrqFoQv+wJK99ZpXBXEM+2JlHjeCO
+	 MRAhy1H3hVkNQ==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, Shaunak Datar <shaunakkdatar@gmail.com>
-Cc: aaro.koskinen@iki.fi, devicetree@vger.kernel.org, mfd@lists.linux.dev
-In-Reply-To: <20261207221902.425000-1-shaunakkdatar@gmail.com>
-References: <20261207221902.425000-1-shaunakkdatar@gmail.com>
-Subject: Re: (subset) [PATCH] dt-bindings: mfd: nokia,retu: Convert to DT
- Schema
-Message-Id: <179742323759.54333.5518531726348272117.b4-ty@b4>
-Date: Wed, 16 Dec 2026 12:13:57 +0000
+To: lee@kernel.org, ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, 
+ quic_adharmap@quicinc.com, sameo@linux.intel.com, baijiaju1990@gmail.com
+In-Reply-To: <20261209030106.222878-1-shanshanzhang711@gmail.com>
+References: <20261209030106.222878-1-shanshanzhang711@gmail.com>
+Subject: Re: (subset) [PATCH v3] mfd: qcom-pm8xxx: Use raw spinlock for
+ SSBI regmap
+Message-Id: <179742345094.55413.8557374367637246438.b4-ty@b4>
+Date: Wed, 16 Dec 2026 12:17:30 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -63,13 +65,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev-80538
 
-On Tue, 08 Dec 2026 03:49:02 +0530, Shaunak Datar wrote:
-> Convert the Nokia Retu/Tahvo binding to DT Schema format.
+On Wed, 09 Dec 2026 11:01:06 +0800, ShanShanZhang wrote:
+> The PM8xxx PMIC interrupt controller is a regmap whose .reg_read and
+> .reg_write callbacks go through the Qualcomm SSBI bus.  The regmap is
+> created with .fast_io = true and without .use_raw_spinlock, so it is
+> protected by a spinlock_t; the SSBI bus serialises ssbi_read() and
+> ssbi_write() with another spinlock_t; and pm8xxx_config_irq() takes a
+> third spinlock_t, chip->pm_irq_lock.
+> 
+> [...]
 
 Applied, thanks!
 
-[1/1] dt-bindings: mfd: nokia,retu: Convert to DT Schema
-      https://git.kernel.org/lee/mfd/c/4388652e5919
+[1/1] mfd: qcom-pm8xxx: Use raw spinlock for SSBI regmap
+      https://git.kernel.org/lee/mfd/c/a20150947504
 
 --
 Lee Jones [李琼斯]
