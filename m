@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431426;
-	b=oP5TzhBenQwvhi/NVgacWTPQz/bc8TZUpnI1S2jrcZZRMNskLiCph14TLcFt+qBgOk0I
-	 GfbYU45vi9+USHBJ2nW/+grItnhF7tnir0+slaNDzLI8lOSQDHDnEPyebmJLKtqixTvj6
-	 u36fRLqgHr3b4cj1yXFHVXeE+oKj3xv0uBC2patkh3FvZfIRP/erIzihTrctHKPWIjmO1
-	 fqpgfVrZoeJ/PK5ZmhQXNpJxjpdFaNlva91LoHbwu3cuptJ3NxM9jDPGlLD007MiZPl6v
-	 j7y8eJdRM/ahAhgFYhEJvQQgG7qJhGxCTOJHFnLbxEMEE+y2jMvihmBUOG0ByS0xy1g==
+	t=1797433867;
+	b=ZSIIu292PeALSbZOho1FpJoZeVObvCAFt/8hzUiJ/tGAmoX08GvFMOBZ1SIFvrPEDsoV
+	 Cl4C7JruI8X+cJL64CWyRvh8RZ3nGSQDiLXrfHoFaNjPoMLZXZAhU/h/cmvV4bJb117eL
+	 ZcMSOfLb/8p8C0ChsN3eJk0wDagXztjmPd6db+7mCrwzf6t3eu2ajWcg3yYlYdA8dAibS
+	 0QAz1z/oWbv0NDPgBuAwaisqslGo18eF4LHIsKEkNG4OZ9s+c2qMd5JIbT4zwDNFT9odY
+	 n7NtokSuJs1G1iypzEhdRhulyfoXhkDAiRXveouiKJexpMmuozDYqNuyDkX5nS0mWFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431426;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aO/wHYb2o9C7KVEkZ6OdDjOLCeGAKjX1o13eROlh5sI=;
-	b=p1LRwC7QpyCU4v5FAyJRwas8kuVs0+2jgsQZJoEWn8OCtULj6EhJ8srfha++cnbNpxA1
-	 mX6eyAGWMRXXGml/PulY/brgcGSjf+8hFKLd0gMYJu1uKf/kX/ya9KvhzU9yR7gN5Uy2P
-	 DfXc1K4Zqunse/s9xmobEU1cW9D3vq43DWRvc8BpeDph2VgJ6qfTMccvQHXaEmzOG1LM4
-	 LSQi8qpBw6JedGofnYGS3OY+0abeCf5Jz9ONZl1S+8N7ukvOSpjSZfZBogrGdg06BE7TB
-	 4LUoDUDnKUy9DHHr6nrVekklZD1jpLOYd0ddkcTRvWD/cUmdSd8jGmyke9l2EuPT3ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433867;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=qmpexwlj8au19BGtokNxyRSxoTWEecSzr8UFvKtyDks=;
+	b=o/eXArlFSWBQtHTDVC8F4yBb02OOBFg8OwQdsPwaMSU4FuwM/HwERZnhsxLKYH7Coipy
+	 H+/CVqrisxbcExuDV9P/96ctklbHm+KwowlqI9KPGQ64fQQzn6i8w2Y9h/cD4Hhxv41/6
+	 LMKe42qQ9XWb/KBrdFGIKt9XUQBrAx231JJbcpri1lpGfbTT4rkO1OBH1pNGM/a8VbzhW
+	 1Z3nQaxpq2RoqehvZ4eJiKSFi5nC53WmXul5J73ExJLAfnPdworieln5ikUdlM0emq6jv
+	 nFgv43/60r8jykusC3cTpfQXz77U+/RVt7qd08fbGKv9jLIO12LZNvjjO8QVxk+bU/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLwZ419V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS6C374v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DB4606A31D
-	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 14:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE43606A321;
+	Wed, 16 Dec 2026 15:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLwZ419V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAA231F01566;
-	Wed, 16 Dec 2026 14:30:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lS6C374v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F021F01562;
+	Wed, 16 Dec 2026 15:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431426;
-	bh=aO/wHYb2o9C7KVEkZ6OdDjOLCeGAKjX1o13eROlh5sI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TLwZ419V+P7gVzGLV5S1hDwLLdHk6M6cZx79l2ulZ/5F59cVaWXQCa6cHHM90DIdW
-	 iKjxuFZkwjIZgzUxaZH6QTXD42nXohoS6ERp66ryUjXZEhZmMiWdSPVKNIcO2QH+c5
-	 884nYIh5VcgdEZwCQug92JHtPkkr755+oLwpY3Nq30gGZVAU3RPJQXGn6fgoBbWNbl
-	 YVIRRPCAjfEtfBgyHtM5lpny8/ZzfqlATAoom9IkkZM50pPcIGdvq9hQl7+WBaHUww
-	 2LIhdzMrI0FgNvZlZPcboh50duZqKVPMGTldbwSNZFtMxQEqaAvJTJRM7AmazA9k4a
-	 AdrAmJN8uFGQQ==
-Message-ID: <sashiko-outbox-273223@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] mfd: sec: regmap cache fixes for s2mpg1x
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org>
-References: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797433866;
+	bh=qmpexwlj8au19BGtokNxyRSxoTWEecSzr8UFvKtyDks=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=lS6C374v3IyRySY2EDI/C7e7/43khPdtgJZxPX1HmLy6ATUZ4WUG5r5+NB94R5Tmx
+	 M2MPtIr4ngT/Wc1XSMDEYUZ0voFu/WmCbA0NPjSI1R8mnC1u4MXiZgQkEb7cl56Yoe
+	 Lorlxp9BF0d46KanuRQsP/ZpPz29ccGhkk8Q7anFpnpqalp6NwOxmU/p5Y4iO6nY/M
+	 I7K62sHxM4y9jYBR1EYmZqD7PMX5a7krVA3qGZUoGrx+qzA8Wgf/0RPF5oxk9UYnGV
+	 qRP70O5EkRqp4MuD2MPWHFXMgoA+921QzwowZLQv8TqIXdY5BVg2JskkuJ3gy2maYp
+	 /rD84lNDN8DBA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org, mfd@lists.linux.dev, shao.mingyin@zte.com.cn
+Cc: tony@atomide.com, linux-omap@vger.kernel.org, 
+ support.opensource@diasemi.com, patches@opensource.cirrus.com, 
+ ckeepax@opensource.cirrus.com, alexander.sverdlin@siemens.com, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
+References: <20261210190917080--DFrRQ4TMHC4y8RAiusa@zte.com.cn>
+Subject: Re: [PATCH v3 0/3] mfd: Fix an out-of-bounds IRQ map and
+ error-path bugs
+Message-Id: <179743386303.82518.2515858021618991772.b4-ty@b4>
+Date: Wed, 16 Dec 2026 15:11:03 +0000
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,16 +61,31 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:30:25 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-Sashiko has finished reviewing this 2-patch series:
+On Thu, 10 Dec 2026 19:09:17 +0800, shao.mingyin@zte.com.cn wrote:
+> This is the third revision of three fixes from the [PATCH 0/5] mfd
+> series posted on November 7.  The 2/5 twl6030 change was not commented
+> on and is not resent; the 5/5 gateworks-gsc change was applied as v4.
+> 
+> Shao Mingyin (3):
+>   mfd: tps65219: Fix the TPS65214 main IRQ bit mapping
+>   mfd: arizona: Free only registered diagnostic IRQs
+>   mfd: da9052: Balance the parent IRQ wake reference
+> 
+> [...]
 
-- Patch 1: no issues found.
-- Patch 2 ("mfd: sec: Use REGCACHE_FLAT_S for s2mpg1x regmaps"): 1
-  potential issue (1 Low)
+Applied, thanks!
 
-A detailed review has been sent as a separate reply to patch 2.
+[1/3] mfd: tps65219: Fix the TPS65214 main IRQ bit mapping
+      https://git.kernel.org/lee/mfd/c/85efe7f7ee3e
+[2/3] mfd: arizona: Free only registered diagnostic IRQs
+      https://git.kernel.org/lee/mfd/c/fd4fe8de6693
+[3/3] mfd: da9052: Balance the parent IRQ wake reference
+      https://git.kernel.org/lee/mfd/c/5a05cba5d4d4
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sec-acpm-f=
-ixes-v2-0-6f20d64def7a@linaro.org
+--
+Lee Jones [李琼斯]
+
