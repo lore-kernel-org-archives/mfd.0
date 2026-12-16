@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412252;
-	b=F1XYYhvgGI0Ehdl4CFHivYcZaQQLPuuqGn/d4pVovGMyUMjPLo/FI61M6ah+vXuksn/0
-	 bfGqgiLZQFaGm2PMSOsyh6rOMjbEnr8LMLRzyxqURF78Y2sZL3+uRCiFZZv51m4RnRCU4
-	 GQj/Kc3yJ9cNFaBg+MyetgggeevIketD9a9jLmLJAB+/j2xm3033a0KsmZnB7eVodiVKr
-	 tKe/AjvGO225Jj0/Lu4R5k7ELbAC+rKLXp4LXovfitXXktpYptOOVhqp8IUES09Dl6rGV
-	 5EWf6Uam4JsY8G7oeVXGV5BaJiQCrwuRVWu3y2SNh0rCRT43W/4TVcLvtWCkLmmBr/g==
+	t=1797412464;
+	b=AtyxR+S/hb+5E7e4Plv/4HYmw+7L/CFnUcL4ztPr+Urftw6FSw5k+EZSqxfXQk09IIFf
+	 PAqtiHzodWI3/VuQ9ferurX/j/vXNDKG4PI8jnjUbwB1NtTRH7THSgEH6L8YImjF0/cXF
+	 FOGXgKwQoUdrL+55L+mxfon5GabU8c7FGY0ffNrqrmvt/lg4UsPZOFUg6rQxsaZo3crNl
+	 vZ3+IyjDkhslVUQavSzwVb17foRYM1OCbHSx/4Kk+/d5OTf1+TY/nHmVxHEv/kLGyv0c6
+	 iNrAiWdWr09sDbuo9GuNZRKAF0zcFdwRxGC6M0xLfq1CX7KJ2GOgCZaBC0MxHVZM0UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412252;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AnCPN9rmZi9THDpdtZ8+6o+m1T3KmJ4LbdzAawRixN8=;
-	b=eNe6zkyP8qmuCUHTadtUepKj5/+KrdcqkK4+ZTMWubezblxbckrhsH7vfzEtv34Z+oGp
-	 foLbh3sQFILBUxgd54t6GX+iAwmmBsmtiOG9PmB1nTJ0aXWaM8DaM+qFCSRXNjwHhNdco
-	 RwhWSplfw9BdtSqhh6YMhrbMin8nmlL4pGTL9TMmpDCQqM+uW0nyNQPh7UkB0XkYR5sJr
-	 5S61GLPVHBsLr0DKoeSUgeFxtJTEqncOJz8hJaRhKP2whNVJNGTexzW3pPScoJyhBI9as
-	 qpubcgwb0usBUxKVqQe5QBYO4RYCPtApYqKNtXB35iJcIo4SE94ZZrGS2NQTQROUgoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412464;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jONNeRFQdZ4LGN5+/CrC9tbG2tN+xscaTd0jyD1wf6I=;
+	b=wcfmdcVZ2b9Yo+Hw56+DjFQHt64D+CfiX7DNVWGS/PjKeFlEkhM/09H8BCE5CUFDWsvv
+	 dX3w2v9+8iSoCEPKG3F/Z5lJStE6/Dp/YLWvNEOfFbfc6ufmMNNRbmlQ9scw+0dKj277H
+	 rD+p0nHlTRU1o76UC/sLRMg4MiPU3QHViEPv3WZgIPpELcs1VzYac4tGzQ0EZnwW0+CuV
+	 s0PC/P6Laq+GDSoK0+Foagk9qUNf7VuPLk/oEbjpX/i4H37Tfv9CptW75ijNp2k82BLje
+	 XzqOelE7dvvZU/SxW5z+FgspyqeYlMAAs9MjuM/wOrgUTJ3HMK0wA/Za930v0oq9aPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjC7o+4b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al81tpMV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3294A606A31F
-	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 09:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DB3606A320
+	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 09:14:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjC7o+4b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8351F00936;
-	Wed, 16 Dec 2026 09:10:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al81tpMV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8108D1F01567;
+	Wed, 16 Dec 2026 09:14:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412251;
-	bh=AnCPN9rmZi9THDpdtZ8+6o+m1T3KmJ4LbdzAawRixN8=;
-	h=From:To:Cc:Subject:Date;
-	b=kjC7o+4bhJuq+8mhrIPfZKPOkADbUoT6t4HDwaWhZtV7OvUh89ahzPv/uZJfP3eyR
-	 PJd//CjaaicywpoM2a4mFoRev0UnmZ3ColedPYxsnEIFvexBajMhUxul8FRvN6WqI/
-	 uezD3vGNHBZrs419VRKcvounoZEBWYjuDcRAViaxm8dcERNd2Dq+XQ83S/XZfSGzpY
-	 1mq+JboMY261NAVWsHwFwQx0mVT/FFwLEYHyzeR8nj+VhXcgn5OWuegVaj58RQ6RGQ
-	 qGTdJ7awo+P6N/yqLd7siDecxAMy7m51HPpoB60FOm3LfnFxHFkr5utQ26Lz38c5QW
-	 uI+2reHfZfMYA==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Lee Jones <lee@kernel.org>,
-	=?UTF-8?q?J=C3=A9r=C3=A9mie=20Dautheribes?= <jeremie.dautheribes@bootlin.com>,
-	Thomas Perrot <thomas.perrot@bootlin.com>
-Cc: mfd@lists.linux.dev,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH] mfd: MFD_AAEON_MCU should depend on ARCH_MXC
-Date: Wed, 16 Dec 2026 10:10:39 +0100
-Message-ID: <a7f340c144fedd36e5cc13cf24d7096cc4404b3f.1797412161.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
+	s=k20260515; t=1797412463;
+	bh=jONNeRFQdZ4LGN5+/CrC9tbG2tN+xscaTd0jyD1wf6I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=al81tpMV2+mhVYYO1erZM4A4KZ/WK/WePx8sFjr4L3lcdOk0r2wigKg2CFQXdLFn4
+	 qA4yyjmpldNDWRPvicSDR4a1cDRH9x8E6LA7MqUiqyhgybSp2VUT2D/x9vllkC5X+e
+	 YjWVd7/7AUirekhWdDFrAnUCM7a1d20exQ6ucxpRyUthnfkUamIC5B9PeIRvzjQ2XW
+	 ldmf6DDIiTEPWRAyeBIi14EZoYFej+5qF6Q9gVKla21FsEUbODK/FoijuOsIa58Ysb
+	 aHMO6w+nZyqSXXPtErzqcE0TLtbvhn5wxy+GREtMZjjNqvJSWGVRWIrF7dCJ1ADu4J
+	 J8eTsrINvRzUQ==
+Message-ID: <sashiko-outbox-272631@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mfd: MFD_AAEON_MCU should depend on ARCH_MXC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geert Uytterhoeven" <geert@kernel.org>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <a7f340c144fedd36e5cc13cf24d7096cc4404b3f.1797412161.git.geert+renesas@glider.be>
+References: <a7f340c144fedd36e5cc13cf24d7096cc4404b3f.1797412161.git.geert+renesas@glider.be>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -58,33 +59,20 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 09:14:23 +0000
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+>=20
+> The Aaeon SRG-IMX8P onboard microcontroller (MCU) is currently only
+> found in i.MX8M-based Standard RISC Gateways.  Hence add a dependency on
+> ARCH_MXC, to prevent asking the user about this functionality when
+> configuring a kernel without NXP i.MX SoC support.
+>=20
+> Fixes: 001731afc45c1d8b ("mfd: aaeon: Add SRG-IMX8P MCU driver")
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-The Aaeon SRG-IMX8P onboard microcontroller (MCU) is currently only
-found in i.MX8M-based Standard RISC Gateways.  Hence add a dependency on
-ARCH_MXC, to prevent asking the user about this functionality when
-configuring a kernel without NXP i.MX SoC support.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 001731afc45c1d8b ("mfd: aaeon: Add SRG-IMX8P MCU driver")
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
----
- drivers/mfd/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 86da51203dc138ba..1b9e207bf4048c21 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -57,6 +57,7 @@ config MFD_ALTERA_SYSMGR
- config MFD_AAEON_MCU
- 	tristate "Aaeon SRG-IMX8P MCU Driver"
- 	depends on I2C
-+	depends on ARCH_MXC || COMPILE_TEST
- 	select MFD_CORE
- 	select REGMAP
- 	help
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/a7f340c144fedd36e5c=
+c13cf24d7096cc4404b3f.1797412161.git.geert+renesas@glider.be?part=3D1
