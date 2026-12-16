@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427875;
-	b=XWW73C/3Yp9rTtEBwB8NHBKLoQeBYx9QnRLX7v80EKEnMKKz3fInksRyQZMFaNOJwV80
-	 BW5i4eDwtWZHUns+G6FyWdxZSw/y7v0xDX58jcOk/Z63ebKdeJxQh6ARyPS2PFolC/PQx
-	 4Ooulr9UQ2seNO48r3p4rjHDJN+/Le0D5zN92r3K5coIHp6/ZgAGwl8OxgRlwSzkx6FQI
-	 QVfpqa4K3zQgNTTHcrdcfj3KpMoH2FsRVNGsYo7JfkKXPK11fRe2dGnnMdfJTEZkd6yvq
-	 /A7nCZolddflP4LdpUnyw/i40h6AyiavSAfa92xs+68gczHzKl9P+E1cn/oHqY0lxlw==
+	t=1797429891;
+	b=VQB6gJMgftfVnwvjnGE3Xm/eXU5zdo9dgcJ4owE2JesE9BSvaUa1DPi7F8xHZ1ibBQmW
+	 q04qirvSy6+W+fZkzF/Z3FHd0LwTa2t3KUxEW3cJ+QCU08LrQUVNJpojk0wZcXP4Y/1ec
+	 fyO08GJAkZ8rHA4jE2/nLZup3weHUhDpLluJSIycz4JwgQRqFgs04uI5K22Aws/K07V3w
+	 WYGR8e8FmtOY/Z3T6MnUAaCOww+iydTGnchwKnZMglMkbMtCGcPXhk5nck+Ai7bj8wAF2
+	 aj0lmHjbsbf5+i/dVa5OMKEym/+rAnw8dmKYOW1MV3VQaE+T59DixemfjleF9iuWwOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427875;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=TOiEvm7sd8xfyL6c8FNDdj+My1/tglkIShqD37ykzdA=;
-	b=QjaoCzDkc7dljs+EEVeRec2n9kMIbbC5NlHKjnXeFLZh3aAI4AVKTCCnafXjJJWQaV/0
-	 XDj2U/isw1u+7xz/DyU/dxl2NRlUygVBEtpA+19LOLGO3OG4hZGe+R6nz9ALiI/UsdeCU
-	 SZnsymWbZGEikJyKnfwGBdXJwsC4suh6DJMzY71QxI+TapJFrg+ldFAcjHPm4u025gM7L
-	 UL9rVWl5xG7nrsgZnl5uYW3ZvveRsHlZRMgFSnTT3PaFqMWk0ohhAvdOw7lEfxUIu3vl2
-	 8b5c+LcJXV/WhpiND3KaT/N0H8opSJm3o2K7E5xhUm8KyCyshv1A0IJWBdqZg3iWWyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429891;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=chosyVD/jw92eNXivg5+id+cJB4e1etpyORixZNnK3A=;
+	b=2cGHTBxYJq/GkNpT0+mfjPuZ+5qylWzPR59oQUTXs9cHftyGA3G+lcrMD5x5mqR04xK9
+	 E9f9jEe7lMCtUbJ+piA+4QaMC5or2rYfFhQHtMHTId6qt447OylBRzITfkninknZo6hDN
+	 VLlnOXBKd+hwIspVSIKaWpp2YNPciOfghlpnU5GnTjcOsiqOYBBa2UNhGlzNfhdsGVq6S
+	 4YA1qI36pEVLSI/SuF1orUyaJ6DjDJ1nsaV+tZhNXpJ1Iu6ESNAVW7ZWeDq5YTH9plW4E
+	 ZC9+NAzFhSdlB4tibuCcv8ZbGARUj7O8AZ0wA9SiqP7g9HbkZsATNowZKASfcdm+sFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJqo61iX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=BkCwZ4gP;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC0CF606A322;
-	Wed, 16 Dec 2026 13:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90DE606A329
+	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 14:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90DE606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJqo61iX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A9131F00936;
-	Wed, 16 Dec 2026 13:31:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427875;
-	bh=TOiEvm7sd8xfyL6c8FNDdj+My1/tglkIShqD37ykzdA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=eJqo61iXQVmoG5kgRtdNYIOX/mFdYLUcGKQTy+KXJB2vbb2ZFt4x9UrevJgNwYvfe
-	 w7o4w3L3DAk8ZdVvjS3lg16N4xJjtblEoIhZYYG5w6gY1qD83445QvyDxXAEShOD//
-	 7te7L3Kkd8i2eqWDopxECGfI9EPeK3tvJ3e6cjnaOsIF96/gz90GqGiUVSv4q33mz4
-	 dgwZIStaMA2busOo/GtpNL5B8FhXUeVZDyy2b/PRq+bCiMcvfn0e8no4g7g/am5bkd
-	 a8D+F0FMbIJgZ5eUl1S8ml5coCuQiVAiDKyFBcAzuLmi/5Gto1i9jr/kcf1fEKM3kb
-	 j3zN+eDnxi+IQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, Shaunak Datar <shaunakkdatar@gmail.com>
-Cc: nicolas.ferre@microchip.com, alexandre.belloni@bootlin.com, 
- claudiu.beznea@tuxon.dev, devicetree@vger.kernel.org, mfd@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261207213950.415419-1-shaunakkdatar@gmail.com>
-References: <20261207213950.415419-1-shaunakkdatar@gmail.com>
-Subject: Re: (subset) [PATCH v2] dt-bindings: mfd: atmel,at91sam9260-smc:
- Convert to DT schema
-Message-Id: <179742787135.67555.15637481420362601977.b4-ty@b4>
-Date: Wed, 16 Dec 2026 13:31:11 +0000
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=BkCwZ4gP
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 712bc37d9;
+	Wed, 16 Dec 2026 22:04:44 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Lee Jones <lee@kernel.org>
+Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Samuel Ortiz <sameo@linux.intel.com>,
+	Milo Kim <Milo.Kim@ti.com>,
+	jianhao.xu@seu.edu.cn,
+	stable@vger.kernel.org,
+	Siying Cheng <chengsiying@seu.edu.cn>,
+	Xiaohan Li <xiaohan-li@foxmail.com>
+Subject: Re: [PATCH] mfd: lp8788: Free IRQ with the registered dev_id
+Date: Wed, 16 Dec 2026 23:04:37 +0900
+Message-Id: <20261216140437.1571218-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261216132605.GQ87716@kernel.org>
+References: <20261210032111.360429-1-runyu.xiao@seu.edu.cn> <20261216132605.GQ87716@kernel.org>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -61,25 +63,26 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+X-HM-Tid: 0aa27f2b75c003a1kunmb72fd26b54b8
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGh9IVklPQ0lJGhlCHk0dGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=BkCwZ4gPxHJaoBIKiZjymNo1V3fpwug5/WG9edDDDsQBiKigRvl1FCR6DtC0QOqurIs0mVzsL5RVUx+IulwNHXni34cKwlXL13eTNF/qt5b6KYvUEThu0/7d4OCHZz85VCJrnM0ZwQ6r0ZsOSS9ClemKY+l9Mcx5ZdlQXNkP1h8=; c=relaxed/relaxed; s=default; d=seu.edu.cn; v=1;
+	bh=chosyVD/jw92eNXivg5+id+cJB4e1etpyORixZNnK3A=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, 08 Dec 2026 03:09:50 +0530, Shaunak Datar wrote:
-> Convert the Atmel SMC binding to DT schema format.
-> 
-> Changes during conversion:
-> - Add the "atmel,at91sam9260-smc" fallback for sam9x60, as used in DTS
-> - Add "simple-mfd", interrupts, clocks, #address-cells, #size-cells,
->   ranges and the ecc-engine child node, as used on sama5 SoCs
-> 
-> [...]
+On Wed, 16 Dec 2026, Lee Jones wrote:
 
-Applied, thanks!
+> Wow!  Did it really take 3 people to create and submit this patch? :)
 
-[1/1] dt-bindings: mfd: atmel,at91sam9260-smc: Convert to DT schema
-      https://git.kernel.org/lee/mfd/c/5b9af5ae80dd
+I found the issue. Siying Cheng and Xiaohan Li are junior students who are just getting started with kernel development. I asked them to help validate the finding and assist with preparing a patch draft. I reviewed their work, finalized the change, and submitted it.
 
---
-Lee Jones [李琼斯]
+The patch itself is small; the three names reflect the collaboration and mentoring process, rather than the number of people needed to write the changed lines. :)
 
+Regards,
+Runyu
