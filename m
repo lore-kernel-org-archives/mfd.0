@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378230;
-	b=wHGRtCE2TYd49SeuS5j2XYQ4oSiUv/jinAsmgpQjRklFawZuwyTvp7RwX4ThNWS93Jh6
-	 Xqd5eDWr0BGijDgCU2PrS+T53N+kseZ8XGO9fH5+d87fGozkTJu/AjZuA0guZ0xNrqPV7
-	 q85X+leLJrnMcCzteqRof1YigzBIrXLQy4qjGlSGwhgBGrUnZ3dtetGa5wZdYzX7+yyB4
-	 hOZNYJgI7VQv12M2pqNzXfZGWOEsVTU51ONdB0uLGVLYgyb5Dyt/+GjfSnqJ0bxP1u/WQ
-	 h7c/oZPCWn8buWcUiG+QpnQs1W9tTcLNyS+3fmPY/J2I4YpEUta3v+KL+NiRVI63B3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378230;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
-	b=J5ztZuNS9ZKltypksiH7CJquQPIMohOJ9jc3Nuen1luW3mLXQ5rim9f266h4l/ns7eXi
-	 mDh8DmwmbSxcKwO+caB9VPCqhcHV4CMWB8BDuAyZkHRgLVaBVkR0sunJyK55zRRaa/+Gg
-	 R6f8YPd2+ZNEwYsPRzP8+p27zFRWKIGYa4dsuOCXxXDSi7DuOozs0Y/W0FfsdHjUSsH+v
-	 2u7U91xwtg1RjX0P1CH8sl1PXZIRMikiI/7KVItedLVLC0yR/GKt4cjv13W32mvwY9tP6
-	 gjBpYK6MOs5vrWvmyugW29wcAKlzmKYJ2pOT5atKu8iJ7jTHpJmtyVmyAZ9mxMqnOCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797386068;
+	b=BozrBfVW3PEFQGXvWjjBkMax5LeJ29n0RKCoWeKkzJ2/UtS2KyvCsRJXEj9uvWIgX9Qc
+	 A6rMqFJ+R7YRVTe8X8sXU/taBwb4/1Jv+61SPauaQXkx9lB7JtlPwP4lbvlun3MOZs6ss
+	 u8FlGD9sw3o0iyOzRSB7K4xt2GsrNaNEt93GAXuhEUU5KQeNzCt3uIJNja+LiTsHOTn+K
+	 yoFbrHKajDGXw0/eEQ5kARQiER8FA8D5SK8+FZHmMNgf9QD3fWzvuTmeKMXUum8+dnu/D
+	 aHvJimzE9DpK6ftnxCVW2WYVHNxrkqI1iAEgvAPq+a8QxGhIRvjLnfwiLONEwovjKOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386068;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
+	b=sv6YpktZR28osQDhVBUQ6bNJUAx5Rg3wxk+qtFx4dw1Ijbb77mNkTeLfKVa1KQA7Cp1G
+	 k0G876pWJ+X+bXE854QKdh6U8yp1qqUSbNDEcNQp5wOC7mK5ptHzBtQFtlV+grNiZUh6O
+	 gEODEotuXA+eW3QFwh0tST32jmoYWiz46GUaAKLwMMTmZI2+5aWyGR+8b4esourcTcumX
+	 fDvIkNnej9Ih3QAzJ42+v4k6xHEj6jKTfRb3IT1h0nn7zzEVQGTSEfv7LGOnZ4oO8L1mB
+	 rl21IJ70T8yyNd8toLLVn4WPvVS+37XPQB7uFrISSQspvsz/+wbwu3+mQ3yNGc0WIQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gPIe7CHP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D541606A31F
-	for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 23:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D541606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FEEC606A31F
+	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 01:54:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FEEC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h7BbSlyj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gPIe7CHP
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3aff917a861so12685211fa.2
+        for <mfd@lists.linux.dev>; Tue, 15 Dec 2026 17:54:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797386066; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LwcOWsZYqcZHrUNXVpAcfwSf/dezMwgFCxJIAiqBY2UZv6AJvPKyf3IDo3ZBRXzNKt
+         jZHFyOLnRVx38khlDwBudwMcJZJwNJTmyR96U3eC59rXPwsoscQKa7rVwJp/7wg/kIzC
+         M8B9YEm6sL7LZGmjClYFOFIte0JTPcnRl8+YLKhRispKKo5mwoptxJsi4eYszJ/HW5cn
+         M65B2N8i27X3U/PWvk/aZHGc6uFyPoquFBg4GzTTfr76P9MoDHUvSDMTqqPhWCx/bKlR
+         9SELjNcK0enWitmbx/amhaWuqMmNTCIhBv+UHNzvDN2kLgI373rgbTLEnz/PTHU+vcZE
+         Z1fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
+        fh=9R8vfmLvp89qiO+i/zfRUTdBmtotlDO+jF+ETWq1ECs=;
+        b=WCyzRohOeK5OOVVl/xK57ROq4AxC2eHRMu4n1yLGJg9O5vaezNeyP7MOVdT/8QiIc7
+         MZZG0qPFVROlduGLU8razYxoDbKRiLkhLEXmz+P/rO4sI4Z9whoD9EiwIG+y6eiHyjTI
+         E6FYlp1f9TOWvweO1TP9RdNRjpsQt9ctQwCeEY4A2e3d5cP7nAWMI+IbXCWsii26eNlZ
+         7IFm2XOJwcZtxYpIYALJz+g5PIkvH5aiD/U4MrR2/9NLM8ADq8jjA4Q+IzYaOPPfppj2
+         GL3stnbIXhp7VZbv11GsO7nc+2Uj3BQLUnPOkFEp/l+lQ6XawIrGB9qGFAcgosSr4Zgw
+         /L6w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797378228; x=1828914228;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=xKGSqiXWt5ysq+PDqKN3OzV258tjwgyF42OfO9pWrEc=;
-  b=h7BbSlyjLrljQzsaZVPnjhLH/e1CKR8IQc1ZQvhVok390VE73UNkJw6V
-   V4v+MtPblErK4gl9PkCYDWAZkcX9AzrzX0W+Bxfz8FbK9+F34xAbZutAN
-   q0tDlOVaawk8wzdrbZlh+5dWr5Ut50HBrpZvLdonnVAK/GH4I+A9li4S6
-   ExbF+xvMqzKU891I5x8d4BzQsnQwXARix3iFTeQrmTiuupe2GKkWQP0Ip
-   N90eys6EiulYRmb5KHKc2h1bbTJTRYuZAdBdh5DIGeQEnGiZWqdQCFJRu
-   nUOBmu4C3tR8uUEcrP78gpSG5n6edowjZJfaew7P+rIgSQPBnGU+GQ+LL
-   Q==;
-X-CSE-ConnectionGUID: wePqeLW6RHCBWxB1LF+15w==
-X-CSE-MsgGUID: e5g0UjS+QQK/w4PqOhbZuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6475739"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6475739"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:47 -0800
-X-CSE-ConnectionGUID: yNyxY4UIQZeOScKto7T2eQ==
-X-CSE-MsgGUID: McI60CCFTG+Qnki1xy/Uig==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17088354"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:43:43 -0800
-Date: Wed, 16 Dec 2026 01:43:40 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: Re: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-Message-ID: <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
- <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
+        d=gmail.com; s=20260707; t=1797386066; x=1797990866; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
+        b=gPIe7CHPdo+ygSlilB44JL2jnEGQen9xKcYbNtO/rmKKv1roWhqH2uSeSjyAEHjDSi
+         N/EMOirZgiQMDiSGcyeDo1uxG1SkM25zUcn5QpOZemhMDWoiq5SF62qia3FIOKTgEO3V
+         mf/KLjly+FEyP/qF6GJHIolDxR43UAlZ0jpWSi9oytTI/YNKpiMhVA/1MJbbGAb7j6/2
+         vsBzo9CIb6TGTTRO9e7JPWxkL18pwGFspIHZeT2EgJqWzb5L4334ehDFfDbHtuP2QNli
+         Z0fM7/YkKp66untIgxgcje98uYieGKQkCLpRqrZgzY+m36Trqu8MwiRguiRK8Uk0CCXB
+         lnTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797386066; x=1797990866;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HvXKvkClVTWhjm3v8qExTDw5yj8geCrDLXYfMVEgmjw=;
+        b=gYsTouJQkO3TU6N/7LeUwRWWwAon5tHq50jURaz5oiHLe9jM09DBRYCu++KY9nacw8
+         Wg8w1mbkg5rTR/KhpVOkyl8Wo03DaMyy7AQ3y8MgvhVJB+DPODK4t0B6bDt7jXmTFnG7
+         ZQXric2AHLbFvwPv4bajZKL6F7UyDOeRPxSvfuleqbM0OlNAmAD37GdTF0wqUW0QZ8hB
+         MpsMHw9b/L1d6Kaci+DOZwsezz+LJj2ihbreiwclkVW93qqWuVzvHVO97sx7agAx8XuJ
+         KeiA/bk8QAkCR7xbQgllUwDBx9Q/DEwB86d3QHdGRGfYqHkG5j15BAm6lkSa8bsnNAye
+         HtzA==
+X-Forwarded-Encrypted: i=1; AL+hErF+gMwrbpFDtR4H8APUlSgUNDXYehnE3oJUjvpuwQYsegdUYYkL/BF5phnz76UhoOiy0Sg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH0mvqAdvzEfCMSZ3Cz047l0J3dPMz2XLafINg6LCQpR9E3jX73
+	lQsfB62RaqnbFAdQiEpi8WpJaZxktNFhX9t/z3zpYPNBVXBc26llpyPBhRknTsPvLNyBgV/QR7I
+	9HkSCRTKbAgT4XARwYSoSteYg5FisDLE=
+X-Gm-Gg: AZFdTZdzXV3XwyXCyEgYwOrc2QprCDWDM9HtrslU/8PAiBnqYGmvMUGGUQSEp5rj0ZL
+	VuxPZEheOYEkCRgt3dS9PxYBpfJj5iVTuJPQHo7+HLIgYM/o/fHipR9FU3/haPE0sZpmXt+VhrV
+	IUU4yNA9djE0WZFdvyELQ2di4qfT+LK0Fr0rSnxttIUM9E1D4NaITycb77ecTXgxHCTskh3mKnO
+	4g4MR0wl8wJVZzynqo+fRLOVYu40aNlKZgM4+AomUpPRptl7QBBmq2XQanZtJZEaqWjVHROZy4R
+	DuaK5XaKGHUsPNJ4eL8NTwl3VFFJtnbaKrTp6+rHL5JCuWPAzJtPvUc4MbT1GGPTMfufMePM/Jj
+	bedmdjH0AfGVCgTPU7H18RAS4AsfRpY31cEdWYSctpu62ceN8sXoX/2duzSzo
+X-Received: by 2002:a05:6512:6d1:b0:5c1:56a1:9549 with SMTP id
+ 2adb3069b0e04-5c54bede4c0mr307745e87.11.1797386066151; Tue, 15 Dec 2026
+ 17:54:26 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -92,169 +103,33 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com>
+ <179681568742.43862.10317206818155894808@kernel.org> <ayFkktCytuwUnieL@opensource.cirrus.com>
+In-Reply-To: <ayFkktCytuwUnieL@opensource.cirrus.com>
+From: Fabricio Akio <fabricioakio@gmail.com>
+Date: Tue, 15 Dec 2026 22:53:49 -0300
+X-Gm-Features: Aa3M54rpcxEUR6vwo_4G-xB2NWl_dWPrk6OtgQRUa1BDVC7nPcZn-Tm3Te2mQe4
+Message-ID: <CANxzQdHKT3_dk0UYQ6U6ZrWUw56o9W2CY3Kufzb4YLgCqwzhbw@mail.gmail.com>
+Subject: Re: [PATCH] mfd: madera: Assert reset when requesting the reset GPIO
+To: Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Lee Jones <lee@kernel.org>, Richard Fitzgerald <rf@opensource.cirrus.com>, 
+	Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org, 
+	patches@opensource.cirrus.com, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 03:44:17PM +0000, André Draszik wrote:
-> The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
-> measures up to eight inputs at a time using a multiplexed 12-bit ADC.
-> Inputs are the outputs of the PMIC's buck converters and LDOs, and three
-> external rails per PMIC that are sensed across shunt resistors. For each
-> slot the PMIC provides the latest current or power sample, and it
-> accumulates the power samples.
-> 
-> Add an IIO driver for the power meter that exposes channels for all
-> regulator outputs and for the external rails described in DT:
->   * in_powerY_raw and in_currentY_raw perform a single-shot measurement
->     using slot 0; the meter stays stopped while idle.
->   * in_voltageY_raw reads the voltage on the VSEN_P pin of each
->     external rail described in DT, numbered like that rail, and the
->     battery voltage (in_voltage0_raw). The datasheet gives the VSENP
->     LSB as 5.4 V / 4095 and no VBAT LSB; VBAT uses the same LSB.
->   * Buffered capture supports up to eight inputs selected through the
->     scan elements, with power and current of the same rail mutually
->     exclusive because one slot reports only one of the two.
->   * Energy is exposed only as a scan element, accumulated from the time
->     the buffer is enabled. A delayed work latches the accumulators
->     before the 20-bit sample counter overflows. The sample period for
->     the energy is measured from the sample counter and the time between
->     accumulator snapshots, because the PMIC sample clock can be several
->     percent off nominal: between -5.9 % and +7.7 % on the six PMICs of
->     two oriole and one raven.
->   * A triggered buffer is used because the PMIC has no data-ready
->     interrupt. Buffered timestamps are captured after acquiring the lock
->     and checking that the meter is running, right before the ASYNC_RD
->     latch and bus reads, so they align with the accumulator latch
->     without fsleep or bus-read jitter. A top half such as
->     iio_pollfunc_store_time() is not used for them, because it does not
->     run when a trigger is polled with iio_trigger_poll_nested().
->   * sampling_frequency sets the internal ADC rate for all inputs, and
->     in_currentY_sampling_frequency sets the delta-sigma rate for the
->     external rails. Writes are only allowed while not buffering.
-> 
-> The datasheets give the bus-voltage resolution as 5.4 V / 4095 and the
-> maximum measurable shunt voltage as at least 30 mV, but do not print the
-> shunt or external power LSB. Measurements on Pixel 6 (oriole) confirmed
-> the 3-bit right shift between the I*V product and the 21-bit power
-> register against the battery voltage. For the shunt LSB, the driver uses
-> 32.5 mV / 4095 (0.7936508 mA per LSB with a 10 mΩ shunt), about 0.01 %
-> above the downstream driver's 0.7935698 mA. On-device measurements
-> favour a full scale of at least 32.5 mV: computed with a 30 mV full
-> scale, display load steps on the display rail were 0.897 (95 %
-> confidence interval 0.866 to 0.930) of the steps measured by the battery
-> fuel gauge on oriole, with all three EXT_CH_EN bits set, and 0.875
-> (0.848 to 0.904) on Pixel 6 Pro (raven), with two bits set, against
-> 0.923 expected for a 32.5 mV full scale. All other PMIC rails together
-> changed by less than 0.3 % (oriole) and by 1 to 2 % (raven) of the
-> display step. The fuel gauge's accuracy and the shunt tolerance are not
-> known.
-> 
-> The external inputs are not accurate at small currents. The S2MPG10
-> datasheet specifies an input-referred shunt offset voltage of up to
-> 100 µV RMS (about 13 LSB) and a shunt gain error of up to 3 %, and
-> marks these values as based on simulation. With a 10 mΩ shunt, the
-> offset alone corresponds to 10 mA.
-> 
-> On S2MPG10, the factory delta-sigma modulator (DSM) offset trim split
-> across S2MPG10_METER_DSM_TRIM_OFFSET[5:0] and
-> S2MPG10_METER_BUCK_METER_TRIM3[7:6] sits too low, clipping low external
-> shunt currents to zero (measured as -26 at boot on oriole, where each
-> step shifts S2MPG10 external shunt current by about 1 LSB while leaving
-> voltages and internal rails unchanged). Following the downstream driver,
-> add 28 (saturated at 127) to the 8-bit signed trim on probe, and restore
-> the original value on unbind and shutdown so rebinding or kexec does not
-> apply the shift twice.
-> 
-> With a single EXT_CH_EN bit set, an external rail reads differently than
-> with all three bits set. On oriole and raven, display load steps with a
-> single bit set read 0.87 to 0.88 of those with all three bits set, and
-> black-screen readings were 285 to 475 mW higher. Against the battery
-> fuel gauge, the steps read 3 to 4 % low with all three bits set. With a
-> single bit set, three load cycles on raven read between 12 and 25 % low,
-> 18 % on average. The driver therefore enables all three external
-> channels whenever it measures an external rail. This does not hide the
-> other rails: on oriole, a load step of about 5 mA on the WLAN/BT rail
-> read 0.90 as much with only that rail's bit set as with all three bits
-> set.
-> 
-> After an increase of the internal sampling rate, the meter reads zero
-> for a while, regardless of the previous rate (seen on 7.8125 -> 1000,
-> 500 -> 1000 and 125 -> 250 Hz). On 500 -> 1000 Hz, waits of 130 ms and
-> 132 ms after setting METER_EN still gave zeros, while waits of 134 ms to
-> 146 ms gave none. Writing INT_SAMP_RATE before setting METER_EN does not
-> avoid this. The driver therefore waits 2 sample periods after starting
-> the meter, plus 140 ms after a rate increase. When an external rail is
-> measured, it waits at least 150 ms plus 6 periods of the external
-> sampling rate, which covers startup of the external rails and rate
-> increases from 7.628125 to 122.05 Hz.
-> 
-> The power meter is stopped during system suspend if a buffer is active,
-> because the driver can not latch the accumulators then, and on system
-> shutdown. Energy consumed while suspended is not counted.
+> On Tue, Dec 15, 2026 at 02:20:51PM +0000, Lee Jones wrote:
+> > Would gpiod_direction_output_raw() make this cleaner?
+>
+> Man, I swear I looked to see if that existed :-) yeah that would
+> definitely be better.
 
-Nice, but please, split this most likely AI generated code to a few phases.
-Start with bare minimum to support one type of the device (I see there are at
-least two supported) and add feature-by-feature in a form of a patch series.
+I considered it but chose gpiod_direction_output() because the raw
+call does not apply the line's open-drain or bias flags, and the
+driver applies them today through its GPIOD_OUT_LOW request. No
+device tree in linux-next has one of these codecs, so I know of no
+board that sets them.
 
-1700 lines is hard to review from scratch.
+If that is not a concern I will use it in v2.
 
-Also make a commit message readable, and not a Dostoevsky novel.
-
-...
-
-> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
-> +#include <linux/align.h>
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-> +#include <linux/bits.h>
-> +#include <linux/build_bug.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-> +#include <linux/device-id/of.h>
-> +#include <linux/devm-helpers.h>
-> +#include <linux/iio/buffer.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/trigger_consumer.h>
-> +#include <linux/iio/triggered_buffer.h>
-> +#include <linux/iio/types.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/limits.h>
-> +#include <linux/lockdep.h>
-> +#include <linux/math64.h>
-> +#include <linux/mfd/samsung/s2mpg10.h>
-> +#include <linux/mfd/samsung/s2mpg11.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/string.h>
-> +#include <linux/time64.h>
-> +#include <linux/timekeeping.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/units.h>
-> +#include <linux/workqueue.h>
-
-It's way too much. Read the mailing list archives of linux-iio@ to find the
-usual comments given against AI-generated contributions.
-
-...
-
-While deleting the code for this email to be shorter I briefly looked at it and
-it is not so bad, but due to length it's hard to review.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+Fabricio
