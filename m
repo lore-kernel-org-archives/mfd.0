@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453881;
-	b=AV/cH2x3KJZ0egBr5Tp/jWW6HwqIYooMDl1ocCDmFouHeWgUGzGLvzBo96xn4KrMVVe1
-	 kumq4dQTCjcMAgklDdbajpe415QNRg3ak+aykhTb4KeDUTSx8wVUdPL//g03xT8u+svjL
-	 BgFsiq7hvcdpxTUnA0p0GKt5GOmlGYDqi2h3HJGu3FdDymNm+DSdFdRVVVlP6dBYe31je
-	 6zaIxd0t9Pl8n8hFmXgxyDr9meEwuxrQtBUElXzq/N4t9YTnJ42fBDVduvWVFVl0NyoPB
-	 fckoFhRgC906U9cQ9ytDrNP9ZsF64R5XdhWcFxLZHtJ61Dqk4HdjACkuW0zzlGKl6Cg==
+	t=1797454196;
+	b=r/FbFie/59bowIGDgTs3r8H4Vp4HJTdVL4dZPc726AK6ZkPUEiyJh9gUFmaPw5T+TAR3
+	 MnYLO4Ure/kIgDaKNB18yebSzXD8sY3XgrUaTllZSWRPm99uBFtMv+0vWm26Z5XZ//L+j
+	 P32M4YGwnW0JCI2rbCx3Q863LRp/bTPc9QPy/oTCm6kxAt0hKLxEI8Gd7MCVSLuSAxIKl
+	 nRU8q+f4VWZ80fF5Dy8v0KfrJDgXWMlgPw8XPRKvfqlu4sKZ4KOPzKZ+5X9fT+ntU3byP
+	 U7XFnO8pMcjgQ4ynpKXmjCpHa2Lm9z7jSssVRyxCZTbdhIMgaAPX3hHtC4s1ThNpghg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453881;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mwPwrX37ldDcRU7hcmP5iR/Bl9hwtZ9H5fbUHUFECSU=;
-	b=sTrb0Jyv0N9UUAFPqEhu4YMPBQkcyrbldK8pgr3Ry/8xJ2DiMkqUBkYopf0DcSpNNt7q
-	 clb/J0inrk8yyc6gt55XMkY5/p2ENhC/nrMo9y17+D7XKuDXJ7VScgVAhZSszc2ujQQZh
-	 Oo3p+NNm0xlbA5w42f+2U7v496fRA6Oanc+TGRvMgwztHllQFyljIBoBq7Y6cDhYiJ0yY
-	 TlrYluxwCIQ/ZnoNV1MYYrRDOUfTB6OgliO5ANXtw1g6g97j/gGwby5EUWV5wX3eeJXDU
-	 4RFPePPSRuEz9W1hkvDtlnQxzyqUPtDvu8OV1gRS53hw3k5KHB4GUoJ7r/eSaXktRpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454196;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AAMWF8pDNEUoIf2xXCnkUAVP34Qoml4juUnpETYi+GY=;
+	b=iEP1AVtE2FaSdf+HPZGwPVnCkqD+Tx3WsfN33MaCs+czo4c6fJf5Q18U6+3ybuv8ewoX
+	 RFrVdnWfncV5+Luv/vPfOGjEz2j+dWu2VM9WgEKf8xjRtYjFDqstQAKLvxC/lLvg4rlAH
+	 uGo/R6kr3JO7fx2btIUmNY+vjrZLA/wA2yaW53HnCjfG5cg7s3qEz41KTscOfroNQpk6R
+	 ghJCiRWooaRKOfDoqmFenni9cq9QWeP1NYsOOSFDqDnd3fiSh5yTMY9Wf5H147BxQLLNc
+	 g/5jTpCXbLMUjDxVtqKPETCvW1EuvA7WqlNph1Ihmn5F3hpMOBzNJEWFSdQxZegSZ+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCfJSsfk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLMOXldo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319AD606A68C
-	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 20:44:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B418606A33A;
+	Wed, 16 Dec 2026 20:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCfJSsfk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D545F1F01562;
-	Wed, 16 Dec 2026 20:44:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLMOXldo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78F11F00936;
+	Wed, 16 Dec 2026 20:49:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453881;
-	bh=mwPwrX37ldDcRU7hcmP5iR/Bl9hwtZ9H5fbUHUFECSU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kCfJSsfk/FEl9hrHGD+y3SohrisbeEb5u01gqVhy5p/RrQgTLzFQB/siOvnHnHDJR
-	 wt7sZHPO99bIpKDSazQK71ydl1OR2iCJYbQylLl2s6Gz+gTR0tXDskkx9zHPtrPdd5
-	 M9a5HSmnTo3Jycnno06UC5daoI59sBjmfNiNyHbkWGgGuPJSu9CnPR1lV5ZzofJDqP
-	 QUFBkp6yCfkiIeVMFtaW/fRTXlvMdAwB1p5wtBEZ/I0P/xz00T3rpMm5I1UyZfAeiG
-	 fyGfxdXT+5sWrtU6INPpDBPdJl+FuqoBat+ouHWzAhmFf1jwqTb/eMHALRRClgX/Po
-	 qjgKWHbFitNew==
-Message-ID: <sashiko-outbox-273851@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/3] pmdomain: mediatek: add mt6768 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roman Vivchar" <rva333@protonmail.com>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
-References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797454196;
+	bh=AAMWF8pDNEUoIf2xXCnkUAVP34Qoml4juUnpETYi+GY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZLMOXldop/CKQg2+v//PGGA+pHoArxb+B2pnt1dKlk40+3mAcjNKwfh88Dz1ByySf
+	 IycS89WLWhfAabuEJBr6R+/I4zMPxVHuQiiRVhl1cj9UOx0y2aTuDIre2gPtekEVMP
+	 Hc/Cnofen2xX7LE0/McpOaMxylZO3kZn+j/7mJL7CRjwtctq3C8h6r3Cg0U3rG2JO3
+	 VhGxqVvSyzbNdnxCHlg7V+118q+asYPMMsctOe2qQY7bAzJmKGlhWKTgXuq1e37qiW
+	 s2sSCd8G/7zQ5B54yOYc+NewP4uBD1LfgKZ+ibgEaL6Gm7hvP+N8lXiBY2N4eFchZ1
+	 JaBwXYY3qbxag==
+Date: Wed, 16 Dec 2026 14:49:54 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Alexander Letuchiy <asalde.le1@gmail.com>
+Cc: Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>, Lee Jones <lee@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org,
+	mfd@lists.linux.dev, Matthias Brugger <matthias.bgg@gmail.com>,
+	devicetree@vger.kernel.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-arm-kernel@lists.infradead.org,
+	Stephen Boyd <sboyd@kernel.org>, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 03/19] dt-bindings: mfd: syscon: Add MediaTek MT6895
+ hardware voter
+Message-ID: <179745419063.362409.264546009774667661.robh@kernel.org>
+References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
+ <20261207-clk-mt6895-v1-3-50b3bea13c96@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,16 +67,25 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 20:44:40 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-clk-mt6895-v1-3-50b3bea13c96@gmail.com>
 
-Sashiko has finished reviewing this 3-patch series:
 
-- Patches 1 and 2: no issues found.
-- Patch 3 ("pmdomain: mediatek: add mt6768 support"): 1 potential issue
-  (1 Medium)
+On Mon, 07 Dec 2026 19:55:51 +0300, Alexander Letuchiy wrote:
+> Document the register block of the MT6895 hardware voter (HWV), which
+> the MT6895 clock controllers access through the mediatek,hardware-voter
+> property.
+> 
+> On MT6895 the voter only collects clock votes; the power domains are
+> switched directly through SCPSYS, so there is no power controller
+> function to describe, unlike on MT8196.
+> 
+> Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-A detailed review has been sent as a separate reply to patch 3.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-6768-pd-v1=
--0-290fc3556bfb@protonmail.com
