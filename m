@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454487;
-	b=bSl59WRXDe8E8W8Zq3YpsAkYhOzshSKdoBPbEePoH+R9SuwDw8JOiK1uv6SUK2foDMwR
-	 IED5eIMZf1gsYP9HBzihhMSdb4frwrOagzh1X/P9bH7rnmrYakZvu9GOAI1b/KewHNQXw
-	 CJh8yyaF2/4NeSKwHLaZd2scXivOpeFnGkooeNxLdKZB1mylLG+XGbF1C1/F4aQYCwn4r
-	 iDBkrOW7Th3CNnvz2alMAQJU2XbigCXSPuAPoUMn/SZVePT/AZYLRJ/9361j935/kGEw+
-	 e9XPDCG49xIMl+YMbD5MQa+qFIm7QAA8jJUMa/NmlVEwF9MniQQNt6tVX2M/gmR/HLw==
+	t=1797461696;
+	b=1aB+ivX6VTatjyi40xszVyWD3Jubotz802lHLVjVSAnOWGVwISvqYTF8QCe4gggLkiFM
+	 592TEKBFtEjO5Ih8MUZcNmckuNwdbNR9GsGVRcPvDOUJ+iaq0QTNbFe1wyZk81hbaQJPo
+	 XDAWKFR5oFPMsnrQ1OTuLzNyxlytYpRjVTydub8mpDnrF4J69j08ytbuinhh7utpIzZHM
+	 JbbjCxekCSv6drKPGcX79IV/4u2ySL8uDQwC3ZRrv3e+hZ/IRDlrHRogqEfh6Na47MLBh
+	 uVSvGVnzKO1fU+nsVqQ3MHxAHVUWkMB3rtLhwhV7XUgS4tE1GWfKjMVaPu7/L5ruKFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454487;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BgkGGKFZNQBi6+bkxcjuiZrjFoTz8ubjISLXMfku6Vo=;
-	b=tI/92wxQ73iJk4yWAoXs1CjAZCXagYy32DHmKNugABJFJs2JxjlpRpcU5D54ZvyE8hlq
-	 fCUF+wAWb7LsWE4AlPWk4cVzbmk3/AzVrAY/DDuJ/Q0RoKsz8Oaes5JHkGQMfFxCxDug9
-	 GORFO3KafnIXkSp+/VfAriOr9V5GBBHghmBPQqj8iGRkFfXgkvlfwmOVhGig+S3RkTYTt
-	 R9STxZc84+mkTUg4Q2YBvc4lBFgWDKYqqzBVPkMza18S5kBNnY9jfwILEHS/tTKm2LrGN
-	 ZPMlecLCVXZXyjzQCnOQyg042DzFvxWmdzuFWCzbZBEyz3lYnrSa5YmQuKlcqRf825Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461696;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=puVG9ez6UKpvjpTuqOTDvp/qHUOi0kai18TWm3zRsYQ=;
+	b=nUb7H2MH/pHhenUWruxE7V4x1IIDAopgN7ONLlYGDpNQAV6fzWFDc38XYD4YWD6fzlsU
+	 tzcxrPyUg6zcWnAVyr0blaQd4DdmT6khlNdqlYL2RdIdw4XA9T3aj3Q8WvI5Ltn/cAawQ
+	 ng32/88br5cA1OMNFjNlaI3LkuxZZHKdLp4ikO9A4fz2KrEAITLtUZJE02ybSsENwCQa3
+	 U55/3COBb9rmAa8Y+TI5eJ1WbdMeJwPPGT23iJ+9MNjKTXLbb+K6YRrmyKTqPONFU70IH
+	 m0X+44zqhFu8d2Czf+W8daHIVJVh7CBXROkvyNslLbIUNA/GKHvwM3+zokmGQOKBEYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaemTqlB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=O6qvtljw;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61ADC606A33D;
-	Wed, 16 Dec 2026 20:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C29606A31D;
+	Wed, 16 Dec 2026 22:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C29606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaemTqlB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0FAF1F01568;
-	Wed, 16 Dec 2026 20:54:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454487;
-	bh=BgkGGKFZNQBi6+bkxcjuiZrjFoTz8ubjISLXMfku6Vo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LaemTqlBF7T8ZXrIO1gCVkvJd2Ceelp1Pc1C4PH3mx4Qe95JYIiTg3NmdxSZhkZEC
-	 j4sZrlA1tUA34stjV6PPgHF4FheYho1zxG2bzsMpK4gv4/PMJQIYj6g0/TEVrxCR/A
-	 F/jrUOyL7ny24HO/0O9oiscOA+5QuUCGdcLrofsAK1lKG6FeEbDnn5Xtyjn58t4sEg
-	 6B4PfnAu3FtOo4mhqCtGmlxGTj2b+6IAY7jT3RMvPWSS+JWkX84TX4qBJow0MrH7Ap
-	 oniPdaQaER4R4j5ruLNbftDlp8y0Z0GXKR62KswXHNyN0JpUkp20p0aGL051qiT2z9
-	 VZlWzNuCNtKzQ==
-Date: Wed, 16 Dec 2026 14:54:44 -0600
-From: Rob Herring <robh@kernel.org>
-To: Alexander Letuchiy <asalde.le1@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 04/19] dt-bindings: clock: mediatek: Describe MT6895
- clock controllers
-Message-ID: <20261216205444.GA363147-robh@kernel.org>
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-4-50b3bea13c96@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=O6qvtljw
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 1100B53402B8;
+	Wed, 16 Dec 2026 23:54:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797461693;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=puVG9ez6UKpvjpTuqOTDvp/qHUOi0kai18TWm3zRsYQ=;
+	b=O6qvtljw7BnT6oPEn/qxoAgrUJ3aza1D/Ev8C9AaTIMHwNDihCCYGxMKvOuChEOZBNySTC
+	8v1vl2XRFXxEEVVpEP/QkAzMkGs3ckeB+EUkH6DLlpLYsc0ln/tAdAMj3YY73fEyOdGkpi
+	u619C4hZAazfr4TH1WLMouKvZIbaYDY=
+Message-ID: <3a63b9fa-6ef5-4752-af32-ec66ddcdc7b6@ixit.cz>
+Date: Wed, 16 Dec 2026 23:54:52 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -68,217 +60,114 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-clk-mt6895-v1-4-50b3bea13c96@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/10] arm64: dts: qcom: pm660: Add fuel gauge node
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org,
+ conor+dt@kernel.org, lee@kernel.org
+References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+ <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
+ <sashiko-outbox-257802@kernel.org>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <sashiko-outbox-257802@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 07:55:52PM +0300, Alexander Letuchiy wrote:
-> Add bindings for the MT6895 apmixedsys, topckgen, vlpckgen, infracfg_ao,
-> pericfg_ao, imp_iic_wrap, GPU PLL, UFS and multimedia (mminfra_config,
-> mdpsys, imgsys, camsys, ccusys, vdecsys, vencsys) clock controllers, and
-> the clock IDs.
+On 09/12/2026 02:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] arm64: dts: qcom: pm660: inconsistent dma-grant
+>    IRQ_TYPE_EDGE_BOTH trigger
+> --
 > 
-> Four of the PLLs and nine of the topckgen mux gates are shared with
-> other processors in the SoC and are enabled through the hardware voter
-> (HWV). As discussed for MT8196 [1][2], the HWV is not a separate clock
-> controller but another register interface to part of the same one: the
-> PLL rates, the mux parents and the actual state of the voted clocks are
-> still in the apmixedsys and topckgen registers, and the other clocks of
-> these controllers are not voted at all. Use the same
-> mediatek,hardware-voter phandle as MT8196 for it, require it on
-> apmixedsys and topckgen, which need it, and disallow it on the others.
+> commit 4b08098aecd808e9e871e37a06ffe0e7feafb25b
+> Author: David Heidelberg <david@ixit.cz>
 > 
-> The two GPU PLLs are in small controllers of their own, mfgpll and
-> mfgscpll. As on MT8196, describe them with the system clock
-> controllers.
+> arm64: dts: qcom: pm660: Add fuel gauge node
 > 
-> The gate registers of the multimedia blocks and of ufscfg_pdn can only
-> be accessed while their power domain is on, so require power-domains
-> on the controllers of dip, wpe, ipe, venc and ufscfg_pdn. Disallow it
-> on those whose gates SCPSYS needs as subsys clocks to switch the
-> domains (mminfra_config, mdpsys, imgsys_main, camsys, ccusys, vdecsys):
-> a power domain that needs a clock from a controller in that same
-> domain could not be switched. imp_iic_wrap and ufscfg_ao are not in a
-> power domain, so disallow it there too.
+> This commit adds the Gen3 fuel gauge node (fuel-gauge@4000) to the PM660
+> devicetree, including its BATT_SOC, BATT_INFO, and MEM_IF register regions,
+> 16 interrupts, and RRADC IIO channels.
 > 
-> The display gates of mmsys0 and mmsys1 only get clock IDs: these blocks
-> also hold the display routing, so their nodes belong to
-> mediatek,mmsys.yaml and the mmsys driver registers their clocks, as on
-> MT8196.
+>> diff --git a/arch/arm64/boot/dts/qcom/pm660.dtsi b/arch/arm64/boot/dts/qcom/pm660.dtsi
+>> index ef448a87fb26b..e132c2be367da 100644
+>> --- a/arch/arm64/boot/dts/qcom/pm660.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/pm660.dtsi
+>> @@ -209,6 +209,43 @@ channel@85 {
+>>   			};
+>>   		};
+>>   
+>> +		pm660_fg: fuel-gauge@4000 {
+>> +			compatible = "qcom,pm660-fg";
 > 
-> The infracfg_ao holds the reset lines of the thermal controller, and
-> the UFS clock controllers those of the UFS host controller, so add
-> the reset IDs and allow #reset-cells on these controllers.
+> [ ... ]
 > 
-> [1] https://lore.kernel.org/all/20250701151149.136365-3-angelogioacchino.delregno@collabora.com/
-> [2] https://lore.kernel.org/all/20250730105653.64910-10-laura.nao@collabora.com/
+>> +				     <0x0 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
+>> +				     <0x0 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
+>> +				     <0x0 0x44 0x2 IRQ_TYPE_EDGE_BOTH>;
 > 
-> Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
-> ---
->  .../bindings/clock/mediatek,mt6895-clock.yaml      | 151 +++++
->  .../bindings/clock/mediatek,mt6895-sys-clock.yaml  | 119 ++++
->  include/dt-bindings/clock/mediatek,mt6895-clock.h  | 627 +++++++++++++++++++++
->  include/dt-bindings/reset/mediatek,mt6895-resets.h |  20 +
->  4 files changed, 917 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/clock/mediatek,mt6895-clock.yaml b/Documentation/devicetree/bindings/clock/mediatek,mt6895-clock.yaml
-> new file mode 100644
-> index 000000000000..291389fbdcbd
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/mediatek,mt6895-clock.yaml
-> @@ -0,0 +1,151 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/mediatek,mt6895-clock.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: MediaTek Functional Clock Controller for MT6895
-> +
-> +maintainers:
-> +  - Alexander Letuchiy <asalde.le1@gmail.com>
-> +
-> +description: |
-> +  The clock architecture in MediaTek SoCs is structured like below:
-> +  PLLs -->
-> +          dividers -->
-> +                      muxes
-> +                           -->
-> +                              clock gate
-> +
-> +  The device nodes provide clock gate control in different IP blocks.
-> +  The ufscfg_ao and ufscfg_pdn also provide reset lines of the UFS host
-> +  controller.
-> +
-> +  The display clock gates of mmsys0 and mmsys1 are not described here:
-> +  those blocks also route the display paths and are described by
-> +  mediatek,mmsys.yaml.
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - mediatek,mt6895-camsys-main
-> +          - mediatek,mt6895-camsys-mraw
-> +          - mediatek,mt6895-camsys-rawa
-> +          - mediatek,mt6895-camsys-rawb
-> +          - mediatek,mt6895-camsys-rawc
-> +          - mediatek,mt6895-camsys-yuva
-> +          - mediatek,mt6895-camsys-yuvb
-> +          - mediatek,mt6895-camsys-yuvc
-> +          - mediatek,mt6895-ccusys
-> +          - mediatek,mt6895-dip-nr-dip1
-> +          - mediatek,mt6895-dip-top-dip1
-> +          - mediatek,mt6895-imgsys-main
-> +          - mediatek,mt6895-imp-iic-wrap-c
-> +          - mediatek,mt6895-imp-iic-wrap-s
-> +          - mediatek,mt6895-imp-iic-wrap-w
-> +          - mediatek,mt6895-ipesys
-> +          - mediatek,mt6895-mdpsys0
-> +          - mediatek,mt6895-mdpsys1
-> +          - mediatek,mt6895-mminfra-config
-> +          - mediatek,mt6895-ufscfg-ao
-> +          - mediatek,mt6895-ufscfg-pdn
-> +          - mediatek,mt6895-vdecsys
-> +          - mediatek,mt6895-vdecsys-soc
-> +          - mediatek,mt6895-vencsys
-> +          - mediatek,mt6895-vencsys-c1
-> +          - mediatek,mt6895-wpe1-dip1
-> +          - mediatek,mt6895-wpe2-dip1
-> +          - mediatek,mt6895-wpe3-dip1
-> +      - const: syscon
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +  '#reset-cells':
-> +    const: 1
-> +
-> +  power-domains:
-> +    description:
-> +      The power domain of the block, required on blocks whose gate
-> +      registers can only be accessed while it is on. Not allowed on
-> +      always-on blocks, nor on blocks whose gates SCPSYS needs as subsys
-> +      clocks to switch power domains.
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - '#clock-cells'
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - mediatek,mt6895-camsys-main
-> +              - mediatek,mt6895-camsys-mraw
-> +              - mediatek,mt6895-camsys-rawa
-> +              - mediatek,mt6895-camsys-rawb
-> +              - mediatek,mt6895-camsys-rawc
-> +              - mediatek,mt6895-camsys-yuva
-> +              - mediatek,mt6895-camsys-yuvb
-> +              - mediatek,mt6895-camsys-yuvc
-> +              - mediatek,mt6895-ccusys
-> +              - mediatek,mt6895-imgsys-main
-> +              - mediatek,mt6895-imp-iic-wrap-c
-> +              - mediatek,mt6895-imp-iic-wrap-s
-> +              - mediatek,mt6895-imp-iic-wrap-w
-> +              - mediatek,mt6895-mdpsys0
-> +              - mediatek,mt6895-mdpsys1
-> +              - mediatek,mt6895-mminfra-config
-> +              - mediatek,mt6895-ufscfg-ao
-> +              - mediatek,mt6895-vdecsys
-> +              - mediatek,mt6895-vdecsys-soc
-> +    then:
-> +      properties:
-> +        power-domains: false
-> +    else:
-> +      required:
-> +        - power-domains
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              enum:
-> +                - mediatek,mt6895-ufscfg-ao
-> +                - mediatek,mt6895-ufscfg-pdn
+> [Severity: Low]
+> Should the dma-grant interrupt (0x44 0x2) use IRQ_TYPE_EDGE_RISING instead
+> of IRQ_TYPE_EDGE_BOTH?
 
-Shouldn't #reset-cells be required for these 2? Either the block has 
-reset controls or it doesn't. Same comment on sys-clock.
+Downstream uses EDGE_BOTH.
 
-> +    then:
-> +      properties:
-> +        '#reset-cells': false
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    clock-controller@11282000 {
-> +        compatible = "mediatek,mt6895-imp-iic-wrap-c", "syscon";
-> +        reg = <0x11282000 0x1000>;
-> +        #clock-cells = <1>;
-> +    };
-> +  - |
-> +    clock-controller@17000000 {
-> +        compatible = "mediatek,mt6895-vencsys", "syscon";
-> +        reg = <0x17000000 0x1000>;
-> +        power-domains = <&scpsys 23>;
-> +        #clock-cells = <1>;
-> +    };
-> +  - |
-> +    clock-controller@112bc000 {
-> +        compatible = "mediatek,mt6895-ufscfg-pdn", "syscon";
-> +        reg = <0x112bc000 0x1000>;
-> +        power-domains = <&scpsys 2>;
-> +        #clock-cells = <1>;
-> +        #reset-cells = <1>;
-> +    };
+Feel free to correct me if it's wrong.
+
+David
+
+> 
+> Both pmi8998_fg in arch/arm64/boot/dts/qcom/pmi8998.dtsi and the binding
+> example in Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
+> use IRQ_TYPE_EDGE_RISING for this Gen3 MEM_IF interrupt, while the other
+> 15 interrupts match identically.
+> 
+> Although qcom_fg_gen3 does not currently request dma-grant,
+> IRQ_TYPE_EDGE_BOTH would fire spuriously on falling-edge grant deassertion
+> if a consumer later uses it.
+> 
+
