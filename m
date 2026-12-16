@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.136
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797400136;
-	b=tt6qHw8UbsFJY5zx+LNCOwZIx02S1+8lBtCcnrZfGq9169W/ZvYI7w5inpzt99C6/Ouc
-	 u1/dj26U5qAe3KGUSDdVP99rR7VYD97TSIaWb9kyrMtmHCuAjx4CMlf6tGgIS2bY4r15M
-	 uCeiiFqbkPFe1r6GvNij/Dc+B1QsxyhEM6sMIZxltldoHF2Qk5qtyN8q7OfDOkWYJutvE
-	 xfeAYTF93vWC0N3rvpvyb6gd4zwn5Cqj/fm5KxbQ6Z13tdcLRmAqjXQPFudAwNgqyEmJ0
-	 dBMW4u4NrvEeORnnccsJEM82I1PaD28iPqH7nkoyukZTBJbg702m8imlfbbudqQvcuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400136;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tUyTXfel3+9kKzDMY0WitsPeTOlSM54q+8NwXwswt94=;
-	b=Ts3DG88gRdWj4GZYQRnTlQ7N7P/WhioYxen5qLwWa1lqvtV1+PaMZ1jSdbYTJBOVpteI
-	 zjIq1qw5lzyEkrWyrrtIer+9QWUyxIvwpr8hc3Gy3csoy0m23A+f5OsU2JvxK/0CJmFVE
-	 GC085sHim3U9Ksnz/5Aa/g4buy8laKI0ECKVWuZLo4e6LYoF7ZQekiRSGGPXUXSLPltWy
-	 mmEYuIYFN2Y9+KX2az12iERf6fGZgwR5UBI5dfXuVfreofZLkHl6ORT6UOdhdumHR4k0W
-	 vlwNI1hsnaKZo6OigRsN96psVD2P5PklpoitAo5KNJIziMIBvRWDP8avrxTGlOqhRyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.136
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2136.outbound.protection.partner.outlook.cn [139.219.17.136])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797406296;
+	b=VkBU9Eoyq2VAAlSHW394qZF6pFRllkSHN01kLqG0xZUl++r/KZ+mGJOL5SJEePXgyTr6
+	 PXhQ9mhDsX7K05Z0fcty9sMYy2nFZE/3E/Szv/NQIC3GU5WeNQJjRSvBD2dWtySXrj6js
+	 yi9DiRDw0bwlFDEuF17DEmqDSWIbrjzErsAmnUp4eIuIXIEStominW8lXt+9WK0AsPm6J
+	 cEc97rndMg/Bqb6uHYX+nDVNuiEHdLKK/08USOY4Zlhb8ONU2IV4m9gm5NXzTiNggOPVa
+	 fitWALITqDlXcvASMc64cMKZiLnSKeABPFnsdmMprruXcUqigftJjLB27Hi80SZsr+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406296;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vVfF774a4q7T1zof2ibJ04nmiQcU37Lonhv4YpMwsRY=;
+	b=5YysDXHayjVjNNRIX143UH4EHds4r6NXVViR8+wkWkgxxl2C1iSyuPjvSmfNjk+ClL9M
+	 pdbxEOj5zq3SxQvO3TEdfY0D/oZfQnNcIL7vVD9RV1XFMOROghepxyMKcSrTC4ZgRq4Po
+	 +q+ySJFiZ+ZZfOhN55AFELh/2EMuOH4CawBpoqrXevUSQmngHuios5/QUu+T70XFGb0iQ
+	 GtrT5w7PbffosSSZyuT+Cs+p8EWDxbe4c1e1AjLdv4kWJ1L8Mxsubi4kFkvghZy638osM
+	 bY7m77kXcQaBG0zB2gIGRX4E6irQMw3/mDYirCTuuUVgQclL9F2YDoWzXK6KHchGNrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiifTzJ4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0189606A33F
-	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 05:48:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0189606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Rg/g36nVQ/op6cBKatlhbkwBfogQ+04gQ+RPPaGd0ZVvd8pjoIlja3PT85k1HPh4WrpQDzyxI75ctgXcLAg10Sgz/d5TctP64susT+N955zwVJ0jGojKwIbttPcH8f8iEMixGs50vRls6EAsJUudlaKOWXwqH++lkwJZL6Dy2T/jQhhOOVzfujrNAIdWBqCT+o6Hbb9PJYFHZTJTTdfGqbIj9r3DWSZe1tlUJvajCkI8wpwxw2ZWjZyzAFV8tt6ysFqqYRA1Y9lbfscO/jitEqBI6IH7cd4Pt94+9psr01rzBRLFek7M3p796fLrnz8jO+1Fv6XvHkLcBrtTx/n8xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tUyTXfel3+9kKzDMY0WitsPeTOlSM54q+8NwXwswt94=;
- b=kuYfmS9L+3oEvcM+hYaOF+m60HeM9Y0rIpUNnok0gy6CdBn/Uwa2wS8tX7UeBmh7cL6vaQPI7W3Bq18hAQQhDIVPL1t3C23TAxO8nsg0dgoto2zEHWVmWDEsn1TRBKcxetnoKloCDzEHyh9xQJ+ePymqvKBH/3mwdC82i9S3OowwiFSHNYwlF1ai//1aNiQEew1ZinmTy/3V0XBll04Xyxr98hMadEys8xS2pKpwjB7Bb1OxKbAYm5Ftkw1eMEDosgvGf4kj1dyKEQtzRHC5Hpn0/NeBylCrdNGXiKEv+Kcz0MTfAZ32jhux+IopA42Bq6Nr0W7cobQ+VOm2N7/vYA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 05:48:40 +0000
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- ([fe80::c362:8d6f:de71:524d]) by
- BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:40 +0000
-From: Mason Huo <mason.huo@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v3 3/3] ipmi: Add StarFive KCS BMC driver
-Date: Wed, 16 Dec 2026 13:48:29 +0800
-Message-ID: <20261216054829.2287291-4-mason.huo@starfivetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-References: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHXPR01CA0011.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:1b::20) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE27606A31D;
+	Wed, 16 Dec 2026 07:31:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiifTzJ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D939B1F00936;
+	Wed, 16 Dec 2026 07:31:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797406295;
+	bh=vVfF774a4q7T1zof2ibJ04nmiQcU37Lonhv4YpMwsRY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=eiifTzJ4/zwX/0+USSqedrKTTrMtmMJVx4yurT5nlD+CP04Xq+iwthAuDDKjfirTr
+	 uSMxzNgUxWDykrAX7tQV0UTvSGS/h8oIRKruHiVWBTqFAYVbtaUSghf1Md8+Q3WYeb
+	 KHWjwkQgHIV+F/X+bUcqGh2ZR3H+Hu+9DyaoXjCWK9yOyjobvg4elK9Xlq9IuQ4AuY
+	 uGKe9t2d94AqORdTwT9+eQ0Wx8dYQuwqhs1zPyWBk2Z0UZ8gHCXP9KdMVGw/51XTqu
+	 3fIXNIekZ5ZdPlh17G9kEfQHp2TUds64Sh8Tod4t9rjqesHuCC4pw2T9r+NCdgBEl3
+	 PflzAI0WhW0xg==
+Message-ID: <fd82b37c-a58d-468c-91df-87a7992cb47d@kernel.org>
+Date: Wed, 16 Dec 2026 08:31:27 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -93,416 +51,95 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
-X-MS-Office365-Filtering-Correlation-Id: 00a88784-ba0b-4c20-95b6-08df5b383c00
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261022075727099003|261102123227099003|261021135927099003|6133799003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	kfmyfzx+EmuxHgTNXxO8H647Vx5kMy1kttxPheK6si6GH6Qv4zQ9pLR4fi8tXn5uJ9OhmDf7AdAQTPA9CQNPXLwOwAVOdsl01Ep0lmsLlom1K7dXUziAaVTrUfS5bQ0ktVHozotlxjPxY3dgsYOKuyqkPZ0qXL8bkyCVBXgEmgU8N49Phu6gpV7y/3rRLq2pB5Udf+ZBRQF9LWkh+yNcbiigm1wqcki1VbSQkYIy/ZpcPZBqb4uQk7ik9moA4wMGAdf7or5aVoeyiKaSp6/jFasLXB9qksDwVMhUOKlDQwpBi/3bM3NCxZMFKenVR12TCSY/Y1w45wpGbivFYSHK3QCBOdjCkQGdKYKy76Xmcf2TQLtap8FlsCzWtgglF5XtCqWk0gptJ+cukeMUD4J08qSy8528jqJ4qSWzIfL31HsrocB6uSDBAqdZvEDgAJfumL3pJio+LxkzwtykN7i8WUOWr8eHdLjBte3EHU66CkM99q/aRDTQ8WPP91xlviwG7c5nYu6w3UxyIPYEvOHxbK4dd8A9iH7HHEMzBgMFl7qzxXrgBEeFQoG9rK8bLGBH
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261022075727099003)(261102123227099003)(261021135927099003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?DYhd+60W77MkO10RlLlWKqjReR5yud4pO0TvaVP3XUwbcLhC2T1dUxYIysxd?=
- =?us-ascii?Q?Fq3TtBXl9aONSan2U1uv4/WG3Z0xtf5U6+YgAljhFQs6KqPlBO8ieIB3Rm0x?=
- =?us-ascii?Q?6cGTJdaGNg5ADGPMLeeKA7RpI+0xjJyvAUoV1UfCa/W+M5Z0bjgi9pfvQBRi?=
- =?us-ascii?Q?IqrihZHU73W9O1RLDTTMvuYqGL9oXdnMZuSzkSuIMExa1NRhlEBNK0SK07f7?=
- =?us-ascii?Q?h+X5t2snO8rki9N9iMoBYi+gNfIkiaJ8JhD9WnSKRU8Dqf+1r8J4vD4OETeR?=
- =?us-ascii?Q?H574NEXbDmVx0sHCHx4HZzv+8rsyyiYORj9CzL7zEAVmZDOBVG9srCi++rrs?=
- =?us-ascii?Q?8iKCOg6nzmeIEN7uNfWd+IM39eNKxvrUsC3pG/ZQq7Df+gRbJI/uu4bXK8Tp?=
- =?us-ascii?Q?NlvsuLTaljJ3jXgjMosTmskApDbldHTijIf33QWZIX4m3IelY2CzC96YuwS1?=
- =?us-ascii?Q?ptUUl9ImPf2BbZD8Mnq13hycYmMZWf+FpX0g9Ek9zy0+Onjbov+CbqMRIdgD?=
- =?us-ascii?Q?iLn+gqi2MJ/AJ4CX4lkc1ktd6BgiLBdbH0i95/bBg+u2P7Fy3YcBdoXywmVt?=
- =?us-ascii?Q?lvVb3TNzk5C16oxIDqvfZN+Q4AFdQPfqNX0hzjWjrMDwMs79IXe7A40xZNmE?=
- =?us-ascii?Q?Nh98VQDCnJ293yLewgDD7H7Uvm9kFA0wMdTjiTL3CORj0bM+YQgD3qrROj9c?=
- =?us-ascii?Q?Pec0AngA//P55HPjHmeqZOMd2r77Io3JKyV6K7Qdu0/G8RO8SJGi++1Q+Hm2?=
- =?us-ascii?Q?pkA54UbP7L0xnn9cuW7lGBUKngYWGg7EYrkrIRIObI/flu7TFA4qLlIKW8XG?=
- =?us-ascii?Q?QRVIgyr1Z+jpGFyxGiwNy63ELF8Wiv+FqRXE7VkTDzxyIyW7D2sGeIusHF+F?=
- =?us-ascii?Q?COAAAhXm56OSNa0e2RVbBMejWdroH+hc7p/ata+TTDsJoAxo1YBnEHwjOBD3?=
- =?us-ascii?Q?TOvdkRHK4ZgXPi6e6gzBovCdsHzO9Se/kha1dZAk7eR1VOHY0mbpqZFQUUXN?=
- =?us-ascii?Q?IdsO4CDhT8t73zhMdrSfCZ28A5bKSMwPQJt3hprtJ7rffa1Fs/oJBNOAgD7p?=
- =?us-ascii?Q?eTtgAfkOO4oaKI+Qv6iLb23IJvvYmxoULS3FVns3MHIzXJ3osIQ0ESQqVbrr?=
- =?us-ascii?Q?aI7AJuH42qfkb6SyanMgR2DSJdNHc5492nDLAeKj299Naz7w6oYUhjr4c01R?=
- =?us-ascii?Q?pnFmKHnvGM1CB19RU6oHOPm54NZS0DlTppo13EYwm9zvgvEHlKj0QD8eHrGH?=
- =?us-ascii?Q?7VCthNEkAaJm4M2RKw8p8VVjBCON12Lu+76IrHley1dL+D4715inQ+1hVnqL?=
- =?us-ascii?Q?o/+sZ6uC+tBCojdtU0ue9QHJnt8KkcT6QLnB1462hu2rCgXZT3m8YsmAd2hP?=
- =?us-ascii?Q?4e8yLln60sPWGzXuV9HdoinFTJ5OeYvdRHR7ZnDDA6OFrm8rUfC+T17c+Tcd?=
- =?us-ascii?Q?tF4g02VXpQ+F0Iw4yM1aR8hvmBCggmwbLqtuMQubdlY6lrGV7g9I7Hq0Uzk7?=
- =?us-ascii?Q?8TtpV06akrhrtig+0urQO+vPf82CR5WrraIudDpZd33ZSIaOS60QqvSNo4Pt?=
- =?us-ascii?Q?aIZmuUsW57E0F10nZfjy4mSdA+vT9+8b7z8jiYj/166jP5sXd9y7oaRc1N0C?=
- =?us-ascii?Q?0BUU+5CrCDDrNOsiqPOqABoToiSKVv6SD6E8qcjL1qohJhfY0VX/FW18Tcxg?=
- =?us-ascii?Q?8etkuhR8DLRlStQm+FtOmRMCiPda8Os44F9uI3jkuxD4uj8Xc1Ero33cyO2Y?=
- =?us-ascii?Q?URI2ZSbt2nHjz9Crr6l4+uO7tWZdCRg=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 00a88784-ba0b-4c20-95b6-08df5b383c00
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:39.4091
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZNVy54tNgh19H23JZX5XE2LAfRdKPsZiUYAyDeKJ1TxIw6vr+Fgf2cksV8xGG2ydhByQmX24H/86ZtdaVO/TJ8hqDPOE2DK5mD68j4gpf9o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
+ PMI8998 haptics child node
+To: Lee Jones <lee@kernel.org>
+Cc: David Heidelberg <david@ixit.cz>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
+ Alexey Minnekhanov <alexeymin@minlexx.ru>
+References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
+ <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+ <20261207-proud-valiant-mamba-12ef61@quoll>
+ <20261215172315.GB87716@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261215172315.GB87716@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-This driver exposes the Keyboard Controller Style (KCS) interface on
-StarFive SoCs as a character device. Such SOCs are commonly used
-as a BaseBoard Management Controller (BMC) on a server board, and KCS
-interface is commonly used to perform the in-band IPMI communication
-between the server and its BMC.
+On 15/12/2026 18:23, Lee Jones wrote:
+> On Mon, 07 Dec 2026, Krzysztof Kozlowski wrote:
+> 
+>> On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
+>>> The haptics child node currently validates only against the
+>>> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
+>>> which describes the older haptics module in PMI8998 with a different
+>>> register layout.
+>>>
+>>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>>
+>> Probably the Same comment as before - this depends on the previous patch
+>> so your cover letter, or better this changelog, must clearly state that.
+> 
+> So am I taking this yet, or holding out for something?
+> 
 
-Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
----
- MAINTAINERS                          |   5 +
- drivers/char/ipmi/Kconfig            |  16 ++
- drivers/char/ipmi/Makefile           |   1 +
- drivers/char/ipmi/kcs_bmc_starfive.c | 281 +++++++++++++++++++++++++++
- 4 files changed, 303 insertions(+)
- create mode 100644 drivers/char/ipmi/kcs_bmc_starfive.c
+I think you should not take it, but this should wait.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 53ee9b601dcb..b1e02a7fa6e5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26815,6 +26815,11 @@ S:	Supported
- F:	Documentation/devicetree/bindings/interrupt-controller/starfive,jhb100-intc.yaml
- F:	drivers/irqchip/irq-starfive-jhb100-intc.c
- 
-+STARFIVE JHB100 KCS-BMC DRIVER
-+M:	Mason Huo <mason.huo@starfivetech.com>
-+S:	Supported
-+F:	drivers/char/ipmi/kcs_bmc_starfive.c
-+
- STARFIVE JHB100 PINCTRL DRIVERS
- M:	Changhuang Liang <changhuang.liang@starfivetech.com>
- M:	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-diff --git a/drivers/char/ipmi/Kconfig b/drivers/char/ipmi/Kconfig
-index 538a7d3c65bf..118f901a4e28 100644
---- a/drivers/char/ipmi/Kconfig
-+++ b/drivers/char/ipmi/Kconfig
-@@ -149,6 +149,22 @@ config NPCM7XX_KCS_IPMI_BMC
- 	  This support is also available as a module.  If so, the module
- 	  will be called kcs_bmc_npcm7xx.
- 
-+config STARFIVE_KCS_IPMI_BMC
-+	depends on MFD_STARFIVE_JHB100_SIO || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	select IPMI_KCS_BMC
-+	select REGMAP_MMIO
-+	tristate "StarFive KCS IPMI BMC driver"
-+	help
-+	  Provides a driver for the KCS (Keyboard Controller Style) IPMI
-+	  interface found on StarFive SoCs.
-+
-+	  The driver implements the BMC side of the KCS controller, it
-+	  provides the access of KCS IO space for BMC side.
-+
-+	  This support is also available as a module.  If so, the module
-+	  will be called kcs_bmc_starfive.
-+
- config IPMI_KCS_BMC_CDEV_IPMI
- 	depends on IPMI_KCS_BMC
- 	tristate "IPMI character device interface for BMC KCS devices"
-diff --git a/drivers/char/ipmi/Makefile b/drivers/char/ipmi/Makefile
-index 4ea450a82242..800d570dd4dc 100644
---- a/drivers/char/ipmi/Makefile
-+++ b/drivers/char/ipmi/Makefile
-@@ -27,5 +27,6 @@ obj-$(CONFIG_IPMI_KCS_BMC_CDEV_IPMI) += kcs_bmc_cdev_ipmi.o
- obj-$(CONFIG_ASPEED_BT_IPMI_BMC) += bt-bmc.o
- obj-$(CONFIG_ASPEED_KCS_IPMI_BMC) += kcs_bmc_aspeed.o
- obj-$(CONFIG_NPCM7XX_KCS_IPMI_BMC) += kcs_bmc_npcm7xx.o
-+obj-$(CONFIG_STARFIVE_KCS_IPMI_BMC) += kcs_bmc_starfive.o
- obj-$(CONFIG_IPMB_DEVICE_INTERFACE) += ipmb_dev_int.o
- obj-$(CONFIG_SSIF_IPMI_BMC) += ssif_bmc.o
-diff --git a/drivers/char/ipmi/kcs_bmc_starfive.c b/drivers/char/ipmi/kcs_bmc_starfive.c
-new file mode 100644
-index 000000000000..51ddf474a382
---- /dev/null
-+++ b/drivers/char/ipmi/kcs_bmc_starfive.c
-@@ -0,0 +1,281 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/errno.h>
-+#include <linux/err.h>
-+#include <linux/interrupt.h>
-+#include <linux/mfd/core.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/spinlock.h>
-+#include <linux/sprintf.h>
-+
-+#include "kcs_bmc_device.h"
-+
-+#define DEVICE_NAME		"starfive-kcs-bmc"
-+
-+/* Register offsets in the register window of a channel */
-+#define KCS_DO			0x0
-+#define KCS_DI			0x4
-+#define KCS_STS			0x8
-+
-+#define KCS_INT			0xc
-+#define   KCS_INT_IBF_EN	BIT(0)
-+#define   KCS_INT_IBF_STS	BIT(1)
-+
-+struct starfive_kcs_bmc {
-+	struct kcs_bmc_device kcs_bmc;
-+	struct regmap *map;
-+	/* Protects ie_en and serialises every write to KCS_INT */
-+	spinlock_t ie_lock;
-+	/* Shadow of the KCS_INT enable bits, restored after eSPI bus reset */
-+	u32 ie_en;
-+};
-+
-+static inline struct starfive_kcs_bmc *
-+to_starfive_kcs_bmc(struct kcs_bmc_device *kcs_bmc)
-+{
-+	return container_of(kcs_bmc, struct starfive_kcs_bmc, kcs_bmc);
-+}
-+
-+static u8 starfive_kcs_inb(struct kcs_bmc_device *kcs_bmc, u32 reg)
-+{
-+	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
-+	u32 val = 0;
-+	int rc;
-+
-+	rc = regmap_read(priv->map, reg, &val);
-+	WARN(rc != 0, "regmap_read() failed: %d\n", rc);
-+
-+	return rc == 0 ? (u8)val : 0;
-+}
-+
-+static void starfive_kcs_outb(struct kcs_bmc_device *kcs_bmc, u32 reg, u8 data)
-+{
-+	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
-+	int rc;
-+
-+	rc = regmap_write(priv->map, reg, data);
-+	WARN(rc != 0, "regmap_write() failed: %d\n", rc);
-+}
-+
-+static void starfive_kcs_updateb(struct kcs_bmc_device *kcs_bmc,
-+				 u32 reg, u8 mask, u8 data)
-+{
-+	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
-+	int rc;
-+
-+	rc = regmap_update_bits(priv->map, reg, mask, data);
-+	WARN(rc != 0, "regmap_update_bits() failed: %d\n", rc);
-+}
-+
-+/*
-+ * Write the shadow of the enable bits to KCS_INT. KCS_INT_IBF_STS is a
-+ * read-only mirror of the IBF flag in KCS_STS, which the hardware clears
-+ * once KCS_DI has been read, so only the enable bits are ever written.
-+ */
-+static void starfive_kcs_write_ie(struct starfive_kcs_bmc *priv)
-+{
-+	int rc;
-+
-+	lockdep_assert_held(&priv->ie_lock);
-+
-+	rc = regmap_write(priv->map, KCS_INT, priv->ie_en);
-+	WARN(rc != 0, "regmap_write() failed: %d\n", rc);
-+}
-+
-+static void starfive_kcs_irq_mask_update(struct kcs_bmc_device *kcs_bmc,
-+					 u8 mask, u8 state)
-+{
-+	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
-+	unsigned long flags;
-+
-+	/* The hardware has no OBE interrupt */
-+	if (!(mask & KCS_BMC_EVENT_TYPE_IBF))
-+		return;
-+
-+	spin_lock_irqsave(&priv->ie_lock, flags);
-+	if (state & KCS_BMC_EVENT_TYPE_IBF)
-+		priv->ie_en |= KCS_INT_IBF_EN;
-+	else
-+		priv->ie_en &= ~KCS_INT_IBF_EN;
-+	starfive_kcs_write_ie(priv);
-+	spin_unlock_irqrestore(&priv->ie_lock, flags);
-+}
-+
-+static void starfive_kcs_hw_init(struct starfive_kcs_bmc *priv)
-+{
-+	unsigned long flags;
-+
-+	/* Restore the enables, e.g. after an eSPI bus reset */
-+	spin_lock_irqsave(&priv->ie_lock, flags);
-+	starfive_kcs_write_ie(priv);
-+	spin_unlock_irqrestore(&priv->ie_lock, flags);
-+}
-+
-+static irqreturn_t starfive_kcs_irq(int irq, void *arg)
-+{
-+	/* The interrupt deasserts once the client has read IDR */
-+	return kcs_bmc_handle_event(arg);
-+}
-+
-+/*
-+ * "espi" is a dedicated interrupt line which carries a single event: the
-+ * host has de-asserted the eSPI bus reset of the SIO block this channel
-+ * belongs to. The line is requested with IRQF_SHARED only because every
-+ * function of that SIO block (KCS, BT, mailbox, ...) listens to the same
-+ * event and has to reprogram its own registers when it fires. It is not
-+ * shared with unrelated interrupt sources and there is no per-function
-+ * status bit to test, so each occurrence is relevant to all handlers and is
-+ * claimed unconditionally. Rewriting KCS_INT from the shadow is idempotent.
-+ */
-+static irqreturn_t starfive_espi_rst_deassert_irq(int irq, void *arg)
-+{
-+	struct kcs_bmc_device *kcs_bmc = arg;
-+	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
-+
-+	starfive_kcs_hw_init(priv);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+/*
-+ * The cells of the SIO driver have no interrupt resources. The interrupts are
-+ * those of the SIO block: "kcs<n>" for channel <n> of the block, which is the
-+ * id of the cell, and "espi".
-+ */
-+static int starfive_kcs_config_irq(struct kcs_bmc_device *kcs_bmc,
-+				   struct platform_device *pdev)
-+{
-+	struct platform_device *sio = to_platform_device(pdev->dev.parent);
-+	const struct mfd_cell *cell = mfd_get_cell(pdev);
-+	struct device *dev = &pdev->dev;
-+	char name[16];
-+	int rc, irq;
-+
-+	if (!cell)
-+		return -ENODEV;
-+
-+	snprintf(name, sizeof(name), "kcs%d", cell->id);
-+	irq = platform_get_irq_byname(sio, name);
-+	if (irq < 0)
-+		return irq;
-+
-+	rc = devm_request_irq(dev, irq, starfive_kcs_irq, 0,
-+			      dev_name(dev), kcs_bmc);
-+	if (rc < 0)
-+		return dev_err_probe(dev, rc,
-+				     "Unable to request kcs IRQ %d\n", irq);
-+
-+	irq = platform_get_irq_byname(sio, "espi");
-+	if (irq < 0)
-+		return irq;
-+
-+	rc = devm_request_irq(dev, irq, starfive_espi_rst_deassert_irq,
-+			      IRQF_SHARED | IRQF_TRIGGER_RISING,
-+			      dev_name(dev), kcs_bmc);
-+	if (rc < 0)
-+		return dev_err_probe(dev, rc,
-+				     "Unable to request espi reset IRQ %d\n", irq);
-+
-+	return 0;
-+}
-+
-+static const struct regmap_config starfive_kcs_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = KCS_INT,
-+};
-+
-+static const struct kcs_bmc_device_ops starfive_kcs_ops = {
-+	.irq_mask_update = starfive_kcs_irq_mask_update,
-+	.io_inputb = starfive_kcs_inb,
-+	.io_outputb = starfive_kcs_outb,
-+	.io_updateb = starfive_kcs_updateb,
-+};
-+
-+static int starfive_kcs_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct starfive_kcs_bmc *priv;
-+	struct kcs_bmc_device *kcs_bmc;
-+	void __iomem *base;
-+	int rc;
-+
-+	if (pdev->id < 0)
-+		return dev_err_probe(dev, -EINVAL, "Unable to determine the channel\n");
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	spin_lock_init(&priv->ie_lock);
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	priv->map = devm_regmap_init_mmio(dev, base, &starfive_kcs_regmap_config);
-+	if (IS_ERR(priv->map))
-+		return dev_err_probe(dev, PTR_ERR(priv->map),
-+				     "Couldn't create regmap\n");
-+
-+	kcs_bmc = &priv->kcs_bmc;
-+	kcs_bmc->dev = dev;
-+	kcs_bmc->channel = pdev->id;
-+	kcs_bmc->ioreg.idr = KCS_DI;
-+	kcs_bmc->ioreg.odr = KCS_DO;
-+	kcs_bmc->ioreg.str = KCS_STS;
-+	kcs_bmc->ops = &starfive_kcs_ops;
-+
-+	platform_set_drvdata(pdev, priv);
-+
-+	starfive_kcs_hw_init(priv);
-+	rc = starfive_kcs_config_irq(kcs_bmc, pdev);
-+	if (rc)
-+		return rc;
-+
-+	rc = kcs_bmc_add_device(kcs_bmc);
-+	if (rc)
-+		return dev_err_probe(dev, rc, "Failed to register channel %u\n",
-+				     kcs_bmc->channel);
-+
-+	dev_dbg(dev, "Channel=%u idr=0x%x odr=0x%x str=0x%x\n",
-+		kcs_bmc->channel, kcs_bmc->ioreg.idr, kcs_bmc->ioreg.odr,
-+		kcs_bmc->ioreg.str);
-+
-+	return 0;
-+}
-+
-+static void starfive_kcs_remove(struct platform_device *pdev)
-+{
-+	struct starfive_kcs_bmc *priv = platform_get_drvdata(pdev);
-+	struct kcs_bmc_device *kcs_bmc = &priv->kcs_bmc;
-+
-+	kcs_bmc_remove_device(kcs_bmc);
-+
-+	starfive_kcs_irq_mask_update(kcs_bmc,
-+				     (KCS_BMC_EVENT_TYPE_IBF |
-+				      KCS_BMC_EVENT_TYPE_OBE),
-+				     0);
-+}
-+
-+static struct platform_driver starfive_kcs_bmc_driver = {
-+	.driver = {
-+		.name		= DEVICE_NAME,
-+		.suppress_bind_attrs = true,
-+	},
-+	.probe	= starfive_kcs_probe,
-+	.remove	= starfive_kcs_remove,
-+};
-+module_platform_driver(starfive_kcs_bmc_driver);
-+
-+MODULE_ALIAS("platform:" DEVICE_NAME);
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Mason Huo <mason.huo@starfivetech.com>");
-+MODULE_DESCRIPTION("StarFive device interface to the KCS BMC device");
--- 
-2.50.1
-
+Best regards,
+Krzysztof
