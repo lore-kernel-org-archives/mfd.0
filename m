@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797430863;
-	b=qQ+BGx4VxSuNw4qJ5Y9EouvR1niWimx1Fw5duiPNESIoMhQIg/sDBl6++53zpseGHvme
-	 NolPdDtubiQNbiK9ax4uoIltCx5Acno+MuaGy6ItJgGjm7+W/zVXlngKBmG52IjYhUFaw
-	 lXgfItENjB3AfqdRDiSouL81ywtxUNA5Hfz06IhL+aSRFayu+AZhjPZYyLnvLaESASkAA
-	 qaiD/AHFDFvpjxh308KwQpO3T7GsxDGi8m/7sracCmbGqpFnABUQHOd5hfjcqDrKo3TX3
-	 zuwW2zXa/bJEXNK2gOWfbMltITOJmfvDkvyJzVw9QpFf3gyy/hkN+CkSc7EflziaKhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NX3ouiB1nYWArK301Jla0b3IymJmrL8S3KJ8XCYPYFE=;
-	b=i8RwlR1S//BSVa5eil0EaNlsFXVxJVIqjRLExDpY2eh9f4i3Hsdzv7bHZyO6IL5q+9Hu
-	 5yp4uw87cbzL99xOXBMRlo45KYp98XL4GdN7i5K8Tq6XFk6y9ladVvX7EPYpg5qXxjI9d
-	 5Nqerr/QiOEirnynH9deRNBBBGhpkt5O0nhbCHL8kBaZEbR2Y1aCVdb8xdUH+WWGSeij5
-	 b8nJ3qtPMzF1iMxf1xdEH8cOV4eFvJ8fvvbuZgD6EYVBVD9R/hg1FA5zceQSl92w5pGBw
-	 wYeE58yx+V/iA9g4mgHN7o2FaUlhIEnco8U9PeTvnfwa/xjuFjogTdtXAAulpO3BdJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPlS0quC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797431425;
+	b=Kp5/GjJdEPdjCU2icojkoXKkoIHRDpS39F1VmC28ZKgGm0O122gwr7OqLMmmsk2UYKrC
+	 1dOFHZ3z2fdU9JuMY3PvtMLe8lSTHrhiVxcjetkRJ2+v4HrC8+S3gjSB48PIPTxcg8rr9
+	 2KfvtMabHR44R1z2QmvehobhPLa08QXjAA6R3zTvwsuxo/LzF0tzjf7qH1ctUfwtyxC5T
+	 nvI3qj7mIDe5TCFSjDzbCW6dYwiZXjr65w4GLUYlvNPPJmEueAqiMHeyjc/XxszXvO+ir
+	 TQQ188MagoHvWH3UNs145uxmV9lDp6WZoT0YC1sIIbbC+B6ZYD2DL9O5XoRufeK/NQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431425;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PBfivQzgkKTSZugK/Xx/gBpEUAGYrQkI2RqtX4OXv1U=;
+	b=xGpcdte8ntkCmwGNIDkj+D7zSp0tEBNLnA6EEFcaKEXfbQOAqtaDeKhtO4LkvroyqWs0
+	 labsMwqgrlZv9SWMR3ZMdSAJSwIYXGfOhZP9n4apB19oHIF2qpF6WzF3XRnvqinFWoWTh
+	 hiQ/ZCI/DL3hPFt3IFXpb0RKfAbd/DOiJFWPV5/MZJDGxyu7agKrfgWPbRSRpghAgUqSP
+	 9HMnR+6A84ni2mx+VZ5P6NrehcDMA+zTgyPvA9ULu70aRlwMQS0hxWeEt7vHSFb98D7zH
+	 frzt4vEqaD3GHEI+uKgD7G35/0O09VxP5OomH1JooIuD/Nb1bn7hr6621aKw70NX0JQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDhXPZ+2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D051606A322
-	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 14:21:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D051606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98E1606A31D
+	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 14:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RPlS0quC
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386d1859e1cso70678eec.0
-        for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 06:21:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797430862; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W9yJkTpM5ZhRxwNJ6sIGPZ1Tx1+Kj20azYPiWRxdNmvCd8swa0M7VROTgEGWraplCU
-         Pfsq6dRkwq4/B2n677mx7svINxRnFfRY/QDtFRiG2eTjmpOSp7pMfwsIkI33kqBjGBA0
-         Sc7GwKIkmNLhi6zPyyLMu9ec/Bm4PA89cgSiqIT+k03hXIrGLBvSEpKeuu9Yu8VLSSb7
-         D0CwthCUGZpOaiIfhYO4Qek/NNfRRxgkaXUZY9sMK1XXTg+LDKWMRXKBBzmjL3QggFBR
-         yxdlxTE1kJ73pV8IAFu7mMDzI2mfcVyGG3s5JhuxAOONbPbhKX4+OO8U9uOeqU11Shnx
-         OsPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NX3ouiB1nYWArK301Jla0b3IymJmrL8S3KJ8XCYPYFE=;
-        fh=vTuDPnNrJ7EddMnWiLwXE9uDvaeg0exKGY9dNl/bvn4=;
-        b=e3f3IsJpWXzlLEdpvLQuJgbvQeKjMfMzaxx15qSiyCv4anOgiXQWDqy72vT2EDH9bC
-         G6wPph01uZJQufYBVikHx5iqdi7UHpDqwTmLxBV364rLFU42Trhi2owAj9X18676EkP0
-         GFqsiY6ddP6HuzHhr1OhPjh1mxKe2QJQ4yS36zpuaH13bGIr7z7w6f4eI213YmgoiAox
-         o0CoFbJWbCc8tblb82yjgsGcmwRi0tqM/Tx8B1dOhxCc8Y/FIyLaXiPsuv5jphVgUJom
-         BNHr/w06tu9guBTSlQUmECIZsz/ZzEkStYhqrtwWTkO+999TsLbkxJ+g48rU9OCmjrNp
-         +wnw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797430862; x=1798035662; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NX3ouiB1nYWArK301Jla0b3IymJmrL8S3KJ8XCYPYFE=;
-        b=RPlS0quC3wNt4TMf9597qg0nK7wMgTzRya5hH/u2sqzr9W/v+IMwgZB9NB/A0MzIle
-         GjJcoVtl+wTXlDVw3vEqKVpGwiopU2sg9MPPlmqztY2jKZDThrP37TvIiGkU/wSMJRD5
-         K73Lhvw9SNvQ+wP9G1NLU8Sb/F/MA0jowxZl01YwHRBIVKxgMHDVmVpPRKwfZ0C+ApYC
-         K1JBN6TSurwPKAG/EYDPlvdKfd6/yy9oQVVBSKvTMe2407qB+lVXWLELnBe5B9cmMfX+
-         sopmuuNluomia911PILjsRI6DwxC422u9bwbdRdCQYIvnaheQnsLCBw0zVj1Wxvxekzb
-         rLVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430862; x=1798035662;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NX3ouiB1nYWArK301Jla0b3IymJmrL8S3KJ8XCYPYFE=;
-        b=i2DVWTjSjugdaY3JFjea+kj9EW0GBREt6vbxKzCqksJZIXi6lzvIBgOwWEoISIvAtH
-         LSKQELz0hWvMBOtMRcz+Lkpf8Iso+qLZck4Wtec7Q+Xu1vRFsGrGYyRmH0jWgJPLPc6b
-         3xh/YsI0RuXh9026mbAfhJBK3M+R+qACcZISjxgh5hSts7Qwv1jKs6Rey58uxB24vfnK
-         iUVEcCmmR2W8UgR70fYYe90RvlH6DskrlOXlXTuioJVyJZSD1mjT4qr/IRt8K87W2qBc
-         xx2i9iQ3wPvwGq7yKV4Suj4B9esJkfRxXYiM1d/XHWOKptiFPcCAtXbeLOIu5Iqh8AvH
-         MalQ==
-X-Forwarded-Encrypted: i=1; AL+hErED/InrD2pSDRrLa7Nf1jCT9Ru2+xPsacJJLkiIpVza5kyRfK9Z51IwRx8xJoKOgsziRYA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEwM2egvDP3go6gpU00QOuQQULhgXYPrqCQ6GZa4KsGfAUWwXz2
-	C1x7IlwjtzLkUOcWAP9Cpe3TeAlrzaYKtU1MeAWm9tZ6csxXZntIUuyxjHdbfBWyJV/X2IAimur
-	CNdA3BNJcR0yqVW4grXCzJy3oaI1aV+8=
-X-Gm-Gg: AZFdTZct3+1/1b9+MDIv9BC2pwQwFpvFPl9nyFd8tfWuX/19wrZPCTjqQh9upaGaUvO
-	jx/jhJatYMFdz18JlS1kEdv2/paSHERxFrBfeA5Lgtc5c6GnOzriaad5yM9uRkhnD02dmxSxWil
-	Wz7/PrLK2P95RYF7XN8UiFCCADqCxuSixgJ1/N3alS8z6ha+LKFyNRWAq/NDhAismzPi5HpSmwA
-	cC0YXxHeEubMM0Zk2wnpgWO34s5OHlqEwjIjSjVd6Y4HFDuTDb65xXhZ0gu+auzcdL/GpRwMDSc
-	CUTBqjETIcQlDZyVqlfXd7ryXEcAW5y18Ts16HbSy0LN5USIaX6BhKy7lLEM7ifVtaNfMxDQI2D
-	ML/gSMw9Lh+CEwugz7g3A+kZ5zdIizcOkBwvkDBEpY93RGdBdnz0qeeuKcLWiJHwsFwmHUCOM5z
-	xrmbDEJSEcnLc/4s5bm78eMlXw51VCP8qbWA8/tKymVY00LOSFgOFOK2GStneMh8etsjkW4xUS
-X-Received: by 2002:a05:7300:7b8d:b0:38a:4653:4fd5 with SMTP id
- 5a478bee46e88-38a6587c91cmr181984eec.14.1797430861996; Wed, 16 Dec 2026
- 06:21:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDhXPZ+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4808A1F01565;
+	Wed, 16 Dec 2026 14:30:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431425;
+	bh=PBfivQzgkKTSZugK/Xx/gBpEUAGYrQkI2RqtX4OXv1U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IDhXPZ+2cqiuwchw1cb3HdHCCQJW1zH48Notsi8vifz0i8P/81Jp3hfFacwl/4V0b
+	 F9v5q8kxe52H4wOiE3Xrk1x33CG1LN1N6hOEdJYP8cAnkdqMsWvwpQka80EEtko0mP
+	 o1z3RhvYVdkK4mdiR7mv+p21ftKzCtPvjAGWEEU7S5HtXMysDmZ9jvYQDBkOlQEyFy
+	 emR2xJa64w36f4E32Uycmw8zmFxWKZ5xi+3T+xlZQv0wKZb1kJ9ILtvJW3SVzqzDVC
+	 B4mODgD38sqnkjXoDFm+VS79Q00vWyJ0r5BeJzdSZBtFFv4CT+RmihzDvBJCWn0M74
+	 yYpn2zWOo2jtQ==
+Message-ID: <sashiko-outbox-273222@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] mfd: sec: Use REGCACHE_FLAT_S for s2mpg1x
+ regmaps
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261216-sec-acpm-fixes-v2-2-6f20d64def7a@linaro.org>
+References: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org>
+ <20261216-sec-acpm-fixes-v2-2-6f20d64def7a@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -105,52 +61,52 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209180645.22996-1-clamor95@gmail.com> <20261216130221.GN87716@kernel.org>
-In-Reply-To: <20261216130221.GN87716@kernel.org>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Wed, 16 Dec 2026 16:20:50 +0200
-X-Gm-Features: Aa3M54ol49xyX04InKkqQOQNGyMPWuKQj-1xOPRxJWNdgKlZIv-qha4lDvrsi9w
-Message-ID: <CAPVz0n1=wJ-Av9W=jKGHNiPyPRqhg+jzkwoOK-e_GLGDDrxMcw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/6] mfd: max8907: for Lee
-To: Lee Jones <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 14:30:24 +0000
 
-=D1=81=D1=80, 16 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 15:0=
-2 Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> On Wed, 09 Dec 2026, Svyatoslav Ryhel wrote:
->
-> > These are all MFD related patches collected from my MAX8907 related
-> > patchsets.
-> >
-> > ---
-> > Changes in v2:
-> > - rebased on top of 15908e5a31434
-> >   (tag: next-20261209, next/master, next/HEAD)
-> >   "Add linux-next specific files for 20261209"
-> > ---
-> >
-> > Svyatoslav Ryhel (6):
-> >   mfd: max8907: Remove platform_data based probing
-> >   mfd: max8907: Switch to resource-managed versions of helpers
-> >   mfd: max8907: Convert to use device managed poweroff handler
-> >   mfd: max8907: Add restart handler
-> >   mfd: max8907: Add ADC client support
-> >   mfd: max8907: Add ADC cell
-> >
-> >  drivers/mfd/max8907.c                 | 243 +++++++++++++++-----------
-> >  drivers/regulator/max8907-regulator.c |   8 +-
-> >  include/linux/mfd/max8907.h           |  57 +++++-
-> >  3 files changed, 193 insertions(+), 115 deletions(-)
->
-> I'll take after the next merge-window.
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: sec: unqualified Cc: stable targets v6.18 LTS lacking
+  REGCACHE_FLAT_S
+--
 
-It has to be rebased on top of your fix...again
-https://lore.kernel.org/lkml/20261213173939.3576603-1-lee@kernel.org/
+commit 908f0e0ed5f391ccb527be8061d2aeaa3af7ca4d
+Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-> --
-> Lee Jones
+> mfd: sec: Use REGCACHE_FLAT_S for s2mpg1x regmaps
+>
+> All S2MPG10 and S2MPG11 regmaps in sec-acpm use REGCACHE_FLAT with
+> .num_reg_defaults_raw. This causes two problems:
+>
+>   * REGCACHE_FLAT does not implement .drop, so when an ACPM write to a
+>     non-volatile register fails, regmap cannot invalidate the cached
+>     entry and subsequent reads return the failed write's value instead
+>     of hardware state.
+>   * The common and meter regmaps on both PMICs, as well as the S2MPG11
+>     PMIC regmap, have unreadable register gaps left invalid in the cache
+>     bitmap by regcache_hw_init(). When debugfs inspects those gaps,
+>     regcache_flat_read() warns about a zero-initialized flat cache and
+>     returns 0.
+>
+> Switch all seven s2mpg1x regmap configs to REGCACHE_FLAT_S so failed
+> writes drop their cache entry and unpopulated entries return -ENOENT.
+> Also drop .num_reg_defaults_raw so cacheable registers are populated
+> from hardware on demand instead of triggering eager probe-time ACPM
+> reads.
+>
+> Fixes: 5338709089b7 ("mfd: sec: Add support for S2MPG10 PMIC")
+> Fixes: 3a17ba6557e2 ("mfd: sec: Add support for S2MPG11 PMIC via ACPM")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+
+[Severity: Low]
+Should the Cc: stable@vger.kernel.org trailer carry a version qualifier
+such as "# 6.19+"?
+
+Because Fixes: 5338709089b7 ("mfd: sec: Add support for S2MPG10 PMIC") is
+present in v6.18, an unqualified Cc: stable targets v6.18.y, where this
+patch will fail to build since REGCACHE_FLAT_S was introduced in v6.19 by
+9c7f7262bc1a ("regmap: add flat cache with sparse validity").
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sec-acpm-f=
+ixes-v2-0-6f20d64def7a@linaro.org?part=3D2
