@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416435;
-	b=qh2gSZKOez3jsHBng3fPQcJniE8kVgSpSk7i+iCCUUvn3NoqfxqnSinndIes/VY/YDI4
-	 tjHGtpDK5t/MlVldhEAfL/eplFzGFTxdh6dwKDZYykVf7JhNyElwiUifUCTO8W5M9MVho
-	 oEc4HXB7yiX8OHVNXMm3q/bEh3dqNXFFq03O+vfDy3W2aaUGCeGVWkW+H9j5aXQHCILZC
-	 W8n13daTOwlabX8LfDAFakZp1IQiphUaIoPbpd7c5H+3MUjwgoJI2TEwcZNOU4gUaJF8O
-	 lU++CcEOzaE1338EsBrsWYo/zdFF2lPJP+P2JqcHnxRhKCJlOcwhTVKLIRcBQO8cBgg==
+	t=1797416770;
+	b=T7nM4GgJqI+VG8xfqi3QbLnyWe1V1G/5aN1pCxq8hkd/1HH7+xryvtoqRvlp3gDAKc6O
+	 62yccLO5xxAqMsmERr8SVWVxzTGObzmO9VG9VkHZMGmlWL89ysFiHEnyinPlK5Pr2V4dS
+	 CWX4030NwBNQc0f4DGSByBkal3n+zIsUEze52KPwyLg5HgN8b2Uf7iz3MUz+/nTgg2ZIY
+	 5+iJBrVn0BLXn8zq5iqi4g02JZI2fxY5am2bLcNaCbBHR7XjDdHBq1xGEX8lTIVfjJ+Pn
+	 a7u3ShUMZBPnN8R2/i1xQk4b/y0WSAluWn0WMsB2eD1zTZ6vLTUrQ9Q+b7lKnBRKT9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416435;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o9lShr/EmoEUD2EFdP+duJtonyP7dK41M2UvdTPFn5Q=;
-	b=DCFUr3Ct9iZby9WvFtGWh3HVeMbMwq1/8mUILBHVm2yf1b62tHN8Ca7c/vsOzmy2iAw5
-	 ATGq+HzqsQdYHBz5WkJhxUeU4y/gklYCDeSG9Czm+y0ibrKyhJUkKQUEx5j8TC5xlToyH
-	 ew676zeEGEoywA4Z55visplQBDW/l6UBPNTXE3u/0iTfA7kitAVNF5QDrTXHW1WqU65YZ
-	 iBHPv8ie7UgfAxKf4MQ1OEEkIHc3bmb0pnTSBbgE84Vws83TeiR5lZD/fwN/taAbuv7B7
-	 pl8aH+ICUNcrH6AVL1RzVq6DN2tmNMPUuhPLMVCHYaNcOUhw5R1pQ0CQ/NQUphgg02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416770;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=S01YALezUScyQyiTNlxVIXnOKlY9yFVKWVV85y+cE60=;
+	b=YPqYHFhmkV+RTZsK+56Phkt9r86t5E66k3Y69l39IuGKsmDTY8J6uIQF4Z9py7L3zkM/
+	 Xtvswt6RJc5cl2ryzbOOar0L6ILQTjV+1qKrDX874zG62OQzzJUdyWff3IWGg9qHfxlhz
+	 8fyImKIJH5hhERZUq0kKlsimxB3O/kfzwTqNrDY2WCW/8EyW8WzVUzGrLHejulK/K7lxW
+	 lfO0SmlTKJUz/G+NVAOz7WJxnbJpHCQLKIqz3MQFdUODTvElzHifm1rPd4C3R2ZW+Pu5O
+	 u1AxgEKq2E+y8N1sNWnMBqCnGcgBEs3igUmokhxcZpbvN3gQiGxnkFb7dxmXNLSMnEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KLfBVs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Xm1wQnr1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pmyD54B;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33B4A606A320;
-	Wed, 16 Dec 2026 10:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09C9606B71D;
+	Wed, 16 Dec 2026 10:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09C9606B71D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KLfBVs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D76D41F01562;
-	Wed, 16 Dec 2026 10:20:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416434;
-	bh=o9lShr/EmoEUD2EFdP+duJtonyP7dK41M2UvdTPFn5Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d1KLfBVsjBxjcd7YOKZTrd5J4TIr31Cls3/H5p7+O91hNp7I5UqorpOJgVBb/92sF
-	 9VET1T5j8HXDDnIeMRgOgxMuuu8vnZpMpCvTtUfZCysoXh4nW3Zsj2lllM90Xm2sTg
-	 nBjGJKTuL3hfGxulay3Psj5HKp1ETVm2ZeUY+cf4X/+HAMISuwtLWw0CmJP2sJ/quc
-	 9l5oyGXFTJvCQ07tBzymzsqKwAvfXfd6BWUEy6pQE+L61Rgt0y0h3ssxrAlYdCssJw
-	 klHB1NGbR6irKTV3fCrBH9iLop2VGqXTd/FAWQ3XnrC6iIsfotKTaVh60gxgnlOn7e
-	 JeCOUyn5sNuSQ==
-Date: Wed, 16 Dec 2026 11:20:30 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: mfd: qcom,tcsr: document the Seca TCSR
-Message-ID: <th3ef237o6kymr4fbazh7xaknchv67nn6qvx7chlhmqfhyl6pf@du2nhb7vtns3>
-References: <20261215-seca-tcsr-v1-1-80a26802d220@oss.qualcomm.com>
- <179741278357.18224.1634271520004680559.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Xm1wQnr1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pmyD54B
+Date: Wed, 16 Dec 2026 11:26:04 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797416767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=S01YALezUScyQyiTNlxVIXnOKlY9yFVKWVV85y+cE60=;
+	b=Xm1wQnr1MJY4oWTF08gmJvHbDz4br91xAOe/61cHfloLXFXn33armJGU4GQJW1+g8fAf6H
+	JY+ljyZk41ck4qyPQmciFwH1WdxOm7mnnV1H1oW5ucyW3pjEC4VkWAUKqHEICEYBYaD/RJ
+	vB2sxh0P7eghNwQqHxGAHd0YwNgka6QPcghP9hxRRdojpNus6VzdydC2Her9lKo9cKOtaT
+	f8dcocbcLtr05SkPD5cfPMG/7BIW4cY7KoWeA8MmRZh0S5a7e+vs0JzBrNnyS2ta1sSgFq
+	FdzGrVW0DglqWK4UTy5S8AaPxL4JjCIgJPme3EiQpFJxPCNZAK8ohsI4oyCa9w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797416767;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=S01YALezUScyQyiTNlxVIXnOKlY9yFVKWVV85y+cE60=;
+	b=+pmyD54BSTGskzt53ihaX2mscdQLpfzDy5J/qdW8BrejtBgPWBnjmYbZQqRNJQ1qlB2pW3
+	VDTgjFTkM4R/3tAg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Lee Jones <lee@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org, Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, mfd@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: Re: [PATCH 1/3] spmi: hisi-spmi-controller: Use raw spinlock
+Message-ID: <20261216102604.tOM9A8Ps@linutronix.de>
+References: <20261212085118.67875-1-shanshanzhang711@gmail.com>
+ <20261212085118.67875-2-shanshanzhang711@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,36 +78,40 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179741278357.18224.1634271520004680559.b4-reply@b4>
+In-Reply-To: <20261212085118.67875-2-shanshanzhang711@gmail.com>
 
-On Wed, Dec 16, 2026 at 10:19:43AM +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-15 16:19 +0100, Bartosz Golaszewski wrote:
-> > Document the TCSR register block on the Qualcomm Seca SoC.
-> > 
-> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > ---
-> > This depends on the series fixing the compatible for the Seca TCSR Clock
-> > Controller[1].
+On 2026-12-12 16:51:16 [+0800], ShanShanZhang wrote:
+> The SPMI transfer lock protects the controller registers and the bounded
+> MMIO polling loop used to complete a transfer.  This operation is reached
+> from PREEMPT_RT atomic contexts through child PMIC drivers; for example,
+> the Hi6421v600 IRQ chip callbacks run with the genirq descriptor raw
+> spinlock held and access the parent regmap, which forwards register I/O
+> to this controller.
 > 
-> Then please stack them together rather, so dependency will be explicit
-> and Lee could ack it so everything will go via one tree.
->
+> On PREEMPT_RT, spinlock_t becomes a sleeping lock, so taking it in these
+> paths is invalid.  Use a raw spinlock because the critical section only
+> performs MMIO and never sleeps.
+> 
+> Fixes: e562cf3aea3e ("spmi: hisi-spmi-controller: move driver from staging")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 
-Why though? This is targetting a different tree, Lee should take it.
-This is not a fix, it's v7.6 material while the compatible fix should go
-into v7.5. Isn't it what b4 dependencies are for after all?
+I am not sure that this is the right approach here. Someone with
+hardware should look what this change means in terms of latency as a
+result of this and whether or not this needs to become threaded instead.
 
-Bart
+Looking at hi6421v600_irq_probe(), it is a bit odd to have
+|         ret = devm_request_threaded_irq(dev,
+|                                         priv->irq, hi6421v600_irq_handler,
+|                                         NULL,
+|                                         IRQF_TRIGGER_LOW | IRQF_SHARED | IRQF_NO_SUSPEND,
+|                                         "pmic", priv);
 
-> Also this would answer my earlier question about the missing TCSR
-> compatible (which 1 hour later I found here).
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> Best regards,
-> Krzysztof
-> 
-> -- 
-> Krzysztof Kozlowski <krzk@kernel.org>
+this will result in two threads in the forced threaded mode. Not sure if
+this was intended. The handler uses generic_handle_irq_safe() which is
+either an oopsie or the interrupt handler was expected to be threaded.
+
+So am hesitating making all locks raw here.
+
+Sebastian
