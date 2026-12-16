@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.136
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797400135;
-	b=L6ozTBqQFMUq97nVPbgjXXK/erjV2V/e/7GisdOlkUbdkPJd3URV6DEEoVNHiRJhvLlc
-	 eDyLvtRbWBCiNhsYAinxRppK3gWOnCXDRC0qC2Wn/4OKbaHHPd+8cO/Vy5Qb0K6MfnU1p
-	 OOOY5l3mz2ixW9pAyVaIXsxtgf7KmaeBCHQ61hF8ixe2Z9bsoLT23ipJVq2c9D7kmlhOa
-	 18ibVP/Gk6cgj2y/j+9OLLjAwfK0kMoOJZqLEdIbfcvpscQuzkp+wnMCSwedRIWfN7vRO
-	 4ua4cIWwqg0ZsekBmor/6zmhM9TSFqrw1E7P8v9MC8IvmeZbVrgWp1lGFJUjr/L34xQ==
+	t=1797400136;
+	b=tt6qHw8UbsFJY5zx+LNCOwZIx02S1+8lBtCcnrZfGq9169W/ZvYI7w5inpzt99C6/Ouc
+	 u1/dj26U5qAe3KGUSDdVP99rR7VYD97TSIaWb9kyrMtmHCuAjx4CMlf6tGgIS2bY4r15M
+	 uCeiiFqbkPFe1r6GvNij/Dc+B1QsxyhEM6sMIZxltldoHF2Qk5qtyN8q7OfDOkWYJutvE
+	 xfeAYTF93vWC0N3rvpvyb6gd4zwn5Cqj/fm5KxbQ6Z13tdcLRmAqjXQPFudAwNgqyEmJ0
+	 dBMW4u4NrvEeORnnccsJEM82I1PaD28iPqH7nkoyukZTBJbg702m8imlfbbudqQvcuA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400136;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
 	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -23,12 +23,12 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
-	b=J3lP7mCszhEn1gs6gtKqXjMsQP41/2G0SPFP9ryF1sq47ASBe3CjVtgrtkNauhnN0+pA
-	 7mcO2RSjcpzx87850afEg01gGfrpWwBQv6IK22EnL6x393KCJlVRuV3EjM0kauAbtpbyI
-	 r2NAWbXuSqJz8TuqiQFX23aAYUADmRauvbo9r+e+WcSLC9u5V/DfLzntom6F5gVYozSfn
-	 dQFzmU4NmMaqJM+RGqAyafItqOHjpJda6YiYphn+k9sFDtruWVB3BcIzdNgKc6zFYHgAh
-	 hMpTxCtxflMpye2sW5oaefo0dxEYrnvRKKO6GVT2wVMPUsVqa8SSdZDLwVmBGPsKVMw==
+	bh=tUyTXfel3+9kKzDMY0WitsPeTOlSM54q+8NwXwswt94=;
+	b=Ts3DG88gRdWj4GZYQRnTlQ7N7P/WhioYxen5qLwWa1lqvtV1+PaMZ1jSdbYTJBOVpteI
+	 zjIq1qw5lzyEkrWyrrtIer+9QWUyxIvwpr8hc3Gy3csoy0m23A+f5OsU2JvxK/0CJmFVE
+	 GC085sHim3U9Ksnz/5Aa/g4buy8laKI0ECKVWuZLo4e6LYoF7ZQekiRSGGPXUXSLPltWy
+	 mmEYuIYFN2Y9+KX2az12iERf6fGZgwR5UBI5dfXuVfreofZLkHl6ORT6UOdhdumHR4k0W
+	 vlwNI1hsnaKZo6OigRsN96psVD2P5PklpoitAo5KNJIziMIBvRWDP8avrxTGlOqhRyw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=starfivetech.com;
 	spf=pass smtp.mailfrom=starfivetech.com;
@@ -36,18 +36,18 @@ ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2136.outbound.protection.partner.outlook.cn [139.219.17.136])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C3E606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0189606A33F
 	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 05:48:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C3E606A33F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0189606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=IFVWJtaGLd8WftLH3BrjD8YQQtH4AmXzlUhONxFptFx3HTVYTXP48ViRTTsR77GjmCVDswu0O7S/CkjoqmYWivfS+UkyzaCd+edn1OdWVWWXcOKnbwH+PogyRWXwnlqiHV/6VT5i0SzJAZvtI5EPqcfduWbKyDDZ8xjCHbQ/2TrH4xnExOrR+80OE7u07VRHWrxGVNRTb/rcOxaWjtlruCZu2e41p60NzDzf0weNrPkT0Mr0ArcVvlLNFIFW/f639G24IOCOWoor9sXy/A+HQFahFZPBP++0w+Mxk7n6lCXj7Du6R+/0HSvGngkmtFLPr4evNK980OAibjOMLj+N/A==
+ b=Rg/g36nVQ/op6cBKatlhbkwBfogQ+04gQ+RPPaGd0ZVvd8pjoIlja3PT85k1HPh4WrpQDzyxI75ctgXcLAg10Sgz/d5TctP64susT+N955zwVJ0jGojKwIbttPcH8f8iEMixGs50vRls6EAsJUudlaKOWXwqH++lkwJZL6Dy2T/jQhhOOVzfujrNAIdWBqCT+o6Hbb9PJYFHZTJTTdfGqbIj9r3DWSZe1tlUJvajCkI8wpwxw2ZWjZyzAFV8tt6ysFqqYRA1Y9lbfscO/jitEqBI6IH7cd4Pt94+9psr01rzBRLFek7M3p796fLrnz8jO+1Fv6XvHkLcBrtTx/n8xg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
- b=jRF4xkWSpxo5sJZ37/PeyKTwf5XlQ9SIqC5Leq3TmPWAhU53efylxJrV4F2F89y29+dXGKpQ4ld1RXesqAjm2ff7y8E63fG/mqfLIvwll1DT8EQ5bERSr9wJRWcnvUpQ/+68XgYc33eyPuSBf+lhVobIC1ZJQJilj5IOfWBYI92s/n9Gt0NAKK5LXMusgNa/Sq7FBdqJ642VCPqGBdrJyXJcU6vw1e0gUhfxsCxwcSwdTlGd4TjR9L5X+5nU/N9jHIJh09wPjVVIcSeRbXbj/jSe5TMzuAB0cdzPp+iXggUOY1St0kWc41OZhw+9JoSXWfj2nS5J7FrZ2tNi3jOZ1w==
+ bh=tUyTXfel3+9kKzDMY0WitsPeTOlSM54q+8NwXwswt94=;
+ b=kuYfmS9L+3oEvcM+hYaOF+m60HeM9Y0rIpUNnok0gy6CdBn/Uwa2wS8tX7UeBmh7cL6vaQPI7W3Bq18hAQQhDIVPL1t3C23TAxO8nsg0dgoto2zEHWVmWDEsn1TRBKcxetnoKloCDzEHyh9xQJ+ePymqvKBH/3mwdC82i9S3OowwiFSHNYwlF1ai//1aNiQEew1ZinmTy/3V0XBll04Xyxr98hMadEys8xS2pKpwjB7Bb1OxKbAYm5Ftkw1eMEDosgvGf4kj1dyKEQtzRHC5Hpn0/NeBylCrdNGXiKEv+Kcz0MTfAZ32jhux+IopA42Bq6Nr0W7cobQ+VOm2N7/vYA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -57,11 +57,11 @@ Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 05:48:39 +0000
+ 2026 05:48:40 +0000
 Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
  ([fe80::c362:8d6f:de71:524d]) by
  BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:39 +0000
+ with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:40 +0000
 From: Mason Huo <mason.huo@starfivetech.com>
 To: Lee Jones <lee@kernel.org>,
 	Corey Minyard <corey@minyard.net>,
@@ -73,9 +73,9 @@ Cc: mfd@lists.linux.dev,
 	devicetree@vger.kernel.org,
 	openipmi-developer@lists.sourceforge.net,
 	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v3 2/3] mfd: Add StarFive JHB100 SuperIO driver
-Date: Wed, 16 Dec 2026 13:48:28 +0800
-Message-ID: <20261216054829.2287291-3-mason.huo@starfivetech.com>
+Subject: [PATCH v3 3/3] ipmi: Add StarFive KCS BMC driver
+Date: Wed, 16 Dec 2026 13:48:29 +0800
+Message-ID: <20261216054829.2287291-4-mason.huo@starfivetech.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261216054829.2287291-1-mason.huo@starfivetech.com>
 References: <20261216054829.2287291-1-mason.huo@starfivetech.com>
@@ -95,307 +95,414 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
-X-MS-Office365-Filtering-Correlation-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
+X-MS-Office365-Filtering-Correlation-Id: 00a88784-ba0b-4c20-95b6-08df5b383c00
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|260925021911599003|260925021311599003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261022075727099003|261102123227099003|260925022911599003|6133799003|56012099006;
+	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261022075727099003|261102123227099003|261021135927099003|6133799003|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	X15hRDOg4a824n2HWy3/Cno1QIE1LN51eaPZh+uhy/ZaxJEaN7jwKWu0M8+PUUrrLqsSnTWX5+ubJe7igV2UG1izg8qCm6zcQI5cpMVyYaLV6DgTZkklnTv5US4Hvu9nZlxmgTgCWud2q4ANg6EtpmoPl9ok9dHBid7WquucAALIZJtOUwR2ZD34eopCBcUc+2aKIVcyl+T4PiUkvNcuFqBOWQT0wJGJVZf9L9ggiQjSi9I6w3rIfPvOjnedljVMd1UXmnthcE9EyxkbFVCQo++xXqZy2AmxSxJBbhrFwKwk9VvvRGWhQ3ngFIZRIxOsZaVkGR52vhOzqr797TjUMcL545j6szeWLUdI00GG8330bEQRJm2XlXi22iDZWNaSzsj4rn087GTuJy1CIpbuwuShox/PdjZIzhXb4L8zoGf3ISCMME9tqg4TZtdpkAmsFhBkCl0jWMLXIa90i5ekGb4h08yz62/RRbArZwmRGdax8XPxXwLoedRRLdyyz9urAYPHbVxFkGsdVZ7oM9WAuZYr1cZBYiCb1lb7vgMQcP5EjxqFJXVS/bmE7JCgMD4p
+	kfmyfzx+EmuxHgTNXxO8H647Vx5kMy1kttxPheK6si6GH6Qv4zQ9pLR4fi8tXn5uJ9OhmDf7AdAQTPA9CQNPXLwOwAVOdsl01Ep0lmsLlom1K7dXUziAaVTrUfS5bQ0ktVHozotlxjPxY3dgsYOKuyqkPZ0qXL8bkyCVBXgEmgU8N49Phu6gpV7y/3rRLq2pB5Udf+ZBRQF9LWkh+yNcbiigm1wqcki1VbSQkYIy/ZpcPZBqb4uQk7ik9moA4wMGAdf7or5aVoeyiKaSp6/jFasLXB9qksDwVMhUOKlDQwpBi/3bM3NCxZMFKenVR12TCSY/Y1w45wpGbivFYSHK3QCBOdjCkQGdKYKy76Xmcf2TQLtap8FlsCzWtgglF5XtCqWk0gptJ+cukeMUD4J08qSy8528jqJ4qSWzIfL31HsrocB6uSDBAqdZvEDgAJfumL3pJio+LxkzwtykN7i8WUOWr8eHdLjBte3EHU66CkM99q/aRDTQ8WPP91xlviwG7c5nYu6w3UxyIPYEvOHxbK4dd8A9iH7HHEMzBgMFl7qzxXrgBEeFQoG9rK8bLGBH
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(260925021911599003)(260925021311599003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261022075727099003)(261102123227099003)(260925022911599003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261022075727099003)(261102123227099003)(261021135927099003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rpxec+Lcn2RYzLQz+XQ97J0ZV54HnTZ8pQVkKc0x0uQEW9x/uGEk3csLH+EK?=
- =?us-ascii?Q?FJJYso+Km9HoiaY8+XEsBvQdFPpRxKYH7G4CQgyb58P1mfElO83IUK+a1lCJ?=
- =?us-ascii?Q?jXs6W6l7vrx0DgSfUKtMmGsgK+ozqK8vtG2FJQvL9pGGI5nEw27AYMCCosvP?=
- =?us-ascii?Q?G/o0GHkQP5WPq9BrLugtq+B/at82yHGSCdI3CC+MYP30oJBDQP+tlfgZBHQy?=
- =?us-ascii?Q?u+gb0MEYoGqcbszz3YiuGpYXWs57Otyy9feOBmWHj7PvPsa812sqqz2MRgpN?=
- =?us-ascii?Q?yp3NwRUOyeG1xmy+Aqf+t4GyN8WPHHDXdQEX2XUZEYC6v/TFlXTdZ+wocBrr?=
- =?us-ascii?Q?grkTwe/EKCEFfHKs5YTai3KY5NcbRBBI3Egz/HxN/9ZoMW+w47wwsDmf3+HU?=
- =?us-ascii?Q?6Q/Cl/X+jFttboIGqapx8ihwoIPPgr1AnKmbwBzhh77Y2sAMKjgJP2MpM9mF?=
- =?us-ascii?Q?BEZS4hTu79QYsEDgtZ0x0+9VVqou+Mz1+4MlHVJpissPVbXZ74i2qkvD0W4X?=
- =?us-ascii?Q?uBxQFm/UM+gvMRhq4062sv5tRmv4dbMcQBwX9pyQAItNRd7d+u+GieqyiwAf?=
- =?us-ascii?Q?gRnNSY8IFRdbaEJ2EkHHL+vPa9pPcV1Is549Ntk1YDQO8HhQzMB1psp6pkkL?=
- =?us-ascii?Q?z0k6sF1Sw7tGprqEwtKDm39f696eE1ryZBXvNcTCeENR+s3NL8HNO0y/kzkG?=
- =?us-ascii?Q?+UYIESz+mBojzLjf1NmtgFuh7/roClmEORo5TvyiylfjdyhE2d41AjjJ8lsf?=
- =?us-ascii?Q?BDg5GcA1aqMF8kpNvOjfCpI6wn+rEDQwtxLF+kRHaXPG00J/7YeKHBdblIWT?=
- =?us-ascii?Q?iIHwC0lp8mNqCBczlgRMZS24QmJIsMx1/wiLwnMqmYz4CwUZtaeNFVNnvPFo?=
- =?us-ascii?Q?0HqeaW66C6eRTCxHxniO+88U52oJ5CFVKwK3ATVNtnImNA+BbWA232YSwSLl?=
- =?us-ascii?Q?WTGYgZTKRKVXfP2En6MJbR3rPNsFnz2jw2NiJmmfoXexEwBM/oJVWitnAuTT?=
- =?us-ascii?Q?lKIHf/4stYFdBoGcx0n9uEL4M9EKiG4SwQMPLwRNDyorgkwvwxF27Ub2eoAK?=
- =?us-ascii?Q?S35KR/yYWzorvwNfqypT/9B4RjcfpUFjChxI/1FKIuYGNr53ZbEopRwacWqm?=
- =?us-ascii?Q?ZRUpMG5XXgZZ51qBQLJRjjtIsRwJDM/B5UlRKvJJM7QJizAquMTNuOHKOsMm?=
- =?us-ascii?Q?nbEYLlV11MBNkNVyPDdXLCtA/iCOP9vEq4piA/5ThMmzwiqMYEWuk7uv3mFs?=
- =?us-ascii?Q?NksL+UpU0tUfSpFHfdXN5HwavrOyRq3n4Q0ZmErchxcrQdg2O3BoWuT9qjik?=
- =?us-ascii?Q?74Uxc8v+0enziV+qUAkB+pjE+XOsI8Wl3HJBndXl9fhfYvtjeFwvRPUh6Bqv?=
- =?us-ascii?Q?IFkonpU/rCNVyAAdtgxgWXR4V7gpGoZWYwaCPjyNYHb3Vmty04f5bagEvfHp?=
- =?us-ascii?Q?ZaOHbBqtvaz0QAJFH6N/FfgTGBDS2Blt5mSeQX3h8oDIT68WeduMIffB9gQO?=
- =?us-ascii?Q?H05GtduMUfuqdEQeL402hBbKQIFGaZIPTrQALC6aCkr7PLIfXr2yVHgBb9Ml?=
- =?us-ascii?Q?G262vphRZ3oePbRZPGSIwmrd9ib4b3QfXdajR0mzqW6DVJeJ6Bx21KqFm7vl?=
- =?us-ascii?Q?lMmvHKKU1dSKZ7p4LxIoWNXo6iBXaO1bDHVZzYfCFbFJ4/IPfUj8d7ge5ect?=
- =?us-ascii?Q?zehWFp2TNALmKXY2jJKptOBJ7lfJVf3m2jpXcuCgxDCNO5J0uiNPKBJyGd5S?=
- =?us-ascii?Q?uZdYbHsJOUiWuEt61Dh0kXiXJ30xLgw=3D?=
+	=?us-ascii?Q?DYhd+60W77MkO10RlLlWKqjReR5yud4pO0TvaVP3XUwbcLhC2T1dUxYIysxd?=
+ =?us-ascii?Q?Fq3TtBXl9aONSan2U1uv4/WG3Z0xtf5U6+YgAljhFQs6KqPlBO8ieIB3Rm0x?=
+ =?us-ascii?Q?6cGTJdaGNg5ADGPMLeeKA7RpI+0xjJyvAUoV1UfCa/W+M5Z0bjgi9pfvQBRi?=
+ =?us-ascii?Q?IqrihZHU73W9O1RLDTTMvuYqGL9oXdnMZuSzkSuIMExa1NRhlEBNK0SK07f7?=
+ =?us-ascii?Q?h+X5t2snO8rki9N9iMoBYi+gNfIkiaJ8JhD9WnSKRU8Dqf+1r8J4vD4OETeR?=
+ =?us-ascii?Q?H574NEXbDmVx0sHCHx4HZzv+8rsyyiYORj9CzL7zEAVmZDOBVG9srCi++rrs?=
+ =?us-ascii?Q?8iKCOg6nzmeIEN7uNfWd+IM39eNKxvrUsC3pG/ZQq7Df+gRbJI/uu4bXK8Tp?=
+ =?us-ascii?Q?NlvsuLTaljJ3jXgjMosTmskApDbldHTijIf33QWZIX4m3IelY2CzC96YuwS1?=
+ =?us-ascii?Q?ptUUl9ImPf2BbZD8Mnq13hycYmMZWf+FpX0g9Ek9zy0+Onjbov+CbqMRIdgD?=
+ =?us-ascii?Q?iLn+gqi2MJ/AJ4CX4lkc1ktd6BgiLBdbH0i95/bBg+u2P7Fy3YcBdoXywmVt?=
+ =?us-ascii?Q?lvVb3TNzk5C16oxIDqvfZN+Q4AFdQPfqNX0hzjWjrMDwMs79IXe7A40xZNmE?=
+ =?us-ascii?Q?Nh98VQDCnJ293yLewgDD7H7Uvm9kFA0wMdTjiTL3CORj0bM+YQgD3qrROj9c?=
+ =?us-ascii?Q?Pec0AngA//P55HPjHmeqZOMd2r77Io3JKyV6K7Qdu0/G8RO8SJGi++1Q+Hm2?=
+ =?us-ascii?Q?pkA54UbP7L0xnn9cuW7lGBUKngYWGg7EYrkrIRIObI/flu7TFA4qLlIKW8XG?=
+ =?us-ascii?Q?QRVIgyr1Z+jpGFyxGiwNy63ELF8Wiv+FqRXE7VkTDzxyIyW7D2sGeIusHF+F?=
+ =?us-ascii?Q?COAAAhXm56OSNa0e2RVbBMejWdroH+hc7p/ata+TTDsJoAxo1YBnEHwjOBD3?=
+ =?us-ascii?Q?TOvdkRHK4ZgXPi6e6gzBovCdsHzO9Se/kha1dZAk7eR1VOHY0mbpqZFQUUXN?=
+ =?us-ascii?Q?IdsO4CDhT8t73zhMdrSfCZ28A5bKSMwPQJt3hprtJ7rffa1Fs/oJBNOAgD7p?=
+ =?us-ascii?Q?eTtgAfkOO4oaKI+Qv6iLb23IJvvYmxoULS3FVns3MHIzXJ3osIQ0ESQqVbrr?=
+ =?us-ascii?Q?aI7AJuH42qfkb6SyanMgR2DSJdNHc5492nDLAeKj299Naz7w6oYUhjr4c01R?=
+ =?us-ascii?Q?pnFmKHnvGM1CB19RU6oHOPm54NZS0DlTppo13EYwm9zvgvEHlKj0QD8eHrGH?=
+ =?us-ascii?Q?7VCthNEkAaJm4M2RKw8p8VVjBCON12Lu+76IrHley1dL+D4715inQ+1hVnqL?=
+ =?us-ascii?Q?o/+sZ6uC+tBCojdtU0ue9QHJnt8KkcT6QLnB1462hu2rCgXZT3m8YsmAd2hP?=
+ =?us-ascii?Q?4e8yLln60sPWGzXuV9HdoinFTJ5OeYvdRHR7ZnDDA6OFrm8rUfC+T17c+Tcd?=
+ =?us-ascii?Q?tF4g02VXpQ+F0Iw4yM1aR8hvmBCggmwbLqtuMQubdlY6lrGV7g9I7Hq0Uzk7?=
+ =?us-ascii?Q?8TtpV06akrhrtig+0urQO+vPf82CR5WrraIudDpZd33ZSIaOS60QqvSNo4Pt?=
+ =?us-ascii?Q?aIZmuUsW57E0F10nZfjy4mSdA+vT9+8b7z8jiYj/166jP5sXd9y7oaRc1N0C?=
+ =?us-ascii?Q?0BUU+5CrCDDrNOsiqPOqABoToiSKVv6SD6E8qcjL1qohJhfY0VX/FW18Tcxg?=
+ =?us-ascii?Q?8etkuhR8DLRlStQm+FtOmRMCiPda8Os44F9uI3jkuxD4uj8Xc1Ero33cyO2Y?=
+ =?us-ascii?Q?URI2ZSbt2nHjz9Crr6l4+uO7tWZdCRg=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00a88784-ba0b-4c20-95b6-08df5b383c00
 X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:38.6017
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:39.4091
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Xr5q4gA9+14R2PWP8Q9TJAQzm0bWzhcy2HOhgNysbWj1+ca3KX7kvw7+ubPRlzZAKuPhfl1ILK9TFAxwXo0u1VDmK2tbj9VUP26vBC6YEL8=
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZNVy54tNgh19H23JZX5XE2LAfRdKPsZiUYAyDeKJ1TxIw6vr+Fgf2cksV8xGG2ydhByQmX24H/86ZtdaVO/TJ8hqDPOE2DK5mD68j4gpf9o=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
 
-Add a driver for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
-It registers the functions of a block as MFD cells, for now the four
-IPMI KCS channels.
-
-Every instance of a function occupies a 0x100 byte register window of
-the block. Each cell gets its window as a memory resource, which its
-driver maps. The cells carry no interrupt resources, the driver of a
-function looks up its interrupts in the SIO node by name. The functions
-are described by a table, so adding the remaining ones only takes their
-cells and an entry each.
-
-The instances of a function in all SIO blocks are numbered
-consecutively, so the platform device id of a KCS cell is its channel
-number. The index of an SIO block follows from its address.
+This driver exposes the Keyboard Controller Style (KCS) interface on
+StarFive SoCs as a character device. Such SOCs are commonly used
+as a BaseBoard Management Controller (BMC) on a server board, and KCS
+interface is commonly used to perform the in-band IPMI communication
+between the server and its BMC.
 
 Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
 ---
- MAINTAINERS                       |   6 ++
- drivers/mfd/Kconfig               |  13 +++
- drivers/mfd/Makefile              |   1 +
- drivers/mfd/starfive-jhb100-sio.c | 166 ++++++++++++++++++++++++++++++
- 4 files changed, 186 insertions(+)
- create mode 100644 drivers/mfd/starfive-jhb100-sio.c
+ MAINTAINERS                          |   5 +
+ drivers/char/ipmi/Kconfig            |  16 ++
+ drivers/char/ipmi/Makefile           |   1 +
+ drivers/char/ipmi/kcs_bmc_starfive.c | 281 +++++++++++++++++++++++++++
+ 4 files changed, 303 insertions(+)
+ create mode 100644 drivers/char/ipmi/kcs_bmc_starfive.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 67ed5e45b61d..53ee9b601dcb 100644
+index 53ee9b601dcb..b1e02a7fa6e5 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -26834,6 +26834,12 @@ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
- S:	Maintained
- F:	drivers/soc/starfive/socinfo/jhb100-socinfo.c
+@@ -26815,6 +26815,11 @@ S:	Supported
+ F:	Documentation/devicetree/bindings/interrupt-controller/starfive,jhb100-intc.yaml
+ F:	drivers/irqchip/irq-starfive-jhb100-intc.c
  
-+STARFIVE JHB100 SUPERIO DRIVER
++STARFIVE JHB100 KCS-BMC DRIVER
 +M:	Mason Huo <mason.huo@starfivetech.com>
 +S:	Supported
-+F:	Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
-+F:	drivers/mfd/starfive-jhb100-sio.c
++F:	drivers/char/ipmi/kcs_bmc_starfive.c
 +
- STATIC BRANCH/CALL
- M:	Peter Zijlstra <peterz@infradead.org>
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 0a2778052519..3ffa1c2ed81e 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1633,6 +1633,19 @@ config STMPE_SPI
- 	  This is used to enable SPI interface of STMPE
- endmenu
+ STARFIVE JHB100 PINCTRL DRIVERS
+ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
+ M:	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+diff --git a/drivers/char/ipmi/Kconfig b/drivers/char/ipmi/Kconfig
+index 538a7d3c65bf..118f901a4e28 100644
+--- a/drivers/char/ipmi/Kconfig
++++ b/drivers/char/ipmi/Kconfig
+@@ -149,6 +149,22 @@ config NPCM7XX_KCS_IPMI_BMC
+ 	  This support is also available as a module.  If so, the module
+ 	  will be called kcs_bmc_npcm7xx.
  
-+config MFD_STARFIVE_JHB100_SIO
-+	tristate "StarFive JHB100 SuperIO"
-+	depends on ARCH_STARFIVE || COMPILE_TEST
-+	select MFD_CORE
++config STARFIVE_KCS_IPMI_BMC
++	depends on MFD_STARFIVE_JHB100_SIO || COMPILE_TEST
++	depends on HAS_IOMEM
++	select IPMI_KCS_BMC
++	select REGMAP_MMIO
++	tristate "StarFive KCS IPMI BMC driver"
 +	help
-+	  Support for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
-+	  The host accesses them over the eSPI bus. This driver registers the
-+	  functions of each block, e.g. the IPMI KCS channels, which are
-+	  handled by their own drivers.
++	  Provides a driver for the KCS (Keyboard Controller Style) IPMI
++	  interface found on StarFive SoCs.
 +
-+	  This support is also available as a module. If so, the module
-+	  will be called starfive-jhb100-sio.
++	  The driver implements the BMC side of the KCS controller, it
++	  provides the access of KCS IO space for BMC side.
 +
- config MFD_SUN6I_PRCM
- 	bool "Allwinner A31/A23/A33 PRCM controller"
- 	depends on ARCH_SUNXI || COMPILE_TEST
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index 72d3944b0ad8..d4a680fe0e51 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -267,6 +267,7 @@ obj-$(CONFIG_MFD_ALTERA_A10SR)	+= altera-a10sr.o
- obj-$(CONFIG_MFD_ALTERA_SYSMGR) += altera-sysmgr.o
- obj-$(CONFIG_MFD_STPMIC1)	+= stpmic1.o
- obj-$(CONFIG_MFD_SUN4I_GPADC)	+= sun4i-gpadc.o
-+obj-$(CONFIG_MFD_STARFIVE_JHB100_SIO)	+= starfive-jhb100-sio.o
- 
- obj-$(CONFIG_MFD_STM32_LPTIMER)	+= stm32-lptimer.o
- obj-$(CONFIG_MFD_STM32_TIMERS) 	+= stm32-timers.o
-diff --git a/drivers/mfd/starfive-jhb100-sio.c b/drivers/mfd/starfive-jhb100-sio.c
++	  This support is also available as a module.  If so, the module
++	  will be called kcs_bmc_starfive.
++
+ config IPMI_KCS_BMC_CDEV_IPMI
+ 	depends on IPMI_KCS_BMC
+ 	tristate "IPMI character device interface for BMC KCS devices"
+diff --git a/drivers/char/ipmi/Makefile b/drivers/char/ipmi/Makefile
+index 4ea450a82242..800d570dd4dc 100644
+--- a/drivers/char/ipmi/Makefile
++++ b/drivers/char/ipmi/Makefile
+@@ -27,5 +27,6 @@ obj-$(CONFIG_IPMI_KCS_BMC_CDEV_IPMI) += kcs_bmc_cdev_ipmi.o
+ obj-$(CONFIG_ASPEED_BT_IPMI_BMC) += bt-bmc.o
+ obj-$(CONFIG_ASPEED_KCS_IPMI_BMC) += kcs_bmc_aspeed.o
+ obj-$(CONFIG_NPCM7XX_KCS_IPMI_BMC) += kcs_bmc_npcm7xx.o
++obj-$(CONFIG_STARFIVE_KCS_IPMI_BMC) += kcs_bmc_starfive.o
+ obj-$(CONFIG_IPMB_DEVICE_INTERFACE) += ipmb_dev_int.o
+ obj-$(CONFIG_SSIF_IPMI_BMC) += ssif_bmc.o
+diff --git a/drivers/char/ipmi/kcs_bmc_starfive.c b/drivers/char/ipmi/kcs_bmc_starfive.c
 new file mode 100644
-index 000000000000..8c8be4a773ae
+index 000000000000..51ddf474a382
 --- /dev/null
-+++ b/drivers/mfd/starfive-jhb100-sio.c
-@@ -0,0 +1,166 @@
++++ b/drivers/char/ipmi/kcs_bmc_starfive.c
+@@ -0,0 +1,281 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * StarFive JHB100 SuperIO (SIO) driver
-+ *
 + * Copyright (C) 2026 StarFive Technology Co., Ltd.
 + */
 +
-+#include <linux/array_size.h>
++#include <linux/bits.h>
++#include <linux/errno.h>
 +#include <linux/err.h>
-+#include <linux/ioport.h>
++#include <linux/interrupt.h>
 +#include <linux/mfd/core.h>
 +#include <linux/module.h>
 +#include <linux/platform_device.h>
-+#include <linux/property.h>
++#include <linux/regmap.h>
++#include <linux/spinlock.h>
++#include <linux/sprintf.h>
 +
-+#define JHB100_SIO_SIZE		0x1000
++#include "kcs_bmc_device.h"
 +
-+/* Every instance of a function occupies a register window of this size */
-+#define JHB100_SIO_FUNC_SIZE	0x100
++#define DEVICE_NAME		"starfive-kcs-bmc"
 +
-+/*
-+ * The cells only carry the register window of their instance. The interrupts
-+ * are those of the SIO node, the driver of a function looks them up there by
-+ * name: its own one, followed by the id of the cell if the block has more than
-+ * one instance of the function, and "espi", the eSPI bus reset interrupt, which
-+ * all functions of the block share.
-+ */
-+static const struct resource jhb100_sio_kcs0_resources[] = {
-+	DEFINE_RES_MEM(0x200, JHB100_SIO_FUNC_SIZE),
++/* Register offsets in the register window of a channel */
++#define KCS_DO			0x0
++#define KCS_DI			0x4
++#define KCS_STS			0x8
++
++#define KCS_INT			0xc
++#define   KCS_INT_IBF_EN	BIT(0)
++#define   KCS_INT_IBF_STS	BIT(1)
++
++struct starfive_kcs_bmc {
++	struct kcs_bmc_device kcs_bmc;
++	struct regmap *map;
++	/* Protects ie_en and serialises every write to KCS_INT */
++	spinlock_t ie_lock;
++	/* Shadow of the KCS_INT enable bits, restored after eSPI bus reset */
++	u32 ie_en;
 +};
 +
-+static const struct resource jhb100_sio_kcs1_resources[] = {
-+	DEFINE_RES_MEM(0x300, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct resource jhb100_sio_kcs2_resources[] = {
-+	DEFINE_RES_MEM(0x400, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct resource jhb100_sio_kcs3_resources[] = {
-+	DEFINE_RES_MEM(0x500, JHB100_SIO_FUNC_SIZE),
-+};
-+
-+static const struct mfd_cell jhb100_sio_kcs_cells[] = {
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs0_resources, NULL, 0, 0),
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs1_resources, NULL, 0, 1),
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs2_resources, NULL, 0, 2),
-+	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs3_resources, NULL, 0, 3),
-+};
-+
-+/**
-+ * struct jhb100_sio_func - a function of the SIO block
-+ * @cells: MFD cells of the instances of the function in an SIO block
-+ * @num_cells: number of entries in @cells
-+ *
-+ * The instances of a function in all SIO blocks are numbered consecutively,
-+ * so the platform device id of a cell is the system wide instance number,
-+ * e.g. the KCS channel number.
-+ */
-+struct jhb100_sio_func {
-+	const struct mfd_cell *cells;
-+	unsigned int num_cells;
-+};
-+
-+/* Only the KCS channels are supported so far */
-+static const struct jhb100_sio_func jhb100_sio_funcs[] = {
-+	{ jhb100_sio_kcs_cells, ARRAY_SIZE(jhb100_sio_kcs_cells) },
-+};
-+
-+/**
-+ * struct jhb100_sio_soc_data - SoC specific description of the SIO blocks
-+ * @bases: base addresses of the SIO blocks of the SoC
-+ * @num_bases: number of entries in @bases
-+ */
-+struct jhb100_sio_soc_data {
-+	const resource_size_t *bases;
-+	unsigned int num_bases;
-+};
-+
-+/*
-+ * The index of an SIO block is not described in the devicetree, it follows
-+ * from the address of the block.
-+ */
-+static int jhb100_sio_get_index(struct device *dev, resource_size_t start,
-+				unsigned int *index)
++static inline struct starfive_kcs_bmc *
++to_starfive_kcs_bmc(struct kcs_bmc_device *kcs_bmc)
 +{
-+	const struct jhb100_sio_soc_data *data;
-+	unsigned int i;
-+
-+	data = device_get_match_data(dev);
-+	if (!data)
-+		return -ENODEV;
-+
-+	for (i = 0; i < data->num_bases; i++) {
-+		if (data->bases[i] == start) {
-+			*index = i;
-+			return 0;
-+		}
-+	}
-+
-+	return -EINVAL;
++	return container_of(kcs_bmc, struct starfive_kcs_bmc, kcs_bmc);
 +}
 +
-+static int jhb100_sio_probe(struct platform_device *pdev)
++static u8 starfive_kcs_inb(struct kcs_bmc_device *kcs_bmc, u32 reg)
 +{
-+	const struct jhb100_sio_func *func;
-+	struct device *dev = &pdev->dev;
-+	unsigned int index, i;
-+	struct resource *mem;
++	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
++	u32 val = 0;
 +	int rc;
 +
-+	/*
-+	 * The registers are not mapped here, the driver of each function maps
-+	 * the register window of its instance.
-+	 */
-+	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!mem || resource_size(mem) < JHB100_SIO_SIZE)
-+		return dev_err_probe(dev, -EINVAL, "Invalid register window\n");
++	rc = regmap_read(priv->map, reg, &val);
++	WARN(rc != 0, "regmap_read() failed: %d\n", rc);
 +
-+	rc = jhb100_sio_get_index(dev, mem->start, &index);
-+	if (rc)
-+		return dev_err_probe(dev, rc, "Unknown SIO block %pR\n", mem);
++	return rc == 0 ? (u8)val : 0;
++}
 +
-+	for (i = 0; i < ARRAY_SIZE(jhb100_sio_funcs); i++) {
-+		func = &jhb100_sio_funcs[i];
++static void starfive_kcs_outb(struct kcs_bmc_device *kcs_bmc, u32 reg, u8 data)
++{
++	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
++	int rc;
 +
-+		rc = devm_mfd_add_devices(dev, index * func->num_cells,
-+					  func->cells, func->num_cells, mem, 0,
-+					  NULL);
-+		if (rc)
-+			return dev_err_probe(dev, rc, "Failed to add %s devices\n",
-+					     func->cells->name);
-+	}
++	rc = regmap_write(priv->map, reg, data);
++	WARN(rc != 0, "regmap_write() failed: %d\n", rc);
++}
++
++static void starfive_kcs_updateb(struct kcs_bmc_device *kcs_bmc,
++				 u32 reg, u8 mask, u8 data)
++{
++	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
++	int rc;
++
++	rc = regmap_update_bits(priv->map, reg, mask, data);
++	WARN(rc != 0, "regmap_update_bits() failed: %d\n", rc);
++}
++
++/*
++ * Write the shadow of the enable bits to KCS_INT. KCS_INT_IBF_STS is a
++ * read-only mirror of the IBF flag in KCS_STS, which the hardware clears
++ * once KCS_DI has been read, so only the enable bits are ever written.
++ */
++static void starfive_kcs_write_ie(struct starfive_kcs_bmc *priv)
++{
++	int rc;
++
++	lockdep_assert_held(&priv->ie_lock);
++
++	rc = regmap_write(priv->map, KCS_INT, priv->ie_en);
++	WARN(rc != 0, "regmap_write() failed: %d\n", rc);
++}
++
++static void starfive_kcs_irq_mask_update(struct kcs_bmc_device *kcs_bmc,
++					 u8 mask, u8 state)
++{
++	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
++	unsigned long flags;
++
++	/* The hardware has no OBE interrupt */
++	if (!(mask & KCS_BMC_EVENT_TYPE_IBF))
++		return;
++
++	spin_lock_irqsave(&priv->ie_lock, flags);
++	if (state & KCS_BMC_EVENT_TYPE_IBF)
++		priv->ie_en |= KCS_INT_IBF_EN;
++	else
++		priv->ie_en &= ~KCS_INT_IBF_EN;
++	starfive_kcs_write_ie(priv);
++	spin_unlock_irqrestore(&priv->ie_lock, flags);
++}
++
++static void starfive_kcs_hw_init(struct starfive_kcs_bmc *priv)
++{
++	unsigned long flags;
++
++	/* Restore the enables, e.g. after an eSPI bus reset */
++	spin_lock_irqsave(&priv->ie_lock, flags);
++	starfive_kcs_write_ie(priv);
++	spin_unlock_irqrestore(&priv->ie_lock, flags);
++}
++
++static irqreturn_t starfive_kcs_irq(int irq, void *arg)
++{
++	/* The interrupt deasserts once the client has read IDR */
++	return kcs_bmc_handle_event(arg);
++}
++
++/*
++ * "espi" is a dedicated interrupt line which carries a single event: the
++ * host has de-asserted the eSPI bus reset of the SIO block this channel
++ * belongs to. The line is requested with IRQF_SHARED only because every
++ * function of that SIO block (KCS, BT, mailbox, ...) listens to the same
++ * event and has to reprogram its own registers when it fires. It is not
++ * shared with unrelated interrupt sources and there is no per-function
++ * status bit to test, so each occurrence is relevant to all handlers and is
++ * claimed unconditionally. Rewriting KCS_INT from the shadow is idempotent.
++ */
++static irqreturn_t starfive_espi_rst_deassert_irq(int irq, void *arg)
++{
++	struct kcs_bmc_device *kcs_bmc = arg;
++	struct starfive_kcs_bmc *priv = to_starfive_kcs_bmc(kcs_bmc);
++
++	starfive_kcs_hw_init(priv);
++
++	return IRQ_HANDLED;
++}
++
++/*
++ * The cells of the SIO driver have no interrupt resources. The interrupts are
++ * those of the SIO block: "kcs<n>" for channel <n> of the block, which is the
++ * id of the cell, and "espi".
++ */
++static int starfive_kcs_config_irq(struct kcs_bmc_device *kcs_bmc,
++				   struct platform_device *pdev)
++{
++	struct platform_device *sio = to_platform_device(pdev->dev.parent);
++	const struct mfd_cell *cell = mfd_get_cell(pdev);
++	struct device *dev = &pdev->dev;
++	char name[16];
++	int rc, irq;
++
++	if (!cell)
++		return -ENODEV;
++
++	snprintf(name, sizeof(name), "kcs%d", cell->id);
++	irq = platform_get_irq_byname(sio, name);
++	if (irq < 0)
++		return irq;
++
++	rc = devm_request_irq(dev, irq, starfive_kcs_irq, 0,
++			      dev_name(dev), kcs_bmc);
++	if (rc < 0)
++		return dev_err_probe(dev, rc,
++				     "Unable to request kcs IRQ %d\n", irq);
++
++	irq = platform_get_irq_byname(sio, "espi");
++	if (irq < 0)
++		return irq;
++
++	rc = devm_request_irq(dev, irq, starfive_espi_rst_deassert_irq,
++			      IRQF_SHARED | IRQF_TRIGGER_RISING,
++			      dev_name(dev), kcs_bmc);
++	if (rc < 0)
++		return dev_err_probe(dev, rc,
++				     "Unable to request espi reset IRQ %d\n", irq);
 +
 +	return 0;
 +}
 +
-+static const resource_size_t jhb100_sio_bases[] = {
-+	0x10582000,
-+	0x10d82000,
++static const struct regmap_config starfive_kcs_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = KCS_INT,
 +};
 +
-+static const struct jhb100_sio_soc_data jhb100_sio_soc_data = {
-+	.bases = jhb100_sio_bases,
-+	.num_bases = ARRAY_SIZE(jhb100_sio_bases),
++static const struct kcs_bmc_device_ops starfive_kcs_ops = {
++	.irq_mask_update = starfive_kcs_irq_mask_update,
++	.io_inputb = starfive_kcs_inb,
++	.io_outputb = starfive_kcs_outb,
++	.io_updateb = starfive_kcs_updateb,
 +};
 +
-+static const struct of_device_id jhb100_sio_match[] = {
-+	{ .compatible = "starfive,jhb100-sio", .data = &jhb100_sio_soc_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, jhb100_sio_match);
++static int starfive_kcs_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct starfive_kcs_bmc *priv;
++	struct kcs_bmc_device *kcs_bmc;
++	void __iomem *base;
++	int rc;
 +
-+static struct platform_driver jhb100_sio_driver = {
++	if (pdev->id < 0)
++		return dev_err_probe(dev, -EINVAL, "Unable to determine the channel\n");
++
++	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	spin_lock_init(&priv->ie_lock);
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	priv->map = devm_regmap_init_mmio(dev, base, &starfive_kcs_regmap_config);
++	if (IS_ERR(priv->map))
++		return dev_err_probe(dev, PTR_ERR(priv->map),
++				     "Couldn't create regmap\n");
++
++	kcs_bmc = &priv->kcs_bmc;
++	kcs_bmc->dev = dev;
++	kcs_bmc->channel = pdev->id;
++	kcs_bmc->ioreg.idr = KCS_DI;
++	kcs_bmc->ioreg.odr = KCS_DO;
++	kcs_bmc->ioreg.str = KCS_STS;
++	kcs_bmc->ops = &starfive_kcs_ops;
++
++	platform_set_drvdata(pdev, priv);
++
++	starfive_kcs_hw_init(priv);
++	rc = starfive_kcs_config_irq(kcs_bmc, pdev);
++	if (rc)
++		return rc;
++
++	rc = kcs_bmc_add_device(kcs_bmc);
++	if (rc)
++		return dev_err_probe(dev, rc, "Failed to register channel %u\n",
++				     kcs_bmc->channel);
++
++	dev_dbg(dev, "Channel=%u idr=0x%x odr=0x%x str=0x%x\n",
++		kcs_bmc->channel, kcs_bmc->ioreg.idr, kcs_bmc->ioreg.odr,
++		kcs_bmc->ioreg.str);
++
++	return 0;
++}
++
++static void starfive_kcs_remove(struct platform_device *pdev)
++{
++	struct starfive_kcs_bmc *priv = platform_get_drvdata(pdev);
++	struct kcs_bmc_device *kcs_bmc = &priv->kcs_bmc;
++
++	kcs_bmc_remove_device(kcs_bmc);
++
++	starfive_kcs_irq_mask_update(kcs_bmc,
++				     (KCS_BMC_EVENT_TYPE_IBF |
++				      KCS_BMC_EVENT_TYPE_OBE),
++				     0);
++}
++
++static struct platform_driver starfive_kcs_bmc_driver = {
 +	.driver = {
-+		.name = "starfive-jhb100-sio",
-+		.of_match_table = jhb100_sio_match,
++		.name		= DEVICE_NAME,
 +		.suppress_bind_attrs = true,
 +	},
-+	.probe = jhb100_sio_probe,
++	.probe	= starfive_kcs_probe,
++	.remove	= starfive_kcs_remove,
 +};
-+module_platform_driver(jhb100_sio_driver);
++module_platform_driver(starfive_kcs_bmc_driver);
 +
++MODULE_ALIAS("platform:" DEVICE_NAME);
 +MODULE_LICENSE("GPL");
 +MODULE_AUTHOR("Mason Huo <mason.huo@starfivetech.com>");
-+MODULE_DESCRIPTION("StarFive JHB100 SuperIO driver");
++MODULE_DESCRIPTION("StarFive device interface to the KCS BMC device");
 -- 
 2.50.1
 
