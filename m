@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412240;
-	b=1xbgPi3X/FaV/ed2hQE3lEXLNLs9tyIqzGY1cqWLn5h5oXBQHdrY8q/u+qnFKO2JRXbc
-	 aWxTY1UJV+GOAtugLvsYkM59f52ijiaEJugl0b3zeZOZbxJx1fwbuDmhO4iyTWYaRwpZH
-	 PddQpnb1PioPGFPa+45Znatq4uqZmHRWN2jYwV6nWXRVeYOhcy3qzkvrWjwQlBQ2BX+RG
-	 tKwVhUNgamnF7mi3WqzmNc9snHnFDJJRFa0oQhj5mAQpymVLJ2qYd6Zko9EZtS94ao/zk
-	 yPHSa7Y+QPpBUariAfNn98sdaO6gUOhGkABTcPfMuP0mDiT7DG54ZBH0R5XpRq5F/vA==
+	t=1797412252;
+	b=F1XYYhvgGI0Ehdl4CFHivYcZaQQLPuuqGn/d4pVovGMyUMjPLo/FI61M6ah+vXuksn/0
+	 bfGqgiLZQFaGm2PMSOsyh6rOMjbEnr8LMLRzyxqURF78Y2sZL3+uRCiFZZv51m4RnRCU4
+	 GQj/Kc3yJ9cNFaBg+MyetgggeevIketD9a9jLmLJAB+/j2xm3033a0KsmZnB7eVodiVKr
+	 tKe/AjvGO225Jj0/Lu4R5k7ELbAC+rKLXp4LXovfitXXktpYptOOVhqp8IUES09Dl6rGV
+	 5EWf6Uam4JsY8G7oeVXGV5BaJiQCrwuRVWu3y2SNh0rCRT43W/4TVcLvtWCkLmmBr/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412240;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ni+VAT7uJb4ceKtIiyNQjYorid6uy/M3GiXk1HVsxsY=;
-	b=P/NqEzBjwpMbngxjtvqe1egTT3qCblaovh7iSY86pc6+uSrmQTfFGpAsyf3127Uq8tNr
-	 +P5icuhfHiuSLxSHHd8/7fpUYhd0haxnAh/shiHcORtoiDvqofbr1hmEgg45yNMJRPbjW
-	 ksxaKN04i1ayGrjlBKMkNPg8NUC3qBn8fceCfWCBd4lTruzYBLLNWbZ2Do6df05gO4W7o
-	 Cb4OHZcguuIhTX0dT1/ImdN71lJAQwDrPiuYf7xlmGZPl5yxGJNf5Y8bMuNv/ARBVzfMm
-	 TwJK50J7Au5KVcUl95yPdfI3wc0+ZButRBMFR1UNavfgVHZmoYrwLPwJIvapLKn4+ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412252;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AnCPN9rmZi9THDpdtZ8+6o+m1T3KmJ4LbdzAawRixN8=;
+	b=eNe6zkyP8qmuCUHTadtUepKj5/+KrdcqkK4+ZTMWubezblxbckrhsH7vfzEtv34Z+oGp
+	 foLbh3sQFILBUxgd54t6GX+iAwmmBsmtiOG9PmB1nTJ0aXWaM8DaM+qFCSRXNjwHhNdco
+	 RwhWSplfw9BdtSqhh6YMhrbMin8nmlL4pGTL9TMmpDCQqM+uW0nyNQPh7UkB0XkYR5sJr
+	 5S61GLPVHBsLr0DKoeSUgeFxtJTEqncOJz8hJaRhKP2whNVJNGTexzW3pPScoJyhBI9as
+	 qpubcgwb0usBUxKVqQe5QBYO4RYCPtApYqKNtXB35iJcIo4SE94ZZrGS2NQTQROUgoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i4bL/5/V";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjC7o+4b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A41606A31F;
-	Wed, 16 Dec 2026 09:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3294A606A31F
+	for <mfd@lists.linux.dev>; Wed, 16 Dec 2026 09:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4bL/5/V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18BB1F01562;
-	Wed, 16 Dec 2026 09:10:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjC7o+4b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8351F00936;
+	Wed, 16 Dec 2026 09:10:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412240;
-	bh=ni+VAT7uJb4ceKtIiyNQjYorid6uy/M3GiXk1HVsxsY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=i4bL/5/Vco0w/qaxzZQSL9gSSiv3diGCr0tcEivgwqfLUy1UgZdNK/RPBeoay62hf
-	 QuJrQFIK7v3BBO5/Vlvhr/QTTKHyr1q1a60kxFoXppoK0/H3QR1snt3S1AVaFK0Hl5
-	 qYcCUuD50wc0mAr8iiK9TU08uMSboi53woPpdqvPzmgRVB1PfagX5j8Zir2M/5lE6m
-	 1FGE257VLvCSPeIvaEgXxKOwVglIAJj+h7d2M/JZXhkr5Oa9SlgrCbVabn8r/t2T/U
-	 zgOoRiIye6hiRRDCSZUOZmZY+ys4RZg9xdf6FHaaTpRxuG9JMurPCCuGZOQcvIa6VM
-	 4TtHbgaADB/6w==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Chrispine Tinega <dev@chrispinetinega.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Jerome Neanne <jerome.neanne@baylibre.com>, 
- Markus Schneider-Pargmann <msp@baylibre.com>, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-omap@vger.kernel.org, mfd@lists.linux.dev
-In-Reply-To: <20261202172935.1641341-1-dev@chrispinetinega.com>
-References: <20261202172935.1641341-1-dev@chrispinetinega.com>
-Subject: Re: [PATCH v3 0/3] mfd: tps65219: Let a board run past the warm
- threshold
-Message-Id: <179741223509.26170.13572987733379177074.b4-ty@b4>
-Date: Wed, 16 Dec 2026 09:10:35 +0000
+	s=k20260515; t=1797412251;
+	bh=AnCPN9rmZi9THDpdtZ8+6o+m1T3KmJ4LbdzAawRixN8=;
+	h=From:To:Cc:Subject:Date;
+	b=kjC7o+4bhJuq+8mhrIPfZKPOkADbUoT6t4HDwaWhZtV7OvUh89ahzPv/uZJfP3eyR
+	 PJd//CjaaicywpoM2a4mFoRev0UnmZ3ColedPYxsnEIFvexBajMhUxul8FRvN6WqI/
+	 uezD3vGNHBZrs419VRKcvounoZEBWYjuDcRAViaxm8dcERNd2Dq+XQ83S/XZfSGzpY
+	 1mq+JboMY261NAVWsHwFwQx0mVT/FFwLEYHyzeR8nj+VhXcgn5OWuegVaj58RQ6RGQ
+	 qGTdJ7awo+P6N/yqLd7siDecxAMy7m51HPpoB60FOm3LfnFxHFkr5utQ26Lz38c5QW
+	 uI+2reHfZfMYA==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: Lee Jones <lee@kernel.org>,
+	=?UTF-8?q?J=C3=A9r=C3=A9mie=20Dautheribes?= <jeremie.dautheribes@bootlin.com>,
+	Thomas Perrot <thomas.perrot@bootlin.com>
+Cc: mfd@lists.linux.dev,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [PATCH] mfd: MFD_AAEON_MCU should depend on ARCH_MXC
+Date: Wed, 16 Dec 2026 10:10:39 +0100
+Message-ID: <a7f340c144fedd36e5cc13cf24d7096cc4404b3f.1797412161.git.geert+renesas@glider.be>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -65,29 +58,33 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
 
-On Wed, 02 Dec 2026 20:29:32 +0300, Chrispine Tinega wrote:
-> The TPS65219 has four die temperature sensors, each with a warm and a
-> hot threshold. With a sensor's warm warning unmasked, the PMIC sequences
-> all its outputs down at the warm threshold, 110 to 130 C. With all four
-> masked, it only reports the warning and powers off at the hot threshold,
-> 130 to 150 C. The masks come from NVM, so a board that wants the second
-> behaviour has to set them on every boot.
-> 
-> [...]
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Applied, thanks!
+The Aaeon SRG-IMX8P onboard microcontroller (MCU) is currently only
+found in i.MX8M-based Standard RISC Gateways.  Hence add a dependency on
+ARCH_MXC, to prevent asking the user about this functionality when
+configuring a kernel without NXP i.MX SoC support.
 
-[1/3] mfd: tps65219: Correct the MASK_EFFECT field of MASK_CONFIG
-      https://git.kernel.org/lee/mfd/c/18a596c2836b
-[2/3] regulator: dt-bindings: ti,tps65219: Add ti,no-warm-shutdown
-      https://git.kernel.org/lee/mfd/c/8b817562fe08
-[3/3] mfd: tps65219: Keep running past the warm threshold when asked
-      https://git.kernel.org/lee/mfd/c/c0cd946d91be
+Fixes: 001731afc45c1d8b ("mfd: aaeon: Add SRG-IMX8P MCU driver")
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+---
+ drivers/mfd/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
---
-Lee Jones [李琼斯]
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 86da51203dc138ba..1b9e207bf4048c21 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -57,6 +57,7 @@ config MFD_ALTERA_SYSMGR
+ config MFD_AAEON_MCU
+ 	tristate "Aaeon SRG-IMX8P MCU Driver"
+ 	depends on I2C
++	depends on ARCH_MXC || COMPILE_TEST
+ 	select MFD_CORE
+ 	select REGMAP
+ 	help
+-- 
+2.43.0
 
