@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797520034;
-	b=SSGV4M1G785Quoty0+/Fd/ClplD2XIpbFIJIHi0gPji+t8HHzIiQ2CowQy8pW6UVVHhH
-	 PO1ztctuQ3Winbp/cLScYUKIyv9EmWblJjyBhC/haAnJHvPa2mreLMcof9j1xQBiTmukc
-	 hxwMj+WXDc1NlJzCFgrz65sY9/9/cdFKqGTpmqJi2rbljCpsHz1UkdzOgymgufHkd4Wx7
-	 qtBlQCjf2oI8UjlUcHfLifyfskPs7Fp7jfP5c95OM2ypx/9HNzTKdbT5z5cnbqBQCk6Pj
-	 L7SB0g86bzvmmPTFPIeTFTQBGy+bZRitlnf3fM7l/vN0laro8Im7EXuvefJKJtW7aUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520034;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Uve8weFy5v1cpexMsAsTLvqKiJTNRo+2rEe4Bg49uHM=;
-	b=vVEJ175YQHNzF4/NFVNGM/jtL4ZluzoawIbDKj3x2BM9cDM3wgsBC6GSkNjQ3wT6rUBI
-	 tWBhl2ic0uowJu5T83KXcZriJprOlr8XNSb0Ef86e7m8rYi7g2OLGjHG16stJUJnEnLLM
-	 Zo5c9ANIjgvvlzGBXy1GRjr13G4TW11JnwhC9AjOJzKp2k7jElY+gwx+buqi4Yvm82o9Y
-	 vuQAZIR5UJiALkh/QJfw3Dv3B/npqv5Gkby3jtb2lihewlAEGFExT9FFVxcAq3fPm7Ba5
-	 GNgZJVc8+hMcAIAOsvelU7ThK3iHmMiUE+k/tBMAOjV42DBCIO/R0rPiuicS455CKnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWMCqoH4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.12.200.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797543438;
+	b=BRHQ4hzs3P9Bw5FMxIlrYhtstAxDgDXy7+ysUCjOTjuujWXF7WpUol+TPnT8pGzoW5b2
+	 Psida76Y+peyIMo/vW++MqJjCgKxJJ16X4KFqMnv0cOlcAyHjWSyzovYsNoB3BDabPCTh
+	 ljv51ebyNRFv4Iyqe+KUqvy8lKBTjRJrOPR8AUfhvjujUr3ssPi3259iaU1NIXCl1aH/a
+	 e5QY867e5VJeVpyP9Dy2HCu3IT9drj2A4MfEkpABozBcliWVriopD7EKsjDaKajuS3+xz
+	 apOTpkxoWc8CjVVWxZ9kMLFAPwBTdPfKCmRl8P5j2LBTSdoWMB2UpLBroOsHwS7n1EA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543438;
+	h=DMARC-Filter:Message-ID:DKIM-Signature:Date:MIME-Version:Subject:To:
+	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Spamd-Bar;
+	bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=;
+	b=I+dlPUNecF6hbQjVixaH7DVn3nkr0nSjtOEuFQV7R767VxSTYZyvG7UatgGdWdxgZkf+
+	 teldJutma9l7Gs421mApYRZQRQkSCMVrMxhgdToPy9XqpCbHl8sRNN9AvtAt8VeOKkT+H
+	 /IzEQO4zcKVPTzuX0JfK9Y5lhGBVO9joOclnEENwQRAWjTZbVjxchXGH40GzpPZ1mEqT3
+	 ZG1BAzWxKQYvnApxmXysxQdHhruQwpQWZZXcl7yg+v0d850+8ycUfBz4WsVJrAq6uk77m
+	 WLdIlZxYGamwnYco3SaEd9x/MvqzL55pLR7Vu0BuQFGxwL1Zp5UBuNnhIB+xri4UUhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rondom.de;
+	spf=pass smtp.mailfrom=rondom.de;
+	dkim=pass header.d=rondom.de header.i=@rondom.de header.a=rsa-sha256 header.s=dkim header.b=cbCB2hlR;
+	arc=none smtp.remote-ip=49.12.200.44
+Received: from non.nonmodosedetiam.net (non.nonmodosedetiam.net [49.12.200.44])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC807606A31D
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 15:07:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC807606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EECE2606A31D
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 21:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EECE2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rondom.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rondom.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWMCqoH4
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d28f75d62so139154066b.0
-        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 07:07:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797520032; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MwixCBXGjlT4dc0H8/MgA+0GMyUFJtoeumROQRUvW8YuO4wRBkYN7QVPaOUkW2mKdG
-         AVTVOvOmzoQ/qzVpjpKB6vBPex8I+8Km4H40bsy463Tr1VsD+hK45Y2vhutq6adW6IoG
-         j4OWUbbJb8rGLgDSkszQ/UTJqkpcnznyZppu83YywxsDZM5cCLanXYxZ4sITubg8x53t
-         CPO+P2+VeNMyChKFq9c5Jk8eDOrLHhN7BIY9ibd2wAdzvk7QGBkRGPaQ5jUk7jrmJJcF
-         oU+IEWIbk74jc/wy1cmVIHJtGFuEQaFA01Qb8cf87t4fLm/ZDS/+99LwVuzFsImn3NRQ
-         ov8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Uve8weFy5v1cpexMsAsTLvqKiJTNRo+2rEe4Bg49uHM=;
-        fh=XEWco95XIadBf0EGuL8SOP3Z9W5WCsqKoveSD4qQrFw=;
-        b=l4RMMJQfU1Y01ltEacp1ApGwp8g0YKOfnMf2fwFH0HXbCzyAykUXzRZ+uipSDdMTHU
-         46Ub4zuhoMtTbtmSMK4RVl9X96ufgdJnsj7576XYKcksL0fCdqbydJ76mBC75n47VPGH
-         Rd/EBys07z2zbhAYdDPW2tDexQiRzCI1sQ+eul23Dh/6nadc2wInuUNYa+ZI+G8yuoPk
-         OR40s34TTWccxhxH/VG/r3skpiXfsdXwK49prM+evtxyQGAJhRcYGCYg2GOBFBQ7dtLI
-         vxOAAmJ7TLvKZmIPdKTmyBZ7UErE8mJszeHdu5/InrgEAaPYwLoQyq8Bu9BUFoQSXYUV
-         RDpg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797520032; x=1798124832; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Uve8weFy5v1cpexMsAsTLvqKiJTNRo+2rEe4Bg49uHM=;
-        b=IWMCqoH4usTV+0Lt0lgW7dFS2luepNzt5/dMTpZY90B5rVEwLsCsqk10YOd84YkXwf
-         3/JxykPQ27hHYUQO97+RduEjCj6CyUudppdDykBQ5bT1ReQM4PwEP42gyA+MXIat7/dX
-         jdH5h/uMAwS2LG4kZVzvASXPEfO4b90756PYwq5fltboRvBWTawTKIhDo6aJEpi2kNXh
-         4/nd82UIlRWneCXxtO9f2aFxaXtERHX4Pxy7sqAFX16EGs7ndEmwczff9pjnhpHsCrIc
-         D3N2oyQPDhk4UJVUP+NL1Ir6Z7n1FnLXVc22SlUgkDROv0aF8RKcGcM8D6XW62ksaz4S
-         zHNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797520032; x=1798124832;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Uve8weFy5v1cpexMsAsTLvqKiJTNRo+2rEe4Bg49uHM=;
-        b=Wg3TdSjSCdR/6e/6VYRIPsngQYNUtUhULrDi6I1SiapD8ghrnrQqmDsVBdkv9NhSpF
-         ZSOjOB0xrUScDvG1vNvlRnGokYuP42Dy6RXl5b6H+IWiqazE2qqlgjwOmj+jJOgITG60
-         8ies1xqjgIkISTrvVP7bjsaF83G06tFWizLIRedzA0gXeIjcm/h1U8U7MQ+sis2xMkN6
-         7d2HHXOTeXF8FRB/rb6BM8JMC9UV0L616D3ZBlyZ8L18PQJjmNyfMPeF6cOwMf8a26Pw
-         B5aXqDVyMFhnNf+BZcHdVcdD5FssmwtwwKfH/wytMVSzKUgzNy2cEXmrQGBNhnnMxSbV
-         63JA==
-X-Gm-Message-State: AB4q+uHCNPud+MHaf7hVjR3kYbyaj72A9r7AydCnFjp+BYAeFuz74SQj
-	j71b7gd+IJRWu38QcfyF0txePGWoz6iCbs8sg4wWfjncLtrgYqZJ9uexlkqzuf738uXbSNXOqWT
-	7TcHHcbKlQvQx0tWeWgogtUNCsoSmAj0=
-X-Gm-Gg: AZFdTZd6ZX02dWqwQ9qGbwakS/xdc4EZsvmhzdfI8crTxM4kcebh1ycP0hEIyxgFAzv
-	mB75qj6VJgIRMbHkZT6sZfuFqmc2ophai5re0sHUKlKlrpl7Y5B/iXyUqf9Bk4zpxf167/hhxTx
-	dHdQSeh2MOhpXhfgY+4L11qU4pypBjbH2X+Fic5wIG3c+dJugzrusaH6D/XCmCv4fZSjl9tKfpu
-	z0a0/EJ6A7cHmvEXvXEXL3eQEjq2BWKJNPejjV9Egiz2JJp1VsdVtTblYhC0B7gzY9kR+pg9Y4T
-	Tx4CvoZxMxrAqTichFXgwnwTwCIwtYOpUeBks4WGKxrBwxdNtQQq7H134j8Xv+rmof9Zs24XIa2
-	i6XbD9NFq7rVujQxLEvU9DuDCBG08xpgy7QDjoamq1E6tZKUZLzXrzjTPoEavmcWucaCMmQG8el
-	R+V1Kg/wScg1M7DiaYCkwrus5+Fu4JnCHIoNH5EApb
-X-Received: by 2002:a17:907:da9:b0:c55:8fff:b92b with SMTP id
- a640c23a62f3a-c56a36eac08mr156262566b.37.1797520031972; Thu, 17 Dec 2026
- 07:07:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rondom.de header.i=@rondom.de header.a=rsa-sha256 header.s=dkim header.b=cbCB2hlR
+Message-ID: <02ae1a4c-5414-40d1-a134-50c2a30782e6@rondom.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rondom.de; s=dkim;
+	t=1797543429;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=;
+	b=cbCB2hlRcM+xPr2w+PVcNk+yzvUiqX0WfHE0PCvexS1uvbTFitzMP6xe0v3Gdc2GvhJ3mT
+	/bCDjeaqjU2/pbhYEAvmHku+bvdi4yk8zeyAjqU7Raznw6Q9HOz91+Hsq0pBordairisoW
+	EdH/u9lovxOU7a+iGNlGkXIdRP31b2tl5HY5QcTetN/2JEs8ZXLZhd4sGiCwL3+Ykp+b9J
+	HNMc+eSDdB/pSq11Q5Lp+leJk/UnUZkui6K5FtOL19xzQU8N/kMOnsubGlVhLwkY62ioW1
+	f3CJaNJvQjgKTcakUblAnK6eD77Ju1O0W2ceA8aobDk07PsnLLiG/xPXKDuZ9w==
+Authentication-Results: non.nonmodosedetiam.net;
+	auth=pass smtp.mailfrom=rondom@rondom.de
+Date: Thu, 17 Dec 2026 22:37:03 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -103,62 +58,72 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
- <20261215141210.617139-6-jerrysteve1101@gmail.com> <sashiko-outbox-270808@kernel.org>
-In-Reply-To: <sashiko-outbox-270808@kernel.org>
-From: Jun Yan <jerrysteve1101@gmail.com>
-Date: Thu, 17 Dec 2026 23:07:00 +0800
-X-Gm-Features: Aa3M54pj5_ajj5RRh4VNKhb1y_KmAqDsT-cJgzApyrcYFxgRBBOHjx1dfW-XJCg
-Message-ID: <CADOC9A-94K5wVyoo8OwY8YTg7H7p79d6+iW=hzX2ooFxi+KQFA@mail.gmail.com>
-Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG voltage
- range support
-To: sashiko-reviews@lists.linux.dev
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org, lee@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [PATCH v4 3/3] ARM: dts: broadcom: Add ASUS RT-AX56U
+To: Wadim Mueller <wafgo01@gmail.com>, linux-arm-kernel@lists.infradead.org,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ William Zhang <william.zhang@broadcom.com>,
+ Anand Gore <anand.gore@broadcom.com>, Kursad Oney
+ <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>
+Cc: Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261212125311.1494299-1-wafgo01@gmail.com>
+ <20261212125311.1494299-4-wafgo01@gmail.com>
+Content-Language: en-US
+From: Andreas Gnau <rondom@rondom.de>
+In-Reply-To: <20261212125311.1494299-4-wafgo01@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spamd-Bar: -
 
-Hi Sashiko,
+On 12/12/2026 13:53, Wadim Mueller wrote:
+> BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
+> 
+> Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
+> layout). The base MAC address in the CFE NVRAM is described as an NVMEM
+> cell for the Ethernet controller, which will be added together with its
+> binding.
+> 
+> CFE loads and starts the PMC firmware at 0x4000000, so this memory is
+> reserved.
+> 
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+> <snip>
+> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+> new file mode 100644
+> index 000000000000..329b79bbcb1c
+> --- /dev/null
+> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+> @@ -0,0 +1,150 @@
+> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+> +/*
+> + * ASUS RT-AX56U (BCM6755, BCM47622 family)
+> + *
+> + * Author: Wadim Mueller <wafgo01@gmail.com>
+> + *
+> + * Stock CFE has no PSCI, so the SoC uses brcm,bca-smp for the secondary CPUs.
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "bcm47622.dtsi"
+> +
+> +/ {
+> +	model = "ASUS RT-AX56U";
+> +	compatible = "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcmbca";
+> +
+Not sure what others think, but given that you followed Williams 
+suggestion, wouldn't the following compatible represent things more 
+accurately:
 
-> [Severity: Low]
-> Should sc8886_vbus_get_voltage() clamp the DAC voltage to
-> [SC8886_OTG_VOLT_MIN_UV, pdata->otg_low_max_uv] before adding
-> SC8886_OTG_VOLT_OFFSET_UV?
->
-> SC8886_OTG_VOLT_MASK spans 0 to 32.76 V, wider than the 3.00-19.52 V
-> (SC8886) and 3.00-22.72 V (SC8886S) low-range limits.  If BQ25703_OTG_VOLT
-> holds an out-of-range code from reset or firmware, this reports a value
-> outside the regulator range and can trigger reprogramming during probe.
->
+     "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcm47622", "brcm,bcmbca"
+?
 
-This matches what Weihong Guan observed on SC8886 hardware:
-with OTG_VOLT = 0x0000 and the range bit clear, the getter reported
-1.28 V. The datasheet says out-of-range DAC commands are ignored, so such
-a code does not represent a valid output voltage.
-
-Out-of-range values should return -ENOTRECOVERABLE instead, including the
-0x00 reset value; regulator core then programs a valid voltage from the
-DT constraints during probe.
-
-Will fix in v4.
-
-> [Severity: Low]
-> Is this comment accurate about the intermediate voltage staying below the
-> target?
->
-> Setting SC8886_OTG_RANGE_LOW first drops the output to V_old - 1.28 V
-> while BQ25703_OTG_VOLT still holds old_field.  Whenever V_old exceeds
-> V_new + 1.28 V (e.g. 5.00 V to 3.00 V passes through 3.72 V), that
-> intermediate voltage is above the target.
->
-> The write order keeps the intermediate voltage below V_old to avoid
-> overshooting rather than below the target; the commit message has the
-> same wording.
->
-
-Agreed, the comment was inaccurate. The write order still avoids the
-+1.28 V step above the old or new voltage, but for the low range the
-intermediate is V_old - 1.28 V, not necessarily below the target.
-Will fix in v4.
-
-Regards,
-Jun
+ > <snip>
