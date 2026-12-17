@@ -1,19 +1,19 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.130
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797468435;
-	b=xC60H2oX68T8utS+aOzHzYqfo8/HsPipQWHrSWyA5z8QPg1yMc303rNx84uu6S0KKGbQ
-	 avT/wjt5J4dWoxlRhvV7EWID8Yl2TTb7172o12ABpXRvV1ENGJpWjAQk4KYzctJKxusiQ
-	 S6VAmpkjMWa8kGf5I+0aKC9ycHK4oy0Z5mf5NkoA1BhTdbKu6KY7aAP6cfrrzFIyfY54d
-	 qVWtdkwigZoKgfKltr+e8QQifwRz+7i0y6RYc547IaFC0b5i/SlJYvgBF2EnRQDa4w6b8
-	 oPCr0vdp2NvrAR4lQVxfbKMYL9bxXWhc8DlSzWgd47wxQO0rnXyPWmnYoyCj7x+rVBw==
+	t=1797468436;
+	b=adfMgrfSn3hJOMR6NUrhb5IMON2Rwgc7U9SdroVKXyAKMq+pNlDXRG+s52XOqPCkvJWJ
+	 OFtRJ3aUJRAWgG1aFocsRtWwQaAsDUrXEaOWssBBbexVPOTLuYMK+E1VYN43HmDzUlBb6
+	 +P4c/e1H6Me1Jqw+J434+fW5wzof/niuYJdiSD/N1k//6t8jI4qf7fnOuqQOttNtPadFE
+	 PZdnbg5L2yZJD7C13bNgn+u0LGgGqEj0Vd5v0xHnrfvSAsJdTWvIsZBnPUVO6KtDBeGxr
+	 /ZvsW3hy5zTtIQeMPD3TsSEbmqqGjZNjwvX2x57fjxjh5hZ4/eTwW2Z/sESGFaB99Jw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468436;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -23,12 +23,12 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VIX3du+8AENlsvVtJohq4YhXLsNKzgpfsVINjIa1/wo=;
-	b=SWD+VbgwL0sS8Oh1mGOwsN1YAXE4egAL3KiwDYbo56nsL6t5fHNW1wQ4EmmsOSFrkiAg
-	 S+yiCe4+Xy7DZUa/yR4iaTrBdQgK5qG8VHDRjHqIdGx2ApzQdnhLwsuw27UHSU/nR4Bir
-	 DvLfZGJhkA5CqkB5jePlVoGl0W3DXl4QSOshzUS7wbuUMYaBLLoCvYi9xbtqGGxaQs3IE
-	 sXmHuB59HQF6HZSPfKacIhUsg8vJ26ssSVRsGo+2bcF6TmOGirdTV9zYfhm1TbIxFC0Jo
-	 xMWof6QtTQG2mAzK82sYXQXCntzTz9OGrMFwioREd0M6Qr9ZrX7nkw/32rzZBB6U0Vw==
+	bh=ONVD6ClgDrH+HDCbDg+3W7w62CEwZdiWk0b8e8l/HyM=;
+	b=JFEwb934A9w/60bD6Gxxq0clFwMWf62yeZsrI6dAm78+aqjmgrBqAMTBUHqxkPgXXseE
+	 LdA45iOUTw3T4W3SFN3TIpktN/VXxHcrTgJAOssAhCNEoXEKnggBkXA0TRvN67k9bgWMx
+	 tiIE88+DsPe9xvR5PaxHgAt3A/GMgPsZTjaGSGuFBmXHI6x3PBafb5QTgSg+Vtqmr64tM
+	 v7OY85ZL5nBiXZLnqZfoVy7iELLtOM6wqaQSpJmeRc26oveHBCu/pLUyrjkRrqNEWDLge
+	 gywEzepCCn2Ak0usC9DoFOgmzo/T3Bhc7KSpWZdCZUwBHEWqGVOogDRIpvIlzEacFhg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=starfivetech.com;
 	spf=pass smtp.mailfrom=starfivetech.com;
@@ -36,18 +36,18 @@ ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
 Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2130.outbound.protection.partner.outlook.cn [139.219.146.130])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92741606A320
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 00:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92741606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA274606A32D
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 00:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA274606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=HLw5BxL6hv8E9jQotqQRVliSZpd18T6Jy/jq3b2gSgmCrcnoN8FFqPILE/4Yb5mnQ4V60eZQG0A7szQ/62E361zMe7rE1ETASEJV62IRTo5x+APnMjRuN37p3s+jWnLAHNRbNPo6OYAO7JqcQWdNxaU3/pDoPvqIEE0KXfFcSOOba87yYDzlP+JXhv6dZgkocvSTa6YetpeOM1hqK+RByje9jStXNSkWnd7Bsw/tWfrBvm2Oaa2hA3dCUNQ5kune70Q5b44W4loJltIuPPsZ17g2GgkomhjG2PO15u9ClpzDQwE4YymUTlp0OeAQXY+ey60c3q6ip1UnGz8bXYoGKQ==
+ b=cIZvLutDrOg4dXNAgwzDSyCOJZyBSNWM04TgzZXdW3n/CaRW3IjrA0DxNvLzTYy6wT7MCqh4zPKSVP0fC7Q4rPcdWhAfF71gSIe4g4CF0AyWNQ/ZNGLCzJbEK58SmYq57K/SfG6T3xFABmfJiTWeCfpKVVnNWip2hVSkVWdR1Y9SLs+qTs0CfL9jukB68y2nPftnYa87XQMyHwBlpKjIwbkkiG1Gc0U+sKcKMRrD8Z+UkqspYxYcCGayR037sW15dfRXqNyeMBhK6EEIDgzOt2mqakLRzXzXzMuOoOn/oDxR6SwFqXtuUcH/0piM9Zqn0J/uSDEt61r9rTgaqqW1ZA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VIX3du+8AENlsvVtJohq4YhXLsNKzgpfsVINjIa1/wo=;
- b=HZyEwqYQT1yRUx6PQjyO4QlfV+rcmFhjKuQlKqEtIdRLtX2K47aOBS/rHvX/w9I806cD2OAYj0YgHkxsHhTRI22q52ON7B3cS/nLTYjwrC4VpZgQIdFQ0kgoq7cnQmWJDUyDX3IPwcTeSZEsdjzRcu8tH3T9fcyVXqGBHkLGwj/D3zzMmR3oXl2MtrhMSP+nqvBTzCNxBLbVM1DvPvh3MbBNF1DlkkSnSYpD3LJSgGMSOh5g+KlMUDFHhZErKglqaf3OhZ2a2mR5mORyrClalh6qm1o/4W0D/81J+A1Si6597UMRL1e9Lh32uZ5b1qIJzwsizOFHJZZ0e2Dfi2x24A==
+ bh=ONVD6ClgDrH+HDCbDg+3W7w62CEwZdiWk0b8e8l/HyM=;
+ b=ktgCMXNMIE1drBWYmUJyfjIexz3lRsRuA08Eh5GcMcY8WKlY56XGdSXyRfRSue8vaQ68LGqgolD/74hrCfDWOlnE/pfSILqXJiPJN1eMr93uSuYI9WCbmE163c0LHeLgf+TGBN9bmmmBaFZ0TqWBil7hS2ltIsZwTd087cws+hK4W/oaBcHAWqF0UiMxBrtbnbvvutrEd8KQLGBBKss90XlaX+u4M9il5bgIDms7Hk1hEBzz3rQY/qP/L/rIcy4TaBzLOEFAhnhKSkvihr9qH3mKFAsJhVLlbn7jL/VuUtl+gqNbOp6l5WIdo1cyXwRAYALyEZ1xRIJgOdFDnn48EA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -70,10 +70,12 @@ Cc: mfd@lists.linux.dev,
 	devicetree@vger.kernel.org,
 	openipmi-developer@lists.sourceforge.net,
 	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v1 0/2] ipmi: Add StarFive JHB100 BT BMC driver
-Date: Thu, 17 Dec 2026 08:46:49 +0800
-Message-ID: <20261217004651.3318830-1-mason.huo@starfivetech.com>
+Subject: [PATCH v1 1/2] mfd: starfive-jhb100-sio: Add the BT channels
+Date: Thu, 17 Dec 2026 08:46:50 +0800
+Message-ID: <20261217004651.3318830-2-mason.huo@starfivetech.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217004651.3318830-1-mason.huo@starfivetech.com>
+References: <20261217004651.3318830-1-mason.huo@starfivetech.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: ZQ0PR01CA0017.CHNPR01.prod.partner.outlook.cn
@@ -90,85 +92,119 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0548:EE_
-X-MS-Office365-Filtering-Correlation-Id: 210e3449-5adb-46c6-a4c5-08df5bd74427
+X-MS-Office365-Filtering-Correlation-Id: ddf25bfb-481b-430f-229c-08df5bd7447c
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|376014|23010399003|366016|1800799024|18002099003|38350700014|10067099003|261021135927099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|6133799003|56012099006;
+	BCL:0;ARA:13230040|52116014|376014|23010399003|366016|1800799024|18002099003|22082099003|38350700014|10067099003|261022075727099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|6133799003|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	4E1t12XIe7fGAyiWEh6nmBqoT3WBaip+Kse5ImHChTShLSSZ6k2o/+1ocXaHvky/nQn0lt3aZC0zziisvGCCHU+fPnT/xRaZcdZR20enzgFaSgUyG2dzynAe2hoEBTlTQsBDq94hJXOepSbQ1EyloElArns+rh+kylseDbjNktMRN30O2zHx/lhdofbJKW8G3Q8eZjYndWhyI1iDVngeRszsgbYkytK3UphkWCfESLxZoxWbsO46D0kyAYx4S4nsjxR1Wi2DVMafZgYu98Z6V22yIgI2G5P2i19/xlyd7nokHgz4ogQkGDcOV1E2uQWRIoOuxIqZXpnuq6iJkkJaicz1FyRCfOHJRhQnWdbhSRrEDPToxcrsWZ3hqIqoYBwaR4KM1jjfYoljBds36icoX7cBDd4g/D05e5/4HbUWPn270NL5w8Uv+cJgjG4qCyPNJJZALROuaZPrjQn976yJAnpXhwsewfG3fmOlfhfrWWxJqA4hNtJFSbaw78iClMouaW2GH0u6IJKeGd4Oj8WFB/+CqzgsJnIC2qTe3PlDUp6eCrUrkTuujgpu7a+wvUZx
+	TNwSDemMkWzCTRLBGpT7VzjZFtohreSv2LgzagNJOcCaA+zOYAJXiKy1CaHoyQI8YKIHWjIzYnDD/4Ov8P97IVWIefl3Y2HIapbf61QuLZh82O4EI8qvN4cQG2NCAM25i++Uv21CkK+2yjBDa3M61DnbZpus2Aa7IcF8B8Wp0tPMI7R90/BeB9usrYWLOcVWnGUFiYf1pxalI2COqRlL/FOgYsr3fL8oQ6EZd1HmU6OBALD1iyvFO22R1G3m2SVTWS86vh5W1cdLnQLhTsdcnvHLtKhlxO1QH8iMK//8Vc3rzJ5C8WAcOwXysWi7/0hF/nnzl1Cf0HypijbhAGEdfMg28vS4yfIvnDbZ6Or6HnIcU6JGcH94Xzde/gTvLE5htbqBCjK/0+vlsgO6jMdzPQpq1VxEE3FseaTonLhwRny1Rh1Bm+3YyOaOnpbQtDc7x3FH5TEEWp6t86FBgafQ9dXDHA85h7zRpACQcodkI04FNWtjX6Pmgjqh7auM8XJDrlm0w49BC2lqXkP71SDHn0Jy/YqaGDL6Pa4WTrZpfFkCQydorGWQRNcOjLnTC004
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(23010399003)(366016)(1800799024)(18002099003)(38350700014)(10067099003)(261021135927099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(23010399003)(366016)(1800799024)(18002099003)(22082099003)(38350700014)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?K3ltxlRNxZ3JuzW2lzj07OkT0RZYsrLAXE+Ruhbm/OBxOdVkQPFpaUNz+uik?=
- =?us-ascii?Q?KLpZIo8oNP8ZtA01i1QbudEEdSoDmk7JWZAf6s0fypoaku8XO7sTRGw2cVeg?=
- =?us-ascii?Q?z35ty3Zl/spfj8v9omUgVKskfK1IY8ngfw1JvCX1HWY31B0zxE/6w0evB48E?=
- =?us-ascii?Q?ykxYkdQ7KbIpJe30V8/YI9sHKQZuX6Lf+4Ll2A1Sc380+XxLPOvqgZ+xwfbc?=
- =?us-ascii?Q?owdmw81cAh3bIuEuJciILBUkUXY5jtlsRtWdFSDTvTZzZvVYrWFBcP//Ic0F?=
- =?us-ascii?Q?PM8iABMdf8M3vxTxGzQ6gZVOXLx9RT5F6yxK5KuM5ARf8bwzoazY5cwL0ugX?=
- =?us-ascii?Q?65H3f6finG0MJAqzG9kcoI08vDmv6vX28dQjXf9MF1WXSsxUOZ38C9TcuO7p?=
- =?us-ascii?Q?lg3BceLm04AfGxlqbNiK7zr+j0dMpSdyzaq9JCxn2C9qjBuEnLUJhPBQDw/i?=
- =?us-ascii?Q?XcPRWEKXBm492mZIJNexjQIBAQjuArVXoSetpK2cMlX3R81uHkpU5f1LD46r?=
- =?us-ascii?Q?dytZGUsuliurvqSQEBpQQA2uMtV5/e6wTBbr2bgF3FBpsS+Qih++XAptMPVT?=
- =?us-ascii?Q?YnHTznS9n4LYIceSkuj7kd8Ag9mu3HTPGARAed8ffibvcXFobB22GfVkubSa?=
- =?us-ascii?Q?Uan/LBD4lCEaUfdoASFwBVfk++mC1A5YzPZDODF3kvIpKUvthpz4ebOdlihV?=
- =?us-ascii?Q?0iA8V8hmTlFL9d8nHviSOhOihGS6SXQCVNn4qXJ+oTVD7bpFLTSGfc6t9gy4?=
- =?us-ascii?Q?61f2RwMQy9l1Yf3chRiH2hR/1IevjPZuO7Jg40+8+u4M+1QiXj1LI0sXn9tn?=
- =?us-ascii?Q?sfBnE3QF5m1ZWboDxI+reSfZQxD5AIB/G3xgZ/PjISNflEkFVj6lTjPRF6Ep?=
- =?us-ascii?Q?nqzbgcS0TSWXSW4jlETsttmjG9PKgrF+R7L0N+yKooVLnGyuCf/M1XRv3oLH?=
- =?us-ascii?Q?seHN4PKl0ttTw/okJkr3tSTbMaSCDlrz7YlEm8LvmXLRPqvOplUFxWXaaeGf?=
- =?us-ascii?Q?4bQUP8HmGHhHSU/TMvpB63FSb1qYZnM1cfCgiZIfc3R4R/aJ3dbRQWMzU2tE?=
- =?us-ascii?Q?cks4WNpTIDDBSf4V+pRea4ckta3P4UBKwG2GZYbrsfDGZ66JCqmd5+MUrHGr?=
- =?us-ascii?Q?IqERiVQu1LIgGj6JFZolR9od/oLL3fgJT3Yg8Cfu6KboU6FTf55ODjr0GxZe?=
- =?us-ascii?Q?gP0+5kSyj1o7fbfPzmP97jN+k3+bwBiF+Z3q6B31hFSEspE+GP2YbMsL6/bC?=
- =?us-ascii?Q?rp0LKv5WcWbuSG3wby5+3byvq68ew2QhC2GderOgezaNMeHMBEA0gFFwMe8o?=
- =?us-ascii?Q?X28UpbtNc+MDm9jkMzSb+qQmjdfcULMQSSDr6Drb9kxF4/inMZg0XBz3LFGw?=
- =?us-ascii?Q?Zx0V6Z/+AHlOseEjjas52iDIUDTzLzj/eT85Efl8xShCjiTAGTKiHi5b1fVT?=
- =?us-ascii?Q?Qr/a2vh2cfAclI/Z6ExsDFcIwEmVOmRwjQq+LylON+wdFQKl5KYtAojoalOo?=
- =?us-ascii?Q?ywBrLdHFb8VAyx/2hcxhXqkxRETWEh5cEaHUMCvKhFN2GCwT8oOZzkOeD4GB?=
- =?us-ascii?Q?m8UvJBUZ0I6rkjCOPrA9dQVMWwAdenDTj2WeZSZaKB5n0uJmHYXCDjyYOod/?=
- =?us-ascii?Q?UobB4JZPohOz01tYgM+dcF/5zCQZ/tzBb/EmFbzMz/89hYpcMEyzso+hte8I?=
- =?us-ascii?Q?ftaodhYBDedHbQQ8DUqt7EBvhFk5yNK+JdKQ6QXKmPXlYHS3FFSrP6rGn93H?=
- =?us-ascii?Q?FIeVFgpDXutJN8d+dngS8hOjxVlMIEM=3D?=
+	=?us-ascii?Q?/FCnvLUUb6okaHylR7WDcsSHW0mUP8Ln5yofzGAxqHKESKORD/CzpemqoOzm?=
+ =?us-ascii?Q?jkcVrrTN2rhoL2+hKK6IUwMNDkZ6hTAtOqW+DDosLGMLKgHi7rddIlz8+eM/?=
+ =?us-ascii?Q?cukVqATY0V+TXwokE+/GVJz3lg5mYtabQOqltFxr9iIQRJFwosM51IE9gSgq?=
+ =?us-ascii?Q?4RU+hIjSUgbuXE4MjAAu9louQ92lYuGvaBXKHpCh2pL+4M/HDowJgx0jnGdP?=
+ =?us-ascii?Q?etU3v7TNssEwSPwmLfQx7j0yAE8BxZ3Bb49J4cT2omIiUEj8stkoeh2nGgyk?=
+ =?us-ascii?Q?1GwI3loRnhSKDmsX7/1crt1oZBeEYQlQePEqrndJfHmRi7BGzN5SIgouf3Nk?=
+ =?us-ascii?Q?qH6mvIw39/eceXXiFB/JBenZTXkwndzIGjJqBsEmBU2zSHS0qFaefYVr96Fq?=
+ =?us-ascii?Q?UQCoZM9q4IUqI7jR/tnb48hP83e4IRmFfEKNettpPioLE4N+DL3zus4S8PZv?=
+ =?us-ascii?Q?N9zNDhl9SPkO+h+MDbLc9VIYRDXOzxziAcXGrjI6yOyWSst87Uxq473AtYDI?=
+ =?us-ascii?Q?FMX4e2wXz6VEj6UXzJ9F4E2GscX6i+uuu5vUFPvaf419dlCyHwyGBI0VG77N?=
+ =?us-ascii?Q?U8qviRN/55wkinLrdRT68NJ91ZpwbKs/G0SeZoBfyyI0QXrI6jBTiIAfwD+r?=
+ =?us-ascii?Q?x5A94amw8HMyXzxWr5XVYbmEa+6JXx4S3DmeHpS46sdGD/n3q9r0NJX4hsT6?=
+ =?us-ascii?Q?bZRgXw3rGQZ8hRY0+Tm5GODaYK0oMB8Iz+Jh5plNUC9yMGGpmMEM53DU7x0M?=
+ =?us-ascii?Q?bmFzSXeaZ22iHg0hdmwyuDSQamyQUqE963avQzQsiK0TiaGWgx2sDrarmyNF?=
+ =?us-ascii?Q?ARlExpPrdEoPh/KeHqthwg1eYvndZFcLgZs3O5bjx5ZVPsehw06wHXjY1riE?=
+ =?us-ascii?Q?9tQoCWwFmslN35mLa3jJ4biCMDZdBh/rBaTKhnm0n9fIx8j5w+FwCOjROh2H?=
+ =?us-ascii?Q?/WgoZACoA9R75wLankX1zEkyBdpCgbFhuHXbvR6ZJ2WAUPeE2/bNbWLJHbKg?=
+ =?us-ascii?Q?iZ/Xajc/1y/Oxudn90n8rH/dRRz/Zh8AhYqdk3jAemzdvbtvQ76iYLRE5Xui?=
+ =?us-ascii?Q?/5gqC+T6fvHsxrD336mfG8K26RsJimrU5x7joFsNtoXv3qeqCYGZZtnADH1d?=
+ =?us-ascii?Q?W6gaHjFyQJ59TvKRhfYNUvA0+3hNeSkfD7p3U17+Pid9ozacd9/8PIHveP8x?=
+ =?us-ascii?Q?IT+2ckGhQodSgtrlMWh4Gb/YsDCcI0R7sDoMIVxlNsfa4//2Ht/wJkMppQGT?=
+ =?us-ascii?Q?DeWVmqZ1MEurXMdfPaNTt+RdiIeXf2v4zeiuadVHhTdrwCFf0VD/1Umfw++I?=
+ =?us-ascii?Q?zzKvorHFej4s9+A0WlsbsJ0Taj21Mj/PoTQiFr20xoozn4r4bsb8FZY+1Mtv?=
+ =?us-ascii?Q?I7a2PSDzdjyVchYC2jTgE9idUfmdQ1xKOXVemtTNtx6GrRffI1qNAaMRQrhd?=
+ =?us-ascii?Q?0QeL7eFIG+vri8RvNVo0zKP8Nsbe/YJTGTwsbtDFfewokVggrQBdBEhVXu8I?=
+ =?us-ascii?Q?W+qShxrsjB7sXbJmQi5GwpH9+Pzj3kg29vLqEnQspkLKHeiTls7dGiNYCfq/?=
+ =?us-ascii?Q?hqed/MAgn485QkfzLAfwq8E9XsfPXnNkAU9UQsIJ1S7b8a6HTz8V0geyethA?=
+ =?us-ascii?Q?UEq7w8nN4/NrweGFn3kxWYV0EE2eGyKiO+ve3rCMtn5DcEShEai7cIu/xqc2?=
+ =?us-ascii?Q?J+0eCYmtOU2euhLZ5ubUryUAG+Pd4cuXHbZvIUv78oFJ+BQ10WwmA8n0ZoiD?=
+ =?us-ascii?Q?zHrwqbmfAy/F5/io02xoma1D3JHa7/0=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 210e3449-5adb-46c6-a4c5-08df5bd74427
+X-MS-Exchange-CrossTenant-Network-Message-Id: ddf25bfb-481b-430f-229c-08df5bd7447c
 X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 00:47:03.0306
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 00:47:03.5993
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XJzrB8cJo9YwngZlKqrBMjEKhZQVndxFPIWgax0ut0QhBNyDJojnzIW+2Y/nRT+bbhxBGwqn3G29I+lmWUvc/xSNDVHyLavWz6tmOC8Pqvs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: +9LvBVZlOv6dt3TMnWe4+VdDK9Znk+/SlUC3pk7rdjnkExyg3ES4GsYfPPNkeZwitWYHCXpDecV0fEYQ1kzOOg1+fq4ykLbhpl/rfmD90NY=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0548
 
-This series adds support for the BT (Block Transfer) interface of the
-StarFive JHB100 SoC, a RISC-V SoC used as a BMC on server boards. BT is
-used for in-band IPMI communication between the host and the BMC.
+Every SIO block of the JHB100 SoC provides two IPMI Block Transfer (BT)
+channels, at offsets 0x000 and 0x100 of the block. Register them as
+cells, numbered consecutively over all SIO blocks like the KCS channels,
+so the platform device id of a BT cell is its channel number.
 
-Every SuperIO (SIO) block of the JHB100, which the host accesses over
-the eSPI bus, provides two BT channels. The first patch registers them
-as cells of the SIO MFD driver, the second one adds the BMC-side BT
-driver. It exposes each channel as a misc device, ipmi-bt-host<n>, 
-with the same read/write/poll and BT_BMC_IOCTL_SMS_ATN interface.
+Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
+---
+ drivers/mfd/Kconfig               |  4 ++--
+ drivers/mfd/starfive-jhb100-sio.c | 16 +++++++++++++++-
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
-The series is depends on the StarFive SIO series:
-("Add StarFive JHB100 SuperIO and KCS BMC drivers")
-https://lore.kernel.org/lkml/20261216054829.2287291-1-mason.huo@starfivetech.com/
-
-Mason Huo (2):
-  mfd: starfive-jhb100-sio: Add the BT channels
-  ipmi: add an StarFive BT BMC driver
-
- MAINTAINERS                         |   5 +
- drivers/char/ipmi/Kconfig           |  13 +
- drivers/char/ipmi/Makefile          |   1 +
- drivers/char/ipmi/bt_bmc_starfive.c | 568 ++++++++++++++++++++++++++++
- drivers/mfd/Kconfig                 |   4 +-
- drivers/mfd/starfive-jhb100-sio.c   |  16 +-
- 6 files changed, 604 insertions(+), 3 deletions(-)
- create mode 100644 drivers/char/ipmi/bt_bmc_starfive.c
-
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 3ffa1c2ed81e..34cd3c9845e7 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1640,8 +1640,8 @@ config MFD_STARFIVE_JHB100_SIO
+ 	help
+ 	  Support for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
+ 	  The host accesses them over the eSPI bus. This driver registers the
+-	  functions of each block, e.g. the IPMI KCS channels, which are
+-	  handled by their own drivers.
++	  functions of each block, e.g. the IPMI BT and KCS channels, which
++	  are handled by their own drivers.
+ 
+ 	  This support is also available as a module. If so, the module
+ 	  will be called starfive-jhb100-sio.
+diff --git a/drivers/mfd/starfive-jhb100-sio.c b/drivers/mfd/starfive-jhb100-sio.c
+index 7efc9135705a..395d4375f8e2 100644
+--- a/drivers/mfd/starfive-jhb100-sio.c
++++ b/drivers/mfd/starfive-jhb100-sio.c
+@@ -26,6 +26,19 @@
+  * one instance of the function, and "espi", the eSPI bus reset interrupt, which
+  * all functions of the block share.
+  */
++static const struct resource jhb100_sio_bt0_resources[] = {
++	DEFINE_RES_MEM(0x000, JHB100_SIO_FUNC_SIZE),
++};
++
++static const struct resource jhb100_sio_bt1_resources[] = {
++	DEFINE_RES_MEM(0x100, JHB100_SIO_FUNC_SIZE),
++};
++
++static const struct mfd_cell jhb100_sio_bt_cells[] = {
++	MFD_CELL_BASIC("starfive-bt-bmc", jhb100_sio_bt0_resources, NULL, 0, 0),
++	MFD_CELL_BASIC("starfive-bt-bmc", jhb100_sio_bt1_resources, NULL, 0, 1),
++};
++
+ static const struct resource jhb100_sio_kcs0_resources[] = {
+ 	DEFINE_RES_MEM(0x200, JHB100_SIO_FUNC_SIZE),
+ };
+@@ -63,8 +76,9 @@ struct jhb100_sio_func {
+ 	unsigned int num_cells;
+ };
+ 
+-/* Only the KCS channels are supported so far */
++/* Only the BT and KCS channels are supported so far */
+ static const struct jhb100_sio_func jhb100_sio_funcs[] = {
++	{ jhb100_sio_bt_cells, ARRAY_SIZE(jhb100_sio_bt_cells) },
+ 	{ jhb100_sio_kcs_cells, ARRAY_SIZE(jhb100_sio_kcs_cells) },
+ };
+ 
 -- 
 2.43.0
 
