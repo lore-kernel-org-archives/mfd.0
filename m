@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547668;
-	b=W5y+eGwHMo2YzGGRVSuZUkAE2e/8s9Df7GDkMj2ctXEllqWrsZARHDcn3l7yU84uPMxc
-	 97Q8hh8MvwwUn1B1fK9PloIctbhjgxC5PAywcmu0YghSBsKe5ifmuFzeS0m/M1iaIQCfa
-	 W9egTtcylpdUkC0fyqGeWPgGMlm83wbHokm3E0inIhmr53jYBuboQxGZBbQWu+77KYSMo
-	 teJ3XyBNaG9O2h46jcsqHt5pB8NSP0VSL8X5pp+9BYA8+6PT1wOilrShMG2t2RYx+Pmwi
-	 WvobBndMtCyINvlEt60mZ4HtGjqoyMQF0IfFQ6qnGWOjTjyCuxQSJT3IRJZirhDhETg==
+	t=1797547685;
+	b=tIjna1dChRq2O8omgHtCLrzYpEFK6+XniwpuQAsJNKexecz6hAtI4bPlQR3t9i8KMAtK
+	 J4/eQUp3GeocjNC0kbYJQR7IIKAZLnIHTwk6Lr4qL5GzyyU6OLaHa4zBAzRQVMm5e9DSm
+	 bntgEzfha7StLjrFcg64fPU3Pl5+XWOKRVdqOzwdIDGDLobfurHJeZ6VymqOk8JHXltN3
+	 hq+28w02cFIocLm2SRkiQAAiDAIsSxPbcPjS5Y80gpHGZlB/8s1Pgp/+MrVfKW4GeE3GW
+	 8yIvEErrvsYo6Y99Lll54Ex/MkIK3QodPF9ITPy4o7BOa3tl/kC9HKtwguCnp+nyZtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547685;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MCudi3kNXrAazDDcaqVeZgYn9xXnONJO7u55zfop7GU=;
-	b=jLAzW6TSlANIJu4GD4kNkEz/Plu8ux+NAI5xFdbQ9rOsyzerX6sdtAsWORtgVIAuQPYN
-	 Kl4wug8R6gyW0f2J1sqVPURP6TgvIovVdOccyOnJ/l0J16gaj1BOJ8epS9FJitIpndgWO
-	 PqySc/xAX/i8yy4cqHK7UBO8qAYCIzwcWrPR/7gMXMZkxccf97E94zpWyXAWypquhXjkV
-	 8XSt1kjesGrHlgeEg5iuywz3eyABBgTXqveJHAAdSfmUEUMUz0j1mOQBlVUKNjC3LihZV
-	 GpVaIQyZPiucV2grr4mFXGShQS9eAG95YrJhd6pQq3luLLkDZlp0jl/VQiAmfT6/dzg==
+	bh=K+6TIuQH+tw++3Ze7aT8CKMtFHV9fFOpuCevBDZeK00=;
+	b=jv9VXPSNjaItcFswclEnlQTbvCspzzAE+lBJL+LxJy5UPQaDFL6fKv1z7XtJECWPFBGJ
+	 c6/TMqFg00XdI4SxWY/usgFSRq5UsCOEADpTXgQIoL9SSPJITQVabNGilBcMOFkpLJ1T6
+	 ht8VF/g4928bj9k1gL1dU/mVhXbbbKXAo3qju3x9FGFudVyrFJLMIq9fgKU4oTrUxwljm
+	 5fqsq+49x4mLSnP5xMDULWNH9xxOxXpW+fqH08o4qTPRJ8K41QIQ1EF6Pfk6ErTugzKOp
+	 LL3P3dJSVbuEvDmqi6Qy6cRMjt21wndjWjgnSwrVnjZDrcET5E6dKsI11NvJTqdud7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EQYUZ/O7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6FmBKYB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97785606A31D;
-	Thu, 17 Dec 2026 22:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011BA606A31D;
+	Thu, 17 Dec 2026 22:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQYUZ/O7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94CE1F000D9;
-	Thu, 17 Dec 2026 22:47:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6FmBKYB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8691F000D9;
+	Thu, 17 Dec 2026 22:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797547668;
-	bh=MCudi3kNXrAazDDcaqVeZgYn9xXnONJO7u55zfop7GU=;
+	s=k20260515; t=1797547684;
+	bh=K+6TIuQH+tw++3Ze7aT8CKMtFHV9fFOpuCevBDZeK00=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EQYUZ/O71h6NaYQtmEOMT9PsVgejBU42PRboXd9iaqy3KNM7mOUaWhVT7GpS+UGg5
-	 pjlLS0Kt1LV2KkwvpNC0MG9E+VbRn9RRCSl2bwE8lvc0aX5KwDf0TLMQshY4+DP6Om
-	 j9SYNcFf7utWUs2fGlnh658geg9o2dtGCOQEhmegDt8AJbKt+S+IL8T4edRLf1ODzu
-	 hpi9aDV5ssN7EYMcgd1bMfaOtizzzlBPzhOVI2iPea8wb5ZGdhPvGX+hU0SwmUPP5L
-	 1RcDI+vl6XGeeAfWMd0bN+00q4DoPzlMmW08nMn3kSDW0rsz3jEBsGucb4Izh3bgRJ
-	 LX51JGiKOBrMw==
-Message-ID: <sashiko-outbox-276347@kernel.org>
+	b=k6FmBKYB6yLg8X+cWdTrNyTOOq/K5WDDXRORPY/yUdTUEKpcs9A0/f7Mb2ZeTFpKu
+	 VacPYYd4C1Qd8WVA4stOwSDA243OwT7soIlGb8qfPqxSfvWKjwscyidsYjZ1L8gmAV
+	 JfsPYIwjmlfiZoUClATMOVWK6/4MKW1p/p0lux3WmZFdzwQIaCJgQf7s6GKnrBmNw1
+	 Ij7xITeogq7/nZJwhraBwf17Hy2Kt6vwVu4UZnt0c5is0LBh2UxDbR7obccEx5kEFg
+	 XlZnFbsy1CAueNvi2hMT0o9GplMByRg5pTcJRAPkcI/GAzPr3gMkSFTfb2zJAPp0oL
+	 Nr+VSvhRE7G6A==
+Message-ID: <sashiko-outbox-276348@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 14/18] iio: adc: s2mpg10-meter: add S2MPG11 support
+Subject: Re: [PATCH v2 12/18] iio: adc: s2mpg10-meter: add suspend and
+ resume support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
 Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-14-662d53412758@linaro.org>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-14-662d53412758@linaro.org>
+ <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -60,87 +61,121 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 22:47:47 +0000
+Date: Thu, 17 Dec 2026 22:48:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] iio: adc: s2mpg10-meter: cached CTRL2 causes
-  s2mpg10_meter_latch() timeout
 - [High] iio: adc: s2mpg10-meter: regcache_drop_region() fails on
   REGCACHE_FLAT
+- [High] iio: adc: s2mpg10-meter: CTRL2 not volatile breaks
+  s2mpg10_meter_latch()
 --
 
-commit 796c412a772bf59aba3b6f0a961279791d06f2f6
+commit 3b5cb560fc82ab0b4872d2b62aa2f4087a856a07
 Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-iio: adc: s2mpg10-meter: add S2MPG11 support
+iio: adc: s2mpg10-meter: add suspend and resume support
 
-This commit adds S2MPG11 power meter support to the s2mpg10-meter driver
-by adding its regulator input table, chip info, and OF/platform match
-entries.
+This commit adds system suspend, resume, and hibernation PM callbacks to
+stop the S2MPG10 power meter on suspend and restart it asynchronously via
+delayed work on resume.  For hibernation, it restores the DSM trim offset
+before power-off and invalidates the regmap cache before reinitializing
+hardware on thaw and restore.
 
 > diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
 ter.c
-> index b92e9c3ac076e..b733b5cf30fd2 100644
+> index 0c4624e4f1ccb..0a3fc465315fd 100644
 > --- a/drivers/iio/adc/s2mpg10-meter.c
 > +++ b/drivers/iio/adc/s2mpg10-meter.c
 
 [ ... ]
 
-> @@ -138,6 +139,16 @@
->  #define S2MPG10_METER_DSM_TRIM_HIGH		GENMASK(7, 6)
->  #define S2MPG10_METER_DSM_TRIM_OFFSET_WA	28
+> @@ -617,6 +663,30 @@ static int s2mpg10_meter_hw_init(struct s2mpg10_mete=
+r *st)
+>  	return s2mpg10_meter_dsm_trim_init(st);
+>  }
 > =20
-> +/* Registers shared at identical addresses between S2MPG10 and S2MPG11 */
-> +static_assert((int)S2MPG10_METER_CTRL1 =3D=3D (int)S2MPG11_METER_CTRL1);
-> +static_assert((int)S2MPG10_METER_CTRL2 =3D=3D (int)S2MPG11_METER_CTRL2);
+> +static int s2mpg10_meter_ensure_hw_init(struct s2mpg10_meter *st)
+> +{
+> +	int max_reg, ret;
+> +
+> +	lockdep_assert_held(&st->lock);
+> +
+> +	if (!st->needs_hw_init)
+> +		return 0;
+> +
+> +	max_reg =3D regmap_get_max_register(st->regmap);
+> +	if (max_reg >=3D 0) {
+> +		ret =3D regcache_drop_region(st->regmap, 0, max_reg);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	ret =3D s2mpg10_meter_hw_init(st);
+> +	if (ret)
+> +		return ret;
+> +
+> +	st->needs_hw_init =3D false;
+> +	return 0;
+> +}
 
 [Severity: High]
-Can s2mpg10_meter_latch() ever see S2MPG10_METER_CTRL2_ASYNC_RD clear
-when CTRL2 is cached in REGCACHE_FLAT?
+Can regcache_drop_region() ever succeed on this regmap?
 
-In drivers/mfd/sec-acpm.c, s2mpg11_regmap_config_meter (like
-s2mpg10_regmap_config_meter) sets cache_type to REGCACHE_FLAT and only
-marks the read-only meter data registers volatile, omitting CTRL1 and
-CTRL2.
+In drivers/mfd/sec-acpm.c, s2mpg10_regmap_config_meter uses REGCACHE_FLAT,
+and regcache_flat_ops does not implement .drop, so regcache_drop_region()
+always returns -EINVAL.
 
-When buffered capture uses an IIO_ENERGY channel, s2mpg10_meter_latch()
-sets ASYNC_RD and polls CTRL2 with regmap_read_poll_timeout().  Because
-CTRL2 is non-volatile, regmap_read() only returns the cached byte with
-ASYNC_RD still set, so the latch always fails with -ETIMEDOUT.
+On hibernation thaw or restore, s2mpg10_meter_restore() sets
+st->needs_hw_init, so s2mpg10_meter_ensure_hw_init() fails before clearing
+it.  All subsequent reads and buffer enables then fail with -EINVAL, and an
+active buffer leaves s2mpg10_meter_resume_work() retrying every HZ forever.
 
-Leaving CTRL1 and CTRL2 non-volatile also causes regmap_update_bits() on
-those registers to bypass sec_pmic_acpm_bus_reg_update_bits() and write
-full cached bytes.  Marking CTRL1 and CTRL2 volatile in the meter regmap
-configs would fix both issues.
+Switching the meter regmap in drivers/mfd/sec-acpm.c to REGCACHE_FLAT_S
+would allow dropping the cache across hibernation.
 
 [ ... ]
 
-> @@ -1841,12 +1911,14 @@ static const struct dev_pm_ops s2mpg10_meter_pm_o=
-ps =3D {
+> @@ -642,6 +712,57 @@ static void s2mpg10_meter_refresh_work(struct work_s=
+truct *work)
+>  	schedule_delayed_work(&st->refresh_work, delay);
+>  }
 > =20
->  static const struct of_device_id s2mpg10_meter_of_match[] =3D {
->  	{ .compatible =3D "samsung,s2mpg10-meter", .data =3D &s2mpg10_meter_inf=
-o },
-> +	{ .compatible =3D "samsung,s2mpg11-meter", .data =3D &s2mpg11_meter_inf=
-o },
->  	{ }
->  };
+> +static void s2mpg10_meter_resume_work(struct work_struct *work)
+> +{
+
+[ ... ]
+
+> +	if (st->num_energy_slots) {
+> +		ret =3D s2mpg10_meter_latch(st, true);
+> +		if (ret) {
+> +			s2mpg10_meter_stop(st);
+> +			dev_err_ratelimited(st->dev,
+> +					    "failed to latch meter on resume: %d\n",
+> +					    ret);
+> +			schedule_delayed_work(&st->resume_work, HZ);
+> +			return;
+> +		}
+> +	}
 
 [Severity: High]
-Does hibernation thaw or restore always fail with -EINVAL on S2MPG11
-(and S2MPG10) because the meter regmap uses REGCACHE_FLAT?
+Does s2mpg10_meter_latch() always time out because S2MPG10_METER_CTRL2 is
+not marked volatile?
 
-s2mpg10_meter_restore() sets st->needs_hw_init and calls
-s2mpg10_meter_ensure_hw_init(), which invokes regcache_drop_region().
-Since s2mpg11_regmap_config_meter uses REGCACHE_FLAT and
-regcache_flat_ops has no .drop callback, that call always returns -EINVAL.
+In drivers/mfd/sec-acpm.c, s2mpg10_meter_volatile_table only covers
+0x40..0x8a, omitting S2MPG10_METER_CTRL1 and S2MPG10_METER_CTRL2.  After
+s2mpg10_meter_latch() sets ASYNC_RD, regmap_read_poll_timeout() keeps
+reading the cached bit as set and returns -ETIMEDOUT.
 
-This leaves st->needs_hw_init stuck true so every later read or buffer
-enable fails with -EINVAL, and if buffered capture was active,
-st->resume_work retries and logs errors every second indefinitely.
-Switching the meter regmap to REGCACHE_FLAT_S would add .drop support.
+When energy channels are enabled, this causes s2mpg10_meter_resume_work() to
+stop the meter and reschedule itself every HZ forever without setting
+st->running, and s2mpg10_meter_suspend() fails to latch accumulators.
+
+Because CTRL1 and CTRL2 are non-volatile, regmap_update_bits() also bypasses
+the ACPM bus atomic update_reg callback and writes cached bytes instead,
+risking clobbering firmware-managed bits like NTC_SAMP_RATE.  Marking both
+registers volatile in drivers/mfd/sec-acpm.c would fix both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-s2mpg1x-od=
-pm-v2-0-662d53412758@linaro.org?part=3D14
+pm-v2-0-662d53412758@linaro.org?part=3D12
