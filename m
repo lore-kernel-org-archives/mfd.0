@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507755;
-	b=2dPOzbohGr8TWN5NEXI3c474jIlf9vQ05KTPIsocjHJNFn6M/x4Nb8XfpAqyfEmNzL0W
-	 hDguN6cI82okCoCpMbHut6gJf9xypn97XU74Ti/RxgRvl91w9l2rm8dhHYadRpWUb/hgH
-	 5xqH8gLYTLlIr3wuL1Vgpc9/RvQGSWGjf9C6/ROtEwZopTz8VdxQNYHAyKP8TU4PtoTHK
-	 5p1s+QxIRwqBhU8YKO+0w7EIIRVVEM/suCM44fHYjpHBjXwy5I942ylCFD2ePX5zGqA9l
-	 BKTeQD/fscOtS8j3D3kZzhHBW9n/RK6OgIQppnYsNkZ1nwgU/Zo/VnVJB8GcXDl/nAA==
+	t=1797507884;
+	b=MltJo+jgb+AzDhXoYPYtNn1n8pnnj6o8YNh+43LN4WGfe0hox+1Z1QRcrJKBZghJXlQf
+	 8HEbgjDBRIFU5ExqZD7B9LBwDFfKvuhmBR3UXZKq5CX99Iy11DSHL4Ca9otjKGsF+LlcF
+	 utp9FyzGz6eMIPYMArCw2jrcMRt8hQQeRQCY67MGJthT2DjPbTgm0Z+kOBdjQthRMKRLN
+	 C0jvSLjfFrMR0OM8Nj84zcN5FvfDiGTU9Ku8D75lgmuKHUu90wTTqqGWly/LehmLfWyXw
+	 WwB15OAhVNSxHOL60itCt+nr75nfaHW5HEYmfKpt/DANzHSVVoLnMBHWyEKXBeTFMBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507755;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=w1g1VXBnPlHQ+1l8UVaJB/80J10EEARa7UiiA5XfhbE=;
-	b=y08r4gGmb76xYCbKs1whnsbGECs9DjYlw0zQYxLn/hg8NQA0g6Rfx8twIlnV4vhdrRPg
-	 bqJl/5xBJt7sk3dFGyorSWDOT4r5fGCkLSPgopTxH8utVNL4vpbY9wimYCbQ/DhG2E9Q+
-	 heKNdJ9IcgvRvT40BQM4u+XSQX4aJDILLLhPKPuESpzzviR6MAaD6SoAPwReBCfR+ikqP
-	 IxI6DKEKdNhi1y94cTrzOOP/WV86OoBDlElJf79aIWwjQVfA1LH8rde4w4oDSIpgnFzCT
-	 52Zaf9muGWbphSgmi3j+GRMcsbFRPR27lUYeOOtqkVcO8235AmuPKUWEQtoCVcM0cJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507884;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5uNQWm4Sg9wQt7MNg6Vq8jC+DvPMNX5IEXs0REu3U/A=;
+	b=WNrWMgrbCK7hP731WbsRXt+/3a66Wdo8q6UUwkz3ygxvD0Bqs43uv4uk7TvbG3qeGqEk
+	 ZYyj0s/+ebcSRwdwrNQMI7qSqIwy5yV3FaMrRtrPoENN9TIbFdhlQ1Y6QfTcWUdPMlkdD
+	 EHVyFMIZL4+2JTG2P/TKEcwncjk2igCA0TB2KrDvhRwKVBnIvHadnP0mvY/o3zI7N4cw4
+	 qLQMzuyCiUijuQiqUzMQ1xSGv3KZTIeBOzRK7NygESecDWd2HgrKzSMeFyjH0rZczEY4T
+	 X49DO0NeveBtAnx3bwaHD9kb3iGtq34ndkU1F2r9K1vkcJIPyJg+EACfCeA1zL7iY6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O2P78hxA;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDQSF1ua;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C59606A31D
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 11:42:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C59606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22F0606A32C
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 11:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O2P78hxA
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id dzqmxERJRX1kwe9sYx11x2; Thu, 17 Dec 2026 11:42:34 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id e9sXxrBZRl0cZe9sXxXxLe; Thu, 17 Dec 2026 11:42:33 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b23caaa
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=AmE_i0AzjiumN-eXh_IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=w1g1VXBnPlHQ+1l8UVaJB/80J10EEARa7UiiA5XfhbE=; b=O2P78hxAi1RR
-	mtJH/EiPZyhqj1IcPpXJiIdpz5/6ghaef4iQzP7TjSEvdWyI09PVr1JXsGF7IgzRjNthTLS9zagpQ
-	nUEoRIC2mxd0JUAUtehSkbCMeC12V2QHSdPACHHw1w/UUJVf10HbTzaPU6hXV1pMw9Q9gVxobGedG
-	x+rw6DW+uwfZS0AqaDARBzxcvyJFAk3YvF0K/RhmErjk7yTbhArCAZzp+hoMwjWklxGkckpI8J9Wn
-	65Xg6oLBfyZxcmYrPovFiOSi9+WDwqZ+O+0dKXTiOpqu1w/ixLNCTGi30PXocW3EQzIJoN5XmXYaA
-	Zn9yoKncF1C65sAf3aM+cg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51360)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xe9sT-000000049UN-0GUi;
-	Thu, 17 Dec 2026 17:12:29 +0530
-Message-ID: <f63d6b11-3286-4c5f-80f3-7c756da83a76@roeck-us.net>
-Date: Thu, 17 Dec 2026 03:42:23 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDQSF1ua
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EBB51F01564
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 11:44:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507884;
+	bh=5uNQWm4Sg9wQt7MNg6Vq8jC+DvPMNX5IEXs0REu3U/A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=bDQSF1ua9Z8ZU4XBf6KncStNPkSVA6yP+9roBc+BsK4XxL8ZHdEzFYGTudkvGIWqm
+	 5CWBqzH/+V7uOn5iMuk1klvvwZCFlW67AHf56QqLCbOM4bEF6e0eUwKyZt90HzU0lP
+	 83HQO9M23JWFghDtzOddX5Fo4aI4DRAKl3pMpXxcrqoOOliZOJLXzTUQc7cjCsGB3z
+	 3hMODMrvpgtBZYmj5Clq/LxXRlH68C7oz9YlOGFG12DkMV6L640WnhSiOnhPwSp64A
+	 P28Oph06KZHPJE4nd510lw/BNnt1yYjGhrbjCnGSrKItLaAM0iQgpEfEc5rNohXfMU
+	 sJexrPaGaG8aw==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so595610e87.0
+        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 03:44:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHbLQOPNeiYBipTZxG88IU7AUw9BVrtFlOwvdojxgyK7p8MFGk+oJaY/TCN4tW3o/1i0LQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFRwcdQ3Oep2fZJ2VA9Wj5n7UO+fIqyBJAwyn/LxLpS0Tx0KOug
+	jurkzCJaZ7Aacb6PTs+81kBZy/i3a8Bi+TlfbvRVZkNe1voKoYFmQ7mIoikKZwilT6YJ6ke+qBf
+	jj26aGvZh4pxWtZC0mMFm/cEXTqX96mw=
+X-Received: by 2002:a05:6512:86c9:10b0:5c5:4aa0:1d42 with SMTP id
+ 2adb3069b0e04-5c55af2c158mr303667e87.44.1797507883279; Thu, 17 Dec 2026
+ 03:44:43 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -76,129 +59,48 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 02/12] hwmon: Add Qualcomm PMIC BCL driver
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-hwmon@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-References: <20261005-qcom-bcl-hwmon-v4-0-50b9a8c730b7@oss.qualcomm.com>
- <20261005-qcom-bcl-hwmon-v4-2-50b9a8c730b7@oss.qualcomm.com>
- <b7bc5c82-6812-4df6-9820-122a4c957036@oss.qualcomm.com>
- <f51b9be2-acbe-4d4f-9f81-bf5b289eab0c@oss.qualcomm.com>
- <5397149c-5ce0-4519-975f-fadd8d94e2df@oss.qualcomm.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
- RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
- nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
- 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
- gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
- IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
- kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
- VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
- jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
- BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
- ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
- CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
- oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
- VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
- 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
- onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
- DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
- rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
- WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
- qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
- 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
- qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
- 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
- pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
- J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
- pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
- 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
- ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
- I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
- nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
- HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
- JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
- H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
- njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
- dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
- j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
- scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
- zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
- RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
- F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
- FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <5397149c-5ce0-4519-975f-fadd8d94e2df@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xe9sT-000000049UN-0GUi
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51360
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfGGuHe1q/ZIQWprbq0cnHkyTwMxHeRXr4EUQfa/Re4vqF4E9QOIKgIGCXMX/9D1zRNG7LVIVImeNPCa0EKCi8Al/Ejg8Fr79UbldypG320HBgPWjxWiq
- IkDJvT8Ju/fd3fxHKOZ74lbvIsB2J7IvZsaegqUPm/LX2/3nnnIammzJ8fX2qjm5ow5WpiREM8X8WaSh+mRe30avjfCuenmIfrI=
+References: <20261217111934.3848234-1-fuwh1120@163.com>
+In-Reply-To: <20261217111934.3848234-1-fuwh1120@163.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 17 Dec 2026 12:44:30 +0100
+X-Gmail-Original-Message-ID: <CAD++jLk_wMmV9f7FwddRN-dyZ6iR-KrQ47gKLCR_ekWdTFGZ6w@mail.gmail.com>
+X-Gm-Features: Aa3M54omdZEK9BABfMpTn3a0dpPdzVPrMZtHQI413FIcDula44xWWUZc18AaqyU
+Message-ID: <CAD++jLk_wMmV9f7FwddRN-dyZ6iR-KrQ47gKLCR_ekWdTFGZ6w@mail.gmail.com>
+Subject: Re: [PATCH v3] mfd: tc3589x: Fix resource leaks on probe failure and unbind
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: lee@kernel.org, dtor@mail.ru, sundar.iyer@stericsson.com, 
+	jg1.han@samsung.com, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/17/26 03:02, Konrad Dybcio wrote:
-> On 11/4/26 1:26 PM, Manaf Meethalavalappu Pallikunhi wrote:
->> Hi Konrad,
->>
->>
->> On 10/12/2026 4:59 PM, Konrad Dybcio wrote:
->>> On 10/5/26 2:24 PM, Manaf Meethalavalappu Pallikunhi wrote:
->>>> Add driver for Qualcomm SPMI PMIC Battery Current Limiting (BCL)
->>>> hardware monitor. The driver exposes battery voltage and current
->>>> monitoring through hwmon interface.
-> 
-> [...]
-> 
->>>> +static int bcl_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
->>>> +               u32 attr, int channel, long val)
->>>
->>> Do we expect userland to program these, or are the default limits
->>> sensible?
->>
->> There are some usecases where userspace needs to modify these settings
->> like in different ambient condition.
-> 
-> Can you elaborate more? You're adding an interface to let one
-> completely reshuffle these settings, so it'd make sense to give
-> some background
-> 
-Opposite question: Unless I am missing something, those are standard
-hardware monitoring attributes, which are traditionally writeable if
-supported by the chip. Why would this chip be different ?
+On Thu, Dec 17, 2026 at 12:19=E2=80=AFPM Wanhui Fu <fuwh1120@163.com> wrote=
+:
 
-In other words, this is not an "added interface", this is expected
-functionality for a hardware monitoring driver. If writing the attributes
-is supported by the chip, it is expected to be implemented and does not
-require explanation. _Not_ implementing those attributes as writeable
-attributes would require explanation.
+> tc3589x_irq_init() creates an IRQ domain that is never removed on
+> subsequent probe failures or driver unbind. The parent IRQ is also
+> left registered if child device registration fails or the driver is
+> unbound. IRQ mappings created for the MFD children must be disposed
+> of before removing the domain.
+>
+> Register a cleanup action with devm_add_action_or_reset() immediately
+> after creating the IRQ domain. Use devm_request_threaded_irq() for
+> the parent IRQ and devm_mfd_add_devices() for the child devices.
+>
+> This ensures that devres unregisters the child devices and frees the
+> parent IRQ before disposing of the IRQ mappings and removing the
+> domain.
+>
+> Fixes: 09c730a488c3 ("input/tc3589x: add tc3589x keypad support")
+> Fixes: 15e27b108824 ("mfd: Provide the tc3589x with its own IRQ domain")
+> Fixes: 1383e00f79a7 ("mfd: tc3589x: Use devm_*() functions")
+> Link: https://lore.kernel.org/all/tencent_B020C4282210FCEB4C140D22B8A5E7C=
+4C307@qq.com/
+> Link: https://lore.kernel.org/all/20260921104730.354304-1-lgs201920130244=
+@gmail.com/
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 
-Thanks,
-Guenter
+That looks nice!
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
+Yours,
+Linus Walleij
