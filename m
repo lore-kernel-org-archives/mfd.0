@@ -1,89 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497303;
-	b=hUs569GTek4GVwUf+WMit0ixN92mKMZNzf2q7Mz42MpSzA7iHEXIGWtR6K3JPsIsN+BV
-	 7N1stvFjiRPTxaQq3891xMCPysjgKoTAr3ruIcTSUfzTluD3E/qWBt1vOO0xhfYre8yld
-	 mSz3yJe/NgWa7Ma+k13ymcB6bMsDxNzOub1LUCcgs/yDyBNmYbDEDZfVw6l66KaO3Y3LT
-	 L7mbp6cTMBJluTtAplB/83ZYbO68rXv8A1DZEhIfwRvUys7puSM16kqCLHjlyOMCPlCKg
-	 sdk+1nlucpDqTYALHiYvQkSQ7DRQOjEHgIxFBYCtUmXQ6HiCwkdp+ef34mPSzNhwszg==
+	t=1797501473;
+	b=wNmB2WcBan5dN5W9ih+C/4OAPX5KS6rezt+RxWNTMqj2oJdA9ayEVOMMy5OkDPi1If4d
+	 M/7QjGul4Q2et1CqqmerViWHm8S/WrgPtFSdtbOpYjaprm1cLGTzCKPh5azcAe+JYDCKU
+	 vH410AtIyWANOdmqoFtHTH+HVtxzcsZhMTgbmHBeNhPrB76HnCUPewUp+UPvzSL1NZO6O
+	 fh5sROh+6to9CTtGhSOhGxchcDMI2gTw2SgTseE1jP2PgO6LEFZS5E2OF/+x0chKhUHj6
+	 h2F6x9bZ86jg66mslh70bGMzCQ9eWcUkrgmzH5y7UQDCgOYF+prObdMqE/ZO6v3N/sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497303;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=m6m3I7My5pkPTQ/BMm5rh/mnXYnbCluUCQGBrpHQWzc=;
-	b=aFjNOH+YJsl6CUPOnvtywuHLlHDWgCJ2kzgyw5/adCGSrM+1gwYobwzyhslyhsjH+TNr
-	 mvC+dr0dz4Z29sk1qSneyE2hdzZblHl9ICwjFvLUhM58pmvB5Q+tAetnsLhw2/5HrBGHs
-	 ey9NEvJCFgLLfIM7/efZ5aQvfz/tAoTtDo1N9E1OrvMQ04HTBFMkH4t4k4RiX6Bd5DYwC
-	 YwwwF0OEjZP5SX7qKoOIl0xKPbl3J/6Ck3Dp7acUwRXtXIzRC9Q5isfg2iwJMDeuo5Ggy
-	 MjUmnP33oS2BMicMKX71zN6GJJWAmruXmTJUE68Ugu110+DJ2Lr0wOqkZ5Cdbn5Lcew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
+	 From:To:X-Mailer:References:In-Reply-To;
+	bh=cBWd99pEOUiI0vhAqbGZkwhcTR1jQYcBGLFy4hm0YX0=;
+	b=oLEDuEyE4qs/+WCk+tknrzpKCPwbxMYWf2K7mJgK254JHzAmTY5wpA9Um/JfTP4Ij9gr
+	 OErcMpRX3m1pxooI8GIIjNcwmortCfbG5TcwXN60eq7PYiuEB0s/o/GfiLCh3YPAwJQFR
+	 gPFJ5Vj/oeo65gFToQdKqjYe+vmS6bRQbdWq2efoFYn2+YfLcyxeygz42ncbtEHlBJdio
+	 gr8Rcg0vC9rVmWNbfzXEqoFzWlRT/QvEPm/c1DAZt3coNoAfbyZlVvCHVMslw9Xnp3ww7
+	 QHP4H9LnHzNm1bKm2Vj9MYia0hcgdeonUWUiCWsX1aBptwwQmu8b+dWgmOw3pw+6WGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XPPPtIsr;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HK0qp1+6;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7529B606A688
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 08:48:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7529B606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C3F606A329
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 09:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C3F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XPPPtIsr
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso251441f8f.2
-        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 00:48:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797497302; x=1798102102; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m6m3I7My5pkPTQ/BMm5rh/mnXYnbCluUCQGBrpHQWzc=;
-        b=XPPPtIsrCcWdatMHalEB+srPBAU7daaDl3210DD2fY7Bn6dnft1fyhny5X+SgwisSu
-         IAkXm49X3YS0sIofVvWrfQBLkpPEpyEQcd9ml/oQb6lKrSc3Cq6ZZSVwM6eM+o+z/DJL
-         2Xng0THUG86pTE47+gto+0X8gJWoA/LcbUNI2BBAcUlvS/9p4w94+HnRy3BGHFvw846I
-         TmUt6cUco65Id4M78NS5c6oSSvaWjQI+z1ELIwdbteOjkXihc19JWp6gbfqYpmbVhxZM
-         PArtnLm3Xpdaia7TcX+9L2IxD5vrGqk+D9BF+/DcKAcH3x+TeY02Ei2TASQyzzgTG8rf
-         XLMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797497302; x=1798102102;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m6m3I7My5pkPTQ/BMm5rh/mnXYnbCluUCQGBrpHQWzc=;
-        b=alamdmZrp8uZTfJRgpBsYFoj3at4CGpGrwhPoJoGu15dHYtAneleXqWHC4PXkhKlPc
-         DeVf/7L3QjJRBAkwia6+H7WLfF/GBWiTvbWiD96e9m4VIoZoebZtidm/3sr1jOaaOqsU
-         xXBRiyBQ/yBCHQW6E5rVPfEAoiQ/ul1Ywcza7SBmozaC78n+Q8G3fGG6HC69mgSAhHAG
-         7q8o0/K5/MhCWpug2p99dt5/pHogNOoogIBCEwXIcBM5T87Ezobvyen8S20bDsfgjki9
-         ZAHEqecfevHIIMVyQ+jHt07KKM+d2F1BJ84CI+7ZUyXj35/xokaNAi79EFA19WCV1frb
-         xDcQ==
-X-Forwarded-Encrypted: i=1; AL+hErEh8B0VF+h/Q3zzdbbMGrvaAFuRC4HVe1t9PEpQhySkSDB3mSYI/aZX2rjYgh6thSN4mcE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH2IIf0MhiYY47RUWyG0efmMgvPC9euKKVi3fsxNCBOHd3x3NDm
-	KMrviwnue8C4icq9m2YxJeYBtnLIXYhhDUDy7ftR4mBP+mi5ik74SmyMcW+/OWzMgVc=
-X-Gm-Gg: AZFdTZfX51GO5t/Qo1jQmPAAu1PT0uSdNnEKvWgeFjkQY6uL1lGBRhwzcXvSQtkD/tn
-	ax3Biy+zAkyPB5dzvu4fli7KkTz/WaVt18vMrpwvL6y2kbNCjM6Ji2Dpa4dIPrHANfDsSyUw3fQ
-	TmrZ7JmiRkq45gDBZGQ7xV0cj6P9F3LwsvUzzTGXSJj9ENgKpqHpqdQNSuSh8R6hsh2K7XS7UDY
-	00uI+PmsoqErPcyJvdPr0zEnIIUQd79gmZWg+wVAmdk/2mDOhk0dTrvmRBuUXzP18c7AaUaKJBL
-	q9i6ybEm4eAdIk9egSiEIW5iq7LfSmuPhXroPw6eNq8VmcYQsC83TsuNHfRxykCyft/L38fLg8w
-	3GA5XtgLI2n26EIbvnxdnf5wy0w9ftRL/m1KrU+G3TvIlihaLNR8ctblvXmqfdXY1RbS0ByAJOi
-	HQFAD0AXnzXqDmHSvjSsRMzTWNpBDFFf+fqypJW7c6UQxawxDj5U2RzZE+mycTtsiuNNAk6EIVh
-	hOHHOHpYQW3HsJkl/an4b+PupQR6aleP8S+UCugjh3T6YtmRPcqaS2awaYmuDTqN9vtbKL/VCNf
-	v9fBzTJ21p+VFv7mpbAtqxCyHUPL5vOnJoESrfU6vcF4uEpv2LFugFBMQFus3H5ZgmXQUujBUXy
-	JuSNW5qZ8+y67Zo+kLgB90qeW3czwkA==
-X-Received: by 2002:a5d:6f01:0:b0:492:b1c5:6db4 with SMTP id ffacd0b85a97d-4ec1cdfaac6mr1738184f8f.26.1797497301728;
-        Thu, 17 Dec 2026 00:48:21 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm11091815f8f.9.2026.12.17.00.48.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:48:21 -0800 (PST)
-Message-ID: <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Date: Thu, 17 Dec 2026 09:48:20 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HK0qp1+6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797501472; x=1829037472;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   subject:cc:from:to:references:in-reply-to;
+  bh=8V+Hau8e4jVgr+MNb/5aHPWR2ZCa7AC3sWiUL+ITuMA=;
+  b=HK0qp1+6HTAbSWeXPBNrdevdm516g4EU5Wok/Z4MM/7X5GDoPAjSNT/U
+   +Ab8qj/T2Pwjh86iqtvrz3RtPvlBFF/Acp84gV5fCoRRqutjyqixP3xgj
+   ARG3sM2xLR2bNnQkmOU8Q7VBBx0ZA05N54foL2GYcuTtOsWTb5rNproGX
+   QNoPlO7kPf82wJY4clrrBvKQWSNao7glu0aOC92DA2ufECV1FQ7522pSB
+   gTr2Z21lq+iOs73IWYvAu6a27JO71fKSM/ejhxGoXrQTle1JwW/4UJe8a
+   +AKJsUqqhBroajCRmEGuIveJtlkp1SZj8+RXJuariGmzbmUc2uI1+wvrk
+   A==;
+X-CSE-ConnectionGUID: 4Mqv7/mjTRWX3UJjL+MovQ==
+X-CSE-MsgGUID: GjDVzlsDRfqkHv+5pq05oQ==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794898800"; 
+   d="scan'208";a="79085910"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 17 Dec 2026 02:57:51 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Thu, 17 Dec 2026 02:57:50 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 17 Dec 2026 02:57:50 -0700
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -93,124 +71,141 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali
- GPU
-To: Lucas Tanure <tanure@linux.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>,
- Ronald Claveau <linux-kernel-dev@aliel.fr>,
- linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- mfd@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-pm@vger.kernel.org
-References: <20261213100421.907799-1-tanure@linux.com>
- <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
- <20261216154650.1406363-1-tanure@linux.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261216154650.1406363-1-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 17 Dec 2026 10:57:49 +0100
+Message-ID: <DNMX3B545VJ7.12DGDVAX84HBU@microchip.com>
+Subject: Re: [PATCH v2 3/5] dt-bindings: mfd: Add the Microchip LAN9645x
+ switch family
+CC: Colin Foster <colin.foster@in-advantage.com>, Lee Jones <lee@kernel.org>,
+	<UNGLinuxDriver@microchip.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Richard Cochran
+	<richardcochran@gmail.com>, <mfd@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Rob Herring <robh@kernel.org>,
+	=?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+X-Mailer: aerc 0.21.0
+References: <20261204-mfd-ocelot-add-lan9645x-support-v2-0-d0b811aebfbf@microchip.com> <20261204-mfd-ocelot-add-lan9645x-support-v2-3-d0b811aebfbf@microchip.com> <20261215201222.GA2569258-robh@kernel.org>
+In-Reply-To: <20261215201222.GA2569258-robh@kernel.org>
 
-On 12/16/26 16:46, Lucas Tanure wrote:
-> Hi Neil,
-> 
-> On 12/14/26 09:51, Neil Armstrong wrote:
->> It would be better to reuse the current drm/meson by making it more
->> modular, try to move the current GX/G12 code into callbacks and implement
->> the T7 with this.
-> 
-> OK, I will do that. I compared the registers: of the 81 VPU registers in
-> the T7 driver that meson_registers.h also defines, 79 have the same
-> address as on G12A. Only the two OSD scaler control registers moved. So
-> most of the T7 VPU code is already in drm/meson, and the T7 part becomes
-> small: the encoder routing through the secure monitor, the per-OSD
-> colour matrix, the OSD blend and scaler setup, and the video clocks
-> through CCF.
-> 
-> My plan:
-> 1. A refactor with no functional change: a per-SoC ops structure in the
->     match data replaces the meson_vpu_is_compatible() checks in the
->     plane, CRTC, VIU, VPP and HDMI encoder code. I can test G12 on a VIM3
->     (G12B). I have no GX board, so I would need help to test GXBB, GXL
->     and GXM.
-> 2. T7 VPU support as one more set of callbacks.
+On Tue Dec 15, 2026 at 9:12 PM CET, Rob Herring wrote:
+> On Fri, Dec 04, 2026 at 01:02:38PM +0100, Jens Emil Schulz =C3=98stergaar=
+d wrote:
+>> The LAN9645x switch is controlled externally over SPI the same way as
+>> the VSC7512 described by mscc,ocelot.yaml, but the two families share
+>> no child devices. Add a schema of its own for the LAN9645x.
+>>=20
+>> The microchip,lan96455s compatible, the smallest SKU of the family, is
+>> the fallback of the compatibles of the other SKUs, as in the switch
+>> binding. The children are the microchip,lan96455f-pinctrl pin
+>> controller, microchip,lan966x-miim MDIO buses and the switch.
+>>=20
+>> Signed-off-by: Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaa=
+rd@microchip.com>
+>> ---
+>> The $ref in this binding is to net/dsa/microchip,lan96455s-switch.yaml,
+>> and the MAINTAINERS entry extended here is MICROCHIP LAN9645X ETHERNET
+>> SWITCH DRIVER, both added by the LAN9645x DSA series in net-next and
+>> expected in v7.5-rc1.
+>> ---
+>>  .../bindings/mfd/microchip,lan96455s.yaml          | 132 ++++++++++++++=
++++++++
+>>  MAINTAINERS                                        |   1 +
+>>  2 files changed, 133 insertions(+)
+>>=20
+>> diff --git a/Documentation/devicetree/bindings/mfd/microchip,lan96455s.y=
+aml b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
+>> new file mode 100644
+>> index 000000000000..82f7c6290004
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/mfd/microchip,lan96455s.yaml
+>> @@ -0,0 +1,132 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/mfd/microchip,lan96455s.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Microchip LAN9645x Externally-Controlled Ethernet Switch
+>> +
+>> +maintainers:
+>> +  - Jens Emil Schulz =C3=98stergaard <jensemil.schulzostergaard@microch=
+ip.com>
+>> +
+>> +description: |
+>
+> Don't need '|' here.
+>
+>> +  The LAN9645x is a family of ethernet switch chips without an internal=
+ CPU.
+>> +  The chips are controlled externally over SPI. Besides the switch, the=
+y
+>> +  contain a pin controller and MDIO controllers.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    oneOf:
+>> +      - const: microchip,lan96455s
+>> +      - items:
+>> +          - enum:
+>> +              - microchip,lan96455f
+>> +              - microchip,lan96457f
+>> +              - microchip,lan96459f
+>> +              - microchip,lan96457s
+>> +              - microchip,lan96459s
+>> +          - const: microchip,lan96455s
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  "#address-cells":
+>> +    const: 1
+>> +
+>> +  "#size-cells":
+>> +    const: 1
+>> +
+>> +patternProperties:
+>> +  "^pinctrl@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/pinctrl/mscc,ocelot-pinctrl.yaml
+>
+> Drop this and add 'additionalProperties: true' here.
+>
+> Otherwise, the schema ends up being applied twice.
+>
+>> +    properties:
+>> +      compatible:
+>> +        contains:
+>> +          const: microchip,lan96455f-pinctrl
+>
+> required:
+>   - compatible
+>
+>
+>
+>> +
+>> +  "^mdio@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/mscc,miim.yaml
+>> +    properties:
+>> +      compatible:
+>> +        const: microchip,lan966x-miim
+>
+> Same changes in here.
+>
+>> +
+>> +  "^ethernet-switch@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/dsa/microchip,lan96455s-switch.yaml
+>> +    unevaluatedProperties: false
+>
+> Use the same pattern here too.
 
-Great plan
+I will apply these changes in the next version.
 
-> 
-> I would base this on Ronald's CCF series, because it also changes
-> meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
-> should I wait until it is merged?
-
-Sync with Ronald, it's fine to rebase on pending patches
-
-> 
->> Separate nodes, as today for GX/G12.
-> 
-> OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
-> (DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
-> node. The HDMI PLL and video clock setup stays on the VPU side, as
-> meson_encoder_hdmi does today.
-> 
-> Other changes for the next version:
-> - The T7 HDMI TX PHY has its own register block in the analog control
->    area, accessed by MMIO, so I would keep it as a separate PHY driver.
->    If you and Martin prefer it inside phy-meson-hdmi-tx.c once Ronald's
->    series lands, I can move it there.
-
-OK for a separate phy if it doesn't duplicate too much code
-
-> - The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
->    their own series. My vid-pll-div patch does the same as Ronald's
->    03/18, so I drop it and use his.
-> - The cursor plane comes later, as a separate patch.
-
-I merged a patchset adding OSD2 for G12 on drm-misc-nect which can be used as cursor plane,
-base your code on this tree.
-
-Neil
-
-> 
-> Thanks,
-> Lucas
-
+Thanks,
+Emil
