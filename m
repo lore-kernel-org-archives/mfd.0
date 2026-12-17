@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797546857;
-	b=kssKJI+X9mc/thyUqSjKgBcr79oGZmgOin2wDqb+biTgcnF1App9JWcIfxu4WS9nB1L3
-	 zAM4o4MMX2I6Pzd+AqCxXG/y127giv9AcB9tpDE2R3WW6yLslblmd1PqXqKc7IITlSoOz
-	 iy3nQVtnDlB46qSK3utgrCUfazNudHn2R6Ko68cpqAY4ToPeXlpWZWLN1gx70/gKSlPGD
-	 wlFxl/4bM6b7ps49SDPdkklg64IxZyCuKGm6Ed1SakiBeHtF9mnMqhVEe++IKPIPaIgHu
-	 UM7oNJCO9r4JTIkEyAqsF1zos8+ZQeR5XLAFlDzFI8C0dnAJljtqxiXtqJn1EEkW0+g==
+	b=Jr6OBAoq0LMtvdOEfjwKwTaxcm5ftJxOsZ4yjEwlaJMfIGGTrrH4xfX3G0x02Yvty7xu
+	 P83RhV0kbnxuZrJh+lCE17iScYR4tN5dPcEeqdOXqTFauwwd094zZh2eq3YAexPghwIfc
+	 hmhjJhfft71Nm1Vifeh2tLrdsL61O9h2yWvd3bqYVBfkgkbTXcWRLD6Dyom0KXUoNXh5t
+	 69qHmfylx4Krx5qkQnBdWvsrZXMteqgZC2KtsP/uCvgXhrDfe6/2+JhWku9WFhYvIHzZH
+	 M+SfC9l2bFeA0yge1UK9UL0N1b0Q2e9u66Wi6QOK+nhYvvX1/1eqLPxPvLAvpagzMHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797546857;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=TmFM90PYMIYr5XNjm3oHVcKaqXbYPOpMfTsTriqvd+c=;
-	b=5Q0qH3gONrton+ThBVNDjs2N7F92ZNjdAhAhbL5rbUtLKi8Lp9T0x5WSNEcP8FxKnW+/
-	 IPermHTmXaP+s38HIuqayNvc6IocXxKnFksJlBCIKeo7fDTs65hQ1lP9LI6ITW/eNCoPe
-	 xsbuv6lmMv2Hzs3VnXzaxFI2jkaEjkxr4IO8NYybrrLahxG3gMMEvQ7lXvjZA+5vVpaN+
-	 C8zeV2by9gIagC+QWnxBPt6TcTOEFImrM3HgbRO5339pigEW6vu8eCqMuyjl7+NAaiFRa
-	 lHLDj64rWN8fId7mTYHXNAqJC2sXgrPtcZfchbxveIPwDG6x67SQvhjmRsrqfwf57OA==
+	bh=XAaysNUJAWh7uS5JS6ZGtOCKDi+8IowTruVYUjIY0KA=;
+	b=jCAW+Pcta3btUkcdiEEgzaiHuShGHQfDhD6WmjHMDgwC/7anGnCVtZoO0SXHowCsujDG
+	 25k2LX+kGEhjCRD1uzjCvkidlelS0dXP4hnYBYxE04ukBOo5PxUzD2Rs4DLUBCb43lqb/
+	 s2bs1ghRH/J/MsEGdQ3vxNdHIEE66kLURF+U9Py1/2/qnpOvj/AZGdO3tfiQGRqopFNb6
+	 9kwFbkvaljDtLoy/95J+F4T2blcNuocgbn1SZ/HVTbVA+Bsz6pef7KEKB0arUve0VBVTd
+	 nkqHY3KaUIu8rETcXohckrGd1NsJnPxU923j1q3PfhF9rmZb1XBqdESW4W0sH7A9Q8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JWglGGQ9;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y0Yqo1yQ;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04B9606A696
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 22:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E04B9606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B7F60A2620
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 22:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B7F60A2620
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JWglGGQ9
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55abbe80d3so216122366b.3
-        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 14:34:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y0Yqo1yQ
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so1927043a12.1
+        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 14:34:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797546854; x=1798151654; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1797546855; x=1798151655; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TmFM90PYMIYr5XNjm3oHVcKaqXbYPOpMfTsTriqvd+c=;
-        b=JWglGGQ9ikFa32u8xwXETSgiDvgZWpt43lhOXELdWYrYaKCch6F6OyS3uhoJAx9VRj
-         ODPIpOPrD1L4fr4lt/8XbbxTwHC/f3nqIf2tM3vq4wz4eMNGuVtmVtbkLU4b0avGb2UF
-         Vp6M4Y61MwsaXI8aulTkHmfKDJwj7CvkLm9nQwHAnR91SZNjqV6ykHX/IkdL5Rxgq+c2
-         0l8LY8roCjVgyGl4Yax4zJjDP+gy//sTGx+UrhQtWkwiNQqY2xbZepxHskFoNtOBlX14
-         DwNKEPiU46UZEvK1mnLqKPZOLC3dho1PKJg3o2d0I6PNlU7oGUHBBUxetvqA+um+fbwf
-         ye/Q==
+        bh=XAaysNUJAWh7uS5JS6ZGtOCKDi+8IowTruVYUjIY0KA=;
+        b=Y0Yqo1yQOz2FFRT/xPxaMjy0slYFz4FOYdoJ6E8jjbS25SOkJBcm5Fy2OczSA5Pgle
+         ppQs6DOLhTCQusCFZw82oRnKrD6vQ44fnd1s15IzCZAB6MaNRQG0BWQfF4zE4mYdwlvI
+         umRv94d14kwUtQZlRplcSd6OJlKtz6Z6mqVGjQQfT28XWnCGQW4uiGGOOq18X2SxdE64
+         60C+3MRH5B041wV7tPkGlxEE+ZdiKjlDdzSq+Wok6FIJJC7mpXfgtVMEJiM8MB0e9V6n
+         5n+zhmCAH5xnwOzYpfilGMtpZdWWuO0EW2qUoxJWChwgZ9tlfJ9dFbeqoT1U+hGOSX7x
+         DwZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546854; x=1798151654;
+        d=1e100.net; s=20260707; t=1797546855; x=1798151655;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TmFM90PYMIYr5XNjm3oHVcKaqXbYPOpMfTsTriqvd+c=;
-        b=b7JLawIkzjsSGN/suGnzO06Th2F6Jca0cQzbxt/UyTmRiRR+JcHw8lSD9SX6kgq14X
-         +9WgaPGY6I/x0DOjIzdlVi7DkOkIqnFIa1Z+ARowY5i3rPdizUYk5q7F5OXdIK3/eQcy
-         rCP726OoMbUD4WeLQKVzl5t0hmV8z3gO+n8q32P277g2UPf61yOn2oYhucrMAZgOeP/K
-         cY9kJjxKGhBODw+c7tLM48tY9z8VcnltOhj/MGp7dj/YixF5eP0AU/KhufoB9VVSG4lD
-         UlVX5t62o+dgz+fh26boLTYaXBbf67HUisJ8st8AoaahIkLcdwMvE/kT2PZhzi4aD5Du
-         qE/Q==
-X-Forwarded-Encrypted: i=1; AL+hErEUix7dBlg87DETihzqTDCgGvInMudXs2yjWP01lFFY/qRVHOpnRjqxJOkaRK1dczeoyt8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFvUgv0zuZCFvJU6GR2xnMxhKala0y/qJdd3cXlDGrkzWOHAxCi
-	ey4T7/E6ftd45z4d3UhMAcgZyBykLDUcSWlb34cchXdzwqhS/ThZonf2nvv3OMz3Xnw=
-X-Gm-Gg: AZFdTZdircl/6eCkv8k3vG46rJAyItGQHigS2VkrIoMkThVOubFx6mnEHEkirPbxh5V
-	Gvx7yiXUU8d7aQ54WOm1X5ur8b3mgKpc04s/X6oJ3F6sfxhr85Ygk8eibJk7sQneGCgQfVX5CkC
-	htrrrXRrb1lPHVo3ruc+lV16EpCNwjT88e0MyGyfzUUzXkGPIfmKVCtbYpuaRiyAmw35qmFs0RG
-	GTWFi8oZQEqRg8kQAfP2J7aoAVX9pqaZkwWck0IfPfZYuRkFBDkFAySXriGtBlN+fe93EiSYhAQ
-	AuUZyqNr6X5BxrZJAyfQi8x6FjSNTHZ9ZKFI3MtSK9eUQhjIBnhhmKvT0kTcI0tb3MOTTOEB45A
-	29svJlEpCkwS5ZdWjMDAsC4a694eob+ZFHh5WNxj1h1epvRHohCcwJwEL1MO5ZgKOWTl2JjVwa4
-	yu4MPE87+GR0Q9U3ygAK34q1bof66GfzktK+MQFKyhkibT7yfLoPk9w+tYCb2iDyDcsRocReDB5
-	za3bUtxYiyxAknRz6zYcH++fR0d9XbQYhfS5PKWQi1QaZhnYBlF9+P5MWoO+prBWGwOkEOzb9Vl
-	OUu6FCiUV/Rqy7djMAW8BEuoA76g+cKFmB4wePzn1UyqFFThL+JBAI8bCBRySL5xMSf8EggacFK
-	r99w95l1NLpBXLrN6HtCYkr5pRGb8lD8B+uODDOE=
-X-Received: by 2002:a17:907:96aa:b0:c54:db09:c7c6 with SMTP id a640c23a62f3a-c56a359e2e3mr235991866b.9.1797546854457;
+        bh=XAaysNUJAWh7uS5JS6ZGtOCKDi+8IowTruVYUjIY0KA=;
+        b=EP89aLe9XKLEciW5Eao4xZh5H2b0DWjCgxlG4ENtOSgbP3CH3NMqqUijoqH8wFbe84
+         JpSCLbz+6Nro2HDXzcec00Dvi8dCnpaBP/EfykiE5VWeJlFPZfPxtm72SESMNOjSziAU
+         mULD8Qs/Ec+34Ts/pd9ysjAJJqG0UqeTnulLGBpYQ2QErglbyCURyUzWHSKGq39H6p9q
+         egrOYbqpuY4GcysTxYZXz1WZj5YcFXrlTLOCsWsOpIbGujAb4wLpxkqotOwLXr32yK4X
+         VoYS04p6JzgljKhNewETYchuslQyejMLhWWB24x95GC+UvORjpAa3yHNNTJaAJ+svb4a
+         HKYA==
+X-Forwarded-Encrypted: i=1; AL+hErEOvrzd4AzlgOfidLMZDj5+jU9s/rBgBAbD6OCg4PDUT3uuNOpSPXp7IqrPLrwy9FGYBvo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGa2UsB9vQSybRFpQi37wo09bmeFbUVk4+/BUzFK6Ii2rLNr5p9
+	Wnb3uJXnL9K0H/Vc4wL226xPpOK/xKEoI6OL/1qo/8uDDhzDIaUwxFMcW1qLMhJ4SXI=
+X-Gm-Gg: AZFdTZdqNePx5MyY1wdyYcgY9ZMyUhKvN2djK6P/TtR3Wt5DDol0F2GeUPxPv7Txy2N
+	fneQh617PmAFSoFVA5tpqejZOIr6ydbyXAzTbWznN5fBKmVPNuGlFiuIxJtfywtv5idpIIZQill
+	l7v3VPP/88A5vAn5wjdBwx6VQN5UYEmRUWH3Jspfu/7CJ/eUmUCh0KMuQUCeYPw2Hk0+P+Y9OH5
+	UBToV46NH/WMbeILu83b8btwkhjpG7xq16YoKFAUHDZolIC1oRSlN+eCFnYoURrB5TLL3puFQ1j
+	YoxCrTfKbHY5DHYKmQm+2iIWS89fY+xlaLOfAP1CB9jZ2+cm3l2lW0yMC7fpjvtD1QG+vU62KR5
+	K+9EDKs7a5eM4hoSd1ayQzEZaOkbDBUEDkF4aAc+D7fQdy3IXeZLQa6jsVUCLiPAoCt+39/GSb5
+	j4EvucYwyePlEBLqX15sdOBfdyJ2mcDfTCruzqf1aJ6ETk7Y0nplp50E/fpG6Ej332/hLLLICsM
+	cstECXvMDcrsKYnEDMUqKE2X5o17K3RBSE+90FANrARDvR1IQmoOvaJ0xGqmuWmXoTfPzJdJIYg
+	iW2zz7a1tMaRBWyoDaaKwkgW9FOlVSes09yYAjwoXFLWyqGYQkdz7ztxH+jBNyyBepMHcHfxezv
+	CF8P5vXInIl9SS+fM2et+65DAUqQyNi8JII0nZB0=
+X-Received: by 2002:a17:906:a48f:b0:c51:5f6:cf70 with SMTP id a640c23a62f3a-c56bf446014mr15426666b.1.1797546854980;
         Thu, 17 Dec 2026 14:34:14 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 17 Dec 2026 14:34:14 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Thu, 17 Dec 2026 22:34:10 +0000
-Subject: [PATCH v2 09/18] iio: adc: s2mpg10-meter: add sampling frequency
- control
+Date: Thu, 17 Dec 2026 22:34:11 +0000
+Subject: [PATCH v2 10/18] iio: adc: s2mpg10-meter: add triggered buffer
+ support
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-s2mpg1x-odpm-v2-9-662d53412758@linaro.org>
+Message-Id: <20261217-s2mpg1x-odpm-v2-10-662d53412758@linaro.org>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
@@ -115,359 +115,509 @@ Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-Expose per-channel sampling_frequency attributes via info_mask_separate
-because the internal ADC and external delta-sigma modulator use two
-different rate domains: internal rail power/current and voltage channels
-configure the shared internal ADC rate (7.8125 to 1000 Hz), external
-shunt current channels configure the shared external delta-sigma rate
-(7.628125 to 122.05 Hz), and external power channels report the slower
-of the two as a read-only effective rate.
+Add triggered buffer capture for up to eight simultaneous power,
+current or voltage inputs, using a triggered buffer because the PMIC
+has no data-ready interrupt.
 
-Track the active internal rate in hardware: after an increase of the
-internal sampling rate, the meter reads zero for up to ~132 ms on
-Pixel 6/6 Pro even when INT_SAMP_RATE is updated before METER_EN is set.
-Wait 2 sample periods plus 140 ms after a rate increase, and at least
-150 ms plus 6 periods of the external rate when measuring external
-rails.
+Power and current of the same rail are mutually exclusive because one
+hardware slot reports only one of the two. Direct reads and sampling
+frequency writes are rejected with -EBUSY while the buffer is active.
+Timestamps are captured in the trigger handler after acquiring the lock
+and checking that the meter is running, right before the LPF bus reads
+(a top half such as iio_pollfunc_store_time() does not run for nested
+triggers).
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/iio/adc/s2mpg10-meter.c | 192 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 177 insertions(+), 15 deletions(-)
+ drivers/iio/adc/Kconfig         |   2 +
+ drivers/iio/adc/s2mpg10-meter.c | 292 +++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 289 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index 3aec7bf9c8e6..704b5b892736 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -1671,6 +1671,8 @@ config RZT2H_ADC
+ config S2MPG10_METER
+ 	tristate "Samsung S2MPG10 PMIC power meter"
+ 	depends on MFD_SEC_CORE || COMPILE_TEST
++	select IIO_BUFFER
++	select IIO_TRIGGERED_BUFFER
+ 	help
+ 	  Say yes here to build support for the power meter of the Samsung
+ 	  S2MPG10 PMIC. It measures the current and power of the PMIC's
 diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-meter.c
-index 2929c02472f3..1bed1bf27f90 100644
+index 1bed1bf27f90..eb75d273d805 100644
 --- a/drivers/iio/adc/s2mpg10-meter.c
 +++ b/drivers/iio/adc/s2mpg10-meter.c
-@@ -13,13 +13,13 @@
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/array_size.h>
+ #include <linux/bitfield.h>
++#include <linux/bitops.h>
  #include <linux/bits.h>
  #include <linux/build_bug.h>
  #include <linux/cleanup.h>
-+#include <linux/compiler.h>
- #include <linux/delay.h>
+@@ -18,6 +19,7 @@
  #include <linux/device.h>
  #include <linux/device-id/of.h>
  #include <linux/errno.h>
++#include <linux/irqreturn.h>
  #include <linux/limits.h>
  #include <linux/lockdep.h>
--#include <linux/math.h>
  #include <linux/math64.h>
- #include <linux/mfd/samsung/s2mpg10.h>
- #include <linux/minmax.h>
-@@ -71,15 +71,9 @@
- #define S2MPG10_METER_INT_RATE_DEFAULT		3	/* 62.5 Hz */
- #define S2MPG10_METER_EXT_RATE_DEFAULT		3	/* 61.025 Hz */
- #define S2MPG10_METER_INT_SETTLE_PERIODS	2UL
--#define S2MPG10_METER_INT_SETTLE_DEFAULT_US \
--	(S2MPG10_METER_INT_SETTLE_PERIODS * 16000UL)	/* 16 ms @ 62.5 Hz */
--/* Measured external rail startup settling: 150 ms plus 6 sample periods */
-+#define S2MPG10_METER_INT_RATE_INC_SETTLE_US	(140UL * USEC_PER_MSEC)
- #define S2MPG10_METER_EXT_SETTLE_BASE_US	(150UL * USEC_PER_MSEC)
- #define S2MPG10_METER_EXT_SETTLE_PERIODS	6UL
--#define S2MPG10_METER_EXT_SETTLE_DEFAULT_US \
--	(S2MPG10_METER_EXT_SETTLE_BASE_US + \
--	 S2MPG10_METER_EXT_SETTLE_PERIODS * \
--	 DIV_ROUND_UP(USEC_PER_SEC * KILO, 61025))
+@@ -37,7 +39,10 @@
  
- /*
-  * External rails: the datasheet gives a VSENP resolution of 5.4 V / 4095 and a
-@@ -157,6 +151,9 @@ struct s2mpg10_meter {
+ #include <asm/byteorder.h>
+ 
++#include <linux/iio/buffer.h>
+ #include <linux/iio/iio.h>
++#include <linux/iio/trigger_consumer.h>
++#include <linux/iio/triggered_buffer.h>
+ 
+ #include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
+ 
+@@ -55,6 +60,11 @@
+ #define S2MPG10_METER_NUM_SLOTS			8
+ #define S2MPG10_METER_LPF_BYTES			3
+ #define S2MPG10_METER_LPF_MASK			GENMASK(20, 0)
++/*
++ * The LPF registers are not latched, and the regmap bus transfers at most 8
++ * bytes at a time. Read whole samples per transfer, so that none is split.
++ */
++#define S2MPG10_METER_LPF_SLOTS_PER_READ	2
+ 
+ /* Hardware MUXSEL register values */
+ #define S2MPG10_METER_MUXSEL_BUCK_FIRST		0x01
+@@ -126,16 +136,21 @@ struct s2mpg10_meter_rail {
+ 	u64 power_lsb_pw;
+ 	u8 id;
+ 	u8 muxsel;
++	s8 slot;
+ };
+ 
+ struct s2mpg10_meter_volt {
+ 	const char *label;
+ 	u8 muxsel;
+ 	u8 channel;
++	s8 slot;
+ };
+ 
+ struct s2mpg10_meter_slot {
+ 	u8 muxsel;
++	/* Index into s2mpg10_meter::volts if @volt, else into ::rails */
++	u8 idx;
++	bool volt;
+ 	bool lpf_current;
+ };
+ 
+@@ -146,14 +161,22 @@ struct s2mpg10_meter {
+ 	unsigned int num_rails;
+ 	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
+ 	unsigned int num_volts;
+-	/* Protects hardware register sequences and state below */
++	/*
++	 * Protects the hardware sequences and all members below.
++	 * Lock order vs IIO core: info_exist_lock -> mlock -> st->lock.
++	 */
+ 	struct mutex lock;
++	struct s2mpg10_meter_slot slots[S2MPG10_METER_NUM_SLOTS];
++	unsigned int num_slots;
++	bool buffered;
++	bool running;	/* Written under @lock; read via READ_ONCE() */
  	bool shutdown;
  	bool dsm_trim_applied;
  	u8 dsm_trim_orig;
-+	u8 int_rate;	/* Written under @lock; read via READ_ONCE() */
-+	u8 ext_rate;	/* Written under @lock; read via READ_ONCE() */
-+	u8 hw_int_rate;
+ 	u8 int_rate;	/* Written under @lock; read via READ_ONCE() */
+ 	u8 ext_rate;	/* Written under @lock; read via READ_ONCE() */
+ 	u8 hw_int_rate;
++	IIO_DECLARE_BUFFER_WITH_TS(u32, scan, S2MPG10_METER_NUM_SLOTS);
  };
  
  #define S2MPG10_METER_CMS_BUCK \
-@@ -238,6 +235,42 @@ static const char * const s2mpg10_meter_ext_names[] = {
- 	"vsen1", "vsen2", "vsen3",
- };
- 
-+static const int s2mpg10_meter_int_freqs[][2] = {
-+	{ 7, 812500 }, { 15, 625000 }, { 31, 250000 }, { 62, 500000 },
-+	{ 125, 0 }, { 250, 0 }, { 500, 0 }, { 1000, 0 },
-+};
-+
-+static const int s2mpg10_meter_ext_freqs[][2] = {
-+	{ 7, 628125 }, { 15, 256250 }, { 30, 512500 }, { 61, 25000 },
-+	{ 122, 50000 },
-+};
-+
-+static bool s2mpg10_meter_is_ext_rail(const struct iio_chan_spec *chan)
-+{
-+	return chan->channel >= S2MPG10_METER_EXT1 &&
-+	       chan->channel <= S2MPG10_METER_EXT3;
-+}
-+
-+static bool s2mpg10_meter_is_ext_current(const struct iio_chan_spec *chan)
-+{
-+	return chan->type == IIO_CURRENT && s2mpg10_meter_is_ext_rail(chan);
-+}
-+
-+static bool s2mpg10_meter_is_ext_power(const struct iio_chan_spec *chan)
-+{
-+	return chan->type == IIO_POWER && s2mpg10_meter_is_ext_rail(chan);
-+}
-+
-+static u64 s2mpg10_meter_freq_uhz(const int freq[2])
-+{
-+	return (u64)freq[0] * MICRO + freq[1];
-+}
-+
-+static unsigned int s2mpg10_meter_period_us(const int freq[2])
-+{
-+	return DIV64_U64_ROUND_UP(PICO, s2mpg10_meter_freq_uhz(freq));
-+}
-+
- static int s2mpg10_meter_stop(struct s2mpg10_meter *st)
- {
- 	static const u8 zero[2];
-@@ -266,6 +299,7 @@ static int s2mpg10_meter_start(struct s2mpg10_meter *st,
- 			       const struct s2mpg10_meter_slot *slots,
- 			       unsigned int num_slots)
- {
-+	const int *int_freq = s2mpg10_meter_int_freqs[st->int_rate];
- 	u8 mux[S2MPG10_METER_NUM_SLOTS] = { };
- 	u8 lpf_mode = 0, ext_en = 0;
- 	unsigned long settle_us;
-@@ -319,12 +353,11 @@ static int s2mpg10_meter_start(struct s2mpg10_meter *st,
- 				 FIELD_PREP(S2MPG10_METER_CTRL2_EXT_CH_EN,
- 					    ext_en) |
- 				 FIELD_PREP(S2MPG10_METER_CTRL2_EXT_SAMP_RATE,
--					    S2MPG10_METER_EXT_RATE_DEFAULT));
-+					    st->ext_rate));
- 	if (ret)
- 		goto err_stop;
- 
--	ctrl1 = FIELD_PREP(S2MPG10_METER_CTRL1_INT_SAMP_RATE,
--			   S2MPG10_METER_INT_RATE_DEFAULT) |
-+	ctrl1 = FIELD_PREP(S2MPG10_METER_CTRL1_INT_SAMP_RATE, st->int_rate) |
- 		S2MPG10_METER_CTRL1_METER_EN;
- 	if (ext_en)
- 		ctrl1 |= S2MPG10_METER_CTRL1_EXT_METER_EN;
-@@ -336,11 +369,28 @@ static int s2mpg10_meter_start(struct s2mpg10_meter *st,
- 	if (ret)
- 		goto err_stop;
- 
--	settle_us = S2MPG10_METER_INT_SETTLE_DEFAULT_US;
--	if (ext_en)
--		settle_us = max(settle_us, S2MPG10_METER_EXT_SETTLE_DEFAULT_US);
-+	/*
-+	 * Measured: after an increase of the internal sampling rate the meter
-+	 * reads zero for a while (less than 134 ms on 500 -> 1000 Hz), also
-+	 * when INT_SAMP_RATE is written before METER_EN is set. Wait 2 sample
-+	 * periods, plus 140 ms after a rate increase. For the external rails,
-+	 * 150 ms + 6 periods cover startup and rate increases.
-+	 */
-+	settle_us = S2MPG10_METER_INT_SETTLE_PERIODS *
-+		    s2mpg10_meter_period_us(int_freq);
-+	if (st->int_rate > st->hw_int_rate)
-+		settle_us += S2MPG10_METER_INT_RATE_INC_SETTLE_US;
-+	if (ext_en) {
-+		const int *ext_freq = s2mpg10_meter_ext_freqs[st->ext_rate];
-+
-+		settle_us = max(settle_us,
-+				S2MPG10_METER_EXT_SETTLE_BASE_US +
-+				S2MPG10_METER_EXT_SETTLE_PERIODS *
-+				s2mpg10_meter_period_us(ext_freq));
-+	}
- 
- 	fsleep(settle_us);
-+	st->hw_int_rate = st->int_rate;
- 	return 0;
- 
- err_stop:
-@@ -415,6 +465,7 @@ static void s2mpg10_meter_stop_action(void *data)
- static int s2mpg10_meter_hw_init(struct s2mpg10_meter *st)
- {
- 	u8 lpf_coeff[S2MPG10_METER_NUM_SLOTS];
-+	unsigned int val;
+@@ -534,9 +557,14 @@ static int s2mpg10_meter_read_raw(struct iio_dev *indio_dev,
  	int ret;
  
- 	lockdep_assert_held(&st->lock);
-@@ -423,6 +474,11 @@ static int s2mpg10_meter_hw_init(struct s2mpg10_meter *st)
- 	if (ret)
- 		return ret;
- 
-+	ret = regmap_read(st->regmap, S2MPG10_METER_CTRL1, &val);
-+	if (ret)
-+		return ret;
-+	st->hw_int_rate = FIELD_GET(S2MPG10_METER_CTRL1_INT_SAMP_RATE, val);
+ 	switch (mask) {
+-	case IIO_CHAN_INFO_RAW:
++	case IIO_CHAN_INFO_RAW: {
++		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++		if (IIO_DEV_ACQUIRE_FAILED(claim))
++			return -EBUSY;
 +
- 	memset(lpf_coeff, S2MPG10_METER_LPF_C0_BYPASS, sizeof(lpf_coeff));
- 	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_LPF_C0_0,
- 				lpf_coeff, sizeof(lpf_coeff));
-@@ -500,11 +556,106 @@ static int s2mpg10_meter_read_raw(struct iio_dev *indio_dev,
- 		default:
- 			return -EINVAL;
- 		}
-+	case IIO_CHAN_INFO_SAMP_FREQ: {
-+		const int *freq;
-+
-+		if (s2mpg10_meter_is_ext_power(chan)) {
-+			const int *int_freq =
-+				s2mpg10_meter_int_freqs[READ_ONCE(st->int_rate)];
-+			const int *ext_freq =
-+				s2mpg10_meter_ext_freqs[READ_ONCE(st->ext_rate)];
-+
-+			freq = s2mpg10_meter_freq_uhz(int_freq) <=
-+			       s2mpg10_meter_freq_uhz(ext_freq) ?
-+			       int_freq : ext_freq;
-+		} else if (s2mpg10_meter_is_ext_current(chan)) {
-+			freq = s2mpg10_meter_ext_freqs[READ_ONCE(st->ext_rate)];
-+		} else {
-+			freq = s2mpg10_meter_int_freqs[READ_ONCE(st->int_rate)];
-+		}
-+
-+		*val = freq[0];
-+		*val2 = freq[1];
-+		return IIO_VAL_INT_PLUS_MICRO;
+ 		ret = s2mpg10_meter_read_single(st, chan, val);
+ 		return ret ?: IIO_VAL_INT;
 +	}
- 	default:
- 		return -EINVAL;
- 	}
+ 	case IIO_CHAN_INFO_SCALE:
+ 		switch (chan->type) {
+ 		case IIO_VOLTAGE:
+@@ -616,6 +644,10 @@ static int s2mpg10_meter_write_raw(struct iio_dev *indio_dev,
+ 	if (idx < 0)
+ 		return idx;
+ 
++	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++	if (IIO_DEV_ACQUIRE_FAILED(claim))
++		return -EBUSY;
++
+ 	guard(mutex)(&st->lock);
+ 
+ 	if (ext)
+@@ -669,6 +701,115 @@ static int s2mpg10_meter_read_label(struct iio_dev *indio_dev,
+ 	return sysfs_emit(label, "%s\n", st->rails[chan->address].label);
  }
  
-+static int s2mpg10_meter_find_freq(const int table[][2], size_t n,
-+				   int val, int val2)
++/*
++ * Scan layout, scan_index == channel array index: power of all rails, current
++ * of all rails, all voltages, timestamp.
++ */
++static unsigned int s2mpg10_meter_cur_base(const struct s2mpg10_meter *st)
 +{
-+	for (size_t i = 0; i < n; i++) {
-+		if (table[i][0] == val && table[i][1] == val2)
-+			return i;
-+	}
-+
-+	return -EINVAL;
++	return st->num_rails;
 +}
 +
-+static int s2mpg10_meter_write_raw(struct iio_dev *indio_dev,
-+				   struct iio_chan_spec const *chan,
-+				   int val, int val2, long mask)
++static unsigned int s2mpg10_meter_volt_base(const struct s2mpg10_meter *st)
++{
++	return 2 * st->num_rails;
++}
++
++/* Returns the number of slots needed, or -EINVAL. @slots may be NULL. */
++static int s2mpg10_meter_assign_slots(const struct s2mpg10_meter *st,
++				      const unsigned long *mask,
++				      struct s2mpg10_meter_slot *slots)
++{
++	unsigned int vbase = s2mpg10_meter_volt_base(st);
++	unsigned int cbase = s2mpg10_meter_cur_base(st);
++	unsigned int num = 0;
++
++	for (unsigned int rail = 0; rail < st->num_rails; rail++) {
++		bool cur = test_bit(cbase + rail, mask);
++		bool power = test_bit(rail, mask);
++
++		if (!power && !cur)
++			continue;
++
++		/* One slot reports either the power or the current of a rail */
++		if (power && cur)
++			return -EINVAL;
++
++		if (num == S2MPG10_METER_NUM_SLOTS)
++			return -EINVAL;
++
++		if (slots)
++			slots[num] = (struct s2mpg10_meter_slot) {
++				.muxsel = st->rails[rail].muxsel,
++				.idx = rail,
++				.lpf_current = cur,
++			};
++		num++;
++	}
++
++	for (unsigned int v = 0; v < st->num_volts; v++) {
++		if (!test_bit(vbase + v, mask))
++			continue;
++
++		if (num == S2MPG10_METER_NUM_SLOTS)
++			return -EINVAL;
++
++		if (slots)
++			slots[num] = (struct s2mpg10_meter_slot) {
++				.muxsel = st->volts[v].muxsel,
++				.idx = v,
++				.volt = true,
++				.lpf_current = true,
++			};
++		num++;
++	}
++
++	return num;
++}
++
++static bool s2mpg10_meter_validate_scan_mask(struct iio_dev *indio_dev,
++					     const unsigned long *mask)
 +{
 +	struct s2mpg10_meter *st = iio_priv(indio_dev);
-+	bool ext = s2mpg10_meter_is_ext_current(chan);
-+	int idx;
 +
-+	if (mask != IIO_CHAN_INFO_SAMP_FREQ || s2mpg10_meter_is_ext_power(chan))
-+		return -EINVAL;
++	return s2mpg10_meter_assign_slots(st, mask, NULL) >= 0;
++}
 +
-+	if (ext)
-+		idx = s2mpg10_meter_find_freq(s2mpg10_meter_ext_freqs,
-+					      ARRAY_SIZE(s2mpg10_meter_ext_freqs),
-+					      val, val2);
-+	else
-+		idx = s2mpg10_meter_find_freq(s2mpg10_meter_int_freqs,
-+					      ARRAY_SIZE(s2mpg10_meter_int_freqs),
-+					      val, val2);
-+	if (idx < 0)
-+		return idx;
++static int s2mpg10_meter_update_scan_mode(struct iio_dev *indio_dev,
++					  const unsigned long *scan_mask)
++{
++	struct s2mpg10_meter_slot slots[S2MPG10_METER_NUM_SLOTS];
++	struct s2mpg10_meter *st = iio_priv(indio_dev);
++	int num;
++
++	/* The IIO core does not call validate_scan_mask on compound masks */
++	num = s2mpg10_meter_assign_slots(st, scan_mask, slots);
++	if (num < 0)
++		return num;
 +
 +	guard(mutex)(&st->lock);
 +
-+	if (ext)
-+		WRITE_ONCE(st->ext_rate, idx);
-+	else
-+		WRITE_ONCE(st->int_rate, idx);
++	memcpy(st->slots, slots, num * sizeof(*slots));
++	st->num_slots = num;
++
++	for (unsigned int i = 0; i < st->num_rails; i++)
++		st->rails[i].slot = -1;
++
++	for (unsigned int v = 0; v < st->num_volts; v++)
++		st->volts[v].slot = -1;
++
++	for (unsigned int s = 0; s < st->num_slots; s++) {
++		const struct s2mpg10_meter_slot *slot = &st->slots[s];
++
++		if (slot->volt)
++			st->volts[slot->idx].slot = s;
++		else
++			st->rails[slot->idx].slot = s;
++	}
 +
 +	return 0;
 +}
 +
-+static int s2mpg10_meter_write_raw_get_fmt(struct iio_dev *indio_dev,
-+					   struct iio_chan_spec const *chan,
-+					   long mask)
-+{
-+	if (mask != IIO_CHAN_INFO_SAMP_FREQ)
-+		return -EINVAL;
-+
-+	return IIO_VAL_INT_PLUS_MICRO;
-+}
-+
-+static int s2mpg10_meter_read_avail(struct iio_dev *indio_dev,
-+				    struct iio_chan_spec const *chan,
-+				    const int **vals, int *type, int *length,
-+				    long mask)
-+{
-+	if (mask != IIO_CHAN_INFO_SAMP_FREQ || s2mpg10_meter_is_ext_power(chan))
-+		return -EINVAL;
-+
-+	if (s2mpg10_meter_is_ext_current(chan)) {
-+		*vals = (const int *)s2mpg10_meter_ext_freqs;
-+		*length = 2 * ARRAY_SIZE(s2mpg10_meter_ext_freqs);
-+	} else {
-+		*vals = (const int *)s2mpg10_meter_int_freqs;
-+		*length = 2 * ARRAY_SIZE(s2mpg10_meter_int_freqs);
-+	}
-+
-+	*type = IIO_VAL_INT_PLUS_MICRO;
-+	return IIO_AVAIL_LIST;
-+}
-+
- static int s2mpg10_meter_read_label(struct iio_dev *indio_dev,
- 				    struct iio_chan_spec const *chan,
- 				    char *label)
-@@ -553,6 +704,9 @@ static int s2mpg10_meter_fwnode_xlate(struct iio_dev *indio_dev,
- 
- static const struct iio_info s2mpg10_meter_iio_info = {
- 	.read_raw = s2mpg10_meter_read_raw,
-+	.write_raw = s2mpg10_meter_write_raw,
-+	.write_raw_get_fmt = s2mpg10_meter_write_raw_get_fmt,
-+	.read_avail = s2mpg10_meter_read_avail,
+ static int s2mpg10_meter_fwnode_xlate(struct iio_dev *indio_dev,
+ 				      const struct fwnode_reference_args *iiospec)
+ {
+@@ -708,9 +849,114 @@ static const struct iio_info s2mpg10_meter_iio_info = {
+ 	.write_raw_get_fmt = s2mpg10_meter_write_raw_get_fmt,
+ 	.read_avail = s2mpg10_meter_read_avail,
  	.read_label = s2mpg10_meter_read_label,
++	.update_scan_mode = s2mpg10_meter_update_scan_mode,
  	.fwnode_xlate = s2mpg10_meter_fwnode_xlate,
  };
-@@ -697,7 +851,9 @@ static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
- static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
- 					struct iio_dev *indio_dev)
- {
--	long lpf_sep = BIT(IIO_CHAN_INFO_RAW) | BIT(IIO_CHAN_INFO_SCALE);
-+	long lpf_sep = BIT(IIO_CHAN_INFO_RAW) | BIT(IIO_CHAN_INFO_SCALE) |
-+		       BIT(IIO_CHAN_INFO_SAMP_FREQ);
-+	long freq_avail = BIT(IIO_CHAN_INFO_SAMP_FREQ);
- 	unsigned int vbase = 2 * st->num_rails;
- 	unsigned int cbase = st->num_rails;
- 	struct iio_chan_spec *chans;
-@@ -710,6 +866,7 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
  
++static int s2mpg10_meter_postenable(struct iio_dev *indio_dev)
++{
++	struct s2mpg10_meter *st = iio_priv(indio_dev);
++	int ret;
++
++	guard(mutex)(&st->lock);
++
++	if (st->shutdown)
++		return -ESHUTDOWN;
++
++	ret = s2mpg10_meter_start(st, st->slots, st->num_slots);
++	if (ret)
++		return ret;
++
++	st->buffered = true;
++	WRITE_ONCE(st->running, true);
++	return 0;
++}
++
++static int s2mpg10_meter_predisable(struct iio_dev *indio_dev)
++{
++	struct s2mpg10_meter *st = iio_priv(indio_dev);
++
++	guard(mutex)(&st->lock);
++
++	if (st->shutdown)
++		return 0;
++
++	st->buffered = false;
++	WRITE_ONCE(st->running, false);
++	return s2mpg10_meter_stop(st);
++}
++
++static const struct iio_buffer_setup_ops s2mpg10_meter_buffer_ops = {
++	.postenable = s2mpg10_meter_postenable,
++	.predisable = s2mpg10_meter_predisable,
++	.validate_scan_mask = s2mpg10_meter_validate_scan_mask,
++};
++
++static void s2mpg10_meter_capture_sample(struct s2mpg10_meter *st,
++					 struct iio_dev *indio_dev)
++{
++	u8 lpf[S2MPG10_METER_NUM_SLOTS * S2MPG10_METER_LPF_BYTES];
++	unsigned int bit, w = 0;
++	int ret;
++	s64 ts;
++
++	guard(mutex)(&st->lock);
++
++	if (!st->running)
++		return;
++
++	/*
++	 * Capture right before the LPF reads so the timestamp aligns with the
++	 * bus read without lock-wait or transfer jitter.
++	 */
++	ts = iio_get_time_ns(indio_dev);
++
++	for (unsigned int slot = 0; slot < st->num_slots;
++	     slot += S2MPG10_METER_LPF_SLOTS_PER_READ) {
++		unsigned int n = min(st->num_slots - slot,
++				     S2MPG10_METER_LPF_SLOTS_PER_READ);
++
++		ret = regmap_bulk_read(st->regmap,
++				       S2MPG10_METER_LPF_DATA_CH0_1 +
++				       slot * S2MPG10_METER_LPF_BYTES,
++				       &lpf[slot * S2MPG10_METER_LPF_BYTES],
++				       n * S2MPG10_METER_LPF_BYTES);
++		if (ret) {
++			dev_err_ratelimited(st->dev,
++					    "failed to read slot %u: %d\n",
++					    slot, ret);
++			return;
++		}
++	}
++
++	memset(st->scan, 0, sizeof(st->scan));
++	iio_for_each_active_channel(indio_dev, bit) {
++		/* Array index == scan_index, see build_channels() */
++		const struct iio_chan_spec *chan = &indio_dev->channels[bit];
++		unsigned int slot = chan->type == IIO_VOLTAGE ?
++				    st->volts[chan->address].slot :
++				    st->rails[chan->address].slot;
++		const u8 *p = &lpf[slot * S2MPG10_METER_LPF_BYTES];
++
++		st->scan[w++] = get_unaligned_le24(p) & S2MPG10_METER_LPF_MASK;
++	}
++
++	iio_push_to_buffers_with_ts(indio_dev, st->scan, sizeof(st->scan), ts);
++}
++
++static irqreturn_t s2mpg10_meter_trigger_handler(int irq, void *p)
++{
++	struct iio_poll_func *pf = p;
++	struct iio_dev *indio_dev = pf->indio_dev;
++	struct s2mpg10_meter *st = iio_priv(indio_dev);
++
++	if (READ_ONCE(st->running))
++		s2mpg10_meter_capture_sample(st, indio_dev);
++
++	iio_trigger_notify_done(indio_dev->trig);
++	return IRQ_HANDLED;
++}
++
+ static int s2mpg10_meter_find_input_idx(u32 reg)
+ {
+ 	for (unsigned int i = 0; i < ARRAY_SIZE(s2mpg10_meter_inputs); i++) {
+@@ -748,6 +994,7 @@ static int s2mpg10_meter_init_ext_rail(struct s2mpg10_meter *st,
+ 
+ 	r->id = reg;
+ 	r->muxsel = S2MPG10_METER_MUXSEL_EXT_FIRST + idx;
++	r->slot = -1;
+ 	r->label = s2mpg10_meter_ext_names[idx];
+ 
+ 	return 0;
+@@ -772,6 +1019,7 @@ static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
+ 			.power_lsb_pw = s2mpg10_meter_inputs[i].power_lsb_pw,
+ 			.id = s2mpg10_meter_inputs[i].id,
+ 			.muxsel = s2mpg10_meter_inputs[i].muxsel,
++			.slot = -1,
+ 		};
+ 	}
+ 	st->num_rails = ARRAY_SIZE(s2mpg10_meter_inputs);
+@@ -830,6 +1078,7 @@ static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
+ 		.label = "vbat",
+ 		.muxsel = S2MPG10_METER_MUXSEL_VBAT,
+ 		.channel = S2MPG10_METER_VBAT,
++		.slot = -1,
+ 	};
+ 
+ 	for (unsigned int i = 0; i < S2MPG10_METER_NUM_EXT; i++) {
+@@ -841,6 +1090,7 @@ static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
+ 			.label = ext[i].label,
+ 			.muxsel = S2MPG10_METER_MUXSEL_VSENP_FIRST + i,
+ 			.channel = ext[i].id,
++			.slot = -1,
+ 		};
+ 		st->rails[st->num_rails++] = ext[i];
+ 	}
+@@ -853,17 +1103,18 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+ {
+ 	long lpf_sep = BIT(IIO_CHAN_INFO_RAW) | BIT(IIO_CHAN_INFO_SCALE) |
+ 		       BIT(IIO_CHAN_INFO_SAMP_FREQ);
++	unsigned int vbase = s2mpg10_meter_volt_base(st);
++	unsigned int cbase = s2mpg10_meter_cur_base(st);
+ 	long freq_avail = BIT(IIO_CHAN_INFO_SAMP_FREQ);
+-	unsigned int vbase = 2 * st->num_rails;
+-	unsigned int cbase = st->num_rails;
+ 	struct iio_chan_spec *chans;
+ 	unsigned int num_chans;
+ 
+-	num_chans = vbase + st->num_volts;
++	num_chans = vbase + st->num_volts + 1;
+ 	chans = devm_kzalloc_objs(st->dev, *chans, num_chans);
+ 	if (!chans)
+ 		return -ENOMEM;
+ 
++	/* See s2mpg10_meter_cur_base() for the layout */
  	for (unsigned int i = 0; i < st->num_rails; i++) {
  		const struct s2mpg10_meter_rail *r = &st->rails[i];
-+		bool ext = r->muxsel >= S2MPG10_METER_MUXSEL_EXT_FIRST;
- 
- 		chans[i] = (struct iio_chan_spec) {
- 			.type = IIO_POWER,
-@@ -717,6 +874,7 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+ 		bool ext = r->muxsel >= S2MPG10_METER_MUXSEL_EXT_FIRST;
+@@ -873,6 +1124,13 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+ 			.indexed = 1,
  			.channel = r->id,
  			.address = i,
++			.scan_index = i,
++			.scan_type = {
++				.sign = 'u',
++				.realbits = 21,
++				.storagebits = 32,
++				.endianness = IIO_CPU,
++			},
  			.info_mask_separate = lpf_sep,
-+			.info_mask_separate_available = ext ? 0 : freq_avail,
+ 			.info_mask_separate_available = ext ? 0 : freq_avail,
  		};
- 
- 		chans[cbase + i] = (struct iio_chan_spec) {
-@@ -725,6 +883,7 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+@@ -882,6 +1140,13 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+ 			.indexed = 1,
  			.channel = r->id,
  			.address = i,
++			.scan_index = cbase + i,
++			.scan_type = {
++				.sign = 'u',
++				.realbits = 12,
++				.storagebits = 32,
++				.endianness = IIO_CPU,
++			},
  			.info_mask_separate = lpf_sep,
-+			.info_mask_separate_available = freq_avail,
+ 			.info_mask_separate_available = freq_avail,
  		};
- 	}
- 
-@@ -735,6 +894,7 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+@@ -893,11 +1158,20 @@ static int s2mpg10_meter_build_channels(struct s2mpg10_meter *st,
+ 			.indexed = 1,
  			.channel = st->volts[v].channel,
  			.address = v,
++			.scan_index = vbase + v,
++			.scan_type = {
++				.sign = 'u',
++				.realbits = 12,
++				.storagebits = 32,
++				.endianness = IIO_CPU,
++			},
  			.info_mask_separate = lpf_sep,
-+			.info_mask_separate_available = freq_avail,
+ 			.info_mask_separate_available = freq_avail,
  		};
  	}
  
-@@ -764,6 +924,8 @@ static int s2mpg10_meter_probe(struct platform_device *pdev)
- 	st = iio_priv(indio_dev);
- 	st->dev = dev;
- 	st->regmap = regmap;
-+	st->int_rate = S2MPG10_METER_INT_RATE_DEFAULT;
-+	st->ext_rate = S2MPG10_METER_EXT_RATE_DEFAULT;
++	chans[num_chans - 1] = IIO_CHAN_SOFT_TIMESTAMP(num_chans - 1);
++
+ 	indio_dev->channels = chans;
+ 	indio_dev->num_channels = num_chans;
  
- 	ret = devm_mutex_init(dev, &st->lock);
- 	if (ret)
+@@ -954,6 +1228,12 @@ static int s2mpg10_meter_probe(struct platform_device *pdev)
+ 	indio_dev->info = &s2mpg10_meter_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 
++	ret = devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
++					      s2mpg10_meter_trigger_handler,
++					      &s2mpg10_meter_buffer_ops);
++	if (ret)
++		return ret;
++
+ 	platform_set_drvdata(pdev, st);
+ 
+ 	return devm_iio_device_register(dev, indio_dev);
+@@ -966,6 +1246,8 @@ static void s2mpg10_meter_shutdown(struct platform_device *pdev)
+ 	guard(mutex)(&st->lock);
+ 
+ 	st->shutdown = true;
++	st->buffered = false;
++	WRITE_ONCE(st->running, false);
+ 	s2mpg10_meter_stop(st);
+ 	s2mpg10_meter_dsm_trim_restore(st);
+ }
 
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
