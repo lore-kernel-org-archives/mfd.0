@@ -1,112 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508936;
-	b=ijF4+fWBLf0l8RV3DTdtJkCkakwLuOynUUCzk1r0P+IZ/80oY1qEk0qQyRUpt+yMgkQe
-	 sL4U4EHrxkZ0uE7GrGcJvRxaFakWfhNPBF6Tyxuki1kE5MbtPjrKhe3XzCtQiAJPyXOH6
-	 vAhYgQKHVk61km7bNytZf9qNurEIHMAUaZ+1p+k0BvqnYxE4rkUPxN0mdvuyuXb3jVoU3
-	 qnKTWVoAl9ZyokLAM86XSh/y4CthGLm11ewVWkpjisuMrxx+dUpC0iHqawxWPLJHEIsIR
-	 ujMihpLf1t5FxSk6WVFX/q6875wNsV65nVN3oxHPG5TFHFRo6PD82h2j1vlo7ohyNkQ==
+	t=1797511239;
+	b=VObXbskT8yh9HlTif7HDjFSLi5o1XPTt9sayC578lIaTh0oNk94Hg6Ue8Jv8sKIZINso
+	 3T1QPyTKc2TuF95HC9E61ERj6+YPUvy0sYjXjo1Z7vkLaEYf7iUlnRezuvEBBqwSVWRPl
+	 fUI6UwqopLfjxwGzN4Y9azq3IZZhIBIDexfRa1XhbFswoqDMQ5abtRDbsQNBqSfoBwx6i
+	 G20AZsGSTaL7Hy7na6RLwWBxqAwIsLcKD4sKoxR5UQHJmYlYNOXVX1M2OejVtW6moA3cX
+	 ecUTFrkdesRKL24+Uu1sYeTbrUd6yqRMrxweZNQDj7Vpm24AEmSN3UNjpoAA9I+olmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508936;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=;
-	b=hvRb3Ag3Romkgo7dUbUg9nBqwRxz3Tzd/ZFqLBPV/asn6uFrMdis7l+yZk1t7TKFK+/Y
-	 tAqr92kGGaozeI66e/RpGvtd9WlitPtIYnjguk54kdDdLgLo4csECnVR7NdIL+LnbtsZ3
-	 60clbZUSA9MtvDe/H3AFM3IvGTtKAhwD3wrF+foBepDLH8VA/ZyEptjcD2/GqBQHYSub7
-	 AVwxWXG1bT4JW7o+MImNahOOn+jLaQKSOF6zuxLcL9LrJWxKNrZ7kNhhpS+0TmhUGDukn
-	 +DwThMp4zxClceR2OBfaKhT3ArGJx0BDZ3E40/fzf5GqsZu1sCY+VpbIWK/y8LFJVTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=JdMObsouVXjjwIFEdZYmeC3ihArPpRiRhi4pQq+Cj1E=;
+	b=MRvm8JWGYtTHApdJUF9CCiEymQrwaSIYiyyPsWyrgnMGkwPVWD/3rz72mcEtzyTHR9DK
+	 oQyam+AUrjmoc3E6NiLNEAOVtGiIrvP7btP4awlu3mL5atnwCehgNAchnccMAQZyyVP5M
+	 mnVAeNckyJajeqh42W6vmBFkC+HdackaLlBYXE7F6Br1LJOgXzjrX2PyQz3ptltbMadt+
+	 CSYbT6aFVu+SoyYxmIsawhwI6Nw+oV8+gTbi+sdKZ8JJTDyTDiKuMywW4iLFGsy5tuonD
+	 ABvQJe+r4788t2KFUzT7OD5SRS3c1JDSn7idNlXW8Uw+//Sx8vf2TIJcMxO2zZa4phA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TMcM5Aov;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=evT5LLkg;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0yABR4f;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6910F606A32F
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 12:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6910F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B598606A31D
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 12:40:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B598606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TMcM5Aov;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=evT5LLkg
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQqCq1023038
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 12:02:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=; b=TMcM5AoveiOpCI1c
-	UJI+WJadFvTqWjn2/l+0H3R672s1Nn3FIdwzez0V8RL+Y7pEwdm9lN2iClwzQ6jW
-	J6Yesk/o+kYMqdNHmEH+8YpIamBPbGC8l7TsxnlaePCTqFXNh2iIFX4jT2S9bNCx
-	m4rrWEsm/qH4GXPaGx2T1Yc/LxPk8vIBMe03bJQqN/cSYIg0Yz2W7+m4Y1N60ZsG
-	BI05c0VvtoNOU2dum2VjbEmcQ54PTRaZKWmAXSkXq7/qp87Z+SGnr5l128kms6Sn
-	mWsEQtTpXtpFaP69XpMaiQ47/HVPUwj9LUEbT/UX5Jt6z2awbox4taTCnxfqMDwF
-	2v4b1w==
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn3f0y-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 12:02:15 +0000 (GMT)
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-6e55fe73466so22217eaf.0
-        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 04:02:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0yABR4f
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a456f1491so1816265eec.1
+        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 04:40:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797508934; x=1798113734; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=;
-        b=evT5LLkgeu7Wm1T5/gWG/fd1l1KlAc4AiXPgtehXYc2KOJ8x17ZGp5bFEw+51fW119
-         pLEEQASus5zgcL+DrVnQ8uW96aY5W+dzpv1455iIjGBxj93PfrHr8ySHHvt5WZARYSSu
-         bYa68r+Ua9TqVugOW5AjLFbqFVV8GkLNnoQMezST1KlwZ8L115Eg7Doq3e0LykVWACsW
-         6VoIaNsZYMlhTyl3+X0N3uRWNZhUKHbgQQ0oib+7ATpCecMlPU3OhE8YV5qbHvLDV+/x
-         gck0hyC4jpxV+mIUQiflczuKniOFeav/FRFA2dX4uvM4cS4eV4y6+FXfyr9udXd6SZNu
-         RT1g==
+        d=gmail.com; s=20260707; t=1797511238; x=1798116038; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JdMObsouVXjjwIFEdZYmeC3ihArPpRiRhi4pQq+Cj1E=;
+        b=E0yABR4fEdFtvrC8OsSCtBeMAdvb3Dc4MbO1lB/eial5ggtyd3FdtoPXu8xKgXoawQ
+         YWaaQmfeGD9Ge/zrwjic7Yk310iE0rS+g9yaGshAg38Ag2mCv8Tyclg1FZ8up3NEAH5L
+         QIeUrOa0f5AtmUhiVXV1Yk2LMsb9OEH58Tbhjd+9Y8+XuGJTC+S8ASQ+UsePi4W06vbc
+         uiOHZujEXm0Dt/GfX8tR1SnnK7ytDekG67BGJha5LphrI34LTN+DKT180HHCkz3JxJTW
+         +hf/ITKJyvkhCvAKOl9FO7NCP/haLXSpROR+Rsxw1jo0QWJXqa6j5WyKhboKtj2YypVI
+         8Kvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508934; x=1798113734;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/IFiBFiTaPBel+2NMttJfqeZpZ4fWWk13vcbpP5KtIM=;
-        b=n0vuuJsvBAUpSPpJW4RwFtIQyfC3nx9bmslQKfomHF3JmsAgwvKNbVqVA1YEmv53rV
-         SGnewvL7TFt8hpbO1kdkXH99KvE6KfVpiqE2DQxD+wZqvHUwzL5qycH8E6lOWE7rnGjN
-         ODhNaJDpkJgPL0l45eiziu9NMo6sZWh2+3a2A2a8vqidVTmiBpjbL4A4ndAZA3vKa4M5
-         +Uv+2fHoU7Zn3L4o+RscQh7DHi/GADyXrmNwi/aNJ3Vf0NDrNRtWJiLm7MIJeFBmfoEw
-         /k+OmS5TFN5EtSrPInborhnPzIPlLOAZ7DfXw5OHLk3TJdLBwBmBCtIs9G2z+1MsAnB6
-         ajcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFM1mdEpU0B8mcXsxpCiUW+a6nKn1NxLQjaqj9PV0yz1GEhAb04udhieYeybvWiA5OAbbA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHGArqWmfzWOfH91ULqD9cZOxqaXY7FaSDMqtELKMe2DwIp4tp4
-	JZXcjfwhZERGkSAG1N16ZveqGpRRj4awURDxX/S0bP4rtE7Y/IARf6WD2PqYSgiMQPZ/NqzJ9ba
-	Tq9vhoS/A6vJGHGtCzWLx62R1T/myljwvHDPhnB3pr0z3+fBrk4HexAA=
-X-Gm-Gg: AZFdTZfpQHj2qmomgBEPOvoxyx3o7YN8NCkYTNjJpdqFMae6g4+ovZQXUAM2+fe8Qiq
-	oJvGRMcj7pfa8mZ4cQpLHA8ToakuW4vxK+zwd4yypSY9AJpHYnwH3FXXMzTbFlfbqQXu5cSzez2
-	PeeD310YErmLhRsKTWW0E3jLlDX+NvMgfMJPQaaZRdPDTkutaDlPQJ+PYKlbkO3r3xH9S5eyfZf
-	7ea57mZrEACMl7sUa8E11Q+QQejb0wV4KHjbdJ4O7OQA0X+QibyRNw67PvjfAqZ3XV8ZrcwJKNz
-	oEPFMaLTe2YJ43nvcQ0UJi+SkoDINUWqCT16MruW/Q8LUBKDbeDTamOAP7DyT3O8bX683sKUnIe
-	L1+h7py5qEAv7DZKTZQT7782QqfIX3ZvERLGiS/ZEIWcCCQVH9j5rjouzuo3MAF8dhUSvxv4A17
-	hKvrAhLw==
-X-Received: by 2002:a05:6808:88c8:b0:53a:5069:cdef with SMTP id 5614622812f47-58272c9c7cfmr1101263b6e.4.1797508934085;
-        Thu, 17 Dec 2026 04:02:14 -0800 (PST)
-X-Received: by 2002:a05:6808:88c8:b0:53a:5069:cdef with SMTP id 5614622812f47-58272c9c7cfmr1101207b6e.4.1797508933573;
-        Thu, 17 Dec 2026 04:02:13 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c567078191fsm170053966b.0.2026.12.17.04.02.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 04:02:12 -0800 (PST)
-Message-ID: <bfb4e80a-284a-4c47-a2ec-b127744e6c4f@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 13:02:09 +0100
+        d=1e100.net; s=20260707; t=1797511238; x=1798116038;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=JdMObsouVXjjwIFEdZYmeC3ihArPpRiRhi4pQq+Cj1E=;
+        b=XZuiYz6b4dlwWn07Avp06WzpdC5LwU/fKgx0eqzF6wsfMmww01KSpISmOKqTDYTFfp
+         P3jnuP6Zu11K98WYLhKSQITISmyfP5DBlxzPMu2PI8n2lg5m/2f+0NiUwNhD2oelvwuF
+         wYL2mXMC6w+TzyyzE/1jISelXXSgc1iE3NMM8eMce67dSxhC1tfJ/9PgifUiHeAik4OL
+         0XpUW9GZ23mBGgPju/kuKtMRaAMn6N46ALD80g3A03OG8e29UTA3y8zXfN+NSKPxWRNZ
+         kanrhmtgC13onBWVASMSPkjLvw06AjC5FRCjsw/xsJHEmUgT7339vj9jF/4FUoeCsH4k
+         leTg==
+X-Forwarded-Encrypted: i=1; AL+hErGuPWGS1fWRcPh0jzNYZN6LFMtTmGUracc8fVxfiUAPJcZTyOYbc0o6UhkEyqur/7eW288=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGWIAlvl04ggNNW/mESfWPB9/5VKBZ0xf9LYcyDHu4XFFEoEi9k
+	VGC6z7+72jaLQCNHCFVrDEmKKc4f+e6tpVXyiOTEiU8+25iE25NBIoW3
+X-Gm-Gg: AZFdTZdwwGTtNAWrflaRUtDIQZPfVkM+XLycFZOR/wj8ReISMoMdSvFnJ+RwW8verkD
+	uU95WHfSUox3ggGlM5sf+MlFlOqhgYbtW9kStU0GsooHH66y+XH1FLoIJ60j1xhcxb9VDDh354w
+	HvKWxAnihRG/XaWZBt9FmDo9/ig2V33fMzgSW2TDkeMK0NiWM2XfEMleTrP5/Rj8EBWzFu8fgIr
+	Sjl5JeOBwdiB/l9AqTgicjJ9sHUXbo3d4xmSfB7jWyWRhGccPFoLf9It0xlTQNgEwJVuWQbAZs9
+	01CYNfyNrtviW4vnOX2hLHiz5cSGGD/C5Ic1JIVsd4SIkaYUyCwlczW9uogTI8f+dmyt6S1PZVp
+	IEpOFR8IY5Vk/YgOz86pDAEp7oJ36bnIgyJn0yDyQ6II2zMPFCmZHaeJQ88Bjj51AALpWBnuia+
+	spMyJ/ol8TtWViUkMQvgo7v/8m+t8/LOrk3bnpRwWU4ymd4BBPQAQzBIsLIjqa6no+tFhePdch1
+	7VjlO/3FOHxvaB5sen93xSkqYvwUIJLv9UL0WD3VcK8jxpMi89YJ+Hlo+n2ciZR12qiDcA7x9DE
+	+o8rEiLYsd7kNYqq32fE0GjrLOXQmWu0FzMKnbj3bHBLG+h17olcfuyaqFmu
+X-Received: by 2002:a05:693c:88d7:10b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38a725c79d7mr1593610eec.14.1797511238316;
+        Thu, 17 Dec 2026 04:40:38 -0800 (PST)
+Received: from [192.168.0.108] ([179.218.228.110])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm22212140eec.8.2026.12.17.04.40.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:40:37 -0800 (PST)
+From: Fabricio Akio <fabricioakio@gmail.com>
+Date: Thu, 17 Dec 2026 09:40:33 -0300
+Subject: [PATCH v2] mfd: madera: Assert reset when requesting the reset
+ GPIO
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -116,99 +92,87 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 02/12] hwmon: Add Qualcomm PMIC BCL driver
-To: Guenter Roeck <linux@roeck-us.net>,
-        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-hwmon@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        mfd@lists.linux.dev, Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-References: <20261005-qcom-bcl-hwmon-v4-0-50b9a8c730b7@oss.qualcomm.com>
- <20261005-qcom-bcl-hwmon-v4-2-50b9a8c730b7@oss.qualcomm.com>
- <b7bc5c82-6812-4df6-9820-122a4c957036@oss.qualcomm.com>
- <f51b9be2-acbe-4d4f-9f81-bf5b289eab0c@oss.qualcomm.com>
- <5397149c-5ce0-4519-975f-fadd8d94e2df@oss.qualcomm.com>
- <f63d6b11-3286-4c5f-80f3-7c756da83a76@roeck-us.net>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <f63d6b11-3286-4c5f-80f3-7c756da83a76@roeck-us.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: hFarD_lvOpEWyqY-jYH_g2FPyf4DAqQf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0NyBTYWx0ZWRfX8rOOTu5BwdNA
- 9wLq+Bhmr1iML0vaXvwfcPWS9nIycfiZEH8k5WBw2gvZMb1OclW+ggAM8qWgnrVt/vAaOkwt0iI
- hFcfvYbS547fFhABP0j5CdjTvBnyjMJA5EHMzQI5ChMOD0Zb4yIOpCa/XVe/h7XlTL5D92gvw7L
- knJo1qLk4ruHkqfa88qn50EO/n1j9FnHxMkexj1533FQ7LtVnds6E2qOb/IMhndfkQOE5fRxwJ/
- qaoxChoL6NdhhQcM0HF86QJYGugzikQuUXzHs8dLWrB32RFfMQchf4SjQOB3QmX/SairvYWm0Yd
- E9aN7SGzL9ESMycKxiowj4rDd0pdWlAxtf49a0A8ecaYsnDka1VWTOl7NyKVRpKjud/kOwlr//W
- 8aKeLP8x6AdeG4LzaCQaNnO9K4N39M7pDj3qLzE5H5f6jSvVceGAKTYnEFzjuCAKgGye3HsvRVK
- c6gGxiVmp2JgdGltJ9w==
-X-Proofpoint-GUID: hFarD_lvOpEWyqY-jYH_g2FPyf4DAqQf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0NyBTYWx0ZWRfXwsAIj0xmhP63
- UeVKAUqh7N2+7icIgXuYCG52Du/fp6F99ipS4lEm0eczZj2IENFmlrzbB9W67f3Z4biFIYsGKxI
- 7saIYBo0fSJUntINfJ7PYtdrUHkVfIU=
-X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b23cf47 cx=c_pps
- a=lVi5GcDxkcJcfCmEjVJoaw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=DBlh3qYbkfOjP6_FUZ4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=rBiNkAWo9uy_4UTK5NWh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170047
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-madera-reset-request-v2-1-2b008dbf9e46@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0JmbQ1tAwRX3sOwGNsBxohopxAN4
+ e4WPICbn7zk//8WEApMAqdsgUAzC4+PBOaQgevx0ZFinxhMbkptcqsG9BRQBRKKKV8TSVS+1FT
+ YyhVFZSFNn4Fafu+3l+bHMl1v5OL2tTV6ljiGz+6d9db7o5i10qp16Gt0aOu6PHcD8v3oxgGad
+ V2/y+pJsMoAAAA=
+X-Change-ID: 20261203-madera-reset-request-d61e537c5573
+To: Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, Lee Jones <lee@kernel.org>
+Cc: Nikesh Oswal <Nikesh.Oswal@cirrus.com>, linux-sound@vger.kernel.org, 
+ patches@opensource.cirrus.com, mfd@lists.linux.dev, 
+ Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797511235; l=2150;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=S73RjEw2KdL9lfqyfz4ZQFyhgtosVKfXgf1tilrpeGc=;
+ b=Sz7IIf782qz6PpdvEhCUBM/IhdXo9UbptNL8nyVhQTmz7DF7ScM0F+wO4uCNy068GjhbGgV8l
+ h1o3YuUCl2ICNqazsrJVA3w9wYMGpZ7wroc1y/bToZlYew+SMCE5hc/
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-On 12/17/26 12:42 PM, Guenter Roeck wrote:
-> On 12/17/26 03:02, Konrad Dybcio wrote:
->> On 11/4/26 1:26 PM, Manaf Meethalavalappu Pallikunhi wrote:
->>> Hi Konrad,
->>>
->>>
->>> On 10/12/2026 4:59 PM, Konrad Dybcio wrote:
->>>> On 10/5/26 2:24 PM, Manaf Meethalavalappu Pallikunhi wrote:
->>>>> Add driver for Qualcomm SPMI PMIC Battery Current Limiting (BCL)
->>>>> hardware monitor. The driver exposes battery voltage and current
->>>>> monitoring through hwmon interface.
->>
->> [...]
->>
->>>>> +static int bcl_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
->>>>> +               u32 attr, int channel, long val)
->>>>
->>>> Do we expect userland to program these, or are the default limits
->>>> sensible?
->>>
->>> There are some usecases where userspace needs to modify these settings
->>> like in different ambient condition.
->>
->> Can you elaborate more? You're adding an interface to let one
->> completely reshuffle these settings, so it'd make sense to give
->> some background
->>
-> Opposite question: Unless I am missing something, those are standard
-> hardware monitoring attributes, which are traditionally writeable if
-> supported by the chip. Why would this chip be different ?
-> 
-> In other words, this is not an "added interface", this is expected
-> functionality for a hardware monitoring driver. If writing the attributes
-> is supported by the chip, it is expected to be implemented and does not
-> require explanation. _Not_ implementing those attributes as writeable
-> attributes would require explanation.
+The reset GPIO is set by raw value, low asserting reset, and the probe
+releases it after turning on the chip's core supplies. It is requested
+as GPIOD_OUT_LOW, a logical value, though, which drives it high when the
+device tree flags it GPIO_ACTIVE_LOW, so the chip is powered up with its
+reset released.
 
-Right, my point here is questioning the in-driver presets to make
-sure that this hardware is reasonably configured OOTB without a
-need to defer that to some bespoke userspace daemon.
+Request the GPIO as is, then make it an output driving the line low
+whatever its polarity.
 
-Konrad
+Fixes: 16b27467f46c ("mfd: madera: Add common support for Cirrus Logic Madera codecs")
+Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+---
+Tested on a CS47L35, the Motorola Moto X4, with the GPIO flagged
+GPIO_ACTIVE_LOW and 0.
+---
+Changes in v2:
+- Assert the reset with gpiod_direction_output_raw(), as Lee Jones
+  suggested.
+- Link to v1: https://patch.msgid.link/20261203-madera-reset-request-v1-1-fcad9aca3996@gmail.com
+---
+ drivers/mfd/madera-core.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/mfd/madera-core.c b/drivers/mfd/madera-core.c
+index 2d74b4511a8f..83b646c9a8e4 100644
+--- a/drivers/mfd/madera-core.c
++++ b/drivers/mfd/madera-core.c
+@@ -389,15 +389,24 @@ EXPORT_SYMBOL_GPL(madera_of_match);
+ static int madera_get_reset_gpio(struct madera *madera)
+ {
+ 	struct gpio_desc *reset;
++	int ret;
+ 
+ 	if (madera->pdata.reset)
+ 		return 0;
+ 
+-	reset = devm_gpiod_get_optional(madera->dev, "reset", GPIOD_OUT_LOW);
++	reset = devm_gpiod_get_optional(madera->dev, "reset", GPIOD_ASIS);
+ 	if (IS_ERR(reset))
+ 		return dev_err_probe(madera->dev, PTR_ERR(reset),
+ 				"Failed to request /RESET");
+ 
++	/* Assert reset, driving the line low whatever its polarity */
++	if (reset) {
++		ret = gpiod_direction_output_raw(reset, 0);
++		if (ret)
++			return dev_err_probe(madera->dev, ret,
++					     "Failed to assert /RESET\n");
++	}
++
+ 	/*
+ 	 * A hard reset is needed for full reset of the chip. We allow running
+ 	 * without hard reset only because it can be useful for early
+
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20261203-madera-reset-request-d61e537c5573
+
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
+
