@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546848;
-	b=iTwWe4Nx8r2m0Md8uUkgCgBKE7POPT3XjrhfC5qE3v1vZM3vpkp/s9R+wn+mtp8lisHZ
-	 8oyRxvbopzEY4yH3LDc8SgD3Y7ivXZD+OgWUXQ6b56ELDMGTQOFWfvE4fnYWQyWMtMBBy
-	 ZvTi4G6lX0dfCxurzVuKlLYzohSfcTQCHyXHZvPLOQ4hxtHoilEPVzbgZOPn9bFrqDp8/
-	 b2zjheEtKAGCd8j6dCaf4LqAwrflTEiSSmQXi8BwpwnZ5dYoPg9wFJDITAp5mIqQl2gCR
-	 qPsbWrUEiBNU2uH3yCx+3KHfRJKX3qnjJCobE+zVQMkWfsrxKcSolkS8+pWbcGO90hg==
+	t=1797546849;
+	b=l8tqO/PDQGEUHMzffoDH0i6lMXlR3zT4elfA0E4UFz2ElrEQRmZyqekqrDFB2ElcHal9
+	 qz4Aey0vAY7gmLEqpVLQVJ6Zzu/r/D9vWpaLezVzF1yPzIn//HNMxhYS9YXw/0V5kNs25
+	 dFrs3LYTNB3VW5eCNNUmwcn5tJf+DD3HqYkib/8eTsDluvawUPWJ+douVqZodjVc4hnAe
+	 RsJfhEXLxkbXTUfVfHDqYTLwV7F+Oj2PcWjqBuYuYr2sPpJ7k2mLUvPOV848zIjBQRppi
+	 SNA/ZwXrhClx9k7sxZieNSzDjpjL5EnFCYIGM6J73Evm/V2lMMif4wSPUTjUNStCj5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546849;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=Ul2GArQXvS2s9opvMGNVgWySNcXa1kkxmnpsGd362XQ=;
-	b=E/DcmjwiG1Jk6cuM9uFqxABwgGbiQO0se3XrtyQM9WxGnbGTIOnFzIdS1hQ8JXo1egmT
-	 yTvbj3UEN/IwmJxWAZ0EF366L7Z4iq1LmhJYUQKtdy1GuLKNut9X7CFEVVCxjrWWkBfxr
-	 jMzOLU1DKbvlwEbH55EAshoTZRtBEIL0Z1dxaI2JrsHuYvzJ1atMq9LxfwFuSzAZ7Q4Ok
-	 Vo3e2FVan056MKy7fHXUYwv+y5ES3f68CQqor2hrxVdNlYoXohdcPJOFqn8r3suazGkpH
-	 Aqp09X2Xgg6vl6CI241iXqKMHm4R7ART1AtFsMYnFkZ1XgEwXmBF/ZltOdFK1ouEktQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=u5JX5WOvFzkMtTRhpvQOx7s1+/DnyIbG7WGo6DVb280=;
+	b=ZEX4GyaoKGMhEg9ajJSwaTYXzjTfgA4bpaYHNFAUIUGuWrko3BuCZ2J883fVsa3xiafw
+	 y4kS6o+1aPN49qV7wEUFxJIBjxbYxMGaOezDtA3jBV/J0QQPIDqWXM0p6TzD2CUMZv08a
+	 uBmMdvt4QGbemuxEttF/qMS8Fap+Uiz4soIdKmWIbqH3EqMU/0vSXd25wzbJ1CBPeJe+G
+	 j1LOPmg+MeFqCDF4DVtzz9JURmrRuscLEKldPLLYXCIXwpUS0RXyD81SZ9XuetPsndu9p
+	 WlgdgW8nWw6buqchEgdfhAJAkszqPRFiSKdFeVd/hvVsxrwhEUZ0PAcVngzzxHa5jOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zfb+9f76;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Iv7uoTvW;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398FB606A32C
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 22:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 398FB606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F7FB606A337
+	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 22:34:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F7FB606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zfb+9f76
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c527383d51eso13992266b.0
-        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 14:34:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Iv7uoTvW
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso235949166b.3
+        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 14:34:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797546846; x=1798151646; darn=lists.linux.dev;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ul2GArQXvS2s9opvMGNVgWySNcXa1kkxmnpsGd362XQ=;
-        b=zfb+9f76BGWBrCcPIVOuqACzQERAs9EnNCgkt18AC5K4/93JWeO3FpplZbwwhC5kve
-         OhU9zCxT4iYqtcldUcXJ07DsK4d9Zs/MgfpB83r06H8oJnCsDOUjUX6l4HL402yxDTtv
-         KIFJpQKR+U/0VIaj1E2Ez2nKh9DknXxDuCoaY+GvYuCSK41CSKfegQETI1Z2Vup+qkZh
-         JqO8VLsf8i2kf5JxlcOAHimYeShERTI/mdAtHY7bJNqR3aYoC9PGJ10vdhv3j6XN4394
-         P7Gswp1N/LYqg4RdQ3o6olAl72RV1xumqmvciK3+x1thopV1E0GHzL2CbpwAbf3gFwCi
-         mUHQ==
+        d=linaro.org; s=google; t=1797546847; x=1798151647; darn=lists.linux.dev;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u5JX5WOvFzkMtTRhpvQOx7s1+/DnyIbG7WGo6DVb280=;
+        b=Iv7uoTvWkcJAOy+hJjF8a63se8+CGPnlhC07WNL9RTB+Qu/DcNw/IRUZpHGsX2xWmz
+         rJWqulKDvCCkpDJb/W3Lmt2OnOFq6PjcZE99sdgPrvXD9KTR/lFxw7GNi4RaZXQE6D6h
+         V2nmima/j/a9ZUuZl4LlB8he+gHUqoynMVS2QmyOC8aWW7D35NGTx8N98OdMYDXQwECk
+         NKOeq/Pyvz0gf+opr9NFGUf6yQIiI2dwrPh3Xj+ogTUgEnBpxyesFro/kH3McfM0KDuC
+         xX8ChW6+VHCQlJ6r/BdUd7auNfxzH4KKzql1SKnzsJPa8COmMgeDhTUrHCVcODuctkIG
+         49Lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546846; x=1798151646;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ul2GArQXvS2s9opvMGNVgWySNcXa1kkxmnpsGd362XQ=;
-        b=PL02VJqGRv4kfP8y0d9Mi+3BkR1AWtKcfVoq1iCLImVcVuZaH0DoAVhVXABerJHI13
-         I1U/SGKyy+GRkBe2ov6xutz2qTLHB82aJyUwfv5/Ww/fhHzyyMcd3LgvsAGJdIMHvzMD
-         R7REVsR8IFCDrH9NbHgKo+sWLWiLW0m8rQzNYqqYqqms7b7T6UkejhwDMkjGHbJhrMPa
-         mAOeZcpE10gMP4C8PvgD6GyPA1lChCN45flnEZKeVNwWwv0kJhGLbnh5Nt+H0y1pAqba
-         1PeGw2ZDt00WNpQ/4BGvI2kCaG9DjwvoHq1S02IqE4NiY953/SLjGNXHzKD62W3tn5Ad
-         XZgA==
-X-Forwarded-Encrypted: i=1; AL+hErEzstQVhShnghuvwueMpxrAN4GIfOrrCQerGOWpFys8gN3ARRJjAPT8i69lD9aMcQ9E4II=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEz2iFwkNXJfZ1rMED3OlWjwI4JDmlA74yMe4X5kvTR9/yIRfEd
-	WJYWLVCLbBqWVVfSaYNG6nH0aoWLIJr7iad9by40y20I4Mzz/mAyAlws9iBGy6zXoeo=
-X-Gm-Gg: AZFdTZcafjxZ97iHoz31ZeU6r0eGPxJGm5VVcVnmJeNLz/LGgggE3nPkmyyrbaNfvQD
-	SgUeYv6KKCltBygfvrk+sPF04hFnNlpxBHgWNQIQhaphGKutWqYyLEyrG6H1esQgfnEow0AzowQ
-	d6Ui7OuXIWRRgd0EuZBr1iSGC0SO2cTuQxeTP+b5Hr1x055CLiYkfFGx/FXfvZ//6VLhGP6t0dR
-	ViqsBXp0QOY0R6Fq7TCqDkxkQodH5Cpkv0/JzFjEvXmp7UsWCezoKPl9rvF6eP2wv0q0GlulWrG
-	19lIZJhld4wD7972IdeSLM+7b3oHbubPGd/LbbH+8ak8cv6Q6bSdDfi0QTJLc20GnyMOxKYSkCd
-	JVZnq3IBw3gyvZH06zVwrDPwRZRcad9bAatCO1hSjf6g2k5DA4Ri5WeIqhaZ+/O+UnJLN8Q1/v5
-	goD4rFvP/3Q71U/WchLopE3PljGjH0fXP8XOSg3y1flEQPZ+0d24SrDm3MOEzpCDRu1s6xpXvmS
-	42aeSfOoyIZXw8IyYCzMG1/CBaxjJrMyXfnfYLDVXaUTM3Z96GqCVkVD+ouv1wrwh6DMCeJ9ZhW
-	K3cFTka2JgDM8F0re5KMfGTz4oVWNd3p3eQ/K0EojIM/LFiuxJjt2ardPlSVnRY+FCH6vw/MhHh
-	uBFmRgJELxdoizIacG3CxVFG3IQ6x0bwThHMVHh8=
-X-Received: by 2002:a17:907:1c85:b0:c2e:7fe7:2898 with SMTP id a640c23a62f3a-c56a36db35amr244945766b.12.1797546845602;
-        Thu, 17 Dec 2026 14:34:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797546847; x=1798151647;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u5JX5WOvFzkMtTRhpvQOx7s1+/DnyIbG7WGo6DVb280=;
+        b=acTWMVE9jZWNBXosDBAb4s85DknSsMVfBd/lmP25PMOZ49Z9ei4NH7pxyefhUPqbqC
+         BkRT96yik86yMGyN7olrlbwMFG9M6r4m0kAI8Aiabcsk+Lfo73zyDrLhkaXsaYQEYURG
+         qCQYBc1xAqLbtCe+ThAMoLzo7UialcKOJMoGkSQHHXZF4yMfCCNCQKF3BM9qnJPwNMqv
+         ADY67Y7JHy/hgs2A2/8uWQbFVBAvR31mMP2tOTCdzXuGtGgSsrPeL5yNqoHYGII7Jp8L
+         0UBT5RPxVZzlyaNQhulEGMjpMde2hgCgTZ4xpyxrslW7mLmz6fXr89zc+pRy9kNrm8xK
+         mf7w==
+X-Forwarded-Encrypted: i=1; AL+hErGru4eWFt+aM5wG7X/0FDP22FtSHQ+oQjrwca5jHvVBAd5RwALIGFwsGfzYs727kCFykH4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEEtqbKUSFxp2R79QKy1CA9ts1oal8DMbCs90O1ewUHHgnjAlny
+	bAXsfzwd3jsgr/iZtERxb/AI6FeR1BS3fhe1KIaf3nPbTxGRXnZvQ4/yJaGE3mxbvKQ=
+X-Gm-Gg: AZFdTZdHMn9KWUvxNpQ+ywGkPu+YmDTPrgFqpfCRM3tssfFLn8eQpD76mJ0YMmA4Jv6
+	gpjuowzrcACZ2C8pMUDFr7b4/SYb4uO5HagbFeU8WlRlteEjWTxa/mscOR7EZmEAZCch1WF2nSh
+	uLTBmcFF6Iq88XEjSBZYHIEE6Fd0axABM3TLYU73I8L0BnZ36DvaXgLOc0jK5HIKt+W/EytNTsW
+	nm0IbC3HczLfeBHT17j0WrY5WAa/nczCWzpDR5+dRyPOcjlCMwSX62fGOEU5ZwlbYZ0qk69cDTK
+	N+BHzCK8K//cw8Aa1zwwhMkySuW/a2S4X7/6hiSo7J8sobIQj1Y0HgH8WAqNqDkAfdtL/pA2FTG
+	zrKfNfw+CYRzGmvFd4IT9Qo4w+S5yE/pkUZnqTCBhQ25KgGcatWxliwDpipc7pQx/fTlyqd99G/
+	aedFMAKBvF+icTDpytY81DHhkGvAN32HUjlgQM/ELeeOJLONkuJlCw3OTG4SN0pXpmKhmfiK1Iy
+	9ptnbg+TgNnqTGgCsQGql5cLUyf/nWOA5YV/8aJjpNCLA/Qd170rEwSgTd3wT/+RVsVilxj5FUD
+	eFGF4g2ksRjIdukU4a8S8rsLaN2WQuw9jrLmFm9pgQ/YSg0P44WTva0CfpzSV+KHjWb1wVIMxo/
+	IwjFxjdIqf53B0l5W7WKuBp3tWmQY9BVksUgEGYM=
+X-Received: by 2002:a17:907:3f9a:b0:c52:5860:b90a with SMTP id a640c23a62f3a-c56a379be25mr253688966b.49.1797546847494;
+        Thu, 17 Dec 2026 14:34:07 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.04
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada4esm219559566b.4.2026.12.17.14.34.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:34:05 -0800 (PST)
+        Thu, 17 Dec 2026 14:34:06 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH v2 00/18] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-Date: Thu, 17 Dec 2026 22:34:01 +0000
-Message-Id: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+Date: Thu, 17 Dec 2026 22:34:02 +0000
+Subject: [PATCH v2 01/18] dt-bindings: iio: adc: add samsung,s2mpg10-meter
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -94,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAFljJGsC/1XMQQ7CIBCF4as0sxYDU0vVlfcwXWChdBILBAypa
- bi72Lhx+b/kfRskE8kkuDYbRJMpkXc18NDAOCtnDSNdG5CjFMhblnAJVqzM67AwbOuOkl8U76B
- eQjQTrTt3H2rPlF4+vnc9i+/6g0T3D2XBODsZPGv56PtRTbcnORX90UcLQynlAxdGR8SpAAAA
-X-Change-ID: 20261203-s2mpg1x-odpm-232022609a05
+Message-Id: <20261217-s2mpg1x-odpm-v2-1-662d53412758@linaro.org>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
 To: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -112,157 +111,269 @@ Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
  linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
  linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Conor Dooley <conor.dooley@microchip.com>
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
-and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
-measures the power or current of up to eight of its buck converter and
-LDO outputs, and of three external rails sensed across shunt resistors,
-using a multiplexed 12-bit ADC, and accumulates the power samples.
+The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
+measures current and power using a multiplexed 12-bit ADC. Its inputs
+are the outputs of the PMIC's buck converters and LDOs, and three
+external rails per PMIC, each sensed across a shunt resistor. The power
+meter also measures the voltage on the VSEN_P pin of each external rail
+and the battery voltage. Up to eight inputs can be measured at a time.
 
-This series adds DT bindings, an IIO driver, and Pixel DT support for
-the power meters, providing:
-  * single-shot power and current readings for all regulator outputs
-    and the external rails described in DT, the voltage of the external
-    rails, and the battery voltage;
-  * a triggered buffer with up to eight inputs and the accumulated
-    energy of each buffered rail;
-  * hwmon support through iio-hwmon nodes in the Pixel DT.
+Add a binding and specifier header for the power meter covering optional
+channel labels, shunt resistors on external sense inputs, and consumer
+references. All outputs of the PMIC's regulators can be measured
+without further description. A channel node gives an internal rail a
+label, or describes an external rail's label and the value of its
+shunt resistor. Consumers refer to a measurement of an input using two
+cells.
 
-Some behaviour is not covered by the datasheets and was measured on
-oriole and raven; the driver patches have the details:
-  * The PMIC sample clocks are several percent off nominal (between
-    -5.9 % and +7.7 % on the six PMICs of two oriole and one raven), so
-    the energy uses the sample counter and the time between accumulator
-    snapshots instead of the nominal sample period.
-  * External rails read differently when only one external channel is
-    enabled, so all three are enabled whenever one is measured.
-  * The datasheets only give the maximum measurable shunt voltage as at
-    least 30 mV. The driver uses a 32.5 mV full scale, as the downstream
-    driver does; measurements against the battery fuel gauge favour at
-    least that.
-  * On S2MPG10, the downstream driver adds 28 (saturated at 127) to an
-    undocumented 8-bit signed delta-sigma offset trim across registers
-    0xee[5:0] and 0xf1[7:6]; on oriole and raven each step shifts
-    non-zero external shunt current by about 1 LSB without affecting
-    voltages or internal rails. The driver applies the same offset on
-    probe and restores the original value on unbind and shutdown.
+samsung,s2mpg11-meter does not use samsung,s2mpg10-meter as a fallback
+compatible because S2MPG11 has a shifted meter register map (an extra
+control register shifts BUCKEN, MUXSEL and LPF registers, and moves
+LPF_MODE from CTRL4 to CTRL5), a different set of internal regulators
+with different current and power scales, and lacks S2MPG10's DSM offset
+trim registers.
 
-lm-sensors shows the power, current and voltage of a rail with the
-rail's label and their units. A sensors.conf can name them differently
-where wanted, e.g.:
-
-  chip "iio_hwmon_s2mpg10-*"
-      label in1    "vsys_pwr_modem voltage"
-      label curr7  "vsys_pwr_modem current"
-      label power7 "vsys_pwr_modem power"
-
-Merging and dependencies:
-  * Patches 1-3 are the DT bindings. The MFD bindings in patches 2 and 3
-    reference the meter binding from patch 1.
-  * Patch 4 adds compatibles to the MFD meter cells. Until the DT has
-    the power-monitor nodes, the MFD core warns once per PMIC that it
-    failed to locate the node; nothing else changes at runtime.
-  * Patch 5 adds the IIO ABI documentation and patches 6-14 add the
-    driver incrementally (base S2MPG10 single-shot, external shunts,
-    DSM trim, sampling frequency, triggered buffer, energy, PM, chip
-    info, and S2MPG11). The driver includes the binding header from
-    patch 1, binds through the compatibles from patch 4 when present in
-    DT, and falls back to platform device IDs on older DTBs.
-  * Patches 15-18 describe the meters and hwmon nodes in the Pixel DT
-    and need the binding header from patch 1 to build.
-  One way to merge this: patches 1-14 through the MFD tree with acks
-  from the IIO and DT maintainers (or patches 1-4 through MFD as an
-  immutable branch for IIO), and patches 15-18 through the Samsung SoC
-  tree once the bindings are in linux-next.
-
-Runtime prerequisites sent separately:
-  * A fix for a NULL pointer dereference in iio_read_channel_label(),
-    found while testing unbinding with iio-hwmon [1].
-  * Two sec-acpm MFD regmap cache fixes: marking METER_CTRL2 volatile
-    (without which measurement data can be latched only once) and
-    switching the s2mpg1x regmaps to REGCACHE_FLAT_S (so failed ACPM
-    writes do not poison the cache) [2].
-
-Tested on oriole and raven: single-shot and buffered capture, energy
-against the sampled power at 62.5 to 1000 Hz, accumulator overflow
-handling over 20 minutes, device suspend and resume (pm_test=devices)
-with an active buffer, driver unbind and rebind with iio-hwmon
-consumers, KASAN, kmemleak, lockdep.
-
-Link: https://lore.kernel.org/r/20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org [1]
-Link: https://lore.kernel.org/r/20261217-sec-acpm-fixes-v3-0-4eb28709fbfa@linaro.org [2]
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Changes in v2:
-- Split the sec-acpm MFD regmap cache fixes (METER_CTRL2 volatile and
-  REGCACHE_FLAT_S) out into a separate MFD fix series [2].
-- dt-bindings: iio: adc: samsung,s2mpg10-meter: present channel reg
-  values in hex in the binding and header, and explain why no fallback
-  compatible is used (Conor).
-- Collect Acked-by (Conor) on MFD bindings.
-- iio: ABI: also document in_powerY_sampling_frequency_available and
-  in_voltageY_sampling_frequency_available (dropped v1 Reviewed-by due
-  to the added entries).
-- iio: adc: s2mpg10-meter: split the driver into 9 incremental patches
-  starting from S2MPG10 single-shot support, shorten commit messages,
-  and group/trim includes per patch (Andy).
-- iio: adc: s2mpg10-meter: expose sampling_frequency via
-  info_mask_separate on all voltage, current, and power channels
-  instead of mixing shared_by_all and separate, and report read-only
-  min(int_rate, ext_rate) on external power channels (Sashiko).
-- iio: adc: s2mpg10-meter: prevent restarting the meter or re-queuing
-  delayed work after .shutdown(), clear EXT_CH_EN and remaining enable
-  bits on partial errors in s2mpg10_meter_stop(), retry buffered restart
-  on transient PM errors, and handle DSM trim restore/re-init across
-  hibernation (Sashiko).
-- iio: adc: s2mpg10-meter: add a platform_device_id table so the driver
-  can still bind and expose internal rails and VBAT when a DTB omits
-  the optional power-monitor subnode (Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org
+ .../bindings/iio/adc/samsung,s2mpg10-meter.yaml    | 124 +++++++++++++++++++++
+ MAINTAINERS                                        |   2 +
+ .../dt-bindings/iio/adc/samsung,s2mpg10-meter.h    |  74 ++++++++++++
+ 3 files changed, 200 insertions(+)
 
----
-André Draszik (18):
-      dt-bindings: iio: adc: add samsung,s2mpg10-meter
-      dt-bindings: mfd: samsung,s2mpg10-pmic: Add meter
-      dt-bindings: mfd: samsung,s2mpg11-pmic: Add meter
-      mfd: sec: Add compatibles to s2mpg1x meter cells
-      iio: ABI: add power, current, voltage and energy attributes
-      iio: adc: add Samsung S2MPG10 power meter driver
-      iio: adc: s2mpg10-meter: add external shunt channels
-      iio: adc: s2mpg10-meter: apply DSM offset trim workaround
-      iio: adc: s2mpg10-meter: add sampling frequency control
-      iio: adc: s2mpg10-meter: add triggered buffer support
-      iio: adc: s2mpg10-meter: add accumulated energy channels
-      iio: adc: s2mpg10-meter: add suspend and resume support
-      iio: adc: s2mpg10-meter: add chip info structure
-      iio: adc: s2mpg10-meter: add S2MPG11 support
-      arm64: dts: exynos: gs101-pixel-common: add power meters
-      arm64: dts: exynos: gs101-pixel-common: add s2mpg10 power hwmon
-      arm64: dts: exynos: gs101-oriole: add power meter and hwmon
-      arm64: dts: exynos: gs101-raven: add power meter and hwmon
+diff --git a/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-meter.yaml b/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-meter.yaml
+new file mode 100644
+index 000000000000..3c0dd444bc75
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-meter.yaml
+@@ -0,0 +1,124 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/adc/samsung,s2mpg10-meter.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Samsung S2MPG10 and S2MPG11 PMIC Power Meter
++
++maintainers:
++  - André Draszik <andre.draszik@linaro.org>
++
++description:
++  This is part of the device tree bindings for the S2MPG10 and S2MPG11 Power
++  Management ICs (PMIC).
++
++  The power meter measures current and power using a multiplexed 12-bit ADC.
++  Its inputs are the outputs of the PMIC's buck converters and LDOs, and three
++  external rails per PMIC. An external rail is sensed across a shunt resistor
++  connected between a pair of VSEN_P and VSEN_N pins. The power meter also
++  measures the voltage at each VSEN_P pin and the battery voltage. Up to eight
++  inputs can be measured at a time.
++
++  The outputs of the PMIC's buck converters and LDOs can always be measured.
++  A channel node for one of them is only needed to give it a label. An
++  external rail can only be measured if it has a channel node.
++
++  See also Documentation/devicetree/bindings/mfd/samsung,s2mpg10-pmic.yaml and
++  Documentation/devicetree/bindings/mfd/samsung,s2mpg11-pmic.yaml for
++  additional information and examples.
++
++properties:
++  compatible:
++    enum:
++      - samsung,s2mpg10-meter
++      - samsung,s2mpg11-meter
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++  "#io-channel-cells":
++    const: 2
++    description: |
++      The first cell is the measurement (defined in
++      dt-bindings/iio/adc/samsung,s2mpg10-meter.h):
++        - 0: power
++        - 1: current
++        - 2: energy
++        - 3: voltage
++      The second cell is the meter input (S2MPG10_METER_* in the same header),
++      matching the reg property of the channel nodes. For voltage,
++      S2MPG10_METER_VBAT (0x0) selects VBAT and S2MPG10_METER_EXT1 ..
++      S2MPG10_METER_EXT3 (0x1 .. 0x3) select the VSEN_P voltage of that
++      external rail.
++
++patternProperties:
++  "^channel@[1-3]$":
++    type: object
++    $ref: adc.yaml
++    description: An external rail.
++
++    properties:
++      reg:
++        description: |
++          The external meter input (S2MPG10_METER_EXT1 .. S2MPG10_METER_EXT3):
++            0x1 .. 0x3 - VSEN_P1 / VSEN_N1 .. VSEN_P3 / VSEN_N3 (S2MPG10)
++                         VSEN_P4 / VSEN_N4 .. VSEN_P6 / VSEN_N6 (S2MPG11)
++        minimum: 0x1
++        maximum: 0x3
++
++      shunt-resistor-micro-ohms:
++        description:
++          Value of the shunt resistor connected between the VSEN_P and VSEN_N
++          pins of this input.
++        minimum: 1
++
++    required:
++      - reg
++      - label
++      - shunt-resistor-micro-ohms
++
++    unevaluatedProperties: false
++
++  "^channel@([4-9a-f]|1[0-9a-f]|2[0-9a-f])$":
++    type: object
++    $ref: adc.yaml
++    description: An output of one of the PMIC's buck converters or LDOs.
++
++    properties:
++      reg:
++        description: |
++          The regulator meter input (S2MPG10_METER_BUCK* / S2MPG10_METER_LDO*):
++            0x4 .. 0xd   - buck1m .. buck10m (S2MPG10), buck1s .. buck10s (S2MPG11)
++            0xe .. 0x10  - buckd, bucka, buckboost (S2MPG11 only)
++            0x11 .. 0x1f - ldo1m .. ldo15m (S2MPG10), ldo1s .. ldo15s (S2MPG11)
++            0x20 .. 0x2f - ldo16m .. ldo31m (S2MPG10 only)
++        minimum: 0x4
++        maximum: 0x2f
++
++    required:
++      - reg
++      - label
++
++    unevaluatedProperties: false
++
++required:
++  - compatible
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: samsung,s2mpg10-meter
++    then:
++      patternProperties:
++        "^channel@(e|f|10)$": false
++    else:
++      patternProperties:
++        "^channel@2[0-9a-f]$": false
++
++additionalProperties: false
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3166920e959c..4bd92938e87e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -25493,6 +25493,7 @@ L:	linux-samsung-soc@vger.kernel.org
+ S:	Maintained
+ B:	mailto:linux-samsung-soc@vger.kernel.org
+ F:	Documentation/devicetree/bindings/clock/samsung,s2mps11.yaml
++F:	Documentation/devicetree/bindings/iio/adc/samsung,s2mpg*.yaml
+ F:	Documentation/devicetree/bindings/mfd/samsung,s2*.yaml
+ F:	Documentation/devicetree/bindings/mfd/samsung,s5m*.yaml
+ F:	Documentation/devicetree/bindings/regulator/samsung,s2m*.yaml
+@@ -25502,6 +25503,7 @@ F:	drivers/mfd/sec*.[ch]
+ F:	drivers/regulator/s2*.c
+ F:	drivers/regulator/s5m*.c
+ F:	drivers/rtc/rtc-s5m.c
++F:	include/dt-bindings/iio/adc/samsung,s2mpg*.h
+ F:	include/dt-bindings/regulator/samsung,s2m*.h
+ F:	include/linux/mfd/samsung/
+ 
+diff --git a/include/dt-bindings/iio/adc/samsung,s2mpg10-meter.h b/include/dt-bindings/iio/adc/samsung,s2mpg10-meter.h
+new file mode 100644
+index 000000000000..9a2c377c0647
+--- /dev/null
++++ b/include/dt-bindings/iio/adc/samsung,s2mpg10-meter.h
+@@ -0,0 +1,74 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * Copyright 2026 Linaro Ltd.
++ * Author: André Draszik <andre.draszik@linaro.org>
++ *
++ * Device Tree binding constants for the Samsung S2MPG10 and S2MPG11 PMIC
++ * power meters
++ */
++
++#ifndef _DT_BINDINGS_IIO_ADC_SAMSUNG_S2MPG10_METER_H
++#define _DT_BINDINGS_IIO_ADC_SAMSUNG_S2MPG10_METER_H
++
++/* Measurement: first cell of the io-channels specifier */
++#define S2MPG10_METER_POWER		0
++#define S2MPG10_METER_CURRENT		1
++#define S2MPG10_METER_ENERGY		2
++#define S2MPG10_METER_VOLTAGE		3
++
++/* Meter input: channel reg and second cell of the io-channels specifier */
++#define S2MPG10_METER_VBAT		0x0
++
++#define S2MPG10_METER_EXT1		0x1
++#define S2MPG10_METER_EXT2		0x2
++#define S2MPG10_METER_EXT3		0x3
++
++#define S2MPG10_METER_BUCK1		0x4
++#define S2MPG10_METER_BUCK2		0x5
++#define S2MPG10_METER_BUCK3		0x6
++#define S2MPG10_METER_BUCK4		0x7
++#define S2MPG10_METER_BUCK5		0x8
++#define S2MPG10_METER_BUCK6		0x9
++#define S2MPG10_METER_BUCK7		0xa
++#define S2MPG10_METER_BUCK8		0xb
++#define S2MPG10_METER_BUCK9		0xc
++#define S2MPG10_METER_BUCK10		0xd
++/* S2MPG11 only */
++#define S2MPG10_METER_BUCKD		0xe
++#define S2MPG10_METER_BUCKA		0xf
++#define S2MPG10_METER_BUCKBOOST		0x10
++
++#define S2MPG10_METER_LDO1		0x11
++#define S2MPG10_METER_LDO2		0x12
++#define S2MPG10_METER_LDO3		0x13
++#define S2MPG10_METER_LDO4		0x14
++#define S2MPG10_METER_LDO5		0x15
++#define S2MPG10_METER_LDO6		0x16
++#define S2MPG10_METER_LDO7		0x17
++#define S2MPG10_METER_LDO8		0x18
++#define S2MPG10_METER_LDO9		0x19
++#define S2MPG10_METER_LDO10		0x1a
++#define S2MPG10_METER_LDO11		0x1b
++#define S2MPG10_METER_LDO12		0x1c
++#define S2MPG10_METER_LDO13		0x1d
++#define S2MPG10_METER_LDO14		0x1e
++#define S2MPG10_METER_LDO15		0x1f
++/* S2MPG10 only */
++#define S2MPG10_METER_LDO16		0x20
++#define S2MPG10_METER_LDO17		0x21
++#define S2MPG10_METER_LDO18		0x22
++#define S2MPG10_METER_LDO19		0x23
++#define S2MPG10_METER_LDO20		0x24
++#define S2MPG10_METER_LDO21		0x25
++#define S2MPG10_METER_LDO22		0x26
++#define S2MPG10_METER_LDO23		0x27
++#define S2MPG10_METER_LDO24		0x28
++#define S2MPG10_METER_LDO25		0x29
++#define S2MPG10_METER_LDO26		0x2a
++#define S2MPG10_METER_LDO27		0x2b
++#define S2MPG10_METER_LDO28		0x2c
++#define S2MPG10_METER_LDO29		0x2d
++#define S2MPG10_METER_LDO30		0x2e
++#define S2MPG10_METER_LDO31		0x2f
++
++#endif
 
- Documentation/ABI/testing/sysfs-bus-iio            |   17 +
- .../bindings/iio/adc/samsung,s2mpg10-meter.yaml    |  124 ++
- .../bindings/mfd/samsung,s2mpg10-pmic.yaml         |   29 +
- .../bindings/mfd/samsung,s2mpg11-pmic.yaml         |   29 +
- MAINTAINERS                                        |    3 +
- arch/arm64/boot/dts/exynos/google/gs101-oriole.dts |   51 +
- .../boot/dts/exynos/google/gs101-pixel-common.dtsi |  342 ++++
- arch/arm64/boot/dts/exynos/google/gs101-raven.dts  |   38 +
- drivers/iio/adc/Kconfig                            |   13 +
- drivers/iio/adc/Makefile                           |    1 +
- drivers/iio/adc/s2mpg10-meter.c                    | 1940 ++++++++++++++++++++
- drivers/mfd/sec-common.c                           |    4 +-
- .../dt-bindings/iio/adc/samsung,s2mpg10-meter.h    |   74 +
- 13 files changed, 2663 insertions(+), 2 deletions(-)
----
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20261203-s2mpg1x-odpm-232022609a05
-
-Best regards,
---  
-André Draszik <andre.draszik@linaro.org>
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
