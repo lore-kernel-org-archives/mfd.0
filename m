@@ -1,124 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596532;
-	b=pIKOUVD5MuNRh4UDbJugqLO3LFIZTjsPCfYzTeI+B/eZnn0Brbmj+/upV1GXXq7Jjhw9
-	 Y/4rK/MmNlmLBS225h+kZ+8y9e8yozYBQMMk5CKgi3i1nh9Pcuf84zuJErFedgpbHS118
-	 Bm9i/2D1wWqAzVSsLX2ieo7ZNIvNmUObshXkaykEXea72NHcEfxib4YM5QGWrVLZGRWos
-	 d9ykwFLpWqUjYouiDz6ll0Xqd2p7kDj9B6H8pXFBrSZyBq4H/CVs9QdMUK8TLs+sMQx6p
-	 eZRu+1wUel1/8lHMiwIxiASQpLgFjs9qPrdowUSh1S44+Iby8JzgEMiPIZ7Lfx8w3Ow==
+	t=1797598858;
+	b=RIuKuBQQrz9F1yMd2iEY94vrt9hOkZBJsFskFlSAyWS3TxotNqLWLw/WrEu/hEJYpIzw
+	 QUklZzGh5t38GYW+lUsoBFIA3cUq2Mm3XSQZWr+jDKSAMIBfsZ9WwqDVM3dySTHyfq3yJ
+	 kDNk8Hu1OTA6C/TUaZReSYhA9sJe9AQTZmy+JvH55DHP164OpRKvwcZJhE2NGUHiul4GX
+	 eY0ceoH/pNtiFCb/qL0/niHz4r7HJ95Mg01f4uSKEklgaHkdpRBFeabH5w9I8RelmBSou
+	 Q5ZzApf7lR6YAyAv5PGaT0h6Y4hXZ7TiVjrXABQbcZGe4RHa/dM0FjUg2lzGWjKW6Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596532;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Gd3jq0cBHnX9lvfMj9D5FI3N3j6M+iVhlNMDRrKNU10=;
-	b=KjYxVmKDm3JZDwUbpjdE+GAKVDtV/C74bF+k8lXTGeR4IuxUeX3QLsbhoxp+evxq5+v8
-	 SR4+Oalt+9ec3cgFQ2aJAeN/pnEosBKgTLUyYjhWq+KjJk9ydakx02KrpGkqamGjn6JlH
-	 fGU9XPzhin/HJ5Hrdvzr1Q0BbaJTT04MLLZKXQSx0WdUF/N9myA7+KQrq5wzRqgYY2DAt
-	 t1DdYk5iXlUEjUw6HrKJupmc71lzov4w1+avrHYv2zRG2gMr3rN9kG+x24onoDKsx7MoW
-	 csO8AhhFvdQW8rP37zzBhDuvoJQWfnYJY10OVqkaEyvkxytOhsKO+A7FdD527m3Um1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598858;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yWKNi2jizW8pEe/fUDwvG78sml5TdGbKpZzpR754H5g=;
+	b=R/xxgO5zfATyDjqcdCwssBRM5tNsYXu3edqaUHW/C6VsrYwEMrSBNSS88pNqP3vLTRTn
+	 FFEq0npVp5y2Eb4c0KYyPUHw7ti2gF3C/cPS9mDg7lsJX4kPtL8HxdFCcyANtCY8VeIxs
+	 Qx/nj+wBGQHIwHkvUoyKUmz9nl7VE+eErrAmji6yO9HdCTZxS8EXT6QUKftJcADOEq8Tu
+	 nnIG70PgAMPtKHEeGFhqTh4LDVhIIel6RyBRpPTeJTWzYXAg4lL6liFbpYH44OUKzyeFG
+	 nU1778pnVTtVFlzI9EmhFt4MsxdNdEPsXNSjXFzGjK9Ve8YGD2o8wxGNXleV9r5oivg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NNtkD+2b;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R4lqrvZ0;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=a9w42sBf;
+	arc=none smtp.remote-ip=106.10.241.83
+Received: from sonic305-20.consmr.mail.sg3.yahoo.com (sonic305-20.consmr.mail.sg3.yahoo.com [106.10.241.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9F4606A32D
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 12:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B9F4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D99606A6B3
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 13:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D99606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NNtkD+2b;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R4lqrvZ0
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg6gl173565
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 12:22:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=Gd3jq0cBHnX9lvfMj9D5FI3N
-	3j6M+iVhlNMDRrKNU10=; b=NNtkD+2bFBr3rtuPqDDSru3QR7cfUzRkvZiFtsLU
-	/tFlCGT7MxQ9dKAJH3bCYbsNMIJIFzO3z8nObG28Vq6B9O7oZispHYUY7CQEv8BS
-	XQZROh7UXGiphsSkcFVwu+p0HfEFfV/eEBxo2ABUgdlsx64kPLK7aec6Yt4S5CXk
-	N+bHHP+ZV8224HUiUzbQQ3LIulS2ZNkYk1UgTs+CUs0mPwFqToJu31ov5YQVNoCQ
-	z3E7bmcX7wzeGAbKJ33nrgP0uFtJeW85ZryztGt+Hhzemrh5aT5p3C6u1F2kuLCA
-	QqzxI7QD4rwjF7qmluf6Q62+Hc9IJ2m3kdAGkreSt+lfkg==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmj90vr3p-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 12:22:11 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so2299615a91.0
-        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 04:22:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797596530; x=1798201330; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gd3jq0cBHnX9lvfMj9D5FI3N3j6M+iVhlNMDRrKNU10=;
-        b=R4lqrvZ0vbCmbmthBNC/BUzJWzeZMH1MVlNmrfaZ+UWZVg4dV8/5RCY8cwNSFnkccS
-         IaR4ENVvQHmC2jVC2Qrl647u8/pkjdgOkpc+VcEPbC9KBwOXLBSJrQFNLbmd+unYMRhN
-         AdksK++aPRDE+4eW7pFBc+vzczmTt2v8L7HAZduHYLsKywoH3l5jGMoFu1kEBJtgdWHH
-         4sVWP4Gro+c/wnqHDI20fvFJ+qFTeheBG1MXX3pBtID2fD1f0V1WDn2atakeYga/xplb
-         8RkdcQQyionjepXZWYlPD8JWk6KWleK4dv75y98/KDG2/5aCgAKI4VE9zkZpVqE6n70n
-         BiXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596530; x=1798201330;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gd3jq0cBHnX9lvfMj9D5FI3N3j6M+iVhlNMDRrKNU10=;
-        b=NnQnOPryuucf0ptY9fZpxZbMPJS91OXja63x3g+Qc3KaxuamOYPEtKfw/CEjEWkMt3
-         LnNVvql/yvcEmMR5xaZTrGRso8iRU3RE5PHXpbJQhahwVZj46K/CA/AXAo18AyOdco32
-         tqYSglYXpL5D3ng8fSAaJ0tVzeipMeoorcW29W3JdXqAjknMuf+YCezV3C9sM2IYX46/
-         H5oVQu5c9k64EiChKLjdAAKufVEJgILKyVWyNvX6wR+jfoH8WxuJm5R1TAJjLJMGoKbX
-         zLSEaG8O/9VaPjljBY14fFCT/hAOxV61YOne+LxEY7yrrtLfDD1IOb+poI8dYwxEXFk2
-         Kz/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFHEciCmeptipYZynAJ1bjPRd9/guoTpR5KNnEUt+21Te6O98vpSit6B++FTLaw6wDKyuY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHGx+0yWW7egc4tbxU+JWJ9/tGWeY0gRsMGOzNBMPYoyKxo+ZL2
-	4Ep1sLHHgPNVx9XuNJKxELnR7WuqrSxmCInUFv194t4mBib66oLQ0uzBA+Mpcv4gBNgvWXhj2NI
-	za3EZE+z8/N7xscCXqj4o77W0rzy4SetURQXMpYkGyvxiDfQbZg7PKMw=
-X-Gm-Gg: AZFdTZeE62969KV5i+TkOCHHIUVjfpmdxkR2sVMdNTIYWazZ6xgbizPqW62sSFjdiSy
-	JIS5CME/D89ro14Z7hxoX6r/+1Xp+EeWWfekyHc3bIdOx+K11BxIb5Lmv+erQxFXUq2U1FfJj7l
-	8a4grhOha5TuThPFQtxoIaOxvaPEVIpj+uJnVZBh/kTRm3w61olGS+/HXFrTdem3AwUDGK8vRMU
-	EtUDDRZg7Hhe1ft0OKh7yAZAaYVbwHPv6tcq5kAUwxQIDagBXqKikbBayc5hx53sVkzPFavjBXz
-	8fBcXN6RVi7c1oJ44LjfHBNu97IMSVujJF9TrzUvA9m0u6tibeAyDdh11I5gxR7Tx4YE7/fax2q
-	ZNR6ADS8iSxoGaOrE5UtSEJupEePrVMSZqesw8LxlJ5nX0jzG3fM+ty2dQX/rZjJDO8BIbTcToz
-	LC8ADzvDrzqhG1og==
-X-Received: by 2002:a05:6372:4587:b0:423:c44:d478 with SMTP id adf61e73a8af0-429e8f8ddcdmr5210050637.16.1797596530353;
-        Fri, 18 Dec 2026 04:22:10 -0800 (PST)
-X-Received: by 2002:a05:6372:4587:b0:423:c44:d478 with SMTP id adf61e73a8af0-429e8f8ddcdmr5210019637.16.1797596529853;
-        Fri, 18 Dec 2026 04:22:09 -0800 (PST)
-Received: from hu-kamalw-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae658d6sm8683926a12.9.2026.12.18.04.22.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:22:09 -0800 (PST)
-Date: Fri, 18 Dec 2026 17:52:02 +0530
-From: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=a9w42sBf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598855; bh=yWKNi2jizW8pEe/fUDwvG78sml5TdGbKpZzpR754H5g=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=a9w42sBffbgqrAZM3fZ4rp0Lp/rI78D4vm4okmUQpSTF57T9HvKgb25IKNEKMRy+/1+cCr9TBub
+ dbjoSaQPioayeJB9hUw2k42OIcSUIkmkyGJZA6P5rKrLVaWAFCuUbb5nH1QPSTjroYuILASsnlVoO
+ Z7xSvOIZFEln4sB3O9HZVXOyQ+vLlh+7Zg523O+LfY6Q8oAPKIiUw+3kOMt8ho6ZGwU3q+ynRhrnL
+ GJ/63ziAIknrKnyJmSqwTQw4qdD1BD1+KdFGyKAZ58+Mjgd9zE1xsrIAyR2/rHouhEHBMnl/ka9K+
+ j5+URYSAwHmGdF0wvwth5bpp24HCguN4rrlQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598855; bh=ZIUGlkukEr+daHHY6rJ8DQesaghvJGsEJGphV+rbs4v=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=UfU7mdMFnIJbIIj/z5kFWPYH3Gh
+ 1r0Bd5dyi4USZxRwaf0NCe7ILsNwBhgVO/n6KiTTnaKvO1a5fShJfTmM1d7+y6nm5fs2Ary+DUtHW
+ y0CI7Kjp1RW2a8n5evv33cBPPcgFHvVeZ76dBtVKrZQgt57w15Xm7UHzylT1f6ZKJavfN1b1masEu
+ 32ESjH/lcv7Pg0dqRiofezdFyyAD1Ru+nCK1Ooq4xU2RzrM5ljSdnWMsBA9sj0Nq1ezHMzjAtmdC/
+ 2zrqwpxTGBiMcXk9In9XVVckvP5BEqvVv0KkXEQLE689lpP53ua6jYv/G0FLyEe+xdHnaI2YwWBwe
+ xR7C4OQ==
+X-YMail-OSG: V1q_4TIVM1nFC3jnhbs.7er5_3jhozVAwqUObbteYCfrCkOD8rn16AUwMj1ZdnT
+ HoSdyL_5y4X7cWc97kPdcBmQ25nvvvcVP4hRf5HG6geuBDvcCwpW_Myu7t3PglII9j.38SBVwPWg
+ vZqGpxv1703Up9wXOPEYS7vEZ7wgTiDT35B7rr_.Fwhg.t75AXoFy2UrbKoS8sUvHaCy9H5uLYMr
+ rrPnS1Gm6hFO3S_NZtZjZ.exdoFI76768icynGkRRjdEKxtOAnFQqc9x0DRn6r9FdjlPYJgJWqKq
+ kUE9FPgb7jL7lI_gaJBei7WAvGRNryu0KgrutcK8Rj4t.i_OA_3gGHy1VXM7.LePMfvXsCNTUZk6
+ y61zUcDmkYvBV1vTej.l9xjhtTPKoXWH4PNf98HSztJO.YFMQh.lDhPhpmgRA.t1xDbO568IeoxF
+ YhAVmW5RdO1rUvSyD1f0Qvu0PLDR9sAm5sMtRjNscmBXoH95x76d6fEQA9DqDKZL.206fXQBxHH7
+ kRoduiYSwzwysDez2Ol04c9RwjRqhxMQKFOOtkWGW7F3GYBuIOZL81HsigtiOIO_KEKTfiPkN.oP
+ tSjOtxoJCDxCY6zH9HJoI.M8h_du3AOE1fOKSVIPGKyvE.6.InOEvvNAUZ8M_V0r67Vmkf1Ye2m6
+ 8YvhwFAfwIQKJJ.f6i3_4yPEwZuQLnnCWjnZaOolaH76BmFtpKoUKWpMgt1ya4XxXzCBuLq_BEK8
+ l4E7eKLHcHG2AjyH.LKSDEcgPsn5rEewCesXjzP.7RxnQQYMWnlTsteLsJbO73SaBdaxirKjeW10
+ 1diom_oXFWx88sOj8b5v6jLXgXK4qPpOBqGf30olYtUp.LhFS2S5PPzSTLD6ZZVkJwXVZ4JhrbSW
+ 9miVtsFtMrM.i0ySG9tyS9Dqcin7ZVDlRuTxE8mQbtWfg7EBfXHRMa2jF4_G1HSTfdqogC7Topd5
+ vhUbbi1pwzUzQUAnkz.41TdNsuhMMckGMykZMv.RxMETN2okDHB9kTIwpZpuzbwIdmj0UUmrqz9l
+ ph9802emaccGsaCLbovcmQsMOyNKwZe6ejo0p1AxQHOWT8j2bCMesuuZtr3tFTZVEF7YqiiT6OXT
+ xERX9J2e3hsmdGuhDgDAr1ITQ9kOOJAK6G_Iycq0CwLWyNgBCjmUXhdk5rhHst.CCenPUyeEOg0M
+ 3935Rn7jRA_n8cJgsbwspIXZb0dupLmGkN7JiV_RTtXSWsmUCEc3lC_FRpJRoph2l8kUEGm8eMr7
+ ODIB3MWwtLvYrUPOucz19hOgm7fqBaWxFeuBbx6pBA1zS.1A.RPnk1jqZYiIXsZ58yjuam4hDSYX
+ GVE3sOFofa3IIS8d9SCP6s7kdcW2r1fbOPRAL5HlRgCx_0nzcayU_V8y7T5fQdRYA_9HunJ1nHR5
+ YLU2Ux7GPRXSXeXaTimNJTw6G31eu9tol2SPuNGvu7FLNkX8KfJgjT9YHjQ4aUYexk.bI.tUfjPc
+ cO1x15u2KFERaEePt0ZRbjQz7ZiQ8DPtJ0ZDVBI_VcZ6lZlJ1WO8OMhMT74uSFCDWH.WA1PnMR.P
+ PfuEnsaQUv8gywK38XtDsH37XXodRuwd2g1MpQmD6GJLur5myD8Mr0jvoWxA3z.NXPhqQj7KOrfD
+ nyk2MaScGELnKPpMCAv4D_a.blODwpryPF3occvogBizWmb0spHMD.0JAnlStJ.Sq02odMnDpKTH
+ uXDUwafV9mEqH6Kpl27lNJl5Cw.bfb32lfBM68jBd9WHmrRk1a5rBnWpcimDCxL.NLZwu1nH6Y6G
+ 3uM362w445U0HlNsc2S_aU9k_bjE1jxfFNqJBisiLbHln27bv4R2ZFQ5jtlP5952ja9bohdm0aRr
+ 4v.xPtfcpzFIstYNo28h8cxsJf4jWkaW2TwPOl33DgkOsraq0F40HOrrDfaV6M8Tj.3iVlWaamiU
+ j8Qz8Ta3p62CpGHNF9v3Qf34lLaXtVCPr4rhnmAGOjHeQX7KbeShf9jBHsvFYaP2sJ8E5nVaYWNQ
+ tt9x68iMnxc3MsslDDIHjsi.3bLFp80du9wd4I2WqjMYpu4iLX5pybrAHreBSJJibGvUdn1G8qEe
+ KUj.AWuLfdERKOVaUOoNgJfKUY5DzpnGclAA_9YL_n8Mw8bsozAJ61kWWM4FOwyNsdnREmOOlX8c
+ qss_eudXiuwssCnZlXcetG1RpqmjNpswYkiTSEi39KGcq7EpMfHrGteF6INKAIYwt39Ic6ePYxt_
+ mxPBNdRA6YdZT.nL0w31u.C32oj3pEQ--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: cf06be6d-af27-42c9-b46b-443f88d14813
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:00:55 +0000
+Received: by hermes--production-bf1-8768df57c-4wzwx (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 92902d05fc8287b1c0cfceaebc67332e;
+          Fri, 18 Dec 2026 13:00:52 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Subject: Re: [PATCH v8 6/7] dt-bindings: mfd: pm8008: Make interrupts optional
-Message-ID: <gntr5zatdpj2xzu53mthpnshfgrrqsrdnsa5vxzo526d5nygrn@xsi64iyzhv6p>
-References: <20261215-pm8010_i2c_support-v8-0-bcc15d4e5c75@oss.qualcomm.com>
- <20261215-pm8010_i2c_support-v8-6-bcc15d4e5c75@oss.qualcomm.com>
- <20261217-acoustic-almond-bloodhound-c44b7f@quoll>
+Cc: Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Date: Fri, 18 Dec 2026 18:30:38 +0530
+Message-ID: <20261218-aries-mt6375-v2-04-reply-1@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218-taupe-chimera-of-recreation-d858ae@quoll>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com> <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com> <20261218-taupe-chimera-of-recreation-d858ae@quoll>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -128,126 +129,47 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-acoustic-almond-bloodhound-c44b7f@quoll>
-X-Proofpoint-ORIG-GUID: navoGPw74UE-u8R43FJeE2qC0L6l4Gy0
-X-Proofpoint-GUID: navoGPw74UE-u8R43FJeE2qC0L6l4Gy0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX3h6ZjQT62FNe
- YcsYbQ7nfdRQSrSv7aj91mwAPEuPEThcCIrVDPDJAfmF46+HKjksOqkH+V2BI8yMn1kZcSEWY3e
- XZOFEn8DNdhHRyevzGPVqrghCMn/iOjrqBQ9Y0bjvAzdfXIovA9X0rbdgtb22GF/Ne7f6mUrwoU
- MGWebxwE2s2r/cXPebfO2MY5lmaVxmrn4bABcd3CpwOhUvEaEZzA6nXsTfWQ2XcWCiKsYYqLTIw
- FwG+i09gBhHX7x9Jp2cGof0zXzVPbQtNyUSGFHddaNWYrmK+lv4IsBGfq4CGruugEPqhRUdFu3S
- KetQWM0fCMGhNJ++aXvJ/hyF3/Q0Yxaq+MB0xgUvkENB/JnmjdhTjSGnuAnr9nU2tHh2YAcFWDs
- ilxZFZ1eOFerYjQSNL9lB8ydfl/FqanQGSX1052YQ33qofshuCTkvZBfQ4Ex9DeCzs5R6l9O72R
- 6kDzJZsBI7306AC2CFA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX6cX9wE0z7DBB
- IcLN/coTd8GAC5cvyRxsKHlURgaDZK/Hee2CaSaQq9Slum/P12eiRbwAYO5PuYlanFqVv3MFuJZ
- 3/kHpyj5nIm/dKicMLF+44cyYv+g0cs=
-X-Authority-Analysis: v=2.4 cv=HpzjiETS c=1 sm=1 tr=0 ts=6b252573 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=nPDFQX7Ho9zWGPWsYgoA:9 a=CjuIK1q_8ugA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 malwarescore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180049
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 08:21:32AM +0100, Krzysztof Kozlowski wrote:
-> On Tue, Dec 15, 2026 at 08:07:54PM +0530, Kamal Wadhwa wrote:
-> > From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> > 
-> > Some designs integrate the PMIC with the interrupt pin left
-> > unconnected, deliberately. That of course compromises some
-> > functionality, but the core function of programming the voltage
-> > regulators remains there.
-> > 
-> > Use an allOf: if/then/else to keep interrupt-controller and the
-> > interrupt-cells count tied together while allowing interrupts to be
-> > described with either the 'interrupts' or 'interrupts-extended'
-> > property, matching the existing in-tree qcom,pm8008 users.
-> 
-> You repeated the diff. Instead say why do you need to encode
-> interrupt-cells dependency duplicating one from dtschema.
+Hi Krzysztof,
 
-Sorry - explained it in detail here on newer v9 version  -
-https://lore.kernel.org/all/20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com/
+On Fri, Dec 18, 2026 at 09:24:53AM +0100, Krzysztof Kozlowski wrote:
+>> +  interrupt-controller: true
+>> +
+>> +  "#interrupt-cells":
+>> +    const: 1
+>
+> Why do you need to represent internal device routing - like ADC channels
+> and interrupts in DT? We don't do this for I2C devices.
 
-> 
-> > 
-> > Also disallow #interrupt-cells in the else branch, alongside
-> > interrupts, so that a node omitting interrupt-controller cannot still
-> > declare #interrupt-cells and pass dtbs_check.
-> > 
-> > Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> > Co-developed-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-> > Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-> > Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-> > ---
-> >  .../devicetree/bindings/mfd/qcom,pm8008.yaml          | 19 ++++++++++++++++---
-> >  1 file changed, 16 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
-> > index 19db1cec4621..e409cd7e7bfb 100644
-> > --- a/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
-> > +++ b/Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml
-> > @@ -113,7 +113,6 @@ properties:
-> >  required:
-> >    - compatible
-> >    - reg
-> > -  - interrupts
-> >    - vdd-l1-l2-supply
-> >    - vdd-l3-l4-supply
-> >    - vdd-l5-supply
-> > @@ -122,8 +121,6 @@ required:
-> >    - gpio-controller
-> >    - "#gpio-cells"
-> >    - gpio-ranges
-> > -  - interrupt-controller
-> > -  - "#interrupt-cells"
-> >    - "#thermal-sensor-cells"
-> >  
-> >  allOf:
-> > @@ -141,6 +138,22 @@ allOf:
-> >                  regulator-allowed-modes: false
-> >                  regulator-initial-mode: false
-> >  
-> > +  - if:
-> > +      required:
-> > +        - interrupt-controller
-> > +    then:
-> > +      required:
-> > +        - "#interrupt-cells"
-> 
-> Drop this one, core schema enforces it.
+No good reason. Nothing outside the MT6375 uses its interrupts; only its
+own charger and TCPC functions do. I modelled this on the MT6370 binding,
+which does the same, but I see that isn't the way to go for a new one.
 
-ACK - fixed in https://lore.kernel.org/all/20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com/
+In v3 I'll drop interrupt-controller and #interrupt-cells. The MFD driver
+will hand each function its interrupts as named resources from its
+regmap-irq domain, so the charger and tcpc nodes lose their interrupts
+properties as well.
 
-> 
-> > +      oneOf:
-> > +        - required:
-> > +            - interrupts
-> > +        - required:
-> > +            - interrupts-extended
-> 
-> Also I do not understand this. Expectation is to require interrupts, if
-> dtschema has some limits requiring a quirk here, then your commit msg
-> explains that.
+>> +      "#io-channel-cells":
+>> +        const: 1
+>
+> No resources here, so this should be folded into the parent node.
 
-Ack - added more about it here in new commit on new v9 version.
-https://lore.kernel.org/all/20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com/
+OK. #io-channel-cells moves to the PMIC node and the adc node goes away.
+The PMIC stays an IIO provider because the board's external charger reads
+the charger input voltage from it.
 
-> 
-> Best regards,
-> Krzysztof
-> 
+>> +  gauge:
+>
+> fuel-gauge
 
-Regards,
-Kamal 
+Will rename it.
+
+The charger, fuel-gauge and tcpc nodes stay. They carry their own
+properties (monitored-battery and the OTG VBUS regulator, the shunt and
+thermistor data, the USB-C connector). Please tell me if you'd rather see
+those folded into the parent as well.
+
+Thanks,
+Venkat
