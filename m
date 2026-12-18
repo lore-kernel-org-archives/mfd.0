@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797635548;
-	b=K7Y/cZt8lJK3K4sVH6qBDj0E43mDIAkbDnmIvNZmoZJP0b3v8rdLLSnv8irVdoqSb4d5
-	 +tCjG/Hz45YP+u5ionDcIlGlfyKmRnBarIwz8R+ts/F7ujv92AgvBXmZBHocwDGFLUyeu
-	 9JGqzgFoC5Css3b/XcEiArH/9norSBVeK7jIGJGDUbuMKQKnc8KsrduYZYtVWGoBaiege
-	 1qCOB1NKTp6GQqXVSK2p/KSGXNtjhOIG6l4T2yEp8lcxCdi2NLHHf77KM3ljZhHfZHcf2
-	 Evq/aV7/FNhiE4ViMSCiCCvJNeViPAZ2pn5oEWtkPR/eR5KmdHr/QpT2pRgf4A/6pwQ==
+	b=Rs+jMXSpAR3FHEqQfsahR7NIMdoQVQ0O8nBj9BZc67f9M7ud3RnyN4UG6TuurNJOHFKu
+	 uhV/NBc7JOdFSnYNC1sUHOBWqvWHKUWi/g4D5VSBgu4gmQBvW/ksAt6TVGmtXwfhENYMF
+	 Ruy8HhD/0Ms7lasZFFjx+mLNfR1xoeyVKGzRlzgRYDuu/yvTeFtQrnNL5dHKdmzT7uH2s
+	 tGkKLBUs4h8pLF4pFOHAoIifOuu0LW9JASNyj1+nt/R5iEuQQtyExqviNZrHrRiYOoiWT
+	 iO03HblnUKn7YTiQmaW4Dar+XmzeqUlEffd15NE6P415uNtWhbK1BSSrs0NuAsnMUQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797635548;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jL36QcDFhycNanz7qiKDGmXN7t6TLomNWgMfICsibPE=;
-	b=A9SEA7eLO+igRmci+hkgVU7VPfyzOjc1y7eAzfylQKxgclf2teNAvUrp6ek9+YKAV+ss
-	 cyNp7mmHyIIv7jIb7yTSsMfc7SerkdcmvBGipOt0PgfbnEMyii3WF6xDb717QqYEJnyZJ
-	 QnA3K+mL1jahFcS+jmAAi6bf/41LrokwcqU+l7lG5BybAYJmFrSV2L3mp30I3299cVlEU
-	 0sJFAgEz/2sVe866the1OLirz9NDa2CYRJ4OscaHIFwzQ9CVhZ3zH+cBcfSyqI19/cZVo
-	 Z9XESnRLwv3axdmssYQ8j0Mw+8UE7vO6SYGys9Vhx8Jjx4bIf1Q6CGVy2TzPwb/ETRw==
+	bh=/WLk3ONd0G6CBl1SHGgNpaShNPCjTbBjzYDdFkE1hn0=;
+	b=fLM5r/aoH2w/yM1BpBo7tl/htGGZ6EEDQz/R5Hh4pp5KbeEgL/7njSucexqO9qgfUUPb
+	 RFIloCErWkDfc5OoAWRMRU3NOWAUFJNXMGZzgdvRC+f5izIP3Do1RZKkYixh9s0buAATx
+	 zT2Gr5uiWM50LS2JlSWvjSfmNbJGslhgF/7qpAO7uiZl0LLcaxt46Wy+9OlCpumSW824i
+	 vMveZm84cghqdQluXrC56yPP3IJhNDNzYHarKQ/ueTEW/M59SK56Ngp/3wU9ciG8ecf5r
+	 szc4xLVzdhrflP1W9xjaGSbSn3P5oFeGuIchg1YsMsFvqMgXQprQtZ15JGNym0WG/Ow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwJ+b9o2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+YjT5l5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C9760A2623;
-	Fri, 18 Dec 2026 23:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4540F606A68E;
+	Fri, 18 Dec 2026 23:12:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwJ+b9o2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+YjT5l5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635547;
-	b=L2RNaAebAh488aDFKNgRTwhikp1554+lpOT9YqyYFzsAEyqAFBEf0r1z8nnT3OG1agM4
-	 7xupqPVAvau6Iofh1Gj8AUox8F0wNAhq3zZ0S4eG7mihPbH8C8kEw+Dsjs54z785Zb2ga
-	 ZFLIi/BuTQzvMbk0OZ81mjHSNBQX/Kh8iwOUvTUEEpXMjI7uVT32VRgyG8CMPYfzFxATM
-	 8Ldq+5x09iXHKIoluhy/JHfdksd2+H43ln9ZVuQ20hVoj3U84qoyA0776cAX1WZZnI/yd
-	 jBzNJNZ6XsrJULg2qVzRMYsAe9TxbYkkCSpnpYTV+JaT7AgFfk2YA415YutFPhwlW6g==
+	t=1797635548;
+	b=rk/NP/Cw2heGyLEvEYJsi3XnGtfRg7plQpmFABQcByx+H9fbcm9VZMeQtok6QCPui3LQ
+	 bPqOVVEktS4oxO1JYQ5UFlqjKNXbAhScCFKGzrCjyhzSbXDaf7kotOz+50sU+OW2tGINj
+	 BHuCN2r4JzxJv/iihiMKKk7q+3Au0e/cujZi8dQz6Ym3yHmzMYxjnx8+QFY1xaF7dIVFF
+	 PnR/tZSRRmGWqnve4E1IcbOFrt+ESPo7xzBEajkEX20zR7HWa8qBTLkdEEgwYgqked22B
+	 9AU/m5hUQR9tI2Y2R6g1i+9Via3GcBXPzHd8XnxHPS1ukTv5TQ582541NyMYGBm7H/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635547;
+	c=relaxed/relaxed; t=1797635548;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jL36QcDFhycNanz7qiKDGmXN7t6TLomNWgMfICsibPE=;
-	b=1jvgZ1MTaopSreng3HN+8kYEJPkgVotHjIEnXOAt3d3AXj2Fn8j5v2khjxhSWRPVMw1J
-	 XCWxGp8cA3nk3P/hREpalnEUClzh+LIjzavGmcqw2FmsMmT2a3dLZiZLcC1aK/yf/SjfI
-	 79ix8LH6WP7eUKrdEbnRz7exSG20UscQjsTGmhT5Q7rvf1wVyjtemtEQ9CjvXmCBebrTA
-	 +PlhHPhlGDoCUStHo85I97KjPjxZwb3/S+yoY73SjvqIMpZuuLt4k7O/T5TFIB7aLFK6u
-	 u4jiGzQCiBxqyD4mwOd59EOU8+6k5RBCboV9jqukWr5iJH9MuxwGR7SQ3QSSyCkGHMw==
+	bh=/WLk3ONd0G6CBl1SHGgNpaShNPCjTbBjzYDdFkE1hn0=;
+	b=Ag+yCAbwRM2BBxvwiCtWHJpqVbn7NkwFis5Vy3OdWsak4+AA/lxkNE5r3YSvpHh5p7S6
+	 h+UbpQIkqJ6QsZi5W7+QW242tW2J0kVIcb4z9Qv5ymzAhjnd3vUBsG8j3S/5B47MZFD0I
+	 JkVB2T1O3RhrjZkp1HZpLDJwlDDs1iRUUOXsUhkC7qn2yY6NLwjMnG+eA0wcasyQgP8JJ
+	 Yly5H/Su4uTiCi+h9Dmlr8fE1jrqdFHZRneuZDza+n+l0208YGjJNoI/opoDdP+viLdoz
+	 62PLj6hWfsqwA18FYSUpiKGaXZDX8FaPRYG+eF3NalSJ/K3A5YGa8tfVXB1Z8BV2PKQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 253E71F00AE7;
-	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F16861F0182C;
+	Fri, 18 Dec 2026 23:12:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635547;
-	bh=jL36QcDFhycNanz7qiKDGmXN7t6TLomNWgMfICsibPE=;
+	s=k20260515; t=1797635548;
+	bh=/WLk3ONd0G6CBl1SHGgNpaShNPCjTbBjzYDdFkE1hn0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hwJ+b9o24KRJemW2aZvPWEM2GofBuUYaaYKwfhUpOsHwxlYRQKTosKoJz2EQAhPBd
-	 NeLOEjU8JXFvby7xqYHNw4MhGPF0JB/XfD0kVHaWlPv+k941fyOlNZ8210PgYZItK+
-	 lPS3ZUKYC1+Cm6vXmYdlonjhdF8GAMNRb+vrV+ykhUbLtn7ZW40fLhKqyC1E4R22ld
-	 X8yu5wiUe4zClo34f8UzBu2W0rO/lKRC3ggpPrQ5Bnp2yeK1lXDHaBYt0PVBuDuh6p
-	 HDeevx5PGB4UAXZutYMyZ0jDbkkq0fhLITZb9G3gzHIIf14Q8e92UdYIuCdHTsq9Yf
-	 naWzhOtzl252A==
+	b=e+YjT5l5GGkyPWmOYCViht8M6QzcVXQtDS1QT9t7FeglhBq+YnSzWWdZgu7aW2xHJ
+	 tDqlZxL3Cw3AI5yUNpbC9lw/tGGPx8FjvaHoHUnn6HjVv0Od5hfYXgbrHrNwE/zoMY
+	 Vb22X0HkUNmFn6l+OMvUoHbrV6LNAot11AI3jkc6FkXwSFnTJ8pz2qe+AKVwy3rkU1
+	 YX69EKSZDQhG/+JtdOLEsQl/gsZsNen9Ds99sSVolS0mnt3mPzQ95SPBwHh42e6lyK
+	 f7o9hYlPc/KQVHQtg+aU6T8AODYXmCSrRytoJQsw/5PQtjFUOIuCdFyd7l6caYFGm9
+	 iYn0ADlNJXjZQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EE8855578;
-	Fri, 18 Dec 2026 23:12:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1AAF5558D;
+	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:44 +0200
-Subject: [PATCH v16 18/70] pmdomain: qcom: cpr: Constify the ACC register
- sequences
+Date: Sat, 19 Dec 2026 01:11:50 +0200
+Subject: [PATCH v16 24/70] pmdomain: qcom: cpr-common: look the frequency
+ up in the consumer's speed bin
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-18-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-24-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1304;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2311;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=AUt2UEoNEQix6oYFzZtdhejVmuV5kTRhY8/GSO8ziPQ=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2t3Xk7/SgLGgn0QmrFfcgNp47Grix/dJiLW
- uqzRUvT0NqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9rQAKCRCLPIo+Aiko
- 1Xs/CACZ5z2J1ZUTL/97GW415YD2pJm3hLToRrhMj5Y/BOaU4qbOUUnzxP2QE7bvAIN/oHHpqvC
- bRR/mrCO83TUpOI4qGZskE/Dfvs6I1Okaj/QBufwHkjoyAmEcGHdQSVw69BVXyaMm3l34cij3mJ
- OOXUrJzdFHWrgbCZEtt0rn6tZ6cj/zWkoZPBX3XxYseqeoIAAESALbzHyfu4r//xPw38+JqTa/E
- TV83AmVh1DGTejQTiNzkHUlT6lyvPDq5s+eLxrKMpqUwyooEEr7YGILXMZZOGVm3fjkLyyU8ffc
- 2qdTyuDSGqHNxsPP7H7Pj3ye2507guht1Z8oDE++mu4o1rNw
+ bh=8vd9lwMdtsHcTPHaayDFX+UxBcde7y9vsUETTSbh7W0=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2w3xyBpyL8ysLIfOIS/CGXLBNEZCJnetroS
+ qw/tsE151OJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9sAAKCRCLPIo+Aiko
+ 1TjaCACJtEdLV0g2J0cMufe4u0CLYnyB2uBV9wR9WeSQ4b1cC2yt2Zk8CU0gsK1el88yoUp8vw2
+ cSmQPMYmKviX5o+RyuwolOihc9HNHS6RKvVnMN6zZt4iu+3Bg1l/e7BsOSo1aB+iX8okgP4ypl4
+ 9u9s+IY67MeGfOdvXuqX7TmbFdI7uyU+cnfcGSm6sVDzX7gi3hi6kNbXCLNdKQrCS5wG3WUtOPQ
+ bNH45SZ+aHD23ez4hVmbspFOFzTn7OjJUMXbMOdpJKg/FKlwDuiwTuWnTB2k5G0FKfZfUIF7NX5
+ pxrGKtRj6dTshxwSjqkTECARXbfKJKM2UOQHdWkm4c/LsWTI
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,47 +137,74 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The ACC settings are static configuration tables that are only ever
-passed to regmap_multi_reg_write(); make them const.
+cpr_get_opp_hz_for_req() returns the rate of the first consumer OPP node
+requiring a given CPR level. With per-speed-bin CPU OPP tables, the same
+level can be required by OPPs of several bins at different rates, and
+the first node found may belong to a bin this part doesn't have. The
+corner then gets the wrong frequency and its interpolated voltage is
+wrong.
+
+Only accept the node the consumer actually kept for this part, when the
+consumer's OPP table has been populated.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/pmdomain/qcom/cpr-common.c | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
-index 7a2559db2c7b..d49bb286d7c2 100644
---- a/drivers/pmdomain/qcom/cpr.c
-+++ b/drivers/pmdomain/qcom/cpr.c
-@@ -188,8 +188,8 @@ struct acc_desc {
- 	unsigned int	enable_reg;
- 	u32		enable_mask;
+diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
+index 35724815147f..af8d15355ece 100644
+--- a/drivers/pmdomain/qcom/cpr-common.c
++++ b/drivers/pmdomain/qcom/cpr-common.c
+@@ -234,6 +234,7 @@ u64 cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
+ 	struct device_node *ref_np __free(device_node) = NULL;
+ 	struct device_node *desc_np __free(device_node) =
+ 		dev_pm_opp_of_get_opp_desc_node(cpu_dev);
++	bool filter;
  
--	struct reg_sequence	*config;
--	struct reg_sequence	*settings;
-+	const struct reg_sequence	*config;
-+	const struct reg_sequence	*settings;
- 	int			num_regs_per_fuse;
- };
+ 	if (!desc_np)
+ 		return 0;
+@@ -242,16 +243,36 @@ u64 cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
+ 	if (!ref_np)
+ 		return 0;
  
-@@ -1393,7 +1393,7 @@ static const struct cpr_desc qcs404_cpr_desc = {
- };
++	filter = dev_pm_opp_get_opp_count(cpu_dev) > 0;
++
+ 	for_each_available_child_of_node_scoped(desc_np, child_np) {
+ 		struct device_node *child_req_np __free(device_node) =
+ 			of_parse_phandle(child_np, "required-opps", 0);
++		struct device_node *opp_np;
++		struct dev_pm_opp *opp;
++		u64 rate = 0;
  
- static const struct acc_desc qcs404_acc_desc = {
--	.settings = (struct reg_sequence[]){
-+	.settings = (const struct reg_sequence[]){
- 		{ 0xb120, 0x1041040 },
- 		{ 0xb124, 0x41 },
- 		{ 0xb120, 0x0 },
-@@ -1401,7 +1401,7 @@ static const struct acc_desc qcs404_acc_desc = {
- 		{ 0xb120, 0x0 },
- 		{ 0xb124, 0x0 },
- 	},
--	.config = (struct reg_sequence[]){
-+	.config = (const struct reg_sequence[]){
- 		{ 0xb138, 0xff },
- 		{ 0xb130, 0x5555 },
- 	},
+-		if (child_req_np == ref_np) {
+-			u64 rate = 0;
++		if (child_req_np != ref_np)
++			continue;
+ 
+-			of_property_read_u64(child_np, "opp-hz", &rate);
++		of_property_read_u64(child_np, "opp-hz", &rate);
++		if (!filter)
++			return rate;
++
++		/*
++		 * Speed bins may map different frequencies to the same level,
++		 * or the same frequency to different levels: only the OPP the
++		 * consumer kept for this part counts.
++		 */
++		opp = dev_pm_opp_find_freq_exact(cpu_dev, rate, true);
++		if (IS_ERR(opp))
++			continue;
++
++		opp_np = dev_pm_opp_get_of_node(opp);
++		dev_pm_opp_put(opp);
++		of_node_put(opp_np);
++		if (opp_np == child_np)
+ 			return rate;
+-		}
+ 	}
+ 
+ 	return 0;
 
 -- 
 2.47.3
