@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797635567;
-	b=gJyH0dVyEyUl+11XB3oJobqllQ6Zp83blToYfbQKcYrzzBhl1HFxl9n4unmNc9TFBUQl
-	 ZDKloVGcRKfZ1GeNPcS0pZIGGGmDqC0xrxCsiitArwnW4bzZ9s6RSguB5gUyRiVANMwhG
-	 lBG3R68HFLSBR+tIxmzMM7j1RJSlKjm3t/731pNNPIRiTYT1jDISl3bs7NQ+sCV3K+pc/
-	 Fpd0fuGJVOjZ8ZqO2/sGXsdu4B634NjZUJryCc0oouoGZtoE1fPjtLkQZS/yYIUqDPOO7
-	 PebpvLL8bTQv4WUEoDnWT0Gyk6oqDMsWk7dSjmiqGdcrILBfkHfldITPsqhrReo4YHA==
+	b=qpnns9dG3s3p/IqTidtMmzAPAqqbeY38bixFgBFQ81cRVibZ8A4kmy3lfK82vvq13tRR
+	 pZFuks9lnoDdwoVPW9LR6hdMVIBNGVMkRLxC2GN9rD6eVRye0jGmqkqRTGyq2gZjk73yH
+	 dmNrhtl0X3S6zY5uqde4gOqLdoVj53I46qQsKlZxZCrqUbpUwojGt9K9F2GP0xexKajxp
+	 iTJ0kzEFGpuNR2PgpVJcbfLDOfvg+WUKNVEt0CwDzmzBGULm7s42LTKjp8dVKbKpMZhH3
+	 41Odn/wGzOcSjUlpsvXsaG12thJoEF2d/60Qp5FteVn/G//Lhui73IK0sx6pErfJkYA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797635567;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bATNTUNWxWsCG2IM/dHNhfI/Mmc1qsHS0e1NVrDsNeY=;
-	b=ER7m/AdzTQ0sUCPf9nPv1FlIvNAGIAk+XxjXK6EXAMKly/fYeZBv6Cx3zkFR8FEPwTZb
-	 MpR3j9RYecxXNBDU0vssBLna+6ylYRG+adJy3O9bbJ8w47vzAUIFmqAx6SHxznv80rv+4
-	 tUDtffeRXizEQ5q2NknbREBr4BfH5XerTI9TEmyE6vo5qSp5UADm7OvKQbtpSKA5xnjhW
-	 RF+sCLkAgZOaal71uJGyu6nWu21XKfVRdd0YaT5HXZcVXYPXu8xQMu2Kt0WlYf79ooPwx
-	 ELrm157MbSujmvnutldTMmRx3pzToKn5RWK2vkZilOGFgy0WPSGD6Tdn+fEBJmACOng==
+	bh=5pmXJZ6g0oOOjU5rlphC+Qku94MSbNodo76ZjBKm4n4=;
+	b=IMgVkRM/iyBcgoNUHyI3s+GHkwn40rDTgLv2I0MVCA9a0A5ExPZFtvl/rxCgy3UNE+zT
+	 lLTsRKb6dxYQLQPyt9WepVzRYMviSoGKFPx1ymBFKe2IGELQI1qpOufzvoVeRRd6UzHva
+	 aDcNeTJ1SkR6wauC5rdfc7lYzDm2r7SXaTJnnPP8DBiTNtPBK+wZjs0qlUvqW8Y5XVRHG
+	 XiyEF5wfzLKEPhG7QtzYaWuq4hOn8UtzwxEEXuNPWYn6fkbEhMOOfH9BKmxNQniMxuhKJ
+	 yy4WdDL/zW8Rrg+Yy6KcnRO/zfWZO/g3LNDGPAhR3Arjk2VDAVbM6m6gPgjhJ8XXTJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWwEMPpd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOOoDNnt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0408A606A6B4;
-	Fri, 18 Dec 2026 23:12:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D485C60A5BE9;
+	Fri, 18 Dec 2026 23:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWwEMPpd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOOoDNnt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635566;
-	b=KQObT3eRyNjiiKkqAaTVUHL9fzXhfp2bMGbPo6VKkMrp4/OdxbSX9kzUcclSCwLMeqfR
-	 FTX8IUdvWWe2qFunL01Mksh+eKijKbDxKI103IV122uVauzZ06SGe//nEpi18ORb0obsl
-	 FdWa3s+ld+t/EXhDOxIerv2wwSVWKnvE5gGw08R6aOpZJEtILlo8h+xEsKhboPKnr+nKk
-	 IZfjsXQ6FPW+MXi6WckY1tGeDz/8vP4niIQA5PtRK0iCHNzhMVXrGW77HU0iHOCjLPspP
-	 GkdnlhZBkMorQOo0B9tTmBvVzPwLdGI0BTvjSuHRJ1Njaa1sJ5k2mRjbeVYMt2SaYjQ==
+	t=1797635567;
+	b=GAVVwTIndW6nXzx+lOQtBqxdFuBmlTbWZqDDWoNKri4UsWd1yAUxHh4iozZe0KkY6wwu
+	 u7sG3/YSjMy7yXRjM0sUOq8FGbgyhiHHhJUy+q3HhCJVeEx4b+3VGjLm2SayY/SjFv5N1
+	 +81Jqk3jS/44xyqRW/Y3kgqVKYOLaipr19DGpfrPW7vCB0Mg+1qoWQ9BJnPBgRl7OJ8VP
+	 KTYo96UAPwtS7YAwLWD+dxuw9Jr5Img1T9ftM6NgrIhOI1wU1qO4WNAbBN5plZ/2F343B
+	 s+xHkk3Izj8jlIV0QXAShyfa/WwYiyP5P/nmIdU/XhsTjvdBLOz9aaCrJJP7j7yM8zA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635566;
+	c=relaxed/relaxed; t=1797635567;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bATNTUNWxWsCG2IM/dHNhfI/Mmc1qsHS0e1NVrDsNeY=;
-	b=Bni/RCW/V12RTcJdEkXS+AwR3NjH25JoFvJDqPegyT9Hu/2HUTu00FTfkNFCF5MmZV+b
-	 fjDu0ZwI1n9tqgwg4DM2dhD2OBAbtd1MkDQD426T3yHNMU20FnyVafLkqu1ssEHYRZhiB
-	 E4BA5IJZpfK54esFM1LmDCcn/Ijek2ylR0Kj/o4ouJAat7ZHsndDzwNaUlM9XmbCau+co
-	 +aJIci2XJhZfZhG7x/aYj9BVPcz5INULRPvwYQcNsReSDHednk1JBwPzhcETilNBm7I+v
-	 nhpVAn2FlVuSoPGLgWsaAT5UAOeZ5L12UTB6c5x35Y2D9aOsATOJeW85p8g3HAYkqng==
+	bh=5pmXJZ6g0oOOjU5rlphC+Qku94MSbNodo76ZjBKm4n4=;
+	b=SQB421eu8vyENm/Z6b/qRr9CyEWYuQ5gWjo5j2Q0jxuiEwqSgArJhAKIeT6s4WPtK86T
+	 uCuKeh2UbzXxMGgv28XVS4MVxUPEWQnvTmI4iG3T/m1SZGdewnVW325/mQ/ViOva+g29n
+	 mbw8RMQ6118q3U10DLz/oYVbB4mExJlIkbYFkEuD8KHIfia5JUatOidaduE2T3ULt5Clu
+	 RYaeEUGvu175JI4emckr8fenCpgJKOPhfbBXYOf6ooM35995BWpLaeTrFiPl2cD6JXezO
+	 Jq48Ok742gAivAxcWpdOo/P03v1tQKzf8+l+vC1lhqX1EMJgKOXLnn0TiX4aIhvtDrQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A056E1F000DD;
-	Fri, 18 Dec 2026 23:12:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2240E1F00AC4;
+	Fri, 18 Dec 2026 23:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635566;
-	bh=bATNTUNWxWsCG2IM/dHNhfI/Mmc1qsHS0e1NVrDsNeY=;
+	s=k20260515; t=1797635567;
+	bh=5pmXJZ6g0oOOjU5rlphC+Qku94MSbNodo76ZjBKm4n4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dWwEMPpdbwdw9e82SrZLS3+ZzGIAazIotsarTXQumfAl2OmHBuKvv6W7ja1SQ6pgz
-	 ddE8IPKNOAY+5s8P1YSCDcizFi44vwjluwJZagJ22UnaFszM7CJgTer1ZVYEyUMBCI
-	 fJmY2w0w7CJ3PkHuVnyJhKnWEIq+o36WrCWA+yaMGJgbly2RcnUWGnU1Cq+gDY4hX+
-	 F8gwFqXOQOW/1PM+agkCenjFcS5TJwlseVPttQUFn149iDfAe56OUyU7qTIXDrSZ/r
-	 KMwpqqISy9uDu01mqhw6il43+6MbBj3puwlFSWLJqJIKEJIp5Wj2j+s0aHs27YpcPP
-	 KUFDpzDX1RUDA==
+	b=BOOoDNntjgcOKMF/MLOQOBr1Ln+HLssMvv7UXI/QZo0eC1faj0HSZ9/B2Izx0IBB8
+	 WxY94XwjftLha1Ul7zAyVuv0wxPl9klrXiUsCvIWs4yuGdm6GS2JYAMtM7HQ5rdWa6
+	 9Uurev8nmv3Yu/IfTPS1JvHRTjAzgFTmT/Vb4ipNs54shurrpzLg1Y2URFD/J9xlr6
+	 eK+ByXI7DPQOYjUciT1lr9uxqFKBZi+eeCH/c+PYxj+Zz4v2bQVKgeEuGMJQNl5x6S
+	 kPeq9j/zsjIuXC3B1rVTiYVSSdKj66AR9PUa+FW6R+gCs2vQNqQd2z2at1o6vo4SNJ
+	 NjxVuUwys46EQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1ABA2555F6;
-	Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 48643555D6;
+	Fri, 18 Dec 2026 23:12:24 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:17 +0200
-Subject: [PATCH v16 51/70] cpufreq: blocklist SDM630 and SDM660 in
- cpufreq-dt-platdev
+Date: Sat, 19 Dec 2026 01:12:09 +0200
+Subject: [PATCH v16 43/70] pmdomain: qcom: cpr3-cpu: run the CPU clusters
+ from their LDOs
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-51-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-43-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1237;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=17067;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=TncZZ5UTaAWWU+bqbMFdnGnnoij5Bz6QCIO8dSlZLNE=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2+GN9hw8RFZeNgewdZpw2nvnAw6sR0h2W1z
- 3Cji2SW9hKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9vgAKCRCLPIo+Aiko
- 1eJkCACawReZhux+KnYHBxRwh3bG60pB/krNZThDlDiBpzaSzX6U8fHAvtzBGA3I6yShb8zJBtI
- +Av9ZLARW3Zr4XYu7NcFj5gm1jhr1se9BshTbk3scaWDQB7G1OiK5jwguZ8Ti9d3X9s0yYeO8/X
- W2cfaq5rL0y6DgVSYDDBK42PpMpumL0LfrjV+T/iFIX7SSjaqoBQnBQNJ8H7rdUeV22UY1/yz1V
- ePBBXVd826n0lqrQ44ZEwUwy3y/1uhgzUCJS+7zMVia0582qPYYYM9sdLj/a2B6Swficci+FcQF
- Zga1p/WdJlrlEhqyXmpOfT7SJl1IS1Xb5rQ/Ja8ZXYMC55v1
+ bh=5HR7Dqdf/HDgvo2nfaZT8WqDdt3NXQ9J04zTbGHH9S8=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb260HBsAy8B66VCEBHCYBrJc24wpXvHJRpUE
+ v8v3M3BOP6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9ugAKCRCLPIo+Aiko
+ 1YwHB/0UWJXKsKimB21alDEyY+ALz8TRjWFpPA4rbhg/RDBK0/zrlAYxINSzp7lTG54G/ZKksru
+ NAxbfq8TNhT60h7J5VygSa9E51flrB5S4xDT9dVEfRWGeB3d/T8/rPCTLDA5cYJxYaqHhZg7PGZ
+ kMk3YyD9DssY975AnelRPVGvqUtCAvPuRcvaets3Sh7S/uITCiC2RjQtUp3jzQO6TQYtpKlmtgr
+ SeudHY/CWIYPE0pB4mlJLaldv2wx4Y0H7dvMB0oel14AekQI2HZlUZB4B4mTGzlr8oRxdMX9nsO
+ DaLj0/ytl4qR2mPr3vvQpTuStXczLPOaslr6NMVjOBOxFyqP
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,34 +137,578 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Once the SDM630 and SDM660 CPUs get OPP tables, cpufreq-dt-platdev
-creates a cpufreq-dt device for them too. It fails to probe, because the
-OPPs carry opp-supported-hw that only the OSM driver sets, and if it
-ever got a populated table it would race the OSM driver for the CPUs.
+VDD_APCC follows the most demanding of the two CPU clusters and the CPU
+bus fabric, so an idle cluster runs at the voltage another one needs.
 
-Add the SoCs to the blocklist since the CPU scaling on these platforms
-is handled by the OSM driver.
+Like the vendor driver, run a cluster from its LDO at the open-loop
+voltage of its corner when the rail is at least the minimum headroom
+above it, keeping the maximum headroom to the rail ceiling. Unlike the
+vendor driver, only do so with the rail at the array power mux threshold
+or above. The LDO output can then always be parked at the memory
+accelerator threshold to switch the cluster memories, which now follow
+the LDO output, while the vendor driver switches modes across that
+threshold and leaves the memories on the wrong setting.
+
+Go back to the rail before the last CPU of a cluster goes offline, as the
+firmware may then collapse the cluster, and across system suspend and
+shutdown. A cluster which fails to switch to its LDO stays on the rail.
+LDO retention stays disallowed, as no idle state uses it.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/cpufreq-dt-platdev.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/pmdomain/qcom/cpr3-cpu.c | 365 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 354 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/cpufreq/cpufreq-dt-platdev.c b/drivers/cpufreq/cpufreq-dt-platdev.c
-index d9db93554a66..478c06c7c2a2 100644
---- a/drivers/cpufreq/cpufreq-dt-platdev.c
-+++ b/drivers/cpufreq/cpufreq-dt-platdev.c
-@@ -173,6 +173,10 @@ static const struct of_device_id blocklist[] __initconst = {
- 	{ .compatible = "qcom,sc7280", },
- 	{ .compatible = "qcom,sc8180x", },
- 	{ .compatible = "qcom,sc8280xp", },
-+	{ .compatible = "qcom,sda660", },
-+	{ .compatible = "qcom,sdm630", },
-+	{ .compatible = "qcom,sdm636", },
-+	{ .compatible = "qcom,sdm660", },
- 	{ .compatible = "qcom,sdm670", },
- 	{ .compatible = "qcom,sdm845", },
- 	{ .compatible = "qcom,sdx75", },
+diff --git a/drivers/pmdomain/qcom/cpr3-cpu.c b/drivers/pmdomain/qcom/cpr3-cpu.c
+index 2ad96e9e4b5d..af7799d58047 100644
+--- a/drivers/pmdomain/qcom/cpr3-cpu.c
++++ b/drivers/pmdomain/qcom/cpr3-cpu.c
+@@ -8,6 +8,7 @@
+ #include <linux/bitops.h>
+ #include <linux/clk.h>
+ #include <linux/cpu.h>
++#include <linux/cpuhotplug.h>
+ #include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+@@ -29,6 +30,9 @@
+ #include "cpr-common.h"
+ #include "cpr3-regs.h"
+ 
++#define APCC_PWR_CTL_OVERRIDE			0x38
++#define APCC_PWR_CTL_OVERRIDE_PGS(cluster)	(GENMASK(2, 0) << (3 * (cluster)))
++
+ #define APCC_APM_MODE				0x98
+ #define APCC_APM_MODE_MX			0x00
+ #define APCC_APM_MODE_APCC			0x10
+@@ -111,6 +115,12 @@ struct cpr3_cpu_vadj {
+  * @num_oloop_min_diff: number of entries in @oloop_min_diff
+  * @dynamic_floor_level: level whose settled voltage stays the floor while
+  *                     the domain is collapsed, 0 for none
++ * @ldo_supply:        supply name of the LDO which can run the cluster, NULL
++ *                     for none
++ * @ldo_min_headroom_uV: smallest rail to LDO output difference
++ * @cluster:           index of the cluster in the APCC
++ * @mem_acc_mask:      accelerator selector bits of the cluster memories
++ * @mem_acc_low:       their value below the threshold
+  */
+ struct cpr3_cpu_domain_desc {
+ 	unsigned int thread;
+@@ -127,6 +137,23 @@ struct cpr3_cpu_domain_desc {
+ 	const int *oloop_min_diff;
+ 	unsigned int num_oloop_min_diff;
+ 	unsigned int dynamic_floor_level;
++	const char *ldo_supply;
++	int ldo_min_headroom_uV;
++	unsigned int cluster;
++	u32 mem_acc_mask;
++	u32 mem_acc_low;
++};
++
++/**
++ * struct cpr3_cpu_ldo_desc - CPU cluster LDO parameters
++ * @max_headroom_uV: largest rail ceiling to LDO output difference
++ * @min_uV:          lowest LDO output
++ * @max_uV:          highest LDO output
++ */
++struct cpr3_cpu_ldo_desc {
++	int max_headroom_uV;
++	int min_uV;
++	int max_uV;
+ };
+ 
+ /**
+@@ -157,6 +184,7 @@ struct cpr3_cpu_domain_desc {
+  * @mem_acc_low:        accelerator selector value below the threshold
+  * @tz_clk_ctrl:        the CPU clocks must be parked by the TZ across APM
+  *                      switches and recalibrated after voltage changes
++ * @ldo:                CPU cluster LDO parameters
+  */
+ struct cpr3_cpu_desc {
+ 	u32 min_soc_version;
+@@ -185,6 +213,7 @@ struct cpr3_cpu_desc {
+ 	u32 mem_acc_mask;
+ 	u32 mem_acc_low;
+ 	bool tz_clk_ctrl;
++	struct cpr3_cpu_ldo_desc ldo;
+ };
+ 
+ struct cpr3_cpu_fuses {
+@@ -219,6 +248,13 @@ struct cpr3_cpu_domain {
+ 	int *cloop_vadj;
+ 	struct cpr3_cpu_corner *corner;
+ 	bool voted;
++
++	struct cpumask cpus;
++	struct regulator *ldo;
++	int ldo_uV;
++	bool ldo_on;
++	bool ldo_acc_low;
++	bool ldo_failed;
+ };
+ 
+ struct cpr3_cpu_thread {
+@@ -246,6 +282,10 @@ struct cpr3_cpu_drv {
+ 
+ 	bool cloop;
+ 	bool resume_loop;
++	bool ldo_blocked;
++	struct cpumask online;
++	struct hlist_node cpuhp_node;
++	int cpuhp_state;
+ 	bool apm_apcc;
+ 	bool mem_acc_low;
+ 	int boot_uV;
+@@ -338,15 +378,158 @@ static int cpr3_cpu_switch_apm(struct cpr3_cpu_drv *drv, bool apcc)
+ 	return 0;
+ }
+ 
++/* The memories of a cluster running from its LDO follow the LDO output */
+ static void cpr3_cpu_set_mem_acc(struct cpr3_cpu_drv *drv, bool low)
+ {
+ 	const struct cpr3_cpu_desc *desc = drv->desc;
++	u32 mask = desc->mem_acc_mask;
++	unsigned int i;
+ 
+-	regmap_update_bits(drv->apcc, APCC_MEM_ACC, desc->mem_acc_mask,
++	for (i = 0; i < desc->num_domains; i++)
++		if (drv->domains[i].ldo_on)
++			mask &= ~drv->domains[i].desc->mem_acc_mask;
++
++	regmap_update_bits(drv->apcc, APCC_MEM_ACC, mask,
+ 			   low ? desc->mem_acc_low : 0);
+ 	drv->mem_acc_low = low;
+ }
+ 
++static void cpr3_cpu_ldo_write(struct cpr3_cpu_drv *drv,
++			       struct cpr3_cpu_domain *dom, int uV)
++{
++	int ret;
++
++	if (uV == dom->ldo_uV)
++		return;
++
++	ret = regulator_set_voltage(dom->ldo, uV, INT_MAX);
++	if (ret) {
++		dev_err_ratelimited(drv->dev, "%s: failed to set the LDO to %d uV: %d\n",
++				    dom->pd.name, uV, ret);
++		return;
++	}
++
++	dom->ldo_uV = uV;
++}
++
++static void cpr3_cpu_ldo_move(struct cpr3_cpu_drv *drv,
++			      struct cpr3_cpu_domain *dom, int uV)
++{
++	const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
++	int acc = drv->desc->mem_acc_threshold_uV;
++
++	if (acc && dom->ldo_acc_low != (uV < acc)) {
++		cpr3_cpu_ldo_write(drv, dom, acc);
++		regmap_update_bits(drv->apcc, APCC_MEM_ACC, ddesc->mem_acc_mask,
++				   uV < acc ? ddesc->mem_acc_low : 0);
++		dom->ldo_acc_low = uV < acc;
++	}
++
++	cpr3_cpu_ldo_write(drv, dom, uV);
++}
++
++static int cpr3_cpu_ldo_set_mode(struct cpr3_cpu_drv *drv,
++				 struct cpr3_cpu_domain *dom, bool ldo)
++{
++	int ret;
++
++	ret = regulator_allow_bypass(dom->ldo, !ldo);
++	if (ret) {
++		dev_err(drv->dev, "%s: failed to switch to %s: %d\n",
++			dom->pd.name, ldo ? "LDO" : "BHS", ret);
++		return ret;
++	}
++
++	dom->ldo_on = ldo;
++
++	return 0;
++}
++
++/*
++ * The LDO output starts from the rail minus the headroom, which is above the
++ * memory accelerator threshold, and the cluster memories keep the settings
++ * of the rail until the output moves.
++ */
++static int cpr3_cpu_ldo_enter(struct cpr3_cpu_drv *drv,
++			      struct cpr3_cpu_domain *dom, int rail_uV)
++{
++	const struct cpr3_cpu_ldo_desc *ldo = &drv->desc->ldo;
++
++	dom->ldo_acc_low = drv->mem_acc_low;
++	cpr3_cpu_ldo_write(drv, dom, min(rail_uV - dom->desc->ldo_min_headroom_uV,
++					 ldo->max_uV));
++
++	return cpr3_cpu_ldo_set_mode(drv, dom, true);
++}
++
++static int cpr3_cpu_ldo_exit(struct cpr3_cpu_drv *drv,
++			     struct cpr3_cpu_domain *dom, int rail_uV)
++{
++	const struct cpr3_cpu_ldo_desc *ldo = &drv->desc->ldo;
++
++	cpr3_cpu_ldo_move(drv, dom, min(rail_uV - dom->desc->ldo_min_headroom_uV,
++					ldo->max_uV));
++
++	return cpr3_cpu_ldo_set_mode(drv, dom, false);
++}
++
++/*
++ * A cluster runs from its LDO at the open-loop voltage of its corner when
++ * the rail is high enough above it. The rail must also be at the array power
++ * mux threshold or above: the LDO can then always be parked at the memory
++ * accelerator threshold to switch the cluster memories, and its headroom
++ * only depends on the CPU rail. The transitions happen at @now_uV, the rail
++ * voltage before a decrease and after an increase to @new_uV.
++ */
++static int cpr3_cpu_ldo_update(struct cpr3_cpu_drv *drv, int new_uV,
++			       int now_uV)
++{
++	const struct cpr3_cpu_desc *desc = drv->desc;
++	const struct cpr3_cpu_ldo_desc *ldo = &desc->ldo;
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < desc->num_domains; i++) {
++		struct cpr3_cpu_domain *dom = &drv->domains[i];
++		struct cpr3_cpu_corner *c = dom->corner;
++		bool allowed;
++
++		if (!dom->ldo)
++			continue;
++
++		allowed = c && !drv->ldo_blocked && !dom->ldo_failed &&
++			  cpumask_intersects(&dom->cpus, &drv->online) &&
++			  new_uV >= desc->apm_threshold_uV &&
++			  new_uV >= c->open_uV + dom->desc->ldo_min_headroom_uV &&
++			  c->open_uV >= ldo->min_uV && c->open_uV <= ldo->max_uV;
++
++		if (!allowed) {
++			if (dom->ldo_on) {
++				ret = cpr3_cpu_ldo_exit(drv, dom, now_uV);
++				if (ret)
++					return ret;
++			}
++			continue;
++		}
++
++		if (!dom->ldo_on) {
++			ret = cpr3_cpu_ldo_enter(drv, dom, now_uV);
++			if (ret) {
++				dom->ldo_failed = true;
++				return cpr3_cpu_ldo_exit(drv, dom, now_uV);
++			}
++		}
++
++		cpr3_cpu_ldo_move(drv, dom,
++				  min(max(c->open_uV,
++					  max(drv->ceiling_uV, now_uV) -
++					  ldo->max_headroom_uV),
++				      ldo->max_uV));
++	}
++
++	return 0;
++}
++
+ /*
+  * The memory accelerator and the array power mux are switched with the rail
+  * at their threshold, so that they match the voltage on both sides of the
+@@ -362,8 +545,14 @@ static int cpr3_cpu_scale_vdd(struct cpr3_cpu_drv *drv, int new_uV)
+ 	unsigned int i;
+ 	int ret;
+ 
++	if (new_uV < drv->last_uV) {
++		ret = cpr3_cpu_ldo_update(drv, new_uV, drv->last_uV);
++		if (ret)
++			return ret;
++	}
++
+ 	if (new_uV == drv->last_uV)
+-		return 0;
++		return cpr3_cpu_ldo_update(drv, new_uV, new_uV);
+ 
+ 	for (i = 0; i < 2; i++) {
+ 		bool acc_first = up == (acc <= apm);
+@@ -389,7 +578,11 @@ static int cpr3_cpu_scale_vdd(struct cpr3_cpu_drv *drv, int new_uV)
+ 		}
+ 	}
+ 
+-	return cpr3_cpu_set_vdd(drv, new_uV);
++	ret = cpr3_cpu_set_vdd(drv, new_uV);
++	if (ret)
++		return ret;
++
++	return cpr3_cpu_ldo_update(drv, new_uV, new_uV);
+ }
+ 
+ static bool cpr3_cpu_all_voted(struct cpr3_cpu_drv *drv)
+@@ -462,13 +655,13 @@ static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
+ 	ceiling = max(ceiling, floor);
+ 	last = clamp(last, floor, ceiling);
+ 
++	drv->floor_uV = floor;
++	drv->ceiling_uV = ceiling;
++
+ 	ret = cpr3_cpu_scale_vdd(drv, last);
+ 	if (ret)
+ 		return ret;
+ 
+-	drv->floor_uV = floor;
+-	drv->ceiling_uV = ceiling;
+-
+ 	if (!drv->cloop)
+ 		return 0;
+ 
+@@ -876,10 +1069,13 @@ static int cpr3_cpu_attach_dev(struct generic_pm_domain *pd,
+ 
+ 	guard(mutex)(&drv->lock);
+ 
++	cpu = of_cpu_node_to_id(dev->of_node);
++	if (cpu >= 0)
++		cpumask_set_cpu(cpu, &dom->cpus);
++
+ 	if (dom->consumer)
+ 		return 0;
+ 
+-	cpu = of_cpu_node_to_id(dev->of_node);
+ 	dom->consumer = cpu >= 0 ? get_cpu_device(cpu) : dev;
+ 	if (!dom->consumer)
+ 		return -ENODEV;
+@@ -997,6 +1193,118 @@ static irqreturn_t cpr3_cpu_irq_handler(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
++static void cpr3_cpu_ldo_block(struct cpr3_cpu_drv *drv, bool block)
++{
++	guard(mutex)(&drv->lock);
++
++	drv->ldo_blocked = block;
++	cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
++}
++
++/*
++ * The firmware may collapse a cluster once its last CPU is off, which the
++ * LDO must not be used across.
++ */
++static int cpr3_cpu_cpu_online(unsigned int cpu, struct hlist_node *node)
++{
++	struct cpr3_cpu_drv *drv = hlist_entry(node, struct cpr3_cpu_drv,
++					       cpuhp_node);
++
++	guard(mutex)(&drv->lock);
++
++	cpumask_set_cpu(cpu, &drv->online);
++	cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
++
++	return 0;
++}
++
++static int cpr3_cpu_cpu_offline(unsigned int cpu, struct hlist_node *node)
++{
++	struct cpr3_cpu_drv *drv = hlist_entry(node, struct cpr3_cpu_drv,
++					       cpuhp_node);
++
++	guard(mutex)(&drv->lock);
++
++	cpumask_clear_cpu(cpu, &drv->online);
++
++	return cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
++}
++
++/*
++ * The clusters start from the rail, with LDO retention disallowed like the
++ * vendor driver does.
++ */
++static int cpr3_cpu_ldo_init(struct cpr3_cpu_drv *drv)
++{
++	const struct cpr3_cpu_desc *desc = drv->desc;
++	bool found = false;
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < desc->num_domains; i++) {
++		struct cpr3_cpu_domain *dom = &drv->domains[i];
++		const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
++		struct regulator *ldo;
++
++		if (!ddesc->ldo_supply)
++			continue;
++
++		ldo = devm_regulator_get_optional(drv->dev, ddesc->ldo_supply);
++		if (IS_ERR(ldo)) {
++			if (PTR_ERR(ldo) == -ENODEV)
++				continue;
++			return dev_err_probe(drv->dev, PTR_ERR(ldo),
++					     "failed to get the %s supply\n",
++					     ddesc->ldo_supply);
++		}
++
++		ret = regulator_allow_bypass(ldo, true);
++		if (ret)
++			return dev_err_probe(drv->dev, ret,
++					     "failed to bypass the %s supply\n",
++					     ddesc->ldo_supply);
++
++		ret = regulator_get_voltage(ldo);
++		if (ret < 0)
++			return ret;
++
++		dom->ldo = ldo;
++		dom->ldo_uV = ret;
++		regmap_update_bits(drv->apcc, APCC_PWR_CTL_OVERRIDE,
++				   APCC_PWR_CTL_OVERRIDE_PGS(ddesc->cluster),
++				   APCC_PWR_CTL_OVERRIDE_PGS(ddesc->cluster));
++		found = true;
++	}
++
++	if (!found)
++		return 0;
++
++	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
++				      "pmdomain/qcom/cpr3-cpu:online",
++				      cpr3_cpu_cpu_online, cpr3_cpu_cpu_offline);
++	if (ret < 0)
++		return ret;
++	drv->cpuhp_state = ret;
++
++	ret = cpuhp_state_add_instance(drv->cpuhp_state, &drv->cpuhp_node);
++	if (ret) {
++		cpuhp_remove_multi_state(drv->cpuhp_state);
++		drv->cpuhp_state = 0;
++	}
++
++	return ret;
++}
++
++static void cpr3_cpu_ldo_remove(struct cpr3_cpu_drv *drv)
++{
++	if (!drv->cpuhp_state)
++		return;
++
++	cpuhp_state_remove_instance_nocalls(drv->cpuhp_state, &drv->cpuhp_node);
++	cpuhp_remove_multi_state(drv->cpuhp_state);
++	cpr3_cpu_ldo_block(drv, true);
++}
++
+ static int cpr3_cpu_cl_init(struct platform_device *pdev,
+ 			    struct cpr3_cpu_drv *drv, void __iomem *base)
+ {
+@@ -1126,6 +1434,11 @@ static int cpr3_cpu_debug_domain_show(struct seq_file *s, void *unused)
+ 	guard(mutex)(&drv->lock);
+ 
+ 	seq_printf(s, "corner %d\n", dom->corner ? (int)(dom->corner - dom->corners) : -1);
++	if (dom->ldo)
++		seq_printf(s, "%s, LDO %d uV, mem-acc %s%s\n",
++			   dom->ldo_on ? "LDO" : "BHS", dom->ldo_uV,
++			   (dom->ldo_on ? dom->ldo_acc_low : drv->mem_acc_low) ?
++			   "low" : "high", dom->ldo_failed ? ", failed" : "");
+ 	for (i = 0; i < dom->num_corners; i++) {
+ 		struct cpr3_cpu_corner *c = &dom->corners[i];
+ 
+@@ -1372,24 +1685,37 @@ static int cpr3_cpu_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_remove;
+ 
+-	ret = of_genpd_add_provider_onecell(dev->of_node, &drv->cell_data);
++	ret = cpr3_cpu_ldo_init(drv);
+ 	if (ret)
+ 		goto err_remove;
+ 
++	ret = of_genpd_add_provider_onecell(dev->of_node, &drv->cell_data);
++	if (ret)
++		goto err_ldo;
++
+ 	platform_set_drvdata(pdev, drv);
+ 	cpr3_cpu_debugfs_init(drv);
+ 
+ 	return 0;
+ 
++err_ldo:
++	cpr3_cpu_ldo_remove(drv);
+ err_remove:
+ 	cpr3_cpu_domains_remove(drv);
+ 	return ret;
+ }
+ 
++static void cpr3_cpu_shutdown(struct platform_device *pdev)
++{
++	cpr3_cpu_ldo_block(platform_get_drvdata(pdev), true);
++}
++
+ static int cpr3_cpu_suspend(struct device *dev)
+ {
+ 	struct cpr3_cpu_drv *drv = dev_get_drvdata(dev);
+ 
++	cpr3_cpu_ldo_block(drv, true);
++
+ 	guard(mutex)(&drv->lock);
+ 
+ 	drv->resume_loop = drv->loop.on;
+@@ -1403,10 +1729,11 @@ static int cpr3_cpu_resume(struct device *dev)
+ {
+ 	struct cpr3_cpu_drv *drv = dev_get_drvdata(dev);
+ 
+-	guard(mutex)(&drv->lock);
++	scoped_guard(mutex, &drv->lock)
++		if (drv->resume_loop)
++			cpr3_loop_enable(&drv->loop, true);
+ 
+-	if (drv->resume_loop)
+-		cpr3_loop_enable(&drv->loop, true);
++	cpr3_cpu_ldo_block(drv, false);
+ 
+ 	return 0;
+ }
+@@ -1557,6 +1884,11 @@ static const struct cpr3_cpu_domain_desc msm8996_cpu_domains[] = {
+ 		.cloop_fuse_adjust = msm8996_pwrcl_cloop_fuse_adjust,
+ 		.oloop_min_diff = msm8996_cpu_oloop_min_diff,
+ 		.num_oloop_min_diff = ARRAY_SIZE(msm8996_cpu_oloop_min_diff),
++		.ldo_supply = "pwrcl-ldo",
++		.ldo_min_headroom_uV = 150000,
++		.cluster = 0,
++		.mem_acc_mask = GENMASK(1, 0),
++		.mem_acc_low = 2,
+ 	},
+ 	/* Performance cluster */
+ 	{
+@@ -1572,6 +1904,11 @@ static const struct cpr3_cpu_domain_desc msm8996_cpu_domains[] = {
+ 		.oloop_min_diff = msm8996_cpu_oloop_min_diff,
+ 		.num_oloop_min_diff = ARRAY_SIZE(msm8996_cpu_oloop_min_diff),
+ 		.dynamic_floor_level = 1,
++		.ldo_supply = "perfcl-ldo",
++		.ldo_min_headroom_uV = 150000,
++		.cluster = 1,
++		.mem_acc_mask = GENMASK(3, 2),
++		.mem_acc_low = 2 << 2,
+ 	},
+ 	/* CPU bus fabric */
+ 	{
+@@ -1635,6 +1972,11 @@ static const struct cpr3_cpu_desc msm8996_cpu_desc = {
+ 	.mem_acc_mask = GENMASK(4, 0),
+ 	.mem_acc_low = BIT(4) | (2 << 2) | 2,
+ 	.tz_clk_ctrl = true,
++	.ldo = {
++		.max_headroom_uV = 470000,
++		.min_uV = 545000,
++		.max_uV = 890000,
++	},
+ };
+ 
+ static const struct of_device_id cpr3_cpu_match_table[] = {
+@@ -1645,6 +1987,7 @@ MODULE_DEVICE_TABLE(of, cpr3_cpu_match_table);
+ 
+ static struct platform_driver cpr3_cpu_driver = {
+ 	.probe = cpr3_cpu_probe,
++	.shutdown = cpr3_cpu_shutdown,
+ 	.driver = {
+ 		.name = "qcom-cpr3-cpu",
+ 		.of_match_table = cpr3_cpu_match_table,
 
 -- 
 2.47.3
