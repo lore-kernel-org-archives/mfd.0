@@ -1,112 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606105;
-	b=Wzz8LSIKc9kXtPZSQBVgCMQoqUj2ULgJMmR5KdgpfbIlo71yvD2LfWol5xXw1VRaPcna
-	 6F30+dV4AhANNXSlhhBjpGyUnzLCV1qsn6BTb4tyaG8+e6cSj+qLRVLFDRaG+k1FG8gm4
-	 xIoSYzybqZ5miup/wZ1LA8/uJVZ2SCUoMIZrjnoTbIfphCzNaMffFEYWzCMxs98YQ8Cfk
-	 Y2RBM3QnjkypXiRX4ji4XgiZoFED88DmqdPdjmkJZuLtDJG2P9FFblV8mpw+AYlQvU8l1
-	 pl8lkfTbV7jd31BeSmWCfHgjztclMJgBLrKJoZT1Lzl/YqAJ8pSrvyUSRMEQQWISQNg==
+	t=1797607240;
+	b=mjWqL5DNDLe/q0ZmCUn5me0Ui5RogG8qO5GSWQSFlKw4/BtNqsoeNySOc7pqjSu+SuEn
+	 nD1IgAuPd5jGNsDwR6uawBcYbv0SJSdxQ2wk9A3t/XTr8XxaaWV1+BCja9doMvVycv1wT
+	 dn7t1kpqR0UA/9Bj8gYDc7+ggcYZ3cwlPrrRynXuxnhsSvoS4wvfQ3pRO4MWl2xfu+fhY
+	 droUIGwzELn/KrLb6hPNbQe4T/sBLxOIyh9FGH09kOn+akWRGqYDjfMwrga5zjBXCoemS
+	 KDn/xhpU5UQ8oKOjRK0eGBHmZ4+7LpDPm+51Oz3Za2DgTmMLl/fk3o55WHNOfECwN1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606105;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-	b=aKKeqCBGOUCqSMKl6EKu46xY+hyypOKk1IBZrb40x3LM5/zdkRDUngi2OyJJ9h0UP03d
-	 Om4T/TbAZ7nZMLWZ4i0p3/INjbzYPxBBOHUGWeID/XUHjAFU3Dr801tZ11HzU1HzfV9Sq
-	 9S853Yob02azIyOb8VVkQX+7qmnjMu1ptfdcGFmjN56N0vvnw/drH/Lk+uZTwBikkQcxc
-	 SweWIA0rJzKrD1y3Hsf/+OOp1gYcHp6smM/FMmEXoSZZLk0Jh9wd/QU7xyfEMsJl/lZ+9
-	 gbj8PaFMliFCaCz3KOOw6an+6ofU1TeEIcFWwiEJ0YplWUu0quoeyYbIEDd6GmLcZ7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607240;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mwM64OxjPfzf2zUwuAKFVLgzmmjY2X07Sb1vQca99c8=;
+	b=Y82pxvfSIbotJYMzR2ydYQOLlEMEXN/9RoBvYn5SByklFrxUk8ysW4vqeLxfRoocwqng
+	 ImFiMZjY/DORpRdqjuLZtaX6OswEhkEG72oIPaXeUjL5Vgh4ljDA578mGQXMh4psHA7nT
+	 aKABnoVHB3zHCbF6xRZtCxXkdgDKf8rUSquDddQ5EdA/2+4QYUT2HEtrUyIrrWdwtTPxk
+	 V4VVsRvlGkiAKBIEbNmaHnoRKo6D/FYN/BgBM2omHKgPFEAxWoNNfqEP/xVjIj2MK9YZT
+	 Ak3EB9SQ69nkmuzec3sa5gUDAjfgjOi1iCAMB+Ua6C0bvy/4PLiWlAG9f7hkqpcaFbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ekcdIVMY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsawB8V0;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA9F606A33A
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:01:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA9F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD4C606A684
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:20:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD4C606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ekcdIVMY
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEc2CT2839728
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:01:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=; b=OUpmrxqWNTxhuW6r
-	K2W8twy67zoE0A/M++gy6SnY11RdyOrF34RGGDfAuOhaKLQBi65bCrx9NayMrXq+
-	t/DuW6UQ36MINRxnyyBcgw+6exgzwkp/fVlK5FVAM4+GyJieVWN714WwxNS2moj4
-	TaGo5o/wn9pTa6Hx4dnG30/I1OUr99dB2/unoM4BRRom0Hur0ng8kCeAVLUENb9i
-	z2tUOy/Ja18KnEp2g5si1LSujrGplIuIFpGS0yhaqX1vAz6PLDGiPoHy+HlRjTaK
-	1ZfmdP8HfXoT/10XCLD4zulxK6pfsZzdN/H+25EJoToNZT6HP/rwoZhHoKCh0luL
-	AQtU9A==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a35tn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:01:42 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f1210f6638so134909e0c.0
-        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 07:01:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsawB8V0
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f05bc71e01so12202935ad.0
+        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 07:20:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797606101; x=1798210901; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-        b=ekcdIVMYWBPF/NouKZPzuMTzZFKKLBVCP87o9f0Lup1Y3AWh18oDebq61X81Hyen17
-         62hdAWkQBO9raEsK/UJXLHLDVQXUmF4DR0wJkAw80yQwPJCaaZcjtHFRp64kh67oFRxI
-         kuPvvY9MDzFP9WfcPwQnJaOUdC9wAtxq+7ruqVL3J5/dcfOB6XN/hblLgfEH6H9eGQIA
-         jB6w7EcHZ7x1Rq0YNlIkE8ho5A6UqHqwbsmy1vxwhLaNb7NWWXmT/KNEtYve8SHHzbaf
-         NLtF1R/gb5dd5oceXs62iIfZNFVNOduMxna+mU3AYyGHyzQJKxFWXy4WE8iGFcMxfEQf
-         ZTMw==
+        d=gmail.com; s=20260707; t=1797607239; x=1798212039; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mwM64OxjPfzf2zUwuAKFVLgzmmjY2X07Sb1vQca99c8=;
+        b=HsawB8V00EzIM5jTlPqJSUGljjky8r1qcdI7ZOMPifXend7+clRV5ZAUEzHnLaSJ+V
+         foh3Jd7JYyvxdU3m+ExQiWGjvth+K5nmFxxYroBHFjx1rSXC9B30AhlXTiscLWURLlcb
+         91zMrUpE1p0i9O8ZkxjIFGMqL+YxyutO7yMxZiSD4bSlwTVLek3fFf290fqRFqqYrRal
+         9GMQASEqbP+ax+VzcihdmJ3c8j8rttlVdn4EQunDDkSQOczgJFMchwgYnKlIYhMPOT2q
+         lKbbuf6WUQIK3GOn2h3LfKGZYPhSf1A8+nqqsA3uREUXUmcXdXAidmFskGOl5bcBxlUp
+         jflA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606101; x=1798210901;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797607239; x=1798212039;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-        b=CHb4U2RGvy99EFKNQvpHdNbJzoKuG2hddBWvnKerOArhxGYjwRd42ILzIkEFWVJjWC
-         U/iF2e9FN1gLakL9/3ufLKWQHCAfMbyLnaP+BITG+aKoK6lbZjNbQ0sTiXhQE+Dwjw/H
-         i5qU04sJ7Cx/ZFg3Nu78+1VP2LKuU6dCi6xk5oKkWNY0lLG+Yf9xq7NHyjbEILgQMUVP
-         JN8v17ysaPaNV+MEND3B/uh5r/WX2cxB1l14EJQw/0uORJf9SnLgki1FxJLIGtQ/m8TD
-         5MCtQjk2K+5V0sIIy1y9faAvGiaNTuVJn2eP56t9QLb6mNwa0XrC2/TQGDOHQqGyWSA8
-         TFRw==
-X-Forwarded-Encrypted: i=1; AL+hErGONr5awe9POj6V2RIDQXZUyBvlamWUl1l1sKB8TQxgxfHCoYrWYgNtcYS9t2jcC70JiIM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFZFfMNtcpmBf+IL/u6ALihFB2DB/yCIMVuzG8G7as4OwMOY43I
-	KgHxTEWJavI4hq4/IXC+37my5qa+81nN5SVE4+vTqQ2HZJ0b71TLB9ofQ+72hbdL2/7NVNLYf/N
-	814LDHN1qegEjV6bnl5LM52+ESTSqF72ZdXAkGuIm/ZcDamVsL/GlgfU=
-X-Gm-Gg: AZFdTZc9JjuOO6uXnRAcyOyM6jr4CJIy3QNzxAANVx4GnuIJWytcIlYijwfQTACis2Z
-	yTd571RIV7+5RqSO9C30gtc00nOXWqOzrC/5eqHVuR8I0ZVAkYkz/ChibstnkFRCIABhlFRXO4a
-	yRoEjtHxY/ppQIg+eJDF797VoKC7Onxlmto/6WczGKi2bZQorcOE9jgirQT/JfZogNkIedSOpvR
-	Y6WXGUqRRUBJt0/ETMdbY9p0EhrsKPwLB3b+mNvKiPgHDbEyHFZ025DH4DZMPoe08BX/mjM5b71
-	4N2g6Qq/1eqviMy/G5Wk4T2ltr9Y+cJ4ynBRcpY6mVzSu30WYIOD+mXaveUp7aDLKi9HsQoIRpv
-	aIL3OXJMQtP+h5fSQ9kJbvNhftWZB/XdIYK9Q87AC2ttK117PATLlFr5ErOkw+zn2NC9X8EYV3n
-	TVt2VRmA==
-X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988261137.1.1797606101291;
-        Fri, 18 Dec 2026 07:01:41 -0800 (PST)
-X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988101137.1.1797606100494;
-        Fri, 18 Dec 2026 07:01:40 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c243sm2507904e87.49.2026.12.18.07.01.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:01:39 -0800 (PST)
-Message-ID: <084d6fb1-a671-4e59-abf6-7e1cde2c195b@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 16:01:31 +0100
+        bh=mwM64OxjPfzf2zUwuAKFVLgzmmjY2X07Sb1vQca99c8=;
+        b=zIDvcefXZqYUyhcjSnZ2b51QkLCaSwPCI+auFzEKekpaTrgrNn5+MNp8hVuvlqsWNF
+         R1AQOZyq++FKy73IgIiLlg5PKQEC6yv6qec8I7Fuhjs0OsW3XSvagN+UxolLlDUhuP68
+         9oDLBCz4FJliryOynQkNazkZ0RR9hIcv3i2ZAv8ElL5fwiDMDQG1R/Hlgpm4x98KMygr
+         15VReocvcXfdjHZkXr9GdnCRfr3fnq8WYGmO2zz78mct38MRoBbpXhQgz68Rwg2LcIAA
+         YK4WjxqHOAamaSeQ5AE8JVlW7hM9FnziDF4noO8PrkG+QrPISlNjVqtp+hyDfj/vao+T
+         MOWw==
+X-Forwarded-Encrypted: i=1; AL+hErHjp6KZJP9bHN8aFEVaz5KyjsHF9LifbIFMBGzzwWNuSK9h7LSajdUtqiabaT3RCWNwH/w=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH1IofuY6pWNiv57yn/eRLBUpFeN22FScFuSHtraX5Pq7mnlqnq
+	78/L77hiuP2jGzRgzIgliMhZ/dmP5PNMPrpdzHWPa8CWs0bryT9TBIWo
+X-Gm-Gg: AZFdTZcrMuEU1jQm2M0HOX4o0FpDHogFm2UR0LNKinQtUWcMzguRpQuZFy9ZhCxOPYu
+	buRv5zaqz2KdikatNFinZxY2nz1gbWcrjG5fNiKFgNw1JqLSYnbPPkYsIkbtEM1AK/7ZVdyxhOa
+	JNZja85UXv2mfD8SlJRr1yaVm9jxPtdBkhGX9D1B/PHyKIBawfhP0gYjkU4R/+XXL2P4dQx13yE
+	i9zf5ENL+De8sLms97QW7xoe0/qL7COHqYck+kswdd3rFC4UgXwy4LGt+JD37ZI/dlDoAue4Brq
+	afPrgLEFEz+cEL6u5g5parNvYHHIBmyEFTXwAKkAXZISLXd2Zd77zgZ8LQsbfkivK1RwKsCNHxr
+	hXwqLtXS5uV9DzW+8uOnHas+e3Lsil2QntPgU8VMTbjMyDQxI6i9dzFGdU8PhS4X2dMiAAfu41p
+	at0BT0TaeWKa5GPhKY9Q+3kO/f1cM/Dzlk+XbvYs+vVWjHboFqzs1QNP2m1bFP4D+qt+wcS4vja
+	k5LAYV70Q10CpJNaExnWvTYWLQkhKRNE5ggbHEcpSNkEP+gI1SLXjnI6aeqn2BkR1oNlpvVd05E
+	xLQw4a6uBqHFpbFAdhRr8xuEUH9ssJQpvAzuFZjvc1O7L4beN1LmrVdqDIFXxscbT8vvJCrfZDc
+	QXcngjOWxGfzvuOKjEFLNy56XBjKep4PAoUlzorchxaMn02/pUqw/mf04pwdOZssxGwCWX3jzm1
+	qk
+X-Received: by 2002:a17:902:d2d2:b0:2e4:a360:fcc6 with SMTP id d9443c01a7336-2f548cb1ebfmr52506455ad.35.1797607238440;
+        Fri, 18 Dec 2026 07:20:38 -0800 (PST)
+Received: from arch.localdomain (ec2-44-229-123-55.us-west-2.compute.amazonaws.com. [44.229.123.55])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm99931605ad.39.2026.12.18.07.20.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:20:37 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v4 0/8] mfd: bq257xx: Add support for the Southchip SC8886/SC8886S
+Date: Fri, 18 Dec 2026 23:20:14 +0800
+Message-ID: <20261218152022.13561-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -116,128 +106,67 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
- registration
-To: Peng Fan <peng.fan@oss.nxp.com>, Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-        Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Andrew Jeffery <andrew@codeconstruct.com.au>,
-        Billy Tsai <billy_tsai@aspeedtech.com>,
-        Tan Siewert <tan.siewert@9elements.com>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Taichi Sugaya <sugaya.taichi@socionext.com>,
-        Takao Orito <orito.takao@socionext.com>,
-        =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-        Andrew Lunn <andrew@lunn.ch>,
-        Gregory Clement <gregory.clement@bootlin.com>,
-        Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-        Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-        Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-        Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>,
-        Santosh Shilimkar <ssantosh@kernel.org>,
-        Martin Tuma <martin.tuma@digiteqautomotive.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-        Mengyuan Lou <mengyuanlou@net-swift.com>,
-        Andrew Lunn
- <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>,
-        Thierry Reding <thierry.reding@kernel.org>,
-        Jonathan Hunter <jonathanh@nvidia.com>,
-        Geert Uytterhoeven <geert+renesas@glider.be>,
-        Magnus Damm <magnus.damm@gmail.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Sylwester Nawrocki <s.nawrocki@samsung.com>,
-        Chanwoo Choi <cw00.choi@samsung.com>,
-        Peter Griffin <peter.griffin@linaro.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-        linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-        imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev,
-        netdev@vger.kernel.org, linux-gpio@vger.kernel.org,
-        linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-        linux-samsung-soc@vger.kernel.org
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
- <axdRgpptABbVUdj9@shlinux89>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <axdRgpptABbVUdj9@shlinux89>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b254ad6 cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=6Ci8Ao-O2_WJugAtvMEA:9 a=QEXdDO2ut3YA:10
- a=XD7yVLdPMpWraOa8Un9W:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfX8N4TraSd6Ie0
- 8bNc1KyRd8RlRfrjgVFwEID3okZqPO1UB4ZV+x55y1r4T9z6SN4xFj5sKTVQB9ibP/y3EMIU5+M
- +PQxMXg+PO20XQmWRUys9KYoMUFcReYe7BUfHvCfppxX+HfLTHIcueYUnMdNTSQAo2DuXPY/vpk
- VAL5mqo2abPUCf12h0TaT4T1NBDttGMqXDYF4xrId7GkF2mz3LKI73SZqZAd/yZWI+bECVFQ8tA
- uUrsLYBOy6Zlu7H04STYIAKCXXJkcgqDmtKElj4w6IBlhhfh5rpCFSyMVjhBWIJKn3ak5FBJlWw
- WVcZPlODr/zwZ3p11l6os8Wuo52m4JKWKfuEl7ZeDB8viW7hpuI9UO60nTKKjXMHRYdq5akTXUf
- ZVeDAXeq7U5oc46rH969V8yQSulpwh77jIehIT8JmqjLZLXgppNiL0RPU7P4EwpuKa2Q71i5WZH
- 8P0r5Iab2YrOhj6yPuA==
-X-Proofpoint-ORIG-GUID: Pau5pi1HpO3oB0pIWbBWgPWThtTybFpu
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfXw5LDevhfjl7W
- XD5DXlaVh9c0tAsKgIPppX4jlfIr2TWNC2ufc31TIlxxmLnUCEdMBce0FZ1c9K9GaPXxr84HBNA
- HMPWNwKqQJ6n7aC7Cz7Fi1LILTynAmQ=
-X-Proofpoint-GUID: Pau5pi1HpO3oB0pIWbBWgPWThtTybFpu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180059
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 1:38 AM, Peng Fan wrote:
-> On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
->> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->>
->> Clock registration functions allow the clocks to be associated with
->> their provider, e.g. to track their runtime PM state. Pass the nearby
-> 
-> For the SoCs listed below, there is no runtime for clock generator, they
-> are always on when SoC is powered up.
-> 
-> Not sure whether there are other benifits.
+The SC8886 and SC8886S are register-compatible with the TI BQ25703A
+battery charger, though some registers differ. Their charge voltage DAC
+is 12 bits at 8 mV per LSB instead of 11 bits at 16 mV, and their OTG
+voltage DAC has a wider range with an extra range-select bit. The two
+parts differ in the manufacturer ID (0x01 for the SC8886, 0x03 for the
+SC8886S) and OTG voltage range (3.00-20.80 V and 3.00-24.00 V).
 
-One thing I failed to emphasize or even mention was that there's
-added (and perhaps unnecessary) complexity in the clock core stemming
-from device-less clocks.
+The first two patches add the Southchip vendor prefix and the DT binding.
+Patch 3 adds the register and type definitions shared by the sub-drivers.
+Patches 4 and 5 add the part-specific charger and regulator support.
+Patch 6 adds the MFD support, including a manufacturer/device ID check so
+the SC8886 family can be told apart from the BQ25703A. The last two
+patches add platform device ID tables so the sub-devices are auto-loaded.
 
-My intent was to get rid of the cases that we easily can to shrink the
-number of them, and to squash the remaining ones which require more
-insight later on.
+Changes in v4:
+- Return -ENOTRECOVERABLE from the OTG getter for out-of-range DAC codes,
+  including the 0x00 reset value.
+- Correct the range-switch write-order comments and changelog.
+- Add Tested-by tags from Weihong Guan and restore Conor Dooley's Acked-by.
+- Link to v3: https://lore.kernel.org/mfd/20261215141210.617139-1-jerrysteve1101@gmail.com
 
->> struct device ptr to enable that.
->>
->> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->> ---
->> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
->> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
->> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
->> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
->> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
->> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
->> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
-> 
-> For i.MX8M, seems composite clks are not handled in your changes.
+Changes in v3:
+- Add support for the SC8886 alongside the SC8886S: same charger and DAC
+  layout, manufacturer ID 0x01, OTG ranges 3.00-19.52 V (low) and
+  4.28-20.80 V (high).
+- Name the shared definitions and functions after the SC8886 family.
+- Drop the Acked-by from the binding patch, which changed, and request
+  review again.
+- Link to v2: https://lore.kernel.org/all/20261210150003.853955-1-jerrysteve1101@gmail.com/
 
-Right, I asked an LLM to start with the trivial cases first.
+Changes in v2:
+- Report the OTG output voltage through .get_voltage instead of mapping
+  it to a regulator selector.
+- Keep the current OTG voltage range where possible, and order the range
+  and DAC writes so changing it cannot overshoot VBUS.
+- Document that raising the shared maximum voltage does not affect the
+  other devices, as each supported compatible defines its own range.
+- Add the Acked-by tags from Conor Dooley to the dt-bindings patches.
+- Add Fixes and Cc: stable tags to the platform device ID table patches.
+- Link to v1: https://lore.kernel.org/all/20261208150146.591931-1-jerrysteve1101@gmail.com/
 
-Konrad
+Link: https://www.southchip.com/next/tool-file/0b4d6e2e-4867-4dde-bba7-4eb980a4929f?filename=SC8886S_datasheet_v1.2.0_en.pdf
+Link: https://archive.org/details/sc-8886-s-datasheet-v-1.2.0-en/SC8886/
+
+Jun Yan (8):
+  dt-bindings: vendor-prefixes: Add Southchip prefix
+  dt-bindings: mfd: bq25703a: Add Southchip SC8886/SC8886S
+  mfd: bq257xx: Add SC8886/SC8886S register and type definitions
+  power: supply: bq257xx: Add SC8886/SC8886S support
+  regulator: bq257xx: Add SC8886/SC8886S OTG voltage range support
+  mfd: bq257xx: Add support for Southchip SC8886/SC8886S
+  power: supply: bq257xx: Add platform device ID table
+  regulator: bq257xx: Add platform device ID table
+
+ .../devicetree/bindings/mfd/ti,bq25703a.yaml  |  58 ++++-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ drivers/mfd/bq257xx.c                         |  52 +++++
+ drivers/power/supply/bq257xx_charger.c        |  75 +++++-
+ drivers/regulator/bq257xx-regulator.c         | 221 +++++++++++++++++-
+ include/linux/mfd/bq257xx.h                   |  33 +++
+ 6 files changed, 437 insertions(+), 4 deletions(-)
+
