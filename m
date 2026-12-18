@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635568;
-	b=BvJtIQoweoQojgY6KE3B3B8khHyE+UOMjpGVJmo5YbirI8PaHszDqTRLOEnUoLWhf/ZR
-	 HOH2APmf2KYaoq48cWXDE62FUXPvs0PUbqlHoQ9AiC7eyEOXQUIVgYLr8OeMmDdhxg4Jt
-	 4DgJrZpV+4AGvaqeUTIqgnphpJ6dRXKCGy3+v+u4Ds2JnNtxubp8wU1WMc7yErzBc/dCO
-	 sSCfWmhMigKUq5TEjssEa+GzsSrNUs3xDU6HH0Uai+matZpoIXfm/y4EoG4XZ2aRlubSa
-	 TtxKxwiIP4SbeoPinO+b9WdWsDX03K8vAfSAYJqniEPw5Ua/8m/uj4VcDwLiB0hz7Qw==
+	t=1797635569;
+	b=5V0j1uM3YOIoKBGR3A7/YrMZHBm+2EZoWzpiq60CU/esG6ZzQW59PWVnCPrXwNakwCjS
+	 eKieYr6q96ix8ChWHi54Co8YUvB5X54A+1A5oFxL2kLco2gUOL//uSYfh3I35pMOyAK2+
+	 /de3JrhGN65dOKcV5sbK3bt4mEp3y8BVvIplydvH5w76U12MUqGOzg43sRQpiENCVSJQ8
+	 0q2lmO4Z/R7sshCR55+iLTv9+022vt+zefurVwjrJd6ica0d1Dr9LhDsKD5k5AkTMHTfv
+	 /dmhIIM9u4shfJi4+wzreUZ3t+JV8E6cI2WxxaBXPb6chpIL4yWFYbksvhmz8MS2U5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635569;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zdSKREof0V4ckw4axUME5UVmZOZQ4yjGbl8kaqxK8JQ=;
-	b=ls3dpw8haHRab/OR1WdGIR5nMsalqElNYJt24V0BAfOPhVnrE3TYZoz74vAVXM5Y+CxT
-	 2OoYNEaMI5HMy5M/8eYHoGu5UqW8xZERmDfY10CCAjMlWUNMG5b1U22q4YbuRxOuDRGmO
-	 +x6IssNqcx1BeZp+GcBh687gSOAgLzga656jGvNq5pqnR3KEJArVSkzzPauCgNY+u1gG3
-	 uEFiOL2osvv5U2mxhsYS8W93Er9eeGR6mA94g4CRqY5WGT+dFrWIMjJPR8LyVwovVxjv/
-	 /riJ8psYvj1LHGJ8GuBJ753FJ2OChIEZHt+qm3fV/xR5rwkpi4kOzT+wwLdYTtYFQEw==
+	bh=0ijep1juV/NrkuY1vRLdGbZlSXxAJ7jrd9/Ja4edoFI=;
+	b=cwyqpuz9XMTVmW6HDvmis34w55qzGuQINYHFASDoUoLo98iK/SmJXx2E8Qe4s+kWBROA
+	 p59BxhDwq+jwJsfAe6HT00BgJ18zTrY/xtIpXLamQDl682q0NqkJlBu5ABJYmo3hPsOZF
+	 n9wn3/RLGNDxheWk3+O73zI4Sv1DMOF6S2Z+bjmrvly1Bizw1aKwgOXSoriNB80+b1L0H
+	 X3iZ0hbglJh3wuVyekZYeJnCzjSydXSApuM/FcJ9EYhjfhQHOyqGIE44xDmy8YQAXozN4
+	 7G4UBr+Nj2hvNLycCiehb0/ascqr6dO5JZALsvHPIK5toQQkehysqhwJqlgO5mKLVGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt5l+x1H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YplxfUvg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927FC606B405;
-	Fri, 18 Dec 2026 23:12:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4560606A6AE;
+	Fri, 18 Dec 2026 23:12:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt5l+x1H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YplxfUvg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635568;
-	b=nWV3J4kTelNV55oee0W98uXqVbCRoex7Prm8e2/8+9JH5pMl25ZTcF6vUYFFkr8WyTRm
-	 pQh/q5NkRXyCi/nGpvs9ohA97/syvQMZR+ETL5H0j3geQHPvaGy2ZCABjjEWRbARgVepZ
-	 ucaB1ENW9IOyhXj+eE/j5okNlSXuNQ4jYe5+qHoAam4WQos8QBAcnz4+EAXqy2WLcctfv
-	 Dk4F8Zb3H/EDAXpzOA3FgIhSQD3tdXT7uQ54hI8DiauakBEKmtchH/H7ejp5zNUSmIa4g
-	 YRL6yErGPo0MKy7QBNB+5pVdR7HXV0eYMUJkurhezOC6ImvPc+efqRntU60tD6TX6AQ==
+	t=1797635569;
+	b=sfj0ZwBhBYZJuzRAViSr2fviRf9h3cVhQmAxJyCazBWY+kWzMxuKonb1IWpJ64C9MXyC
+	 eGyAmsgTUIep17TP3/RiLHrmo2mlayfjZsGyP3Y8TG0hm+lSWjTSUPjhhRfxB/nM7al/P
+	 LhNCMH5By0MUYRudXdGoTdrg+ltd0HICNFPrNlfg8QjdIQ4ra5cpSYeKfLfAZPs+OB+kE
+	 SHU1gxXHKPQoX5FNd7nKAyRW1QaCOAHxRqJpss7YH7kzDrNzHEdxQgaHC67cEdfhE0KeP
+	 JkSO1LSN/7+I5HiXhBShRNRGFJWdIGoLcede/zC6jhqeYu9u3lSNaxhp/OJGhPBmeuw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635568;
+	c=relaxed/relaxed; t=1797635569;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zdSKREof0V4ckw4axUME5UVmZOZQ4yjGbl8kaqxK8JQ=;
-	b=H4G9k259fccX1WXqP4jDLNRDnNTE9T5xjgH903J7+nbZ9xWl8IO6CdSICvIlfToT6QiA
-	 W1LZsMeKU+OYfZiH/4j3Xq/H5HzbfFz/yqtRxaHJjAAzuqUQB0ySoHNbAQNIcTAqmIVfm
-	 6/KBaJ4wZIpJ0ICrhdgmLWsXoTabMEiDm4Grb1Uqr+F6axUGM/9Cgdo9MokIQ1tDh/MrV
-	 idsTH3sEqFGcapWjnW0rVoVOLUrvFoowHokW6B5x6sh8mVIKuYpCZjhGKZJWn9ZFRMvCT
-	 q2GUaBi47I/GI5+MU+BhfZvCbwGEdENh3Ld38uNzSc8xRNJrSZeHmyoqpH8G0MYJ1fw==
+	bh=0ijep1juV/NrkuY1vRLdGbZlSXxAJ7jrd9/Ja4edoFI=;
+	b=hMygyF26mERwNU2tEcfhTJGsU0m0F6VhhIDtp7NMC74e/VySPwYxKdd5V/ffwJfPpZjV
+	 oDzwzonW1iS5B4ykdrhHZOLYkA2HT82dM8SzcE19GyVKUze0aS8Jx2ijJIsqQ7oGuD/15
+	 ONjww1Am7mzwX9jFrq9EFG6HKDz+bjOVt0nkokX5VyNtlpETxhlJ4eoenQ0FVmlQLAnPm
+	 vHG6zKtdNG5/0QGw/VuUer4urNxA8KpoETlbDtqZbSgfbLxsC5SbBDdKCiiKFA9ve3KH5
+	 PcxfKev7e6AiWep7kvNiJoUIKiIpiMh2ub1IUPb3fennofirjq6p1Yd0QoD/dZSeFMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 557BA1F011CF;
-	Fri, 18 Dec 2026 23:12:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7FB731F011C0;
+	Fri, 18 Dec 2026 23:12:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635568;
-	bh=zdSKREof0V4ckw4axUME5UVmZOZQ4yjGbl8kaqxK8JQ=;
+	s=k20260515; t=1797635569;
+	bh=0ijep1juV/NrkuY1vRLdGbZlSXxAJ7jrd9/Ja4edoFI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nt5l+x1HclUCN6JkZExbFM3gY8dAgy1D5CYzDtK6/HB8yvC54S9WMxkXXoyjTv7XO
-	 IqHsjdcRTLvmFzwBHDWRTnl5kNa1LpQ8NDdy57SHjA4mGwDYYvv8Z6TuAV2neVRPqp
-	 H/gbSZIYibmwlfMbRh9WMXB4uw0GKM524lcwOcjhZeA7cUupc29TsINmrsp/MuYs1B
-	 D47XOsNpPGvAdHdPB3HB4LRC9VtX83QIQ6+2D/IFqUZua0Nmp9OD6Pz/UgpTFDLzbU
-	 sBjQmKnUViizLC+azDNYxxalJ+HMLHtt1cC8UBb3/p2ymhmoozqDuqYjJ2nHqmb7kY
-	 zjPryQL4wCOrA==
+	b=YplxfUvg82YlRhbIlWHO1PtRWcNsQryc0Y3KJXQgFHF04SWeZBKnK6twPNXxQUOR6
+	 6OfOpWwHktRzL6415F25kwjeOhDpDOlUvIvfmpC6feeagyySjzjB62DwiHpF/YEllX
+	 jZOLV3Pp+zVBjjuleT/5Mx9zfxswTNQG/QGPpVUU8FQ/Dm5uwwIZ2RicCk0AoSQYJ5
+	 Se68BwVT4vcOPVKL1ZvV3XAhbGskBe9wArB7wqXD6pG4Pnn3ajF4f4hAn6edfCsQqt
+	 p8XM78v4GuA7IaEL9AK0IB5C5Uti0d/DhTvs0tAbgA82VKem8NzqgpjtbWacqA6l66
+	 G47ysg7rXd9gg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9ECF555F2;
-	Fri, 18 Dec 2026 23:12:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BA2AB555DE;
+	Fri, 18 Dec 2026 23:12:24 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:16 +0200
-Subject: [PATCH v16 50/70] cpufreq: qcom-osm: add SDM630 and SDM660 support
+Date: Sat, 19 Dec 2026 01:12:11 +0200
+Subject: [PATCH v16 45/70] pmdomain: qcom: cpr3-cpu: compensate for silicon
+ aging
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -83,7 +84,7 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-50-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-45-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -116,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9152;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12991;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=tx2bG39R/IuCDMkcdW8njf8aYWfXlItSU+CVKPKnVLE=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2+0WytuJdIGA0bf/ldZnsxLcnTs9+FBRWom
- i3aocgjpTuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9vgAKCRCLPIo+Aiko
- 1VL9B/4vT0ZI5589Z5RspwWqo1EioSzDfeEAyHBAK98A7WV60FXYpREN9hE16XWvKQvPg4OWx/U
- bV9QxP/aJuHimQnVbzXpxt5W9juR+YLHgaM2TL2ljz5aiJ/f/U1/zctYkqUMuM2DWU3QH22HFzp
- 16XzKUxJ9bpx23b7ES6+tUhXmnGIV2kRm9f77gAgZ4XvgSUIzBwlD8dhVtg8ZuwvcUHCdlUHoOP
- uEeFP/bO/UHWLsnw8waNlm72NIkkWDmPgQPACuK92S7KC2g60oa2GRxCwYMOHGLWYP1s+bLFHcA
- IblhVW93LGSQimTmNLUUzWHcr1zlLfFwlKxjhBPTQk32Ef+U
+ bh=HPTqDakKXdDcQopGn1jaJTtckcB4f8Dp/wFjZiVYkCk=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bq3t2M36eeL5nK9eD8vPx3kne1AuLX8hhXaLCW669yf
+ pk+iaGmk9GYhYGRi0FWTJHFp6Blasym5LAPO6bWwwxiZQKZwsDFKQAT6bzFwdD+ufpU4ereTAcm
+ q73lPwuKW8zlfWLqMjjcd2tuvBd2z9Jyf8Hl23dKVxkL3/KSbqvbpLf7pIsGt+WWv5FMYTubFIP
+ jXR9unN5js6Gl5qxag2CnyjWXJX5sJqw/v89osFyarJT867Xb5VUF58KMGGJbVR+lLRRU/cBooe
+ 9+0DMnUyRC6YztbflmI1PO60sbf9dVW+sui7smtN7y/qy4wp45vX/r2Oa39cjoegTHP13rzNp7o
+ 6PoQtC9vHOz4hJU7LNs5W3+tJ2Tyyxjyn55rW9CGFOWu/hM7R1H1f1n14i6G77rrfQpt3G8z7Xu
+ zeXIp0p7yk9MFXM/ejP53/Lltz0+GkV535vm2r2+PxcA
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -136,254 +137,408 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-SDM630 and SDM660 have the same OSM as MSM8998, but the PLL override
-values of their LUT rows don't follow the MSM8998 formula (neither the L
-value rounding nor the band boundaries are consistent between
-frequencies), their MEM-ACC steps are at other frequencies, some speed
-bins never reach the third MEM-ACC level, and they have no ACD.
+The CPU CPR targets the quotients fused at the factory, so as the part
+ages the closed loop settles closer to the edge than the vendor driver
+lets it.
 
-Take the PLL override values from a table when the SoC has one, program
-the second MEM-ACC pair as the vendor driver does when only one
-crossover exists, skip the ACD on SoCs without one, and add the SDM630
-and SDM660 data. Enable the driver by default with the SDM660 GCC too.
+Measure the aging sensor once, like the vendor driver: as soon as every
+domain has voted for a corner up to its NOM fmax one and no ceiling is
+above the 905 mV aging reference, move the rail there and compare the
+sensor with its fused initial difference. The difference, capped at
+15 mV, raises the target quotients of every corner, and on MSM8996Pro the
+open-loop voltages, floors and ceilings too. Until the measurement is
+done, or if it fails, the corners carry the largest margin. MSM8996 only
+compensates from fusing revision 3 on.
+
+The rail is forced to PWM for the measurement, as the vendor driver
+does. In AUTO the FTS2 drops to PFM and the ripple swamps the reading:
+on a db820c it ranged from -6 to +26 in AUTO and from 7 to 10 in PWM.
+If the mode cannot be changed, the full margin is kept.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/Kconfig.arm        |  13 ++--
- drivers/cpufreq/qcom-cpufreq-osm.c | 121 ++++++++++++++++++++++++++++++++-----
- 2 files changed, 114 insertions(+), 20 deletions(-)
+ drivers/pmdomain/qcom/cpr3-cpu.c | 249 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 232 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/cpufreq/Kconfig.arm b/drivers/cpufreq/Kconfig.arm
-index a5ee8ddc7476..dc9e788d2840 100644
---- a/drivers/cpufreq/Kconfig.arm
-+++ b/drivers/cpufreq/Kconfig.arm
-@@ -169,15 +169,16 @@ config ARM_QCOM_CPUFREQ_OSM
- 	depends on ARCH_QCOM || COMPILE_TEST
- 	depends on COMMON_CLK
- 	depends on QCOM_CPRH
--	default MSM_GCC_8998
-+	default MSM_GCC_8998 || SDM_GCC_660
- 	select PM_OPP
- 	select QCOM_SCM
- 	help
--	  Support for the Operating State Manager (OSM) of MSM8998. Unlike on
--	  later SoCs, the boot firmware does not program it, so the driver
--	  builds its lookup table from the CPU OPP tables and the CPRh corners
--	  and sets up its sequencer, PLL overrides and Adaptive Clock
--	  Distribution before using it for CPU DVFS.
-+	  Support for the Operating State Manager (OSM) of MSM8998, SDM630
-+	  and SDM660. Unlike on later SoCs, the boot firmware does not
-+	  program it, so the driver builds its lookup table from the CPU OPP
-+	  tables and the CPRh corners and sets up its sequencer, PLL
-+	  overrides and Adaptive Clock Distribution before using it for CPU
-+	  DVFS.
+diff --git a/drivers/pmdomain/qcom/cpr3-cpu.c b/drivers/pmdomain/qcom/cpr3-cpu.c
+index f27b66e925e4..b6271b8e2e51 100644
+--- a/drivers/pmdomain/qcom/cpr3-cpu.c
++++ b/drivers/pmdomain/qcom/cpr3-cpu.c
+@@ -57,6 +57,7 @@
+ #define CPR3_CPU_NUM_FUSE_REVS			8
+ #define CPR3_CPU_NUM_SPEED_BINS			4
+ #define CPR3_CPU_MAX_OFFSET_SEGMENTS		3
++#define CPR3_CPU_AGING_TRIES			5
  
- config ARM_RASPBERRYPI_CPUFREQ
- 	tristate "Raspberry Pi cpufreq support"
-diff --git a/drivers/cpufreq/qcom-cpufreq-osm.c b/drivers/cpufreq/qcom-cpufreq-osm.c
-index 13741d242b44..4176cb893ea7 100644
---- a/drivers/cpufreq/qcom-cpufreq-osm.c
-+++ b/drivers/cpufreq/qcom-cpufreq-osm.c
-@@ -7,8 +7,8 @@
-  * Copyright (C) 2020, AngeloGioacchino Del Regno
-  *                     <angelogioacchino.delregno@somainline.org>
-  *
-- * The Operating State Manager (OSM) of MSM8998 is not programmed by the
-- * boot firmware: build its lookup table from the CPU OPP
-+ * The Operating State Manager (OSM) of MSM8998, SDM630 and SDM660 is not
-+ * programmed by the boot firmware: build its lookup table from the CPU OPP
-  * tables and the CPRh corners, and program its sequencer, PLL overrides and
-  * the Adaptive Clock Distribution before using it for CPU DVFS.
-  */
-@@ -216,14 +216,59 @@ static const unsigned long msm8998_osm_pll_bands[] = {
- 	1478400000, 1670400000, 1881600000, 2112000000,
+ #define CPR3_CPU_LIMITATION_UNSUPPORTED		2
+ #define CPR3_CPU_LIMITATION_NO_CPR		3
+@@ -163,6 +164,28 @@ struct cpr3_cpu_ldo_desc {
+ 	int max_uV;
  };
  
 +/**
-+ * struct qcom_osm_freq - OSM PLL override of one frequency
-+ * @freq:     CPU frequency in Hz
-+ * @override: OSM PLL override value
++ * struct cpr3_cpu_aging_desc - silicon aging compensation parameters
++ * @sensor:      aging sensor parameters
++ * @min_rev:     lowest fusing revision compensating aging
++ * @ref_uV:      rail voltage of the aging measurement
++ * @max_uV:      largest aging margin, 0 for no aging compensation
++ * @ro_scale:    aging sensor RO scaling factor in quotient per V
++ * @diff_step:   quotient per step of the fused initial aging difference
++ * @diff_width:  bit-width of the fused initial aging difference
++ * @oloop:       the aging margin also raises the open-loop voltages
 + */
-+struct qcom_osm_freq {
-+	unsigned long freq;
-+	u32 override;
-+};
-+
-+/* The SDM630/SDM660 override values follow no rule */
-+static const struct qcom_osm_freq sdm660_osm_freqs[] = {
-+	{  300000000, 0x01200020 },
-+	{  614400000, 0x03200020 },
-+	{  633600000, 0x03200020 },
-+	{  787200000, 0x04200020 },
-+	{  883200000, 0x04250025 },
-+	{  902400000, 0x04260026 },
-+	{ 1094400000, 0x052e002e },
-+	{ 1113600000, 0x052e002e },
-+	{ 1344000000, 0x07380038 },
-+	{ 1382400000, 0x07390039 },
-+	{ 1401600000, 0x073a003a },
-+	{ 1516800000, 0x073f003f },
-+	{ 1536000000, 0x08400040 },
-+	{ 1612800000, 0x09430043 },
-+	{ 1670400000, 0x08450045 },
-+	{ 1728000000, 0x09480048 },
-+	{ 1747200000, 0x09480048 },
-+	{ 1804800000, 0x094b004b },
-+	{ 1843200000, 0x094c004c },
-+	{ 1881600000, 0x094e004e },
-+	{ 1958400000, 0x0a510051 },
-+	{ 2016000000, 0x0a540054 },
-+	{ 2150400000, 0x0b590059 },
-+	{ 2208000000, 0x0b5c005c },
-+	{ 2380800000, 0x0c630063 },
-+	{ 2457600000, 0x0c660066 },
-+	{ 2515200000, 0x0d680068 },
++struct cpr3_cpu_aging_desc {
++	struct cpr3_aging_desc sensor;
++	u32 min_rev;
++	int ref_uV;
++	int max_uV;
++	int ro_scale;
++	int diff_step;
++	int diff_width;
++	bool oloop;
 +};
 +
  /**
-  * struct qcom_osm_soc_data - SoC specific OSM data
-+ * @osm_freqs:     OSM PLL programming per frequency, computed if NULL
-+ * @num_osm_freqs: Number of entries in @osm_freqs
-  * @memacc:        The two frequencies of each domain at which the memory
-  *                 accelerator level steps up, the same for every speed bin
-- * @acd:           Adaptive Clock Distribution configuration
-+ * @acd:           Adaptive Clock Distribution configuration, if used
-  * @pc_override:   Run frequency index 0 while a cluster is power collapsed
+  * struct cpr3_cpu_desc - CPR controller description
+  * @min_soc_version:    lowest SoC version the parameters apply to, 0 for any
+@@ -199,6 +222,7 @@ struct cpr3_cpu_ldo_desc {
+  * @voltage_offset_min_rev: lowest fusing revision with voltage offsets
+  * @voltage_offset_step: voltage in uV per step of the fused voltage offsets
+  * @voltage_offset_width: bit-width of the fused voltage offsets
++ * @aging:              silicon aging compensation parameters
+  * @ldo:                CPU cluster LDO parameters
   */
- struct qcom_osm_soc_data {
-+	const struct qcom_osm_freq *osm_freqs;
-+	size_t num_osm_freqs;
- 	unsigned long memacc[OSM_NUM_DOMAINS][2];
- 	const struct qcom_osm_acd_cfg *acd;
- 	bool pc_override;
-@@ -245,14 +290,29 @@ static const char * const cprh_genpd_names[] = { "perf" };
- static unsigned long cpu_hw_rate, xo_rate;
+ struct cpr3_cpu_desc {
+@@ -233,6 +257,7 @@ struct cpr3_cpu_desc {
+ 	u32 voltage_offset_min_rev;
+ 	int voltage_offset_step;
+ 	int voltage_offset_width;
++	struct cpr3_cpu_aging_desc aging;
+ 	struct cpr3_cpu_ldo_desc ldo;
+ };
  
- /**
-- * qcom_osm_pll() - Compute the OSM PLL override of a frequency
-- * @freq: CPU frequency in Hz
-+ * qcom_osm_pll() - Get the OSM PLL override of a frequency
-+ * @freq:     CPU frequency in Hz
-+ * @override: Returns the value the OSM applies to the PLL for this frequency
-  *
-- * Returns: The value the OSM applies to the PLL for this frequency.
-+ * Returns: Zero for success, -EINVAL if the frequency is not supported.
-  */
--static u32 qcom_osm_pll(unsigned long freq)
-+static int qcom_osm_pll(unsigned long freq, u32 *override)
- {
-+	const struct qcom_osm_soc_data *soc_data = qcom_osm.soc_data;
- 	u32 pll_lval, band;
-+	size_t i;
-+
-+	if (soc_data->osm_freqs) {
-+		for (i = 0; i < soc_data->num_osm_freqs; i++) {
-+			if (soc_data->osm_freqs[i].freq != freq)
-+				continue;
-+
-+			*override = soc_data->osm_freqs[i].override;
-+			return 0;
-+		}
-+
-+		return -EINVAL;
-+	}
+@@ -267,6 +292,7 @@ struct cpr3_cpu_domain {
+ 	int *oloop_vadj;
+ 	int *cloop_vadj;
+ 	struct cpr3_cpu_corner *corner;
++	int fmax[CPR3_CPU_NUM_FUSE_CORNERS];
+ 	bool voted;
  
- 	pll_lval = max_t(u32, OSM_PLL_OVERRIDE_MIN_LVAL,
- 			 DIV_ROUND_CLOSEST(freq, OSM_PLL_OVERRIDE_REF));
-@@ -261,7 +321,9 @@ static u32 qcom_osm_pll(unsigned long freq)
- 		if (freq < msm8998_osm_pll_bands[band])
- 			break;
+ 	struct cpumask cpus;
+@@ -296,6 +322,9 @@ struct cpr3_cpu_drv {
+ 	u32 limitation;
+ 	u32 partial_binning;
+ 	int voltage_offset_uV[CPR3_CPU_NUM_FUSE_CORNERS];
++	bool aging_pending;
++	int aging_uV;
++	int aging_init_diff;
  
--	return ((band + 1) << 24) | (pll_lval << 16) | pll_lval;
-+	*override = ((band + 1) << 24) | (pll_lval << 16) | pll_lval;
-+
-+	return 0;
+ 	struct cpr3_cpu_thread *threads;
+ 	struct cpr3_cpu_domain *domains;
+@@ -640,6 +669,88 @@ static void cpr3_cpu_program_quots(struct cpr3_cpu_drv *drv)
+ 	}
  }
  
- /**
-@@ -526,7 +588,7 @@ static int qcom_osm_gen_params(struct device *cpu_dev,
- 	int acc_uV = cpr_data->mem_acc_threshold_uV;
- 	struct device *dev = &qcom_osm.pdev->dev;
- 	unsigned long rate = 0;
--	int count, i;
-+	int count, i, ret;
- 
- 	count = dev_pm_opp_get_opp_count(cpu_dev);
- 	if (count < 2 || count > LUT_MAX_ENTRIES)
-@@ -552,7 +614,10 @@ static int qcom_osm_gen_params(struct device *cpu_dev,
- 		uV = dev_pm_opp_get_voltage(opp);
- 		dev_pm_opp_put(opp);
- 
--		row->override_val = qcom_osm_pll(rate);
-+		ret = qcom_osm_pll(rate, &row->override_val);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "No OSM PLL setting for %lu Hz\n", rate);
++static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom);
++static int cpr3_cpu_corner_compute(struct cpr3_cpu_domain *dom);
 +
- 		row->spare_val = qcom_osm_spare(index, rate);
++/*
++ * The aging sensor is measured once, at the aging reference voltage, when no
++ * domain needs more: every domain has voted for a corner up to its NOM fmax
++ * one and no ceiling is above the reference.
++ */
++static bool cpr3_cpu_aging_ready(struct cpr3_cpu_drv *drv)
++{
++	unsigned int i;
++
++	if (!drv->aging_pending || !cpr3_cpu_all_voted(drv))
++		return false;
++
++	for (i = 0; i < drv->desc->num_domains; i++) {
++		struct cpr3_cpu_domain *dom = &drv->domains[i];
++
++		if (!dom->corner ||
++		    dom->corner - dom->corners > dom->fmax[CPR3_CPU_FC_NOM] ||
++		    dom->corner->ceiling_uV > drv->desc->aging.ref_uV)
++			return false;
++	}
++
++	return true;
++}
++
++static void cpr3_cpu_aging(struct cpr3_cpu_drv *drv)
++{
++	const struct cpr3_cpu_aging_desc *aging = &drv->desc->aging;
++	unsigned int sensor = aging->sensor.sensor, i, tries, mode;
++	int diff, ret;
++
++	if (cpr_read(drv, CPR3_REG_SENSOR_MASK_READ(sensor / 32)) &
++	    BIT(sensor % 32))
++		return;
++
++	ret = regulator_get_mode(drv->vdd);
++	mode = ret;
++	if (ret > 0)
++		ret = regulator_set_mode(drv->vdd, REGULATOR_MODE_NORMAL);
++	if (ret) {
++		dev_warn(drv->dev, "cannot force PWM, keeping the full aging margin: %d\n",
++			 ret);
++		drv->aging_pending = false;
++		return;
++	}
++
++	ret = cpr3_cpu_scale_vdd(drv, aging->ref_uV);
++	if (ret) {
++		regulator_set_mode(drv->vdd, mode);
++		return;
++	}
++
++	for (tries = 0; tries < CPR3_CPU_AGING_TRIES; tries++) {
++		ret = cpr3_loop_measure_aging(&drv->loop, &aging->sensor, &diff);
++		if (!ret || ret == -EAGAIN)
++			break;
++	}
++
++	regulator_set_mode(drv->vdd, mode);
++
++	if (ret == -EAGAIN)
++		return;
++
++	drv->aging_pending = false;
++	if (ret) {
++		dev_err(drv->dev, "aging measurement failed: %d\n", ret);
++		return;
++	}
++
++	drv->aging_uV = max_t(s64, div_s64((s64)(diff - drv->aging_init_diff) *
++					   1000000, aging->ro_scale), 0);
++	dev_info(drv->dev, "aging quotient difference %d (fused %d), margin %d uV\n",
++		 diff, drv->aging_init_diff,
++		 min(drv->aging_uV, aging->max_uV));
++
++	for (i = 0; i < drv->desc->num_domains; i++)
++		if (drv->domains[i].num_corners)
++			cpr3_cpu_corner_compute(&drv->domains[i]);
++}
++
+ /*
+  * Aggregate the corners of all the voting domains on the shared rail: the
+  * highest floor, ceiling and settled voltage win. Until each domain has
+@@ -656,6 +767,9 @@ static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
+ 	if (drv->cloop)
+ 		cpr3_loop_enable(&drv->loop, false);
  
- 		if (lut->apm_vc < 0 && uV >= apm_uV)
-@@ -656,7 +721,7 @@ static int qcom_osm_acd_init(struct device *cpu_dev,
++	if (drv->cloop && cpr3_cpu_aging_ready(drv))
++		cpr3_cpu_aging(drv);
++
+ 	for (i = 0; i < desc->num_domains; i++) {
+ 		struct cpr3_cpu_corner *corner = drv->domains[i].corner;
  
- 	snprintf(acd_resname, sizeof(acd_resname), "osm-acd%d", index);
+@@ -700,8 +814,6 @@ static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
+ 	return 0;
+ }
  
--	if (!platform_get_resource_byname(pdev, IORESOURCE_MEM, acd_resname)) {
-+	if (!acd || !platform_get_resource_byname(pdev, IORESOURCE_MEM, acd_resname)) {
- 		dev_vdbg(cpu_dev, "Skipping ACD initialization.\n");
- 		return 0;
- 	}
-@@ -794,12 +859,20 @@ static int qcom_osm_write_lut(struct device *cpu_dev,
- 		acc_val[acc_idx++] = i;
- 	}
- 
--	if (acc_idx < SEQ_MEM_ACC_MAX_LEVELS) {
--		dev_err(&pdev->dev, "Only found %d of the two mem-acc crossovers\n",
--			acc_idx / 2);
-+	if (acc_idx < 2) {
-+		dev_err(&pdev->dev, "No mem-acc crossover found\n");
+-static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom);
+-
+ static int cpr3_cpu_set_performance_state(struct generic_pm_domain *pd,
+ 					  unsigned int state)
+ {
+@@ -992,7 +1104,6 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
+ 	const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
+ 	const struct cpr3_cpu_fmax_map *map;
+ 	unsigned int bin = drv->speed_bin;
+-	int *oloop_vadj = dom->oloop_vadj, *cloop_vadj = dom->cloop_vadj;
+ 	int fmax[CPR3_CPU_NUM_FUSE_CORNERS];
+ 	unsigned int i, fc, n;
+ 	struct dev_pm_opp *opp;
+@@ -1014,11 +1125,10 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
  		return -EINVAL;
  	}
  
-+	/*
-+	 * Some speed bins never reach MEM-ACC level 3. Program the second
-+	 * pair the way the vendor driver does in that case.
-+	 */
-+	if (acc_idx < SEQ_MEM_ACC_MAX_LEVELS) {
-+		acc_val[2] = 0;
-+		acc_val[3] = 1;
+-	memset(oloop_vadj, 0, n * sizeof(*oloop_vadj));
+-	memset(cloop_vadj, 0, n * sizeof(*cloop_vadj));
+-
+-	for (fc = 0; fc < CPR3_CPU_NUM_FUSE_CORNERS; fc++)
+-		fmax[fc] = map->fmax[fc] - 1;
++	for (fc = 0; fc < CPR3_CPU_NUM_FUSE_CORNERS; fc++) {
++		dom->fmax[fc] = map->fmax[fc] - 1;
++		fmax[fc] = dom->fmax[fc];
++	}
+ 
+ 	for (i = 0, fc = 0; i < n; i++) {
+ 		u64 freq;
+@@ -1051,10 +1161,54 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
+ 
+ 		dom->corners[i].freq = freq;
+ 		dom->corners[i].fuse_corner = fc;
+-		if (i < ddesc->num_vadj) {
+-			oloop_vadj[i] = ddesc->vadj[i];
+-			cloop_vadj[i] = ddesc->vadj[i];
+-		}
 +	}
 +
- 	/* Some MSM8998 parts need MEM-ACC switched one corner early */
- 	if (lut->acc_vc >= 0) {
- 		int acc_vc = lut->acc_vc;
-@@ -1000,8 +1073,28 @@ static const struct qcom_osm_soc_data msm8998_soc_data = {
- 	.pc_override = true,
- };
++	dom->num_corners = n;
++
++	return cpr3_cpu_corner_compute(dom);
++}
++
++static void cpr3_cpu_corner_aging(struct cpr3_cpu_domain *dom)
++{
++	struct cpr3_cpu_drv *drv = dom->drv;
++	const struct cpr3_cpu_desc *desc = drv->desc;
++	const struct cpr3_cpu_aging_desc *aging = &desc->aging;
++	int margin = min(drv->aging_uV, aging->max_uV), oloop = 0;
++	unsigned int i;
++
++	if (margin <= 0)
++		return;
++
++	if (aging->oloop)
++		oloop = roundup(margin, desc->vreg_step);
++
++	for (i = 0; i < dom->num_corners; i++) {
++		struct cpr3_cpu_corner *c = &dom->corners[i];
++		unsigned int fc = c->fuse_corner;
++
++		c->quot += cpr_quot_adjustment(desc->ro_scale[fc][c->ro], margin);
++		if (!oloop)
++			continue;
++
++		c->ceiling_uV = min(c->ceiling_uV + oloop, desc->ceiling_uV[fc]);
++		c->floor_uV = min(c->floor_uV + oloop, c->ceiling_uV);
++		c->open_uV = min(c->open_uV + oloop, c->ceiling_uV);
++	}
++}
++
++static int cpr3_cpu_corner_compute(struct cpr3_cpu_domain *dom)
++{
++	struct cpr3_cpu_drv *drv = dom->drv;
++	const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
++	unsigned int i, n = dom->num_corners, bin = drv->speed_bin;
++	int *oloop_vadj = dom->oloop_vadj, *cloop_vadj = dom->cloop_vadj;
++
++	memset(oloop_vadj, 0, n * sizeof(*oloop_vadj));
++	memset(cloop_vadj, 0, n * sizeof(*cloop_vadj));
++
++	for (i = 0; i < n && i < ddesc->num_vadj; i++) {
++		oloop_vadj[i] = ddesc->vadj[i];
++		cloop_vadj[i] = ddesc->vadj[i];
+ 	}
  
-+static const struct qcom_osm_soc_data sdm630_soc_data = {
-+	.osm_freqs = sdm660_osm_freqs,
-+	.num_osm_freqs = ARRAY_SIZE(sdm660_osm_freqs),
-+	.memacc = {
-+		{ 1094400000, 1843200000 },
-+		{ 1344000000, 2208000000 },
-+	},
-+};
+ 	for (i = 0; i < ddesc->num_bin_vadj; i++) {
+@@ -1066,11 +1220,10 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
+ 		}
+ 	}
+ 
+-	dom->num_corners = n;
+-
+-	cpr3_cpu_corner_voltages(dom, fmax, oloop_vadj);
+-	cpr3_cpu_corner_quots(dom, fmax, cloop_vadj);
+-	cpr3_cpu_partial_binning(dom, fmax);
++	cpr3_cpu_corner_voltages(dom, dom->fmax, oloop_vadj);
++	cpr3_cpu_corner_quots(dom, dom->fmax, cloop_vadj);
++	cpr3_cpu_partial_binning(dom, dom->fmax);
++	cpr3_cpu_corner_aging(dom);
+ 
+ 	for (i = 0; i < dom->num_corners; i++) {
+ 		struct cpr3_cpu_corner *c = &dom->corners[i];
+@@ -1470,6 +1623,33 @@ static int cpr3_cpu_read_voltage_offsets(struct cpr3_cpu_drv *drv)
+ 	return 0;
+ }
+ 
++/*
++ * Until the aging sensor is measured, the corners carry the largest aging
++ * margin.
++ */
++static int cpr3_cpu_aging_init(struct cpr3_cpu_drv *drv)
++{
++	const struct cpr3_cpu_aging_desc *aging = &drv->desc->aging;
++	u32 val;
++	int ret;
 +
-+static const struct qcom_osm_soc_data sdm660_soc_data = {
-+	.osm_freqs = sdm660_osm_freqs,
-+	.num_osm_freqs = ARRAY_SIZE(sdm660_osm_freqs),
-+	.memacc = {
-+		{ 1113600000, 1843200000 },
-+		{ 1401600000, 2208000000 },
-+	},
-+};
++	if (!aging->max_uV || drv->fusing_rev < aging->min_rev ||
++	    drv->limitation == CPR3_CPU_LIMITATION_NO_CPR)
++		return 0;
 +
- static const struct of_device_id qcom_osm_match[] = {
- 	{ .compatible = "qcom,msm8998-cpufreq-hw", .data = &msm8998_soc_data },
-+	{ .compatible = "qcom,sdm630-cpufreq-hw", .data = &sdm630_soc_data },
-+	{ .compatible = "qcom,sdm660-cpufreq-hw", .data = &sdm660_soc_data },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, qcom_osm_match);
++	ret = nvmem_cell_read_variable_le_u32(drv->dev, "cpr_aging_quot_diff",
++					      &val);
++	if (ret)
++		return ret;
++
++	drv->aging_init_diff = cpr_fused_uV(val, aging->diff_width,
++					    aging->diff_step, 0);
++	drv->aging_uV = aging->max_uV;
++	drv->aging_pending = true;
++
++	return 0;
++}
++
+ static int cpr3_cpu_read_hw_state(struct cpr3_cpu_drv *drv)
+ {
+ 	const struct cpr3_cpu_desc *desc = drv->desc;
+@@ -1543,6 +1723,11 @@ static int cpr3_cpu_debug_state_show(struct seq_file *s, void *unused)
+ 	seq_printf(s, "speed bin %u, fusing rev %u, limitation %u, partial binning %u\n",
+ 		   drv->speed_bin, drv->fusing_rev, drv->limitation,
+ 		   drv->partial_binning);
++	if (drv->desc->aging.max_uV)
++		seq_printf(s, "aging margin %d uV%s, fused difference %d\n",
++			   min(drv->aging_uV, drv->desc->aging.max_uV),
++			   drv->aging_pending ? " (not measured)" : "",
++			   drv->aging_init_diff);
+ 	if (drv->desc->voltage_offset_bits)
+ 		seq_printf(s, "voltage offsets %d %d %d %d %d uV\n",
+ 			   drv->voltage_offset_uV[0], drv->voltage_offset_uV[1],
+@@ -1755,6 +1940,10 @@ static int cpr3_cpu_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = cpr3_cpu_aging_init(drv);
++	if (ret)
++		return ret;
++
+ 	ret = cpr3_cpu_read_hw_state(drv);
+ 	if (ret)
+ 		return ret;
+@@ -2063,6 +2252,19 @@ static const struct cpr3_cpu_desc msm8996_cpu_desc = {
+ 	.mem_acc_mask = GENMASK(4, 0),
+ 	.mem_acc_low = BIT(4) | (2 << 2) | 2,
+ 	.tz_clk_ctrl = true,
++	.aging = {
++		.sensor = {
++			.sensor = 11,
++			.bypass_mask = { GENMASK(7, 0) & ~BIT(3) },
++			.gcnt_scale = 1500,
++		},
++		.min_rev = 3,
++		.ref_uV = 905000,
++		.max_uV = 15000,
++		.ro_scale = 3200,
++		.diff_step = 2,
++		.diff_width = 6,
++	},
+ 	.ldo = {
+ 		.max_headroom_uV = 470000,
+ 		.min_uV = 545000,
+@@ -2281,6 +2483,19 @@ static const struct cpr3_cpu_desc msm8996pro_cpu_desc = {
+ 	.voltage_offset_min_rev = 1,
+ 	.voltage_offset_step = 10000,
+ 	.voltage_offset_width = 4,
++	.aging = {
++		.sensor = {
++			.sensor = 11,
++			.bypass_mask = { GENMASK(7, 0) & ~BIT(3) },
++			.gcnt_scale = 1500,
++		},
++		.ref_uV = 905000,
++		.max_uV = 15000,
++		.ro_scale = 3200,
++		.diff_step = 2,
++		.diff_width = 6,
++		.oloop = true,
++	},
+ 	.ldo = {
+ 		.max_headroom_uV = 470000,
+ 		.min_uV = 545000,
 
 -- 
 2.47.3
