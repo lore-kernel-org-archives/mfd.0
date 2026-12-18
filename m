@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797636889;
-	b=RYcSdEAIB+Kc45XlewObAyb7kTc8qKVZ3Zi8lvLFUNEwO8djEQk0aNBjy+gkMbab4FV2
-	 E03GMFToW8kbZIAqYKPF8JreSGn32WMdUGsFM0drk5I0RK3LRGFeoRTmhO31mZiiXH2+3
-	 os9KB2ebAhH1YYrS7dTLEXKJkjOfFW9i7jtxUliQ7VVAkmR5RFuz8A5hyT0aEc0kOReRr
-	 NUz7Ynn9BPXORe6fEx/vrCB7sP3ejPxmsi16LBq7+DsL8n8Gt8HPdZW+CrsN/NGsPFyiK
-	 6gbCRTbuhtkpwURxFiKc7K69pNppzzrQdXi/2jiImDA/L+L46keyIZ6JlghfPcchxaw==
+	t=1797636900;
+	b=L6oPcsvrgqY6OfuP/bZzkx+8gOdfD0oFDMLukqrV9Pl+FhTR9PswsOtPAH6snDkbHu3C
+	 dllqjm8xjxLWPAt7e1A4DhaZyiHU+T5jVBatKnO1l+TgbSIsGDj42upzxnNzLndAkMdnJ
+	 ZwHG/WpCljAgn9cffMLyTOPwQj/xpGsE+aHfkhJshtDV1nOoTDhXuec4ssjV+tb/hvqOF
+	 4Rd6sRHVmL3BDivzVGXq+22xUy9fo8MKOvWmjCGI3hg1+w0hFnz4FQEwUN/q9vLHn45ev
+	 gpox4NxbahxYeuH2689p2Re3nNzhL9oIIRXhobdtc99/wmQI9uD9+PGl6hsNOE+V8Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797636889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636900;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0YTcPKf3oxXhMy1AcyCYtuSWVqtbTYlmiU07SGSPL3o=;
-	b=DSMm1GcXPGZXjlkROb2HvGORwjUTuRWCSefwEhyiLa/Wje6pkNhe6g8/CcbdxIaRNEjA
-	 fa/jMd8Hin79cgEtglNZPCNLfty6zCmfeX3FSCZP6uFYtAr7RTK5y6lofCpxyenYQMgzA
-	 8b0PqGV01Z9gLimWLtLx2wWrZXLKpl/ELsat59Y958JHU8I2mLGjnYIZA/lpDfPWTVcEu
-	 XEYhZyuClCtsnUBVUSA2kYfahwJOXetAomapEVGR3tJpdEo357g4SP0aCZGkoGVcEdskE
-	 2QA2764I9/02GKHM3aIxIkioHWzScONpvanajS22IwakcuSD8TbiGRmveJ2hCEOZ3WA==
+	bh=Vr3eVGbVFb0RoMtbtstQxtL2jCVcPWf3vhS4Vh5J/bE=;
+	b=mOfbBlC4Z3wbq0hcREbOPzj1/eKyJqqnz6rvgrqhmLq7dabXoaM8KkqcIMuSYRkSHfzm
+	 dA05qG+sSJBIOT6dADTZ639keXU2Q+doQta4vfI6DkpZfoOAfNsWafHaEqXNSIKzodi3i
+	 qlgqRSB+zEar8AfdYPJutvpOXypyXXeY3nZn6jFYtW/IWW8WoAGuKDPmz5BPOCG/ZwOcH
+	 iYJd1dgCVZNJ23S8vXz+UHQC54ZbRX5Q1w2q9++zi9fvSjLu+Pr3zbHJpnKR/XW6XKvJo
+	 3FoO/RhEMETxJ++pQL2316bi79HLOT46Ts7hd8ReH5jQlwZTy0AOOi2LqaEfY2JHkWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvYbTKu3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlkvcUy1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94161606A32D;
-	Fri, 18 Dec 2026 23:34:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7106606A32D;
+	Fri, 18 Dec 2026 23:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EvYbTKu3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD2DB1F000DA;
-	Fri, 18 Dec 2026 23:34:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlkvcUy1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C5E1F000D9;
+	Fri, 18 Dec 2026 23:34:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797636889;
-	bh=0YTcPKf3oxXhMy1AcyCYtuSWVqtbTYlmiU07SGSPL3o=;
+	s=k20260515; t=1797636899;
+	bh=Vr3eVGbVFb0RoMtbtstQxtL2jCVcPWf3vhS4Vh5J/bE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EvYbTKu3vdiYwzYWnL1oMX3ceRyOB5TD+VgeuvbOcI9ivLDsv9CghbD1xg9Lonn1U
-	 YxMXd0K01Qg+AYIKxKWCHhscKw3P9+uQ9fzHh/ZkkmBGSa00BArhS7ZZizrKH++MdY
-	 J/sgoE+/MhAr8PiLypATcD/o+QcTlOUGF+InoVLi0XslBhPO4NYIGzCeKfsciUfLOZ
-	 HoXi0O8aMq+DqOYdJhGYDQ1sXNVm/TFTswVRMRSOveMXzFvFc3wH2mBBbGUS5utZxu
-	 fW0nfkErhy41Zye9HO5wKcK1YoEmjAffuW34E5a5nEUoYdGKWHVaFtHdgrmG3pb3UW
-	 2jJH+a9ifwf2g==
-Message-ID: <sashiko-outbox-278807@kernel.org>
+	b=BlkvcUy1eDMcKP+BeqJqlSCenRxOO1ZHMkcBdelyfKpjvj4RD0TEcecfPvuPhLKW9
+	 emVXbUYcxRH/haNBLK7eN86VIOwlox6+zxl6vbyqPQyZvQ5AOwKwxQIcnV0lT72VpI
+	 z83+eel1PO+rIaCll3wlsT4PDQ2BlMRQ/vYayzxkNZKlVs9dCzoKPsOJTl38Gvz2AX
+	 peULdGC134wKD9Xc9f2FKeohZi2F8IONeHHXwj2bKt9C81Pla0Vy4CM67o7WJKaIkB
+	 Tl0p2Ky5rTRbtzeCLg3hmV+wt1F+RA3hmXnw/8VkE68ulC9IKFvzmx8h2lheMCuiTp
+	 l1tmICm/lb28Q==
+Message-ID: <sashiko-outbox-278809@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 58/70] arm64: dts: qcom: apq8096sg-db820c: raise the
- GPU rail limit
+Subject: Re: [PATCH v16 50/70] cpufreq: qcom-osm: add SDM630 and SDM660
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219-cpr3-gfx-v16-58-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261219-cpr3-gfx-v16-50-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-58-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-50-34de6f321794@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -61,46 +61,119 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 23:34:48 +0000
+Date: Fri, 18 Dec 2026 23:34:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: commit message misstates inherited VDD_GFX and
-  Xiaomi limits
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] cpufreq: qcom-osm: bogus SEQ_MEM_ACC_LVAL write in
+  qcom_osm_write_lut()
+- [Medium] cpufreq: qcom-osm: UAF/NULL deref in qcom_osm_recalc_rate()
+  vs cpu_exit()
 --
 
-commit 0adfe8a3d207ae1526a75fa80ceeb0c9f3283d70
+commit c829d184a975812b14f6d399e03221200f72386e
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-arm64: dts: qcom: apq8096sg-db820c: raise the GPU rail limit
+cpufreq: qcom-osm: add SDM630 and SDM660 support
 
-This commit raises the vdd_gfx regulator-max-microvolt limit to 1065 mV in
-apq8096sg-db820c.dts.
+This commit adds SDM630 and SDM660 support to the Qualcomm OSM v1 cpufreq
+driver, including a PLL override lookup table, fallback MEM-ACC pair
+programming when level 3 is not reached, and optional ACD initialization.
 
-> The SG variant inherits the 1015 mV VDD_GFX limit of the APQ8096 board,
-> but the MSM8996 Pro GPU is characterized up to 1065 mV for its 652.8 MHz
-> corner, the limit the vendor DT uses for that SoC. Once the GFX CPR
-> scales the rail, the top corner can ask for more than the regulator
-> allows.
->
-> Raise the limit to 1065 mV, as the Xiaomi MSM8996 Pro boards already do.
+> diff --git a/drivers/cpufreq/qcom-cpufreq-osm.c b/drivers/cpufreq/qcom-cp=
+ufreq-osm.c
+> index 13741d242b44d..4176cb893ea76 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-osm.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-osm.c
 
-[Severity: Low]
-Is the commit message accurate for the tree state at this commit?
+[ ... ]
 
-At this point in the series, arch/arm64/boot/dts/qcom/apq8096-db820c.dtsi
-fixes vdd_gfx at 980 mV (both regulator-min-microvolt and
-regulator-max-microvolt are 980000), not 1015 mV.
+> @@ -794,12 +859,20 @@ static int qcom_osm_write_lut(struct device *cpu_de=
+v,
+>  		acc_val[acc_idx++] =3D i;
+>  	}
+> =20
+> -	if (acc_idx < SEQ_MEM_ACC_MAX_LEVELS) {
+> -		dev_err(&pdev->dev, "Only found %d of the two mem-acc crossovers\n",
+> -			acc_idx / 2);
+> +	if (acc_idx < 2) {
+> +		dev_err(&pdev->dev, "No mem-acc crossover found\n");
+>  		return -EINVAL;
+>  	}
+> =20
+> +	/*
+> +	 * Some speed bins never reach MEM-ACC level 3. Program the second
+> +	 * pair the way the vendor driver does in that case.
+> +	 */
+> +	if (acc_idx < SEQ_MEM_ACC_MAX_LEVELS) {
+> +		acc_val[2] =3D 0;
+> +		acc_val[3] =3D 1;
+> +	}
 
-Similarly, only msm8996pro-xiaomi-scorpio.dts overrides vdd_gfx to
-1065000 uV here; msm8996pro-xiaomi-natrium.dts still inherits 1015000 uV
-from msm8996-xiaomi-common.dtsi.
+[Severity: Medium]
+Does setting acc_val[3] =3D 1 here cause qcom_osm_write_lut() to program
+SEQ_MEM_ACC_LVAL with the L-value of corner 1?
 
-Both descriptions only hold after the following patch, commit "arm64: dts:
-qcom: msm8996: Add and wire the GFX CPR3 node", so either the commit
-message could match the current tree state or the patch could be ordered
-after that commit.
+Later in qcom_osm_write_lut(), SEQ_MEM_ACC_LVAL is written whenever
+acc_val[3] is in range:
+
+drivers/cpufreq/qcom-cpufreq-osm.c:qcom_osm_write_lut() {
+    ...
+	/* The L value of the first corner at MEM-ACC level 3, if any */
+	if (acc_val[3] < lut->num_rows) {
+		acc_lval =3D FIELD_GET(LUT_L_VAL, lut->rows[acc_val[3]].freq_lut_val);
+		ret =3D qcom_osm_seq_write(seq, SEQ_MEM_ACC_LVAL, acc_lval);
+    ...
+}
+
+Because qcom_osm_gen_params() requires at least two OPPs and neither
+sdm630_cpr_desc nor sdm660_cpr_desc sets mem_acc_threshold (so lut->acc_vc
+remains -1), speed bins that never reach MEM-ACC level 3 always pass
+1 < lut->num_rows.  The sequencer register then gets programmed with a
+MEM-ACC level 1 frequency's L-value on every boot of affected parts.
+
+Should that guard also check that a level-3 corner actually exists, for
+example (acc_idx =3D=3D SEQ_MEM_ACC_MAX_LEVELS || lut->acc_vc >=3D 0)?
+
+[ ... ]
+
+>  static const struct of_device_id qcom_osm_match[] =3D {
+>  	{ .compatible =3D "qcom,msm8998-cpufreq-hw", .data =3D &msm8998_soc_dat=
+a },
+> +	{ .compatible =3D "qcom,sdm630-cpufreq-hw", .data =3D &sdm630_soc_data =
+},
+> +	{ .compatible =3D "qcom,sdm660-cpufreq-hw", .data =3D &sdm660_soc_data =
+},
+>  	{}
+>  };
+
+[Severity: Medium]
+Can qcom_osm_recalc_rate() race with qcom_osm_cpu_exit() and hit a
+use-after-free on policy->freq_table?
+
+This race comes from commit "cpufreq: qcom: Add CPRh aware OSM driver for
+MSM8998" and also affects the SDM630 and SDM660 platforms enabled here.
+qcom_osm_recalc_rate() runs under the clock prepare lock and passes the
+unpinned data->policy pointer to qcom_osm_get_freq(), while offlining the
+last CPU in a cluster runs qcom_osm_cpu_exit() under policy->rwsem without
+synchronizing against clock callers:
+
+CPU0                                CPU1
+clk_get_rate()
+  qcom_osm_recalc_rate()
+    policy =3D data->policy
+                                    __cpufreq_offline()
+                                      qcom_osm_cpu_exit()
+                                        data->policy =3D NULL
+                                        kfree(policy->freq_table)
+    qcom_osm_get_freq(policy)
+      policy->freq_table[index]     <-- use-after-free
+
+The same race can hit a NULL pointer dereference after __cpufreq_offline()
+clears policy->freq_table, or a use-after-free on policy itself during
+qcom_osm_remove(), which unregisters the cpufreq driver before devres
+tears down the clock provider.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
-16-0-34de6f321794@oss.qualcomm.com?part=3D58
+16-0-34de6f321794@oss.qualcomm.com?part=3D50
