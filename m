@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576619;
-	b=1CbxbhwNZRTG5JbH9BQ4ef4mCIN1OMP2+9jRyJxS+jNvnAvrauDXwueXuztaHNWrzGZb
-	 yj7gdSy8MSE+4iqJ56pMucgDV9DLBDWo0lfJ8ufMChXeSUA/BeGH3imJXdfzbMxTc3Ss+
-	 JbhYXubqAsIG9MqmKU2cauKWo7dminAIC4aQSrk3wYFemVFMNLsGgZaoDR5CHuQSWB7Uc
-	 R4nHE86rZrdaqKNKUBqGvGm6+YNeygsRwJUtUguVw+mwqd6v2JSLAnn/O9C0tHKJwQSLh
-	 wsqDNpG/t7bM51zAfXGUhKsRi9LX6zxhHlG5jRg44h22P6scm1LrufWhmKIXaOdyEVw==
+	t=1797576621;
+	b=bqS/67kqa7zheOaUXc1mtKunJinBG595LTLFRTj3RndWOMJhs78FxHsdbh+CoW3VOiog
+	 jjmXZSKYkdR287u7LXs+kkfTqJDnTh1c8TUAy7Tv0ucf8L4MRCnj4CCD6cKKxi0Tc7REL
+	 XBe52WmnnFhjhq1tbdWbY40p/t+X87enfTN4Jxj1LJH5w3sKii/Jr9FMfT88sHIlFlCxM
+	 5aqs0URhcs+iZQs1MvBYUg5kRDBk41yLCRoZ5JwVDpwFRJqG3jhWA0HkamHBj92IaMPsM
+	 DpnS6BZyULlahIHYty1j8fEOHgex2Zvd5iwEKP0BcooPVgm3ySTBOx8i3zKNW2ukW0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576621;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mTYsI22NccaRHrRhni6K8esswhEevyUhv0mFoVcMH6Y=;
-	b=OJ4vbD2pnWNAqeR92W5gG86hTTXBykby504Lr+iMUa2qmeG6OEbutoa0S6TN38B4Khv9
-	 FmPnsxZUkzdIAMGfjx1vz9AtaVtk5wL0mR2zbmkEkDEH/+t/VC02+JxbxG1pYJpq1MDgQ
-	 y0c7tt+tr2sEFUz0KXWyx2He7Y+oB/UotVrhZLPojKpnzA50T9+SgWLPYnjzTb/vQlhAz
-	 mHeJvpsKwJWfrwXotx08pR2EJK90T2g6UnAW043UMJBXStbX9/WPBW/x0uSa09hHKwQZL
-	 ibIXZrIG3+b+y6JMfocxdJLNkFP4SL1AoISEL1HsyHJ6f8Rn6HyPZDTp59x15sUWL6A==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=WN0e2Nm0x9YO8oUKIMASJMfbOCwDzL+9c9zVU583Jwg=;
+	b=psk0e3pColJTNG0mIWFvLqJpNkJVLtzn/zz9JveE2lv9zjAOQ91l7Lpc6LQrHstE6yu2
+	 jpH5S+OZ56e7GDF6ytY6SPAxOdtKGo/RMPRZ5ZZIIgJrmyvIw2+L5gRaxOpjvvTm2rHCv
+	 OE89XKDU22LwB809SAmZqaUHE9Ibgw3h5IxKEa2JNM7G7fP25Mx7uzLBrvTSz+S7LMUb0
+	 0/F9HLsyCW1IUvG42qP0ypnim7WC2+vnxE83NdziDyF5Tr6PsulQJJK2I4ynfYFCETK5s
+	 sZbjsUVPpMnXzu7Zy4seLQDX3n4nX89YDZDx8uwKZCdIVn/99B0/6UNavNezQb7YY9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Evqw9Yrw;
-	arc=none smtp.remote-ip=92.121.32.55
-Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b="Ub/0kS1F";
+	arc=none smtp.remote-ip=92.121.32.54
+Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20951606A32F
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 06:50:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20951606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F322606A339
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 06:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F322606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Evqw9Yrw
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Ub/0kS1F
 Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id DF5B360004C1;
-	Fri, 18 Dec 2026 07:50:10 +0100 (CET)
+	by inva129.nxp.com (Postfix) with ESMTP id A78D560000AF;
+	Fri, 18 Dec 2026 07:50:18 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
-Received: from inva130.nxp.com ([127.0.0.1])
- by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V4iYRAxh8CTT; Fri, 18 Dec 2026 07:50:08 +0100 (CET)
+Received: from inva129.nxp.com ([127.0.0.1])
+ by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3bM09gtRO9tx; Fri, 18 Dec 2026 07:50:17 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva130.nxp.com (Postfix) with ESMTP id 6FBB86000098;
-	Fri, 18 Dec 2026 07:50:08 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 6FBB86000098
+	by inva129.nxp.com (Postfix) with ESMTP id 03050600009C;
+	Fri, 18 Dec 2026 07:50:17 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 03050600009C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797576608;
-	bh=mTYsI22NccaRHrRhni6K8esswhEevyUhv0mFoVcMH6Y=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Evqw9Yrw8wjOcrPyXDvUc7eS1IqqahBTvgLuzKCJ2R3qukImfcNiQqDtWHQ1NMy80
-	 IjYO9bC7QLYKtSp54OgTtHwgyRM3NaOBuKVEAOx4hvtGUss64alkIsgrLfNsdduiHt
-	 eIwaVyMYH8Sozn1nq84rjxHK1NAZbe7dfgLqPxUhG9y9UAjwc3HPUYnMbYyp1acKiL
-	 UruPETlrz5U9ZtwLuy1ivrSJsKdUvKBm5soYgc7IJgjaadZcZSjcmL/EsGACXB7CpW
-	 bS7CyuzO8WnMk3jzsNZPZTLKRFckRKJatoXaEp0Ffa6b/oolwJ7rKSMdabMSuHNbxw
-	 nxrJiMtciKGuw==
+	s=nselector2; t=1797576617;
+	bh=WN0e2Nm0x9YO8oUKIMASJMfbOCwDzL+9c9zVU583Jwg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Ub/0kS1F08pDjNQlt3nF7joFWK2QjAh1NasprHZ2wwldj1StfJqukx1ios5E+SpkQ
+	 HpxKtCqraWHSFVtg+VaTAQSaN2j1jKJMuasrFXS60WMQJHF4DZ3lSPC6qw6TW16ScD
+	 MfuemsDMzDf4NndvfQf09plEpkw9q4oMEfiAKrKrscXBUiub5i+KedS9HNuC5Ax7Tr
+	 kYAfXSZsGnKD74RcgpEjLDhfih6VGYgSqsHJUvZMY50yJDE5k4Ue1eF0pP17M8LPal
+	 w6rSzaEsGdyJXzdS1hif/Q6J9ly2+pgnniaKdY/WZFJRZ/loe1x8c0RhjvcfB9KTHx
+	 77PW7plvQ+OHA==
 Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8DDD41800079;
-	Fri, 18 Dec 2026 14:50:07 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id C7F7A1800079;
+	Fri, 18 Dec 2026 14:50:15 +0800 (+08)
 From: Lakshay Piplani <lakshay.piplani@nxp.com>
 To: linux-kernel@vger.kernel.org,
 	linux-i3c@lists.infradead.org,
@@ -70,10 +70,12 @@ Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com,
 	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v24 00/11] Add support for NXP P3H2x4x I3C hub driver
-Date: Fri, 18 Dec 2026 12:19:53 +0530
-Message-Id: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+Subject: [PATCH v24 04/11] i3c: master: Separate firmware parsing from bus validation
+Date: Fri, 18 Dec 2026 12:19:57 +0530
+Message-Id: <20261218065004.3915317-5-lakshay.piplani@nxp.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -85,164 +87,284 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds the MFD parent, regulator and hub drivers for NXP's
-four-port and eight-port P3H2x4x I3C hubs. With an I3C host, the hub driver
-exposes downstream I3C ports as virtual controllers. SMBus ports appear as
-I2C adapters with either an I2C or an I3C host.
+i3c_master_add_i3c_boardinfo() both reads a firmware node and checks the
+result against the bus it is building. The reading half is useful on its
+own: a driver may need to know which addresses a firmware node asks for
+on a bus it does not own, before any slot for them exists. An I3C hub is
+the first such consumer.
 
-The I3C core helpers, DT binding and generic hub support from v20
-(patches 1-3 and 6) are already in mainline. This series is rebased onto
-v7.4-rc7.
+Split the firmware reading into i3c_master_parse_i3c_boardinfo(), which
+touches no bus state, and leave the address checks in the caller. The
+caller also keeps updating master->addr_method, which describes how that
+controller discovers its own devices.
 
-This revision addresses the review feedback from Frank Li and Lee Jones, as
-well as the issues reported by Sashiko against v23.
+Report the "assigned-address" property through a separate parameter
+instead of inferring it from boardinfo->init_dyn_addr. The two differ:
+SETAASA overwrites init_dyn_addr with the static address, and a device
+that requests nothing gets 0, which is indistinguishable from an explicit
+0. U32_MAX means the property is absent, so a caller can tell a requested
+address from no request.
 
-The series has grown from 5 to 11 patches to separate the generic I3C core
-fixes, supporting infrastructure and hub-specific changes.
+Also extract i3c_bus_addr_is_reserved(), which answers for an address
+rather than for a slot, so it can be used before a bus exists.
+i3c_bus_init_addrslots() now walks the address space and asks it instead
+of open-coding the same rule.
 
-Patches 1-3 fix existing defects in the generic I3C core and are
-independent of the NXP-specific hub driver. Patches 4-5 introduce the
-supporting core infrastructure used by the generic hub changes in patches
-6-7.
+Preserve the existing address validation rules, including checking the
+static address slot only when a static address is specified. Address 0
+continues to represent the absence of a static address.
 
-Downstream ENTDAA discovery is forwarded to the physical parent controller,
-while the corresponding firmware descriptions belong to the virtual
-controllers. As a result, the parent could not match the discovered PID
-against the firmware description, associate the firmware node or honour the
-preferred dynamic address.
+Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+---
+ drivers/i3c/internals.h |   6 ++
+ drivers/i3c/master.c    | 175 ++++++++++++++++++++++++++++------------
+ 2 files changed, 128 insertions(+), 53 deletions(-)
 
-Addressing this requires publishing the downstream ENTDAA boardinfo on the
-parent before discovery. Two existing generic I3C core issues were
-identified while implementing this: incorrect firmware node reference
-ownership and releasing address slots that a device had not acquired. These
-are fixed separately, followed by a shared firmware parser and an API for
-describing ENTDAA devices to the controller responsible for their
-discovery.
-
-Following Frank's feedback, downstream address reservations are now
-established during the Device Tree scan rather than during device
-attachment. Reservations belong to the hub independently of device
-descriptor lifetime and are retained across attach failures and detach.
-
-SETDASA and SETAASA addresses are treated as hard reservations, while
-ENTDAA addresses are treated as preferences. All target ports are scanned
-before virtual controller registration, which can trigger DAA on the shared
-parent bus. Hard reservations are released only after successful downstream
-port isolation.
-
-The hub also tracks the dynamic address from the last successful parent
-attach or reattach and restores the previous parent-facing descriptor
-information if reattach fails.
-
-Reservation propagation across stacked hubs is deferred, as discussed with
-Frank during the v23 review.
-
-Testing:
-
-Tested on FRDM-i.MX93 with a P3H2x4x hub and downstream I3C
-temperature sensors.
-
-- SETDASA and ENTDAA enumeration, including preferred dynamic address
-  assignment via SETNEWDA.
-- ENTDAA with no preferred address and with a preferred address reserved
-  for another device.
-- Address slot cleanup following an injected discovery failure, verifying
-  that unrelated reservations remain intact.
-- Software reservation handling for SETAASA devices without
-  assigned-address, including reservation retention following an injected
-  parent attach failure.
-- Reattach address mismatch rejection and parent-facing descriptor rollback
-  through fault injection.
-- Hub unbind/rebind and current_master/hotjoin sysfs access.
-
-The SETAASA tests verify software reservation handling rather than physical
-address adoption by a SETAASA target. The reattach failure tests verify
-software descriptor handling rather than recovery from a partial hardware
-update.
-
-Changes in v24:
-- Add six new patches (1-5 and 7):
-  - Fix NULL cur_master dereferences in sysfs (patch 1).
-  - Fix firmware node reference ownership (patch 2).
-  - Track address slots acquired by each device (patch 3).
-  - Separate firmware parsing from bus validation (patch 4).
-  - Introduce an API for describing ENTDAA devices to another
-    controller (patch 5).
-  - Forward downstream ENTDAA boardinfo to the parent (patch 7).
-  - Rework downstream address reservations, including SETAASA handling,
-    reservation lifetime and parent-facing descriptor rollback (patch 6).
-- Address Lee Jones's MFD review comments (patch 8).
-- Adapt the NXP hub driver to the revised reservation lifecycle (patch 10).
-- Regulator and SMBus slave patches remain unchanged apart from the
-  rebase (patches 9 and 11).
-- Rebase onto v7.4-rc7.
-
-Previous posting (v23):
-https://lore.kernel.org/linux-i3c/20261129090506.101213-1-lakshay.piplani@nxp.com/
-
-Previously merged upstream patches from v20:
-
-[1/8] I3C core hub support
-https://git.kernel.org/i3c/c/9d60a0eafae1
-
-[2/8] I3C controller-only operations
-https://git.kernel.org/i3c/c/8d0008260c32
-
-[3/8] NXP P3H2x4x Device Tree binding
-https://git.kernel.org/i3c/c/58c018414635
-
-[6/8] Generic I3C hub support
-https://git.kernel.org/i3c/c/b0cfe49a2e3b
-
-Aman Kumar Pandey (3):
-  mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
-  regulator: p3h2x4x: Add driver for on-die regulators in NXP P3H2x4x
-    i3c hub
-  i3c: hub: p3h2x4x: Add support for NXP P3H2x4x I3C hub functionality
-
-Lakshay Piplani (8):
-  i3c: master: Fix NULL cur_master dereferences in sysfs
-  i3c: master: Fix firmware node reference ownership
-  i3c: master: Track device address slot ownership
-  i3c: master: Separate firmware parsing from bus validation
-  i3c: master: Allow describing a device another controller discovers
-  i3c: hub: Fix downstream address reservations on parent bus
-  i3c: hub: Describe downstream ENTDAA devices to the parent
-  i3c: hub: p3h2x4x: Add SMBus slave mode support
-
- MAINTAINERS                                   |   6 +
- drivers/i3c/Kconfig                           |   1 +
- drivers/i3c/Makefile                          |   1 +
- drivers/i3c/hub.c                             | 879 ++++++++++++++++--
- drivers/i3c/hub/Kconfig                       |  11 +
- drivers/i3c/hub/Makefile                      |   4 +
- drivers/i3c/hub/p3h2840_i3c_hub.h             | 358 +++++++
- drivers/i3c/hub/p3h2840_i3c_hub_common.c      | 437 +++++++++
- drivers/i3c/hub/p3h2840_i3c_hub_i3c.c         | 263 ++++++
- drivers/i3c/hub/p3h2840_i3c_hub_smbus.c       | 685 ++++++++++++++
- drivers/i3c/internals.h                       |   6 +
- drivers/i3c/master.c                          | 425 +++++++--
- drivers/mfd/Kconfig                           |  13 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/p3h2840.c                         | 148 +++
- drivers/regulator/Kconfig                     |  10 +
- drivers/regulator/Makefile                    |   1 +
- drivers/regulator/p3h2840_i3c_hub_regulator.c | 289 ++++++
- include/linux/i3c/device.h                    |   2 +
- include/linux/i3c/hub.h                       |  17 +
- include/linux/i3c/master.h                    |  14 +
- include/linux/mfd/p3h2840.h                   |  41 +
- 22 files changed, 3484 insertions(+), 128 deletions(-)
- create mode 100644 drivers/i3c/hub/Kconfig
- create mode 100644 drivers/i3c/hub/Makefile
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub.h
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_common.c
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
- create mode 100644 drivers/mfd/p3h2840.c
- create mode 100644 drivers/regulator/p3h2840_i3c_hub_regulator.c
- create mode 100644 include/linux/mfd/p3h2840.h
-
+diff --git a/drivers/i3c/internals.h b/drivers/i3c/internals.h
+index 24f67fef65bd..fc62109af882 100644
+--- a/drivers/i3c/internals.h
++++ b/drivers/i3c/internals.h
+@@ -20,6 +20,12 @@ void i3c_bus_normaluse_unlock(struct i3c_bus *bus);
+ 
+ u32 i3c_dev_supported_xfer_modes_locked(struct i3c_dev_desc *dev);
+ 
++bool i3c_bus_addr_is_reserved(u16 addr);
++
++int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
++				   struct i3c_dev_boardinfo *boardinfo,
++				   u32 *assigned_addr);
++
+ int i3c_dev_setdasa_locked(struct i3c_dev_desc *dev);
+ int i3c_dev_do_xfers_locked(struct i3c_dev_desc *dev,
+ 			    struct i3c_xfer *xfers,
+diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+index ec2fb8c1925e..6cd6e73645d4 100644
+--- a/drivers/i3c/master.c
++++ b/drivers/i3c/master.c
+@@ -502,23 +502,46 @@ static int i3c_bus_get_free_addr(struct i3c_bus *bus, u8 start_addr)
+ 	return -ENOMEM;
+ }
+ 
+-static void i3c_bus_init_addrslots(struct i3c_bus *bus)
++/**
++ * i3c_bus_addr_is_reserved() - Tell whether an address is reserved by I3C
++ * @addr: Address to test, which must be within %I3C_MAX_ADDR.
++ *
++ * A property of the address itself, not of any bus, so it also answers for an
++ * address firmware describes before any slot exists.
++ *
++ * Return: true if no device may use @addr.
++ */
++bool i3c_bus_addr_is_reserved(u16 addr)
+ {
+ 	int i;
+ 
+ 	/* Addresses 0 to 7 are reserved. */
+-	for (i = 0; i < 8; i++)
+-		i3c_bus_set_addr_slot_status(bus, i, I3C_ADDR_SLOT_RSVD);
++	if (addr < 8)
++		return true;
+ 
+ 	/*
+-	 * Reserve broadcast address and all addresses that might collide
+-	 * with the broadcast address when facing a single bit error.
++	 * The broadcast address, and all addresses that might collide with
++	 * the broadcast address when facing a single bit error.
+ 	 */
+-	i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR,
+-				     I3C_ADDR_SLOT_RSVD);
++	if (addr == I3C_BROADCAST_ADDR)
++		return true;
++
+ 	for (i = 0; i < 7; i++)
+-		i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR ^ BIT(i),
+-					     I3C_ADDR_SLOT_RSVD);
++		if (addr == (I3C_BROADCAST_ADDR ^ BIT(i)))
++			return true;
++
++	return false;
++}
++EXPORT_SYMBOL_GPL(i3c_bus_addr_is_reserved);
++
++static void i3c_bus_init_addrslots(struct i3c_bus *bus)
++{
++	unsigned int addr;
++
++	for (addr = 0; addr <= I3C_MAX_ADDR; addr++)
++		if (i3c_bus_addr_is_reserved(addr))
++			i3c_bus_set_addr_slot_status(bus, addr,
++						     I3C_ADDR_SLOT_RSVD);
+ }
+ 
+ static void i3c_bus_cleanup(struct i3c_bus *i3cbus)
+@@ -3207,6 +3230,82 @@ i3c_master_add_i2c_boardinfo(struct i3c_master_controller *master,
+ 	return 0;
+ }
+ 
++/**
++ * i3c_master_parse_i3c_boardinfo() - Validate a firmware node description
++ * @fwnode: Firmware node describing an I3C device.
++ * @reg: The three "reg" cells of @fwnode.
++ * @boardinfo: Returns the addresses, PID and assignment method of the device.
++ * @assigned_addr: Returns the "assigned-address" property as firmware wrote
++ *		   it, left untouched when the property is absent. The caller
++ *		   must initialize it to %U32_MAX. This differs from
++ *		   @boardinfo->init_dyn_addr, the address the device ends up
++ *		   asking for: SETAASA replaces that with the static address,
++ *		   and a device that asks for nothing gets 0.
++ *
++ * Fill @boardinfo in from what firmware says, without consulting or modifying
++ * any bus state. This makes it usable both to create boardinfo and to find out
++ * which addresses a firmware node needs, which an I3C hub has to know about a
++ * device on a bus it does not own.
++ *
++ * Context: Any. No shared state is read or written.
++ *
++ * Return: 0 if @boardinfo was filled in, or -EINVAL if firmware does not
++ *	   describe a usable I3C device.
++ */
++int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
++				   struct i3c_dev_boardinfo *boardinfo,
++				   u32 *assigned_addr)
++{
++	u32 init_dyn_addr = 0, static_addr_method = 0;
++
++	if (reg[0] > I3C_MAX_ADDR)
++		return -EINVAL;
++
++	boardinfo->static_addr = reg[0];
++
++	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
++		boardinfo->static_addr_method = static_addr_method &
++					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
++
++	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
++		/*
++		 * When a device advertises both SETDASA and SETAASA, an explicit
++		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
++		 * SETAASA so it is not used for this device.
++		 */
++		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
++			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
++
++		if (init_dyn_addr > I3C_MAX_ADDR)
++			return -EINVAL;
++
++		*assigned_addr = init_dyn_addr;
++	}
++
++	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
++		/* For SETAASA, static address is taken as the dynamic address. */
++		init_dyn_addr = boardinfo->static_addr;
++	}
++
++	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
++
++	/* For SETAASA devices, validate the static address instead of PID */
++	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
++		if (!boardinfo->static_addr)
++			return -EINVAL;
++	} else {
++		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
++		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
++		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
++			return -EINVAL;
++	}
++
++	boardinfo->init_dyn_addr = init_dyn_addr;
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(i3c_master_parse_i3c_boardinfo);
++
+ static void i3c_master_put_boardinfo_fwnode(void *data)
+ {
+ 	struct i3c_dev_boardinfo *boardinfo = data;
+@@ -3259,70 +3358,40 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
+ 	struct i3c_dev_boardinfo *boardinfo;
+ 	struct device *dev = &master->dev;
+ 	enum i3c_addr_slot_status addrstatus;
+-	u32 init_dyn_addr = 0, static_addr_method = 0;
++	u32 assigned_addr = U32_MAX;
+ 	int ret;
+ 
+ 	boardinfo = devm_kzalloc_obj(dev, *boardinfo);
+ 	if (!boardinfo)
+ 		return -ENOMEM;
+ 
+-	if (reg[0]) {
+-		if (reg[0] > I3C_MAX_ADDR)
+-			return -EINVAL;
++	ret = i3c_master_parse_i3c_boardinfo(fwnode, reg, boardinfo,
++					     &assigned_addr);
++	if (ret)
++		return ret;
+ 
++	/*
++	 * The bus is still being brought up, so every address firmware
++	 * describes has to be free. "assigned-address" is checked as firmware
++	 * wrote it, so address 0 is not read as "no address requested".
++	 */
++	if (boardinfo->static_addr) {
+ 		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
+-							  reg[0]);
++							  boardinfo->static_addr);
+ 		if (addrstatus != I3C_ADDR_SLOT_FREE)
+ 			return -EINVAL;
+ 	}
+ 
+-	boardinfo->static_addr = reg[0];
+-
+-	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
+-		boardinfo->static_addr_method = static_addr_method &
+-					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
+-
+-	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
+-		/*
+-		 * When a device advertises both SETDASA and SETAASA, an explicit
+-		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
+-		 * SETAASA so it is not used for this device.
+-		 */
+-		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
+-			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
+-
+-		if (init_dyn_addr > I3C_MAX_ADDR)
+-			return -EINVAL;
+-
++	if (assigned_addr != U32_MAX) {
+ 		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
+-							  init_dyn_addr);
++							  assigned_addr);
+ 		if (addrstatus != I3C_ADDR_SLOT_FREE)
+ 			return -EINVAL;
+ 	}
+ 
+-	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
+-		/* For SETAASA, static address is taken as the dynamic address. */
+-		init_dyn_addr = boardinfo->static_addr;
+-	}
+-
+ 	/* Update the address methods required for device discovery */
+ 	master->addr_method |= boardinfo->static_addr_method;
+ 
+-	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
+-
+-	/* For SETAASA devices, validate the static address instead of PID */
+-	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
+-		if (!boardinfo->static_addr)
+-			return -EINVAL;
+-	} else {
+-		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
+-		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
+-		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
+-			return -EINVAL;
+-	}
+-
+-	boardinfo->init_dyn_addr = init_dyn_addr;
+-
+ 	ret = i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode);
+ 	if (ret) {
+ 		devm_kfree(dev, boardinfo);
 -- 
 2.25.1
 
