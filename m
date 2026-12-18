@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635240;
-	b=s8SG6W3Cx2ZbW8F4UKHlB/aLXqzMw6K7yU8NwRe2Ulg/9P5WRudVN0Gx55vxw3BJd2I2
-	 OdLQ/hdRK18P2QPnt0GF4zIfr+bs3WNUgudrmvQjmU3kB0YHY12MOdTvWexU3e8ojnxWq
-	 sUqtI4yHO0oc98i5vyat6OzUeBib80lR3ytdbVt/JdKVjDWNcm6b2q+Vg3f6tNAlcDqKP
-	 UXli2+90vvD1UEXhoghnaCToGKbsDIh47okQJacj2D6IcPmBYVngEoqmZ/3K0DKe4/maF
-	 I6udcYjexQuX8fwaWCWKo5kpxuaBl3IBsKBVNhP6cKQUbdSRGGXJIMfvRgijP9+BrXQ==
+	t=1797635246;
+	b=tTnUoN+30Ce9rMHsmDPEKvbFiubXsi+JOhrHezp4f0ZDJReqglR710yiAxSIhS3ZqdSy
+	 U/oWBeJRnZQ11WQFQtC7m3aCSSaajB3bgY/9A+waPhvqY5nQkKYwyaZjLMxYduIo4Lzfv
+	 nCZZk6lHGyrGfDD6PTDtuYAeaPxSwf0rSa5jV/ist9unZkici2yxPPNdvfj6g29psYXKV
+	 7Y9isOR4IiWpFxzPK0cTBLE3+L9SjSrOwDFbI8/1Yj1+ylRpRb3pqClbL8sxiQL2EyKkP
+	 Nsat8TbBN5FAQoitvzOSWxP8dncDIgEK5AGvjWN36842cYVMNBjDmrxLgwdHji05PBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635246;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=zG5neR1rKPlrsrEZx/wpILqAmaJlEDeo2+9bD3bCRWY=;
-	b=rcevfr7LhELxV6xeeaBYv8i/WZwBbokEUWnp+dQ0r6wCOiYQFAOmSdGPSUFD5vjDOdb+
-	 +Q9MwokZxlZb0ipTCol0KrCOk7iHM3kUcyENoOGr4aqt2+fUU79Uz0lxPBIiic6ddowEQ
-	 Hw4Nw32KV58c/fXyiAdB6UQP0pzCrNrv8uSK02ukLQ9yUHraDCH5pD/5sMlZVmLBD5JTG
-	 u0WxDkAyIHMvsqHCCFp5pWoglRbgUcWXtzDNTpheMUHkhReQvz5swZOm5pNGxl2xpDIDV
-	 KxDwOhc8aF9+eobNfrpekiFd0Cb1NDCIc/ZLbRhwmUZ3SmaV9bbO0fOXMPjDYFPEr/g==
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=viTgZgzWqQttBk+EwBtMe8DbAw7naR0jrraW8uwJB2g=;
+	b=grKwGXuZk836wCHvIZsKpem9Q+Jkl0XW7r4QJID1PSIuZQt8QajNY2aNlSLQsxLEqQ6E
+	 Wkhlh5FYOeFSXOdpxELXXMYDMAeI7L4EPEkT+FHJC2jhW7nsfZfmDfVPW/pHI8bXCZWBZ
+	 eMXI6wDqKZ3Qk5+Sq3j8fV0wmK5YyJgqU0r2hG1jscpR1uh79WG4VG2y+dRHS38jatn4y
+	 t7kIEhqMVkHeqEVAKgC0Y/Ha/iIMn8l/RCR+kUPjvc5W6JOHe1KX5o2oCNhtftlLxhTpj
+	 hhtr45WP6tkUWMpk7VDEXMh6tXmyJKbsjOvRNadQHmvnmAr1vwgpNk9WYnK7g3r1pfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b3mS1Acu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tc1mw4mM;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TYy5hFcZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VvbBIJcM;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FAC606A6B3
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25FAC606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE6760A2622
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE6760A2622
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b3mS1Acu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tc1mw4mM
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJa9QP3541035
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:07:19 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TYy5hFcZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VvbBIJcM
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIKqp87786749
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:07:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	zG5neR1rKPlrsrEZx/wpILqAmaJlEDeo2+9bD3bCRWY=; b=b3mS1Acu43Rya8os
-	CVQhhxtRPB3GMT7LjOydIFlCeY2w0Vl3rx0S3LskIER+GMvGh+dVjbVGl4+OOOl/
-	z/LRti86h0GlZXcZ96lxDpGRsXih8IkbMgcGTspJ7GJs7qiexlIkLd2diUfY/CBe
-	2Kwc9SHkuE+QVPFT8SWPOtgaPkiN+qHiEAXyGCLCSkGWaCLQ+FpGbu9JyNAzJcOw
-	czINiPqTSr+eZ3Wjz0milMesP8BTNLXCxd18Cg5rYjprRkizyUrhS+AbHAW8phOn
-	sg8P6+ezyEDCACqtxASp6rhbHhbM0o7icsqhU72WhNTFnLHNGZ4peIJjlVMcLtyK
-	o17yeQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnb4rrkbh-1
+	viTgZgzWqQttBk+EwBtMe8DbAw7naR0jrraW8uwJB2g=; b=TYy5hFcZ10qbs5Yi
+	M1ZhP4hEafenVPWb+zJBcleG6W2EfYpO0oNJB3VHqWD95TVZccGppG7PvpVV/H93
+	hvYWK8K0LQHmElNIR7taHUWB4hjsp1pmwcjZFS5IDSZwpnnhENKUWY5q1Hsl4zDS
+	m+F9PI7IELdEkt9h+nw3nUKNR1VHMaxKk0XLPO72CZgVFq/JDVYOY6sHvT+A/KTF
+	y7TrqeMXYl+uxB4/Zbn7WmG8bmvI48eeE4nWPGTne0h4ZTix4I5wsH+jH2x3vv1m
+	HnbSbd4QtF6gARWUn/PBhfXiYjhZJ/ae0iYstASqIOMtJuVAl9iNaf+Ww9uR34Xg
+	WF3C7Q==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnc8m0cm8-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:07:19 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949b0d322fbso388873485a.3
-        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:07:19 -0800 (PST)
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:07:22 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f33438950so566157885a.1
+        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:07:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797635239; x=1798240039; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797635242; x=1798240042; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zG5neR1rKPlrsrEZx/wpILqAmaJlEDeo2+9bD3bCRWY=;
-        b=Tc1mw4mMnmMdXUbcGglauKGa0+0pAuquoq6sdVX1br8hfQWQcdnFLVDpnxp2z44iTR
-         e+1dt5jOXoEX+XdNO3MuSr0GZEiSV1kiF84yHXKWyZpU9KIqupkLXDtXt1cYkixUZZBP
-         SNbRuu969dIx0MesGYugdfVqJXpvQNoOtowX9BTghWeJitujnLPdeVIg6gKhg+MZo9Pt
-         IBmkNj76k1Li4mjvs4lyV/eF/TENg1oaFyyz/ebr7kOoBmgRkPgwy7LWQmADbDqm/JZe
-         i1FmFYYChNV9oOdJUgRNeOi5nnK20SFKEV70J/hYpk/0wogo6mk+3po99ht+ZSYVpeWF
-         tnhg==
+        bh=viTgZgzWqQttBk+EwBtMe8DbAw7naR0jrraW8uwJB2g=;
+        b=VvbBIJcM8kH3iXGkp5z7l/a+CwdaHZDuaU1+pIY87UByIHjxsbthxsQHL98khD/ae4
+         f3oHj8cMrt0TRwPB+Y/O0yzf4i0HH5zNp0cqc/gC+e8Nko09LYBOxSd3djyzVceI3+JU
+         igY5nBLKJIdr3J4aqQWi2dD0HQmfwlZMMIIzRs8pnIOL5q9eUaBOTyqNfqVplPR/SnvL
+         qDXtRO19oeuluqWImndsba6/ayuu9wplDyZ4Sn7bQLZNQtsj8euMzV7pSf77i6DMDD97
+         cW6+TxvmliSXihK6VjyPLlaSMBpOMyZouwdOgRW/N9uGG7IcvIO1pPQ8pFAJPBE4yrEl
+         FaZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635239; x=1798240039;
+        d=1e100.net; s=20260707; t=1797635242; x=1798240042;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zG5neR1rKPlrsrEZx/wpILqAmaJlEDeo2+9bD3bCRWY=;
-        b=PmPRRO8fPxobx8n3TmybVqETQujripVO3APnnQSW2/z98K3w7nMhH/toYrWj9Pj7ag
-         U+5UhfPkoHlirW54qSnh/vFZIENLj3veY1k7b3SP9e5TOw8eIjE2xBwCMeFCWqZ2Y856
-         arg86yhxH46qytJMm/qJmxYf3A8S7dCTC/wFNQqMOBVxHdA/McaiJCPqhSCmyfuFYZw9
-         F8VKULS/iW2iI2DSN/mbIZ06Q/BDiTMBoULKICWJQcri2ljkiBCca5RHoo3r/xr6erkW
-         DDv4RGK4rY5Icddu6fqiUT1aO1KwIM/tRkZ0Z5wJfUv7Cbtmfa1Hjt6Lwks+vy/9qFQC
-         gH6g==
-X-Forwarded-Encrypted: i=1; AL+hErEKmPHg4DCVJpPfzl9bMwWEOQeGwcwZg+d3BkBMoWZMuwQoTtX8p3EargdB+bIO5OP4CHY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHF2m8VQV1FVNejHVc09lsfKx88+NR0imdCMufVSfTxWXpCUF0q
-	PpYKFCS6s1RI5Z9qdcB304XSwWJze6ZY29Of9hXMkQXTg797vO9Mc5HytbHkgMC/qmiROZyAGPt
-	bM8S1g7o6xRL2TbxlygJA0tRqYw0uawnIU2UDnG8s9bGGnJqM5sJa0N4=
-X-Gm-Gg: AZFdTZewDKCzlgb+A8IfGCO8YSipLe4tb+2unKR6plQsg3XvLFOLAdkiaeeFRL6lp+h
-	XH7y9sOqnr2uwG/cGl4cOoS+zUJGFHAyB76zU9y7f5ZguE9k05nwD6bdFJwNcuxAYXp6bXgtb5x
-	5uH61nApfMb4kLSacpHSd+TvhJ3E4Mmt9VubHq7ir5kqb1UldSLvTiIvVWDGxxOq+/JKbCe0UX7
-	eD/trsA+PSquRbDcVXcSfDn1Qjml182rIchfz1BfibNWrdy8aynAoVmo7AsYtm90qzGz3ZQtptu
-	Y35q3ad1Q7V2lkFQXzrh6lo4uoB0HbU5ryQSKAShP4j5C05Osq4pwrs5mGScoXq0I0NQPyQUalL
-	rHxEl7mGSJtEi1qUKG1JSaN5V9XQClxA/1JQcyGmV7M/pi870aWqzvHiGsufuijzfkmISDxBpXp
-	DlSMbMSvyMkiVsoJgegiBbhYz+VMLySnKZgLIMiX6XhPuZyfPQMyLrEbWh44MTidyu+S3Rzh3T
-X-Received: by 2002:a05:620a:28cc:b0:949:78c0:e186 with SMTP id af79cd13be357-951df8ffc26mr6989685a.25.1797635238429;
-        Fri, 18 Dec 2026 15:07:18 -0800 (PST)
-X-Received: by 2002:a05:620a:28cc:b0:949:78c0:e186 with SMTP id af79cd13be357-951df8ffc26mr6981785a.25.1797635237754;
-        Fri, 18 Dec 2026 15:07:17 -0800 (PST)
+        bh=viTgZgzWqQttBk+EwBtMe8DbAw7naR0jrraW8uwJB2g=;
+        b=GPUgnA1nNLwNg/UBfG5RJvSI9krO+Eta0ublGjxiI0d7BDdpl49Xm6grNgkmCBj6e+
+         +/8N613G7gWmuSIRh0k/c3r4ABEOqlgdBsgMbzkIFMomZqXpohKRUd2fXspTK8dw5LVq
+         YrcVTU5RWZeUAttxoNK1IYS7zoHoZjhgF8no9waXY1I2GRlkMfNwNdQPAMy3qFU5u6jw
+         BImuaQmfSh0siiWv8/NeKz97TkFW0lrufTw+ALmng4L8nnTq45ZTvejs5zMdVN6JN0xb
+         kruFkm/Xrzf6GPhJv07cmeFFLa2K9WUjOjISPFIWWNnPSQlOfyka/R3iPfGDdnz2LJDc
+         I11Q==
+X-Forwarded-Encrypted: i=1; AL+hErEGGY20H4AGNsrTaRFuUqmahaXk2MopzeazJdT8A0LOA4+x1vtnsqSbcs7MBeuKlhdV2w4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHnFlJLjLLeMdRo1B+vauEPD8Kx7Y4OK/4OSsFALHtFeVovO58k
+	ZiUqqMjqkSqXe/xVYi9wvmAznBfDGFtZXajnlvtL2MzbWdo6M6EICJru6bmrDxheuidUQvq6PGJ
+	sF2nIWgqLOQZWoppq0UqOI6lKqYI3W5y/Gq+9Z3lYO6py2jhjDiiPFPk=
+X-Gm-Gg: AZFdTZclBSs0vSMNCiwDHY00zujqXHEYRYCaesjQICs38Q63pEthQPNlxAhoQuIrntO
+	K0a2Opv/I/hMkVfiTmCtk7zXFljX/oQZfpfXVlu4CvkIJarvBCmAj5LEQPhoeXLwoblm57mTgWU
+	i4+XpFBdH2m7P0aWcpHyGSlG1JI1zsIFKYixQsvPDnq5oZP791vJKZEatckdc8OmdxQOeVyjyxz
+	prH1m2LjObGTT743V0iOPgk7s/i9OEFe/CWVOwnb+fqNruZeBoSFvGAoWm858CJUJx8i0+Gz2ZG
+	yJ2z5/O0GUlu1FnKV0Kb1utdVEYYpR2MheV3i3DM//zud2/vtT8UdaJtyZSCFLHkzfHmQPiXtj4
+	qFPNRiu4NTz90+swtvKTd6XLThvkxHdU775xdX5ENn7vJaRSUccZgRVOpAy1J+3gfoffzu2IA8t
+	jAZnKAy0dbpd1gp2kVY7snIVvbyI44h/3GoceOwyACo9pGWZQaMtBV0/FiVHOaj8X2vLaen71U
+X-Received: by 2002:a05:620a:c42:b0:94e:c1dc:dfb8 with SMTP id af79cd13be357-951e08b3bdamr4824985a.61.1797635241742;
+        Fri, 18 Dec 2026 15:07:21 -0800 (PST)
+X-Received: by 2002:a05:620a:c42:b0:94e:c1dc:dfb8 with SMTP id af79cd13be357-951e08b3bdamr4814985a.61.1797635241159;
+        Fri, 18 Dec 2026 15:07:21 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.15
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:07:16 -0800 (PST)
+        Fri, 18 Dec 2026 15:07:19 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:05:12 +0200
-Subject: [PATCH v16 28/70] pmdomain: qcom: cpr-common: add the corner
- arithmetic helpers
+Date: Sat, 19 Dec 2026 01:05:13 +0200
+Subject: [PATCH v16 29/70] pmdomain: qcom: cpr-common: add the CPR3
+ software closed loop
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-28-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-29-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -157,136 +157,395 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         mfd@lists.linux.dev, linux-clk@vger.kernel.org,
         Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3326;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11825;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=zticVpQGdJzst9ob275a3FywiSUhkFo+/vwFYmI/iJo=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwsK7eIXSmn0sUVqBq5GWQS0yYIdF5/TJGVN
- zFHfmbjBA6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8LAAKCRCLPIo+Aiko
- 1Vd3B/9o8dOYqdFgfhyctaRCUxbMHcuq0hH/Heye6eGbZhI6Rd/Wf0Hm27OcSsahxueqaz6Bfvl
- s7uvQAX8imPHY++G5oY3lL+eUxp6T7nXSbW4s0gw14kfb7OOaAQF5LE53PPYPemj1SdrhRD7Ebr
- Rgu2n0cSaD0siG/wmBEnu9kBinxhhYdZDfW2+z7sW/LY1nCn7vEd6bdRblNQKputF+aXb0tNQwS
- ZOd5gDQBieHO1YA8KfHtyF5F7qOj9IUUJoAWSkREgjkWjIwLxu23up6m6kxAdkKqGCnLboLQ09T
- kEVwHQ8XKsmDLsWbuDhZ4tF6vKyBfSnb9LhYeL0yUnJ8tqH1
+ bh=iX66bo/X0sWrgVAP2vHfE4q8Ul0jSlh6WhwpUT4SyFs=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwt/LXYzlTQOnjzBKKx7FI9z5qWvXEXvZ9OV
+ mtMMTowW1eJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8LQAKCRCLPIo+Aiko
+ 1fpWCACYkqWq1I29OceGewsDfxJzAbONA0dqcOzeXkz7T1yqcsnhbGQoebQJFeayjI00HKoTwNC
+ WUOSo/rgMQIKRAAYvYE7ZrwUJsJ/VW3tsxJAzrmwHOCqGstJc6Z2caKuDcCod4jKbKtqmnYQmW0
+ pTBWD68JE30kQj/ovwv8S1HS4v61i1UgraCEsu86PTeoXIwOHJ7utwp0IgRp93QPnML+vuSYSbU
+ h0CKZ1ZcNrF/vEClyp7r0gMVua+Q8uklc9xOYmMV5rCunAx8tWMttywkBMV3QkLBK2NMB60O4W6
+ 7xRH2zVP1O52yAqmiinBUN2bl8ow5PJIpzCyRsYvjvzbtxzU
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-ORIG-GUID: HAXulMNbz7nMge5uM3fDDqCR8WgbFAEY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX7eaYX4ePX3dB
- +p8c5efCbGn8fD8AIPZ82Yx1BrMhGm0/l7H9ZEgYYigWuHGgUudGAY0g8IOPJfzJF+tB0A0H1kK
- SHBEW/kfOxVvZ9nNKDNbPPFyagVi4aXF+CGPfE7V213iZIiUnkDJrYtTwJ1hidKgDJghVeplFn9
- hoC8UvKYRiriowZmAJUABuyJ2DkhQMwtbe2yI0+IScclDZNh++75h+sgXWX/fU9dV09XVBarlc2
- i0AKZ+sXIaNccpKeZEvgOOfWzIrgQUXLTSnGdusuzBbCUJ++I5EdXPo5PtiIC2BVYDOaosT+RhR
- yaIHDEjYAfRDQjAY7ji9tZhs0XmR/3hI+UTzXJ3pxVPyRnSjaf7UB/1ei0sAz1SZ2bii3PbdBJ/
- 3wBaYDTZhn3jFHqb2qAxyEgzRc4wICuwUT02nagoUuYYpZTsGKqAC3YWH+tc3e/+j2sGJ/PNTxz
- oTE5wALX64LWCA6e9Xw==
-X-Authority-Analysis: v=2.4 cv=H9ZOUOYi c=1 sm=1 tr=0 ts=6b25bca7 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=Pp8G/AM3 c=1 sm=1 tr=0 ts=6b25bcab cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=yo6mcdM96ceB36MrDvgA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-GUID: HAXulMNbz7nMge5uM3fDDqCR8WgbFAEY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX3B3pTAxiHOTz
- 28lxd5WSzPRmIpAUgGfsxgxP284F+t71JW+xmJS7kmVxhB9/NHiU8ALScdZJbpZTR53grdhHSlK
- bsJgDaXrP8xq7jwpLn96IjrPGC4vFyw=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=Rb0a9yE6iIZVlxDLFtkA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: vaEpOExhVJYduK6LnRrW7pVxiqAaD6Ef
+X-Proofpoint-ORIG-GUID: vaEpOExhVJYduK6LnRrW7pVxiqAaD6Ef
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX/eiA38rD+Nd9
+ ll//1f/h8a1mWRii/aAcIxlNt/dzeMasZuinMJmjEnHKm/1YdtuguiGGApygCT/sLzSPRuhXpK2
+ enNGea0CTvT59rjOGWlrc55aVPEFaiScjr6TcUPh/WByNwxiITav2F53xOwqCfci2i1YxtXqUxc
+ k12Laxkh09vRyR6RkpBMCHrHko0KvuTlBiBMJsGm7AOts/u/gzb/3SwnTAE/7HkbjdFgrqxjhan
+ C0DBsS8g1dl0twy+Qzl+l92lCtNch5zElO7lJ9NSFiY4LHLlck9PJgJUIsPiSoj+oo7aaJeqEV+
+ UhcqGEINAJJblkTTFIJxPWT9ud4w7LqF8hEqH2CQh5+UsmvD/OSoyIwnvUuAi3OeUpusSLdfcNC
+ gYnWAm4z/k1YeOm1qLz2ZE5SHf3BkmYwMkpJ2JEXVO0WJxDektB3wa1EKcnG5+yuPo5PRCdioy5
+ /iwcosCvOR/WcoZUHQg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX+cdluLgjEjnI
+ DTykUNmlas6zJ3gHpFkRins4Qex2+PyoyhjpZjH1i14tQR6+/OL5JF4CxmLyFYQoFZ5EnICGKdy
+ FhWiD5MLBbj+BBcuePhRklzr/0XeZS0=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 clxscore=1015 adultscore=0 bulkscore=0
- priorityscore=1501 phishscore=0 suspectscore=0 impostorscore=0 malwarescore=0
+ malwarescore=0 phishscore=0 suspectscore=0 clxscore=1015 impostorscore=0
+ spamscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
 
-The CPRh, GFX CPR3 and CPU CPR3 drivers that follow all interpolate
-linearly between fuse corners the way the vendor drivers do, adjust the
-target quotients for a voltage change and decode the sign-magnitude
-fused voltages, which cpr_read_fuse_uV() so far did inline.
+The GFX and CPU CPR3 drivers that follow both run a software closed
+loop on their controllers: the controller setup, the target
+programming, the arming of the step requests and the CONT_CMD
+handshake. Only the number of threads and the timers of the controllers
+capable of HW closed loop differ, and a single implementation means
+fixes are made once.
 
-Add these as inline helpers to the common header, and decode the fused
-voltage in cpr_read_fuse_uV() with the helper.
+Add the loop to cpr-common, described by the controller timing and the
+per-thread sensor ranges and thresholds, and leave the choice of the
+voltage step and its limits to the drivers.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr-common.c | 10 +---------
- drivers/pmdomain/qcom/cpr-common.h | 33 +++++++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+), 9 deletions(-)
+ drivers/pmdomain/qcom/cpr-common.c | 216 +++++++++++++++++++++++++++++++++++++
+ drivers/pmdomain/qcom/cpr-common.h |  85 +++++++++++++++
+ 2 files changed, 301 insertions(+)
 
 diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
-index ab29aec1b1e1..7bb5457683dc 100644
+index 7bb5457683dc..7a44cd6ee00a 100644
 --- a/drivers/pmdomain/qcom/cpr-common.c
 +++ b/drivers/pmdomain/qcom/cpr-common.c
-@@ -52,7 +52,6 @@ static int cpr_read_fuse_uV(int init_v_width, int step_size_uV, int ref_uV,
- 			    int adj, const char *init_v_efuse,
- 			    struct device *dev)
- {
--	int steps, uV;
- 	u32 bits = 0;
- 	int ret;
+@@ -4,6 +4,7 @@
+  * Copyright (c) 2019, Linaro Limited
+  */
  
-@@ -60,15 +59,8 @@ static int cpr_read_fuse_uV(int init_v_width, int step_size_uV, int ref_uV,
- 	if (ret)
- 		return ret;
- 
--	steps = bits & ~BIT(init_v_width - 1);
--	/* Not two's complement.. instead highest bit is sign bit */
--	if (bits & BIT(init_v_width - 1))
--		steps = -steps;
--
--	uV = ref_uV + steps * step_size_uV;
--
- 	/* Apply open-loop fixed adjustments to fused values */
--	return uV + adj;
-+	return cpr_fused_uV(bits, init_v_width, step_size_uV, ref_uV) + adj;
++#include <linux/bitfield.h>
+ #include <linux/bitops.h>
+ #include <linux/clk.h>
+ #include <linux/debugfs.h>
+@@ -395,5 +396,220 @@ int cpr_check_vreg_constraints(struct device *dev, struct regulator *vreg,
  }
+ EXPORT_SYMBOL_GPL(cpr_check_vreg_constraints);
  
- const struct cpr_fuse *cpr_get_fuses(struct device *dev, int tid,
++static void cpr3_write(struct cpr3_loop *loop, u32 offset, u32 value)
++{
++	writel(value, loop->base + offset);
++}
++
++static u32 cpr3_read(struct cpr3_loop *loop, u32 offset)
++{
++	return readl(loop->base + offset);
++}
++
++/**
++ * cpr3_loop_init() - set a CPR3 controller up for a software closed loop
++ * @loop:    loop state
++ * @base:    controller registers
++ * @desc:    loop parameters
++ * @ro_used: mask of the ROs any corner may use
++ *
++ * Controllers capable of HW closed loop time the loop with their mid and
++ * up/down timers and get their HW closed loop disabled.
++ */
++void cpr3_loop_init(struct cpr3_loop *loop, void __iomem *base,
++		    const struct cpr3_loop_desc *desc, u32 ro_used)
++{
++	unsigned int t, i;
++	u64 temp;
++	u32 gcnt;
++
++	loop->base = base;
++	loop->desc = desc;
++
++	/* GCNT == 0 means one reference clock cycle */
++	temp = (u64)desc->clock_rate * desc->sensor_time;
++	gcnt = DIV_ROUND_UP_ULL(temp, NSEC_PER_SEC) - 1;
++	for (i = 0; i < CPR3_RO_COUNT; i++)
++		if (ro_used & BIT(i))
++			cpr3_write(loop, CPR3_REG_GCNT(i), gcnt);
++
++	temp = div_u64((u64)desc->clock_rate * desc->loop_time, NSEC_PER_SEC);
++	if (desc->up_down_delay) {
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_MID_CONT, temp);
++		temp = div_u64((u64)desc->clock_rate * desc->up_down_delay,
++			       NSEC_PER_SEC);
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_UP_DN_CONT, temp);
++	} else {
++		cpr3_write(loop, CPR3_REG_CPR_TIMER_AUTO_CONT, temp);
++	}
++
++	cpr3_write(loop, CPR3_REG_CPR_CTL,
++		   FIELD_PREP(CPR3_CPR_CTL_IDLE_CLOCKS, desc->idle_clocks) |
++		   FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE, desc->count_mode) |
++		   FIELD_PREP(CPR3_CPR_CTL_COUNT_REPEAT, desc->count_repeat));
++
++	cpr3_write(loop, CPR3_REG_CPR_STEP_QUOT,
++		   FIELD_PREP(CPR3_CPR_STEP_QUOT_MIN, desc->step_quot_min) |
++		   FIELD_PREP(CPR3_CPR_STEP_QUOT_MAX, desc->step_quot_max));
++
++	for (t = 0; t < desc->num_threads; t++) {
++		const struct cpr3_loop_thread_desc *tdesc = &desc->threads[t];
++
++		for (i = tdesc->sensor_first; i <= tdesc->sensor_last; i++)
++			cpr3_write(loop, CPR3_REG_SENSOR_OWNER(i), t);
++
++		cpr3_write(loop, CPR3_REG_THRESH(t),
++			   FIELD_PREP(CPR3_THRESH_CONS_DOWN, tdesc->consecutive_down) |
++			   FIELD_PREP(CPR3_THRESH_CONS_UP, tdesc->consecutive_up) |
++			   FIELD_PREP(CPR3_THRESH_DOWN_THRESH, tdesc->down_threshold) |
++			   FIELD_PREP(CPR3_THRESH_UP_THRESH, tdesc->up_threshold));
++
++		cpr3_write(loop, CPR3_REG_RO_MASK(t), CPR3_RO_MASK);
++		loop->ro_mask[t] = CPR3_RO_MASK;
++	}
++
++	if (desc->up_down_delay)
++		cpr3_write(loop, CPR3_REG_HW_CLOSED_LOOP,
++			   CPR3_HW_CLOSED_LOOP_DISABLE);
++
++	cpr3_write(loop, CPR3_REG_IRQ_EN, 0);
++	cpr3_write(loop, CPR3_REG_IRQ_CLEAR, CPR3_IRQ_UP | CPR3_IRQ_DOWN);
++}
++EXPORT_SYMBOL_GPL(cpr3_loop_init);
++
++void cpr3_loop_enable(struct cpr3_loop *loop, bool enable)
++{
++	u32 val = cpr3_read(loop, CPR3_REG_CPR_CTL);
++
++	val &= ~CPR3_CPR_CTL_LOOP_EN;
++	if (enable)
++		val |= CPR3_CPR_CTL_LOOP_EN;
++	cpr3_write(loop, CPR3_REG_CPR_CTL, val);
++	loop->on = enable;
++}
++EXPORT_SYMBOL_GPL(cpr3_loop_enable);
++
++/**
++ * cpr3_loop_set_targets() - program the measurement targets of a thread
++ * @loop:    loop state
++ * @thread:  CPR thread
++ * @ro_mask: ROs the thread does not measure
++ * @quot:    target quotient of each RO
++ */
++void cpr3_loop_set_targets(struct cpr3_loop *loop, unsigned int thread,
++			   u32 ro_mask, const u32 *quot)
++{
++	unsigned int i;
++
++	for (i = 0; i < CPR3_RO_COUNT; i++) {
++		if (!(ro_mask & BIT(i)) && quot[i] != loop->quot[thread][i])
++			cpr3_write(loop, CPR3_REG_TARGET_QUOT(thread, i),
++				   quot[i]);
++		loop->quot[thread][i] = quot[i];
++	}
++
++	if (ro_mask != loop->ro_mask[thread])
++		cpr3_write(loop, CPR3_REG_RO_MASK(thread), ro_mask);
++	loop->ro_mask[thread] = ro_mask;
++}
++EXPORT_SYMBOL_GPL(cpr3_loop_set_targets);
++
++/* Arm the step requests the rail can still follow */
++void cpr3_loop_arm(struct cpr3_loop *loop, bool can_up, bool can_down)
++{
++	loop->irq_en = (can_up ? CPR3_IRQ_UP : 0) |
++		       (can_down ? CPR3_IRQ_DOWN : 0);
++
++	cpr3_write(loop, CPR3_REG_IRQ_CLEAR, CPR3_IRQ_UP | CPR3_IRQ_DOWN);
++	cpr3_write(loop, CPR3_REG_IRQ_EN, loop->irq_en);
++}
++EXPORT_SYMBOL_GPL(cpr3_loop_arm);
++
++#define CPR3_LOOP_TOGGLE_TIMEOUT_US	200
++
++static void cpr3_loop_cont(struct cpr3_loop *loop, bool ack)
++{
++	cpr3_write(loop, CPR3_REG_IRQ_CLEAR, CPR3_IRQ_UP | CPR3_IRQ_DOWN);
++	cpr3_write(loop, CPR3_REG_CONT_CMD,
++		   ack ? CPR3_CONT_CMD_ACK : CPR3_CONT_CMD_NACK);
++}
++
++/**
++ * cpr3_loop_request() - get the step requested by the controller
++ * @loop: loop state
++ *
++ * Interrupts which cannot be acted upon are handled here: they arrive with
++ * the loop stopped, while a thread is still measuring, or with no request
++ * at all when HW and SW got out of sync.
++ *
++ * Return: the requested step, CPR3_LOOP_NONE when there is nothing to do;
++ * the up request wins when both are set. A step has to be completed with
++ * cpr3_loop_ack().
++ */
++enum cpr3_loop_request cpr3_loop_request(struct cpr3_loop *loop)
++{
++	unsigned int t;
++	u32 status;
++
++	if (!loop->on) {
++		cpr3_loop_cont(loop, false);
++		return CPR3_LOOP_NONE;
++	}
++
++	status = cpr3_read(loop, CPR3_REG_IRQ_STATUS);
++	if (!(status & (CPR3_IRQ_UP | CPR3_IRQ_DOWN))) {
++		cpr3_loop_enable(loop, false);
++		readl_poll_timeout(loop->base + CPR3_REG_CPR_STATUS, status,
++				   status & CPR3_CPR_STATUS_BUSY, 10,
++				   CPR3_LOOP_TOGGLE_TIMEOUT_US);
++		cpr3_write(loop, CPR3_REG_IRQ_CLEAR,
++			   CPR3_IRQ_UP | CPR3_IRQ_DOWN);
++		readl_poll_timeout(loop->base + CPR3_REG_IRQ_STATUS, status,
++				   !(status & (CPR3_IRQ_UP | CPR3_IRQ_DOWN)),
++				   10, CPR3_LOOP_TOGGLE_TIMEOUT_US);
++		cpr3_loop_enable(loop, true);
++		return CPR3_LOOP_NONE;
++	}
++
++	for (t = 0; t < loop->desc->num_threads; t++) {
++		if (cpr3_read(loop, CPR3_REG_RESULT0(t)) & CPR3_RESULT0_BUSY) {
++			cpr3_loop_cont(loop, false);
++			return CPR3_LOOP_NONE;
++		}
++	}
++
++	return status & CPR3_IRQ_UP ? CPR3_LOOP_UP : CPR3_LOOP_DOWN;
++}
++EXPORT_SYMBOL_GPL(cpr3_loop_request);
++
++/**
++ * cpr3_loop_ack() - complete a step request
++ * @loop:     loop state
++ * @up:       the request was an up one
++ * @stepped:  the rail moved
++ * @can_up:   the rail can still go up
++ * @can_down: the rail can still go down
++ *
++ * A request in one direction makes the opposite one possible again.
++ */
++void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
++		   bool can_up, bool can_down)
++{
++	u32 irq_en = loop->irq_en | (up ? CPR3_IRQ_DOWN : CPR3_IRQ_UP);
++
++	if (!can_up)
++		irq_en &= ~CPR3_IRQ_UP;
++	if (!can_down)
++		irq_en &= ~CPR3_IRQ_DOWN;
++
++	if (irq_en != loop->irq_en) {
++		loop->irq_en = irq_en;
++		cpr3_write(loop, CPR3_REG_IRQ_EN, irq_en);
++	}
++
++	cpr3_loop_cont(loop, stepped);
++}
++EXPORT_SYMBOL_GPL(cpr3_loop_ack);
++
+ MODULE_DESCRIPTION("Core Power Reduction (CPR) common");
+ MODULE_LICENSE("GPL");
 diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
-index 1f4268b8baf6..575d4409e89e 100644
+index 575d4409e89e..1e410803bcad 100644
 --- a/drivers/pmdomain/qcom/cpr-common.h
 +++ b/drivers/pmdomain/qcom/cpr-common.h
-@@ -1,6 +1,8 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- 
-+#include <linux/bits.h>
- #include <linux/clk.h>
-+#include <linux/math64.h>
- #include <linux/platform_device.h>
+@@ -7,6 +7,8 @@
  #include <linux/pm_opp.h>
  #include <linux/regulator/consumer.h>
-@@ -111,3 +113,34 @@ int cpr_interpolate(const struct corner *corner, int step_volt,
- 		    const struct fuse_corner_data *fdata);
- int cpr_check_vreg_constraints(struct device *dev, struct regulator *vreg,
- 			       struct fuse_corner *f);
+ 
++#include "cpr3-regs.h"
 +
-+/*
-+ * Voltage of a fuse holding a sign-magnitude number of steps from the
-+ * reference voltage: the highest of its @width bits is the sign.
+ enum voltage_change_dir {
+ 	NO_CHANGE,
+ 	DOWN,
+@@ -144,3 +146,86 @@ static inline int cpr_quot_adjustment(int ro_scale, int uV)
+ {
+ 	return div_s64((s64)ro_scale * uV, 1000000);
+ }
++
++#define CPR3_LOOP_MAX_THREADS	2
++
++/**
++ * struct cpr3_loop_thread_desc - CPR3 thread parameters
++ * @sensor_first:     first sensor owned by the thread
++ * @sensor_last:      last sensor owned by the thread
++ * @consecutive_up:   consecutive up measurements needed for an up request
++ * @consecutive_down: consecutive down measurements needed for a down request
++ * @up_threshold:     error steps needed to request a voltage increase
++ * @down_threshold:   error steps needed to request a voltage decrease
 + */
-+static inline int cpr_fused_uV(u32 fuse, int width, int step_uV, int ref_uV)
-+{
-+	int steps = fuse & (BIT(width - 1) - 1);
++struct cpr3_loop_thread_desc {
++	u8 sensor_first;
++	u8 sensor_last;
++	u8 consecutive_up;
++	u8 consecutive_down;
++	u8 up_threshold;
++	u8 down_threshold;
++};
 +
-+	if (fuse & BIT(width - 1))
-+		steps = -steps;
++/**
++ * struct cpr3_loop_desc - CPR3 software closed-loop parameters
++ * @clock_rate:    CPR reference clock rate in Hz
++ * @sensor_time:   time in ns for one sensor measurement
++ * @loop_time:     delay in ns between measurement intervals
++ * @up_down_delay: delay in ns between consecutive up or down requests on
++ *                 controllers capable of HW closed loop, 0 on the others
++ * @idle_clocks:   idle clock cycles between measurements
++ * @step_quot_min: minimum quotient difference per vdd step
++ * @step_quot_max: maximum quotient difference per vdd step
++ * @count_mode:    sensor counting mode
++ * @count_repeat:  number of times each sensor measurement is repeated
++ * @num_threads:   number of entries in @threads
++ * @threads:       per thread parameters
++ */
++struct cpr3_loop_desc {
++	u32 clock_rate;
++	u32 sensor_time;
++	u32 loop_time;
++	u32 up_down_delay;
++	u8 idle_clocks;
++	u8 step_quot_min;
++	u8 step_quot_max;
++	u8 count_mode;
++	u32 count_repeat;
++	unsigned int num_threads;
++	const struct cpr3_loop_thread_desc *threads;
++};
 +
-+	return ref_uV + steps * step_uV;
-+}
++/**
++ * struct cpr3_loop - CPR3 software closed-loop state
++ * @base:    controller registers
++ * @desc:    loop parameters
++ * @on:      the loop is running
++ * @irq_en:  armed step requests
++ * @ro_mask: per thread programmed RO mask
++ * @quot:    per thread programmed target quotients
++ */
++struct cpr3_loop {
++	void __iomem *base;
++	const struct cpr3_loop_desc *desc;
++	bool on;
++	u32 irq_en;
++	u32 ro_mask[CPR3_LOOP_MAX_THREADS];
++	u32 quot[CPR3_LOOP_MAX_THREADS][CPR3_RO_COUNT];
++};
 +
-+/* Interpolate at @f between two set points, like the vendor drivers do */
-+static inline int cpr_interpolate_linear(u64 f_low, int y_low, u64 f_high,
-+					 int y_high, u64 f)
-+{
-+	if (f_low >= f_high || y_low > y_high || f < f_low || f > f_high)
-+		return y_high;
++enum cpr3_loop_request {
++	CPR3_LOOP_NONE,
++	CPR3_LOOP_UP,
++	CPR3_LOOP_DOWN,
++};
 +
-+	return y_high - (int)div64_u64((u64)(y_high - y_low) * (f_high - f),
-+				       f_high - f_low);
-+}
-+
-+/* Quotient change resulting from @uV with an RO scaling @ro_scale per V */
-+static inline int cpr_quot_adjustment(int ro_scale, int uV)
-+{
-+	return div_s64((s64)ro_scale * uV, 1000000);
-+}
++void cpr3_loop_init(struct cpr3_loop *loop, void __iomem *base,
++		    const struct cpr3_loop_desc *desc, u32 ro_used);
++void cpr3_loop_enable(struct cpr3_loop *loop, bool enable);
++void cpr3_loop_set_targets(struct cpr3_loop *loop, unsigned int thread,
++			   u32 ro_mask, const u32 *quot);
++void cpr3_loop_arm(struct cpr3_loop *loop, bool can_up, bool can_down);
++enum cpr3_loop_request cpr3_loop_request(struct cpr3_loop *loop);
++void cpr3_loop_ack(struct cpr3_loop *loop, bool up, bool stepped,
++		   bool can_up, bool can_down);
 
 -- 
 2.47.3
