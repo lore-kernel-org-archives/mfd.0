@@ -1,45 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572220;
-	b=5Z/+2/0WLyJQXG97UFhO1/dAKu0WbY/PTIwcATZM1zj+chUJ9DvkZY0HpNlLs/YUaGkz
-	 Xxg7B/j1a2WVZiQCooKky4PKV0FapzXik4/o7CskcQK77kvUhbMcTSdLAFsw5SERVUFuK
-	 RcsYX7Es327DEMFK86GFBz7FvHtwL52blc0SdulhLTJAbTJ4HehVpxJtNOVroGp8CKMOV
-	 L7w80kNEzQ54gZazCBUD46gz4Yngcky5Q4oz8DvHFR0ByyHULL2qYh4EsmvmKSo6rUT2s
-	 DZCksiaCfxuCZyDklUTZMWChnYL3sEJjlzJkQnE7a1mHWP5WQRr503m4W/ip2wtgkrw==
+	t=1797576618;
+	b=ZqdmKzDKsgtD/010uKyf3zkkFjU05umhZye140R5FL3XyGDjN8C//rrQJGSyYjAo4vk4
+	 AAkKUHJrWBudFIg/wjxkU+4FVfSLE50AXg9alO1Lw/e2Z9p7m77gzwTKGYeR5/KSf1lKr
+	 TDT7O4d3DBW4yCXaU4BdZmxCQ7/dLeTRJomlkvrrU69HgI8uCNpIUGcIT2mT5tdbQH+71
+	 /aRsaseSKplXkpbkcFViEuGEMXgLMPXekyqsDDsfqPGYPcvehPMHqfyglbdPLXiYx7CpD
+	 Z7Am+HyYlgRn638xRVwoXrWzaKRA8chvtTJwLeDkInCUqGKR2VIV9tTOPqsksG0P4BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572220;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=Tn3dkyutsnCGxsCQmRBCrzoPYbJSSF3zIhcEyWXjLZg=;
-	b=RcQA2REaHXswxKTNb7Te4THOxl1Q+004qWAuwYO0iN6CTzQkE0c3dXEHS5cD/XIBK0km
-	 oMR2pnRuCKvNnGgZ4BrOMZ4MF0lVparMXqoDBxM54XBusM7v1IkzB3zlPh+SeMav9tR5Q
-	 dU77O9Y3yQ8LUthbL4YaA3GNplE5X+r/EJIDhxEzFGe+6B/5lK66D+vShFn/jQ7FgRbM1
-	 UmB60ViEBAdgJyVikuXhDLlRYCPu4mTAYz8vUcSgGeB0tZcz+7CnL75xAUDbfDRhVCVqd
-	 H9UB2PK5XUnyBScG0dtHg6sB1X71gROHm3/18qd2ug+xq/85cZz6O0n8db+ydhmF61Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576618;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tJUz7DZbjk2Islzyu9p0LR6y+O4ufmrLezhLN4JuwZM=;
+	b=iZX+vVr7on8iMw0YtG+CuXD3Km5GbhMDD/kTvL2QCYjLKeFg6oN0PHzRj1hHxQghVGi6
+	 PIh+mRyrpP0SLDd8ruXojGIpY7RnzB8y9ecwtz3iLQVhyMIp2MT61/bdfylF2nMa+Ydgp
+	 azG76Z5n7/6Xh/C/nXEXicsMy51tCHolUs4VYeG/aFqDRLTgv974S1Cxf2IFx3g/ctJdp
+	 Ku6nbtM8THKC2mlaQ1XlRvfYNPgQslaptrq3qJsZyyyutwOkXH4IGV6lQh50cfrl3AyHB
+	 oLs727nFqG4ZtYgX7/zayP9taZ4H2vF+kW6A4g5FgpXXejzJj+hS4OaCHDFhNUopk4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bez2jsik;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=jzVTiuPz;
+	arc=none smtp.remote-ip=92.121.32.54
+Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FE0606A31D;
-	Fri, 18 Dec 2026 05:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA89606A32D
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 06:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BA89606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bez2jsik
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFA81F000D9;
-	Fri, 18 Dec 2026 05:36:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572220;
-	bh=Tn3dkyutsnCGxsCQmRBCrzoPYbJSSF3zIhcEyWXjLZg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=bez2jsiks/lbW/ccCjz8I4ff+pUsGIyM4vIZpSxnpXY00X41TPYqi2hOIkgY8j3fx
-	 gCiXI8tsEvAhI4PBVh1w/85HNTRrVqHn8Z3Kb7flIf49OdoNkuT1iZhXkwoV5dPAh/
-	 BaarTZcEJodqmZ+SvLl7C/Bh71u9Py3eBS4Hj1UdbV6JeUJGDmhIkbKTMQ6vP303nm
-	 rafTJd3S+IKL6o+00NMCpj5e9dfyMrh2UIomZB5dVzGd1fMFJxOhHYGn0fMI2ambvi
-	 MmOyIoEsTRgItjnrzAo/hBerG+kWQyOfQH7JZKLw9QyHcjuW7vcvrCgFezlghLBjfQ
-	 REVnfOOc2d4/A==
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=jzVTiuPz
+Received: from localhost (localhost [127.0.0.1])
+	by inva129.nxp.com (Postfix) with ESMTP id DB19E600008F;
+	Fri, 18 Dec 2026 07:50:15 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva129.nxp.com ([127.0.0.1])
+ by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id gHthp48iXjyI; Fri, 18 Dec 2026 07:50:15 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva129.nxp.com (Postfix) with ESMTP id 16CE160000A3;
+	Fri, 18 Dec 2026 07:50:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 16CE160000A3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797576615;
+	bh=tJUz7DZbjk2Islzyu9p0LR6y+O4ufmrLezhLN4JuwZM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=jzVTiuPz/bq7lG40ohnQAC79FRugasV/S23NUDztuovPi9sSL53+L41lY0i8AhipV
+	 02aasDy/8VLYFYHUyAhY8JUlv9OZE2C0q2k0WXvp0qvLZJa3nf6pJ8ZQY1yw2EMAqm
+	 kML8j3SNJsvAu/0HmcDT77ikEVtMlCOizDZWQk9DuH2DMbEZgV1UW/wUegK8hA6GT6
+	 9Qd/+AUiL+4vEz3aka6E0PRmfTohpaUcGcJoDgmHD8yB3a5wxf4k1KRikB1IfLVGYW
+	 nJ2u0Ra0BE72pqw38NlR4TH0l14ng7xyaA99w/gIpFhOiyZ9sJ3spZvO/HYC2U7mbS
+	 6rOFr2TGVtGqA==
+Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id DB8AA18000AC;
+	Fri, 18 Dec 2026 14:50:13 +0800 (+08)
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: linux-kernel@vger.kernel.org,
+	linux-i3c@lists.infradead.org,
+	alexandre.belloni@bootlin.com,
+	broonie@kernel.org,
+	mfd@lists.linux.dev,
+	lee@kernel.org,
+	Frank.Li@nxp.com,
+	lgirdwood@gmail.com
+Cc: vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	aman.kumarpandey@nxp.com,
+	Lakshay Piplani <lakshay.piplani@nxp.com>
+Subject: [PATCH v24 03/11] i3c: master: Track device address slot ownership
+Date: Fri, 18 Dec 2026 12:19:56 +0530
+Message-Id: <20261218065004.3915317-4-lakshay.piplani@nxp.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -49,68 +85,214 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 01/18] dt-bindings: iio: adc: add
- samsung,s2mpg10-meter
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, 
- Juan Yescas <jyescas@google.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, kernel-team@android.com, 
- linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-1-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-1-662d53412758@linaro.org>
-Date: Fri, 18 Dec 2026 06:36:56 +0100
-Message-Id: <179757221647.23741.7251651991411829190.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-17 22:34 +0000, André Draszik wrote:
-> The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
-> measures current and power using a multiplexed 12-bit ADC. Its inputs
-> are the outputs of the PMIC's buck converters and LDOs, and three
-> external rails per PMIC, each sensed across a shunt resistor. The power
-> meter also measures the voltage on the VSEN_P pin of each external rail
-> and the battery voltage. Up to eight inputs can be measured at a time.
-> 
-> Add a binding and specifier header for the power meter covering optional
-> channel labels, shunt resistors on external sense inputs, and consumer
-> references. All outputs of the PMIC's regulators can be measured
-> without further description. A channel node gives an internal rail a
-> label, or describes an external rail's label and the value of its
-> shunt resistor. Consumers refer to a measurement of an input using two
-> cells.
-> 
-> samsung,s2mpg11-meter does not use samsung,s2mpg10-meter as a fallback
-> compatible because S2MPG11 has a shifted meter register map (an extra
-> control register shifts BUCKEN, MUXSEL and LPF registers, and moves
-> LPF_MODE from CTRL4 to CTRL5), a different set of internal regulators
-> with different current and power scales, and lacks S2MPG10's DSM offset
-> trim registers.
-> 
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
-> ---
->  .../bindings/iio/adc/samsung,s2mpg10-meter.yaml    | 124 +++++++++++++++++++++
->  MAINTAINERS                                        |   2 +
->  .../dt-bindings/iio/adc/samsung,s2mpg10-meter.h    |  74 ++++++++++++
->  3 files changed, 200 insertions(+)
+i3c_master_put_i3c_addrs() releases address slots based on the addresses
+in the device descriptor, which is not proof that this controller ever
+took them.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+i3c_master_attach_boardinfo() copies boardinfo->static_addr into
+info.static_addr after the slots were taken, so detaching a device frees
+a static address slot it never claimed. Freeing it while its real owner
+still uses it lets dynamic address assignment hand the same address to a
+second device.
 
-Best regards,
-Krzysztof
+boardinfo->init_dyn_addr is only the address firmware prefers, not proof
+of ownership. A device may never receive it, and the slot may instead
+hold an I2C device or an address another driver reserved on this bus.
+Releasing it on detach drops a reservation this controller does not own.
 
+Record the slots actually acquired in i3c_master_get_i3c_addrs() and
+release exactly those. A static address slot that was already taken is
+not recorded, so the pre-reserved init_dyn_addr case still attaches
+without claiming ownership. i3c_master_reattach_i3c_dev_locked() gives
+back an old dynamic address only when this device is what took it.
+
+With the slots now released on detach, i3c_master_detach_free_devs() no
+longer needs to release boardinfo->init_dyn_addr separately.
+
+Also stop dereferencing dev->boardinfo unconditionally in
+i3c_master_get_i3c_addrs(). A device discovered through dynamic address
+assignment has no boardinfo until i3c_master_attach_boardinfo() runs.
+
+Fixes: 9da36a7ec421 ("i3c: master add i3c_master_attach_boardinfo to preserve boardinfo")
+Fixes: 3082990592f7 ("i3c: master: Fix miss free init_dyn_addr at i3c_master_put_i3c_addrs()")
+Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+---
+ drivers/i3c/master.c       | 71 +++++++++++++++++++++++++++++---------
+ include/linux/i3c/master.h | 10 ++++++
+ 2 files changed, 64 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+index 1be196661b92..ec2fb8c1925e 100644
+--- a/drivers/i3c/master.c
++++ b/drivers/i3c/master.c
+@@ -1885,24 +1885,48 @@ static bool i3c_master_i3c_dev_present(struct i3c_master_controller *master, uns
+ 	return false;
+ }
+ 
++/**
++ * i3c_master_put_i3c_addrs() - Give back the address slots of a device
++ * @dev: I3C device descriptor being detached or rolled back.
++ *
++ * Release only the slots this controller acquired for @dev. The addresses in
++ * the descriptor are not proof of ownership: a static address may have been
++ * copied in from boardinfo after the slots were taken, and an init_dyn_addr
++ * the device never received may belong to an I2C device or an address
++ * reservation made by another driver.
++ *
++ * Context: The caller must hold the bus lock.
++ */
+ static void i3c_master_put_i3c_addrs(struct i3c_dev_desc *dev)
+ {
+ 	struct i3c_master_controller *master = i3c_dev_get_master(dev);
+ 
+-	if (dev->info.static_addr)
++	if (dev->taken_static_addr) {
+ 		i3c_bus_set_addr_slot_status(&master->bus,
+-					     dev->info.static_addr,
+-					     I3C_ADDR_SLOT_FREE);
+-
+-	if (dev->info.dyn_addr)
+-		i3c_bus_set_addr_slot_status(&master->bus, dev->info.dyn_addr,
++					     dev->taken_static_addr,
+ 					     I3C_ADDR_SLOT_FREE);
++		dev->taken_static_addr = 0;
++	}
+ 
+-	if (dev->boardinfo && dev->boardinfo->init_dyn_addr)
+-		i3c_bus_set_addr_slot_status(&master->bus, dev->boardinfo->init_dyn_addr,
++	if (dev->taken_dyn_addr) {
++		i3c_bus_set_addr_slot_status(&master->bus,
++					     dev->taken_dyn_addr,
+ 					     I3C_ADDR_SLOT_FREE);
++		dev->taken_dyn_addr = 0;
++	}
+ }
+ 
++/**
++ * i3c_master_get_i3c_addrs() - Take the address slots a device needs
++ * @dev: I3C device descriptor being attached.
++ *
++ * Claim the slots @dev is about to use and record them, so that
++ * i3c_master_put_i3c_addrs() gives back exactly what was taken.
++ *
++ * Context: The caller must hold the bus lock.
++ *
++ * Return: 0 on success, or -EBUSY if an address is in use.
++ */
+ static int i3c_master_get_i3c_addrs(struct i3c_dev_desc *dev)
+ {
+ 	struct i3c_master_controller *master = i3c_dev_get_master(dev);
+@@ -1918,12 +1942,17 @@ static int i3c_master_get_i3c_addrs(struct i3c_dev_desc *dev)
+ 		 * equal, allow this case to pass.
+ 		 */
+ 		if (status != I3C_ADDR_SLOT_FREE &&
+-		    dev->info.static_addr != dev->boardinfo->init_dyn_addr)
++		    (!dev->boardinfo ||
++		     dev->info.static_addr != dev->boardinfo->init_dyn_addr))
+ 			return -EBUSY;
+ 
+ 		i3c_bus_set_addr_slot_status(&master->bus,
+ 					     dev->info.static_addr,
+ 					     I3C_ADDR_SLOT_I3C_DEV);
++
++		/* Only a slot that was free is recorded as taken by this device. */
++		if (status == I3C_ADDR_SLOT_FREE)
++			dev->taken_static_addr = dev->info.static_addr;
+ 	}
+ 
+ 	/*
+@@ -1941,15 +1970,18 @@ static int i3c_master_get_i3c_addrs(struct i3c_dev_desc *dev)
+ 
+ 		i3c_bus_set_addr_slot_status(&master->bus, dev->info.dyn_addr,
+ 					     I3C_ADDR_SLOT_I3C_DEV);
++		dev->taken_dyn_addr = dev->info.dyn_addr;
+ 	}
+ 
+ 	return 0;
+ 
+ err_release_static_addr:
+-	if (dev->info.static_addr)
++	if (dev->taken_static_addr) {
+ 		i3c_bus_set_addr_slot_status(&master->bus,
+-					     dev->info.static_addr,
++					     dev->taken_static_addr,
+ 					     I3C_ADDR_SLOT_FREE);
++		dev->taken_static_addr = 0;
++	}
+ 
+ 	return -EBUSY;
+ }
+@@ -2056,9 +2088,15 @@ int i3c_master_reattach_i3c_dev_locked(struct i3c_dev_desc *dev,
+ 		i3c_bus_set_addr_slot_status(&master->bus,
+ 					     dev->info.dyn_addr,
+ 					     I3C_ADDR_SLOT_I3C_DEV);
+-		if (old_dyn_addr)
++		/*
++		 * @old_dyn_addr may name a slot owned by something else, so
++		 * only give it back if this device is what took it.
++		 */
++		if (old_dyn_addr && old_dyn_addr == dev->taken_dyn_addr)
+ 			i3c_bus_set_addr_slot_status(&master->bus, old_dyn_addr,
+ 						     I3C_ADDR_SLOT_FREE);
++
++		dev->taken_dyn_addr = dev->info.dyn_addr;
+ 	}
+ 
+ 	ret = i3c_master_reattach_i3c_dev_controller_locked(dev, old_dyn_addr);
+@@ -2463,13 +2501,12 @@ static void i3c_master_detach_free_devs(struct i3c_master_controller *master)
+ 
+ 	list_for_each_entry_safe(i3cdev, i3ctmp, &master->bus.devs.i3c,
+ 				 common.node) {
++		/*
++		 * Detaching releases the slots taken for the device, so
++		 * boardinfo->init_dyn_addr needs no separate release.
++		 */
+ 		i3c_master_detach_i3c_dev(i3cdev);
+ 
+-		if (i3cdev->boardinfo && i3cdev->boardinfo->init_dyn_addr)
+-			i3c_bus_set_addr_slot_status(&master->bus,
+-					i3cdev->boardinfo->init_dyn_addr,
+-					I3C_ADDR_SLOT_FREE);
+-
+ 		if (i3cdev != master->this)
+ 			i3c_master_free_i3c_dev(i3cdev);
+ 	}
+diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
+index d58070a72a49..81ea4be996b0 100644
+--- a/include/linux/i3c/master.h
++++ b/include/linux/i3c/master.h
+@@ -215,12 +215,20 @@ struct i3c_dev_boardinfo {
+  *	 code should manipulate it in when updating the dev <-> desc link or
+  *	 when propagating IBI events to the driver
+  * @boardinfo: pointer to the boardinfo attached to this I3C device
++ * @taken_static_addr: static address slot this controller acquired, or 0.
++ *		       Not the same as @info.static_addr, which boardinfo may
++ *		       name without the slot having been taken.
++ * @taken_dyn_addr: dynamic address slot this controller acquired, or 0. An
++ *		    init_dyn_addr is only a firmware preference.
+  *
+  * Internal representation of an I3C device. This object is only used by the
+  * core and passed to I3C master controller drivers when they're requested to
+  * do some operations on the device.
+  * The core maintains the link between the internal I3C dev descriptor and the
+  * object exposed to the I3C device drivers (&struct_i3c_device).
++ *
++ * Only an address recorded in @taken_static_addr or @taken_dyn_addr is given
++ * back on detach, so cleanup cannot release another device's slot.
+  */
+ struct i3c_dev_desc {
+ 	struct i3c_i2c_dev_desc common;
+@@ -229,6 +237,8 @@ struct i3c_dev_desc {
+ 	struct i3c_device_ibi_info *ibi;
+ 	struct i3c_device *dev;
+ 	const struct i3c_dev_boardinfo *boardinfo;
++	u8 taken_static_addr;
++	u8 taken_dyn_addr;
+ };
+ 
+ /**
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.25.1
+
