@@ -1,108 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578292;
-	b=fsRDbjw2OINRIqK4U/72y0ELZPfO7GOYi7KQobEnMhT2uvUVmYyUk/wWdRJELLK/8TaP
-	 WXEsN1wi0DPMEQO1WulBYH8jyeydESHvaKT76d3BEbONZUvSiMk5iA1j4m1lCQO2Vx/cY
-	 n0VLc+ZzNJu4paqETWsFNpDob7u6SkLYLX5MnRU2iij0J37OVUwDaN+x7rtbLZepoFa82
-	 OSNqzdSPQytv5WzfbX2glBIb2UgZTvPOymh3y7V2I7qrxZkAaDkCZYvWH8tajci63CRTh
-	 MatVRu9mkMpuxnL7w5sheRytaVgGEf+w30VeQcn18WsK1RIzfz7Yz9c8XwfD5fzQ1Dw==
+	t=1797582297;
+	b=KI3XP3QFxnkWNZwhxm5/xlkoz1ETzL1qfNZTF9wMx2M8lWsGdFw1uMAidIpy1A1eBfPm
+	 h9I8q2sdd6Jsj77d2/0cQCsk4Yrpc22zL+e1XgN48h5LoeFuUkh/ty8xqcPifSSiePThL
+	 D6RgVreEWQ7sqryBSP7RqLxNgA5B3TbR4n/iPLkEQN1/IGg3fQc315PeW6UFyyMLZDhLA
+	 oGBpxeSP6M01IAW7sKtLuIkn21+zkszb627PEdjfIHPJfaXUYVEN2yaHesQWZtFmJYMUN
+	 QNUMwLuuuai5JC2n5aI3YALH58EqLlD3J2sTxJyg1QkssfobQ2ru767GUDB/AqlGBdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+ykbfpjaQUT7Unnc0RrJ3dBKgJQbBpfd/FxzHWZS7/Y=;
-	b=S5pwbgO7tWBgQbAgVJgYiMT8mnEB5DV+b6GN6tgfoLdbIxcMkG/rqOpUyfhtpjVJjaSb
-	 uC9iIGyxFSybZM0cP3uTxd3a5WD5MA1lEKCP7lE4Xd0AvmobyoB8TPzwb92SwYKX8aM1e
-	 g70p/tqeMz7kcB8WBStI5PaJHZTj5PCybHEo4fftgxazscQzSo+B30S5IvZmbcWW2sC6Z
-	 VMBUVg79u0ooX0lr06PAMrV5f094ye13Gw+1hN1BKvdRd4knK1Q1p6BRm5XdSqEvMyHHS
-	 DtXwNDmfKqdwcLBEz++LsSCXQWaKH5K7R8r7uodjK4/uOHGYXT/40GBpSlULCEhm8Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582297;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ofsMr33oJ/4QxHd7bByYV0XAG6SbbjPFX/lNXEX/c5Q=;
+	b=ltZ9LNw2n3/BVbJKb11mYilpZ52ZJEbvL5gHTkQ7QG0ar5vyxvc833FGNFhGkqQG45UX
+	 KO1Z7K1SDk5G+6h84XvxhtjdEvc5GzBjAE+rJmXRGgziFbjKW32+BIfwDjEmo+8lbiUo6
+	 cV6/KOoKFcPWMOiiKu+NP+jLiNCF0psrxnSrMuMGcjQXpER+s6oKjarsk/Vui7XwMBMYx
+	 5pl+YJexy7ORYRyvpDmLDXVjW2HXo5kkRLtaCUd8wdtoXGG7PEL8UTVhB3hXzfMqGl2nV
+	 AkYe9xe95lP4gyxffZxJ2UkV/1WL8tYfymHfPvcX24L/n0GGMJ1WU6jE4CyqCM8dmyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RYuqp86R;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8W20tRn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9896606A332
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 07:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9896606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBCA606A32E;
+	Fri, 18 Dec 2026 08:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RYuqp86R
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1235768f8f.1
-        for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 23:18:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797578290; x=1798183090; darn=lists.linux.dev;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+ykbfpjaQUT7Unnc0RrJ3dBKgJQbBpfd/FxzHWZS7/Y=;
-        b=RYuqp86Rc8AFHfhvflGDLHFYILK/Md/mtOEO83OT+zysBJckksI8MpEo18HvIydVoZ
-         itE1+Y2Y0qDuaXb8r70ZPNOhbb/2wf2IDzAhMapGNq8iIABkOa5906d1CSljku8sJUdB
-         Bt9+z7zOt+ER5Sdg6mhy1amXPrgxjgAyJhsxz3KKs7zb4vWRl1lX0e8QG2c/F4Kj4gaL
-         yJCFkZnIOuqrAnYeM9lY9DrATixDd7uCrFJd1ofEzR7884MsW0ulPpA4fhyTr1mVidQK
-         aKdvtDItuxfn7xMS7IyRcFDLJwTVFJl01ShGzom69466ZMw1ue6MURaYRAoQjxpJjI/8
-         /PUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578290; x=1798183090;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ykbfpjaQUT7Unnc0RrJ3dBKgJQbBpfd/FxzHWZS7/Y=;
-        b=LeZcxPNCV6iFVfIGBZ7jsTtDkhiBOsnV2bDv09uJmIqUVvorETTFfDp+tZR+IyBplh
-         FbFklTVcxK600+tJR62Eie+KJAvQnas9lcLePXjZpLvR1WSBj5Vr0PDNPNIM894Uwj8S
-         Jf14jzKiSAsVdSlJtlnJYqJgejDwr4RmCMKnxYyo4y73Wj84/rsq9zbqaHr94/mGAwgm
-         Emz0yvnUzAh3+GMk9iO3+sM45gp3Dxaath9cuhATY3LsVBFMaAsr2P4atvQEGX66WbiK
-         /d71nZyb3A8Zfq2MzP7Gp1uXW2fv2ZUNjWj4kwQz2b4tJ4sPqbIBUYki8Ie94aQFr84P
-         Px8w==
-X-Forwarded-Encrypted: i=1; AL+hErE3/AAhsfiv1bv99MUNYv6BxOF+mMBiJ8mVg/6U9yXfH0YGvfGhonUBe6+UaOfb7XZfsvE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHHNtJGI+q+as7eHKbqmyrvZaZNI5aJ1KJQQFKa6HVYIZ/m4Xmx
-	V787yG5IpTC3K2j7UiRCZQyglLrwR8D2IQYhNAqrdrytxeVxtmKpkL2CMkftSUeZ7ME=
-X-Gm-Gg: AZFdTZd85FMovzLqLL2ilrXhtZuxXYr9/iB265fZoYYydUZPP+riCI/5juwmz3FGp+K
-	vfx92eYVQpWW2O5SZtsVkQ5nKfdR6LEtCM22OUt7+wM0lbYQ4WVPY7A0r3dupJaK4PoOxMy4lmI
-	71zTuWetZuvrWpQMto1I28JmDpdExc44Z2LX8zuqCPvJf3YKs8h8jwRhiwyqbjJtfXwNY8LsHHz
-	Px22lf6CratlG6XpyUKj9llMskCWo+yIWlX8FGExRpV3uo+cnfO8gNUS5A8MRhldys7BNl4g003
-	FAJcV+5qgm5TbHRBGR4429mH5uB49UmMpC7Ke580EjNg0fCJ8THbZHHljtYZA0D2XnVOX4JnZ00
-	goxIi89xYt12/GHNBEgEZRivKDL3qyugt096RzvyEqVSKEBDIlrhd+w9YU+5ymaGIBd4BI3VIkt
-	Eo6JzjrtNEZ45djle0nW7or3PosO2ekWiELSHCcf1iibE370lR7iDUTGaRkrZAN8AXiZEChmS0+
-	DFWZocaySiUbCcs+e6leiOWEUhZIqG7HxuW/PRds3Aa4tahcGmnhiME734oeF86p2s9W0zbBkc2
-	vRgoEwkgHc4RCfyc8+13+g6+Zb5llKh+wwrIWRD0YRm3Iw46oQ4WtHXaLNa5OO7cncbfQQ8IBM/
-	H
-X-Received: by 2002:a05:600d:1c:b0:4bd:7f34:689d with SMTP id 5b1f17b1804b1-4bd9e0c085cmr58858425e9.25.1797578290109;
-        Thu, 17 Dec 2026 23:18:10 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm16518380f8f.42.2026.12.17.23.18.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:18:09 -0800 (PST)
-Message-ID: <658e25bfa6561bf7c7eac1dcf87faed14da9784b.camel@linaro.org>
-Subject: Re: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David
- Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=
- <nuno.sa@analog.com>, Andy Shevchenko	 <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Peter Griffin	 <peter.griffin@linaro.org>, Tudor
- Ambarus <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Vincent
- Guittot <vincent.guittot@linaro.org>
-Date: Fri, 18 Dec 2026 07:18:50 +0000
-In-Reply-To: <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
-	 <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
-	 <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8W20tRn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087241F000D9;
+	Fri, 18 Dec 2026 08:24:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797582297;
+	bh=ofsMr33oJ/4QxHd7bByYV0XAG6SbbjPFX/lNXEX/c5Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n8W20tRnWO9274gDTkzkPtUp8Tfw6BzcTvndUYtyx0cUfKfSXvi5dg1dZM6iGls2l
+	 umPi9usB1BpGcLENqPkWd3jGgDDI52eM5S0VmZNKFHwfuocGe++bMgzydgPRUgecaX
+	 ksKh2QzjgYbiqmqkhyLcwv7fe37RnPiRLgbOGVdobsPTQCH7BlFn3IpT/dHf9+TIhu
+	 yGaxuLrQ6pJ/9dd2JNo6JXzjW4+YFjIl1EFwXnqOdW6fCUcgorw5DMjANbIz9+Pwjp
+	 h5tXHh1+mtC8Y3N5AhzMHy89kuanocVJss0X9KcWPl/TIu9Toq7IjQyw11uQ+ExSyV
+	 BoHi+cPgzQG5Q==
+Date: Fri, 18 Dec 2026 09:24:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Message-ID: <20261218-taupe-chimera-of-recreation-d858ae@quoll>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -112,31 +67,113 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
 
-Hi Andy,
+On Sun, Dec 13, 2026 at 10:20:55PM +0530, Venkat Yadlapati wrote:
+> The MediaTek MT6375 is an I2C power management IC for single cell
+> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
+> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
+> 
+> Add its binding, with the ADC described inline as it has no properties
+> of its own, and the header with the ADC channel numbers.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
+>  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
+>  2 files changed, 173 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> new file mode 100644
+> index 000000000000..fe35df90ac02
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> @@ -0,0 +1,148 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/mfd/mediatek,mt6375.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: MediaTek MT6375 SubPMIC
+> +
+> +maintainers:
+> +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> +
+> +description:
+> +  The MT6375 is an I2C power management IC for single cell battery devices,
+> +  with a switching battery charger and its USB OTG boost, a coulomb counter
+> +  fuel gauge, a USB Type-C and Power Delivery port controller with BC1.2
+> +  charger detection, and an ADC monitoring the system.
+> +
+> +properties:
+> +  compatible:
+> +    const: mediatek,mt6375
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  interrupt-controller: true
+> +
+> +  "#interrupt-cells":
+> +    const: 1
 
-On Wed, 2026-12-16 at 01:43 +0200, Andy Shevchenko wrote:
-> Nice, but please, split this most likely AI generated code to a few phase=
-s.
-> Start with bare minimum to support one type of the device (I see there ar=
-e at
-> least two supported) and add feature-by-feature in a form of a patch seri=
-es.
->=20
-> 1700 lines is hard to review from scratch.
->=20
-> Also make a commit message readable, and not a Dostoevsky novel.
+Why do you need to represent internal device routing - like ADC channels
+and interrupts in DT? We don't do this for I2C devices.
 
-I thought it'd be nice to have all the info. Anyway, I think the new versio=
-n
-is easier to digest.
 
-> While deleting the code for this email to be shorter I briefly looked at =
-it and
-> it is not so bad, but due to length it's hard to review.
+> +
+> +  wakeup-source: true
+> +
+> +  adc:
+> +    type: object
+> +    additionalProperties: false
+> +    description:
+> +      ADC monitoring the battery, charger input, system and USB Type-C
+> +      voltages and currents, and the battery and die temperatures. The
+> +      channel numbers are in dt-bindings/iio/adc/mediatek,mt6375-adc.h.
+> +
+> +    properties:
+> +      compatible:
+> +        const: mediatek,mt6375-adc
+> +
+> +      "#io-channel-cells":
+> +        const: 1
 
-Thank you for having had a brief look nevertheless. Version 2 is adding
-this driver more incrementally.
+No resources here, so this should be folded into the parent node.
 
-Cheers,
-Andre'
+> +
+> +    required:
+> +      - compatible
+> +      - "#io-channel-cells"
+> +
+> +  charger:
+> +    type: object
+> +    $ref: /schemas/power/supply/mediatek,mt6375-charger.yaml#
+> +
+> +  gauge:
+
+fuel-gauge
+
+> +    type: object
+> +    $ref: /schemas/power/supply/mediatek,mt6375-gauge.yaml#
+> +
+> +  tcpc:
+> +    type: object
+> +    $ref: /schemas/usb/mediatek,mt6375-tcpc.yaml#
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-controller
+> +  - "#interrupt-cells"
+
+Best regards,
+Krzysztof
+
