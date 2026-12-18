@@ -1,94 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797611695;
-	b=yuGGNPDAiZhA9njBCK+d0EL4R0XMVzaxtaqVQn70wyqyhakpZfpKANWdphaiQl2zDSgZ
-	 Y3v0/YmKfmFWQoxhtlJjbqPgLVMQq8GpSDUwXkkevDp1ck4FZb1orzjr2vOQAjERj+q3s
-	 sZ3N6cqcvm4PIvvCeeagFLCpRxtlGbNzrcNAAY5zVwp1MoEZYKUY4SMfI4XfnTH2pLykQ
-	 GaPeX9ojNUHV2GpETtLu4HBrVkrkwAq2u7HPWvCOzcJgv55ClXeaxpOMbhIU12mCXYKNS
-	 jW2cw79X3UcB8R0GyAI3ZKhc0pDj4vhQ38nRtAhWog7vmsf2XvLG4kvLd7JXGz8rBEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611695;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sFV89rxH//VKxnwmOYdpmms65cYJdLe1sk+JQB0BDSY=;
-	b=yFbJm0+pu9w5susEs1c/FoMTN0OnmuMaB++j6/K1H6MsvUFWmGYl01xj1DvIcPWNJ54O
-	 d1YA0BWxqGQqpRFAQ2gbPU6Gn2nk6F2ssOvZq7Ca+ZWSWmsbx3aUKQ56QpNxuXCfejHw1
-	 e853wxNDZZlvVQVpGtoYknzthz3HL/6AUS6tcQcaBH4SxrsByhVn/Dmmc2QSrfxDO4j9a
-	 WGoJOd6A6hzZTkFvn2qfuKvHNecw539yW9a795hMRBwPHG90zwy3ibHP9AQkN/n0zprbK
-	 M13o2+L4uuTE81c1WHqEGmK/oYbzeOMGPQRZ7pu91fWMGU2iQNFgOQpFKeS9FM41FTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UjdOFGo1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.63
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013063.outbound.protection.outlook.com [40.107.159.63])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797611993;
+	b=Zkr46XZBKj5rr5aPDRLW12boLgFVY54tXHPlSdgt6zQBJY6JrrsIRiIs9wBcYsfOaoeo
+	 YN2d/ByLM6gPvH1yfCwXucsXrR6WYp07itov944ToMhdWytDCzOUAx51vNyRXjfuKWPfk
+	 6YNMHQU2q40MxS25easlGACMwtKZ8w4mcyodqxvujT/YJ7e73keR2VoaFn55dOIPyE9dd
+	 SDkeLNlK/xyp/nV2VIEHGNkMV7BL0tq2SVmnhrFtVPHX2XAbaTp3wgQrOWQYT3HXvJ97X
+	 NCBLrscJXGBDBeeYD6acQbnEwVbiPkb38oIgKfKjzlJuqPI0hkKpeEyjxwhTgSLKMQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611993;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+	b=5JJnek+1WcdbqC3vMXu04+SJ89N0xUlje3di8XrO3MCTOtEf5NyM20BvO0pvPdxwy4Ml
+	 vuLAgFDHm37AAl4Qo2Uh2YEVqeydt11LE6+2aJ9I+cTWYE/fjYC3TON7ox/YhrLof4j+x
+	 lNiHtdCWPDh59CKPVLfmH5PQBhw+v/3nxTfmO8EzlOtJrMu3n2XhwxQWRhAi02eQbmYUS
+	 rTh7RlqBqjlxjF7uxPylFyJ+Im/D1xmq3CRKVrRe6hII/LYSf6aaxkbxYgtJHhOhKW8bw
+	 GkL2hsCMFQrleKMWw5TfpTygac/3bMmv/U1v0aS5tzsHq4xLZOBBmLwvZC25yVbLNAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=219lEqI6;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EDF606A32E
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 16:34:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EDF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33EA606A337
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 16:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C33EA606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UjdOFGo1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NR4Fj4SnbJlbJVMcM8MjkyCTr3BuO4/KtbpR8PfDXPgoGrshICFsO3jIxKboRu7VsI/hhrtzkVR8Z8LkAqj9UOAA9Tt7x3DJHo6c/SSX0PN31xALbmMwyCggriT0OmnrWRoUIab5D5s9lucbt0A8UPD8n93iHC5L3UyaRV559pRwsgE/aRAy88i7Te7l5DpbN5BIVqTtdgvYyZ9yCJYuuAvoGM0PtEut0LMN2T+Bc+b/Hp9MCKjCLlI1Wz/YFNmlNsj/IE8DXnA431HZI7kPWWwnnzmb0GPP1ssEUSx6+cZxfS4tWeH5P/Nbk1ePqTQCzzpiuc4WqspZAYgAQGyUnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sFV89rxH//VKxnwmOYdpmms65cYJdLe1sk+JQB0BDSY=;
- b=Y4qRGC/yOQkm9DKuoOQ6sh7ylIUEYCv7eR/BhsHX7Q0wHN/4zR+qkQYCDRKgTARF3YV/iQxH45PqjUCZz0eiulFEQcPQrBQkcPjiv46OO+8iXwMSB9m+pQATsOr1vMdYRIq1ieB9KhppFE2Jj8vAeC90XrkHOrhBpqBrqTp3cA8N4fEaUjykT5LUJAppb9uz0h/9Updo4b0A2mTw19gdu/q7JpGz7o83P9KF3s9oiolPqhuTkyaOL6iyeJ8rq21QvY8+5JNF23PiYPIXL7aWt4pCuvLarrR798N2j266p3E7mIte9s2hkF0U2SvjVvn01BZvKpORbksNa4pSYYuJRw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sFV89rxH//VKxnwmOYdpmms65cYJdLe1sk+JQB0BDSY=;
- b=UjdOFGo1KFI75y1QyBZUFk4ry8ospvx1DZfK0FeM1DS+1SYiM+nmwbUzIN2fu1/TjsGeeTiAVqzr7SCvwI3U2k8ujtZqRiVrDq5A7Qo5CuH1BypzXEgFYU5mNu1nur/FtKDHIXhcE4hlEN9o6DYuRaiaJm3JClGrIZcn9rFU9fooZOeSnjIvluP09vK+0VQCpFBu3qgFJZ6+cYJQxW2PL6fhjhuotfq7Fzg7n3XfpMPwtEjZHArK/8XV3O1D9s8AhwNlKfX7NvjSdYOPMwPMJvF0lWflVV2BNEBxdNlLE0CmblvHAnVbyiaO5D3E/Izt0spdVc+KmVmsAQ0lOkhb1w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB10567.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 16:34:51 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 16:34:51 +0000
-Date: Fri, 18 Dec 2026 11:34:43 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Lakshay Piplani <lakshay.piplani@nxp.com>
-Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
-	alexandre.belloni@bootlin.com, broonie@kernel.org,
-	mfd@lists.linux.dev, lee@kernel.org, Frank.Li@nxp.com,
-	lgirdwood@gmail.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com,
-	aman.kumarpandey@nxp.com
-Subject: Re: [PATCH v24 04/11] i3c: master: Separate firmware parsing from
- bus validation
-Message-ID: <ayVgo80euAwWXgTA@lizhi-Precision-Tower-5810>
-References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
- <20261218065004.3915317-5-lakshay.piplani@nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218065004.3915317-5-lakshay.piplani@nxp.com>
-X-ClientProxiedBy: PH8P222CA0023.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:510:2d7::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=219lEqI6
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5990c7b0cdso28414766b.3
+        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 08:39:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797611991; x=1798216791; darn=lists.linux.dev;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+        b=219lEqI6smBd2fwU+Ng0FGWV5DD/iphw/0mCEZbB1bSK00wrYRT1Mnq8NIwC8oa8tW
+         3ppFPWqy4gGozGnTzLMFs6QHpIsuRDTX7w/cpL/6Q+4utDnzeLnvAfriTuH67NJsPZ5D
+         NlJ8Z3Pum/o5DHW8CvrUa40UatuyFhp9ZS/pqJpEX0SyCPicu7Sx1Pg+LzB1wVTWzRfD
+         dDM5GTEPi0BGbK7ZfgZeO3Qm3BZO6sH+sBpMMWfVYRkLPaeQC0eeNFVOWi4lUcDxbCJK
+         /96lluuaNMs49zrRuH2EDET5j+9HueUbkmu//l9CLOEjX9Vicic2iVvR/tldWG/fa90e
+         R2nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797611991; x=1798216791;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+        b=tLCoEtFBMZVARVg4rRtSFf/U47r8yp2DHH8x61sOUK1KOnivsPlYbgOtVkiV8EiY1W
+         FkuE/uSxY/qqSOYmdguCcji2xLgqgPYZRba7ky437F5vgB1TrrCvku0p58qV9wqc0kQz
+         8jz9aSy7MFQmYPgIAIdMDrFqoOg1qQthiM+G8jfrQtn10EynHLdYco7dqlMuWhqlO7my
+         KytMi1rFmc8OtagZ4dDPwL4MAPqI9Sv43RszbLYkMGW/UCKsM5KpmbjrkDqUcslqK8Mn
+         I68d1SgoFSmrG98SVNj++kyCiloxiXpl7d6BwPp+OLvXGcpLiqHYP3+z4PdsjVR68k1Y
+         DLXA==
+X-Forwarded-Encrypted: i=1; AL+hErG+0mA6oL+uITRSqih69Z1y3uvr+Nxl8IbESnEXgEO4TuH9duHyNDBqymjQ7hf2BnB05KE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG6Ytmz12ekjC5oV729A9iYnjZjBcQfqakNjgBwPZDfEXbqGhGg
+	7L2Qf8PueJfTJYwsyaj43KQVeQMeoFTj0LGzJty5a576S3zKRuZaLJnCmK/N9P1upjA=
+X-Gm-Gg: AZFdTZdNsJW7ddlrIPEn4dbzLG+T7nsWKqt1iHu26uExU0F64ria6ZTPInkXmjI4OGu
+	ax5D78LAifflIp5IwvPu4Nn7yuOQELCmuU73F+AUgMl17r5gmT4B+3Z6Wyg9dte4L9Z6Vni1CtZ
+	R+OG2AR6DUb4FOzGbz3QstETvppH0aSfp5o8GctyWDiHLKeLy3p15LMbqCtn+c1hKsFKw4Ek+SV
+	BWD3n041Vpcz+0ll2W4ghErMTCP7MoDWlZcgFPLOPUSkZVxsYiBg9zg9C6BHKLhzHiSvDKKtx6u
+	C+Ff6468VCRD6sB9xbsVEHjSZ0Xh6Gjk12zM++KgcPjEj+QTRBqRkrK/3z9oooPIRDqi4jyih5q
+	dzNKpTn0zqJXl09JD4JX4Cg8Wnoby/UVkgFvg6egh5SUA3rICYb/ts3HCkWhTWpEAQpb6v1o1t6
+	QGa7FYAcrX9X2wYyN6vly80Rwr7nXYEzT2u4SB1Sh6oWC0HLXHilqtw5ir2SebJ0iUjfTXLLgBt
+	K5xEwy3d5SnbCspMu9p2Yvap+ZQcl9jyaSuKBj9LjrLguZHvrlUnwbLOvOKCS6eHOjbTaMBtGzG
+	+8VZcVCYyXSFNKKTP3y7h95oUYUx3ynRIHr1qlQLQ+dpGNXNZjWZ3EKJSpGJy4VAfLR6+M8+Cj6
+	U/DLc/DejBSB7BMJvBQpXtwWJYtMw
+X-Received: by 2002:a17:907:3c8f:b0:c55:92a2:9136 with SMTP id a640c23a62f3a-c56a37589a8mr451362666b.37.1797611991245;
+        Fri, 18 Dec 2026 08:39:51 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f122e1sm273991466b.83.2026.12.18.08.39.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:39:51 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Fri, 18 Dec 2026 17:39:39 +0100
+Subject: [PATCH 1/8] dt-bindings: mfd: qcom,spmi-pmic: Add clock-controller
+ to SPMI device types
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -98,345 +94,60 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB10567:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: aaa84005-9980-4d85-99b3-bc2159393150
-request-id: a5d836ee-9b10-45ca-7179-08df5d24d6d2
-X-MS-Office365-Filtering-Correlation-Id: a5d836ee-9b10-45ca-7179-08df5d24d6d2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|19092799006|366016|1800799024|5023799004|4143699003|56012099006|11063799006|261009221727099003|261009220027099003|261009223027099003|261009223327099003|261009221227099003|18002099003|22082099003|261028144727099003|261102130727099003|261026140227099003|261026121527099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	SM+sWR/DN9cBz4VYyHXCWP0sXpU8rg62rDqVfmGkkAdyWmnz6PhJEruVC7Eq3PaNJBi2IGM6TIYnrVLwZxjtnVevnwTD3XEkVUo4uhVriZY+Q2VkkgHFnm8osAvoagFUaCgUTxCV5sr1rvUUsE+QRVWkPlhWB1ZwxjYhwtQEddXL9BSIB6Fm3zaAu1xw/ARasryEn+SeUoe2/vrtP0aqmZXQ7kXHKxjbx5Z1zQJRvNi8QTXqq0Qu6A1oWh4DN+MUbrur6nj5H6KxeLtPhTKahaoZPu35kXoy8lNHhzbsq4rjVEMlU2PlGZ/uBgTMIEO47awtY4yiToBXOehR4ioC6oo7QSGgnycw3e1rUmu2uTqzD87g0N1NSpACF1KX9i3YzgGUWzgFGARCv7FRRm1CwUGHegqx4m7SJkZZYdFJz174br9MgS7hg2zpVz29K4v5mFyf604KRnTx2UPRHisqGe6vigCPlquDCMSJaGsZDLIs9Jiv4DZg72mYG4V16Mosj1hBftZg474ER00f1E2d1E2aEgv05BoWuVVhA6RQWxWVZkV7DEeKCegZW8i7a+p1ILL1mqsgaxqbYCymqfi5+37RrhMqwbfYR8J4F8PMl6kSdX+ZPmz4IPIoeLaL/rwl2JPkmAmFPIfxLbekb+OEUE5fuVoP9Y+WqSpb5Kvb4Og=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(19092799006)(366016)(1800799024)(5023799004)(4143699003)(56012099006)(11063799006)(261009221727099003)(261009220027099003)(261009223027099003)(261009223327099003)(261009221227099003)(18002099003)(22082099003)(261028144727099003)(261102130727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?mKAfdi5yhN6NmR+8Ey9zz2Jy/5mq3Ope9gbP9R1+IEbg5TsvBYcqR+cSF2bv?=
- =?us-ascii?Q?8O+YCyVYlFqcpV7IXp0IKOMRzKyhNh5SBQ0+uljbZJXLeDFC478oou/W5JIe?=
- =?us-ascii?Q?3nMpn9uj2noByMMi/NGUrOxjr0HzG04faWczX68Dg0e7KhTGJcwaYaz01E2t?=
- =?us-ascii?Q?J3YglQwleXMiGQfMXuxwTwVfOJ2ISOmgz+VCTWFG4i2qnMVJWqVGUW5IfcYW?=
- =?us-ascii?Q?mVPnsSJlfTDixd7oiokOnCgCGOr9q6rK/opUh5gmr6gnQ50NyVnb7/OQN+B/?=
- =?us-ascii?Q?rkAKmfkWhDJe4+wFOk853eUM2PsHdOOOVMzkCNLOds98PTTUOxZhuyLGHyZ7?=
- =?us-ascii?Q?Jqm8pq+h6Ge365aZMbL/WunGESZ4Pg7KRFHdU6GQzxPSo3JVaM8B7rBeCx/D?=
- =?us-ascii?Q?I0bwA8kpoETkuojfWVMH9WIkoRTv04/l7CZmJbvCSrU8sHOu10Lf2N9a94Qv?=
- =?us-ascii?Q?d/3tpfBqVfPLei30AeAOJ7pF6izHCZUWqw3XTa+HiPwQyMTeOLmerEP06mSW?=
- =?us-ascii?Q?Vb8mISQNnMG1MCW6V840SjJWsybhsuT7YNx3WNH7gpZnswGqUUZ7zLIoWFWE?=
- =?us-ascii?Q?FbbKQx7tb6z/q4oGAVmVA6uwUu5L8m7I/mC+1u2VRA936SxK8uEpt9c8G2Ol?=
- =?us-ascii?Q?6SYIv6Wirz8yE6PsLLqudUWJCut+9DNnT58+24x7DS0XgF208pNrA1MDI0BH?=
- =?us-ascii?Q?GzwK4/ehkUxgEATygUypy/ip72rdfHIuAo5o0osG6y2dQi2mg4yBLVRs4XZE?=
- =?us-ascii?Q?BIvCUssYpWrF4NF/3uqC7WxwifO2VK+rdfC5zYJnNmnaOtsDVt0vd8PbQ7lp?=
- =?us-ascii?Q?Ng9SgBh4tz52q0di1WB4myAai8EFijyjaeHsuHSlXHgkPjlwWDqGD6sZqP4Y?=
- =?us-ascii?Q?zAcW3mM9uuYGTs80gzPLqvqXYQ1Iqk2qdOjBOBx5WRyprKv2kAYdW31tUvEa?=
- =?us-ascii?Q?Z9wj3aoG8nzHice5kl3HFNP7ppKh9ZZbQNKxO2M6V94dAw7PLqEHRXWSbSF/?=
- =?us-ascii?Q?TOsur6lCIlij3npDtfHPhccoAM4e6T28dpINUYvitYndQ5SnSRd36GwK0Br0?=
- =?us-ascii?Q?GneLVm+0mHw4U3R0N8BqASQ8KCgJTVZ7yFUDUjj6+5/ejkEuY9rKolI4t6It?=
- =?us-ascii?Q?ukwNh7N/h/JGiprX3JES9Ro+aS5pXKDoQlJTUrRjSlPwdV2cmYXgPkAidG0R?=
- =?us-ascii?Q?Wx6Xy7G7WzNb6uAY5Da77UQymT8vgvv5FNsAxQzTZng/CgMUmrQrvmZEqguE?=
- =?us-ascii?Q?5CWdZcHa5yc0rHkCwknqrxl4yj4MlMQwxHZsCnnQASnUJoOmgZ7+0rZGTTX8?=
- =?us-ascii?Q?5eakF7e0jkwoUvYk6Egf7j5HqT/EZ3PAr7Xd8ed0iOVH1KSM4W+45WNEm+sC?=
- =?us-ascii?Q?Plmt1PEQPPyxC6Qxum58nAj/Cz62nPPebBpjzBP9icFbE1lqjFkJuH1FxgTq?=
- =?us-ascii?Q?m0RcFROJPLWJ1DbgSGeH5PtWpiiAirkbmoX46Lyh86su8j61vXmTkRwC99wh?=
- =?us-ascii?Q?evRnNMl7ayP6Iwa4ZPAYxrRUiCNiJJHOXZiDFgJuyWC9xe512AfLdtD5m/Gl?=
- =?us-ascii?Q?8Do7VURZe/+KFSsNESKbuSx1qv6LUnVmS2YWpT7cggwLwmCbl66QWvS+KLD2?=
- =?us-ascii?Q?0vykRLsrFWFL5NeguuV15IaNeAYr/ztjKGtznfzPO1PnG+OEDTpzBXaEQh1s?=
- =?us-ascii?Q?5L3DzKWMdfgRNTeWxH73aa8H04D1wvcN8gC1VHMe5eoyKgXdOzBeMobHeqSJ?=
- =?us-ascii?Q?Of66KDYyD4umRqB2TbYHdd6cD6yr954R/W6S40a1eHnIv1gJ+kOq?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a5d836ee-9b10-45ca-7179-08df5d24d6d2
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:34:51.5488
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QiWiy0FERPLgQCqARXUZhlkXJJSaa/C1G2WPNL0HrAySrU48xEplLsxTKXCfwgVbKBLFm3vBsDMe1JVDdfcbu4avKOQapDTM4ME2abcIZglKkhnz+GJfwFTHrlzlZSKd
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10567
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-px8618-v1-1-ec6569ea3b1c@fairphone.com>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+In-Reply-To: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797611989; l=930;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=ZuvFJ5rE2dsYcoRfIZO+6ep+Vr9H7Q8d6P0f/pKM0yE=;
+ b=Y/H6G9mvAHq1MFLcmCSodl5O17zDU2OVi2je2e7bY2Hy5Pjaxocb6dMyOUGYPYZoRM150V6Pv
+ Qc42S790btlDO7/MiDurnFU02lfVJE6NaqT8RZlcJWe4FzWv/CtCNxZ
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-On Fri, Dec 18, 2026 at 12:19:57PM +0530, Lakshay Piplani wrote:
-> i3c_master_add_i3c_boardinfo() both reads a firmware node and checks the
-> result against the bus it is building. The reading half is useful on its
-> own: a driver may need to know which addresses a firmware node asks for
-> on a bus it does not own, before any slot for them exists. An I3C hub is
-> the first such consumer.
->
-> Split the firmware reading into i3c_master_parse_i3c_boardinfo(), which
-> touches no bus state, and leave the address checks in the caller. The
-> caller also keeps updating master->addr_method, which describes how that
-> controller discovers its own devices.
->
-> Report the "assigned-address" property through a separate parameter
-> instead of inferring it from boardinfo->init_dyn_addr. The two differ:
-> SETAASA overwrites init_dyn_addr with the static address, and a device
-> that requests nothing gets 0, which is indistinguishable from an explicit
-> 0. U32_MAX means the property is absent, so a caller can tell a requested
-> address from no request.
->
-> Also extract i3c_bus_addr_is_reserved(), which answers for an address
-> rather than for a slot, so it can be used before a bus exists.
-> i3c_bus_init_addrslots() now walks the address space and asks it instead
-> of open-coding the same rule.
->
-> Preserve the existing address validation rules, including checking the
-> static address slot only when a static address is specified. Address 0
-> continues to represent the absence of a static address.
->
-> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-> ---
+Add the clock-controller name for spmi-clkdiv to the allowed subnodes.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+ Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
->  drivers/i3c/internals.h |   6 ++
->  drivers/i3c/master.c    | 175 ++++++++++++++++++++++++++++------------
->  2 files changed, 128 insertions(+), 53 deletions(-)
->
-> diff --git a/drivers/i3c/internals.h b/drivers/i3c/internals.h
-> index 24f67fef65bd..fc62109af882 100644
-> --- a/drivers/i3c/internals.h
-> +++ b/drivers/i3c/internals.h
-> @@ -20,6 +20,12 @@ void i3c_bus_normaluse_unlock(struct i3c_bus *bus);
->
->  u32 i3c_dev_supported_xfer_modes_locked(struct i3c_dev_desc *dev);
->
-> +bool i3c_bus_addr_is_reserved(u16 addr);
-> +
-> +int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
-> +				   struct i3c_dev_boardinfo *boardinfo,
-> +				   u32 *assigned_addr);
-> +
->  int i3c_dev_setdasa_locked(struct i3c_dev_desc *dev);
->  int i3c_dev_do_xfers_locked(struct i3c_dev_desc *dev,
->  			    struct i3c_xfer *xfers,
-> diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-> index ec2fb8c1925e..6cd6e73645d4 100644
-> --- a/drivers/i3c/master.c
-> +++ b/drivers/i3c/master.c
-> @@ -502,23 +502,46 @@ static int i3c_bus_get_free_addr(struct i3c_bus *bus, u8 start_addr)
->  	return -ENOMEM;
->  }
->
-> -static void i3c_bus_init_addrslots(struct i3c_bus *bus)
-> +/**
-> + * i3c_bus_addr_is_reserved() - Tell whether an address is reserved by I3C
-> + * @addr: Address to test, which must be within %I3C_MAX_ADDR.
-> + *
-> + * A property of the address itself, not of any bus, so it also answers for an
-> + * address firmware describes before any slot exists.
-> + *
-> + * Return: true if no device may use @addr.
-> + */
-> +bool i3c_bus_addr_is_reserved(u16 addr)
->  {
->  	int i;
->
->  	/* Addresses 0 to 7 are reserved. */
-> -	for (i = 0; i < 8; i++)
-> -		i3c_bus_set_addr_slot_status(bus, i, I3C_ADDR_SLOT_RSVD);
-> +	if (addr < 8)
-> +		return true;
->
->  	/*
-> -	 * Reserve broadcast address and all addresses that might collide
-> -	 * with the broadcast address when facing a single bit error.
-> +	 * The broadcast address, and all addresses that might collide with
-> +	 * the broadcast address when facing a single bit error.
->  	 */
-> -	i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR,
-> -				     I3C_ADDR_SLOT_RSVD);
-> +	if (addr == I3C_BROADCAST_ADDR)
-> +		return true;
-> +
->  	for (i = 0; i < 7; i++)
-> -		i3c_bus_set_addr_slot_status(bus, I3C_BROADCAST_ADDR ^ BIT(i),
-> -					     I3C_ADDR_SLOT_RSVD);
-> +		if (addr == (I3C_BROADCAST_ADDR ^ BIT(i)))
-> +			return true;
-> +
-> +	return false;
-> +}
-> +EXPORT_SYMBOL_GPL(i3c_bus_addr_is_reserved);
-> +
-> +static void i3c_bus_init_addrslots(struct i3c_bus *bus)
-> +{
-> +	unsigned int addr;
-> +
-> +	for (addr = 0; addr <= I3C_MAX_ADDR; addr++)
-> +		if (i3c_bus_addr_is_reserved(addr))
-> +			i3c_bus_set_addr_slot_status(bus, addr,
-> +						     I3C_ADDR_SLOT_RSVD);
->  }
->
->  static void i3c_bus_cleanup(struct i3c_bus *i3cbus)
-> @@ -3207,6 +3230,82 @@ i3c_master_add_i2c_boardinfo(struct i3c_master_controller *master,
->  	return 0;
->  }
->
-> +/**
-> + * i3c_master_parse_i3c_boardinfo() - Validate a firmware node description
-> + * @fwnode: Firmware node describing an I3C device.
-> + * @reg: The three "reg" cells of @fwnode.
-> + * @boardinfo: Returns the addresses, PID and assignment method of the device.
-> + * @assigned_addr: Returns the "assigned-address" property as firmware wrote
-> + *		   it, left untouched when the property is absent. The caller
-> + *		   must initialize it to %U32_MAX. This differs from
-> + *		   @boardinfo->init_dyn_addr, the address the device ends up
-> + *		   asking for: SETAASA replaces that with the static address,
-> + *		   and a device that asks for nothing gets 0.
-> + *
-> + * Fill @boardinfo in from what firmware says, without consulting or modifying
-> + * any bus state. This makes it usable both to create boardinfo and to find out
-> + * which addresses a firmware node needs, which an I3C hub has to know about a
-> + * device on a bus it does not own.
-> + *
-> + * Context: Any. No shared state is read or written.
-> + *
-> + * Return: 0 if @boardinfo was filled in, or -EINVAL if firmware does not
-> + *	   describe a usable I3C device.
-> + */
-> +int i3c_master_parse_i3c_boardinfo(struct fwnode_handle *fwnode, u32 *reg,
-> +				   struct i3c_dev_boardinfo *boardinfo,
-> +				   u32 *assigned_addr)
-> +{
-> +	u32 init_dyn_addr = 0, static_addr_method = 0;
-> +
-> +	if (reg[0] > I3C_MAX_ADDR)
-> +		return -EINVAL;
-> +
-> +	boardinfo->static_addr = reg[0];
-> +
-> +	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
-> +		boardinfo->static_addr_method = static_addr_method &
-> +					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
-> +
-> +	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
-> +		/*
-> +		 * When a device advertises both SETDASA and SETAASA, an explicit
-> +		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
-> +		 * SETAASA so it is not used for this device.
-> +		 */
-> +		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
-> +			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
-> +
-> +		if (init_dyn_addr > I3C_MAX_ADDR)
-> +			return -EINVAL;
-> +
-> +		*assigned_addr = init_dyn_addr;
-> +	}
-> +
-> +	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> +		/* For SETAASA, static address is taken as the dynamic address. */
-> +		init_dyn_addr = boardinfo->static_addr;
-> +	}
-> +
-> +	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
-> +
-> +	/* For SETAASA devices, validate the static address instead of PID */
-> +	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> +		if (!boardinfo->static_addr)
-> +			return -EINVAL;
-> +	} else {
-> +		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
-> +		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
-> +		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
-> +			return -EINVAL;
-> +	}
-> +
-> +	boardinfo->init_dyn_addr = init_dyn_addr;
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(i3c_master_parse_i3c_boardinfo);
-> +
->  static void i3c_master_put_boardinfo_fwnode(void *data)
->  {
->  	struct i3c_dev_boardinfo *boardinfo = data;
-> @@ -3259,70 +3358,40 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
->  	struct i3c_dev_boardinfo *boardinfo;
->  	struct device *dev = &master->dev;
->  	enum i3c_addr_slot_status addrstatus;
-> -	u32 init_dyn_addr = 0, static_addr_method = 0;
-> +	u32 assigned_addr = U32_MAX;
->  	int ret;
->
->  	boardinfo = devm_kzalloc_obj(dev, *boardinfo);
->  	if (!boardinfo)
->  		return -ENOMEM;
->
-> -	if (reg[0]) {
-> -		if (reg[0] > I3C_MAX_ADDR)
-> -			return -EINVAL;
-> +	ret = i3c_master_parse_i3c_boardinfo(fwnode, reg, boardinfo,
-> +					     &assigned_addr);
-> +	if (ret)
-> +		return ret;
->
-> +	/*
-> +	 * The bus is still being brought up, so every address firmware
-> +	 * describes has to be free. "assigned-address" is checked as firmware
-> +	 * wrote it, so address 0 is not read as "no address requested".
-> +	 */
-> +	if (boardinfo->static_addr) {
->  		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
-> -							  reg[0]);
-> +							  boardinfo->static_addr);
->  		if (addrstatus != I3C_ADDR_SLOT_FREE)
->  			return -EINVAL;
->  	}
->
-> -	boardinfo->static_addr = reg[0];
-> -
-> -	if (!fwnode_property_read_u32(fwnode, "mipi-i3c-static-method", &static_addr_method))
-> -		boardinfo->static_addr_method = static_addr_method &
-> -					(I3C_ADDR_METHOD_SETDASA | I3C_ADDR_METHOD_SETAASA);
-> -
-> -	if (!fwnode_property_read_u32(fwnode, "assigned-address", &init_dyn_addr)) {
-> -		/*
-> -		 * When a device advertises both SETDASA and SETAASA, an explicit
-> -		 * dynamic address selects SETDASA (MIPI DISCO prefers it); drop
-> -		 * SETAASA so it is not used for this device.
-> -		 */
-> -		if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETDASA)
-> -			boardinfo->static_addr_method &= ~I3C_ADDR_METHOD_SETAASA;
-> -
-> -		if (init_dyn_addr > I3C_MAX_ADDR)
-> -			return -EINVAL;
-> -
-> +	if (assigned_addr != U32_MAX) {
->  		addrstatus = i3c_bus_get_addr_slot_status(&master->bus,
-> -							  init_dyn_addr);
-> +							  assigned_addr);
->  		if (addrstatus != I3C_ADDR_SLOT_FREE)
->  			return -EINVAL;
->  	}
->
-> -	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> -		/* For SETAASA, static address is taken as the dynamic address. */
-> -		init_dyn_addr = boardinfo->static_addr;
-> -	}
-> -
->  	/* Update the address methods required for device discovery */
->  	master->addr_method |= boardinfo->static_addr_method;
->
-> -	boardinfo->pid = ((u64)reg[1] << 32) | reg[2];
-> -
-> -	/* For SETAASA devices, validate the static address instead of PID */
-> -	if (boardinfo->static_addr_method & I3C_ADDR_METHOD_SETAASA) {
-> -		if (!boardinfo->static_addr)
-> -			return -EINVAL;
-> -	} else {
-> -		if (!I3C_PID_MANUF_ID(boardinfo->pid) ||
-> -		    (boardinfo->pid & GENMASK_ULL(63, 48)) ||
-> -		    I3C_PID_RND_LOWER_32BITS(boardinfo->pid))
-> -			return -EINVAL;
-> -	}
-> -
-> -	boardinfo->init_dyn_addr = init_dyn_addr;
-> -
->  	ret = i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode);
->  	if (ret) {
->  		devm_kfree(dev, boardinfo);
-> --
-> 2.25.1
->
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d888383..05fe2b7f44f4 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -165,6 +165,10 @@ patternProperties:
+       - $ref: /schemas/power/supply/qcom,pm8941-coincell.yaml#
+       - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+ 
++  "^clock-controller@[0-9a-f]+$":
++    type: object
++    $ref: /schemas/clock/qcom,spmi-clkdiv.yaml#
++
+   "gpio@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
+
+-- 
+2.56.1
+
