@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547685;
-	b=sD6JY1dSFIMNCdBDaYJHxyIn9CydI6u277mJRzMb0XZ5djtAFyLpRDFir+HoPeH3qj+R
-	 FPbIE/xpVu0yLjD5g5lHuDbVLHVI9/u3J+FUbfAYGfkZoz6WyynrulriFh09Yo8W67x3R
-	 eVmc1d2sB6qVSaShehL8SWaSmFBBKKhDgfTuy9vD1MWhedeNXQCEPEUErKMuC/Z/cMzEc
-	 ku1nB05xm5U+NXYPNyXSPh8n2XA0L5RParF29SegfOiYM+6nSx/lNPMvlikFKuQXRDDj2
-	 Tmh2+J9bYAI2QbfhUae9O4u4oIw9zbx9uNEmeFCXdrA4eCvzkjtFZ1p/NAcE7w++XBg==
+	t=1797553434;
+	b=Ty3Mfj/z7BD6dma0uAmXCg9NSYV3s1rnXbFBYYaAVB+b8FbllqtLbOqlXQv0VaBahXyh
+	 1mBuGX8P/pjH0CVfcRAP1Y5bxeNU06CcfjlgukBkqXO3pV3SsH/QHneiEfBf6ZJ0+EU2u
+	 Ey4TpdRpVx/peA99qwLVIphZwcwJRHQOToOy59F/w1Fh1nWuxRdnJMZkrehP18OBnhPhH
+	 GwthjvvG30lKVvidzPHWR54YKYs5XiGQgCmmCtdcLcb6htVG38fKky6gnOKpcaOunY8bo
+	 NzvgxwY4+PirLrjcL+n4KAzuRlzDKDcZGYSk9rodM32ZfCLKjKUXNBwixraNxfYuiSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547685;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RVHUnwyhC7zwlYep4X1413hRy4OIvlnx02SwlFip2nI=;
-	b=Q6nOh7g4VCzPsuzfWG93VE21NvQ3iHowCIm+omOR7fuIeXEnYisihwckZUHrR2So9G0M
-	 K6HNRVbO9+0z/+ucUFYxUpzpsHvRwOmlsJrdaDQb6jKNgh3dpLIVfHgotT7RohJ9W6P/S
-	 Pf8pYQ0Cq45Yn7qQYz+JH01elhbYEwLkBnykgYD1UFbOMe+vOxHTWzZboRjkbyXs8hji1
-	 HADdk6+k/ySpwzIZI/7IA0O9Xco0+RlaSTord7cVDtmgvI8ygo8DpgvrQQjjZ+9Ld2D/A
-	 AklCSAMo4GOlwq4qnRzEyXUDwGD+tFhS5pCuoy3jZQj3MA6acRAuh+K6DDuIzAibTBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553434;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
+	b=Yd1unFJl0Jq2g1W90pKtjXExoCK4wQzMDKOcaGkWdPvtQEMwGaOn5EHb8EBIkWfzSNxJ
+	 0qieWek13dOcgp3QUdsHXTF0v6HDzucRY00SR8IYI1cSrAsLZDE1aboVkTMY+7x9PHEv0
+	 +4eXdAa15gc0N2SvDwcYaCDrSQChm0wNosMsKXXwlBqetMBH6Q+sl07MTtrAfWvXw7wlf
+	 HZRMToGwg/cXr7wbWPndGnJxY8leyYnx3zRYR8SHiAYwIAZWjFq6xB3FBDO4UjjkzK6C4
+	 9Lmbw8wt0YPRit5miG/WCQtKGCqxny/cjx2xnmH585yDOxUVRWPRL2LvZsCgI3DgGuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ro9S6If6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C4EA606A32D
-	for <mfd@lists.linux.dev>; Thu, 17 Dec 2026 22:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E36606A32E;
+	Fri, 18 Dec 2026 00:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ro9S6If6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A081F000DA;
-	Thu, 17 Dec 2026 22:48:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553C61F000E4;
+	Fri, 18 Dec 2026 00:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797547685;
-	bh=RVHUnwyhC7zwlYep4X1413hRy4OIvlnx02SwlFip2nI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ro9S6If6JbJUg1zy2BWbKTwmM3hfBV+FE2+mwnGNUooWWUDhEupPeXpQe+cOEF252
-	 PLVacmKimT7UB3tF/1s0H6WJPVIVWxA0Z6pRMFw+amW3w95Ix0bJwaObmowcKk+yIS
-	 XoG6EhAm4DL51w4mXKaZ/LjB4a+IXHMJJaWHSpweMrLzbYQj4tu1Qxudpx61AxjobE
-	 OS6844uEAvTAbf6otYrQQfI59xa8/BDeLjrftdtak+vqA7+vf4Nru1RJjw10gWES41
-	 KfqJ02i1gWOKyA/dP5Pu7Q1lllVhdXQYhndCqF4rim2dK/RpLz78oRpIx0meRqwA98
-	 JZVm5PfloswoA==
-Message-ID: <sashiko-outbox-276349@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 00/18] iio: adc: add Samsung S2MPG10/S2MPG11 power
- meter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797553434;
+	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Qh2SaYtU/4ah2Nyxin52uG+IiNaWuccSLymbSZzE+ep6IhZ1GInhOOkIk7QSOwW0y
+	 3T9XH7YlWrkHx2hdaxOI/ql6XmBHlhMnJ+IAktJvXICQjXs314AFRyoR3Xm7czTzvy
+	 AA9G6kSZTi0TJJpZ0K916TCTBA215cxaLvrMVj4xlKtJR6Qz0/NJU4jlJRjY+g4PpR
+	 HvEVr7kTlq4DZhbtQjL9X7bIsbR43nR+IdW1/BnUBWS4UUTSI312WpPbZ1uQkzCYwv
+	 bIvX5hIPGT9PJVhm/uIyxneXxvWZxYjWvTn+Aa7BKgR+ElfrTOovk/DA62fHke3vyi
+	 shuu8BMFxMpEA==
+Date: Fri, 18 Dec 2026 01:23:50 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev, driver-core@lists.linux.dev, 
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <ayR9AIL9lgiDPs8w@zenone.zhora.eu>
+References: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,27 +62,47 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 22:48:04 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
 
-Sashiko has finished reviewing this 18-patch series:
+Hi Cesar,
 
-- Patches 1-6, 10, 13, and 15-18: no issues found.
-- Patch 7 ("iio: adc: s2mpg10-meter: add external shunt channels"): 1
-  potential issue (1 Medium)
-- Patch 8 ("iio: adc: s2mpg10-meter: apply DSM offset trim worka..."): 1
-  potential issue (1 Medium)
-- Patch 9 ("iio: adc: s2mpg10-meter: add sampling frequency control"): 1
-  potential issue (1 Low)
-- Patch 11 ("iio: adc: s2mpg10-meter: add accumulated energy chan..."):
-  1 potential issue (1 High)
-- Patch 12 ("iio: adc: s2mpg10-meter: add suspend and resume support"):
-  2 potential issues (2 High)
-- Patch 14 ("iio: adc: s2mpg10-meter: add S2MPG11 support"): 2 potential
-  issues (2 High)
+On Tue, Dec 15, 2026 at 12:27:13PM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
+> 
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
+> 
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> 
+> Move device_remove_software_node() after platform_device_unregister()
+> so the secondary software node link stays intact until the child
+> driver and any sub-devices have been torn down, while still detaching
+> cell->swnode synchronously before mfd_remove_devices() returns rather
+> than deferring to platform_device_release().
+> 
+> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+> acpi_unbind_one() moves the secondary node attached by this device
+> onto dev->fwnode and clears the shared fn->secondary, so the
+> subsequent device_remove_software_node() drops the reference taken in
+> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+> so device_remove_software_node() clears the secondary node directly.
+> 
+> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Detailed reviews have been sent as separate replies to patches 7-9, 11,
-12, and 14.
+Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-s2mpg1x-od=
-pm-v2-0-662d53412758@linaro.org
+Thanks,
+Andi
