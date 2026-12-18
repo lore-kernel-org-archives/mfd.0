@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635178;
-	b=4y7K7Qecv8Nnta/QPfVCQGYwF1S8RK0uveSEzkR5/7l95+c1VmReHyW1fBc/qyL8OJcf
-	 HrE8BkHwTcMTrOoOJIbUarXUV6cI1czy2lv71qpM8KE/IwabE3c9D0MPMxTow7AytnJx5
-	 rfQzuMZCkyw171I9gajVsq8nqMmD4clREt41y54rIOrky1sHQ1ECCXTyh6bGp5cGJbQtr
-	 ofvldE5klfkG6UcZdq7bXxnO8Q9pY8DwL/8tlTJ+VTiEI2xlmhP/vzMtL2S3xB0UfJmdR
-	 7llOfU+Tiv3LhomCvxiCtT2ey4iLBVopsb6U8jatcTCVhP6yWqsjIOavjDNyTOkdRew==
+	t=1797635189;
+	b=ElShigHZPjpfXh50OTrqA2+cSkwZK3OSFNrVIoC4lOTjfw8tVerrAeAs+frDdmd9QM/M
+	 oIj9t5TBoaGhP91VqN8IjZ4A73Jnpa7pev+uhmpe1EcaNbwmsD0dez3Il2uWFHnVT93s3
+	 9HBBOM5O0eORNsvuGufAV5JxjScdAuB6jlMkICua8tITu19EltwRoaBjJnSEPFWdFFW1v
+	 yhbgBo16PKYF8ieTOQKX2ChUtYm7QFHPN3iBSOrb+mqszvoWg8OJng7yU355WgG5G3xRJ
+	 ocAEncmP8tJc9T87keAb7C5EjVxUk6V0/PLLs3WZ9FCZ8h2bEyBWfwhdKhk36dyMRZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635189;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=X7cVdbZSCGHQwZSJKglRddon8GxRD6C5OdkcKy9URIk=;
-	b=wHGRKhRlQynUIzxajRvZxurr/MZKL0ssM4aqHj+K/bpiYAIG1sJb7sVSqe6smIDJLGzz
-	 U4IhJu3QMAiT2S0e8hKW9WD3fUPbThOnWmiqDC9rpuX2ExmToZo4nlQ9G2yd3GrRvkj0A
-	 vGS1FLUOLNN9YwL6driqozZUvBBhQ1zkaheno1T7Fu3jGxOd17ztY2e0Lyc6jfo/WET+J
-	 0z1zN8IfSIYhiytZcc0z3Wv008JV+u+18kJaA+PNFIYToRCWPlBPMsARA7Iz/wZd7cXR0
-	 L0KypqPA0zEXkbLOKVQCC/gRPlmaPSTR+dNSXdOMzizuJLgek8bR0tER8Nk7LQ3HUnA==
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=1oNOklJOn56nAcRSHrHdbDoD1JhCkL/T9A1Q4+usY2c=;
+	b=DdMH7JOvAM9UTkKqwKvYDKv9HkITtPjddQsyQ0SXWRFR4U7v6ufX4WbA6Nz97vbtyN4z
+	 3AV2VBlkcET7XjlfUFLtd0lE4v3SKGHZriFYskBRnJOR60x9SABLuK2p98p6G4iKIh0Vj
+	 w9QYVDf7ErAt8u4DppckSQvfm6k3tjjS8h4X8PxTA2fcgFbSFUv9UKfAMDp/zY/7jP0eh
+	 Wdu9+41UN/r6+LD14PXfgFJJ15Fjex6UN0JOn4wIEn9ZbVATCcWpeYWRbzI61J1lQ/6Qw
+	 K+eNMzQ+oyvE91m+TnrVb5k/6Fg61pY0TRYY2/8an7CwG9qJMWu0ZqoFbNvuw6iKrBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f5j8F7Uj;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=foqhi6Wl;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="N/IiOqvH";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N7rFbk98;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFE7606A682
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:06:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FFE7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351DB606A683
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:06:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 351DB606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f5j8F7Uj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=foqhi6Wl
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQXPT331589
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:06:16 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N/IiOqvH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N7rFbk98
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQbPk665616
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:06:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	X7cVdbZSCGHQwZSJKglRddon8GxRD6C5OdkcKy9URIk=; b=f5j8F7Uj9mM6nOWl
-	ZRupgE3Ru2xwA5yIEGYsKUBexe9xOrQbnd7NkvPcPuazdt6Rri7OkBAfjL5wy5qW
-	B4PkckEN05v9ApUC2zyINoE3qHAn5XADKzrad43meDruqsfIk+MS6Ys++1zp4dnL
-	XUknOi6Yb/dCxTLAbrti8h7wc6O3wszcK20jQ/XlVAF+VjGPR2fsj7wXw8DCyxzl
-	tJwPm0Ir9RePhpr6qxfenfShqAO0BZ4UPhJi7pnRMajovAjqLCjec7Gl/0NT5P0M
-	FyD4++EG3VQdM1JOh4y2ce7vY+v3Hkz6OG7AWqf03epWIsJIHaXPgtTPT1jFvX8C
-	owkh6g==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfbbrja-1
+	1oNOklJOn56nAcRSHrHdbDoD1JhCkL/T9A1Q4+usY2c=; b=N/IiOqvHfDvD/NUx
+	U6A2X7C0bLY0Pj+Xr/VhdlDdzFG/FRbvubHj1/a/ksaGO+QvyAHBP1kYx1zXCC5C
+	/v1E1a82kU9GMMMEenXTf7OZ7pZsvmwl00fgJujC2fKO+KZyX6x4wCVyal0hLwys
+	3xCfx2886r+gL/WdXZqQqC6kybNCWeL0vxkTLDNY7AvlO7XoPPFqHs8UbdLkCrp/
+	FCuLmtll88ei0zPuGsFv958IJaLfoIlIxOaPwzepN25pcHZ9xUvJKvS5UcyS+K04
+	V1jsnGc+W56KNyGDBZBnEEiQ68CBYCb60SIclCDLwR7P06Gl3ALJAVwrIjnnPF6C
+	sKlYTQ==
+Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn5anj6nt-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:06:16 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9a12a786133so1576250241.2
-        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:06:16 -0800 (PST)
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 23:06:27 +0000 (GMT)
+Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-99e09f506e8so297401241.2
+        for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 15:06:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797635176; x=1798239976; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797635186; x=1798239986; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X7cVdbZSCGHQwZSJKglRddon8GxRD6C5OdkcKy9URIk=;
-        b=foqhi6WlqA5MKyDLX56TuYD6Im95v9o/Bk2ApxXCPqs+xg0daRBddOdDcIqIJWF3d9
-         tp7cODOEIRlKim2u/dPiLO16uhgLWElLOxKIQ0Hx+PzndWKuQeBAwa9MAibwNDF407F0
-         N15D+TfQrhdgihxceQSU5mCF+0uI+N3TF4zFufixPhF9dRJ9JOy9ZcFMbwyLGrao76yZ
-         R6vZbn4fPmO9CtHSt34FIaMF6nt3zu1fU1brQP4sOqePMl52ZH0C62iqpuI5W0hf4zoq
-         blTVOvL+SeBDJS/LJW04l3HC5uj9D0oexNVt1HWn3RM0ANKtkXHdQm77Un8/Ygw00sap
-         hp3g==
+        bh=1oNOklJOn56nAcRSHrHdbDoD1JhCkL/T9A1Q4+usY2c=;
+        b=N7rFbk98R81lA8yCTWvQurf4J539zW0VMXsSlF1GDfNop8ZZ8RvZiBIY/jrtZEDogK
+         SwpJC/db/w9kXtxDUtUcslLg0vebkndhpRa/iBKzyAQWb1pNQJ9e1l8hLvo53Q3D9k29
+         MAs1PLCLYywTUwCESTJjrPp3jYzhd+co5EDXMPRp/YI4Jkm3c8FJnguPW/1850aYdXuB
+         xqYSf/ghP+hujAV1lkGh0wvq7mw/tMEqKFOwNHD/Wcjlmr1/NIqUk6NDxd5+LDoTcaQD
+         P4lhRcPl5HwXohPSmsYOONA+xWin0SjprCFl1qVrHCohKxI/r24RIuSP10PCB6uyly2B
+         cBWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635176; x=1798239976;
+        d=1e100.net; s=20260707; t=1797635186; x=1798239986;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=X7cVdbZSCGHQwZSJKglRddon8GxRD6C5OdkcKy9URIk=;
-        b=Gz+ifWILpoAqPDmxlqPQJaowLIODpd+JLPD4+lMOr52V6qRI/Kkmtz8T07qiXqKWPd
-         VWUgJS566qmHEvt2YEkbNa0iWcGHwbi1RHNZ+5r/ohugKJ0clQPRr6vCTWbHZic9+LEH
-         UUjVB7thoDoH0InRFpbBv/hBDKqM5j4CiFuakEy9/JMd57KoYZ0d0kia6nNBd6zxlghq
-         PIhZS/usTBwEwwToBW5btz4Qspda0VVYODzTxZgCnjHZ0smaGVOHlDwuVjQ1f7JRi33V
-         zS9ABBaskT1onHeij0A67wPRiv50s19lDfDdRpsoJYafp26WfRCKhTpRZs0HzSWrBRek
-         jPjw==
-X-Forwarded-Encrypted: i=1; AL+hErFSImFnvrcXgRZG0T3tc+96USR9gWb5nwXc9u7fy0ndUiY/J4gWSVQFHlnZShA4Gc1Bkkw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFNjeC60R7ddhlHmx0/ZA4R/2O2Fxjm9m0yLueJbsTyg7nMeUrf
-	G+6Fd0do+Cy/UyPI8yWLLIGsC9vzHk7lFNJp47Irc/x6mxOyn5MxYc7out8GxJoivsUaIsIPXII
-	dzTLRgTbQc0iGqDsZxZAC8xMUUkF10fNArwI3f/OOpX2aF3ZMVYy0e7A=
-X-Gm-Gg: AZFdTZfLzDmIoGFmKwRiSSjKnAxe6Pu5i81AsMRE0FNoXE+2GJJuvETx+fq2BDkAuLB
-	SosxQSV3+PzXoPlfFy+DSmzTBFYofNEo6mC1w0VT28oE32Nb3g9Z66jvJMZ4TuvjbjU289HPCXQ
-	TkuHgypmKieBjVOUC8cFWpsLoSCEy9mP5bDhW5Gj99APwf8PlUk8Npx+ZiZIRYOfOm90NnC70I9
-	MlUtZ6KAeYwTUEi/I08/5hDNAcl0ZcJ3jzMp0tyejvQCcMK5YytWerRzOqVCDeyMkmVcnLZzy/H
-	sfuZtAQmMOqXmB5TWisMVTrHe4oNHI5DMOiKBKi5oyK2JaGFiTh6H5qlKyOUU2YGi0EQXEHW7yI
-	SM3qJM177qUlttVHWNHIKvn3gJkx7vZbL+W82W1wpyfWJ5O6jfn72yCQnHMdUiAaXHMOesbFJrs
-	fA/0dkO+KnwjqRzf28lMl2lxVfRi3mFAb7QDf35m7Q2FiP+pYe/EzyT5sywi+1bicc1AJ7E6M2
-X-Received: by 2002:a05:6102:3f56:b0:7db:bc7d:9bbc with SMTP id ada2fe7eead31-7dd908c2212mr70323137.13.1797635175718;
-        Fri, 18 Dec 2026 15:06:15 -0800 (PST)
-X-Received: by 2002:a05:6102:3f56:b0:7db:bc7d:9bbc with SMTP id ada2fe7eead31-7dd908c2212mr70300137.13.1797635175198;
-        Fri, 18 Dec 2026 15:06:15 -0800 (PST)
+        bh=1oNOklJOn56nAcRSHrHdbDoD1JhCkL/T9A1Q4+usY2c=;
+        b=sIUfuT367PwcM3o8a3KPS8b0iUY1NdY9RHYoV7IsEQT6bBdGlBZzDIRKlM5KK24tTe
+         MZ1brTQtrWc2dv0Ih1TaL65HKzbQ2PhymlbdMD+2ScL4okup14AHNnFq2IghieaLS7WW
+         8E9beukAjYcg0CNEKwqRV16tiwExif/QQP/QypNMG911nro6EX8x4d4vIFPnmTQnWT+b
+         3PyBT7qTA7d6mDl6ma2+wUJvcHcWtpl5Xbnz9t9rl2LComJexSMFv+bEodrjMx5C1U1Z
+         5Em/PAjejS9JQBBmkp/ckooeBqe38GkFHk/cd1TvyCUUdCmlrlr1fsk45YcqTjLsHdsG
+         81/w==
+X-Forwarded-Encrypted: i=1; AL+hErFtP9gyoWu4xRDm4mgeZIYR+sPevdYF1D6VbE0dSX4D7xffmaf8575Du3pbEVZPDN8rRd4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH5w8lsdtRFNVwWpTRWfBZzig4hJ08ZH+JY+D5pYBfmvX1kxUwP
+	Jx/nqtMPf5hbzBEK1oKU02nwszSnhiiJfxmITe6AsgfMHaB7NYDGsxS96DKim1KFD0mJ/iBhJWd
+	HBUwYT2hmkCcW6EE+4Rw7Cdn15p9BOKMoG1oGtiyJvaeJ5XmSlz5BPP4=
+X-Gm-Gg: AZFdTZeJHXpN5FmxjyHb35C9GzJU/+XpZ7pk7K4naSZkYSK74Ew/Wq/ef2DynhacVX6
+	ruVV6exNhaydpfFSHLXvLEOfbYLytKPCSClMDFnv2rv0fVTE7g47DLrPaZu/KQ1IbkYmNqfTVzi
+	v9WU8Ufg0RCtYBSJpwJImU9cV1IqsXSJhPukb/4cf5nH8ZFoA41dQAuqUP1azW8FFQKq/e4kyUx
+	+GwNU+5zbejkHggsySvgY078YE5dCyuV98m8NZNdKD/K6YhZ45ScQbmVBKIfD1an2jW3zn3wph7
+	sfv4qapb7qnBAHJhdMyfG0N/6W0pUleYuNjwZUlwXZlXBU3P7evL0BSqvDcz39fmlWQlQxAE/82
+	W61Y9Rkf0d5QGf+iedmnfN4grL4t4dY/Sj3rIxm1phEJ6027krCnbA6hpdGqgRSI+Ye+uTAtJPS
+	kEFS7XYO/zEOop+aEzDnqx3tKKmQHZGYKfAGY0Zy5T1QaEYU3NcYw+5OZQ5IZaAuYhHZH2Yva5
+X-Received: by 2002:a05:6102:a47:b0:7c3:2b19:6266 with SMTP id ada2fe7eead31-7dd908971a4mr53525137.22.1797635186497;
+        Fri, 18 Dec 2026 15:06:26 -0800 (PST)
+X-Received: by 2002:a05:6102:a47:b0:7c3:2b19:6266 with SMTP id ada2fe7eead31-7dd908971a4mr53513137.22.1797635186020;
+        Fri, 18 Dec 2026 15:06:26 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.06.06
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.06.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:06:08 -0800 (PST)
+        Fri, 18 Dec 2026 15:06:16 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:04:53 +0200
-Subject: [PATCH v16 09/70] regulator: add a driver for the MSM8996 Kryo CPU
- cluster LDO
+Date: Sat, 19 Dec 2026 01:04:54 +0200
+Subject: [PATCH v16 10/70] dt-bindings: mfd: syscon: add the MSM8996 APCC
+ global block
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-9-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-10-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -157,334 +157,68 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         mfd@lists.linux.dev, linux-clk@vger.kernel.org,
         Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9425;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=983;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=qksz77Da2HG0MgF7BwgqfZJnqAuNzLFcIqSVJ16T2gA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwi2cPM6tZjn04NQdo7XzpiFLxT8jMTbDK2x
- DwyXyGXwa2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8IgAKCRCLPIo+Aiko
- 1X0CB/sHnfuQ7OY8qUFpVhuHNofxmhbLbSLK/BBu5s1PPuU6JB3NnZz7W83dWZvbcq4aTnPYaah
- mN6FRgasPxfr/6tFrzm2sZPpugwfNGjRCr17QOXWMvyQZGLupNdjoWWQ+po8+KvlVllF8RaysGz
- 5XZnS/Kwr87Y5m9xlKw09cPRu0tDv6JxDTyfISW8Vz+HHCodutoOBgZlZ4kQ/wdE4BPD696ZlDW
- HgAT1Y/caYQphip51EpA0qcOQQQXi4y3SHXShdC7iPri/XSmjxH8CAYvfWfgZ5awDtbFyLOzBh2
- QTUXJ00/hzmbq+EHc+sQ1pMiD6v028I586IuvvNf81E4nk3w
+ bh=qLxAPvJ0EpGqyBLpyvRcbXuuq2tiZ6yUV2qnKHUKSEM=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwi48lcDkDUh7l3gx/XT2OW4B2MY3usiFidR
+ VXSZTWP9UKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8IgAKCRCLPIo+Aiko
+ 1apJCACX93NeZyhSbFMx6K4LWwuE5Np+DGnE+0ECIGSMOidFoApCwVh9byr85YK5VB6Mp4cFdxB
+ lExs49fR3b1PK+QfUBJ3MRnKLlBuLch+1/rOh9ia37E6IylEkRKXKAXpVGQfZI7I1k+BpLmnVKq
+ q5mvq1dCbAOS5ZMue57GTL9DOEx8yk2SpMJpBDakxx4D1lyQsX8OMoIGfwfsNbLs3bNASZX6dZ+
+ KSZKApbxcLhD/sCPMdRkq0AeBUzK+7cSPlcz8JbYmyZ/aELx+U+m3XHfTur5D4DzRYLgEOFidxi
+ SPzNkWdGzvraF7ge6AJPMNW6vCqN3PXyycQB7xuQ48pLlatc
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: jHsyHTUv2x4VtA3-6H0XWroES7LmzMrv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX4nJo47rYP3D4
- x76SwW0VLkEFHmET2Ual65q1XCD6LWdHifPsQqY/oK1LkjuIHlNUEzx1HbMeet4NGA17TOyouJ5
- Cox/yjn46Z4X0VBmobSac6AvhyvELcY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX34TmESjhxDC4
- VrZu5cY54fPYrcPZuRAaLmvUXzBa2/NqCIf5WQ9ug27MTC96WCWPmFCZVKbFzSnS4x72PLNnnQw
- 2pXR9OXkpdw6RRJ43hZrxHBJl2KFltELCp/B0CooKGCa0XDCCh7tpAQpxb+be4r7VweUPfTgcZ7
- gNPnPLDIeumBoqPVXdpde9zNep1C0TIplf1vb1g0HP+SpZds/eyuJALpAOxRJWMaiz578L2xmJ1
- 7mft48EgMEDMnOQvg/Qndf9xvrkr1q8N8V/M64ODuwKVVcKwMGi7fedRtxtt7WPc+dzJ+FVGOit
- Dw1tWAuiWM7Oad8/EfyXRBYN6NfYzOE8DRuNpjQNAcZBCy15RBUwcRnk5tngu1/b4CYPLELBhCt
- zRLHKkz9HLaspFNEuJNAL/yyQY4SR4ZRCRZVyz6CsnH+It7DOOiTpb1GBbJoSb5QSYVFqyD12yn
- jv8XccxsSMwORdnv7Hg==
-X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b25bc68 cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=Q4JHcI2a c=1 sm=1 tr=0 ts=6b25bc73 cx=c_pps
+ a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=8NnjnwFFhcLMbnifsrkA:9 a=QEXdDO2ut3YA:10 a=TD8TdBvy0hsOASGTdmB-:22
-X-Proofpoint-ORIG-GUID: jHsyHTUv2x4VtA3-6H0XWroES7LmzMrv
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=6yU68FyUe7NTxhNvBrQA:9 a=QEXdDO2ut3YA:10 a=TOPH6uDL9cOC6tEoww4z:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX6ynOVB/f0Y+R
+ i1+dyyHwtkaog+dHtSqcrja53VSGNaXzge2JmGPuI6a6T+gei0TSgB6OqJclfwOHGHVEHFO1mnp
+ DsTlYCsATlq4oO+MBtaR5Qv0yYB0PFuWja/k8Op5D4ZSeFm6Qi2gkwC51Lnc0AK2orAIKDYYDLY
+ limc8+fEvXz2/+dl6FQKp+R+YBgj+2dxvEX4+Aq0NjM7SLJv1SfNqgN9wHBoMuAAivQVWjEqzKq
+ qOsXE6CiXvjIekSDr6hwMMj8uw794kaQhBbvhalcYW0DhQeBz2ZIcZFPbOrLr4Qbhb5tn5m+BdH
+ +mr0HCwgtYNeTw93jC5gNAu55LXAJedKxLgCLW9Cn5bU5rXSQizybsW8VsuP2m3kIeF6whKDbcM
+ MWjz4YmZqkwrPhy4BkPRJW67v7GMONPGOcPDXhroMcz3WEfCcwg6FYZlWN+DamHWRILvtqO5+MG
+ 7rKKIvVjkbfzxn3lVdw==
+X-Proofpoint-ORIG-GUID: OXxFjU-EnJF0X-HRKXfCj_vucH2wg8FW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX2fLu/Plgn4Ir
+ S/g4vFausmQswQNEl6kzU+5Cf+ejTw30cW5IGCsIrUJxhDL9oBg/9QgG6B17XCBx0UWJkgy0YB8
+ J9ReaIHJY5FeNdXY8mcy/8MjOQiipVo=
+X-Proofpoint-GUID: OXxFjU-EnJF0X-HRKXfCj_vucH2wg8FW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180092
+ spamscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 suspectscore=0
+ priorityscore=1501 malwarescore=0 phishscore=0 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
 
-The LDOs which can supply the MSM8996 CPU clusters have no driver, so the
-CPU rail always has to be at the voltage of the most demanding cluster.
+The APCC global block of MSM8996 holds the array power mux and memory
+accelerator selectors of the CPU subsystem, which the CPU CPR switches as
+the CPU rail crosses their threshold voltages.
 
-Add one. The output follows a 7-bit reference, and bypassing it closes
-the block head switch to the rail once the power gate sequencer is idle;
-the bypass state is read back from the power gate mode. Probe programs
-the LDO, array power mux and power gate delay settings of the vendor
-kernel, and drops a cluster the bootloader left on its LDO back to the
-rail, as nothing knows the voltage it runs at. When a cluster may use
-its LDO is left to the CPU CPR, which knows the rail, the array power
-mux and the memory accelerator state. Without the bypass permission
-the CPR's requests are no-ops, so warn about a DT lacking it.
+Document its compatible.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- MAINTAINERS                       |   1 +
- drivers/regulator/Kconfig         |  13 +++
- drivers/regulator/Makefile        |   1 +
- drivers/regulator/qcom-kryo-ldo.c | 213 ++++++++++++++++++++++++++++++++++++++
- 4 files changed, 228 insertions(+)
+ Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ee5275471994..fa56305fd424 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23453,6 +23453,7 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/power/avs/qcom,cpr.yaml
- F:	Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
- F:	drivers/pmdomain/qcom/cpr.c
-+F:	drivers/regulator/qcom-kryo-ldo.c
- 
- QUALCOMM CPUCP MAILBOX DRIVER
- M:	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
-diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index aba6a81aedd1..90fee78c1cab 100644
---- a/drivers/regulator/Kconfig
-+++ b/drivers/regulator/Kconfig
-@@ -1172,6 +1172,19 @@ config REGULATOR_QCOM_PM8008
- 	  Select this option to enable support for the voltage regulators in
- 	  Qualcomm PM8008 PMICs.
- 
-+config REGULATOR_QCOM_KRYO_LDO
-+	tristate "Qualcomm Kryo CPU cluster LDO driver"
-+	depends on ARCH_QCOM || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	select REGMAP_MMIO
-+	default MSM_GCC_8996
-+	help
-+	  This driver supports the LDOs which can supply a Kryo CPU cluster
-+	  from the CPU rail on MSM8996, under the control of the CPU CPR.
-+
-+	  Say M here if you want to include support for this regulator as
-+	  a module. The module will be named "qcom-kryo-ldo".
-+
- config REGULATOR_QCOM_REFGEN
- 	tristate "Qualcomm REFGEN regulator driver"
- 	depends on ARCH_QCOM || COMPILE_TEST
-diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
-index dbde398ebe46..9f87ca5ddca8 100644
---- a/drivers/regulator/Makefile
-+++ b/drivers/regulator/Makefile
-@@ -125,6 +125,7 @@ obj-$(CONFIG_REGULATOR_NEX10000UB) += nex10000ub-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_LABIBB) += qcom-labibb-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_LCDB) += qcom-lcdb-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_PM8008) += qcom-pm8008-regulator.o
-+obj-$(CONFIG_REGULATOR_QCOM_KRYO_LDO) += qcom-kryo-ldo.o
- obj-$(CONFIG_REGULATOR_QCOM_REFGEN) += qcom-refgen-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_RPM) += qcom_rpm-regulator.o
- obj-$(CONFIG_REGULATOR_QCOM_RPMH) += qcom-rpmh-regulator.o
-diff --git a/drivers/regulator/qcom-kryo-ldo.c b/drivers/regulator/qcom-kryo-ldo.c
-new file mode 100644
-index 000000000000..bc6ce45e203a
---- /dev/null
-+++ b/drivers/regulator/qcom-kryo-ldo.c
-@@ -0,0 +1,213 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/driver.h>
-+#include <linux/regulator/machine.h>
-+#include <linux/regulator/of_regulator.h>
-+
-+#define APC_LDO_VREF_SET		0x08
-+#define APC_LDO_VREF			GENMASK(6, 0)
-+#define APC_PWR_GATE_MODE		0x18
-+#define APC_PWR_GATE_MODE_BHS		BIT(0)
-+#define APC_PWR_GATE_DLY		0x28
-+#define APC_PWR_GATE_DLY_MASK		GENMASK(11, 0)
-+#define APC_LDO_CFG			0x40
-+#define APC_APM_CFG			0x50
-+#define APC_APM_CFG_MASK		GENMASK(7, 0)
-+#define APC_PGSCTL_STS			0x60
-+#define APC_PGSCTL_STS_FSM		GENMASK(5, 4)
-+
-+#define APC_PGS_SWITCH_TIMEOUT_US	10
-+
-+/**
-+ * struct kryo_ldo_data - SoC specific LDO settings
-+ * @min_uV:       output at the lowest reference setting
-+ * @uV_step:      output change per reference step
-+ * @ldo_cfg:      LDO configuration
-+ * @apm_cfg:      cluster array power mux configuration
-+ * @pwr_gate_dly: power gate sequencer delays
-+ */
-+struct kryo_ldo_data {
-+	unsigned int min_uV;
-+	unsigned int uV_step;
-+	u32 ldo_cfg;
-+	u32 apm_cfg;
-+	u32 pwr_gate_dly;
-+};
-+
-+/* Bypassing the LDO closes the block head switch (BHS) to the CPU rail */
-+static int kryo_ldo_switch(struct regmap *map, bool bhs)
-+{
-+	u32 sts;
-+	int ret;
-+
-+	ret = regmap_update_bits(map, APC_PWR_GATE_MODE, APC_PWR_GATE_MODE_BHS,
-+				 bhs ? APC_PWR_GATE_MODE_BHS : 0);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_read_poll_timeout_atomic(map, APC_PGSCTL_STS, sts,
-+					       !(sts & APC_PGSCTL_STS_FSM), 1,
-+					       APC_PGS_SWITCH_TIMEOUT_US);
-+}
-+
-+static int kryo_ldo_set_bypass(struct regulator_dev *rdev, bool enable)
-+{
-+	struct regmap *map = rdev_get_regmap(rdev);
-+	int ret;
-+
-+	ret = kryo_ldo_switch(map, enable);
-+	if (ret) {
-+		dev_err(&rdev->dev, "switch to %s failed: %d\n",
-+			enable ? "BHS" : "LDO", ret);
-+		kryo_ldo_switch(map, !enable);
-+	}
-+
-+	return ret;
-+}
-+
-+static int kryo_ldo_get_bypass(struct regulator_dev *rdev, bool *enable)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = regmap_read(rdev_get_regmap(rdev), APC_PWR_GATE_MODE, &val);
-+	if (ret)
-+		return ret;
-+
-+	*enable = val & APC_PWR_GATE_MODE_BHS;
-+
-+	return 0;
-+}
-+
-+static const struct regulator_ops kryo_ldo_ops = {
-+	.list_voltage = regulator_list_voltage_linear,
-+	.map_voltage = regulator_map_voltage_linear,
-+	.set_voltage_sel = regulator_set_voltage_sel_regmap,
-+	.get_voltage_sel = regulator_get_voltage_sel_regmap,
-+	.set_bypass = kryo_ldo_set_bypass,
-+	.get_bypass = kryo_ldo_get_bypass,
-+};
-+
-+static const struct regmap_config kryo_ldo_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = APC_PGSCTL_STS,
-+	.fast_io = true,
-+};
-+
-+static int kryo_ldo_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct kryo_ldo_data *data;
-+	struct regulator_config config = { };
-+	struct regulator_desc *desc;
-+	struct regulator_dev *rdev;
-+	void __iomem *base;
-+	struct regmap *map;
-+	u32 val;
-+	int ret;
-+
-+	data = of_device_get_match_data(dev);
-+	if (!data)
-+		return -EINVAL;
-+
-+	desc = devm_kzalloc(dev, sizeof(*desc), GFP_KERNEL);
-+	if (!desc)
-+		return -ENOMEM;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	map = devm_regmap_init_mmio(dev, base, &kryo_ldo_regmap_config);
-+	if (IS_ERR(map))
-+		return PTR_ERR(map);
-+
-+	desc->name = dev_name(dev);
-+	desc->supply_name = "vin";
-+	desc->ops = &kryo_ldo_ops;
-+	desc->type = REGULATOR_VOLTAGE;
-+	desc->owner = THIS_MODULE;
-+	desc->min_uV = data->min_uV;
-+	desc->uV_step = data->uV_step;
-+	desc->n_voltages = FIELD_MAX(APC_LDO_VREF) + 1;
-+	desc->vsel_reg = APC_LDO_VREF_SET;
-+	desc->vsel_mask = APC_LDO_VREF;
-+
-+	/*
-+	 * Nothing knows the voltage a bootloader left the cluster at, so
-+	 * start from the CPU rail.
-+	 */
-+	ret = regmap_read(map, APC_PWR_GATE_MODE, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (!(val & APC_PWR_GATE_MODE_BHS)) {
-+		dev_info(dev, "switching the cluster to the CPU rail\n");
-+		ret = kryo_ldo_switch(map, true);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "failed to switch to the CPU rail\n");
-+	}
-+
-+	regmap_write(map, APC_LDO_CFG, data->ldo_cfg);
-+	regmap_update_bits(map, APC_APM_CFG, APC_APM_CFG_MASK, data->apm_cfg);
-+	regmap_update_bits(map, APC_PWR_GATE_DLY, APC_PWR_GATE_DLY_MASK,
-+			   data->pwr_gate_dly);
-+
-+	config.dev = dev;
-+	config.regmap = map;
-+	config.of_node = dev->of_node;
-+	config.init_data = of_get_regulator_init_data(dev, dev->of_node, desc);
-+	if (!config.init_data)
-+		return -ENOMEM;
-+
-+	if (!(config.init_data->constraints.valid_ops_mask &
-+	      REGULATOR_CHANGE_BYPASS))
-+		dev_warn(dev, "no regulator-allow-bypass, the cluster stays on the CPU rail\n");
-+
-+	rdev = devm_regulator_register(dev, desc, &config);
-+	if (IS_ERR(rdev))
-+		return dev_err_probe(dev, PTR_ERR(rdev),
-+				     "failed to register the LDO\n");
-+
-+	return 0;
-+}
-+
-+static const struct kryo_ldo_data msm8996_kryo_ldo_data = {
-+	.min_uV = 325285,
-+	.uV_step = 4466,
-+	.ldo_cfg = 0xf1f0e471,
-+	.apm_cfg = 0,
-+	.pwr_gate_dly = 0x101,
-+};
-+
-+static const struct of_device_id kryo_ldo_match_table[] = {
-+	{ .compatible = "qcom,msm8996-kryo-ldo", .data = &msm8996_kryo_ldo_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, kryo_ldo_match_table);
-+
-+static struct platform_driver kryo_ldo_driver = {
-+	.probe = kryo_ldo_probe,
-+	.driver = {
-+		.name = "qcom-kryo-ldo",
-+		.of_match_table = kryo_ldo_match_table,
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+};
-+module_platform_driver(kryo_ldo_driver);
-+
-+MODULE_DESCRIPTION("Qualcomm Kryo CPU cluster LDO driver");
-+MODULE_LICENSE("GPL");
+diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
+index c8bf46035913..4be7edda3ff6 100644
+--- a/Documentation/devicetree/bindings/mfd/syscon.yaml
++++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
+@@ -115,6 +115,7 @@ properties:
+               - qcom,apq8064-mmss-sfpb
+               - qcom,apq8064-sps-sic
+               - qcom,msm8960-sps-sic
++              - qcom,msm8996-apcc-glb
+               - qcom,msm8996-saw3-cbf
+               - rockchip,px30-qos
+               - rockchip,rk3036-qos
 
 -- 
 2.47.3
