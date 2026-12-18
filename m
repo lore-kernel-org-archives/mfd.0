@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.57
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797609988;
-	b=DrGEBOCiaixzX0VG2sKebA998RVOPm+DdnbxlHDthHgFOtg2B86pABeQ+g+lSFIi7MtX
-	 ESyT6aKyJTmv2fo+Uq1nmMnj2lB9N+0vltbveUENN7giGJkApYkuD9TQaxmPFf6kF+51b
-	 LGwwodfBz7bSgHa+0ay5dgGO9JNsOPGTzIOH2IBs792chTHHInqOBwojZYdWDUDkFoWlW
-	 ry7Z2HC9jn/D5WTOtrGb4n4N8XpPen2mNGpaq4luXPKqufvpWjxlU8jnVU7W65ZgKQhKd
-	 2KuQs1x7RMPCWc0qKbHKU/ud3z5HLXRNRUfC/voXY2TvgDozRmGmf0ObTcJXzznD2jw==
+	t=1797610342;
+	b=G87GeLnCJfQCqSVDrQYdFu9SGwFn20m+Ha+Exss+4R4UjHiOeFgRJ8E1OyzCSiUMl9lt
+	 1UwhhtC0Bshx2t6DUK6NFb5b6fU8fVV63Fm2QjAEgEv23JOgznUz/TFDcwzFAYfxvj3FJ
+	 gyTJ4owSl6ytZLjBWh2ZqF0Mrim5iQFbPHosk9fhKePeQsWjTeBlKad3snFPLLO3S2LEd
+	 MQ7kIOmXGN7NaoXQkz4/LFSIV2AxA2AWLYvkEKMUP1iNtOJSj6f7a++NK005fKXjTlZLe
+	 GOM/rd0IN3iF/IDzMZv9YQwqVRf/VnLxiOf/FTPcUSM2vx3HK/1XpmL6FOrBokHIUeA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610342;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0dTDCwuPg5zATESPOfxHzCKcb5CLbTa7Gq0R5rDRmUw=;
-	b=Xd5NRN6n+JS+fJwbUArtDUssjA0alJ1e0e60c3TIqaxPbdGNDCa5T0JviWW0nGi8YsUB
-	 5PzPqzls61ydk9hMVskvKDN4uwil7agH/4bCBybDn2JOKALkbgi31gfvPnQD2Pm3A1lT6
-	 sHURFG7hT1w4rluHkx87RYEfvW6h9Dyeqc2O9INagTCOPERKK1NwiCWvCI0j9zjA4m64S
-	 ExRXwdaad34gWMM2WNWNtWnFkqeixR5SgQ/IBIozJ0Ga7KgOa5XPE6qOJW6QbH3XISAWM
-	 pGlT28NoH1LMbB6oMTc9zGoSGvBy6L7gUFC1Ga1ep1Z+oYaDWbDV6sE6df/zkHxrDmA==
+	bh=LphZTo/p/hOzTFo/D6WeR2DNDU4PxftiDAt2ASryGaE=;
+	b=fjzhu8bKct6qyQdJ3n90f/AHWf4b/LG9eTix0KBuXPSBnzFb6HcjG8WYhFKz8g1PlKxA
+	 eXpWbFXR8h2+XflmGElxKvLxcxmjIOWV9xZPyry5bskr6Je8KYG8l8RRDnJEAW22W+KFE
+	 Mwo9KSDM91lDs0NcH6ohal544VeFM/GNQvbqRKFYjj0kunQgogWdY8d6efcBc4cxN38u+
+	 ZQwrv/jamz/JXC3lMUElALtzimw9rmaR36RRx5SNSp9ESdgvc2RRjpjyEU4GinLa/54Av
+	 9LKJL95wiRAf3pV0j5qVSxZBFR0fIm3eBdURluXPmX4FuIkJE3yXACxzDOPqS0+AB+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=OqKVbl6T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.46
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011046.outbound.protection.outlook.com [40.107.130.46])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Dh8qE6X+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.57
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011057.outbound.protection.outlook.com [52.101.70.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8AF606A32E
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 16:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD8AF606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA8E606A32E
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 16:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA8E606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=OqKVbl6T
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Dh8qE6X+
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GFR6AayN2ONvSID1+StU1Gqn/dBfXNLcnPJavJXIId7ASzn93LPjwu/Bw9y7rEnpmhaylcvcwDRv0D0sFKNm5peJoD+DgbJC7XC88frBbXJB+M2eBN9g9GZ1P/rGmVH0kYeAmOz3uAJOEX2n9vChea+z+uL5DteeyzdOHRufVUjuemHD+cnntvFRk4vt+l9Vt5xD/F/ED334NMr3ihq9oo5lCQ5IZn1A1AdgdW+ZELqYsgCIdNNTx8ZN+XxIw7T6aZVUviFmohJ32YAH46tujqSHB45DySgcpYpwLl0yYWjn8fXAkCApapbnqYeVHAOBAxfFDQe8meXV/6BkDz2NMg==
+ b=gnFLDEMrcx5Xzlv+Q+VdnE0eQcAONO44uEJUtAgq5f2s8W8R/WcU6eVFoT8uc44zIrve3HT7YKVRFsT3Q07AoPTDQtsSm78VyihiIv/sKlChU1SFv/27C8rgZ1mVJ5hNM6QMPWPxkj8u41TaLkKsBPXDgksytdt4jvjzps2Dk3vvs/FtZ8OKNlqU8v3cid1DXeQrurETc0BF2BgQ1jWK+zSiFOqwsx0y0xjnTAObAqDxwPlURDHcNIomi1zwQur066qckFjY5n219KYhgCmRrrYfUq6Gk4LNbGnDMChtMrBLXc6BL88JsCn4Frsbwtxzusz87RSrccPWUjhGpaBq3Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0dTDCwuPg5zATESPOfxHzCKcb5CLbTa7Gq0R5rDRmUw=;
- b=DS6uI9IQC1tbzUtSdnUggsaCUWwpnvmthrGGa0R3cCt6KVE/8OLqQ2Lrul7EoJb5IsKjTpvo7HsVVVX/Vosws1hdeEFiu13vzH1fZZwRunI+4Rfl0GNsnWSQhG3gQrhAzzJZ/g/Du2czsLDSeol2JlP5GSVXwIl3qlolmqFXi80cIIzp1MxmAz9Pub390nO6F9uJSbeeXT3NNKtqsA5xI8lTTFrgz+hrS519im7pyl591oKl+IacTceOUvyI5UpO0DNsWspubhXgZJxRFD1bIimXBP7rrJwzrkpd2S5aa1tqsUP6UpkDGWjNCoCm58FLDK1YC/W4ZHVHG+mPibMypQ==
+ bh=LphZTo/p/hOzTFo/D6WeR2DNDU4PxftiDAt2ASryGaE=;
+ b=ucMwTUytCX9JftzLMoFsKToSKNiWVwerGi5ZOJ2kggwoUDU+yztiue+a3DzTnVVm7Lz9Amt9eX5t0x3BVYrpMNLDZzI8oCPncnO3a4nX6OozPtgZU1Y7+oa+5L7q3LXD/Ox8EFRLYKnOQId7eS1/gINICU64/ptjJlNCEVwSU+LP9myhmWIGTAf61PBRUE5FwQRBBffAevNsBwcpPo8LMot/o6iOtJbzXgm2emdA5TLLTLALgBNyR85DleAfF25jV5z0FbFHbtp4PrW/WT5cTFmOqQDkHPkc/fcjvLBXgfukoopopECmtPbaxGgtz1TGZMOq6c47KddCZkSfcqNYQw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0dTDCwuPg5zATESPOfxHzCKcb5CLbTa7Gq0R5rDRmUw=;
- b=OqKVbl6TmTOkaw6egtcUrNeSg7oGElu7vmEWQn6zfv7USLTEo5I2uGjyyC+XzZBeB2ch7cumz9b1nymYn5Rmy0MvoomGqz/rJLhXK+Gr7AQn6TofI+tXDPKoqZbDBq87agbAEo4h/d2Cvqc+FISHOeCs7rNpl6HORBG16wQn0zfqsxBVTBExE/+Wz6rwbVa16sFHWeBFgpX82/INL2STU+B13MVciGrzVRULC2ngpT8KFYLNJmxGU8upuWcD8rX9Rltbpi14EgL/5rmmp27w7KD683X56ClsFV9bDWoXMMjhFYVMaxkXJ+HoP0CKCrLckruyU1ju8TYsgT4AieuXTA==
+ bh=LphZTo/p/hOzTFo/D6WeR2DNDU4PxftiDAt2ASryGaE=;
+ b=Dh8qE6X+GHIphy1ZwBH4wVJJcT0FBjllSnsA9ZFXXhLA5LJPntTLCu/oZX4wgIJOk693AUtvAsK/+vhUEpiywzblPrrZ8zpYMblMYt3IJfu330T25zPk6tMDbtdirOdqV0QbvYDa6CFI2zI8q4EfCnSFvCK5Ik2Mt49VQC35uZ59f2UCqU0ZPs44xBJC++K6+ej0FkJXe2dil1auUGruknZLlTX4zK4kVrGv//6x3OJBaE5IaddWCoZaLW3/oMC6DilMBdlbmhEMIMTfMuHkxf7sK8UFUAFBHQtz6r2eN0jquIP69rUzGkgSvzvMgoOb99OMc1cHUwDhPBZmPMpykw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PAWPR04MB9816.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 16:06:23 +0000
+ by GV4PR04MB11449.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 16:12:17 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 16:06:23 +0000
-Date: Fri, 18 Dec 2026 11:06:17 -0500
+ 16:12:17 +0000
+Date: Fri, 18 Dec 2026 11:12:08 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Lakshay Piplani <lakshay.piplani@nxp.com>
 Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
@@ -78,16 +78,17 @@ Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
 	mfd@lists.linux.dev, lee@kernel.org, Frank.Li@nxp.com,
 	lgirdwood@gmail.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com
-Subject: Re: [PATCH v24 01/11] i3c: master: Fix NULL cur_master dereferences
- in sysfs
-Message-ID: <ayVZ-ZE4epyxQ6Ll@lizhi-Precision-Tower-5810>
+Subject: Re: [PATCH v24 02/11] i3c: master: Fix firmware node reference
+ ownership
+Message-ID: <ayVbWKZfhy1A3unP@lizhi-Precision-Tower-5810>
 References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
- <20261218065004.3915317-2-lakshay.piplani@nxp.com>
+ <20261218065004.3915317-3-lakshay.piplani@nxp.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218065004.3915317-2-lakshay.piplani@nxp.com>
-X-ClientProxiedBy: CPCP307CA0006.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::8)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+In-Reply-To: <20261218065004.3915317-3-lakshay.piplani@nxp.com>
+X-ClientProxiedBy: PH8PR02CA0050.namprd02.prod.outlook.com
+ (2603:10b6:510:2da::19) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -97,111 +98,198 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAWPR04MB9816:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB11449:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 1164a881-e178-4dfb-afd7-511b0ef4f72a
-request-id: c2570a85-f78f-4229-3a8f-08df5d20dcdc
-X-MS-Office365-Filtering-Correlation-Id: c2570a85-f78f-4229-3a8f-08df5d20dcdc
+client-request-id: a455c467-20cb-474d-abea-9f5c15d143c2
+request-id: 8adb1347-6b0b-480c-a325-08df5d21af74
+X-MS-Office365-Filtering-Correlation-Id: 8adb1347-6b0b-480c-a325-08df5d21af74
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|19092799006|22082099003|18002099003|10067099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|56012099006|4143699003|11063799006|6133799003;
+	BCL:0;ARA:13230040|19092799006|1800799024|376014|366016|23010399003|56012099006|11063799006|4143699003|5023799004|22082099003|18002099003|261026121527099003|261022075727099003|261028144727099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|261009221727099003|261009220027099003|261102123227099003|261009221227099003|261009223027099003|261009223327099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	RMDFfC6P/4ZhsCTZjukFSGXTZpfoisf9+WpFYixVlLZuzbtHFdjJksh1LTmUI+rjCn0+75h4cinzCaQkvqrMchm50W8SVHmtCI+3gTkvEdmOLu0J/unD01CeP3Z9qwPEEP25b33y4DNmjxZXG0zJrur8h/EgLVSt3cLjK+xnqNjGUi9v9MlL4lXG/C9BP6S++Cgzt+ggthqdEKeza+ECZHgy6+W9GhGjI0Ue1ZBYY7g9nUXC2zEv+KuiyCPjy8HRfANYTWaxaTj6xfu9mL+9b74eT3A8R+Z7gcSXQTSgjypJhwNrlshhmfWRJeIMZaLP37Hrg7/QTmSecL1CW3aUHC65KI6vdadpFBVzsoAoF+Q55ZwhklvHiQE1aCsbsBKf+IL61CWSQ6THl3vThOC/nJotZs7u5CqY9ZPYm7ghw5uE6NXgYoPtQoJmfzU/pUDLweobBjl+iaWZ4KJs/qrRyTeCE0tep+0ERK2pD71+PghCXCkGW/oG9JNIqBMuIRGg8aLztHGghGD/D4bb0VEFMFOvxOelWaKAA4mS9oLrFTe/8EJSGpyp/EgN5fKegcshJupWt1JuurBm60OV1maCDmHLepB4Rl/wVf3khlp7W8I3lVGxgWnsZ2DYr+K7w021wk/rjr8BEQDlQq8CzwkwuzaHEzCOyzBf9ZH7pojpwNU=
+	2HuudAYtAK4/k2eZMp9U8w0hJrlePcSVQHWrO1AALHCJ1ZKTcYMDonhbXZoDGquscqPhadMqWx4Cp7eAiCSQYAsS0naA5MJzO9NvMwwzzKdREqCv8FLLcS1SjY+DvGnTy1Zf+5VibV4iqxLz6tCW4WHI80iLwRZk2CLBQRHfwFT+IiI35pg5kTU9xz+X3VIxjyjqqwDLXI9oCL4k0SjiU2UzAyQt2v2xehaOAJj4om9q9OmM5UIfWIynWZrD+a3eRY7Tc10oq5woAxlNsKYeIn2uG9RBXoReV92iDvvfyx/4i1mrGpSTtiOPl0s7smyx+3vDDyaKi3EMpuebsDz4jvBy9JuI1FRqS8MH0ap3jSRe9bprqcxyH7bTOiwlMFIqJCZiMr4hxJ92z1WFyKGlJoJpBJAwVyxnonUuMyMTEBIbVHhDzuJ0WRLrGqY9kmDPBi44jCD62xZgb5b78zr9aZs6mC3Be/c8vg+/pN09CCw+zk8/hB2QsWWujFFrlzx0LhxKZtQOM0ND+kbB2eXv3bOjy1DiTR5JTLsKtrqXuAxjthyaQQbVCe2aBcaMgLxIPKHUSErPRHQjv+287Gg1EdkuOhpknMxNd5vG2Bpjb+8mkEvjqv3dtWHl3UFPlEVVGLhj7UVCT670u150tIS035rtPHCIDnZ8/JTF4rjaB3I=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(56012099006)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(376014)(366016)(23010399003)(56012099006)(11063799006)(4143699003)(5023799004)(22082099003)(18002099003)(261026121527099003)(261022075727099003)(261028144727099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009221727099003)(261009220027099003)(261102123227099003)(261009221227099003)(261009223027099003)(261009223327099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tjcL8bO7Z5GBA2llum5G1LOQH5D5CxnUygwPNlxQjON3DY/p3ZU8sVrYZcqT?=
- =?us-ascii?Q?i63XTY7FBVoIe8drempmhTJBxuIPev5O+xs3yDL31nxWZWq1EQtLoivdA4RO?=
- =?us-ascii?Q?LjaGLoj8rRZ2xpABvrsIZrzKBWMjhOwqxnw+gtJxzIqU537WAVwNabm8eRIA?=
- =?us-ascii?Q?cxKEIcK6XBCTUdzsWIZcf0xfFSBKdlKPYu38JSKMw8YCy4DDqKf6Fd69f/gf?=
- =?us-ascii?Q?JzqSzcpOOYtrTln2aWJwfvjFm8mLLSMBRqfWjguSqvM+2C69XxzvWQgmKy93?=
- =?us-ascii?Q?tRbbLQvG/MIi0X2vdrdEFPBm2c0GcyqgLY1KFqZmklTPY166rSGsrwA9+X0+?=
- =?us-ascii?Q?wefffs51V19h+3J8xL0fB9tOyA0czItnI+uzwLlOKdPKaGDLop07xBECTxJv?=
- =?us-ascii?Q?Xm2Xh6IZAkEAN3Nsq5DY5AnxwKxsbTfuVT9EPTpDSHjBKpktfco4XrRy7aAw?=
- =?us-ascii?Q?YNx++RmPRg6x5OCjqZvI8N6Cj+0YNyV6ceV5iVPe56KB/2cBQzsD8SO+kBkC?=
- =?us-ascii?Q?Pt0JMnmLADvMjWixkRTV2/IK+9MOnDiB89/0mY+tqdpR8OBCS08hYBHfJU1C?=
- =?us-ascii?Q?oLWHzz599vhiEl1Cwkehtqphbw2d5wFz564UHG7YgMA4pV5iQkYN2VG4VkUa?=
- =?us-ascii?Q?J1/8hWRLNpUSwSwll8cnmR4J9kYh2Sxn46ZbQasrmWlJ7aIbpurD1q6a/Rm1?=
- =?us-ascii?Q?1+2H/BXeJvbKiSMTL6qCa+PLCTiAvuVWju+U/Kb4phoJ7AsjoGd3Nvq2/Y/H?=
- =?us-ascii?Q?cK6HfaefFXmXDCa8QsMfiF6di7gU73qlWuNli80QNm/bFtBzSNaKPa7cqPN3?=
- =?us-ascii?Q?14VR+XOSz4U5bkKiALRQyoiANMTEHZIpaLTx1X+SdwDx073yh/ELG5/XOZIf?=
- =?us-ascii?Q?qK1VAJht2Zc2A4kPb63ZiF9pxAA3jxSSGmjVLcKFf3kc8Fe/8C8GtCa0l3HN?=
- =?us-ascii?Q?5q3asN+qr406tzz/OwJoX4JrCDQO3RKiiapfalQ3h8fSKkKwpOrYByuyjueD?=
- =?us-ascii?Q?1fC51Dkf8hlabpdRh09NDtYgGkCw/+7FMKcUBaQ0atIYViVDk/gi5ynpQJEz?=
- =?us-ascii?Q?58nfgbIOVzMPH+1tp6E7SCvjTsluvlkRRNgbQy8Jolf6H5Xlr9Fq/CemW8pZ?=
- =?us-ascii?Q?aV8HG1ifEG/6VL4KRL5hkIC2cSpxNtXOrMr+NzWxa1zFeFgz7KcyM9Hopphu?=
- =?us-ascii?Q?G2oOiystf8IaUrmJlEU6sU00te3m2tkTl2JDAoiyBGTDFYQgOQRaS/7rY3kN?=
- =?us-ascii?Q?QRVSmK7Sd3RMx/8RvGzSTlk3PPAjjgxMZA6C9mydlUKB+rT2EbyinNR7v6Sq?=
- =?us-ascii?Q?bwNQcVMnZomuJ1vcnvlvYhKiQ8pWJk3oVZZnEBj2pX7p46cS5UuwhAMZhB0u?=
- =?us-ascii?Q?M7TuU2eh66BVGNfrEQ/p7AwXhck8YG7ZXTeaV4MWYDQi1KqJLiq7CQ60oP3o?=
- =?us-ascii?Q?8dXXi+bxKzT+1qOCuwK973gFEvuiiTGmz81jeY6ZhI/fd1ip2qFyrEGDuize?=
- =?us-ascii?Q?UXkJ0vM1naKfdT5g7WWixFufA6uN/9fT/wzrz/i2eKgNZO7scpjUsKNlmamd?=
- =?us-ascii?Q?99zFQToOQJ8QZ0zw39m+sBO0msQFOjtEH7D+KNk+gtobEw7lrUS7myNqTegQ?=
- =?us-ascii?Q?lhZhd0g+4xFy3nkKx6OzOJvlOz+O8YWTd/uZ+AqPIwerCdP4GGiv2rPlxOTW?=
- =?us-ascii?Q?uc9UUik9Uprmt/vzc6g3+hfDUHe9xO8M61dZDevAQSgt4Omzeo5ZdcQKIlRs?=
- =?us-ascii?Q?mBW4KaLjLc5lAd83D++fh7XuHVTG9wNz/u+JIcKTf5QXWaHuPa3Y?=
+	=?us-ascii?Q?KXs/uvslELl+mLNaDfNNlbVudI2WZzY3UIaO6XMKEPUyAWXyT6EBBGb0guwd?=
+ =?us-ascii?Q?MKIL0fypnKcehkYGIkn67cl0IEBKNPVi3T3q7MQJiGS6aVhXTozy/tzqCMor?=
+ =?us-ascii?Q?PEd3hGiEvB4XVFY+bvcvf/7f2mipm3HDcdHXieuAYHhIkxrIFJ2eIXMiTHBv?=
+ =?us-ascii?Q?O7Yo+MpBvqakYcv0UbNbO6qSbnyslDGOTAhgwmBbdsQJbUgOySsYbCS+ggSi?=
+ =?us-ascii?Q?SzhyL90pDsRr4YyXzENXSWRpxHySC2lCbUsS3dFg8XIV6akAwwaH+s7spPNM?=
+ =?us-ascii?Q?j+KwHpoo2ZVpuDoxrdMcVqgikE1vsK7AA+Rnb1p/p2bNSbkckipdB7h7qtT3?=
+ =?us-ascii?Q?gBemiyxEK5qF7FEHLbhHHcRqwuNubbXit/28PhmNhyMIC2ECi0FSeOwAqI9x?=
+ =?us-ascii?Q?usWEznmR+OCA8eaOiKE/uUsKbw8m3AT86r+SSqumGA2r6x+CrG9rFuYh18+8?=
+ =?us-ascii?Q?wJ+RQ/7pBGCUJnkpLIxcD0Lw96PE57NbZw9U3cRuwJXi5MDyvQsqyKaCX9ic?=
+ =?us-ascii?Q?66wFDatpuomNJsQDhqXwkMaHLW+x4pQfHw8y1/FswWranFmPhwWC0YVHOShI?=
+ =?us-ascii?Q?VtK/hYUF0YFPr6itb0lo5RtzKiPDcgiEJnlETDBZLMP/UDi+kLz+7JbdacGn?=
+ =?us-ascii?Q?CQySWSNVxPc/PuNDaP2L1GCXY7N3HWOD37RSxonD0mCJbs5vISWwZYikTYdk?=
+ =?us-ascii?Q?qfk/o08WglZwed+t3fzveKw//idcIu13fMr+D5ritTFaxzWNRlaHhfhiJW54?=
+ =?us-ascii?Q?TMX0bCGhdvyt7R7BzF/n6dEcXSab9VxkGVIxzqMevd/aCI1A1BMlq7ZnYy59?=
+ =?us-ascii?Q?KRrFq6NNzymFRFdTdKd64S71yn9FAsoDvNr07ceXlpIu5vuBIbyc8vXcuHvo?=
+ =?us-ascii?Q?gDHiJNR9pz2lED9/vy6MezNiwKJK+Ae9B7jhySRdw4AkPZa49ZyZweQ2GdOf?=
+ =?us-ascii?Q?AMfHSDxj+jKeb6loqSbSMfYGeqw+XEeR7B6dXetojdrHkPSn28tLBtJY9ugA?=
+ =?us-ascii?Q?n7DiSfFDt/FUjPn8MTtIMz7vf2GNehX1xuPCd60W2qEl/soPArWQ/Z/4xfCs?=
+ =?us-ascii?Q?Z9N6h0Vwrukw/MrRN70X5VBmRqdiv2wt9cj9EpeRzX8Ydu4+Lq0DOUr5cF5j?=
+ =?us-ascii?Q?SkooBr7DJQvHcOTP8d4rNosclmufGQgdnHhxMCyXxmc6zE1WFwNyhyT1vPXy?=
+ =?us-ascii?Q?OkDlf+mMqfBsV25ixGl3PAURRLBKh1wVlQuAoP6wPaLG7CKqKz4Boj2VxrYz?=
+ =?us-ascii?Q?H2rIjd7nm57BbUQMaCAgpJ3FzqrHFBqd9ZMfdn5Ze3hpnZmdWrVraVsZ3Gxq?=
+ =?us-ascii?Q?KQdtKu3TvSM45SxGi3zbLgpvhwaj0IVjJqK41mnm3RkjRDeG6JO3M+eTbD6l?=
+ =?us-ascii?Q?MR+C4s+LRoqR7n26UcN6sjpGQTxO4Snan7rEpMV/Xg9rraqmr4bHNNBP3gQe?=
+ =?us-ascii?Q?U8BZrGSswyXCz3viUQnV81ISvrh4b+t18gbCfxhQYEiIMZ32wPa5yt5111um?=
+ =?us-ascii?Q?NxNT6pKDsDBIrRZWofPjhspLJGJu+bphA7WFvajVGTwB/lU8s2HWwiUfUyUi?=
+ =?us-ascii?Q?srd/gfbNaZXBlDLNZGIwoe/am7hngiBrNgOIbZ4QOC9jvxoxB6HXjqdv5kgG?=
+ =?us-ascii?Q?JSOfyZrtA3KdH5fSEdyPdTTs5FiVONG7g7mzzkYqrw7I0PC7GibjQ1FB+xow?=
+ =?us-ascii?Q?4i3Sb71pYZmTfI9IXxhLBMWnkoyLKRB2Ntini1GOFJhKGVS9jLPSEzBYp5/U?=
+ =?us-ascii?Q?acOuPcRoMfqwPaEj/bG1hk36I6pf4yV0+ppQv5Q7jgixnEN+Xgrt?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c2570a85-f78f-4229-3a8f-08df5d20dcdc
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8adb1347-6b0b-480c-a325-08df5d21af74
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:06:23.7252
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:12:16.9801
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2zuQokYvFJbyphDWuODfwRUpJ2tKvaUsjWbG50wmKmp+CPURFFvj5n1Bi1kHZMAXZA0NSIRbU0PmhCRLiPQB+vF4iDqb+3DECJsSND4oYuqa3aPbGGntgvPF6BB4EUBs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB9816
+X-MS-Exchange-CrossTenant-UserPrincipalName: UtgbaIFgrdKtsoBkhyUuuV8/vbY5e7tau+TiQypkZMmuLKztGTIjA3QTbgi0cprxfgkVktaZaEBq82TJgd5LShOFF877DGBsI57anHA+uOiB08AW++h9MD4R9SIi3YxP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB11449
 
-On Fri, Dec 18, 2026 at 12:19:54PM +0530, Lakshay Piplani wrote:
-> Virtual I3C controllers created by the hub framework do not initialize
-> bus.cur_master. Reading the current_master or hotjoin sysfs attributes
-> on these buses results in a NULL pointer dereference.
+On Fri, Dec 18, 2026 at 12:19:55PM +0530, Lakshay Piplani wrote:
+> A boardinfo entry stores the firmware node of the device it describes and
+> hands that node on to the device in i3c_master_register_new_i3c_devs().
+> Two reference counting bugs follow from that.
 >
-> Check cur_master under the existing bus lock and return -ENODEV when
-> it is NULL. Preserve the existing behaviour when cur_master is valid.
+> device_set_node() does not take a reference, but i3c_device_release()
+> drops one. The device therefore releases a reference it never acquired,
+> so the node is put once per device registration.
 >
-> The hotjoin store callback already checks for a NULL cur_master.
+> The reference the entry itself takes in i3c_master_add_i3c_boardinfo() is
+> never released. A boardinfo entry is allocated with devm on the
+> controller and lives as long as the controller does, so nothing ever
+> drops that reference.
 >
-> Fixes: b0cfe49a2e3b ("i3c: hub: Add support for the I3C interface in the I3C hub")
+> Take a reference when handing the node to the device, and register a
+> devres action that releases the entry's own reference. Register the
+> action after the entry is allocated so that devres, which unwinds in
+> reverse, runs it before that memory is freed.
+>
+> Move the reference acquisition and list insertion into
+> i3c_master_publish_i3c_boardinfo() so that every publisher of a boardinfo
+> entry gets the same reference handling.
+>
+> Free the entry when publication fails, so that a failed publication
+> leaves nothing allocated and nothing on the list.
+>
+> Fixes: ee170021bee1 ("i3c: master: Use unified device property interface")
 > Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/i3c/master.c | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
+>  drivers/i3c/master.c | 61 +++++++++++++++++++++++++++++++++++++++++---
+>  1 file changed, 58 insertions(+), 3 deletions(-)
 >
 > diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-> index 9928c5dffb5b..38cabd832783 100644
+> index 38cabd832783..1be196661b92 100644
 > --- a/drivers/i3c/master.c
 > +++ b/drivers/i3c/master.c
-> @@ -626,8 +626,10 @@ static ssize_t current_master_show(struct device *dev,
->  	ssize_t ret;
+> @@ -2243,8 +2243,13 @@ i3c_master_register_new_i3c_devs(struct i3c_master_controller *master)
+>  			dev_set_name(&desc->dev->dev, "%d-%02x", master->bus.id,
+>  				     desc->info.static_addr);
 >
->  	i3c_bus_normaluse_lock(i3cbus);
-> -	ret = sysfs_emit(buf, "%d-%llx\n", i3cbus->id,
-> -		      i3cbus->cur_master->info.pid);
-> +	if (!i3cbus->cur_master)
-> +		ret = -ENODEV;
-> +	else
-> +		ret = sysfs_emit(buf, "%d-%llx\n", i3cbus->id, i3cbus->cur_master->info.pid);
->  	i3c_bus_normaluse_unlock(i3cbus);
+> +		/*
+> +		 * device_set_node() does not take a reference while
+> +		 * i3c_device_release() drops one, so take it here.
+> +		 */
+
+Nit: needn't such comments.
+
+>  		if (desc->boardinfo)
+> -			device_set_node(&desc->dev->dev, desc->boardinfo->fwnode);
+> +			device_set_node(&desc->dev->dev,
+> +					fwnode_handle_get(desc->boardinfo->fwnode));
 >
->  	return ret;
-> @@ -770,7 +772,10 @@ static ssize_t hotjoin_show(struct device *dev, struct device_attribute *da, cha
->  	ssize_t ret;
+>  		/* If the device has IBI capability, set as wakeup capable */
+>  		if (master->ibi_wakeup && (desc->info.bcr & I3C_BCR_IBI_REQ_CAP))
+> @@ -3165,6 +3170,51 @@ i3c_master_add_i2c_boardinfo(struct i3c_master_controller *master,
+>  	return 0;
+>  }
 >
->  	i3c_bus_normaluse_lock(i3cbus);
-> -	ret = sysfs_emit(buf, "%d\n", i3cbus->cur_master->common.master->hotjoin);
-> +	if (!i3cbus->cur_master)
-> +		ret = -ENODEV;
-> +	else
-> +		ret = sysfs_emit(buf, "%d\n", i3cbus->cur_master->common.master->hotjoin);
->  	i3c_bus_normaluse_unlock(i3cbus);
+> +static void i3c_master_put_boardinfo_fwnode(void *data)
+> +{
+> +	struct i3c_dev_boardinfo *boardinfo = data;
+> +
+> +	fwnode_handle_put(boardinfo->fwnode);
+> +}
+> +
+> +/**
+> + * i3c_master_publish_i3c_boardinfo() - Make a boardinfo entry visible
+> + * @master: Controller the entry describes a device of.
+> + * @boardinfo: Entry allocated with devm on @master, already filled in.
+> + * @fwnode: Firmware node @boardinfo describes.
+> + *
+> + * Take the firmware node reference the entry keeps, arrange for it to be
+> + * released, and add the entry to @master's list. An entry needs its own
+> + * reference because it may outlive the device it describes and hands the node
+> + * on to it in i3c_master_register_new_i3c_devs(). The release action is
+> + * registered after @boardinfo is allocated so that devres, which unwinds in
+> + * reverse, runs it before that memory is freed.
+> + *
+> + * Context: The caller must hold @master's bus maintenance lock, or be in a
+> + *	    bus registration path where no concurrent access is possible.
+> + *
+> + * Return: 0 on success, or a negative error code, in which case nothing has
+> + *	   been published and the reference has already been dropped.
+> + */
+> +static int i3c_master_publish_i3c_boardinfo(struct i3c_master_controller *master,
+> +					    struct i3c_dev_boardinfo *boardinfo,
+> +					    struct fwnode_handle *fwnode)
+> +{
+> +	struct device *dev = &master->dev;
+> +	int ret;
+> +
+> +	boardinfo->fwnode = fwnode_handle_get(fwnode);
+> +
+> +	ret = devm_add_action_or_reset(dev, i3c_master_put_boardinfo_fwnode,
+> +				       boardinfo);
+> +	if (ret)
+> +		return ret;
+> +
+> +	list_add_tail(&boardinfo->node, &master->boardinfo.i3c);
+> +
+> +	return 0;
+> +}
+> +
+>  static int
+>  i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
+>  			     struct fwnode_handle *fwnode, u32 *reg)
+> @@ -3173,6 +3223,7 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
+>  	struct device *dev = &master->dev;
+>  	enum i3c_addr_slot_status addrstatus;
+>  	u32 init_dyn_addr = 0, static_addr_method = 0;
+> +	int ret;
 >
->  	return ret;
+>  	boardinfo = devm_kzalloc_obj(dev, *boardinfo);
+>  	if (!boardinfo)
+> @@ -3234,8 +3285,12 @@ i3c_master_add_i3c_boardinfo(struct i3c_master_controller *master,
+>  	}
+>
+>  	boardinfo->init_dyn_addr = init_dyn_addr;
+> -	boardinfo->fwnode = fwnode_handle_get(fwnode);
+> -	list_add_tail(&boardinfo->node, &master->boardinfo.i3c);
+> +
+> +	ret = i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode);
+> +	if (ret) {
+> +		devm_kfree(dev, boardinfo);
+
+This this function only call from probe, needn't devm_free(). If call
+from other place, should not use devm_ version.
+
+Frank
+
+> +		return ret;
+> +	}
+>
+>  	return 0;
+>  }
 > --
 > 2.25.1
 >
