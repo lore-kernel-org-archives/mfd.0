@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576618;
-	b=ZqdmKzDKsgtD/010uKyf3zkkFjU05umhZye140R5FL3XyGDjN8C//rrQJGSyYjAo4vk4
-	 AAkKUHJrWBudFIg/wjxkU+4FVfSLE50AXg9alO1Lw/e2Z9p7m77gzwTKGYeR5/KSf1lKr
-	 TDT7O4d3DBW4yCXaU4BdZmxCQ7/dLeTRJomlkvrrU69HgI8uCNpIUGcIT2mT5tdbQH+71
-	 /aRsaseSKplXkpbkcFViEuGEMXgLMPXekyqsDDsfqPGYPcvehPMHqfyglbdPLXiYx7CpD
-	 Z7Am+HyYlgRn638xRVwoXrWzaKRA8chvtTJwLeDkInCUqGKR2VIV9tTOPqsksG0P4BA==
+	t=1797576619;
+	b=1CbxbhwNZRTG5JbH9BQ4ef4mCIN1OMP2+9jRyJxS+jNvnAvrauDXwueXuztaHNWrzGZb
+	 yj7gdSy8MSE+4iqJ56pMucgDV9DLBDWo0lfJ8ufMChXeSUA/BeGH3imJXdfzbMxTc3Ss+
+	 JbhYXubqAsIG9MqmKU2cauKWo7dminAIC4aQSrk3wYFemVFMNLsGgZaoDR5CHuQSWB7Uc
+	 R4nHE86rZrdaqKNKUBqGvGm6+YNeygsRwJUtUguVw+mwqd6v2JSLAnn/O9C0tHKJwQSLh
+	 wsqDNpG/t7bM51zAfXGUhKsRi9LX6zxhHlG5jRg44h22P6scm1LrufWhmKIXaOdyEVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576619;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tJUz7DZbjk2Islzyu9p0LR6y+O4ufmrLezhLN4JuwZM=;
-	b=iZX+vVr7on8iMw0YtG+CuXD3Km5GbhMDD/kTvL2QCYjLKeFg6oN0PHzRj1hHxQghVGi6
-	 PIh+mRyrpP0SLDd8ruXojGIpY7RnzB8y9ecwtz3iLQVhyMIp2MT61/bdfylF2nMa+Ydgp
-	 azG76Z5n7/6Xh/C/nXEXicsMy51tCHolUs4VYeG/aFqDRLTgv974S1Cxf2IFx3g/ctJdp
-	 Ku6nbtM8THKC2mlaQ1XlRvfYNPgQslaptrq3qJsZyyyutwOkXH4IGV6lQh50cfrl3AyHB
-	 oLs727nFqG4ZtYgX7/zayP9taZ4H2vF+kW6A4g5FgpXXejzJj+hS4OaCHDFhNUopk4g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mTYsI22NccaRHrRhni6K8esswhEevyUhv0mFoVcMH6Y=;
+	b=OJ4vbD2pnWNAqeR92W5gG86hTTXBykby504Lr+iMUa2qmeG6OEbutoa0S6TN38B4Khv9
+	 FmPnsxZUkzdIAMGfjx1vz9AtaVtk5wL0mR2zbmkEkDEH/+t/VC02+JxbxG1pYJpq1MDgQ
+	 y0c7tt+tr2sEFUz0KXWyx2He7Y+oB/UotVrhZLPojKpnzA50T9+SgWLPYnjzTb/vQlhAz
+	 mHeJvpsKwJWfrwXotx08pR2EJK90T2g6UnAW043UMJBXStbX9/WPBW/x0uSa09hHKwQZL
+	 ibIXZrIG3+b+y6JMfocxdJLNkFP4SL1AoISEL1HsyHJ6f8Rn6HyPZDTp59x15sUWL6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=jzVTiuPz;
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Evqw9Yrw;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA89606A32D
-	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 06:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BA89606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20951606A32F
+	for <mfd@lists.linux.dev>; Fri, 18 Dec 2026 06:50:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20951606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=jzVTiuPz
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Evqw9Yrw
 Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id DB19E600008F;
-	Fri, 18 Dec 2026 07:50:15 +0100 (CET)
+	by inva130.nxp.com (Postfix) with ESMTP id DF5B360004C1;
+	Fri, 18 Dec 2026 07:50:10 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gHthp48iXjyI; Fri, 18 Dec 2026 07:50:15 +0100 (CET)
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id V4iYRAxh8CTT; Fri, 18 Dec 2026 07:50:08 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id 16CE160000A3;
-	Fri, 18 Dec 2026 07:50:15 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 16CE160000A3
+	by inva130.nxp.com (Postfix) with ESMTP id 6FBB86000098;
+	Fri, 18 Dec 2026 07:50:08 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 6FBB86000098
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797576615;
-	bh=tJUz7DZbjk2Islzyu9p0LR6y+O4ufmrLezhLN4JuwZM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jzVTiuPz/bq7lG40ohnQAC79FRugasV/S23NUDztuovPi9sSL53+L41lY0i8AhipV
-	 02aasDy/8VLYFYHUyAhY8JUlv9OZE2C0q2k0WXvp0qvLZJa3nf6pJ8ZQY1yw2EMAqm
-	 kML8j3SNJsvAu/0HmcDT77ikEVtMlCOizDZWQk9DuH2DMbEZgV1UW/wUegK8hA6GT6
-	 9Qd/+AUiL+4vEz3aka6E0PRmfTohpaUcGcJoDgmHD8yB3a5wxf4k1KRikB1IfLVGYW
-	 nJ2u0Ra0BE72pqw38NlR4TH0l14ng7xyaA99w/gIpFhOiyZ9sJ3spZvO/HYC2U7mbS
-	 6rOFr2TGVtGqA==
+	s=nselector2; t=1797576608;
+	bh=mTYsI22NccaRHrRhni6K8esswhEevyUhv0mFoVcMH6Y=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Evqw9Yrw8wjOcrPyXDvUc7eS1IqqahBTvgLuzKCJ2R3qukImfcNiQqDtWHQ1NMy80
+	 IjYO9bC7QLYKtSp54OgTtHwgyRM3NaOBuKVEAOx4hvtGUss64alkIsgrLfNsdduiHt
+	 eIwaVyMYH8Sozn1nq84rjxHK1NAZbe7dfgLqPxUhG9y9UAjwc3HPUYnMbYyp1acKiL
+	 UruPETlrz5U9ZtwLuy1ivrSJsKdUvKBm5soYgc7IJgjaadZcZSjcmL/EsGACXB7CpW
+	 bS7CyuzO8WnMk3jzsNZPZTLKRFckRKJatoXaEp0Ffa6b/oolwJ7rKSMdabMSuHNbxw
+	 nxrJiMtciKGuw==
 Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id DB8AA18000AC;
-	Fri, 18 Dec 2026 14:50:13 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8DDD41800079;
+	Fri, 18 Dec 2026 14:50:07 +0800 (+08)
 From: Lakshay Piplani <lakshay.piplani@nxp.com>
 To: linux-kernel@vger.kernel.org,
 	linux-i3c@lists.infradead.org,
@@ -70,12 +70,10 @@ Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com,
 	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v24 03/11] i3c: master: Track device address slot ownership
-Date: Fri, 18 Dec 2026 12:19:56 +0530
-Message-Id: <20261218065004.3915317-4-lakshay.piplani@nxp.com>
+Subject: [PATCH v24 00/11] Add support for NXP P3H2x4x I3C hub driver
+Date: Fri, 18 Dec 2026 12:19:53 +0530
+Message-Id: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
-References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -87,212 +85,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-i3c_master_put_i3c_addrs() releases address slots based on the addresses
-in the device descriptor, which is not proof that this controller ever
-took them.
+This series adds the MFD parent, regulator and hub drivers for NXP's
+four-port and eight-port P3H2x4x I3C hubs. With an I3C host, the hub driver
+exposes downstream I3C ports as virtual controllers. SMBus ports appear as
+I2C adapters with either an I2C or an I3C host.
 
-i3c_master_attach_boardinfo() copies boardinfo->static_addr into
-info.static_addr after the slots were taken, so detaching a device frees
-a static address slot it never claimed. Freeing it while its real owner
-still uses it lets dynamic address assignment hand the same address to a
-second device.
+The I3C core helpers, DT binding and generic hub support from v20
+(patches 1-3 and 6) are already in mainline. This series is rebased onto
+v7.4-rc7.
 
-boardinfo->init_dyn_addr is only the address firmware prefers, not proof
-of ownership. A device may never receive it, and the slot may instead
-hold an I2C device or an address another driver reserved on this bus.
-Releasing it on detach drops a reservation this controller does not own.
+This revision addresses the review feedback from Frank Li and Lee Jones, as
+well as the issues reported by Sashiko against v23.
 
-Record the slots actually acquired in i3c_master_get_i3c_addrs() and
-release exactly those. A static address slot that was already taken is
-not recorded, so the pre-reserved init_dyn_addr case still attaches
-without claiming ownership. i3c_master_reattach_i3c_dev_locked() gives
-back an old dynamic address only when this device is what took it.
+The series has grown from 5 to 11 patches to separate the generic I3C core
+fixes, supporting infrastructure and hub-specific changes.
 
-With the slots now released on detach, i3c_master_detach_free_devs() no
-longer needs to release boardinfo->init_dyn_addr separately.
+Patches 1-3 fix existing defects in the generic I3C core and are
+independent of the NXP-specific hub driver. Patches 4-5 introduce the
+supporting core infrastructure used by the generic hub changes in patches
+6-7.
 
-Also stop dereferencing dev->boardinfo unconditionally in
-i3c_master_get_i3c_addrs(). A device discovered through dynamic address
-assignment has no boardinfo until i3c_master_attach_boardinfo() runs.
+Downstream ENTDAA discovery is forwarded to the physical parent controller,
+while the corresponding firmware descriptions belong to the virtual
+controllers. As a result, the parent could not match the discovered PID
+against the firmware description, associate the firmware node or honour the
+preferred dynamic address.
 
-Fixes: 9da36a7ec421 ("i3c: master add i3c_master_attach_boardinfo to preserve boardinfo")
-Fixes: 3082990592f7 ("i3c: master: Fix miss free init_dyn_addr at i3c_master_put_i3c_addrs()")
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
----
- drivers/i3c/master.c       | 71 +++++++++++++++++++++++++++++---------
- include/linux/i3c/master.h | 10 ++++++
- 2 files changed, 64 insertions(+), 17 deletions(-)
+Addressing this requires publishing the downstream ENTDAA boardinfo on the
+parent before discovery. Two existing generic I3C core issues were
+identified while implementing this: incorrect firmware node reference
+ownership and releasing address slots that a device had not acquired. These
+are fixed separately, followed by a shared firmware parser and an API for
+describing ENTDAA devices to the controller responsible for their
+discovery.
 
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index 1be196661b92..ec2fb8c1925e 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -1885,24 +1885,48 @@ static bool i3c_master_i3c_dev_present(struct i3c_master_controller *master, uns
- 	return false;
- }
- 
-+/**
-+ * i3c_master_put_i3c_addrs() - Give back the address slots of a device
-+ * @dev: I3C device descriptor being detached or rolled back.
-+ *
-+ * Release only the slots this controller acquired for @dev. The addresses in
-+ * the descriptor are not proof of ownership: a static address may have been
-+ * copied in from boardinfo after the slots were taken, and an init_dyn_addr
-+ * the device never received may belong to an I2C device or an address
-+ * reservation made by another driver.
-+ *
-+ * Context: The caller must hold the bus lock.
-+ */
- static void i3c_master_put_i3c_addrs(struct i3c_dev_desc *dev)
- {
- 	struct i3c_master_controller *master = i3c_dev_get_master(dev);
- 
--	if (dev->info.static_addr)
-+	if (dev->taken_static_addr) {
- 		i3c_bus_set_addr_slot_status(&master->bus,
--					     dev->info.static_addr,
--					     I3C_ADDR_SLOT_FREE);
--
--	if (dev->info.dyn_addr)
--		i3c_bus_set_addr_slot_status(&master->bus, dev->info.dyn_addr,
-+					     dev->taken_static_addr,
- 					     I3C_ADDR_SLOT_FREE);
-+		dev->taken_static_addr = 0;
-+	}
- 
--	if (dev->boardinfo && dev->boardinfo->init_dyn_addr)
--		i3c_bus_set_addr_slot_status(&master->bus, dev->boardinfo->init_dyn_addr,
-+	if (dev->taken_dyn_addr) {
-+		i3c_bus_set_addr_slot_status(&master->bus,
-+					     dev->taken_dyn_addr,
- 					     I3C_ADDR_SLOT_FREE);
-+		dev->taken_dyn_addr = 0;
-+	}
- }
- 
-+/**
-+ * i3c_master_get_i3c_addrs() - Take the address slots a device needs
-+ * @dev: I3C device descriptor being attached.
-+ *
-+ * Claim the slots @dev is about to use and record them, so that
-+ * i3c_master_put_i3c_addrs() gives back exactly what was taken.
-+ *
-+ * Context: The caller must hold the bus lock.
-+ *
-+ * Return: 0 on success, or -EBUSY if an address is in use.
-+ */
- static int i3c_master_get_i3c_addrs(struct i3c_dev_desc *dev)
- {
- 	struct i3c_master_controller *master = i3c_dev_get_master(dev);
-@@ -1918,12 +1942,17 @@ static int i3c_master_get_i3c_addrs(struct i3c_dev_desc *dev)
- 		 * equal, allow this case to pass.
- 		 */
- 		if (status != I3C_ADDR_SLOT_FREE &&
--		    dev->info.static_addr != dev->boardinfo->init_dyn_addr)
-+		    (!dev->boardinfo ||
-+		     dev->info.static_addr != dev->boardinfo->init_dyn_addr))
- 			return -EBUSY;
- 
- 		i3c_bus_set_addr_slot_status(&master->bus,
- 					     dev->info.static_addr,
- 					     I3C_ADDR_SLOT_I3C_DEV);
-+
-+		/* Only a slot that was free is recorded as taken by this device. */
-+		if (status == I3C_ADDR_SLOT_FREE)
-+			dev->taken_static_addr = dev->info.static_addr;
- 	}
- 
- 	/*
-@@ -1941,15 +1970,18 @@ static int i3c_master_get_i3c_addrs(struct i3c_dev_desc *dev)
- 
- 		i3c_bus_set_addr_slot_status(&master->bus, dev->info.dyn_addr,
- 					     I3C_ADDR_SLOT_I3C_DEV);
-+		dev->taken_dyn_addr = dev->info.dyn_addr;
- 	}
- 
- 	return 0;
- 
- err_release_static_addr:
--	if (dev->info.static_addr)
-+	if (dev->taken_static_addr) {
- 		i3c_bus_set_addr_slot_status(&master->bus,
--					     dev->info.static_addr,
-+					     dev->taken_static_addr,
- 					     I3C_ADDR_SLOT_FREE);
-+		dev->taken_static_addr = 0;
-+	}
- 
- 	return -EBUSY;
- }
-@@ -2056,9 +2088,15 @@ int i3c_master_reattach_i3c_dev_locked(struct i3c_dev_desc *dev,
- 		i3c_bus_set_addr_slot_status(&master->bus,
- 					     dev->info.dyn_addr,
- 					     I3C_ADDR_SLOT_I3C_DEV);
--		if (old_dyn_addr)
-+		/*
-+		 * @old_dyn_addr may name a slot owned by something else, so
-+		 * only give it back if this device is what took it.
-+		 */
-+		if (old_dyn_addr && old_dyn_addr == dev->taken_dyn_addr)
- 			i3c_bus_set_addr_slot_status(&master->bus, old_dyn_addr,
- 						     I3C_ADDR_SLOT_FREE);
-+
-+		dev->taken_dyn_addr = dev->info.dyn_addr;
- 	}
- 
- 	ret = i3c_master_reattach_i3c_dev_controller_locked(dev, old_dyn_addr);
-@@ -2463,13 +2501,12 @@ static void i3c_master_detach_free_devs(struct i3c_master_controller *master)
- 
- 	list_for_each_entry_safe(i3cdev, i3ctmp, &master->bus.devs.i3c,
- 				 common.node) {
-+		/*
-+		 * Detaching releases the slots taken for the device, so
-+		 * boardinfo->init_dyn_addr needs no separate release.
-+		 */
- 		i3c_master_detach_i3c_dev(i3cdev);
- 
--		if (i3cdev->boardinfo && i3cdev->boardinfo->init_dyn_addr)
--			i3c_bus_set_addr_slot_status(&master->bus,
--					i3cdev->boardinfo->init_dyn_addr,
--					I3C_ADDR_SLOT_FREE);
--
- 		if (i3cdev != master->this)
- 			i3c_master_free_i3c_dev(i3cdev);
- 	}
-diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
-index d58070a72a49..81ea4be996b0 100644
---- a/include/linux/i3c/master.h
-+++ b/include/linux/i3c/master.h
-@@ -215,12 +215,20 @@ struct i3c_dev_boardinfo {
-  *	 code should manipulate it in when updating the dev <-> desc link or
-  *	 when propagating IBI events to the driver
-  * @boardinfo: pointer to the boardinfo attached to this I3C device
-+ * @taken_static_addr: static address slot this controller acquired, or 0.
-+ *		       Not the same as @info.static_addr, which boardinfo may
-+ *		       name without the slot having been taken.
-+ * @taken_dyn_addr: dynamic address slot this controller acquired, or 0. An
-+ *		    init_dyn_addr is only a firmware preference.
-  *
-  * Internal representation of an I3C device. This object is only used by the
-  * core and passed to I3C master controller drivers when they're requested to
-  * do some operations on the device.
-  * The core maintains the link between the internal I3C dev descriptor and the
-  * object exposed to the I3C device drivers (&struct_i3c_device).
-+ *
-+ * Only an address recorded in @taken_static_addr or @taken_dyn_addr is given
-+ * back on detach, so cleanup cannot release another device's slot.
-  */
- struct i3c_dev_desc {
- 	struct i3c_i2c_dev_desc common;
-@@ -229,6 +237,8 @@ struct i3c_dev_desc {
- 	struct i3c_device_ibi_info *ibi;
- 	struct i3c_device *dev;
- 	const struct i3c_dev_boardinfo *boardinfo;
-+	u8 taken_static_addr;
-+	u8 taken_dyn_addr;
- };
- 
- /**
+Following Frank's feedback, downstream address reservations are now
+established during the Device Tree scan rather than during device
+attachment. Reservations belong to the hub independently of device
+descriptor lifetime and are retained across attach failures and detach.
+
+SETDASA and SETAASA addresses are treated as hard reservations, while
+ENTDAA addresses are treated as preferences. All target ports are scanned
+before virtual controller registration, which can trigger DAA on the shared
+parent bus. Hard reservations are released only after successful downstream
+port isolation.
+
+The hub also tracks the dynamic address from the last successful parent
+attach or reattach and restores the previous parent-facing descriptor
+information if reattach fails.
+
+Reservation propagation across stacked hubs is deferred, as discussed with
+Frank during the v23 review.
+
+Testing:
+
+Tested on FRDM-i.MX93 with a P3H2x4x hub and downstream I3C
+temperature sensors.
+
+- SETDASA and ENTDAA enumeration, including preferred dynamic address
+  assignment via SETNEWDA.
+- ENTDAA with no preferred address and with a preferred address reserved
+  for another device.
+- Address slot cleanup following an injected discovery failure, verifying
+  that unrelated reservations remain intact.
+- Software reservation handling for SETAASA devices without
+  assigned-address, including reservation retention following an injected
+  parent attach failure.
+- Reattach address mismatch rejection and parent-facing descriptor rollback
+  through fault injection.
+- Hub unbind/rebind and current_master/hotjoin sysfs access.
+
+The SETAASA tests verify software reservation handling rather than physical
+address adoption by a SETAASA target. The reattach failure tests verify
+software descriptor handling rather than recovery from a partial hardware
+update.
+
+Changes in v24:
+- Add six new patches (1-5 and 7):
+  - Fix NULL cur_master dereferences in sysfs (patch 1).
+  - Fix firmware node reference ownership (patch 2).
+  - Track address slots acquired by each device (patch 3).
+  - Separate firmware parsing from bus validation (patch 4).
+  - Introduce an API for describing ENTDAA devices to another
+    controller (patch 5).
+  - Forward downstream ENTDAA boardinfo to the parent (patch 7).
+  - Rework downstream address reservations, including SETAASA handling,
+    reservation lifetime and parent-facing descriptor rollback (patch 6).
+- Address Lee Jones's MFD review comments (patch 8).
+- Adapt the NXP hub driver to the revised reservation lifecycle (patch 10).
+- Regulator and SMBus slave patches remain unchanged apart from the
+  rebase (patches 9 and 11).
+- Rebase onto v7.4-rc7.
+
+Previous posting (v23):
+https://lore.kernel.org/linux-i3c/20261129090506.101213-1-lakshay.piplani@nxp.com/
+
+Previously merged upstream patches from v20:
+
+[1/8] I3C core hub support
+https://git.kernel.org/i3c/c/9d60a0eafae1
+
+[2/8] I3C controller-only operations
+https://git.kernel.org/i3c/c/8d0008260c32
+
+[3/8] NXP P3H2x4x Device Tree binding
+https://git.kernel.org/i3c/c/58c018414635
+
+[6/8] Generic I3C hub support
+https://git.kernel.org/i3c/c/b0cfe49a2e3b
+
+Aman Kumar Pandey (3):
+  mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
+  regulator: p3h2x4x: Add driver for on-die regulators in NXP P3H2x4x
+    i3c hub
+  i3c: hub: p3h2x4x: Add support for NXP P3H2x4x I3C hub functionality
+
+Lakshay Piplani (8):
+  i3c: master: Fix NULL cur_master dereferences in sysfs
+  i3c: master: Fix firmware node reference ownership
+  i3c: master: Track device address slot ownership
+  i3c: master: Separate firmware parsing from bus validation
+  i3c: master: Allow describing a device another controller discovers
+  i3c: hub: Fix downstream address reservations on parent bus
+  i3c: hub: Describe downstream ENTDAA devices to the parent
+  i3c: hub: p3h2x4x: Add SMBus slave mode support
+
+ MAINTAINERS                                   |   6 +
+ drivers/i3c/Kconfig                           |   1 +
+ drivers/i3c/Makefile                          |   1 +
+ drivers/i3c/hub.c                             | 879 ++++++++++++++++--
+ drivers/i3c/hub/Kconfig                       |  11 +
+ drivers/i3c/hub/Makefile                      |   4 +
+ drivers/i3c/hub/p3h2840_i3c_hub.h             | 358 +++++++
+ drivers/i3c/hub/p3h2840_i3c_hub_common.c      | 437 +++++++++
+ drivers/i3c/hub/p3h2840_i3c_hub_i3c.c         | 263 ++++++
+ drivers/i3c/hub/p3h2840_i3c_hub_smbus.c       | 685 ++++++++++++++
+ drivers/i3c/internals.h                       |   6 +
+ drivers/i3c/master.c                          | 425 +++++++--
+ drivers/mfd/Kconfig                           |  13 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/p3h2840.c                         | 148 +++
+ drivers/regulator/Kconfig                     |  10 +
+ drivers/regulator/Makefile                    |   1 +
+ drivers/regulator/p3h2840_i3c_hub_regulator.c | 289 ++++++
+ include/linux/i3c/device.h                    |   2 +
+ include/linux/i3c/hub.h                       |  17 +
+ include/linux/i3c/master.h                    |  14 +
+ include/linux/mfd/p3h2840.h                   |  41 +
+ 22 files changed, 3484 insertions(+), 128 deletions(-)
+ create mode 100644 drivers/i3c/hub/Kconfig
+ create mode 100644 drivers/i3c/hub/Makefile
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub.h
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_common.c
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
+ create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
+ create mode 100644 drivers/mfd/p3h2840.c
+ create mode 100644 drivers/regulator/p3h2840_i3c_hub_regulator.c
+ create mode 100644 include/linux/mfd/p3h2840.h
+
 -- 
 2.25.1
 
