@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.72.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797612657;
-	b=QAlcXAMHn+sjk/q8VwI0Spzgp1yUxgHmMTDX+B2pMuhJkdfXV2cD84zmLbhux9E6LGIt
-	 XraqdG/dqfVVcNSp0sXDlPR1qxP6SCd+bPWywSlI9kx6dAUxspChFlwOFM+C8T56UbJGE
-	 gm+DQBsdY1MvWAFqN294hDdzBUcyd6EVg8XvRA3jtfI33i1zezZLjnDd0JuCvV3F0vXXw
-	 cCzaUqjHOToEDpZn87NjOdwsitFGDG7Eut3CU9CIR88dCk4rzSJ+XIP0tJ6I2NjByBO+L
-	 oMoxVPsbbhhq+KwfPwqMRQsv0nN9iY8fsFKx9BSyP8i/hjS+YY9lYuT56wXR4/zk18g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612657;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=t6qrtRk5TxsuCjMezshl2K24JUIJ+Aqlq9OBzM5IMxs=;
-	b=E31/UWN0xRTAGGvJIv/bsph/VWrtk5POGyY0X4lVb8xcFLqeOh0vutWEsG/3rxkkIwfT
-	 0IpJd/AksdFM+2oh5rW3HVNZph43e3iN13tED/e2HN4MElQtyp90/gqM93g8W+VP/cc19
-	 QebXz2cyw0yKRfLx0tYPqV7Pq3OLSuWXogmMUYSHWJhuDbrPQJhSDioGFx1aGkQPJDvCl
-	 5mka9cyyDqRE8kf6jKbcis7/887XsI3zP0ak6xKE70urfCde/8nlITnSxGQXYx2UQnQGP
-	 j/HigkiMPH3mj9GXG6uXPLst8mV1+GcgmpelEB2pt5n5M9+ReFgqOgPf7XSqROAqCFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=V8nzEpoh;
-	arc=fail smtp.remote-ip=52.101.72.51
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013051.outbound.protection.outlook.com [52.101.72.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797612722;
+	b=rVta8gPU07DA4REXvFHmH8JlwJenNbqcRRU32kcgEJZJ1hl23v1oXYjTq7zNLCLalqP6
+	 rVIjyt1Igin5f0KgEpd9z+FNQ7mNFRuu9mq+XsNX4bbxcxdeWOoK2GmreXxh2QPctFQm8
+	 APUUYGYHWJMpJqlcvl/OnAHkL7Afi7gz5KYAezTi0/w/hnL/SaTc3XTS2dKpSL+cns/pK
+	 AICz0//82CpaE3EBVki9iCydFoPEZGm6rlUvJRfr9jSURklw8tjBU5RgHNpnWjZkV1tm3
+	 kSQtBCc+8GWVw9bw9bMzLFSI8KvXccbhwjotHE1GkeEx4GirXCDocWgX/iAJCo6pBVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612722;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=AgjtX2IR4m1fTvPr66bF30QZearCE9QZWG4DaWb4DcI=;
+	b=kSUED1JJT16fOjp+PCHJw/2UWFBJSosw0UmR4Q1+23ALgZOcKnHNunOZ0p6DB4ynwQfw
+	 1sv7wJkB6RWfIz7VeRyXFSV7hhJ9Z5/ALxk3J/ui9cj0sPY9UIRQINzhtbKX8Xcg80NLK
+	 9ncJbrvVzBBwgMJmoVI5/eQzTQMYk/bKr5zA42uYmfI/A5Zg+nzQIlzSafW0hBdIcGWvu
+	 smXdG73jOf5do5DUtyPjW5MPIAgU1VXDIT0Me6SBcIIJjWxTONcxW8CN8+ZwWljZ/1rb9
+	 pR7NV8gZgpvKOTKL0k9Maz+2ajN04SavWSELuazHPmMh60dhww6aM4lm1M4aOSBTsjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnX2PzaS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36916606A681;
-	Fri, 18 Dec 2026 16:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36916606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9310606A32D;
+	Fri, 18 Dec 2026 16:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=V8nzEpoh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=R9mQ4OEzSYYJCqgR5jEy5j1F95eHTVEXk6+a5tnLdi4Fy0iLx/mNq9U7QJHki9nx4vEvoBQCOtyrOXyeH+MFP4IEaHzfLiiDQ8y4gQ70407N9DmS+Uz9Irk2msKJUhGI+k8x9Oiq9h9UEgXCByuLcDU5ktGR07TewmZhaZmihCGauQ9zIqBn6lpfa+W4913/rup2lLVcYcCZFkuGRuMdHH/uXXM1eQEI2ovKfueBhK/jRgDE2Qgiu/RUMiVD0X0ND2PTpMjlKjtp+muoQeZu03I1qIl1IijvkRTyedhtewLamKrPZfbEySXQ+8oJVdgcnKYCgPxcXzGy/3NoawFLNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QZJYHaTjjwZzoytGX4+e+HTKC/v237FZT5xwbe1JqrI=;
- b=dJdDFA97lVYemZ4VsuJjopxyeGJcBGQJrVTcHCdp70CLSd6zRwMe4grPJ0ZKHz95vVPRXaZONLjXV9tEBxOZz2m07JWEguv9aCrnAtnP1lpZdod6Kmi8WJjlesMxkS2AgV4HRIigV+moqSkx8+xHb4OcznS/19WoCXpnLs80FbemY47LOqfzV3F0l/Qi7NM5/U8ok8mxH5k5+mMOwzefjtcdLFdn0am1CQEyUdNglc4/OSds+Ozd5MGtZm0h4fcYGAnG4v1SBiv917hCy/EjFdgSMR+3BHnF618O5sLpwEr8sfDLSbGg21jnt+1cfMbxwlGSnnLuyl3GThI2rQ2wVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QZJYHaTjjwZzoytGX4+e+HTKC/v237FZT5xwbe1JqrI=;
- b=V8nzEpohr/fPdKL94eRdQfzwVRxP4w+o7UUfOboNNDBdLWt/C6MG8RwiB1rcYd0uO9aAmTEEaIuUZYKB7gQF+4M42Zwy87lfl9YAWVpd7vqwQig5I0oOK5BDnybqHBnyfhXQsZ+QFLDrRzZfgpoZyzfvrNijn0TLJsMfmkbJ0pLOVB0MtkezBTxH0IFrLBrHZk+UCJ6s2lCDvj9B3UUtZuzKJmCHL6ZSTKlnATqYELPs9DvnJImARa+YwFN7rpAgIlRF153WtfV+DzWW2rpW0xMQI5vR8FbFflv9sN5vxWjBS64p/L3trciuLG2Ns9XaPehL7XMDjUJtCVlWM9pZJg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU0PR04MB9393.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 16:50:54 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 16:50:53 +0000
-Date: Fri, 18 Dec 2026 11:50:46 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lakshay Piplani <lakshay.piplani@nxp.com>,
-	linux-i3c@lists.infradead.org, mfd@lists.linux.dev,
-	Frank.Li@kernel.org,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, lee@kernel.org
-Subject: Re: [PATCH v24 07/11] i3c: hub: Describe downstream ENTDAA devices
- to the parent
-Message-ID: <ayVkZlMFAbiUyIvD@lizhi-Precision-Tower-5810>
-References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
- <20261218065004.3915317-8-lakshay.piplani@nxp.com>
- <sashiko-outbox-276866@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-276866@kernel.org>
-X-ClientProxiedBy: PH7PR02CA0013.namprd02.prod.outlook.com
- (2603:10b6:510:33d::21) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnX2PzaS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624F51F000DD;
+	Fri, 18 Dec 2026 16:52:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797612722;
+	bh=AgjtX2IR4m1fTvPr66bF30QZearCE9QZWG4DaWb4DcI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OnX2PzaSQ2JztwV8wepqchumjB9INcVQOb07qMH2APxZUuVudYJOJ3LEhOPZTXGiK
+	 vRZnd5GTnK8UmRBm0V0kxoOgDQ6f8kcWZCvonGuIYfeNvSKg9Y9nYgtUmsMnf8yMNR
+	 Q7AEG5IjsDtLWiY+QhlcX/JMB4HGnAjz3TMHcHju/xIs+OWtfJkslyu+reKMk7yjXX
+	 xFkzny0yDtl5NDNjf+nLYEY2M6h1S4D1y+QtXqi8Ne6j1zyPAnSP3z8DLUEtReOt49
+	 zXoByYGZRMbToXCA1wUEPLAygMVX/N/PVdlssTe1ESY5ihBubJ01FYVrZVjVXSWtbo
+	 z4So+XZBX9RTg==
+Message-ID: <sashiko-outbox-278208@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/8] arm64: dts: qcom: sm7225-fairphone-fp4: Add
+ Pixelworks PX8618 bridge
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luca Weiss" <luca.weiss@fairphone.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261218-px8618-v1-6-ec6569ea3b1c@fairphone.com>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-6-ec6569ea3b1c@fairphone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -100,167 +61,101 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU0PR04MB9393:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: cb6197fa-8c40-4dc3-b6bd-a1884663fce9
-request-id: 2e592ab5-7a77-4f9d-65a6-08df5d271468
-X-MS-Office365-Filtering-Correlation-Id: 2e592ab5-7a77-4f9d-65a6-08df5d271468
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|18002099003|22082099003|10067099003|261022075727099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261009223027099003|56012099006|4143699003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	YeSULSaGXLGF7rFY7oryxHEwfIbW6esf3c00jCoLxC4v2Zj5SUOTabLB2Z2v305W/U98h7cIAQtxOtPIXfSXMU5A7aZ5ppiQB3fWFf7Z1Me+MXHshEUm+6rwbEQ5vd/wxeRj7+gHfApW78gM7KPzPtzwv5IV3zxYiq0YvnLnPeIRO0fOxGB6HG1qvgOVMmK/iEe6TUMGvwj5JShrJqgHBS46vUDRzAieJQ2zaeOE7OZZONprh9jOOJ1JOgmlnlFBVUhCOKZQhMelwN8rlaVpM2UiYnhAQ/1ZwP62rBcpRTvr7SNzcrkwEqYruoJfhoLu0OTaDh7bUG4ifClyiRIHZ8KYbFxys/iGo2LF7J/7fLH6X4AaAj7e2Laz+KER/gua4XPS6//Ws5SXXfN6OfAaT8VWotzR08sZ3rdiySxD/Q/lO0JTtVy8rLyiLTNIMFyasCckLNu3qAYf52132UK73iHslSqs0tli8e8DLqPkyJLhXvhpPdlHfmDWhNusE4mBXRF29MhxgNeabx0voMk01jKCcXZNpgZtLO6+a/MUfHSBZsNDReOwMcqdhKm6y3NnO3QgUfmjhfu8kz2Aki/ssKCfo9ULjTlq0sJOqdIAUI4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(18002099003)(22082099003)(10067099003)(261022075727099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261009223027099003)(56012099006)(4143699003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?ZOaT8U/I4dm9jDbVHKCkIoS5mHtPk8WH86N4VL8pCTxf7ouVmKb6kW4Kgn?=
- =?iso-8859-1?Q?32l19ckD/guhrjVsuOibvtdToN/XZWdc4w2977xh4ixTjS9IYFdPRtwi6C?=
- =?iso-8859-1?Q?gWxY3CWc5smH0udTNhalxLdc7zp/qVS/HxWso3eNelxQfi3lAPLv6fTG7u?=
- =?iso-8859-1?Q?k62EUDqa6lK1bah2+fjaEsmC5Sopg0s+2DWH2LtM29HcEmKvi3060cFkdn?=
- =?iso-8859-1?Q?eozUoLvcTgNY4Qbpk/vb2BlGewOWLImkYsq4RjDSxJUWMCtbHpXxPMcV4y?=
- =?iso-8859-1?Q?GFYXJUBaa8nGLFrtugnLFjyzv2kb9kmDuuuQVDgfzfdzYd6y2ciFv34zgz?=
- =?iso-8859-1?Q?B9upYcjNolQw6jLK4UoJtkkqn3OLBYmxkuHUt2jtbeq+OSxVxz3+W+jsf7?=
- =?iso-8859-1?Q?RCRs3gRcWNgseAwqCiwdM6cqAJrgyPVR+ZNk/8kz9yC4VdgabVujP8S8vF?=
- =?iso-8859-1?Q?Z7T5Vme22w+BXsi+KUwF0olW6+lPkLXYugkfMfvhgKNf7KC6hcX+WGTgRk?=
- =?iso-8859-1?Q?V9Li5HN+K1Irny3mEZkk+5wCE4NhzXXiF3hyr6SzfMiFgJsrfAys89ctvJ?=
- =?iso-8859-1?Q?6zIFmewJUzTv8YNQ/OquNtn4uzqyxXpI9zSotDBIvNgTejFgvlfUnhn9/D?=
- =?iso-8859-1?Q?rQfWhADr8L7qYzwR+CxhHpgARpnKWqXRdunNkiSa1q2z+AHdl8lrnlOh3J?=
- =?iso-8859-1?Q?P3MjL7G+EOp6UCp1gIXjMGpfp5e2neh3t7qvzS9ec3vIQvjXv+s78Fhvk1?=
- =?iso-8859-1?Q?0jhTIi0m14H+AyWgQXmrGsND9yKgtTZo8JCXEphIOa4ciHCEWcSjenvhyp?=
- =?iso-8859-1?Q?pfD5z4YpUxYFv2BV2n19cSQ6LkF2vZg/4rR8Q+RLloH/K+SNk8h6AInE/v?=
- =?iso-8859-1?Q?pscskYhvSdBGt38fj9UPxWvBM60HgvQ5DXupD98Ym+Tg6kpXXzjR/M+GVz?=
- =?iso-8859-1?Q?eD6MSNrovJpDIYp5Rwj55oRMWKvfkJrbjfr5SCR+zJRXSk9phf9PkCkcj0?=
- =?iso-8859-1?Q?g+xuFEcBtDbPS9VZNe8Y3ElL1MEVaX68IvKN80kmwEoON7fBQFitvTeXJb?=
- =?iso-8859-1?Q?Xop6xJhw6+QWjvmMoB+vQnPmy9LTlYq7S9FeAG3oM1VUv+fm/BHy+4j5dU?=
- =?iso-8859-1?Q?23ZfaJ8VppKeV2p6+dC7SoV+pkl0SSS9+JL+ELcxFbxkFVutxCsh3Bewil?=
- =?iso-8859-1?Q?ztxcqJ/Zup63GITYxSA66Bu2SX2Hvp/cp2yD9t5smih9ryxokEFaUQlZhm?=
- =?iso-8859-1?Q?ywIzN2LgNDm8rGZX7k50CQrKsaH8GTcfRluKFyTfJWK/kRBFPtGwEJELOr?=
- =?iso-8859-1?Q?qmLiA4Ynhm8pXMgdKiYc00lacmSmlDtHcMSXiR45eibCpSAJgQFXL4TU0f?=
- =?iso-8859-1?Q?sAZHvZYVVQqr76GmTLhnLnU4AXyob6LpikUzsEZvcHLe0z35yzz2EA3Edp?=
- =?iso-8859-1?Q?d2JGOMAXAatH9cxkS4poVNI5EmviYlGLDf4OFNCs/vVDcVK/BJ148J3omJ?=
- =?iso-8859-1?Q?UT77TyvVkutvRqkUg9MbEZe4TuFp7mlev2UuoHlLiyFbdLSAvYDT5uqBO6?=
- =?iso-8859-1?Q?AZz/rR6RKPqFO11mrkwMl3Z3S2NuJvqyn4lawQcDkVAuD6ALul4gWDam2t?=
- =?iso-8859-1?Q?WX0xUhDhcuAZpgcXuuBgWBGki8gkF1aJyKXM5x645SKg03PPm4CGRqMRfi?=
- =?iso-8859-1?Q?gld5WiLMmYKGlah79XUdKtoNmB+HgJuW3NJP6nmjqDENX9M0DdsSK4OG6K?=
- =?iso-8859-1?Q?LjZtUQneeZNcyQ2XN65dyGgpd3WmrgvprnWzzhyzwhmv/68N9sISaSDK0Q?=
- =?iso-8859-1?Q?802Bqtik48UZZnATDBBYRODbh2nuHOh1Pk3OYyPjAKWoRg7JI2Qg?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e592ab5-7a77-4f9d-65a6-08df5d271468
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:50:53.8235
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BviRd21WL1hPg45P1i+BHxEEj4a27RWz87G6uxrrPf0sZ+0mQ3KoEYcXUgt0o8x/CQNzC18/2Y2kw2SkTtv2RJCOwWyAd7+wZ/vwbwN+99hjQv5y9jRNqnnDZw9XA3Ee
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR04MB9393
+Date: Fri, 18 Dec 2026 16:52:02 +0000
 
-On Fri, Dec 18, 2026 at 07:04:10AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] i3c: hub: ENTDAA boardinfo added to virtual parent on
->   cascaded hubs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] arm64: dts: qcom: Fairphone 4 display breaks without
+  SPMI_PMIC_CLKDIV
+--
 
-You add information at commit message, don't support cascaded hub.
+commit 55be67f4949e29afb4aad79e4b9a2e328080379c
+Author: Luca Weiss <luca.weiss@fairphone.com>
 
-Frank
+arm64: dts: qcom: sm7225-fairphone-fp4: Add Pixelworks PX8618 bridge
 
-> - [Low] i3c: hub: rediscovery preferred-address claim contradicts I3C
->   core
-> --
->
-> commit 538a648e8a49324dfddfcd92e09e7e7f94763d17
-> Author: Lakshay Piplani <lakshay.piplani@nxp.com>
->
-> i3c: hub: Describe downstream ENTDAA devices to the parent
->
-> This commit registers downstream ENTDAA device boardinfo on the parent
-> controller during i3c_hub_reserve_parent_addrslots_from_dt() so the parent
-> can match the device's PID, apply its requested assigned-address, and
-> associate its firmware node on discovery.
->
-> > diff --git a/drivers/i3c/hub.c b/drivers/i3c/hub.c
-> > index d7b88ef8b654c..dbed88456624b 100644
-> > --- a/drivers/i3c/hub.c
-> > +++ b/drivers/i3c/hub.c
-> > @@ -1350,6 +1350,23 @@ static int i3c_hub_reserve_dt_addr(struct i3c_hub *hub,
->
-> [ ... ]
->
-> > + * Limitation: a device the parent discovered before the hub was probed is
-> > + * already registered without this description. Rediscovering it restores PID
-> > + * matching and the preferred address, but not the firmware node, since only
-> > + * i3c_master_register_new_i3c_devs() associates one, when it creates the
-> > + * device. Probing the hub before the downstream buses are reachable, the
-> > + * normal case, avoids this.
->
-> [Severity: Low]
-> Does rediscovering a pre-existing device actually restore the
-> firmware-preferred assigned-address?
->
-> In __i3c_master_add_i3c_dev_locked(), i3c_master_attach_i3c_dev() allocates
-> newdev->info.dyn_addr from free slots before olddev is detached, so
-> old_dyn_addr always differs from newdev->info.dyn_addr:
->
-> drivers/i3c/master.c:__i3c_master_add_i3c_dev_locked() {
->     ...
-> 	if (old_dyn_addr && old_dyn_addr != newdev->info.dyn_addr)
-> 		expected_dyn_addr = old_dyn_addr;
-> 	else if (newdev->boardinfo && newdev->boardinfo->init_dyn_addr)
-> 		expected_dyn_addr = newdev->boardinfo->init_dyn_addr;
->     ...
-> }
->
-> Because the first branch always wins on rediscovery, SETNEWDA restores the
-> pre-probe dynamic address rather than boardinfo->init_dyn_addr.  The commit
-> message makes the same claim.
->
-> [ ... ]
->
-> > @@ -1401,10 +1418,23 @@ int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller *hubc,
-> >
-> >  		/*
-> >  		 * ENTDAA: the address is a preference, not a commitment, so
-> > -		 * the slot stays free and nothing is reserved here.
-> > +		 * the slot stays free. Hand the parent the description it
-> > +		 * needs to recognize the device it will discover.
-> >  		 */
-> > -		if (dt_dev.mode == I3C_HUB_DT_ENTDAA)
-> > +		if (dt_dev.mode == I3C_HUB_DT_ENTDAA) {
-> > +			struct fwnode_handle *fwnode = of_fwnode_handle(child);
-> > +
-> > +			ret = i3c_master_add_entdaa_boardinfo_locked(parent,
-> > +								     fwnode);
-> > +			if (ret) {
-> > +				dev_err(&parent->dev,
-> > +					"%pOF: cannot describe downstream ENTDAA device (%d)\n",
-> > +					child, ret);
-> > +				break;
-> > +			}
-> > +
-> >  			continue;
-> > +		}
->
-> [Severity: Medium]
-> Does passing hubc->parent to i3c_master_add_entdaa_boardinfo_locked() work
-> when hubs are cascaded?
->
-> When a child hub sits behind another hub's virtual target-port controller
-> (controller->ops == &i3c_hub_master_ops), hubc->parent is that intermediate
-> virtual controller rather than the physical root controller.
-> i3c_hub_do_daa() forwards discovery up to the physical root controller, and
-> i3c_master_attach_boardinfo() only searches boardinfo.i3c on that root
-> controller.
->
-> As a result, downstream ENTDAA devices behind a nested hub will not get PID
-> matching, their requested assigned-address via SETNEWDA, firmware node
-> association, or duplicate-PID checking against the root controller.
-> Walking up past i3c_hub_master_ops controllers to the physical root
-> controller and taking its bus maintenance lock would describe them where
-> discovery runs.
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261218065004.3915317-1-lakshay.piplani@nxp.com?part=7
+This commit adds the Pixelworks PX8618 bridge node along with its 1.8V
+fixed regulator, pinctrl states, and PMK8350 clkdiv clock, and rewires the
+DSI0 endpoint and display panel to route through the bridge.
+
+> diff --git a/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts b/arch/arm=
+64/boot/dts/qcom/sm7225-fairphone-fp4.dts
+> index 601ea23bd0f8a..fc4ff55feed62 100644
+> --- a/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
+> +++ b/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
+> @@ -81,6 +81,23 @@ lcdb_dummy: regulator-lcdb-dummy {
+>  		regulator-max-microvolt =3D <5500000>;
+>  	};
+> =20
+> +	vreg_px8618_1p8: regulator-px8618-1p8 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "VDD_PX8618_1P8";
+> +		regulator-min-microvolt =3D <1800000>;
+> +		regulator-max-microvolt =3D <1800000>;
+> +
+> +		gpio =3D <&tlmm 10 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +
+> +		vin-supply =3D <&vreg_bob>;
+> +
+> +		regulator-boot-on;
+> +
+> +		pinctrl-0 =3D <&px8618_1p8_en_default>;
+> +		pinctrl-names =3D "default";
+> +	};
+
+[ ... ]
+
+> @@ -804,7 +821,45 @@ vreg_l7p: ldo7 {
+>  		};
+>  	};
+> =20
+> -	/* PX8618 @ 26 */
+> +	bridge@26 {
+> +		compatible =3D "pixelworks,px8618";
+> +		reg =3D <0x26>;
+> +
+> +		clocks =3D <&pmk8350_clkdiv1 1>;
+> +		assigned-clocks =3D <&pmk8350_clkdiv1 1>;
+> +		assigned-clock-rates =3D <19200000>;
+> +
+> +		reset-gpios =3D <&tlmm 28 GPIO_ACTIVE_LOW>;
+> +		wakeup-gpios =3D <&tlmm 49 GPIO_ACTIVE_HIGH>;
+> +		ready-gpios =3D <&tlmm 8 GPIO_ACTIVE_HIGH>;
+> +
+> +		vdd-supply =3D <&vreg_px8618_1p8>;
+
+[ ... ]
+
+> @@ -844,7 +899,7 @@ panel_in: endpoint {
+> =20
+>  &mdss_dsi0_out {
+>  	data-lanes =3D <0 1 2 3>;
+> -	remote-endpoint =3D <&panel_in>;
+> +	remote-endpoint =3D <&px8618_bridge_in>;
+>  };
+
+[Severity: High]
+Does rewiring mdss_dsi0_out through bridge@26 break Fairphone 4 display
+bringup on arm64 defconfig because CONFIG_SPMI_PMIC_CLKDIV is disabled?
+
+bridge@26 requires pmk8350_clkdiv1 (provided by CONFIG_SPMI_PMIC_CLKDIV),
+which defaults to n and stays disabled in arch/arm64/configs/defconfig even
+after commit "arm64: defconfig: Enable Pixelworks PX8618 DRM bridge".
+
+Without it, bridge@26 defers probe indefinitely and dsi_bind() never
+completes devm_drm_of_get_bridge(), so the MSM DRM display pipeline never
+binds.
+
+With no active consumer, regulator_late_cleanup() then disables
+vreg_px8618_1p8 (which sets regulator-boot-on without regulator-always-on)
+and drives TLMM GPIO 10 low, powering down the PX8618 bridge and blanking
+even the bootloader simple-framebuffer display.
+
+Should the defconfig patch in this series also enable
+CONFIG_SPMI_PMIC_CLKDIV, and should the commit message note the DTB
+compatibility impact on existing configs and older kernels?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-px8618-v1-=
+0-ec6569ea3b1c@fairphone.com?part=3D6
