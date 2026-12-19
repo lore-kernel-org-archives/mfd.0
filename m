@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797691279;
-	b=M7ifs33xMyZ6/7stKsjQZT6yyNWKLQgDxezoa+VgzAm6+5aJwznjvt7kvH/JwslWYFT5
-	 6L0S7NVKWlWdQ/ALHVzknJGrGxvFlacfKu9UYlY8QNlLbelRDDy9tj40KnPTlMNJOC3wb
-	 M0nvt2naPEL14SleWMnsTUJhrVKjHbq+nvCpeg3xi6yGsgn8t6thUr79dRlP5+2WJxwNa
-	 zPAo6UfEMTsdxrCPIM48iD154ukFFWr42iENyFSX2SWTnvGKRROHCpHqvQcE/pDh5eJfF
-	 exI33JuTjJSnKn0SZXETd6QUWqTEHTRU1adtZdMzSAETwKKntGqcblm5+d6l1gSn+HQ==
+	t=1797691291;
+	b=FgWauehq7RoDhFWSSKJCPjwl6UwLo3Van5IfqA/gPWyIsxaeFj/w/O65UKu4DESMGART
+	 tu8gvGEtV8MxCaca9o3E+X/MtJys9FnRdG+MyfsBNfXQN37q/R3MTNyfyJ3JhMV0UN6i6
+	 u4e4GkpquIDzqEqav9ufyMfq//0RTb0wa41cL07DJqxZY+WpPtJ3K2hSaLrJ4AZ4N8tk3
+	 uABt6e2zN4+tmy8eTZNPW85kZgyZbJhFtezKE9X6cOIAGyZlp8z5dqmFzhm57JN2v0lwF
+	 AStOL1ZEVGcLRwECVtdN5UIMz80t/hgSmy7QLV+OOrhcbZVzwHldsBanovVBoTE0BHA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797691279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797691291;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
@@ -26,102 +26,101 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=MvPXYfGQuHY0xw8aWAgSRNHrIGEY09jrZbxJX0LbVks=;
-	b=vTUgEwdI1xt6G6F5MU4I1/isaJALBj5D8lvXw//BrGIWeR7YnPqdJeKYfQRNo3UqXpbl
-	 iMzKv9b6x4PKchOenI9SrqHdrG7F02UE7DWyc7cc+tAuKtf6kkoxiUaaL8fO9QOygQLGM
-	 wtB9an32HymlFFHn7yXKzkap5ZNMcL5PYp8IXeYj80hS/ItQ3CiCFjEufqMDbRAO96J18
-	 /YW5ZVfbaDlpXNsnDkeJmDWheluw2h5vl4foh7Y5vqiMdPSa8zAhjJub3l2hVRgWNqQku
-	 inin8kEBqXez8gF9fleiEJMjaltaCyyD76tyjFhUA7rNoYHdfEbMBP3xV58rBia2nQQ==
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=257YH+2Trx1jDHcovYcA5xAI4z2Nee0yN6bkvdmKx/w=;
+	b=o/GWbgNcazzzrZj9q1Tm8z7pNaDX7f4L1pORQkHJtkkv3CwORQTwjPe4ROcGwEEJ3DlD
+	 PSpUJ55X1ZV+eM7PmPC96T6+GS2w1ny1iHI6Gjoymj67pqNqSVS7rWBBJSIOxnFTzWlja
+	 Wgeqw6efVbggaCAs0/lNaiZcf4fyjYNrc7ntkVhQ1wmdPOJwqZkuGWl9fsDTMR9wUJtKv
+	 HONDnW6397kDSifNerQ3VaIi2PvA2xr4QsDxcYn2kbJqDlqO9rGNiDz5yfJHhuaIOnjzS
+	 vMC84/pOAWbVLIw4Gc1PI4pWuzHUpm9LwstrRQ9P1xMMkeBuhaEwiJ5elLikI9NpYzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=FMStYoi+;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=CJNRPBTM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=RoeTw7d2;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=oO680em8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B08606A32F
-	for <mfd@lists.linux.dev>; Sat, 19 Dec 2026 14:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52B08606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75F6606A680
+	for <mfd@lists.linux.dev>; Sat, 19 Dec 2026 14:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75F6606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=FMStYoi+;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=CJNRPBTM
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BJCFdoM2024729;
-	Sat, 19 Dec 2026 08:40:59 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=RoeTw7d2;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=oO680em8
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJCFpgj046721;
+	Sat, 19 Dec 2026 08:41:15 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=MvPXYfGQuHY0xw8aWAgSRNHrIGEY09jrZbxJX0LbV
-	ks=; b=FMStYoi+c+KdTxSosLDlQ7S6RuNo14kaRpS9PnAMFZrEjh7QHy3q0253d
-	Cnh54bN71UnpVxZJUZ+ED1C2hfwSQKWTVqBXMrb9gh781iNU8LXfVxqLIR1N3lKj
-	FzNwtSnOiUIWj0IofmpdI3Dh1CGXY4aYpZtxmUN3KvNlbpY64oAXa381H6H3Z2xw
-	55onFAHofwrCVgxDzTTECVWw4Cv+ig0xRK0zEJKuwtQ9QEXK7wMNSFkL2S5/S5Ti
-	di6x0t6rE88ihtC8ABm4JZF0UR/qpK3WepzFslidS5td06KfntovCgA5L+tBK6Zr
-	3GxUvX6tuG9aKHhiQZ5FVqKkDaKXQ==
-Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11012061.outbound.protection.outlook.com [40.93.195.61])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jn26yx3d5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sat, 19 Dec 2026 08:40:59 -0600 (CST)
+	proofpoint-05-2026; bh=257YH+2Trx1jDHcovYcA5xAI4z2Nee0yN6bkvdmKx
+	/w=; b=RoeTw7d2phm+OYzpvzy91t7PpEV/OHzzeGDTLzbsR9TVpAYYJ6/aNJB0H
+	P1H0qKAS57xIhW/S4R7UsegtTiLZJ6eGD0jhWA8V/AdFl/A0v32eVeLEe2zvwbqC
+	IrCctmk6CZz3KFaPDKFvC4yT4n15wtjWZtBaoAm0A7DqE6o3BpgIfyNswJa1UbAS
+	qKbAWzR+AM44u/Vmxa/gZGYArj5btAb6Mf6f32gStrrmZdV9Zi4dJHKw+L+/uehM
+	vDrJHKpVELUrDcZQuaexR9EzgejqDJqc6Ru0J/CzrDb+XYzX4MHDpmK0fM85AG70
+	JibnxkCZxVYyegRMyzMrHrTAe3hYw==
+Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011021.outbound.protection.outlook.com [52.101.57.21])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jnncws030-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 19 Dec 2026 08:41:15 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Lqvm8Oq4ZmMKWwc9EVRJvZ3aI+fgSToXSa/oq5qeHtAlsziTfh0XWrve7g+6KOslo303z8Op82Z8ituE63Q1E95zjpOIpFpDH8DBmPUzRfzP2tOZcCQVXYtGM1+e0OMWRcqIP7gmNJPDvK51NAivbJ63JxvWOreZJ8ylinRsZx9925YQsZlSDVxTFkh90sFrhTr17i1jTVJtOPs0/E5JbX9r5xfLDnG6IKPwyx1Y4E3UoKZ+PUjriWzfpBb3t+wbuhIVM8kZ5cq2axu/nEeJGvsOzRdSb/AD+TZ34+pvrxVVIkiX9Y2ZAABStCmovkCzksVWVTj7Je1ZFf6R90DEQA==
+ b=ZNmI31ieX9LNstTxH4DszJ3SdcXf96ZMRGYPq6WlBC/rYQFNutIteYv51oFJOaZRhiuGPc+i8OmvkP2Quf5wu947WoOrX14QqgOLIEtxIA8/iAUpPNVTDQ/+SHjWd27pB0QiTbsjUV0b2lj1kkEpZ8e8Gn+usqJTQM1Vb67Nowv+Cm56jI/51y2mUTaylzAOlYoUAXoWCRZDL/QovR+b7QfIisLvXbY3K3sy/o72Kl06sEvybYcTPrqE9huHPE1KKIYS6WkGDEC9G11xsMdhSKH0cNwY0G1WlS/fcgGz05kg+UiJsw16CfJnA2GH4Hkqg2pJ1jsY2K6XaQjlxtBTZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MvPXYfGQuHY0xw8aWAgSRNHrIGEY09jrZbxJX0LbVks=;
- b=DnmFWLWgl8lI2Wm5Ho28sv/uennqHlrOy6ppnSWjse8AYJQnvSaGKB+o1+NLP2z7wSd+EWMzcSGeMDfVaY6sa0zipLh4qT7MZ46gG0lF15gyVZK/Ak5UCR5IP5Ntvw0lp5YgZczTReYMDoJQ5xedAbS9w5bJFrgX0v4vck2CGx9HLCfEcYBzvpowVSPWyyMl5ekDJLHQBxfDFUM9WVqwCwW9bK4wxdFv6s+h54lbMIeJMQ12cgY9os//IPNVLvhNsDolxACXt0cFBR2bWYL5y8IkVTKbW81kOu0YwoY/uNv9YDcmYmldA4UJ1g5nrDjkEk0iQLzns3w1TMC30Sf6Tw==
+ bh=257YH+2Trx1jDHcovYcA5xAI4z2Nee0yN6bkvdmKx/w=;
+ b=AqdCP/e1ssjMQE2AXs4G4dh430C1wUguSF4hKO4e4wzfi+zNs8b6K3JWIm0YZVFh4pvQpt6g1LLLUkTXD96IpaSo7AHYJGkQsoA06dny47J13S3cAmoVoKBJpb32bH9ax9EalKInaLQjmZaAkS6r+5HdGCZy2EkHGmhSTQUiJM+5ovbVrxkkFWAMN3pRHif8ZtrjHZ27Ig7TC2NAMD5MX6ojJW04kLaYJF8AHYT5SPfwHMZR1sZ1pxrPqJ2RNBpBSjlZ6RjemRMnO8mLR3tfAfc0Px8qD4b1mGOi2ai+KwG9WXpjBHvaNQYkntLkD4fEwHGA/jZkPAqHCm4Sx5eCOg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=redhat.com smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.21.194) smtp.rcpttodomain=redhat.com smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MvPXYfGQuHY0xw8aWAgSRNHrIGEY09jrZbxJX0LbVks=;
- b=CJNRPBTMaGyQ41YQlVqgF20WZ245DCnfcuX+vNG4pzJEo460n067imZNoc3PZiSLwO5rs6rK0w11bD3Ic6qrS2zFhjfJhMUl4V8DtstfUBP2Wat6hfcQ/7mfM8z/EXp4hFG57b5G5IcJoCOjdkAAlog7/S6hV3XJJvAqLDRA5cA=
-Received: from IA1P220CA0018.NAMP220.PROD.OUTLOOK.COM (2603:10b6:208:464::9)
- by DS0PR10MB997624.namprd10.prod.outlook.com (2603:10b6:8:315::7) with
+ bh=257YH+2Trx1jDHcovYcA5xAI4z2Nee0yN6bkvdmKx/w=;
+ b=oO680em8AqKZrZr7T3lUYpHr18YbeLflG1FLhJ9rJl124ghehXGnoJnJRmXVhxEoMzTaqk59FEJBQ4ZgWiHFMToebAHuEb1PZZB/iuLbMudrKPrTSVgsYa9DeqLd7vMHfnW0iek432ngel11J0OOcpy23pn8lf2kUfw1QoX0VAE=
+Received: from MN2PR08CA0007.namprd08.prod.outlook.com (2603:10b6:208:239::12)
+ by DM4PR10MB7389.namprd10.prod.outlook.com (2603:10b6:8:10f::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Sat, 19 Dec
- 2026 14:40:56 +0000
-Received: from IA0PEPF00000043.namprd04.prod.outlook.com
- (2603:10b6:208:464:cafe::ae) by IA1P220CA0018.outlook.office365.com
- (2603:10b6:208:464::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Sat, 19 Dec
+ 2026 14:41:10 +0000
+Received: from BL4PEPF000003F3.namprd04.prod.outlook.com
+ (2603:10b6:208:239:cafe::53) by MN2PR08CA0007.outlook.office365.com
+ (2603:10b6:208:239::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Sat,
- 19 Dec 2026 14:40:55 +0000
+ 19 Dec 2026 14:41:10 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- IA0PEPF00000043.mail.protection.outlook.com (10.167.249.165) with Microsoft
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ BL4PEPF000003F3.mail.protection.outlook.com (10.167.249.7) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sat, 19 Dec 2026 14:40:55 +0000
-Received: from DLEE210.ent.ti.com (157.170.170.112) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Sat, 19 Dec 2026 14:41:08 +0000
+Received: from DFLE201.ent.ti.com (10.64.6.59) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sat, 19 Dec
  2026 08:40:45 -0600
-Received: from DLEE204.ent.ti.com (157.170.170.84) by DLEE210.ent.ti.com
- (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
+Received: from DFLE206.ent.ti.com (10.64.6.64) by DFLE201.ent.ti.com
+ (10.64.6.59) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sat, 19 Dec
  2026 08:40:45 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE204.ent.ti.com
- (157.170.170.84) with Microsoft SMTP Server (version=TLS1_2,
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE206.ent.ti.com
+ (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
  Transport; Sat, 19 Dec 2026 08:40:45 -0600
 Received: from localhost (mz02jj9v.dhcp.ti.com [128.247.75.230])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BJEej8o1396754;
-	Sat, 19 Dec 2026 08:40:45 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BJEeiQY2353608;
+	Sat, 19 Dec 2026 08:40:44 -0600
 From: Sen Wang <sen@ti.com>
 To: Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
         Brian Masney
@@ -132,14 +131,14 @@ To: Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
         "Krzysztof
  Kozlowski" <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>
-CC: Sascha Hauer <s.hauer@pengutronix.de>, Sen Wang <sen@ti.com>,
+CC: Sen Wang <sen@ti.com>, Sascha Hauer <s.hauer@pengutronix.de>,
         =?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
         <mfd@lists.linux.dev>, <linux-clk@vger.kernel.org>,
         <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>, Devarsh Thakkar <devarsht@ti.com>
-Subject: [PATCH v10 4/4] pinctrl: Add TI CDCE6214 pin configuration driver
-Date: Sat, 19 Dec 2026 08:40:23 -0600
-Message-ID: <20261219144030.1613133-5-sen@ti.com>
+Subject: [PATCH v10 2/4] mfd: simple-mfd-i2c: Add TI CDCE6214 support
+Date: Sat, 19 Dec 2026 08:40:21 -0600
+Message-ID: <20261219144030.1613133-3-sen@ti.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219144030.1613133-1-sen@ti.com>
 References: <20261219144030.1613133-1-sen@ti.com>
@@ -156,731 +155,422 @@ Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000043:EE_|DS0PR10MB997624:EE_
-X-MS-Office365-Filtering-Correlation-Id: 47937a2d-b679-4719-6215-08df5dde16db
+X-MS-TrafficTypeDiagnostic: BL4PEPF000003F3:EE_|DM4PR10MB7389:EE_
+X-MS-Office365-Filtering-Correlation-Id: c7d9b80b-3242-4b8e-c03d-08df5dde1ebc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|7416014|82310400026|23010399003|5023799004|56012099006|6133799003|3023799007|22082099003|18002099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261009223027099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|7416014|376014|82310400026|22082099003|18002099003|10067099003|261021121427099003|261026121527099003|261021123027099003|261022075727099003|261102123227099003|261009223027099003|6133799003|5023799004|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	yMY3eNiVNQmZW8OoJwCUHsuOKK+C62EjabUtBUErXH8tz+320EaNVPL6JnoXMtUzBMYf8VuifWEmCFBh/C3oOdjH/L0Uaoap2nk4RUd9/wvahcnjNLO1HHQglJXlacOtK0qdZO6aW+mSYu5SAQpExKf/xXfJukg96DLyHZaCGscVYnx6x16Mq8vtXxD+15SaOp+/eWS/d12IBNupGJL3PJ095xrSqAp+TQubi7k2mG3tDRGLoiJ9C/LlywSWSlY0O43POi4gSIvIRtnArY7H+PEHoAMaMDuTaxWLgQKSyl0HbijsATZCznA48GZoTm/cN/O5Uem96Zi9O7Ug07cGbX3oGVHoSO8x+V5mUgjAI6HI0nR3XQ3h9ZhejiZpXSLXHNkwDsiaoVtpVxloBmrI2WiZKBq1K6iaVDNyP1gqytv12aH/OnmgPVlD1m31tNb17A18ZSRZLDmoWRHzErDFPlRsEZ5daRDQisv4ARlvFXLiiu3v6pr3NqTkiT45gHnMznAkZwU1yz+ED1TJdSpnOkHAzvjrmc0Dc3CDpLaV0IFY6q2mCbOwwV/9hfx6DVCCLZ6TvyLsG8MgcKZUwBTyCmf9pC+4cvYZRaeYHauUXxRGOYvf/xiHx9hQ6w5yrCLpBjCRpa/fvG0bMm4BJmytMxWl9OftxS8qqr+/1oND/PoZAq5VZj2VbBklf+eyZ91cNTf/AlyIv362IBtB/S2khQ==
+	uyPaoglaJT/Ihh/gjitOvDGaAZq7DLEodrFBrpjkkmKz+gzSrUp90FqhI1Xl0wOWF3BEiADFC9+EeDW/iAnSg4mwCGb41QmdTwKhiCHYUQRjowpalItPJ8eWTMv2xA9rQMkiOeLe+DgaZIVi/Qsf2P5HL6NSnHsJyBe/BbFOJB61lk1UB3u3Q7JmuMr0WfVV5Bwy/6IZLuc9pmNFmosk7RVeR0md8bNbYQSP/gwckrfnpqoO9Ii3s33D2qFUosoK9ldrbTZ8lvHCB5bdwwC1siiHd3Ij8G9CLPB1J5MR3JH8yuFY3lYD3kU6elu9mMxvblTz0DteJAGUow67RN/YmJG/18ZM1f1QTewcxpvUICEV1KTEq9tBltbZEnU/nZngf1I7DmbZlfVDMU+fDy4SFHtihulK619AMqAyFYL9I+UklGswLzxVtViJUPNLRaWuDKfUIgC6aH468QK82cZ/jch9ETfr7KTt2IIDBo/IXAN0mbJzygfsXSbR62OBwCTNym1P0d4c5+evTjlUrhGbGfBrz5WW2Tt6xtd77hovExT7IQAqnBlqHU/N9/22vKSlUMVrwpg3G4rhSaZD1zslwHzJixcR/8P64nYpgl7z9bhK213LTgDvglbUmABCDDp56zngK8dwYUKScfGmlwvvRdSPDgfH1JD8GlaQgmhTQO0BPZQF1jpPwBFiF0782HkCAqOfi0ic/CMMSigNOVe+AA==
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(7416014)(82310400026)(23010399003)(5023799004)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(7416014)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261021123027099003)(261022075727099003)(261102123227099003)(261009223027099003)(6133799003)(5023799004)(56012099006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Jn8V4wORkKnS6zLSKep9PNMH+drcx1BUemNnTxjj//w/fRmZ43gxVoJC8f+tjqMU2AujLd5UENaMGZN/5YfxdwbpErRKK/LflzxOTcth7NZMpyjcGgMGq2YGxz+SIkotavH32kxCZFdL7GJFoQwCb18fAf2/YyVoMHSyTZzU4CpQa8BWRaqbfN6vFnA4Rx1QPbPo67Ar3cByShzsLOHDzvWwD0t9I28Zfzg/lxPEawI/ICFyDuTGjTVLg2mRR+NqAnJEz+GqoDkRN6s+m+yVWI/4DS/FJwIwo6t07qWG5Ief8BkjWJGpXl1eoamGB9ueOZ1oUiDjRl9jh7G0m4h1DJkgT+y9XJmMG6n/ouUXAYkC4dp2iAD3Hm47R4dBKvIyEa3Tl/KcLj6ccNJ4JIbhzvL1SPDMKs9J3ar4ox5/txrp4rRsL/ZQN4KV6mZ9nl0t
+	f4lDwWEQ5Pa2oZMgXw21DrC0cWu+0FJ0KIYiYSiiNYtic+dKf5524ob2FsICh7Ta9qTrWBr8wgez975q8ep7tyelwiNCJthTTN8z1NZpz+o/hGw0aZeZdSs74bHudgVa3szKM+J98cblYbrOPJtaGNGUU4gyFMp+t4WxbnuHQ8z0Cdv4FlsZI0d4XS35vSpqkib0hlKXNp+7s8JOTEIWmYu+Lo3P/GxvtRbsDeyYXBap95gxfGyZC+vdMMqKF4Vzku/hvh1Hy6kjbqn2JChuaCaQUFNRM6HuoeCMKb44A9mWD5kFJc5dlVVUUXyo+92K1D4Mvoy0q+dWerWOXmKnpFiSZDo8lICyzFQcQqZV/cag6keDtSbBOJqxpZiA+c6LZMkPpE8Gn7ZPhaSQ4/WaA3lqRYLly3uyK8rxasPXoJKGfwD/tC30sm5I/MDwJORb
 X-Exchange-RoutingPolicyChecked:
-	i00NV2aDOO7RIcZClVjCRsISRuDVJ+hKdCeoIxGvCciYuJu/3nLQVsXh/IbUU2FaSMudTwFcWm3EZSKiM3a84hB9GWUWh1EPnbZVTSc+tlVyf/M+Cuh80U+4pmVupiMu1SL2f79fzPQZLlmZd9Vv0i6SyCZDWa+Sbo6kBT4b7dItjYTjDqCDCELxyD3EZXjqqw/csSvRG+vE5ZAgjFTd9Fn62D9D+xDbEf4dOH55FZKwneVILbT0HHiQHFgMELoJ5ZA2qe6e3OtM+pXPO9zlnO3KYslYg2Uuxwe2JyU+UnthEl2LKBe53m6f8DsMz38Hrpyp2QuWyr8KUf5X9a200A==
+	MxGZ6ClcXVWmzjAKMcxr2G0gr0h3WHnscoCY5LiR59Ye3I9ddh3LnGPI667mUQO0D7OUZQE02MlytOh5aCyzZa/AakfIRDZmERALYf0fio/Ol15isJfFLSimqhOfBt7V48vU00i+s6y4SWPGBBJvP0EhDkkiUBtc853nXg7AUnNMf8yKeZn869qyb7awBpJrOPoDNOSoSNITPWi7c99dC+p91pD6H+8PxWLhXAmTjRUxDiIV6pRzUGz8i+7Cbzpzj9qUN1UKuZIsTK7ih0iYvRL7PfmJvoMHTNa4F6Q8vatwNlijD3t1CikV1UoJ2HfnlNLFHGMQt3X6k41XRumpkQ==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 14:40:55.6291
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 14:41:08.8515
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47937a2d-b679-4719-6215-08df5dde16db
+X-MS-Exchange-CrossTenant-Network-Message-Id: c7d9b80b-3242-4b8e-c03d-08df5dde1ebc
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000043.namprd04.prod.outlook.com
+	BL4PEPF000003F3.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB997624
-X-Proofpoint-ORIG-GUID: Sh8U6PTuVjsZz5y7CQ0ZmZuA-a0xFyoK
-X-Authority-Analysis: v=2.4 cv=OvfaWC/t c=1 sm=1 tr=0 ts=6b26977b cx=c_pps
- a=N7UEZcGu6nKKiVkixTDHSg==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR10MB7389
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA1OCBTYWx0ZWRfXy1DWf4yLrrCo
+ pLO2FhqxS7gHqeTjux40H7aS6HyrIxxgylvFnvyYw0hwGAM5XUah1wd/cpV+l5tS4jCBWr0hbtz
+ il4CLTgchMQ+ylQkGJe0h5PyVuHN6Is=
+X-Proofpoint-ORIG-GUID: TCM_RU1MU7ccIS5vMhSLeHsZ-6iXL5pE
+X-Proofpoint-GUID: TCM_RU1MU7ccIS5vMhSLeHsZ-6iXL5pE
+X-Authority-Analysis: v=2.4 cv=L8CI0OT8 c=1 sm=1 tr=0 ts=6b26978b cx=c_pps
+ a=UGDxSQ6JIm3CXF+tY3HRSA==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22 a=sozttTNsAAAA:8
- a=K5XJqDNgLL0rH-AfnZoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=v8W73zfDbPEydSPVdVw7:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA1OCBTYWx0ZWRfX9Yu0xVhAYSKc
- oj8pMN8y84eWuxT0GQk3W8UegJc4oIm34am5ryMmwt2LNKXdYm1rePLqu7QFodXD9GrDngzouHf
- Ct1wkwi4RtrV7gFp4X0+S1G+I0t/Mi0dU4WSslNOyXPyCynxGUFUBJdkOAxnPVaIL6tS4//JnkD
- CrmDZX2tCGODUyEJCQ2mEKg3oLl545RwtI/FZ9trxuHPtB7gRut/YUqJ/rZHYgQxicGBDKZ237S
- 4xOJir3n0dST+w1Txz9efcUX+i1IuD/rK9TJJF8Yc+wIxvAKvuVPH/LBFwrIZrWGGz1ZpJayigc
- eIQp0HeIGvYRbTZn0w/3miHgeFSTpgBAeLAW8Ctu6Wnv4x5KXIji+6N3KlhXv4gPda7yW7jRC0m
- xrlvGRpQDsfFhebW8TK6wU9QoE6WtE9qfQ2j+UsdLTSf/pmeP8PrHmsMdCMj4sW5JIy/8vpoyov
- CagtP6koW+ljCoOdlPQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA1OCBTYWx0ZWRfX7MaWOX22G/9O
- 5YLluEUAyFbEu6Qd/LzU2PMIBHjxR6snBLNZQ4xTlv57kRN0z/P1MqLebQwyCI8sEylZ/t2oe7W
- jFVQBTIVz5KQnxQvfOSHHhj7l7HMyJY=
-X-Proofpoint-GUID: Sh8U6PTuVjsZz5y7CQ0ZmZuA-a0xFyoK
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=fPAWb5peG099m5CrUpKH:22 a=sozttTNsAAAA:8 a=_ktPYmyf_FQuoRhn_IwA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA1OCBTYWx0ZWRfX2dt7bTrtoNVN
+ 2sRImAovrgyJo6pE9PBkZhTOx2OLl+M66N0fEL+BG2YQ2aPjUIrnxASecn0+g439GEYSIqV4sLC
+ lA9VjVupz1PZ2NqnKnJ+PIOFuydFVvglNBdCz89Ji6wjOy3PRyNZctAhgUFXk2X452/NLbtxmRm
+ myugKEdDCRyPIfHKWWq/BGoTyQa4mTsntTf+f+14vOfZNCuMQ6UtC0kPHkRBQrJkvwGjmGrbstZ
+ fOp80e2Z/XuOeEjRj+kyAKBEC8xvJHaq1MH046mLWfqyNDaQMEju1GDN5jDOU3ubw7Sc8kHyWLR
+ CjG3I/vn3o0yIQzcYzrBJBTLMnO6nWpSe9SHZg136Dp26sEctFGLzZ4ilR6Cbr21wXwoPKBu8pP
+ kQaYbn+iWL/5iJOxhRUb3jA7HlRHc3kqr18Eo04mablglHexUwrDmhtQnRacr1rV40TI41cZYla
+ QQmZ92tRKe7yOxOTKlA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-19_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 priorityscore=1501
- adultscore=0 clxscore=1011 lowpriorityscore=0 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190058
+ suspectscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015
+ priorityscore=1501 phishscore=0 malwarescore=0 bulkscore=0 adultscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612190058
 
-From: Sascha Hauer <s.hauer@pengutronix.de>
+The CDCE6214 is a clock generator with one PLL, four differential outputs,
+two inputs and internal EEPROM. Its reference inputs and clock outputs need
+their electrical standard configured, which is a pin configuration function
+alongside the clock function.
 
-The CDCE6214 clock generator needs its pins configured for the selected
-input and output modes:
+Add the CDCE6214 to the simple I2C MFD driver, which sets up the regmap and
+registers the clock and pin configuration functions as child devices. The
+children use the device tree bindings of the parent device.
 
-- PRIREF can be configured as LVCMOS or differential input
-- SECREF can be configured as LVCMOS, differential or oscillator input
-- OUT0 is a LVCMOS output
-- OUT1 and OUT4 can be configured as LVDS, LP-HCSL or LVCMOS outputs
-- OUT2 and OUT3 can be configured as LVDS or LP-HCSL outputs
+The register definitions are shared by the clock and pinctrl drivers. They
+are taken from Sascha Hauer's v9 clk driver patch, based on code by Alvin
+Šipraga.
 
-The oscillator load capacitance and bias current and the polarity of the
-LVCMOS outputs are configurable as well.
-
-Add a pinctrl driver for the pin configuration child of the CDCE6214 MFD
-core. The configuration is applied as a hog from the pinctrl-0 property
-of the CDCE6214 node.
-
-Signed-off-by: Sascha Hauer <s.hauer@pengutronix.de>
-[sen: split out of the clock driver into a platform driver below the MFD
- core, register with the fwnode of the MFD parent, depend on OF,
- disable the other buffers of an output before enabling the selected one,
- return -ENOTSUPP for parameters a pin does not have]
-Co-developed-by: Sen Wang <sen@ti.com>
 Signed-off-by: Sen Wang <sen@ti.com>
 ---
- drivers/pinctrl/Kconfig            |  10 +
- drivers/pinctrl/Makefile           |   1 +
- drivers/pinctrl/pinctrl-cdce6214.c | 599 +++++++++++++++++++++++++++++
- 3 files changed, 610 insertions(+)
- create mode 100644 drivers/pinctrl/pinctrl-cdce6214.c
+ drivers/mfd/Kconfig          |  11 ++
+ drivers/mfd/simple-mfd-i2c.c |  19 +++
+ include/linux/mfd/cdce6214.h | 275 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 305 insertions(+)
+ create mode 100644 include/linux/mfd/cdce6214.h
 
-diff --git a/drivers/pinctrl/Kconfig b/drivers/pinctrl/Kconfig
-index 93df68259ca7..8f5933e08400 100644
---- a/drivers/pinctrl/Kconfig
-+++ b/drivers/pinctrl/Kconfig
-@@ -188,6 +188,16 @@ config PINCTRL_BM1880
- 	help
- 	  Pinctrl driver for Bitmain BM1880 SoC.
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 86da51203dc1..d9a2a3168a09 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -292,6 +292,17 @@ config MFD_AXP20X_RSB
+ 	  components like regulators or the PEK (Power Enable Key) under the
+ 	  corresponding menus.
  
-+config PINCTRL_CDCE6214
-+	tristate "TI CDCE6214 pin configuration support"
-+	depends on MFD_CDCE6214 && OF
-+	select GENERIC_PINCONF
++config MFD_CDCE6214
++	tristate "TI CDCE6214 clock generator"
++	depends on I2C
++	select MFD_SIMPLE_MFD_I2C
 +	help
-+	  Pin configuration support for the TI CDCE6214 clock generator.
-+	  It sets the signal type of the reference inputs and clock
-+	  outputs, the crystal load capacitance and bias current, and the
-+	  CMOS output mode.
++	  Say yes here to add support for the TI CDCE6214 clock generator.
 +
- config PINCTRL_CY8C95X0
- 	tristate "Cypress CY8C95X0 I2C pinctrl and GPIO driver"
- 	depends on I2C
-diff --git a/drivers/pinctrl/Makefile b/drivers/pinctrl/Makefile
-index 0d8aad5ed129..32ba5eed9b29 100644
---- a/drivers/pinctrl/Makefile
-+++ b/drivers/pinctrl/Makefile
-@@ -22,6 +22,7 @@ obj-$(CONFIG_PINCTRL_AT91PIO4)	+= pinctrl-at91-pio4.o
- obj-$(CONFIG_PINCTRL_AW9523)	+= pinctrl-aw9523.o
- obj-$(CONFIG_PINCTRL_AXP209)	+= pinctrl-axp209.o
- obj-$(CONFIG_PINCTRL_BM1880)	+= pinctrl-bm1880.o
-+obj-$(CONFIG_PINCTRL_CDCE6214)	+= pinctrl-cdce6214.o
- obj-$(CONFIG_PINCTRL_CY8C95X0)	+= pinctrl-cy8c95x0.o
- obj-$(CONFIG_PINCTRL_DA850_PUPD) += pinctrl-da850-pupd.o
- obj-$(CONFIG_PINCTRL_DA9062)	+= pinctrl-da9062.o
-diff --git a/drivers/pinctrl/pinctrl-cdce6214.c b/drivers/pinctrl/pinctrl-cdce6214.c
++	  This driver provides common support for accessing the device.
++	  The clock driver (COMMON_CLK_CDCE6214) and the pin configuration
++	  driver (PINCTRL_CDCE6214) must be enabled to use the clocks and pins.
++
+ config MFD_CGBC
+ 	tristate "Congatec Board Controller"
+ 	select MFD_CORE
+diff --git a/drivers/mfd/simple-mfd-i2c.c b/drivers/mfd/simple-mfd-i2c.c
+index 1bd63f33df40..00d54ecd68a9 100644
+--- a/drivers/mfd/simple-mfd-i2c.c
++++ b/drivers/mfd/simple-mfd-i2c.c
+@@ -105,6 +105,24 @@ static const struct simple_mfd_data spacemit_p1 = {
+ 	.mfd_cell_size = ARRAY_SIZE(spacemit_p1_cells),
+ };
+ 
++static const struct regmap_config cdce6214_regmap_config = {
++	.reg_bits = 16,
++	.val_bits = 16,
++	.reg_stride = 1,
++	.max_register = 0x0055,
++};
++
++static const struct mfd_cell cdce6214_cells[] = {
++	{ .name = "cdce6214-pinctrl", },
++	{ .name = "cdce6214-clk", },
++};
++
++static const struct simple_mfd_data ti_cdce6214 = {
++	.regmap_config = &cdce6214_regmap_config,
++	.mfd_cell = cdce6214_cells,
++	.mfd_cell_size = ARRAY_SIZE(cdce6214_cells),
++};
++
+ static const struct of_device_id simple_mfd_i2c_of_match[] = {
+ 	{ .compatible = "delta,tn48m-cpld" },
+ 	{ .compatible = "fsl,ls1028aqds-fpga" },
+@@ -115,6 +133,7 @@ static const struct of_device_id simple_mfd_i2c_of_match[] = {
+ 	{ .compatible = "maxim,max5978", .data = &maxim_max5970 },
+ 	{ .compatible = "maxim,max77705-battery", .data = &maxim_mon_max77705 },
+ 	{ .compatible = "spacemit,p1", .data = &spacemit_p1 },
++	{ .compatible = "ti,cdce6214", .data = &ti_cdce6214 },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, simple_mfd_i2c_of_match);
+diff --git a/include/linux/mfd/cdce6214.h b/include/linux/mfd/cdce6214.h
 new file mode 100644
-index 000000000000..7f20f02bd7de
+index 000000000000..712a5bd6ff17
 --- /dev/null
-+++ b/drivers/pinctrl/pinctrl-cdce6214.c
-@@ -0,0 +1,599 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/include/linux/mfd/cdce6214.h
+@@ -0,0 +1,275 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
-+ * Pin configuration driver for the TI CDCE6214 clock generator
-+ *
-+ * datasheet available at https://www.ti.com/lit/gpn/cdce6214
++ * Register definitions for the TI CDCE6214 clock generator
 + *
 + * Copyright (c) 2023 Alvin Šipraga <alsi@bang-olufsen.dk>
 + * Copyright (c) 2025 Sascha Hauer <s.hauer@pengutronix.de>
-+ * Copyright (c) 2026 Sen Wang <sen@ti.com>
 + */
 +
-+#include <linux/of.h>
-+#include <linux/mfd/cdce6214.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/bitfield.h>
-+#include <linux/pinctrl/pinmux.h>
-+#include <linux/pinctrl/pinctrl.h>
-+#include <linux/pinctrl/pinconf.h>
-+#include <linux/pinctrl/pinconf-generic.h>
-+#include <dt-bindings/clock/ti,cdce6214.h>
-+
-+struct cdce6214 {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct pinctrl_desc pdesc;
-+};
-+
-+enum cdce6214_pin_name {
-+	NONE,
-+	PRIREF,
-+	SECREF,
-+	OUT0,
-+	OUT1,
-+	OUT2,
-+	OUT3,
-+	OUT4,
-+};
-+
-+static const struct pinctrl_pin_desc cdce6214_pinctrl_pins[] = {
-+	PINCTRL_PIN(PRIREF, "priref"),
-+	PINCTRL_PIN(SECREF, "secref"),
-+	PINCTRL_PIN(OUT0, "out0"),
-+	PINCTRL_PIN(OUT1, "out1"),
-+	PINCTRL_PIN(OUT2, "out2"),
-+	PINCTRL_PIN(OUT3, "out3"),
-+	PINCTRL_PIN(OUT4, "out4"),
-+};
-+
-+enum cdce6214_io_standards {
-+	cdce6214_iostd_min,
-+	cdce6214_iostd_cmos,
-+	cdce6214_iostd_lvds,
-+	cdce6214_iostd_lp_hcsl,
-+	cdce6214_iostd_xtal,
-+	cdce6214_iostd_diff,
-+	cdce6214_iostd_max
-+};
-+
-+#define PIN_CONFIG_IOSTANDARD		(PIN_CONFIG_END + 1)
-+#define PIN_CONFIG_CMOSN_MODE		(PIN_CONFIG_END + 2)
-+#define PIN_CONFIG_CMOSP_MODE		(PIN_CONFIG_END + 3)
-+#define PIN_CONFIG_XO_CLOAD		(PIN_CONFIG_END + 4)
-+#define PIN_CONFIG_XO_BIAS		(PIN_CONFIG_END + 5)
-+
-+static const struct pinconf_generic_params cdce6214_dt_params[] = {
-+	{"ti,io-standard", PIN_CONFIG_IOSTANDARD, cdce6214_iostd_min},
-+	{"ti,cmosn-mode", PIN_CONFIG_CMOSN_MODE, CDCE6214_CMOS_MODE_LOW},
-+	{"ti,cmosp-mode", PIN_CONFIG_CMOSP_MODE, CDCE6214_CMOS_MODE_HIGH},
-+	{"ti,xo-cload-femtofarads", PIN_CONFIG_XO_CLOAD, 0},
-+	{"ti,xo-bias-microamp", PIN_CONFIG_XO_BIAS, 0},
-+};
-+
-+static const struct pin_config_item cdce6214_conf_items[] = {
-+	PCONFDUMP(PIN_CONFIG_IOSTANDARD, "IO-standard", NULL, true),
-+	PCONFDUMP(PIN_CONFIG_CMOSN_MODE, "CMOS-N mode", NULL, true),
-+	PCONFDUMP(PIN_CONFIG_CMOSP_MODE, "CMOS-P mode", NULL, true),
-+	PCONFDUMP(PIN_CONFIG_XO_CLOAD, "XO cload", "fF", true),
-+	PCONFDUMP(PIN_CONFIG_XO_BIAS, "XO bias", "uA", true),
-+};
-+
-+static int cdce6214_pinconf_get_iostd(struct cdce6214 *priv, unsigned int pin)
-+{
-+	struct regmap *reg = priv->regmap;
-+	unsigned int r24, r57, r59, r63, r65, r68, r70, r73, r75;
-+
-+	switch (pin) {
-+	case OUT0:
-+		return cdce6214_iostd_cmos;
-+	case OUT1:
-+		regmap_read(reg, R57, &r57);
-+		regmap_read(reg, R59, &r59);
-+		if (r59 & R59_CH1_LVDS_EN)
-+			return cdce6214_iostd_lvds;
-+		if (r57 & R57_CH1_LPHCSL_EN)
-+			return cdce6214_iostd_lp_hcsl;
-+		return cdce6214_iostd_cmos;
-+	case OUT2:
-+		regmap_read(reg, R63, &r63);
-+		regmap_read(reg, R65, &r65);
-+		if (r65 & R65_CH2_LVDS_EN)
-+			return cdce6214_iostd_lvds;
-+		if (r63 & R63_CH2_LPHCSL_EN)
-+			return cdce6214_iostd_lp_hcsl;
-+		return -EINVAL;
-+	case OUT3:
-+		regmap_read(reg, R68, &r68);
-+		regmap_read(reg, R70, &r70);
-+		if (r70 & R70_CH3_LVDS_EN)
-+			return cdce6214_iostd_lvds;
-+		if (r68 & R68_CH3_LPHCSL_EN)
-+			return cdce6214_iostd_lp_hcsl;
-+		return -EINVAL;
-+	case OUT4:
-+		regmap_read(reg, R73, &r73);
-+		regmap_read(reg, R75, &r75);
-+		if (r75 & R75_CH4_LVDS_EN)
-+			return cdce6214_iostd_lvds;
-+		if (r73 & R73_CH4_LPHCSL_EN)
-+			return cdce6214_iostd_lp_hcsl;
-+		return cdce6214_iostd_cmos;
-+	case PRIREF:
-+		regmap_read(reg, R24, &r24);
-+		if (r24 & R24_IP_PRIREF_BUF_SEL)
-+			return cdce6214_iostd_diff;
-+		else
-+			return cdce6214_iostd_cmos;
-+	case SECREF:
-+		regmap_read(reg, R24, &r24);
-+		switch (FIELD_GET(R24_IP_SECREF_BUF_SEL, r24)) {
-+		case R24_IP_SECREF_BUF_SEL_XTAL:
-+			return cdce6214_iostd_xtal;
-+		case R24_IP_SECREF_BUF_SEL_LVCMOS:
-+			return cdce6214_iostd_cmos;
-+		default:
-+			return cdce6214_iostd_diff;
-+		}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/*
-+ * OUT1 and OUT4 have the CMOS enable and polarity bits at the same positions,
-+ * but with N and P swapped.
-+ */
-+static int cdce6214_cmos_fields(unsigned int pin, bool p, unsigned int *reg,
-+				unsigned int *en, unsigned int *pol)
-+{
-+	switch (pin) {
-+	case OUT0:
-+	case OUT2:
-+	case OUT3:
-+	case PRIREF:
-+	case SECREF:
-+		return -ENOTSUPP;
-+	case OUT1:
-+		*reg = R59;
-+		*en = p ? R59_CH1_CMOSP_EN : R59_CH1_CMOSN_EN;
-+		*pol = p ? R59_CH1_CMOSP_POL : R59_CH1_CMOSN_POL;
-+		return 0;
-+	case OUT4:
-+		*reg = R75;
-+		*en = p ? R75_CH4_CMOSP_EN : R75_CH4_CMOSN_EN;
-+		*pol = p ? R75_CH4_CMOSP_POL : R75_CH4_CMOSN_POL;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int cdce6214_pinconf_get_cmos_mode(struct cdce6214 *priv, unsigned int pin,
-+					  bool p)
-+{
-+	unsigned int reg, en, pol, val;
-+	int ret;
-+
-+	ret = cdce6214_cmos_fields(pin, p, &reg, &en, &pol);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(priv->regmap, reg, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (!(val & en))
-+		return CDCE6214_CMOS_MODE_DISABLED;
-+	if (val & pol)
-+		return CDCE6214_CMOS_MODE_HIGH;
-+	else
-+		return CDCE6214_CMOS_MODE_LOW;
-+}
-+
-+static const unsigned short ip_xo_cload[] = {
-+	/* index is the register value */
-+	3000, 3200, 3400, 3600, 3800, 4000, 4200, 4400,
-+	4600, 4800, 5000, 5200, 5400, 5600, 5800, 6000,
-+	6200, 6400, 6500, 6700, 6900, 7100, 7300, 7500,
-+	7700, 7900, 8100, 8300, 8500, 8700, 8900, 9000
-+};
-+
-+static int cdce6214_pinconf_get_xo_cload(struct cdce6214 *priv, unsigned int pin)
-+{
-+	unsigned int val;
-+
-+	if (pin != SECREF)
-+		return -ENOTSUPP;
-+
-+	regmap_read(priv->regmap, R24, &val);
-+
-+	val = FIELD_GET(R24_IP_XO_CLOAD, val);
-+
-+	if (val >= ARRAY_SIZE(ip_xo_cload))
-+		return -EINVAL;
-+
-+	return ip_xo_cload[val];
-+}
-+
-+static const unsigned short ip_bias_sel_xo[] = {
-+	/* index is the register value */
-+	0, 14, 29, 44,
-+	59, 148, 295, 443,
-+	591, 884, 1177, 1468, 1758
-+};
-+
-+static int cdce6214_pinconf_get_xo_bias(struct cdce6214 *priv, unsigned int pin)
-+{
-+	unsigned int val;
-+
-+	if (pin != SECREF)
-+		return -ENOTSUPP;
-+
-+	regmap_read(priv->regmap, R24, &val);
-+
-+	val = FIELD_GET(R24_IP_BIAS_SEL_XO, val);
-+
-+	if (val >= ARRAY_SIZE(ip_bias_sel_xo))
-+		return -EINVAL;
-+
-+	return ip_bias_sel_xo[val];
-+}
-+
-+static int cdce6214_pinconf_get(struct pinctrl_dev *pctldev, unsigned int pin,
-+				unsigned long *config)
-+{
-+	struct cdce6214 *priv = pinctrl_dev_get_drvdata(pctldev);
-+	unsigned int param = pinconf_to_config_param(*config);
-+	int arg = 0;
-+
-+	switch (param) {
-+	case PIN_CONFIG_IOSTANDARD:
-+		arg = cdce6214_pinconf_get_iostd(priv, pin);
-+		break;
-+	case PIN_CONFIG_CMOSN_MODE:
-+		arg = cdce6214_pinconf_get_cmos_mode(priv, pin, false);
-+		break;
-+	case PIN_CONFIG_CMOSP_MODE:
-+		arg = cdce6214_pinconf_get_cmos_mode(priv, pin, true);
-+		break;
-+	case PIN_CONFIG_XO_CLOAD:
-+		arg = cdce6214_pinconf_get_xo_cload(priv, pin);
-+		break;
-+	case PIN_CONFIG_XO_BIAS:
-+		arg = cdce6214_pinconf_get_xo_bias(priv, pin);
-+		break;
-+	default:
-+		return -ENOTSUPP;
-+	}
-+
-+	if (arg < 0)
-+		return arg;
-+
-+	*config = pinconf_to_config_packed(param, arg);
-+
-+	return 0;
-+}
-+
-+static int cdce6214_pinconf_set_iostd(struct cdce6214 *priv, unsigned int pin,
-+				      unsigned int param)
-+{
-+	struct regmap *reg = priv->regmap;
-+
-+	switch (pin) {
-+	case OUT0:
-+		if (param == CDCE6214_IOSTD_CMOS)
-+			break;
-+		goto err_illegal_fmt;
-+	case OUT1:
-+		switch (param) {
-+		case CDCE6214_IOSTD_CMOS:
-+			regmap_clear_bits(reg, R59, R59_CH1_LVDS_EN);
-+			regmap_clear_bits(reg, R57, R57_CH1_LPHCSL_EN);
-+			break;
-+		case CDCE6214_IOSTD_LVDS:
-+			regmap_clear_bits(reg, R57, R57_CH1_LPHCSL_EN);
-+			regmap_clear_bits(reg, R59, R59_CH1_CMOSN_EN | R59_CH1_CMOSP_EN);
-+			regmap_set_bits(reg, R59, R59_CH1_LVDS_EN);
-+			break;
-+		case CDCE6214_IOSTD_LP_HCSL:
-+			regmap_clear_bits(reg, R59, R59_CH1_LVDS_EN |
-+					  R59_CH1_CMOSN_EN | R59_CH1_CMOSP_EN);
-+			regmap_set_bits(reg, R57, R57_CH1_LPHCSL_EN);
-+			break;
-+		default:
-+			goto err_illegal_fmt;
-+		}
-+		break;
-+	case OUT2:
-+		switch (param) {
-+		case CDCE6214_IOSTD_LVDS:
-+			regmap_clear_bits(reg, R63, R63_CH2_LPHCSL_EN);
-+			regmap_set_bits(reg, R65, R65_CH2_LVDS_EN);
-+			break;
-+		case CDCE6214_IOSTD_LP_HCSL:
-+			regmap_clear_bits(reg, R65, R65_CH2_LVDS_EN);
-+			regmap_set_bits(reg, R63, R63_CH2_LPHCSL_EN);
-+			break;
-+		default:
-+			goto err_illegal_fmt;
-+		}
-+		break;
-+	case OUT3:
-+		switch (param) {
-+		case CDCE6214_IOSTD_LVDS:
-+			regmap_clear_bits(reg, R68, R68_CH3_LPHCSL_EN);
-+			regmap_set_bits(reg, R70, R70_CH3_LVDS_EN);
-+			break;
-+		case CDCE6214_IOSTD_LP_HCSL:
-+			regmap_clear_bits(reg, R70, R70_CH3_LVDS_EN);
-+			regmap_set_bits(reg, R68, R68_CH3_LPHCSL_EN);
-+			break;
-+		default:
-+			goto err_illegal_fmt;
-+		}
-+		break;
-+	case OUT4:
-+		switch (param) {
-+		case CDCE6214_IOSTD_CMOS:
-+			regmap_clear_bits(reg, R75, R75_CH4_LVDS_EN);
-+			regmap_clear_bits(reg, R73, R73_CH4_LPHCSL_EN);
-+			break;
-+		case CDCE6214_IOSTD_LVDS:
-+			regmap_clear_bits(reg, R73, R73_CH4_LPHCSL_EN);
-+			regmap_clear_bits(reg, R75, R75_CH4_CMOSP_EN | R75_CH4_CMOSN_EN);
-+			regmap_set_bits(reg, R75, R75_CH4_LVDS_EN);
-+			break;
-+		case CDCE6214_IOSTD_LP_HCSL:
-+			regmap_clear_bits(reg, R75, R75_CH4_LVDS_EN |
-+					  R75_CH4_CMOSP_EN | R75_CH4_CMOSN_EN);
-+			regmap_set_bits(reg, R73, R73_CH4_LPHCSL_EN);
-+			break;
-+		default:
-+			goto err_illegal_fmt;
-+		}
-+		break;
-+	case PRIREF:
-+		switch (param) {
-+		case CDCE6214_IOSTD_CMOS:
-+			regmap_clear_bits(reg, R24, R24_IP_PRIREF_BUF_SEL);
-+			break;
-+		case CDCE6214_IOSTD_DIFF:
-+			regmap_set_bits(reg, R24, R24_IP_PRIREF_BUF_SEL);
-+			break;
-+		default:
-+			goto err_illegal_fmt;
-+		}
-+		break;
-+	case SECREF:
-+		switch (param) {
-+		case CDCE6214_IOSTD_CMOS:
-+			regmap_update_bits(reg, R24, R24_IP_SECREF_BUF_SEL,
-+					   R24_IP_SECREF_BUF_SEL_LVCMOS);
-+			break;
-+		case CDCE6214_IOSTD_XTAL:
-+			regmap_update_bits(reg, R24, R24_IP_SECREF_BUF_SEL,
-+					   R24_IP_SECREF_BUF_SEL_XTAL);
-+			break;
-+		case CDCE6214_IOSTD_DIFF:
-+			regmap_update_bits(reg, R24, R24_IP_SECREF_BUF_SEL,
-+					   R24_IP_SECREF_BUF_SEL_DIFF);
-+			break;
-+		default:
-+			goto err_illegal_fmt;
-+		}
-+
-+		break;
-+	}
-+
-+	return 0;
-+
-+err_illegal_fmt:
-+
-+	return -EINVAL;
-+}
-+
-+static int cdce6214_pinconf_set_cmos_mode(struct cdce6214 *priv, unsigned int pin,
-+					  bool p, unsigned int param)
-+{
-+	unsigned int reg, en, pol, val;
-+	int ret;
-+
-+	ret = cdce6214_cmos_fields(pin, p, &reg, &en, &pol);
-+	if (ret)
-+		return -EINVAL;
-+
-+	switch (param) {
-+	case CDCE6214_CMOS_MODE_LOW:
-+		val = en;
-+		break;
-+	case CDCE6214_CMOS_MODE_HIGH:
-+		val = pol | en;
-+		break;
-+	case CDCE6214_CMOS_MODE_DISABLED:
-+		val = 0;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return regmap_update_bits(priv->regmap, reg, pol | en, val);
-+}
-+
-+static int cdce6214_pinconf_set_xo_cload(struct cdce6214 *priv, unsigned int pin,
-+					 unsigned int param)
-+{
-+	int i;
-+
-+	if (pin != SECREF)
-+		return -EINVAL;
-+
-+	for (i = 0; i < ARRAY_SIZE(ip_xo_cload); i++)
-+		if (param <= ip_xo_cload[i])
-+			break;
-+
-+	if (i >= ARRAY_SIZE(ip_xo_cload))
-+		i = ARRAY_SIZE(ip_xo_cload) - 1;
-+
-+	regmap_update_bits(priv->regmap, R24, R24_IP_XO_CLOAD,
-+			   FIELD_PREP(R24_IP_XO_CLOAD, i));
-+
-+	return 0;
-+}
-+
-+static int cdce6214_pinconf_set_xo_bias(struct cdce6214 *priv, unsigned int pin,
-+					unsigned int param)
-+{
-+	int i;
-+
-+	if (pin != SECREF)
-+		return -EINVAL;
-+
-+	for (i = 0; i < ARRAY_SIZE(ip_bias_sel_xo); i++)
-+		if (param <= ip_bias_sel_xo[i])
-+			break;
-+
-+	if (i >= ARRAY_SIZE(ip_bias_sel_xo))
-+		i = ARRAY_SIZE(ip_bias_sel_xo) - 1;
-+
-+	regmap_update_bits(priv->regmap, R24, R24_IP_BIAS_SEL_XO,
-+			   FIELD_PREP(R24_IP_BIAS_SEL_XO, i));
-+
-+	return 0;
-+}
-+
-+static int cdce6214_pinconf_set_one(struct cdce6214 *priv,
-+				    unsigned int pin, unsigned long config)
-+{
-+	unsigned int param;
-+	u32 param_val;
-+	int ret;
-+
-+	param = pinconf_to_config_param(config);
-+	param_val = pinconf_to_config_argument(config);
-+
-+	switch (param) {
-+	case PIN_CONFIG_IOSTANDARD:
-+		ret = cdce6214_pinconf_set_iostd(priv, pin, param_val);
-+		break;
-+	case PIN_CONFIG_CMOSN_MODE:
-+		ret = cdce6214_pinconf_set_cmos_mode(priv, pin, false, param_val);
-+		break;
-+	case PIN_CONFIG_CMOSP_MODE:
-+		ret = cdce6214_pinconf_set_cmos_mode(priv, pin, true, param_val);
-+		break;
-+	case PIN_CONFIG_XO_CLOAD:
-+		ret = cdce6214_pinconf_set_xo_cload(priv, pin, param_val);
-+		break;
-+	case PIN_CONFIG_XO_BIAS:
-+		ret = cdce6214_pinconf_set_xo_bias(priv, pin, param_val);
-+		break;
-+	default:
-+		dev_err(priv->dev, "Property %u not supported\n", param);
-+		ret = -EOPNOTSUPP;
-+	}
-+
-+	return ret;
-+}
-+
-+static int cdce6214_pinconf_set(struct pinctrl_dev *pctldev,
-+				unsigned int pin, unsigned long *configs,
-+				unsigned int num_configs)
-+{
-+	struct cdce6214 *priv = pinctrl_dev_get_drvdata(pctldev);
-+	int ret, i;
-+
-+	for (i = 0; i < num_configs; i++) {
-+		ret = cdce6214_pinconf_set_one(priv, pin, configs[i]);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int cdce6214_pinctrl_get_groups_count(struct pinctrl_dev *pctldev)
-+{
-+	return 0;
-+}
-+
-+static const char *cdce6214_pinctrl_get_group_name(struct pinctrl_dev *pctldev,
-+						   unsigned int group)
-+{
-+	return NULL;
-+}
-+
-+static const struct pinctrl_ops cdce6214_pinctrl_ops = {
-+	.get_groups_count = cdce6214_pinctrl_get_groups_count,
-+	.get_group_name = cdce6214_pinctrl_get_group_name,
-+	.dt_node_to_map = pinconf_generic_dt_node_to_map_pin,
-+	.dt_free_map = pinconf_generic_dt_free_map,
-+};
-+
-+static const struct pinconf_ops cdce6214_pinconf_ops = {
-+	.is_generic = true,
-+	.pin_config_get = cdce6214_pinconf_get,
-+	.pin_config_set = cdce6214_pinconf_set,
-+};
-+
-+static struct pinctrl_desc cdce6214_pdesc = {
-+	.name = "cdce6214-pinctrl",
-+	.pins = cdce6214_pinctrl_pins,
-+	.npins = ARRAY_SIZE(cdce6214_pinctrl_pins),
-+	.pctlops = &cdce6214_pinctrl_ops,
-+	.owner = THIS_MODULE,
-+	.confops = &cdce6214_pinconf_ops,
-+	.num_custom_params = ARRAY_SIZE(cdce6214_dt_params),
-+	.custom_params = cdce6214_dt_params,
-+	.custom_conf_items = cdce6214_conf_items,
-+};
-+
-+static int cdce6214_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cdce6214 *priv;
-+	struct pinctrl_dev *pctl;
-+	int ret;
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->dev = dev;
-+	dev_set_drvdata(dev, priv);
-+
-+	priv->regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!priv->regmap)
-+		return dev_err_probe(dev, -ENODEV, "failed to get regmap\n");
-+
-+	priv->pdesc = cdce6214_pdesc;
-+	priv->pdesc.fwnode = dev_fwnode(dev->parent);
-+
-+	ret = devm_pinctrl_register_and_init(dev, &priv->pdesc, priv, &pctl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "pinctrl register failed");
-+
-+	ret = pinctrl_enable(pctl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "pinctrl enable failed");
-+
-+	return 0;
-+}
-+
-+static struct platform_driver cdce6214_driver = {
-+	.driver = {
-+		.name = "cdce6214-pinctrl",
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+	.probe = cdce6214_probe,
-+};
-+module_platform_driver(cdce6214_driver);
-+
-+MODULE_AUTHOR("Alvin Šipraga <alsi@bang-olufsen.dk>");
-+MODULE_AUTHOR("Sascha Hauer <s.hauer@pengutronix.de>");
-+MODULE_AUTHOR("Sen Wang <sen@ti.com>");
-+MODULE_DESCRIPTION("TI CDCE6214 pin configuration driver");
-+MODULE_LICENSE("GPL");
-+MODULE_ALIAS("platform:cdce6214-pinctrl");
++#ifndef __LINUX_MFD_CDCE6214_H
++#define __LINUX_MFD_CDCE6214_H
++
++#include <linux/bits.h>
++
++#define R0	0
++#define RO_I2C_A0			BIT(15)
++#define RO_PDN_INPUT_SEL		BIT(14)
++#define RO_GPIO4_DIR_SEL		BIT(13)
++#define RO_GPIO1_DIR_SEL		BIT(12)
++#define RO_ZDM_CLOCKSEL			BIT(10)
++#define RO_ZDM_EN			BIT(8)
++#define RO_SYNC				BIT(5)
++#define RO_RECAL			BIT(4)
++#define RO_RESETN_SOFT			BIT(3)
++#define RO_SWRST			BIT(2)
++#define RO_POWERDOWN			BIT(1)
++#define RO_MODE				BIT(0)
++
++#define R1	1
++#define R1_GPIO4_INPUT_SEL		GENMASK(15, 12)
++#define R1_GPIO3_INPUT_SEL		GENMASK(11, 8)
++#define R1_GPIO2_INPUT_SEL		GENMASK(7, 4)
++#define R1_GPIO1_INPUT_SEL		GENMASK(3, 0)
++
++#define R2	2
++#define R2_GPIO4_OUTPUT_SEL		GENMASK(9, 6)
++#define R2_GPIO1_OUTPUT_SEL		GENMASK(5, 2)
++#define R2_REFSEL_SW			GENMASK(1, 0)
++#define R2_REFSEL_SW_SECREF		2
++#define R2_REFSEL_SW_PRIREF		3
++
++#define R3	3
++#define R3_DISABLE_CRC			BIT(13)
++#define R3_UPDATE_CRC			BIT(12)
++#define R3_NVMCOMMIT			BIT(11)
++#define R3_REGCOMMIT			BIT(10)
++#define R3_REGCOMMIT_PAGE		BIT(9)
++#define R3_FREQ_DEC_REG			BIT(6)
++#define R3_FREQ_INC_REG			BIT(5)
++#define R3_FREQ_INC_DEC_REG_MODE	BIT(4)
++#define R3_FREQ_INC_DEC_EN		BIT(3)
++
++#define R4	4
++#define R4_CH4_PD			BIT(7)
++#define R4_CH3_PD			BIT(6)
++#define R4_CH2_PD			BIT(5)
++#define R4_CH1_PD			BIT(4)
++#define R4_POST_EE_DLY			GENMASK(3, 0)
++
++#define R5	5
++#define R5_PLL_VCOBUFF_LDO_PD		BIT(8)
++#define R5_PLL_VCO_LDO_PD		BIT(7)
++#define R5_PLL_VCO_BUFF_PD		BIT(6)
++#define R5_PLL_CP_LDO_PD		BIT(5)
++#define R5_PLL_LOCKDET_PD		BIT(4)
++#define R5_PLL_PSB_PD			BIT(3)
++#define R5_PLL_PSA_PD			BIT(2)
++#define R5_PLL_PFD_PD			BIT(1)
++
++#define R7	7
++#define R7_NVMCRCERR			BIT(5)
++#define R7_LOCK_DET_S			BIT(1)
++#define R7_LOCK_DET			BIT(0)
++
++#define R9	9
++#define R9_NVMLCRC			GENMASK(15, 0)
++
++#define R10	10
++#define R10_NVMSCRC			GENMASK(15, 0)
++
++#define R11	11
++#define R11_NVM_RD_ADDR			GENMASK(5, 0)
++
++#define R12	12
++#define R12_NVM_RD_DATA			GENMASK(15, 0)
++
++#define R13	13
++#define R13_NVM_WR_ADDR			GENMASK(5, 0)
++
++#define R14	14
++#define R14_NVM_WR_DATA			GENMASK(15, 0)
++
++#define R15	15
++#define R15_EE_LOCK			GENMASK(15, 12)
++#define R15_CAL_MUTE			BIT(5)
++
++#define R24	24
++#define R24_IP_PRIREF_BUF_SEL		BIT(15)
++#define R24_IP_XO_CLOAD			GENMASK(12, 8)
++#define R24_IP_BIAS_SEL_XO		GENMASK(5, 2)
++#define R24_IP_SECREF_BUF_SEL		GENMASK(1, 0)
++#define R24_IP_SECREF_BUF_SEL_XTAL	0
++#define R24_IP_SECREF_BUF_SEL_LVCMOS	1
++#define R24_IP_SECREF_BUF_SEL_DIFF	2
++
++#define R25	25
++#define R25_IP_REF_TO_OUT4_EN		BIT(14)
++#define R25_IP_REF_TO_OUT3_EN		BIT(13)
++#define R25_IP_REF_TO_OUT2_EN		BIT(12)
++#define R25_IP_REF_TO_OUT1_EN		BIT(11)
++#define R25_IP_BYP_OUT0_EN		BIT(10)
++#define R25_REF_CH_MUX			BIT(9)
++#define R25_IP_RDIV			GENMASK(7, 0)
++
++#define R27	27
++#define R27_MASH_ORDER			GENMASK(1, 0)
++
++#define R30	30
++#define R30_PLL_NDIV			GENMASK(14, 0)
++
++#define R31	31
++#define R31_PLL_NUM_15_0		GENMASK(15, 0)
++
++#define R32	32
++#define R32_PLL_NUM_23_16		GENMASK(7, 0)
++
++#define R33	33
++#define R33_PLL_DEN_15_0		GENMASK(15, 0)
++
++#define R34	34
++#define R34_PLL_DEN_23_16		GENMASK(7, 0)
++
++#define R41	41
++#define R41_SSC_EN			BIT(15)
++
++#define R42	42
++#define R42_SSC_TYPE			BIT(5)
++#define R42_SSC_SEL			GENMASK(3, 1)
++
++#define R43	43
++#define R43_FREQ_INC_DEC_DELTA		GENMASK(15, 0)
++
++#define R47	47
++#define R47_PLL_CP_DN			GENMASK(12, 7)
++#define R47_PLL_PSB			GENMASK(6, 5)
++#define R47_PLL_PSA			GENMASK(4, 3)
++
++#define R48	48
++#define R48_PLL_LF_RES			GENMASK(14, 11)
++#define R48_PLL_CP_UP			GENMASK(5, 0)
++
++#define R49	49
++#define R49_PLL_LF_ZCAP			GENMASK(4, 0)
++
++#define R50	50
++#define R50_PLL_LOCKDET_WINDOW		GENMASK(10, 8)
++
++#define R51	51
++#define R51_PLL_PFD_DLY_EN		BIT(10)
++#define R51_PLL_PFD_CTRL		BIT(6)
++
++#define R52	52
++#define R52_PLL_NCTRL_EN		BIT(6)
++#define R52_PLL_CP_EN			BIT(3)
++
++#define R55	55
++#define R55_PLL_LF_3_PCTRIM		GENMASK(9, 8)
++#define R55_PLL_LF_3_PRTRIM		GENMASK(7, 6)
++
++#define R56	56
++#define R56_CH1_MUX			GENMASK(15, 14)
++#define R56_CH1_DIV			GENMASK(13, 0)
++
++#define R57	57
++#define R57_CH1_LPHCSL_EN		BIT(14)
++#define R57_CH1_1P8VDET			BIT(12)
++#define R57_CH1_GLITCHLESS_EN		BIT(9)
++#define R57_CH1_SYNC_DELAY		GENMASK(8, 4)
++#define R57_CH1_SYNC_EN			BIT(3)
++#define R57_CH1_MUTE_SEL		BIT(1)
++#define R57_CH1_MUTE			BIT(0)
++
++#define R59	59
++#define R59_CH1_LVDS_EN			BIT(15)
++#define R59_CH1_CMOSN_EN		BIT(14)
++#define R59_CH1_CMOSP_EN		BIT(13)
++#define R59_CH1_CMOSN_POL		BIT(12)
++#define R59_CH1_CMOSP_POL		BIT(11)
++
++#define R60	60
++#define R60_CH1_DIFFBUF_IBIAS_TRIM	GENMASK(15, 12)
++#define R60_CH1_LVDS_CMTRIM_INC		GENMASK(11, 10)
++#define R60_CH1_LVDS_CMTRIM_DEC		GENMASK(5, 4)
++#define R60_CH1_CMOS_SLEW_RATE_CTRL	GENMASK(3, 0)
++
++#define R62	62
++#define R62_CH2_MUX			GENMASK(15, 14)
++#define R62_CH2_DIV			GENMASK(13, 0)
++
++#define R63	63
++#define R63_CH2_LPHCSL_EN		BIT(13)
++#define R63_CH2_1P8VDET			BIT(12)
++#define R63_CH2_GLITCHLESS_EN		BIT(9)
++#define R63_CH2_SYNC_DELAY		GENMASK(8, 4)
++#define R63_CH2_SYNC_EN			BIT(3)
++#define R63_CH2_MUTE_SEL		BIT(1)
++#define R63_CH2_MUTE			BIT(0)
++
++#define R65	65
++#define R65_CH2_LVDS_CMTRIM_DEC		GENMASK(14, 13)
++#define R65_CH2_LVDS_EN			BIT(11)
++
++#define R66	66
++#define R66_CH2_LVDS_CMTRIM_IN		GENMASK(5, 4)
++#define R66_CH2_DIFFBUF_IBIAS_TRIM	GENMASK(3, 0)
++
++#define R67	67
++#define R67_CH3_MUX			GENMASK(15, 14)
++#define R67_CH3_DIV			GENMASK(13, 0)
++
++#define R68	68
++#define R68_CH3_LPHCSL_EN		BIT(13)
++#define R68_CH3_1P8VDET			BIT(12)
++#define R68_CH3_GLITCHLESS_EN		BIT(9)
++#define R68_CH3_SYNC_DELAY		GENMASK(8, 4)
++#define R68_CH3_SYNC_EN			BIT(3)
++#define R68_CH3_MUTE_SEL		BIT(1)
++#define R68_CH3_MUTE			BIT(0)
++
++#define R70	70
++#define R70_CH3_LVDS_EN			BIT(11)
++
++#define R71	71
++#define R71_CH3_LVDS_CMTRIM_DEC		GENMASK(10, 9)
++#define R71_CH3_LVDS_CMTRIM_INC		GENMASK(5, 4)
++#define R71_CH3_DIFFBUF_IBIAS_TR	GENMASK(3, 0)
++
++#define R72	72
++#define R72_CH4_MUX			GENMASK(15, 14)
++#define R72_CH4_DIV			GENMASK(13, 0)
++
++#define R73	73
++#define R73_CH4_LPHCSL_EN		BIT(13)
++#define R73_CH4_1P8VDET			BIT(12)
++#define R73_CH4_GLITCHLESS_EN		BIT(9)
++#define R73_CH4_SYNC_DELAY		GENMASK(8, 4)
++#define R73_CH4_SYNC_EN			BIT(3)
++#define R73_CH4_MUTE_SEL		BIT(1)
++#define R73_CH4_MUTE			BIT(0)
++
++#define R75	75
++#define R75_CH4_LVDS_EN			BIT(15)
++#define R75_CH4_CMOSP_EN		BIT(14)
++#define R75_CH4_CMOSN_EN		BIT(13)
++#define R75_CH4_CMOSP_POL		BIT(12)
++#define R75_CH4_CMOSN_POL		BIT(11)
++
++#define R76	76
++#define R76_CH4_DIFFBUF_IBIAS_TRIM	GENMASK(9, 6)
++#define R76_CH4_LVDS_CMTRIM_IN		GENMASK(5, 4)
++#define R76_CH4_CMOS_SLEW_RATE_CTRL	GENMASK(3, 0)
++
++#define R77	77
++#define R77_CH4_LVDS_CMTRIM_DEC		GENMASK(1, 0)
++
++#define R78	78
++#define R78_CH0_EN			BIT(12)
++
++#define R79	79
++#define R79_SAFETY_1P8V_MODE		BIT(9)
++#define R79_CH0_CMOS_SLEW_RATE_CTRL	GENMASK(3, 0)
++
++#define R81	81
++#define R81_PLL_LOCK_MASK		BIT(3)
++
++#endif /* __LINUX_MFD_CDCE6214_H */
 -- 
 2.56.1
 
