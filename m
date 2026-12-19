@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797669596;
-	b=Fkq/aVBfe9lb1HSrmRrzM7sBQG42wglBMP8G+noN7nr/KVOdYi7j3EC7tL+SKW3eWOZL
-	 r4ashOFFVsh0jdTuV1gVUiz3L0/ZXLVTM5YWTv5stjFGPGSwFNN1RgXCqyoz8hD7S4wFt
-	 8IxcPYj33o1suEWjwXBaCiIw/PWJKIaAAA4J6n+IOKETKMkjWVu/RisKEEbkdI4J6YBJp
-	 1vwHASylen1hW35YC9lWJ2k/URVa88xBAcAGSMxolF+hxyx9qI44CpPRc8rzMLLFAAXw9
-	 kd4YJPGj887Qlt+SCEw4TkN8pn68lm4zBPC3xapRM4V1AKRQP2ugL/6y6Hyv0DMJa9Q==
+	t=1797670691;
+	b=QUKcpRFjr/cd4zf/v3YEy0tu1mTfdOhd8ZsrHq/vVaOzWQNrKNh6UzLCBp39uIuLeAE8
+	 Q9+IX7vJj2bixhZE/c3oFpnLWwQXN+Mul7j0uzJR8GDn3Ct3WaLQ9rU/2MkXKm9OBu6ug
+	 K8Fs9zrH8Od0sS8dqjxZS2jjz53eaXRXLiYIHhrT8CF5c50VllrCfJ3v7DNYH1qnF1f2V
+	 AJlBRUn6WGepdpYJ95s7qBVLymUlVrdZIP4GGmj0CVWlYbnzG4GZ2PMGA7DwyqF7s771S
+	 6usHzBbhOJPlI2dQ0LbedMEZNERHa6lOz4Wz2tHea999MGJrXvdMM7gkX53ejDiEd/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797669596;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=au4EtCiSPlM1ttL1tMN/43uCiTGqQkk7R/BWQFKhCRo=;
-	b=mzkJrZrQJY0IiRneto3/VTsb2yUNNvyxsEj6Tek9zKFuqM7Y6xNxY+1EmCE7TMG1a/sE
-	 wQNIjgeH176Sgtwqc8DN8mdwM7HyD6f/x0JyK24I3EuUFLfEyIoBE5LS9JOuNV/3e6dsv
-	 YO7fTYqlYDYQflp2mWa+2M7zZVKkVxT2RnEsXzxdUNbk+mr77TgLUEGC1m/bJFFMmI0/M
-	 /GHquvwhgs8VoNkUG7IOLnx55zenub/aY7Bb2W3hpQf/jT25sj8dy3VQVN3Wl+KCd2HhH
-	 kJ9x+WiEjr3lyv7Wp2JdifGb7E5cDSPQxDApdPqm75/sGNeOolyFAktiwPBYv5rWVMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670691;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hw9JD6TiZD/CNz/S+I6Hwu80kPGZYOs49lBS0wf5IG4=;
+	b=ezF61gynL7W2nAFvQht3UIv8UWd1hniw8CPhkcM7Zn33p/81iZ9eKNx3/mwHTRhvoUoz
+	 RLa5sRgKG+M4tAGzSOCrRlMbsxrOXwTYNKPN4dwho9iJjbxbuHADchW1LmNTfiYLj34J1
+	 gV0NSrO7XHAVCAEoW+tNoNiwUbSjBqM+UqrCQSqPROyWuXUHJtTMb1nBgcizyHfxc9N8N
+	 iEPLaFY8Q/EQB71xxR2QSY+cXtbzDiaFiFUyssIRZOJi/5qNjqHqVexsx2YPhl/Va2RtB
+	 M5+F83BzFg1SkzHTCGYBBHUJCLfv43wwFAWhFcQpZAAsI1iDE/pmH5Oa3MAtFoMyrPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYnZXtjD;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jl1D7akA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F42606A331
-	for <mfd@lists.linux.dev>; Sat, 19 Dec 2026 08:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F42606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81AE606A32F
+	for <mfd@lists.linux.dev>; Sat, 19 Dec 2026 08:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYnZXtjD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797669596; x=1829205596;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=au4EtCiSPlM1ttL1tMN/43uCiTGqQkk7R/BWQFKhCRo=;
-  b=kYnZXtjD2bZTjl/nRjEWhGbZzW04aAx5pt6u8qbaLMiTdnsLIw85bh5Q
-   WTWRgiyJoo1v/HqwOeRy9qqAMUzz0pX5/Dqmo1YeSgZKR6soWckVnEaXu
-   1glNwN7q/sOuK+PyDQ2mNHLV0IY2c9Kj7O2SQfX1Jg6464s2pmdtrL63W
-   iaF1dmC0SdiP+HqL8jUoIH4yzxUYxJqO62ykLwpJfpCwL5kyNMSVKyaSn
-   gpw605jBhKmDfe+X9+1PNUYXI3+X2IGddqQwQzLbCb3V3aks4lxRcepMZ
-   vquqe3/t9gvNqFH16WEQh6xvN6pEOCDt42l9T8S1jc0OH8SPQghvAA7HB
-   A==;
-X-CSE-ConnectionGUID: LYhVtxuhTVqIUVif3I+QMA==
-X-CSE-MsgGUID: hoveHu/KTsCiSdYw3Nb9Fg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6834444"
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="6834444"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 00:39:55 -0800
-X-CSE-ConnectionGUID: jMY1uoUATiafAbYNU1mm4g==
-X-CSE-MsgGUID: xkN5MN/tTo2KJhF6tj0WUw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="18407655"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 00:39:54 -0800
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Cc: Lee Jones <lee@kernel.org>,
-	correctmost <cmlists@sent.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v1 1/1] =?UTF-8?q?mfd:=20intel-lpss:=20Register=20dummy=20?= =?UTF-8?q?IRQ=20handler=20for=20I=C2=B2C=20host=20controllers?=
-Date: Sat, 19 Dec 2026 10:39:32 +0200
-Message-ID: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jl1D7akA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 622C51F000D9;
+	Sat, 19 Dec 2026 08:58:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797670690;
+	bh=hw9JD6TiZD/CNz/S+I6Hwu80kPGZYOs49lBS0wf5IG4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jl1D7akAnVp0xDE4l/MLQB2rduOz5JPZ8IGrByjeuMlvLelrLgSPPN2qWRc/ouolO
+	 ofPvNaB2g3au7k0/6WHR1Xt5DC8kxWAZ/ze9jZ/YMBn37a68donW0ZNNf7OthrJcLg
+	 vIbJbn9D5E2zuezPUogjsCINgO9fOykUMKny/bbDd8z4qzdJhMmSOTiu8KDVjpr+Jp
+	 CzuVTzA+My9EJOskcz+yA22u+WCURImpU74JUn80yLXYoBtuJWZcGMquZ8aALjt3HW
+	 D6jHnWBFItgftwUp0m9uC8GlRbKgEYX9m3Uf3sKntlK1z2HLcSL44p9YDpd4T5r/8k
+	 dBp4SAC1m9PeA==
+Message-ID: <sashiko-outbox-279244@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 1/1] mfd: intel-lpss: Register dummy IRQ handler for
+ =?utf-8?b?ScKyQw==?= host controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>, mfd@lists.linux.dev
+Cc: lee@kernel.org
+In-Reply-To: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -81,141 +60,107 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 08:58:09 +0000
 
-Some firmware leaves the GpioInt() pad of an I²C connected device, such
-as a touchpad, configured in Direct IRQ mode, i.e. routed directly to
-the IO-APIC line used by the LPSS I²C host controller. Until the consumer
-driver reconfigures the pad, the idle level on it is seen as an asserted
-interrupt that none of the LPSS child device drivers claims. When the
-consumer driver probes late enough, the kernel detects an interrupt storm
-and disables the line, which leaves the I²C host controller, and hence
-the touchpad, non-functional.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] mfd: intel-lpss: permanent dummy IRQ_HANDLED handler disables
+  storm protection
+- [Medium] mfd: intel-lpss: missing IRQF_COND_SUSPEND in dummy IRQ
+  handler registration
+- [Medium] mfd: intel-lpss: dummy IRQ handler force-threads on every
+  shared IRQ
+- [Low] mfd: intel-lpss: unconditional FW_WARN logged for all LPSS I2C
+  controllers
+--
 
-Before the commit 9140ce47872b ("idma64: Don't try to serve interrupts
-when device is powered off") the problem was hidden by the idma64 driver
-that blindly claimed all interrupts on the line.
+commit ee3dfc665f1c891372bdeae69173748f6c56bcf0
+Author: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-Work around this by registering a dummy shared IRQ handler for the LPSS
-I²C host controllers before adding the MFD child devices, so the line is
-never disabled. All of the faulty cases observed so far are with I²C
-connected devices, hence limit it to the I²C host controllers.
+mfd: intel-lpss: Register dummy IRQ handler for I=C2=B2C host controllers
 
-To achieve that, rename intel-lpss.c to intel-lpss-core.c and link it
-together with a new intel-lpss-quirks.c into the intel-lpss module.
+This commit splits intel-lpss.c into intel-lpss-core.c and
+intel-lpss-quirks.c and registers a shared dummy IRQ handler for Intel LPSS
+I2C host controllers before adding MFD child devices.
 
-Fixes: 9140ce47872b ("idma64: Don't try to serve interrupts when device is powered off")
-Reported-by: correctmost <cmlists@sent.com>
-Closes: https://lore.kernel.org/all/51388859-bf5f-484c-9937-8f6883393b4d@app.fastmail.com/
-BugLink: https://bugzilla.kernel.org/show_bug.cgi?id=219799
-Cc: stable@vger.kernel.org
-Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
----
- drivers/mfd/Makefile                          |  1 +
- .../mfd/{intel-lpss.c => intel-lpss-core.c}   | 18 +++++++++++
- drivers/mfd/intel-lpss-quirks.c               | 32 +++++++++++++++++++
- drivers/mfd/intel-lpss.h                      |  3 ++
- 4 files changed, 54 insertions(+)
- rename drivers/mfd/{intel-lpss.c => intel-lpss-core.c} (95%)
- create mode 100644 drivers/mfd/intel-lpss-quirks.c
+> diff --git a/drivers/mfd/intel-lpss-quirks.c b/drivers/mfd/intel-lpss-qui=
+rks.c
+> new file mode 100644
+> index 0000000000000..010861278ad18
+> --- /dev/null
+> +++ b/drivers/mfd/intel-lpss-quirks.c
 
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index f8101d2a9ce9..b3deed57f2b3 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -223,6 +223,7 @@ obj-$(CONFIG_MFD_AT91_USART)	+= at91-usart.o
- obj-$(CONFIG_MFD_ATMEL_FLEXCOM)	+= atmel-flexcom.o
- obj-$(CONFIG_MFD_ATMEL_HLCDC)	+= atmel-hlcdc.o
- obj-$(CONFIG_MFD_ATMEL_SMC)	+= atmel-smc.o
-+intel-lpss-objs		:= intel-lpss-core.o intel-lpss-quirks.o
- obj-$(CONFIG_MFD_INTEL_LPSS)	+= intel-lpss.o
- obj-$(CONFIG_MFD_INTEL_LPSS_PCI)	+= intel-lpss-pci.o
- obj-$(CONFIG_MFD_INTEL_LPSS_ACPI)	+= intel-lpss-acpi.o
-diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss-core.c
-similarity index 95%
-rename from drivers/mfd/intel-lpss.c
-rename to drivers/mfd/intel-lpss-core.c
-index 29f30ef0da99..4e98c769192f 100644
---- a/drivers/mfd/intel-lpss.c
-+++ b/drivers/mfd/intel-lpss-core.c
-@@ -427,6 +427,24 @@ int intel_lpss_probe(struct device *dev,
- 	intel_lpss_ltr_expose(lpss);
- 	intel_lpss_debugfs_add(lpss);
- 
-+	/*
-+	 * The dummy IRQ handler has to be registered before any of the MFD
-+	 * child device drivers registers its own IRQ handler. Otherwise
-+	 * the interrupt storm, caused by a GPIO configured in Direct IRQ
-+	 * mode on the same line, makes the kernel disable that IRQ line.
-+	 *
-+	 * See https://bugzilla.kernel.org/show_bug.cgi?id=219799 for details.
-+	 *
-+	 * It is limited to the I²C host controllers because all of the faulty
-+	 * cases observed so far are with I²C connected devices, such as
-+	 * touchpads.
-+	 */
-+	if (lpss->type == LPSS_DEV_I2C) {
-+		ret = intel_lpss_register_dummy_irq_handler(dev, info);
-+		if (ret)
-+			goto err_remove_ltr;
-+	}
-+
- 	if (intel_lpss_has_idma(lpss)) {
- 		ret = mfd_add_devices(dev, lpss->devid, &intel_lpss_idma64_cell,
- 				      1, info->mem, info->irq, NULL);
-diff --git a/drivers/mfd/intel-lpss-quirks.c b/drivers/mfd/intel-lpss-quirks.c
-new file mode 100644
-index 000000000000..010861278ad1
---- /dev/null
-+++ b/drivers/mfd/intel-lpss-quirks.c
-@@ -0,0 +1,32 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Intel LPSS quirks.
-+ *
-+ * Copyright (C) 2026 Intel Corporation
-+ * Author: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-+ */
-+
-+#include <linux/dev_printk.h>
-+#include <linux/interrupt.h>
-+#include <linux/printk.h>
-+
-+#include "intel-lpss.h"
-+
-+static irqreturn_t intel_lpss_dummy_irq_handler(int irq, void *data)
-+{
-+	return IRQ_HANDLED;
-+}
-+
-+int intel_lpss_register_dummy_irq_handler(struct device *dev,
-+					  const struct intel_lpss_platform_info *info)
-+{
-+	int ret;
-+
-+	ret = devm_request_irq(dev, info->irq, intel_lpss_dummy_irq_handler, IRQF_SHARED,
-+			       "intel_lpss_i2c_dummy_handler", dev);
-+	if (ret)
-+		return ret;
-+
-+	dev_info(dev, FW_WARN "GPIO might be configured in Direct IRQ mode, apply dummy handler\n");
-+	return 0;
-+}
-diff --git a/drivers/mfd/intel-lpss.h b/drivers/mfd/intel-lpss.h
-index 6f8f668f4c6f..ae786e6f7371 100644
---- a/drivers/mfd/intel-lpss.h
-+++ b/drivers/mfd/intel-lpss.h
-@@ -42,6 +42,9 @@ int intel_lpss_probe(struct device *dev,
- 		     const struct intel_lpss_platform_info *info);
- void intel_lpss_remove(struct device *dev);
- 
-+int intel_lpss_register_dummy_irq_handler(struct device *dev,
-+					  const struct intel_lpss_platform_info *info);
-+
- extern const struct dev_pm_ops intel_lpss_pm_ops;
- 
- #endif /* __MFD_INTEL_LPSS_H */
--- 
-2.55.0
+[ ... ]
 
+> +static irqreturn_t intel_lpss_dummy_irq_handler(int irq, void *data)
+> +{
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: High]
+Can unconditionally returning IRQ_HANDLED from a permanent dummy handler
+defeat spurious-IRQ storm protection on every Intel LPSS I2C IRQ line?
+
+intel_lpss_probe() registers this handler via devm_request_irq() for every
+LPSS_DEV_I2C controller with no platform gating or teardown.  Because
+note_interrupt() only increments desc->irqs_unhandled on IRQ_NONE,
+irq_disable() can never trigger on that line.
+
+If a level-triggered Direct IRQ pad stays asserted (for instance when the
+consumer driver is absent or unbound), EOI immediately re-triggers the IRQ
+in an infinite loop, pinning a CPU in hard-IRQ context and risking
+livelock.
+
+Quiescing the Direct IRQ pad in pinctrl/ACPI where PADCFG0_GPIROUTIOXAPIC
+is managed, or scoping the workaround to affected platforms with a bounded
+lifetime, would avoid disabling storm protection.
+
+> +int intel_lpss_register_dummy_irq_handler(struct device *dev,
+> +					  const struct intel_lpss_platform_info *info)
+> +{
+> +	int ret;
+> +
+> +	ret =3D devm_request_irq(dev, info->irq, intel_lpss_dummy_irq_handler, =
+IRQF_SHARED,
+> +			       "intel_lpss_i2c_dummy_handler", dev);
+
+[Severity: Medium]
+Should this pass IRQF_SHARED | IRQF_COND_SUSPEND?
+
+If the IO-APIC IRQ line is shared with an IRQF_NO_SUSPEND handler,
+irq_pm_install_action() triggers WARN_ON_ONCE() when another action lacks
+IRQF_NO_SUSPEND and IRQF_COND_SUSPEND.  i2c_dw_probe() already sets
+IRQF_COND_SUSPEND here, and the dummy handler touches no device state.
+
+[Severity: Medium]
+Does registering this handler without IRQF_NO_THREAD add an extra forced
+threaded IRQ wakeup to every shared interrupt under CONFIG_PREEMPT_RT or
+threadirqs?
+
+irq_setup_forced_threading() converts the dummy action into a permanent
+SCHED_FIFO kthread with IRQF_ONESHOT for every LPSS I2C controller.  Every
+interrupt on the shared IO-APIC line then wakes that kthread and keeps the
+line masked in desc->threads_oneshot until irq_finalize_oneshot() runs.
+
+Adding IRQF_NO_THREAD is not a drop-in fix either: the dummy action
+registers first without IRQF_ONESHOT, so forced-threaded idma64 and
+i2c-designware would fail __setup_irq() with -EBUSY on the IRQF_ONESHOT
+mismatch.  Scoping or releasing the dummy handler avoids this regression.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	dev_info(dev, FW_WARN "GPIO might be configured in Direct IRQ mode, app=
+ly dummy handler\n");
+
+[Severity: Low]
+Should FW_WARN be omitted here since no firmware bug has been detected?
+
+Because intel_lpss_probe() calls this unconditionally for every LPSS I2C
+controller, healthy systems log multiple "[Firmware Warn]:" lines at boot,
+which triggers false positives in log scanners such as fwts.  Dropping
+FW_WARN or using dev_dbg() would avoid spurious firmware warnings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219083932.1005=
+277-1-andriy.shevchenko@linux.intel.com?part=3D1
