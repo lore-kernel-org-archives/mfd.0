@@ -1,77 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797673210;
-	b=IEu67mLevgsd3BjrtXcrcOEV0S7jjDj5Kfty0QKlhIigVYZScLZA6FgroWuYAKGPSMLa
-	 HI4/9QD6zKEEjZpnlCgPxSV5D3rp6qrF8HL1faJiOXlm4rqz4oO8YqU/a11SWUrGiF9iX
-	 wxXGU5HPKvWt9C8XyXtSt+7KqTlsIYMQsc1mFaD5xe/+KCz8+3XBE4/DpC7ZAFLsbA0yS
-	 j5Tm12RBRNVKoJNLF4ZyYknysN+NBv6JfZAxiFxO5q+qYvLWEqSEmpmI2I3aNqcBp0Dtj
-	 M52cai169RKJ1BfWZ/plA6UqHcmOrUU0qFW53+//QdMiLoSg/QiiqKd4fQiIJwSZl6Q==
+	t=1797673832;
+	b=GGT1ACIatsjzi8wJPH2dRwKjbkhz6hqwM3CB5J3HLaEcJbNyCY+aCdOvPwLmmtPZi7jx
+	 jQypYMc8yeDdliqn+fv/E8KqJuINf+RMIqL92zx0S14AIMMHvmdnuXqpGxItEquSWJ86S
+	 sNLgqHb5krabEv3ehEDPSLbz9FXw93OMAxY3qmRRr2rMCWrUp1wSexNxeFzRuWqf3IbEU
+	 gfsiqM8+88IzTnSetnTpV6yJXZZGwzgfutgctt4gzvNQ32PcV+ntaNiRscVmSVrmuk0LL
+	 PRWrLXBdWB9AdQWTSesA11D7TRPz2JCNzaptLCSAcymrjEfeZmpICDaH9TeaajLTB8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797673210;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=PMBPth8ez/nGK4MIqzZlyjnyoPlzzJo0ChYnOyrg9Nk=;
-	b=2mJ2z5NgZ4c7h87ddhdqrO0k1c6QQy01Q6lQnduazyxg4xHASo0jUVjZK/dUmYKVAB9E
-	 1ZIMENY97xKXdvrOnGERArDqQTKjS9bF4QJ9oNQRTcPALlxqbnqRM/k/luTTPXREVNl+Q
-	 +eGuQ9ItZGQU4q/miHLVuVwxOU+giGwBNLN9l5KTAoWl1x3s5SnafUbbp0V57rz1nEEVR
-	 JOMrHFRyOqBkOvMPDUBp3+cIeeYIHnUVIcYX06ZL1LQL3Dx1kpZhEMdjPrSuvuyWcF7I7
-	 HgOi37oviXcxXOGzwTQU4n0l5c2xkp3ylte1hHSO/INggvqwvNvqPnL3w4lfZRKIzOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797673832;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6JSkn+aOVcYXQZ+SR8bZ+egWOBMV+W3Ugt7o8+RfS0c=;
+	b=fl0vI2oG+z37Z2uDTn90Zn7+7kiecRgCSSv5Fgs+rFX+LeWeBl/tnzi2urQqCLPp77ED
+	 u+WyyKKc32Z8z0FymJq5hEyt0RbumMOiCVIf+T/Qtz/gUtOFj5PYACl5Oe99yoPzZOmZG
+	 GC4iNSkLeITyytFTCdcevjUFPtAt9CclIII/+8/UaYWcHkqKSd0uflg6XmIX5fMqmvNp5
+	 Rw2ma0Yq4FJAMGwJ5siluZ9KpYOETaW1Ooy2oSgtFCtXRrsHx+mK8i7Jzve/XoC7PX6il
+	 S7F72ZxnieXDlfi4+HBMiF0jyHkPZyN69WEDiqWkHfp96A+932Jy22jwIslo6nkyt/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvOZ9YT8;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYbKs1Ir;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3338606A681;
-	Sat, 19 Dec 2026 09:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3338606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175C8606A32F
+	for <mfd@lists.linux.dev>; Sat, 19 Dec 2026 09:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175C8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvOZ9YT8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYbKs1Ir
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so1852214e87.2
+        for <mfd@lists.linux.dev>; Sat, 19 Dec 2026 01:50:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797673209; x=1829209209;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=PMBPth8ez/nGK4MIqzZlyjnyoPlzzJo0ChYnOyrg9Nk=;
-  b=fvOZ9YT8EmGSntEsVga3oloMec/Uje3DpFwmAUm5ZNuZmIopKI4w0sOM
-   1/3oCj2w1AECWwZ5z7ipsxzN4d8tOQs6gxGvLhjZB+UJhGZveb9K+6OJ3
-   YIlBsBw7lNsxqCa4/0ZqxkutLNVTQULQ4g5Uc8LcO2qpjbyWTMS74abod
-   q0vWx/hC8RDQ1HC77SCQtx90K50lg/jKUa6NX3McVP3AI8NlnJ5JSeRC9
-   5OzZ7SrLlOOXyC7mKfMRWgN4Dq9PF2TUw/MMwxJd2kX8Clol1Nqm6yloS
-   y2vunZPnbYjjhvoYNt9bb0hXM7NNtC1l1oQkrC6sV4RkqFl4a0Q38lwfD
-   w==;
-X-CSE-ConnectionGUID: 9+gfuVFWSwy10wBWPd194w==
-X-CSE-MsgGUID: tHzVC46tQdGzMhZK3HMl0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6835196"
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="6835196"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 01:40:08 -0800
-X-CSE-ConnectionGUID: bF7Sl0o6RdekshJXjD5+6Q==
-X-CSE-MsgGUID: 9HHqTTSsR26vXYR0nY3N7g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
-   d="scan'208";a="18316610"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 01:40:07 -0800
-Date: Sat, 19 Dec 2026 11:40:04 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: mfd@lists.linux.dev, lee@kernel.org
-Subject: Re: [PATCH v1 1/1] mfd: =?iso-8859-1?Q?int?=
- =?iso-8859-1?Q?el-lpss=3A_Register_dummy_IRQ_handler_for_I=B2?=
- =?iso-8859-1?Q?C?= host controllers
-Message-ID: <ayZQ9K4Vc3PDN3Ml@ashevche-desk.local>
-References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
- <sashiko-outbox-279244@kernel.org>
+        d=gmail.com; s=20260707; t=1797673829; x=1798278629; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6JSkn+aOVcYXQZ+SR8bZ+egWOBMV+W3Ugt7o8+RfS0c=;
+        b=QYbKs1IrEgYLS4Nfj10uz+aZN5XBtCBCaBwiHgav3CwOCtUOhBwaL6mAL67jVosnbe
+         d3vlStI3Rj+7tq1kd9Kos2gpmyAbA+T8QQfg9VzBJL9UrTBhH8jQQrt1UbY720CScCIR
+         e7cubFkDVamaTm3Yjkc04Ln6LVK1KSjCtfIWI8Y0iK69DEBUvMoCcnp8LRm4unw+uLc+
+         JaPKjOTSYAB4Y9MEbhz6lBXjDTUKqV4wGsrptph+EAPBSMY0Lcor3LAxVQ++cZev8vs2
+         fIgxJQjFiQySGVH9KFpkvWUEEHcB9Lg7+NjhfeD3NxHeWNNxZOxBuSD/8s+JzHDpkXfM
+         BZTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797673829; x=1798278629;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6JSkn+aOVcYXQZ+SR8bZ+egWOBMV+W3Ugt7o8+RfS0c=;
+        b=LMjKpF9or0wqqx6/YI77yo1a8pc3bTYhL4VFXbgouMVcw27+W5x70st90VLTBtI6EC
+         FZRXVBmwIxS8Yim6unCE/nCvMOxrKzpAMAbqgxzPDLpd9nOhmoyMUebBvs18p3ct4PCp
+         hOXdP6dtTQyGZGflW98L3REmt5LcMpqJIGN88J/1xlGEgPw7O5TJ/pp8xFc7B1GmEei8
+         JempSvphU5jMqGWg6NzpJ8cgXA24UR8RSroV3a6YqroJLFtTw2WQUZptoeRWLBjf0alY
+         IrMHmdDUUzFaJNswBr6Xl4YSj5lmI/+JlN2AFo77wbIpj7EaS1FJKTpnDKg83zVN52Nt
+         BXCw==
+X-Forwarded-Encrypted: i=1; AL+hErHBs9MIarVH8rviLrdmUoGfW5hVvP9qbdvgyRlj/5hrUvHo7J3dnvUTOtoQPhaCESuwva4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFIuQpPhQpMLO6f0KbLAnC7vYeePd7vVe70sKbO7rZzLNhZK9+Z
+	EHCWeotcmCtuB6GtSmihrQPS7UVebvjNEdKRIZ0XBAOQ7QqM7CxM8EtMq9UkouovKoQ=
+X-Gm-Gg: AZFdTZelHnnLiGyuwVrORIpMuJzSOLUCY/n1A/8DOQ2pSzxRGCAfWorrsvx90QhYiyb
+	LzUIFKw3j2Es9lNfyQAm8chFaZR7n0EkRPxw6dteutRj+chdG25DdX9VLxv4wEtwdV7FbqPuphp
+	fiNWCSyHEi88N+ggLlYQbviVakro7oTozNAjSAn6HA9R8QfjgkSjQQy98qEQKNyfVCli19Ma96m
+	uCcXWPqLx6KOBuZ1WCEziHnBXQLIUbz4LVkj3Oy88JZLArw6HFD+I3AFwXeD2LWG840OxwtG36N
+	5dUfa0tHNXPLeDqjMEOOu5Wwh/1U74UKZiCefreX51fg6H+5tdVB43oKBfwLWwLZnHl5ZJGgFuH
+	eRLjW8GV7NuwSl/5fm4FUqC3N0blTB1Fys7xmNcue1sIn00/IxKP9fmQNtRFWVHCyQZtTyXVxsc
+	GxCl2I7cCNdYRMVEiT1beXk2g1MMbqcZcBdQPjxhEF/vND5tN6wyjGDsdX66zwAg1+hHhGABqcG
+	65HK41hDWLdjsy2FsZlF+BnpYzb20Rlm9NJRSH/xSvCQlP54iGlXzWYcdUExOYRcHbUE4L4xh5+
+	yg/JHoTAdb81YINoYayrkrT4RBupA4aaN3oYRu3biEIoaihQQ4c5MQb0uS5Y9p+foFENydlvCZi
+	NRkyzvXis5JjydXGRbEmbVL3RCHZzIZQfEDfNdtQA+/fvEOrk3ItEuR1X7SfX94N9yTu/zgz7Fu
+	5/H5bKekIs7QF0zBT734h36D5qIzQPqUSo5ZsoofMddsnt+5hCZrjz
+X-Received: by 2002:a05:6512:3b11:b0:5c5:84d1:4b3f with SMTP id 2adb3069b0e04-5c584d14d75mr93736e87.37.1797673829011;
+        Sat, 19 Dec 2026 01:50:29 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4bb3c43dsm3766551fa.34.2026.12.19.01.50.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 01:50:28 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Lee Jones <lee@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH RFC 06/12] usb: typec: qcom: Add gen1 Type-C port support
+Date: Sat, 19 Dec 2026 11:50:17 +0200
+Message-ID: <20261219095017.2252365-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
+References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz> <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -81,123 +118,73 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-279244@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 19, 2026 at 08:58:09AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
+On Sat, Sep 26, 2026 at 02:40PM +0200, David Heidelberg via B4 Relay wrote:
+> +	/* Disable first so the state machine restarts toggling. */
+> +	ret = gen1_typec_set_power_role(port, TYPEC_DISABLE_CMD);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret = gen1_typec_set_power_role(port, role);
 
-TL;DR: Sashiko is right, but the whole point of this patch is to address
-the user experience big regression (touchpad stopped properly working).
-Also note, that the same functionality used to be hidden in idma64 driver
-until it get fixed (that's how the reported regression was found). So
-no, not a bit I want to change in this patch, it should go as is for now.
-Maybe in the future we will get a better solution and then we may address
-most if not all of these issues.
+On the Mi 9 SE (PM660) this restart raises no interrupt when a partner
+stays attached across it, and TCPM can then wait in TOGGLING for good.
 
-...
+I hit it when reloading qcom_pmic_tcpm with a USB cable plugged in, on
+both reloads. qcom_smbx takes the port as its supplier, so it probes
+again right after the port registers, and its init rewrites the power
+role bits (the overlap from my earlier mail). CC comes back 100 ms into
+PORT_RESET_WAIT_OFF, where TCPM ignores it, and nothing follows the
+start of toggling:
 
-> - [High] mfd: intel-lpss: permanent dummy IRQ_HANDLED handler disables
->   storm protection
+  CC1: 0 -> 0, CC2: 0 -> 3 [state PORT_RESET_WAIT_OFF, polarity 0, connected]
+  state change PORT_RESET_WAIT_OFF -> SNK_UNATTACHED [delayed 920 ms]
+  Start toggling
+  state change SNK_UNATTACHED -> TOGGLING [rev1 NONE_AMS]
 
-Unfortunately yes, but we have no better solution here. This was exactly
-the case before the reported regression. In this sense this patch functionally
-does the same as it was before.
+There is no partner until the cable is replugged. It can happen at boot
+too: in one boot with the cable plugged in there was still no partner
+45 s in. In the boot I described before, CC came back the same way but
+TCPM recovered, so it depends on timing.
 
-> - [Medium] mfd: intel-lpss: missing IRQF_COND_SUSPEND in dummy IRQ
->   handler registration
+Reading TYPEC_STATUS_4 after the role write and calling tcpm_cc_change()
+when CC_ATTACHED is set fixes it here: TCPM reads CC right after "Start
+toggling", attaches and reaches SNK_READY with a partner registered.
 
-Why?! The IRQ handler registered for idma64 has exactly IRQF_SHARED and nothing
-else.
-
-> - [Medium] mfd: intel-lpss: dummy IRQ handler force-threads on every
->   shared IRQ
-
-Yes, that's the bill we pay to eliminate the reported regression.
-
-> - [Low] mfd: intel-lpss: unconditional FW_WARN logged for all LPSS I2C
->   controllers
-
-Yes, and this is the point of the change as well — to inform user of possible
-FW issues.
-
-...
-
-> [Severity: High]
-> Can unconditionally returning IRQ_HANDLED from a permanent dummy handler
-> defeat spurious-IRQ storm protection on every Intel LPSS I2C IRQ line?
-> 
-> intel_lpss_probe() registers this handler via devm_request_irq() for every
-> LPSS_DEV_I2C controller with no platform gating or teardown.  Because
-> note_interrupt() only increments desc->irqs_unhandled on IRQ_NONE,
-> irq_disable() can never trigger on that line.
-
-That's the purpose of this change.
-
-> If a level-triggered Direct IRQ pad stays asserted (for instance when the
-> consumer driver is absent or unbound), EOI immediately re-triggers the IRQ
-> in an infinite loop, pinning a CPU in hard-IRQ context and risking
-> livelock.
-> 
-> Quiescing the Direct IRQ pad in pinctrl/ACPI where PADCFG0_GPIROUTIOXAPIC
-> is managed, or scoping the workaround to affected platforms with a bounded
-> lifetime, would avoid disabling storm protection.
-
-Yes, but it makes no sense as it will *not* address the reported regression.
-
-...
-
-> [Severity: Medium]
-> Should this pass IRQF_SHARED | IRQF_COND_SUSPEND?
-> 
-> If the IO-APIC IRQ line is shared with an IRQF_NO_SUSPEND handler,
-> irq_pm_install_action() triggers WARN_ON_ONCE() when another action lacks
-> IRQF_NO_SUSPEND and IRQF_COND_SUSPEND.  i2c_dw_probe() already sets
-> IRQF_COND_SUSPEND here, and the dummy handler touches no device state.
-
-And idma64 doesn't do that, so, if this is a real scenario, it will be already
-reported long time ago.
-
-...
-
-> [Severity: Medium]
-> Does registering this handler without IRQF_NO_THREAD add an extra forced
-> threaded IRQ wakeup to every shared interrupt under CONFIG_PREEMPT_RT or
-> threadirqs?
-> 
-> irq_setup_forced_threading() converts the dummy action into a permanent
-> SCHED_FIFO kthread with IRQF_ONESHOT for every LPSS I2C controller.  Every
-> interrupt on the shared IO-APIC line then wakes that kthread and keeps the
-> line masked in desc->threads_oneshot until irq_finalize_oneshot() runs.
-> 
-> Adding IRQF_NO_THREAD is not a drop-in fix either: the dummy action
-> registers first without IRQF_ONESHOT, so forced-threaded idma64 and
-> i2c-designware would fail __setup_irq() with -EBUSY on the IRQF_ONESHOT
-> mismatch.  Scoping or releasing the dummy handler avoids this regression.
-
-Yes, it avoids this regression in order to open the reported, user-visible one.
-
-...
-
-> [Severity: Low]
-> Should FW_WARN be omitted here since no firmware bug has been detected?
-> 
-> Because intel_lpss_probe() calls this unconditionally for every LPSS I2C
-> controller, healthy systems log multiple "[Firmware Warn]:" lines at boot,
-> which triggers false positives in log scanners such as fwts.  Dropping
-> FW_WARN or using dev_dbg() would avoid spurious firmware warnings.
-
-I prefer not to do that. The list of the reported platforms spans over a few
-SoCs and dozen of different platforms. The info message is crafted exactly in
-a way to make user pay attention, but it's deliberately lowered to info level.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
+index b4e3e49664f9..84059abe44a0 100644
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
+@@ -399,6 +399,7 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
+ 	unsigned int role;
+ 	unsigned int try_src = 0;
+ 	unsigned int try_snk = 0;
++	unsigned int status4 = 0;
+ 	int ret;
+ 
+ 	switch (port_type) {
+@@ -440,9 +441,23 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
+ 		goto out;
+ 
+ 	ret = gen1_typec_set_power_role(port, role);
++	if (ret)
++		goto out;
++
++	ret = regmap_read(port->regmap, port->base + TYPEC_STATUS_4_REG,
++			  &status4);
+ 
+ out:
+ 	mutex_unlock(&port->lock);
++
++	/*
++	 * A partner that stays attached across the disable, such as a cable
++	 * plugged in before TCPM's port reset, raises no interrupt: tell TCPM
++	 * to read the CC state.
++	 */
++	if (!ret && (status4 & CC_ATTACHED) && port->tcpm_port)
++		tcpm_cc_change(port->tcpm_port);
++
+ 	return ret;
+ }
+ 
