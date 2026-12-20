@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797781459;
-	b=QqylxeGn/EsPeGM+NEkQA4QyntYvXNR/wOTueJgs9AtSCiJKzfBHmG2ky++4zZ7yoKDc
-	 /Bzl6xv/lKG8VvYE5Y6SFikq8yUvwD7HG+Ch56G+S57nWV15XpCuyIED3BhoCQo4b384d
-	 o22CHT12C3WTvBYRN43Ur2Me0PSN0dj8qYnm4dD+n8g6fN28p4S6MDEBxfw5Z9tE4tWZd
-	 Q8s0mUWt7Gg3v45OlHqgBYLMGyIYaBuzF/ZOn/Ev3HLeBQsPIrRTajf5LiO1DLfccK5hT
-	 d0TQ64LMMSn6+u7Y6rWxdE4Rvs5t5nXoh2rDGtg3BrDl+yFov5WWAQ5h4nZBO3JkuEw==
+	b=awyEq8ARoyfxPWGlHLbxsSRm+C3skcFMgTJ4aJwhYNmSy+NQxgGiC47MAkZZc+a3KDE4
+	 71faqBq3jxrYvGngI7pqz7wOuHNkjnPCEEwULONFh0cCxnJp1idndAXT7q18hN575YZD4
+	 KL9JtaAX0FXvgroHcNCBWQ6rqo/bLdanpArxhTdFMOzTWfguua4pquE/sZUtSuw51sc+O
+	 /vQTuUKUkmqgFekfg2zLYkzOhAkD/89McworpIhf/sJdYFfTJVcw/aj4Eq2vYcmMPpGlj
+	 Btysg0PEyfdQZPZSkPH0lH1DpU1GvsELW6GTrxIRE+6TydSQCmvBM50HdgzW5U5/JCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797781459;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=1vLpvJbnAgty9bVypVKAx26WhQ5MtAdo0IZwb6NPWhA=;
-	b=y1NaG1RSnQtnDZNsiSFN6KHKsGSZlYJFpeErcEQzH6G2z3ic5Y0G+98ItDv3oMKm1thf
-	 2lbuMd4c/OOyYvOGiwmoNQJCPywELENsjuxH48YXOdI/09kzlG6yi6pqjFM6zfRJRzsV6
-	 /e7kmHCwtjHea0yXqX+ayKBb60Kkk8ORRhnrrDdTqbIMvky1ddn90NlajEw2eX8/7/ebS
-	 XeuvtOUFBaPSLb3T+zo0IWgWoQZ0FpHIKran3tXSrWxz2e/TuwZODqCUOaD3hqcc0FE4w
-	 gRwk52T8b6BkIG9wT+1RMGmWj2Y4Mn3c+v9TctuZabb64EF6K5snpG/syTUwLAF9arA==
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=lQqe67cvGBf6r9qAODSy6+m8JSKusAlMt4+eOOGnWkw=;
+	b=Yh2CofGMvZFUtGh/AVY8GTt1RCwlE9or5Nw74pErNtYTYRWVtfvXx4q2yV4O6O6EZG38
+	 XYr5w4Wf58hh3jZOxWtDm3n6Hh3O5HR4zUb5CISu4uCbsgKm08OBZgx/ykzzyA3CQN0CL
+	 Ff5GzeC5EOl5CovczgXVdu90H0gn9psFm3Sbp3On1UnQHw62FqPrq6+DdQsU77BnV9CuG
+	 RrljaBSo7AdrnckjPZ1ELDI+XeVpFUaLOkjUs8vObqe7/xsZImn7ouoVBAwmS5trNf1e6
+	 +/+M2S7eM3b0J9G13sotnNLx71Vnx81gz2EldOAAuVFL+VTXIbzjbQ7ligGRLaMbmmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QsKjZx01;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="s9Fwv1/V";
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2611F606A31A;
-	Sun, 20 Dec 2026 15:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2611F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D266606A325;
+	Sun, 20 Dec 2026 15:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D266606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QsKjZx01
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BKFi88a94057688, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=s9Fwv1/V
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BKFi88c94057688, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797781448; bh=1vLpvJbnAgty9bVypVKAx26WhQ5MtAdo0IZwb6NPWhA=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=QsKjZx01jPfXLNTGGh/iZvU2ZVsnxyVNcklX3TarWXZIzRvuqpUMQuelYnd5NZHN0
-	 kYG7J3M5kMR68eVQyL2bfkq2kYAyj0r+Kc0SzVdeNTGFP8ZMGjodpNc6kBAyFjMITb
-	 D5XO6A5ibKQm92A+pIU/DUN12hbPxw+pHqGvz02QzQ1vx0H9K9oQ9eAyxOHzBN3doV
-	 OMWoW4tz19KiSn+cgiT68Z3vtffe58tmqaEUJZEzbWu6dq1Z0LELulgG/BliqynVAy
-	 /aD6ulwhmD76C1BrmDT5Bn5AcCR8oftUa31p8ZOCLR4E6sNStrkuLhD4OP2V+Q4HnH
-	 HqNzFpEjoDExA==
+	t=1797781448; bh=lQqe67cvGBf6r9qAODSy6+m8JSKusAlMt4+eOOGnWkw=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	b=s9Fwv1/VC/5oTw+nuh/cRtlD0PImKH7/VTgRaWLiuEgBOhQw7HdQMyd5wkedlRJFi
+	 hNlts3nEERRnyKAaRyOrw5y2s1z7RlMnBCjXQRYUpb7J7AuZFRXkmpSAqzQ01yAuZa
+	 ZHesnL33QSyI+o5AKH0TSEl0gKmS/q0e6i74YVECu47wakI3ojgP+rD2hZtPP+OBkP
+	 yDAJaTkjIfRt4njQRPIWigVIiNpqZwk5ktKX1/cnRkTPgiKkosqLqdY5YwJnOU8SoQ
+	 OGt1iFPZ2INxBhg9phMdeGm5GhYKSfJvjY1hJN5oVN1F1uCQF2h4i02Bl5AqQAG7yF
+	 0iXanmjA5tuUQ==
 Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BKFi88a94057688
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BKFi88c94057688
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Sun, 20 Dec 2026 23:44:08 +0800
 Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
@@ -62,10 +62,12 @@ CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, <james.tai@realtek.com>,
 	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
 	<eleanor.lin@realtek.com>
-Subject: [PATCH v6 0/6] Initial support for the Realtek interrupt controller
-Date: Sun, 20 Dec 2026 23:44:02 +0800
-Message-ID: <20261220154408.2351892-1-eleanor.lin@realtek.com>
+Subject: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system controllers
+Date: Sun, 20 Dec 2026 23:44:03 +0800
+Message-ID: <20261220154408.2351892-2-eleanor.lin@realtek.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261220154408.2351892-1-eleanor.lin@realtek.com>
+References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -78,78 +80,90 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-This patch series introduces the initial driver support for the interrupt
-controller found on Realtek DHC (Digital Home Center) SoCs.
+Add device tree bindings for Realtek RTD1319, RTD1319D, RTD1619B, and
+RTD1625 system controllers.
 
+Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
 ---
 Changes in v6:
-
-dt-bindings
 - The interrupt controller registers are scattered inside the SoC system
 controller block, so describe the controller as the syscon node itself
 instead of a child node of a simple-mfd syscon.
 - Add two compatible strings for RTD1325 SoCs.
-
-irqchip common:
-- Access the registers through a local regmap with use_raw_spinlock
-  (devm_regmap_init_mmio()) instead of syscon_node_to_regmap().
-- Clear the ISR bit in ->irq_ack so dispatched interrupts are acked by the
-  core flow handler, and clear ISR bits that cannot be dispatched in the
-  demux loop.
-- Use guard_chained_irq(), generic_handle_demux_domain_irq()
-  and devm_irq_domain_create_linear().
-- Add SMP interrupt affinity support via ->irq_pre_redirect and
-  irq_chip_redirect_set_affinity().
-- Add ->irq_set_wake() and keep the enable bits of wakeup sources set
-  across suspend instead of gating the whole bank.  The wakeup itself
-  is performed by the always-on PCPU.
-- Don't clear the ISR status register in resume, so a wakeup
-  event latched during suspend is still dispatched and acked afterwards.
-- Add write-enable (scpu_int_en_we) handling to all enable-register
-  updates.
-
-irqchip/realtek-rtd1319d:
-- Add match realtek,rtd1325-{iso,misc}.
-
-irqchip/realtek-rtd1625:
-- MISC2 sets .scpu_int_en_we = true.
-
-v5: https://lore.kernel.org/lkml/20261018160653.3940371-1-eleanor.lin@realtek.com/
-v4: https://lore.kernel.org/lkml/20231228060825.1380439-1-james.tai@realtek.com/
-v3: https://lore.kernel.org/lkml/20231129054339.3054202-1-james.tai@realtek.com/
-v2: https://lore.kernel.org/lkml/20231117162709.1096585-1-james.tai@realtek.com/
-v1: https://lore.kernel.org/lkml/20231102142731.2087245-1-james.tai@realtek.com/
-
-James Tai (5):
-  irqchip/realtek-intc-common: Add basic support for Realtek DHC SoCs
-  irqchip/realtek-rtd1319: Add driver for Realtek DHC RTD1319 SoC
-  irqchip/realtek-rtd1319d: Add driver for Realtek RTD1319D and RTD1325
-    SoCs
-  irqchip/realtek-rtd1619b: Add driver for Realtek DHC RTD1619B SoC
-  irqchip/realtek-rtd1625: Add driver for Realtek DHC rtd1625 SoC
-
-Yu-Chun Lin (1):
-  dt-bindings: mfd: Add RTD1319 and later system controllers
-
- .../bindings/mfd/realtek,rtd1319-iso.yaml     |  63 +++
- MAINTAINERS                                   |   2 +
- drivers/irqchip/Kconfig                       |  50 ++
- drivers/irqchip/Makefile                      |   5 +
- drivers/irqchip/irq-realtek-intc-common.c     | 429 ++++++++++++++++++
- drivers/irqchip/irq-realtek-intc-common.h     | 106 +++++
- drivers/irqchip/irq-realtek-rtd1319.c         | 188 ++++++++
- drivers/irqchip/irq-realtek-rtd1319d.c        | 204 +++++++++
- drivers/irqchip/irq-realtek-rtd1619b.c        | 187 ++++++++
- drivers/irqchip/irq-realtek-rtd1625.c         | 262 +++++++++++
- 10 files changed, 1496 insertions(+)
+---
+ .../bindings/mfd/realtek,rtd1319-iso.yaml        | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
- create mode 100644 drivers/irqchip/irq-realtek-intc-common.c
- create mode 100644 drivers/irqchip/irq-realtek-intc-common.h
- create mode 100644 drivers/irqchip/irq-realtek-rtd1319.c
- create mode 100644 drivers/irqchip/irq-realtek-rtd1319d.c
- create mode 100644 drivers/irqchip/irq-realtek-rtd1619b.c
- create mode 100644 drivers/irqchip/irq-realtek-rtd1625.c
 
+diff --git a/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml b/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
+new file mode 100644
+index 000000000000..bb35aa6b9ec6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/realtek,rtd1319-iso.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Realtek system controllers
++
++maintainers:
++  - Yu-Chun Lin <eleanor.lin@realtek.com>
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - realtek,rtd1319-iso
++          - realtek,rtd1319-misc
++          - realtek,rtd1319d-iso
++          - realtek,rtd1319d-misc
++          - realtek,rtd1325-iso
++          - realtek,rtd1325-misc
++          - realtek,rtd1619b-iso
++          - realtek,rtd1619b-misc
++          - realtek,rtd1625-iso
++          - realtek,rtd1625-isom
++          - realtek,rtd1625-misc
++      - const: syscon
++      - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  interrupts:
++    minItems: 1
++    maxItems: 4
++    description:
++      Contains the GIC SPI interrupts mapped to the external interrupt lines.
++
++  '#interrupt-cells':
++    enum: [1, 2]
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    syscon@7000 {
++        compatible = "realtek,rtd1625-iso", "syscon", "simple-mfd";
++        reg = <0x7000 0x1000>;
++        interrupt-controller;
++        interrupt-parent = <&gic>;
++        interrupts = <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
++        #interrupt-cells = <1>;
++    };
 -- 
 2.43.0
 
