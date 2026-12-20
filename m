@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771554;
-	b=r+tInAsNTyY6+LH/6IyoNv+D+C/wHZWH2YDQXhTACJooV5eJjCfGjXAv2Z4p6jPrW5it
-	 GbXFyry7N6UfqPauiD9ZqCwk6CmJ1yc03mpAU3msPsfZwdXz4mcGVXevHZHtIfsdZSFMX
-	 afC9snlvLTT1DhHYOe1E1i8UiDFAAaFdxhz1iK1SdO4zems5w7+yqS9GmGWtNRH8VnB3W
-	 1SxjfQMCD82WLBMRsZ5g6qh1cK6tTj8dAq0igNNAYex4B/j6r3o96EtkHDB+VfOqqRUKk
-	 EbZBJSXdd0fXl+yE1mozReB1BS+0kx/6uDYXUxqopDmpIRbE9Bb6wG9HRzckhyF8sQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771554;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=UJcN+fosL4k+DMLsIiOPNhOJQvfOjbcq4H3iYRQTaQWRVayLeEq9kUhh/Hr4hpfyy75A
-	 9haEvmrsvXXhZpuuETOZkrewCDo6J8/ag3af6E8OzVoqvdkFTiwNUCJRe/jUrnqNuW0N3
-	 msjQkJkoNLECVc0NRRBsHBrGORlh+0oPQgGb3Nfztbas6NJSzE69tS/KUroIhGwKTsAIt
-	 jRyiUwt7MA4FrKEx/k57SsV8EWgJ1PNrQ4HGf2mxI4a1/u4q7TWKMSBiHoECNrkx5c6oX
-	 gMctOBF0/LbPyZee5dmagUodbT+ceua8Vi+NO4TmOZG3lyakvypSn8DSxVuZCVDtkyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797778464;
+	b=wmCNX8gv9Ep1V2nj315tvrYx7NTR/rxP6wpIgqcMbwopW4SUwLTtL6v9+YH47wsJZgBc
+	 K9s/v96CBWBXN1CzKHx7VLUmtfqT0bYcY9aaIMdOSHqsPeywnfatZ3eVaBJhp27bxGrfh
+	 jC3QJJuoVb98ORS2+k0d/lMRldDIqoDKuJpOxLsM+W35UKwSqQCWEuy70eui70oql1Jho
+	 sk+D8r8Znaj7NN9n1mIyQ2Ad2MGNercilOXJVZxQMdj3agtG2Q6znjZ+I1VD/DuRrdLge
+	 zR3ws5ep4ok8nZ6qtmmqR/gmd4SEvaeswDmWyy95xRVQ0C7bvMu4YC0sekdwsx6kSsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778464;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ywU73vGaPixITHBvrZoFKuLe8x++PFmgYKBFT8VmM8I=;
+	b=cE/jHcxrLFVJTiEafbdYKRl7gw8fFvWN5rNWhpT5mftj6bCydqpc9eRoMYi+Xrcf1BUh
+	 6UXho8YtyLS5TCyU3Ty2vWIfjjQZ0OlC1tNZe6EhqXOtH7eoZai+/xZ5W6fJr3stxiKRG
+	 llxW4QQNxZDAnZoKAQDR69jq16QFREwgmL6t6LEE1nP4Hdm/dK/4j6/1q2MW0B5m9nxLe
+	 yXpD7Zvc7R77qxRZ+McUfO6WdH3JP+09V+2Yq2wE7B6RQBWpRkI4/YOJglwFShZi5H5bY
+	 1ttFzadoRWxKHEjPjIhXao0geAF5BxtzmxevcKI7h21Ry+/bC/PpkmkjeTyDL35L1kg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvCWlAsC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E749606A681;
+	Sun, 20 Dec 2026 14:54:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvCWlAsC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797778464;
+	b=nIBEjrzk0zPG+A1hQEnu00Dqcx/AYPZA5PBepq3cJzeTP7uNGAAvYrQ1lvv8mqg27C9c
+	 nGis5pJ9KHA7UtpgznzvQ36k1CTdR/9juH3JbgdqlUCk3Xq7n2wtvadXzc3ZgKgXdF5wl
+	 +sDL5ht8gVDCtHin7u4SF6fCB768nv2D7gYX7Nv59FQ6o4R2w/mxlMJCHXsr0MievugxG
+	 65tXMR1a7pelNlEGCg4+XCqSXY3ojhNZFsPFDMOla/mujHSmrjOww1iGIL7aK3KhYFJWm
+	 Bd8KcpE1UvU56k6be/lBHA13mgMlgcz/GmNmlo/wJzy/iIHBNrxsRb4hJK9MliOxanQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797778464;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ywU73vGaPixITHBvrZoFKuLe8x++PFmgYKBFT8VmM8I=;
+	b=UrT2QdZ2klJcj5EzVZTMlECyLo+LJM5Sr4rbpZ02GKD2xP5n2Ji6WiXGt95T9vXLlEy6
+	 l8WJWtxLdkw0+Vn5h4AKC+Ozy7ylMwAQqTqeiWSW/JyihJaJYG3D9EqhZGCCsw8cLI7nd
+	 fwwOT3+F3UfdnPjtdXeEPmIe2GQDtc2cCyK2UvXVkNEt9aDwr8+JJfmncLX8Qq79nKgYX
+	 uWmrYMD255QbMJX7LLresn6eymh9eraYH7JF9LDkGlA+ghFI8aDuKV8tXmaT9NBEcvpKe
+	 2M1Gqdhb9WkwxvXuAFhjJb0aHgOXRQIOBz0JdtoViFF7A4A2qnJycnOdUVP7d5/v3yQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 483B7606A325
-	for <mfd@lists.linux.dev>; Sun, 20 Dec 2026 12:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 483B7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=nl7pUdvy
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id B82C953402DF;
-	Sun, 20 Dec 2026 13:59:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797771543;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4zuyJgLvx2+BVl7Q9yRrKBOaaYt2mVxoLcAf0eOMCG4=;
-	b=nl7pUdvyFl8UE6mt7g6qVxj8rCTcH5qKAID5zxpCkJpByzj1LDYr5lxfs6SkukFustpRPA
-	H8wi8i+1jO0+VZL2v5Eb+QGl9Ulcn7Ln/d7laTV4mJFS48+aLBrn6d1fxANCSgJyNGs5qo
-	lJSrTef8kGn+cvVwxzOPvp5d4souTWQ=
-Message-ID: <c61636da-fc3e-430a-8846-a5f41b7cc7c8@ixit.cz>
-Date: Sun, 20 Dec 2026 13:59:03 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 9BE7D1F000D9;
+	Sun, 20 Dec 2026 14:54:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797778464;
+	bh=ywU73vGaPixITHBvrZoFKuLe8x++PFmgYKBFT8VmM8I=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LvCWlAsCE90X4CD59a7FIRmeVKWvNecFjvn2NNjaRhr27qBKq0qFe+k80vRugXMP9
+	 uYGXBZrWlENVXz+2YTICENOve7gopOYIydpOFrJ6+ITTvlfDF1CHiAB3CiFW4dn7PM
+	 jtE6NQ+IEz4RK8QIiFi0XivumfkLPdxMYJ25iWIyo6kNNbLKdWnhVNmIC1VvXEwoU8
+	 5cQpz8JUNYln00L5pTmOk8A/lfd/ru7v15jKrekQo4yvkKaU4Fh8CJbxr4SvnRygSs
+	 6ffsAlZrdINKsW0l5UYkfsFS5wy9RuywQkCNdJyIf9+dM4Pqt3WcdpRzzV9gYLS/NZ
+	 ThvnmYcArNvbA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2CD1255CF3;
+	Sun, 20 Dec 2026 14:54:23 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] power: supply: Add Maxim MAX77843 wired charger
+ support
+Date: Sun, 20 Dec 2026 14:54:21 +0000
+Message-Id: <20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,148 +84,62 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org, mfd@lists.linux.dev
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
- <20261220120557.3030322-1-gabin278@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261220120557.3030322-1-gabin278@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Spam: Yes
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQW6DMBBFr4JmXVe2MdjNqveoshjbA3EVArGBJ
+ oq4eyekB+jyjb7e//OAQjlRgUP1gExrKmm8MOi3CsIJLz2JFJlBS90qraWYxh/KoizTdL6LAW/
+ WOlMLzuae7w4VBYXYeKeAHVOmLt12/9fxxWXx3xTmp/Qvkem6cPH8ioHHQiKMw5DmQyWD9sGSt
+ Z1Dwwua2EasLUrjmDqyMRpP2sDTfkplHvN9f2ZVu+yfu1clpGg/ahaG1jSu/uwHTOd3ngHHbdt
+ +AWPHsxgoAQAA
+X-Change-ID: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
+To: cw00.choi@samsung.com, sre@kernel.org, krzk@kernel.org, lee@kernel.org, 
+ robh@kernel.org, conor+dt@kernel.org
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-samsung-soc@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778461; l=1346;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=xOLKRxYfes0ickYCB/N5lWmYWYG1tam94V+STFpSjH4=;
+ b=q3oBGXvBuhLX3c19UuIhBH15raG8cjLAePJjF6vJCEjxsIVAVUiHNXmjBY8Jxz6N4rG1P7UrW
+ KrZ7OxVKRQRC7fjW9uUX7ehmrCZgUSxlVpl2mQGIe7jIBwwSPA0CxFB
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
 
-On 20/12/2026 13:05, Andrey Derkach wrote:
-> On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
->> VBUS support will be added in a follow-up series after this one is merged.
->> Supporting VBUS will likely require refactoring parts of the SMBX charger
->> support, which is why it is not included here.
-> 
-> With your PM660 VBUS regulator from linux-next (a56804a01dee and the
-> pm660_vbus node, 893c94f2df6b) on top of patches 1-7 and the
-> start_toggling change from my previous mail, the gen1 port also works as
-> a source and as a DRP on the Mi 9 SE (SDM712, PM660). The board DT has
-> pm660_vbus at 0.5-1.5 A and a connector with power-role "dual",
-> try-power-role "sink", vbus-supply = <&pm660_vbus>, one source PDO of
-> 5 V 1.5 A, and data-role "dual" with the dwc3 role switch.
-> 
-> - Two bus-powered USB-C hubs, one with an SR9900 and one with a CH397
->    Ethernet adapter: SRC_ATTACHED, VBUS on, the hub requests the 5 V
->    1.5 A PDO and Discover Identity, SVIDs and Modes complete. The phone
->    is the USB host and Ethernet runs without loss (the first hub in both
->    plug orientations). The second hub also shows Ra, and TCPM turned
->    VCONN on.
-> - A flash drive on a USB-C to USB-A adapter (no PD): Rp 1.5 A, 23 MB/s
->    reads.
-> - Unplugging while sourcing turns VBUS off at once, back to toggling.
-> - A charger plugged into the first hub while the phone powers it: the
->    hub detaches and comes back as a source with PD 5 V 3 A, the phone
->    becomes the sink and the hub's DR_Swap makes it the host again, in
->    under a second. With the charger removed from either hub, the phone
->    is the source again within 1.5 s.
-> - Booting with a bus-powered hub attached: SRC_ATTACHED 6.3 s into the
->    boot.
-> - A power-off while sourcing stays off, and the hub's charger coming
->    back powers the phone on (PON reason USB_CHG).
-> 
-> On the SMBX side nothing was needed here. While the OTG boost drives
-> VBUS, the USBIN plugin bit (INT_RT_STS bit 4) stays clear and
-> POWER_PATH_STATUS has no USE_USBIN, so qcom_smbx reports offline and
-> discharging and never reruns APSD. The regulator sets 1.5 A once at
-> probe. Downstream qpnp-smb2 on PM660 also starts the boost with a slow
-> soft start (DC_ENG_SSUPPLY_CFG2) and at 250 mA until
-> BOOST_SOFTSTART_DONE (OTG_WA), but neither hub nor the drive tripped
-> over-current without that.
+Use the existing MFD charger regmap to report wired input and battery
+state. The optional charger node keeps existing regulator-only board
+descriptions working. The driver never writes the shared registers.
 
-Generally if you can add this functionality and test, that would be great.
-I assume this won't get tripped by all combinations, but my guess would be some 
-devices + specific HW could cause an issue.
+Changes in v2
+- Ignore self-supplied VBUS in OTG mode.
+- Poll the OTG state as well as the input and battery status registers
+  and discard incomplete samples on read failure.
+- Link to v1: https://lore.kernel.org/r/20261220-power-supply-max77843-charger-v1-0-693fe7c64583@gmail.com
 
-Also see [1], if you want to improve the PM660 support. I currently don't posses 
-any functional (sigh, bootloader locked xiaomi-lavender).
+OpenAI Codex (GPT-6) assisted with review, code, commit messages and
+local validation. These revisions have not been tested on hardware.
 
-[1] 
-https://lore.kernel.org/linux-arm-msm/f2362350-cead-4289-9a6a-80a1392c5ada@oss.qualcomm.com/
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+Jiang Tianyou (2):
+      dt-bindings: mfd: maxim,max77843: Describe the charger child
+      power: supply: max77843: Report wired charger state
 
-[...]
+ .../devicetree/bindings/mfd/maxim,max77843.yaml    |  18 +
+ drivers/power/supply/Kconfig                       |  11 +
+ drivers/power/supply/Makefile                      |   1 +
+ drivers/power/supply/max77843-charger.c            | 430 +++++++++++++++++++++
+ 4 files changed, 460 insertions(+)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
 
-> No CC change reaches TCPM within SRC_TRYWAIT's 100 ms. I suspect the
-> gen1 attach debounce (get_cc waits for TYPEC_DEBOUNCE_DONE) is longer
-> than that. It's harmless here, but it may matter with hardware Try.SNK
-> also enabled in start_toggling.
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Please rather generate patches addressing the problem than the "sloppy" LLM output.
-
-Instead of transcribing the DT, pasting the whole snippet would be easier to 
-read too.
-
-Reading a patch generated with a help of review-prompts [2] would be easier than 
-this elaborate :wink:wink: (don't get discouraged by the review part of the 
-prompts, it's useful for general kernel work).
-
-David
-
-[2] https://github.com/masoncl/review-prompts
-
-> 
-> Thanks,
-> Andrey
 
