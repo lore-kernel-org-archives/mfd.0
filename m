@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782319;
-	b=WpOFRmFqNc64p/Vn6LWD38OwEwWs+9dCV4+rFw2lqfdSVGmi5tUEuYIvu6WZGMgA838C
-	 egrw+oE9FNun5ktebEh3pfdSw93q+umsReo6lD60ASZFd5cZsacFGXr/BTv6y1Qn8OSsj
-	 BmzMYq2iPm6NRGdRkf8Ae4wKsqC9O5Ac6/BnlLxGYT9h4zQwqDpRieYZsFUKt0PaFI1Yk
-	 cvNJFsrjO3BkqSA4UHRWEM0iWRXV9EKOTiPUXQ1hug9iwqJsWa1EXqtUTxtpGOBI7wZyu
-	 fGGF6bTX/+hYZOdXvRNMvuYdVBMBMEiDo9l15RpmgwVnh0TV7RLamAZlGQMZTXZk7Aw==
+	t=1797782493;
+	b=vE0KBkQ3LsOoDSrOvgAyksP7dwT5RRgT9iE5gdkMloY7hLl0zgxBBStkTL7hybCN/ZfB
+	 JnFRP/I76K72O4IOR8LlD7Mqgj1o/O3VI+GxBATIA4BiTUSoVUWvc06XAQtoStCtRsfld
+	 0zRnJWnWWmWvqtIy05wxrR4ZjbG5jcUB27GAgvD42PnVJMSNOvzMe/ocX9YdWY6GQkev/
+	 67mwuVz3wEoIVL60uty+CgWToA/UTZQqk8cwptrXXpsWn/HNK0Lddi5Baf/qW8DFpGxNs
+	 QGa+d7+4E+IiJ681SUAtneMHj2FyO0FarwfsAgQgOwdEQ9ATY40M/wKgts9ikEiNUmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782493;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2RMkiB/k2x1cWxR+a/TvHvBhQ/Z+nyrIDjoznWLiPbw=;
-	b=LguOH7NQCBQhmoan7BFcB+ZbO7/4xxVvMT9uYuA8Mysrp/Dh09RCIlmKHEj/uBAXaIbh
-	 aJDagKkEpx5aasSqEO2ygSS9pXxohdjj7CA0RMKS0H8ONzxOdlPwydA32Pvf/SWQDt+Vw
-	 7hVHLvapNiRggtMeJiRh8fbH6NdZfpW3xlPa00UObWNA+P8Ht6j7G4sanLBGtqj65t6vg
-	 Oze4bQOJ6ZglkSF7pVn8yAEQyme6yxxX2NwyVCDlyvI/YFW8rPRs793jebdDpuAgVAif4
-	 UNmBUhA6Yaie1yBJj3kV4BF4EAUQdXh7Z2KOBoVIjaBdVLsrriDej7GKcnEAKySY1NA==
+	bh=hoX2fIHrouTieItKx2nb+ERMxLbDtimG3aioub6DtD8=;
+	b=u7AwWh6C0a1dByN0pWsXNvvQpEQDINyLYS/mhNa4flMXM5MLwJq1HzWwmir1mwHUEpxY
+	 B+d8EN4IykzHHm9L/iM7nM+aPLGbcRaHAaYnFHqZ/cDqiurf1yG+88HDuq4UJ0k5vCDUz
+	 jcT0huhfN1m3DZ/E9ZDlwrRM01HPEw9wiHJaDtPFeW5QK5cig0b8za3uovsLVmuSOfmV+
+	 z9QcRxdGLjKwFpNrwEQ0XdzU5eC4PDJsexTN3TRavrFRXdoeZBDp/G2zJ92UcfYsiGSDd
+	 UCONaXX3tRvsNzNtBgU4KGlfdKKHLxDfpQLea3pkDCkPlN7YWvX/DiL8SWQGbw+KQ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBNuhDuh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzbJ0AVj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA83606A31A;
-	Sun, 20 Dec 2026 15:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5857B606A31A;
+	Sun, 20 Dec 2026 16:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBNuhDuh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FCE21F000D9;
-	Sun, 20 Dec 2026 15:58:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzbJ0AVj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A44F1F000D9;
+	Sun, 20 Dec 2026 16:01:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782318;
-	bh=2RMkiB/k2x1cWxR+a/TvHvBhQ/Z+nyrIDjoznWLiPbw=;
+	s=k20260515; t=1797782492;
+	bh=hoX2fIHrouTieItKx2nb+ERMxLbDtimG3aioub6DtD8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WBNuhDuhKLQ8u7ECHLkW2hcI/3AJNmWbelQuryKsf0lqiqn2V9F798tkK1sbItALT
-	 /Bw53U35QISEzHHFtyGdotyEcHOkGAcrFLStmXhB7wb/JSbNSOj6gZ2E3reiYTjF2x
-	 N9Ov2Q5SrtFZWDskjQ0J9NikLcekNWtvLVGCGePnQoCWDYtNw+nJpJTV0+2Bzff/nu
-	 Hmw5LlD1xwDHgrWEstKatllqnRIZwMLH9wsxqX2nvFzVF3UjSZ4URNw88lWqoQP853
-	 m5CmJr/U+e9v/VgvXdOYYK6k03ahYXivSpZF9/BlnILXydwQMY4Nuex5lg78YXkmVf
-	 5TgwEsRR2O+aA==
-Message-ID: <sashiko-outbox-280498@kernel.org>
+	b=IzbJ0AVjZFaUJXvI/dNm7TSpSqpPUp1Pn3k6U3CzB6LGlp68NAL9jWXdyiOzkj1oP
+	 eE9uM6hXKoGhy9S2kWsNUu2H5n5XVeiL8X5c1kuFe5lA2YfK63jYZqUw0/PtTwZk9k
+	 DU1VvnYzFGTnLW3xdWNJQUWHBFzpx4mxIYnilkWKnrRyi7hD+TrkoieKLo3AjxEopo
+	 EM8xMyfCw2TImmyAABe1tH+dxpar3QcwGBeDlZHWnNZM+Au9Vy5RFUlResV2GJaRCn
+	 1tPEGXAjpW5JGsWOf2Br7I/jt/2YfSm1GW1IkxzTt/vl6Jdm8JSdaIebV7GvoCnHti
+	 KMlgfkrAG41DA==
+Message-ID: <sashiko-outbox-280500@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/6] irqchip/realtek-rtd1319: Add driver for Realtek
- DHC RTD1319 SoC
+Subject: Re: [PATCH v6 2/6] irqchip/realtek-intc-common: Add basic support
+ for Realtek DHC SoCs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yu-Chun Lin" <eleanor.lin@realtek.com>
 Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261220154408.2351892-4-eleanor.lin@realtek.com>
+In-Reply-To: <20261220154408.2351892-3-eleanor.lin@realtek.com>
 References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
- <20261220154408.2351892-4-eleanor.lin@realtek.com>
+ <20261220154408.2351892-3-eleanor.lin@realtek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -61,317 +61,449 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:58:38 +0000
+Date: Sun, 20 Dec 2026 16:01:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 13 potential
 issues to consider:
-- [High] irqchip: build failure from nonexistent
-  devm_irq_domain_create_linear()
-- [High] irqchip: build failure from nonexistent guard_chained_irq()
-  call
-- [High] irqchip: UAF from undisposed child IRQs and pending redirect
-  work on remove
-- [High] irqchip/realtek-rtd1319: UAF and leak on unbind/unload without
-  IRQ disposal
-- [Medium] irqchip: level-IRQ storm redirecting IRQ_ALWAYS_ENABLED
-  WDOG_NMI on SMP
-- [Medium] irqchip: UAF and NULL deref from unsynchronized chained IRQ
-  teardown
-- [Medium] irqchip/realtek-rtd1319: UAF on teardown with in-flight
-  chained IRQ handler
-- [Medium] irqchip/realtek-rtd1319: suspend/resume race with
-  handle_level_irq()
-- [Medium] irqchip/realtek-rtd1319: MISC RTC IRQs enabled without subset
-  mask coverage
-- [Low] irqchip: missing HAS_IOMEM dependency for REALTEK_RTD1319_INTC
-- [Low] irqchip: 32-bit overflow in realtek_intc_xlate() wraps bank
-  index to 0
+- [High] irqchip/realtek-intc: undefined guard_chained_irq() in
+  realtek_intc_handler()
+- [High] irqchip/realtek-intc: undefined devm_irq_domain_create_linear()
+  in probe
+- [High] irqchip: missing irq_dispose_mapping() before domain removal
+- [High] irqchip: SMP irq_pre_redirect fails to silence
+  IRQ_ALWAYS_ENABLED lines
+- [High] irqchip: handle_level_irq() with no-op mask on
+  IRQ_ALWAYS_ENABLED lines
+- [High] irqchip: unmasked hardware IRQs in realtek_intc_probe() and
+  dispatch()
+- [Medium] irqchip/realtek-intc: realtek_intc_set_wake() fails to
+  propagate parent wake
+- [Medium] irqchip/realtek-intc: realtek_intc_resume() re-enables masked
+  wakeup IRQs
+- [Medium] irqchip: unsynchronized chained IRQ teardown in
+  realtek_intc_teardown_irqs()
+- [Medium] irqchip: unlocked TOCTOU race in realtek_intc_suspend() and
+  resume()
+- [Medium] irqchip: pre-handler irq_ack leaves latched level ISR
+  uncleared on unmask
+- [Medium] irqchip: hardware interrupts left enabled in
+  realtek_intc_remove()
+- [Low] irqchip/realtek-intc: u32 overflow and unchecked bank in
+  realtek_intc_xlate()
 --
 
-commit 7231c0bf613954fb5814b14bc51fc7d1f22bbadb
+commit 70bcdb7d1a886d62b573862f94f959e63f81fda7
 Author: James Tai <james.tai@realtek.com>
 
-irqchip/realtek-rtd1319: Add driver for Realtek DHC RTD1319 SoC
+irqchip/realtek-intc-common: Add basic support for Realtek DHC SoCs
 
-This commit adds the Realtek RTD1319 ISO and MISC interrupt controller
-driver, its Kconfig and Makefile entries, and a MAINTAINERS entry.
+This commit introduces a common interrupt controller driver for Realtek
+DHC SoCs, supporting single- and multi-bank register layouts, chained and
+shared parent interrupts, SMP affinity redirection, and wakeup gating
+across suspend/resume.
 
-> diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-> index 16059abb1b295..26dae90299e24 100644
-> --- a/drivers/irqchip/Kconfig
-> +++ b/drivers/irqchip/Kconfig
-> @@ -287,6 +287,17 @@ config REALTEK_DHC_INTC
->  	select IRQ_DOMAIN
->  	select REGMAP_MMIO
-> =20
-> +config REALTEK_RTD1319_INTC
-> +	tristate "Realtek RTD1319 interrupt controller"
-> +	depends on ARCH_REALTEK || COMPILE_TEST
-
-[Severity: Low]
-Does REALTEK_RTD1319_INTC need to depend on HAS_IOMEM?
-
-Selecting REALTEK_DHC_INTC builds drivers/irqchip/irq-realtek-intc-common.c,
-where realtek_intc_probe() calls devm_ioremap() unconditionally.  On
-architectures with CONFIG_HAS_IOMEM=3Dn and CONFIG_COMPILE_TEST=3Dy (such as
-ARCH=3Dum with default NO_IOMEM=3Dy), lib/devres.c is not compiled and link=
-ing
-fails on an undefined reference to devm_ioremap().
-
-> +	select REALTEK_DHC_INTC
-
-[Severity: High]
-Does selecting REALTEK_DHC_INTC break the build because
-devm_irq_domain_create_linear() does not exist?
-
-Commit "irqchip/realtek-intc-common: Add basic support for Realtek DHC SoCs"
-added drivers/irqchip/irq-realtek-intc-common.c behind the promptless
-REALTEK_DHC_INTC symbol, and this patch compiles it for the first time:
-
-drivers/irqchip/irq-realtek-intc-common.c:realtek_intc_probe() {
-	...
-	data->domain =3D devm_irq_domain_create_linear(dev, of_fwnode_handle(node),
-						     32 * desc->bank_num,
-						     &realtek_intc_domain_ops, data);
-	if (!data->domain)
-		return -ENOMEM;
-	...
-}
-
-include/linux/irqdomain.h only provides irq_domain_create_linear() and
-devm_irq_domain_instantiate().  Note that devm_irq_domain_instantiate()
-returns an ERR_PTR on failure, so switching to it also requires checking
-IS_ERR(data->domain) instead of !data->domain.
-
-[Severity: High]
-Will compiling drivers/irqchip/irq-realtek-intc-common.c also fail on
-guard_chained_irq()?
-
-realtek_intc_handler() calls guard_chained_irq(chip, desc), which is not
-defined in include/linux/irqchip/chained_irq.h or elsewhere in the tree
-(chained_irq.h only provides chained_irq_enter() and chained_irq_exit()).
-
-> diff --git a/drivers/irqchip/irq-realtek-rtd1319.c b/drivers/irqchip/irq-=
-realtek-rtd1319.c
+> diff --git a/drivers/irqchip/irq-realtek-intc-common.c b/drivers/irqchip/=
+irq-realtek-intc-common.c
 > new file mode 100644
-> index 0000000000000..1d26febf50cbe
+> index 0000000000000..22b7ddbbf8171
 > --- /dev/null
-> +++ b/drivers/irqchip/irq-realtek-rtd1319.c
-[ ... ]
-> +#define MISC_NMI_WDT_MASK	0x00000004
-> +#define MISC_NORMAL_MASK	0xffffc0d2
-> +#define MISC_UART1_MASK		0x00000028
-> +#define MISC_UART2_MASK		0x00002100
-[ ... ]
-> +static const u32 rtd1319_misc_isr_to_scpu_int_en_mask[32] =3D {
-> +	[RTD1319_MISC_ISR_UR1_SHIFT]		=3D BIT(3),
-> +	[RTD1319_MISC_ISR_UR1_TO_SHIFT]		=3D BIT(5),
-> +	[RTD1319_MISC_ISR_UR2_TO_SHIFT]		=3D BIT(6),
-> +	[RTD1319_MISC_ISR_UR2_SHIFT]		=3D BIT(7),
-> +	[RTD1319_MISC_ISR_RTC_MIN_SHIFT]	=3D BIT(10),
-> +	[RTD1319_MISC_ISR_RTC_HOUR_SHIFT]	=3D BIT(11),
-> +	[RTD1319_MISC_ISR_RTC_DATE_SHIFT]	=3D BIT(12),
-[ ... ]
-> +	[RTD1319_MISC_ISR_WDOG_NMI_SHIFT]	=3D IRQ_ALWAYS_ENABLED,
-> +};
-
-[Severity: Medium]
-Can redirecting RTD1319_MISC_ISR_WDOG_NMI_SHIFT on SMP cause a level-IRQ
-storm?
-
-Under CONFIG_SMP, realtek_intc_chip sets .irq_set_affinity to
-irq_chip_redirect_set_affinity and .irq_pre_redirect to
-realtek_intc_mask_irq().  When WDOG_NMI fires on a CPU outside its effective
-affinity mask, generic_handle_demux_domain_irq() -> demux_redirect_remote()
-calls realtek_intc_mask_irq() -> realtek_intc_irq_set_enable(), which
-returns early because mask =3D=3D IRQ_ALWAYS_ENABLED.
-
-demux_redirect_remote() then defers handle_level_irq() (and therefore
-irq_ack) to the target CPU and returns true, so realtek_intc_dispatch() also
-skips realtek_intc_irq_clear().  The level-triggered parent GIC SPI is EOId
-while bit 2 in MISC_ISR stays asserted and unmasked, causing a tight hardirq
-storm on the local CPU (or an infinite hang if desc->action is NULL or the
-target CPU is waiting on the local CPU).
+> +++ b/drivers/irqchip/irq-realtek-intc-common.c
 
 [ ... ]
 
-> +static const struct realtek_intc_mask rtd1319_intc_misc_cfgs[] =3D {
-> +	{ MISC_NORMAL_MASK, },
-> +	{ MISC_NMI_WDT_MASK, },
-> +	{ MISC_UART1_MASK, },
-> +	{ MISC_UART2_MASK, },
-> +};
-
-[Severity: Medium]
-Are the MISC RTC interrupts (bits 10, 11, and 12) missing from every subset
-mask in rtd1319_intc_misc_cfgs?
-
-rtd1319_misc_isr_to_scpu_int_en_mask assigns BIT(10), BIT(11), and BIT(12)
-to RTC_MIN, RTC_HOUR, and RTC_DATE, so unmasking those hwirqs enables them
-in MISC_ISR_EN_OFFSET.  However, the bitwise OR of the four subset masks is
-0xffffe1fe, leaving bits 10-12 uncovered.
-
-Because realtek_intc_dispatch() masks ISR status bits against
-subset_mask->ints_mask, these RTC interrupts will never be dispatched or
-cleared, either dropping them or causing a level-triggered IRQ storm if they
-share one of the four registered parent GIC SPI lines.
-
-[ ... ]
-
-> +static int rtd1319_intc_probe(struct platform_device *pdev)
+> +static void realtek_intc_handler(struct irq_desc *desc)
 > +{
-> +	const struct realtek_intc_desc *desc;
+> +	struct realtek_intc_subset_data *subset_data =3D irq_desc_get_handler_d=
+ata(desc);
+> +	struct irq_chip *chip =3D irq_desc_get_chip(desc);
 > +
-> +	desc =3D of_device_get_match_data(&pdev->dev);
-> +	if (!desc)
+> +	guard_chained_irq(chip, desc);
+> +	realtek_intc_dispatch(subset_data);
+> +}
+
+[Severity: High]
+Does guard_chained_irq() exist in the tree?
+
+include/linux/irqchip/chained_irq.h only defines chained_irq_enter() and
+chained_irq_exit(), so building with CONFIG_REALTEK_DHC_INTC enabled
+fails to compile.
+
+[ ... ]
+
+> +static void realtek_intc_irq_set_enable(struct irq_data *data, bool enab=
+le)
+> +{
+> +	struct realtek_intc_data *intc_data =3D irq_data_get_irq_chip_data(data=
+);
+> +	const struct realtek_intc_info *bank_info;
+> +	unsigned int bank_idx, bit_idx;
+> +	u32 mask;
+> +
+> +	bank_idx =3D data->hwirq / 32;
+> +	bit_idx  =3D data->hwirq % 32;
+> +
+> +	bank_info =3D &intc_data->desc->banks[bank_idx];
+> +
+> +	mask =3D bank_info->isr_to_scpu_int_en_mask[bit_idx];
+> +	if (!mask || mask =3D=3D IRQ_ALWAYS_ENABLED)
+> +		return;
+> +
+> +	realtek_intc_update_enable(intc_data, bank_info, mask, enable ? mask : =
+0);
+> +}
+
+[Severity: High]
+Can an IRQ_ALWAYS_ENABLED interrupt lock up the CPU when masked under
+handle_level_irq()?
+
+realtek_intc_domain_map() assigns handle_level_irq to every interrupt,
+which relies on irq_mask() to silence an asserted level line during
+disable_irq() or while an IRQF_ONESHOT or forced-threaded handler runs.
+Because realtek_intc_irq_set_enable() returns early for
+IRQ_ALWAYS_ENABLED, the asserted source immediately re-triggers the
+parent GIC line after EOI in an endless hardirq storm.
+
+[ ... ]
+
+> +static int realtek_intc_set_wake(struct irq_data *data, unsigned int on)
+> +{
+> +	struct realtek_intc_data *intc_data =3D irq_data_get_irq_chip_data(data=
+);
+> +	const struct realtek_intc_info *bank_info;
+> +	unsigned int bank_idx, bit_idx;
+> +	u32 mask;
+> +
+> +	bank_idx =3D data->hwirq / 32;
+> +	bit_idx  =3D data->hwirq % 32;
+> +	bank_info =3D &intc_data->desc->banks[bank_idx];
+> +
+> +	mask =3D bank_info->isr_to_scpu_int_en_mask[bit_idx];
+> +	if (!mask)
 > +		return -EINVAL;
 > +
-> +	return realtek_intc_probe(pdev, desc);
+> +	if (mask =3D=3D IRQ_ALWAYS_ENABLED)
+> +		return 0;
+> +
+> +	if (on)
+> +		atomic_or(mask, &intc_data->wake_active[bank_idx]);
+> +	else
+> +		atomic_andnot(mask, &intc_data->wake_active[bank_idx]);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should realtek_intc_set_wake() propagate irq_set_irq_wake() to the
+subset's parent_irq?
+
+Shared parent IRQs are requested via devm_request_irq() without
+IRQF_NO_SUSPEND.  Without wakeup set on the parent IRQ,
+suspend_device_irq() disables it and masks the parent GIC SPI via
+IRQCHIP_MASK_ON_SUSPEND, silently dropping child wakeup events during
+s2idle and suspend-abort checks.
+
+> +static const struct irq_chip realtek_intc_chip =3D {
+> +	.name			=3D "realtek-intc",
+> +	.irq_ack		=3D realtek_intc_irq_clear_data,
+> +#ifdef CONFIG_SMP
+> +	.irq_pre_redirect	=3D realtek_intc_mask_irq,
+> +	.irq_set_affinity	=3D irq_chip_redirect_set_affinity,
+> +#endif
+> +	.irq_mask		=3D realtek_intc_mask_irq,
+> +	.irq_unmask		=3D realtek_intc_unmask_irq,
+> +	.irq_set_wake		=3D realtek_intc_set_wake,
+> +};
+
+[Severity: High]
+What happens on CONFIG_SMP when an IRQ_ALWAYS_ENABLED line is redirected
+through irq_pre_redirect?
+
+demux_redirect_remote() calls irq_pre_redirect() and returns true,
+causing realtek_intc_dispatch() to skip realtek_intc_irq_clear().  Since
+realtek_intc_mask_irq() is a no-op for IRQ_ALWAYS_ENABLED and does not
+clear isr_offset, the level-triggered parent GIC line stays asserted and
+re-fires in a hardirq storm until the target CPU runs irq_redirect_work().
+
+Worse, if an IRQ_ALWAYS_ENABLED line fires while mapped with
+desc->action =3D=3D NULL (for example before request_irq() or after
+free_irq()), demux_redirect_remote() skips irq_work_queue_on() yet still
+returns true, so neither irq_ack() nor realtek_intc_irq_clear() ever
+runs, causing a permanent livelock.
+
+> +static int realtek_intc_domain_map(struct irq_domain *d, unsigned int ir=
+q, irq_hw_number_t hw)
+> +{
+> +	struct realtek_intc_data *data =3D d->host_data;
+> +
+> +	irq_set_chip_and_handler(irq, &realtek_intc_chip, handle_level_irq);
+> +	irq_set_chip_data(irq, data);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does handle_level_irq() with a pre-handler irq_ack() cause spurious
+duplicate interrupts on unmask?
+
+handle_level_irq() calls mask_ack_irq() -> realtek_intc_irq_clear_data()
+before handle_irq_event() or an IRQF_ONESHOT thread has deasserted the
+peripheral line, so the latched W1C bit in isr_offset remains set or
+immediately re-latches.  When realtek_intc_unmask_irq() later re-enables
+scpu_int_en_offset without clearing isr_offset, the stale latched bit
+triggers a second spurious interrupt.
+
+> +static int realtek_intc_xlate(struct irq_domain *d, struct device_node *=
+ctrlr,
+> +			      const u32 *intspec, unsigned int intsize,
+> +			      unsigned long *out_hwirq, unsigned int *out_type)
+> +{
+> +	if (intsize < 1) {
+> +		return -EINVAL;
+> +	} else if (intsize < 2) {
+> +		*out_hwirq =3D intspec[0];
+> +	} else {
+> +		if (intspec[1] >=3D 32)
+> +			return -EINVAL;
+> +
+> +		*out_hwirq =3D (intspec[0] * 32) + intspec[1];
+> +	}
+> +
+> +	*out_type =3D IRQ_TYPE_NONE;
+> +
+> +	return 0;
 > +}
 
 [Severity: Low]
-Can a malformed 2-cell DT interrupt specifier overflow 32-bit multiplication
-in realtek_intc_xlate()?
+Can intspec[0] * 32 overflow 32-bit unsigned arithmetic in
+realtek_intc_xlate()?
 
-In drivers/irqchip/irq-realtek-intc-common.c:realtek_intc_xlate():
+Neither the 1-cell nor 2-cell path validates intspec[0] against
+data->desc->bank_num.  A malformed DT specifier with intspec[0] >=3D
+0x08000000 wraps in u32 to a small hwirq and silently bypasses
+irq_domain_associate_locked(), while non-overflowed out-of-range values
+trigger a WARN() there instead of returning -EINVAL.
 
-	} else {
-		if (intspec[1] >=3D 32)
-			return -EINVAL;
+[ ... ]
 
-		*out_hwirq =3D (intspec[0] * 32) + intspec[1];
-	}
-
-intspec[0] is never checked against data->desc->bank_num (1 on RTD1319).  A
-bank index such as 0x08000000 overflows 32-bit unsigned multiplication to 0,
-silently wrapping into bank 0 and bypassing the hwirq_max check in
-irq_domain_associate_locked(); other out-of-range bank indices trigger a
-WARN() splat there instead of returning -EINVAL from xlate.
-
-[Severity: Medium]
-Can realtek_intc_teardown_irqs() free driver memory and unmap MMIO while a
-chained parent IRQ handler is still running on another CPU?
-
-All RTD1319 ISO and MISC parent IRQs have shared_irq_mask =3D=3D 0 and are
-installed with irq_set_chained_handler_and_data().  On probe error rollback
-(for example, if a DT provides fewer parent interrupts than subset_num) or
-on remove, realtek_intc_teardown_irqs() calls
-irq_set_chained_handler_and_data(parent_irq, NULL, NULL) without
-synchronize_irq(parent_irq).
-
-CPU0                              CPU1
-realtek_intc_handler()
-  realtek_intc_dispatch(subset)
-                                  realtek_intc_teardown_irqs()
-                                    irq_set_chained_handler_and_data(...,
-                                      NULL, NULL)
-                                  devres_release_all()
-                                    regmap_exit(data->base)
-                                    iounmap(regs)
-                                    kfree(data)
-  regmap_read(data->base, ...)  <-- use-after-free
-
-Because irq_set_chained_handler_and_data() does not wait for an in-flight
-chained handler, devres can tear down the regmap, MMIO mapping, and
-realtek_intc_data while CPU0 is still executing realtek_intc_dispatch().
-
-> +static DEFINE_NOIRQ_DEV_PM_OPS(realtek_intc_rtd1319_pm_ops, realtek_intc=
-_suspend,
-> +			       realtek_intc_resume);
+> +int realtek_intc_suspend(struct device *dev)
+> +{
+> +	struct realtek_intc_data *data =3D dev_get_drvdata(dev);
+> +	const struct realtek_intc_desc *desc =3D data->desc;
+> +	unsigned int i =3D 0;
+> +	int ret;
+> +
+> +	for (; i < desc->bank_num; i++) {
+> +		const struct realtek_intc_info *info =3D &desc->banks[i];
+> +
+> +		ret =3D regmap_read(data->base, info->scpu_int_en_offset, &data->saved=
+_en[i]);
+> +		if (ret) {
+> +			dev_err(dev, "Failed to suspend bank %u (ret =3D %d)\n", i, ret);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	for (i =3D 0; i < desc->bank_num; i++) {
+> +		const struct realtek_intc_info *info =3D &desc->banks[i];
+> +		u32 mask =3D realtek_intc_enable_mask(info);
+> +		u32 wake =3D atomic_read(&data->wake_active[i]);
+> +
+> +		ret =3D realtek_intc_update_enable(data, info, mask,
+> +						 data->saved_en[i] & wake);
+> +		if (ret)
+> +			dev_warn(dev, "Failed to gate bank %u (ret =3D %d)\n", i, ret);
+> +	}
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can realtek_intc_suspend() and realtek_intc_resume() race with
-handle_level_irq() for IRQF_NO_SUSPEND or wakeup-armed interrupts?
+Can realtek_intc_suspend() race with concurrent mask/unmask callbacks on
+an IRQF_NO_SUSPEND interrupt and leave it permanently masked after resume?
 
-DEFINE_NOIRQ_DEV_PM_OPS runs during dpm_suspend_noirq() and
-dpm_resume_noirq(), while secondary CPUs are still online and
-suspend_device_irqs() has left IRQF_NO_SUSPEND and wakeup interrupts active.
-realtek_intc_suspend() snapshots the volatile scpu_int_en register into
-data->saved_en[i] and writes data->saved_en[i] & wake back in a separate
-step without serializing against handle_level_irq() mask/unmask transitions:
+dpm_suspend_noirq() runs with secondary CPUs online and IRQF_NO_SUSPEND
+interrupts still active.  Because realtek_intc_suspend() snapshots
+scpu_int_en_offset and writes the gated mask in separate unlocked steps:
 
 CPU0                              CPU1
-handle_level_irq()
-  mask_ack_irq()
-    /* clears bit B in hw */
-                                  realtek_intc_suspend()
-                                    regmap_read(..., &saved_en[i])
-                                    /* snapshots bit B =3D 0 */
-  handle_irq_event()
-  cond_unmask_irq()
-    /* sets bit B =3D 1 in hw */
-                                    realtek_intc_update_enable(...,
-                                      saved_en[i] & wake)
-                                    /* clears bit B =3D 0 in hw */
+realtek_intc_suspend()
+                                  handle_level_irq() (IRQF_NO_SUSPEND)
+                                    mask_ack_irq() -> clears bit X
+  regmap_read(..., &saved_en[i])
+  (snapshots bit X =3D 0)
+                                    handle_irq_event()
+                                    cond_unmask_irq() -> sets bit X
+  realtek_intc_update_enable()
+  (writes saved_en[i] & wake)     <-- clears bit X in hardware
 
-On resume, realtek_intc_resume() restores saved_en[i] with bit B =3D 0, and
-resume_device_irqs() skips the IRQF_NO_SUSPEND IRQ, leaving it permanently
-masked.  In the reverse interleaving, writing a stale saved_en[i] with a
-bit set can re-enable a wakeup IRQ that irq_pm_handle_wakeup() just masked
-or an in-flight IRQF_ONESHOT IRQ before its handler finishes.
+realtek_intc_resume() later restores saved_en[i] with bit X cleared, and
+resume_device_irqs() does not unmask IRQF_NO_SUSPEND interrupts, leaving
+bit X permanently masked in hardware.  Similarly, realtek_intc_resume()
+can clobber concurrent IRQF_NO_SUSPEND or IRQF_EARLY_RESUME mask state by
+overwriting the entire bank mask.
 
-> +static struct platform_driver realtek_intc_rtd1319_driver =3D {
-> +	.probe =3D rtd1319_intc_probe,
-> +	.remove =3D realtek_intc_remove,
-> +	.driver =3D {
-> +		.name =3D "realtek_intc_rtd1319",
-> +		.of_match_table =3D realtek_intc_rtd1319_dt_matches,
-> +		.pm =3D pm_sleep_ptr(&realtek_intc_rtd1319_pm_ops),
-> +	},
-> +};
-> +module_platform_driver(realtek_intc_rtd1319_driver);
+> +int realtek_intc_resume(struct device *dev)
+> +{
+> +	struct realtek_intc_data *data =3D dev_get_drvdata(dev);
+> +	const struct realtek_intc_desc *desc =3D data->desc;
+> +	unsigned int i =3D 0;
+> +	int ret;
+> +
+> +	for (; i < desc->bank_num; i++) {
+> +		const struct realtek_intc_info *info =3D &desc->banks[i];
+> +		u32 mask =3D realtek_intc_enable_mask(info);
+> +
+> +		ret =3D realtek_intc_update_enable(data, info, mask, data->saved_en[i]=
+);
+> +		if (ret) {
+> +			dev_err(dev, "Failed to resume bank %u (ret =3D %d)\n", i, ret);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Does exposing .remove without .suppress_bind_attrs =3D true allow a NULL
-pointer dereference in realtek_intc_handler() during driver unbind or rmmod?
+Does realtek_intc_resume() unmask wakeup interrupts in hardware while
+genirq still has IRQD_IRQ_MASKED set?
 
-irq_set_chained_handler_and_data(parent_irq, NULL, NULL) clears
-desc->irq_common_data.handler_data under desc->lock, but chained handlers
-run without holding desc->lock:
+dpm_noirq_resume_devices() calls realtek_intc_resume() before
+resume_device_irqs().  If a level-triggered wakeup interrupt already
+fired during s2idle or right after arch_suspend_enable_irqs(),
+handle_level_irq() and irq_pm_handle_wakeup() left it masked in hardware
+with both IRQD_IRQ_MASKED and IRQD_IRQ_DISABLED set.
+
+Unconditionally restoring saved_en[i] re-enables that bit while the
+waking device has not yet resumed to deassert its line.  On !CONFIG_SMP,
+mask_irq() sees IRQD_IRQ_MASKED is already set and skips
+realtek_intc_mask_irq(), causing an infinite hardirq storm.
+
+[ ... ]
+
+> +static void realtek_intc_teardown_irqs(struct realtek_intc_data *data,
+> +				       struct device *dev,
+> +				       unsigned int count)
+> +{
+> +	for (unsigned int i =3D 0; i < count; i++) {
+> +		if (data->desc->shared_irq_mask & BIT(i)) {
+> +			devm_free_irq(dev, data->subset_data[i].parent_irq,
+> +				      &data->subset_data[i]);
+> +		} else {
+> +			irq_set_chained_handler_and_data(data->subset_data[i].parent_irq,
+> +							 NULL, NULL);
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Can realtek_intc_teardown_irqs() cause a NULL pointer dereference or
+use-after-free on an in-flight chained handler?
+
+irq_set_chained_handler_and_data() clears desc->irq_common_data.handler_data
+before replacing the flow handler and does not wait for concurrent
+hardirq execution on other CPUs:
 
 CPU0                              CPU1
-realtek_intc_handler(desc)
-                                  realtek_intc_remove()
-                                    realtek_intc_teardown_irqs()
-                                      irq_set_chained_handler_and_data(...,
-                                        NULL, NULL)
-  subset =3D irq_desc_get_handler_data(desc)
-  realtek_intc_dispatch(subset)  <-- NULL pointer dereference
+realtek_intc_teardown_irqs()
+  irq_set_chained_handler_and_data(irq, NULL, NULL)
+    desc->...handler_data =3D NULL
+                                  realtek_intc_handler(desc)
+                                    subset_data =3D NULL
+                                    realtek_intc_dispatch(NULL)
+                                      subset_data->bank_info  <-- NULL deref
 
-If CPU0 enters realtek_intc_handler() just before CPU1 clears handler_data,
-realtek_intc_dispatch() dereferences a NULL subset_data pointer.  Adding
-synchronize_irq() (or prohibiting unbind/unload) would close this window.
+If CPU1 already read subset_data before it was cleared, returning from
+realtek_intc_remove() or a failed probe lets devres_release_all() free
+data, data->base, and data->domain while realtek_intc_dispatch() is still
+using them.
+
+[ ... ]
+
+> +	data->domain =3D devm_irq_domain_create_linear(dev, of_fwnode_handle(no=
+de),
+> +						     32 * desc->bank_num,
+> +						     &realtek_intc_domain_ops, data);
+> +	if (!data->domain)
+> +		return -ENOMEM;
 
 [Severity: High]
-Does realtek_intc_remove() cause a use-after-free by leaving child IRQ
-mappings undisposed and pending SMP redirect work unflushed before
-devm_irq_domain_remove() runs?
+Does devm_irq_domain_create_linear() exist?
 
-realtek_intc_remove() only tears down the parent IRQs and returns to devres
-cleanup, which calls irq_domain_remove(data->domain), regmap_exit(),
-iounmap(), and kfree(data).  irq_domain_remove() requires the caller to
-dispose all linear revmap mappings beforehand and does not clear
-irq_data.domain or irq_data.chip_data on mapped child irq_descs, nor are
-pending desc->redirect.work items queued onto remote CPUs flushed.
+include/linux/irqdomain.h only provides non-devm
+irq_domain_create_linear() or devm_irq_domain_instantiate() (which takes
+struct irq_domain_info and returns an ERR_PTR, so the error check must
+use IS_ERR()/PTR_ERR() rather than !data->domain).  This breaks
+compilation whenever CONFIG_REALTEK_DHC_INTC is enabled.
 
-Any in-flight irq_redirect_work() running handle_level_irq() on another CPU,
-or any subsequent child driver IRQ callback, will dereference freed
-chip_data, freed regmap, and unmapped MMIO.
+> +	for (unsigned int i =3D 0; i < desc->bank_num; i++) {
+> +		const struct realtek_intc_info *info =3D &desc->banks[i];
+> +
+> +		for (unsigned int j =3D 0; j < info->subset_num; j++) {
+> +			ret =3D realtek_intc_subset(pdev, data, i, j, parent_irq);
+> +			if (ret < 0) {
+> +				dev_err(dev, "failed to init bank %u subset %u: %d\n",
+> +					i, j, ret);
+> +				goto irq_domain_cleanup;
+> +			}
+> +
+> +			parent_irq++;
+> +		}
+> +	}
 
 [Severity: High]
-Will unbinding or unloading irq-realtek-rtd1319 while simple-mfd child
-devices still hold mapped IRQs leak irq_desc entries and leave dangling
-pointers into freed driver and module memory?
+Should realtek_intc_probe() mask managed bits in scpu_int_en_offset
+before registering parent IRQ handlers?
 
-Because the RTD1319 ISO and MISC DT nodes carry simple-mfd, child platform
-devices are populated independently and remain bound when
-realtek_intc_rtd1319_driver is unbound or removed via rmmod.  Since
-realtek_intc_remove() never iterates over the domain to call
-irq_dispose_mapping(), mapped child irq_descs are leaked and retain
-irq_data->chip_data pointing to freed realtek_intc_data (whose data->desc
-also points into unloaded irq-realtek-rtd1319.ko rodata), causing a
-use-after-free on the next child free_irq() or irqchip callback.
+If firmware, kexec, or a previous bind left a level-triggered interrupt
+enabled and asserted, an unmapped hwirq hits realtek_intc_dispatch(),
+which clears isr_offset without masking scpu_int_en_offset and sets
+handled =3D true.  The asserted level source immediately re-fires in an
+endless hardirq storm, and returning IRQ_HANDLED on shared parent IRQs
+prevents note_interrupt() from disabling the stuck line.
+
+Even for a mapped-but-unrequested hwirq on !CONFIG_SMP,
+desc_set_defaults() initializes IRQD_IRQ_MASKED, so mask_irq() skips
+realtek_intc_mask_irq() and leaves the hardware bit unmasked.
+
+[ ... ]
+
+> +void realtek_intc_remove(struct platform_device *pdev)
+> +{
+> +	struct realtek_intc_data *data =3D platform_get_drvdata(pdev);
+> +	const struct realtek_intc_desc *desc =3D data->desc;
+> +	struct device *dev =3D &pdev->dev;
+> +	unsigned int count =3D 0;
+> +
+> +	for (unsigned int i =3D 0; i < desc->bank_num; i++)
+> +		count +=3D desc->banks[i].subset_num;
+> +
+> +	realtek_intc_teardown_irqs(data, dev, count);
+> +}
+
+[Severity: High]
+Does realtek_intc_remove() (and the probe error path) leak mapped
+irq_desc structures and leave dangling pointers when data->domain is
+removed?
+
+devm_irq_domain_remove() -> irq_domain_remove() does not dispose linear
+revmap mappings.  Without iterating hwirqs and calling
+irq_dispose_mapping(irq_find_mapping(data->domain, hwirq)) beforehand,
+every mapped struct irq_desc is leaked with dangling domain, chip_data,
+and chip pointers, and pending SMP irq_redirect_work is never flushed by
+synchronize_irq(), causing a use-after-free once devres frees data,
+data->base, and data->domain.
+
+[Severity: Medium]
+Should realtek_intc_remove() mask managed interrupt enable bits in
+scpu_int_en_offset?
+
+On controllers with shared parent IRQs, devm_free_irq() leaves the shared
+parent GIC SPI enabled for its remaining sharers.  Any child bit left
+enabled in scpu_int_en_offset continues asserting that line with no
+handler to clear it, triggering genirq's spurious-IRQ shutdown and
+breaking other devices sharing the parent IRQ.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220154408.2351=
-892-1-eleanor.lin@realtek.com?part=3D3
+892-1-eleanor.lin@realtek.com?part=3D2
