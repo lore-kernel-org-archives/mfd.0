@@ -1,101 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797726172;
-	b=z6wLu6rrQ/5xDbPn0Gx+lOgEeIfFoFjWkb6HsBdzT8UN0l4PGYZZ3Ku+OHP0hTPx8S2f
-	 TS4I3FEeRqBg2rl4BHXY3jYgalHU2jtOg0KXwAIL1CoPO+DknyQ2Bxhk7b8ltQnafp1j0
-	 G4lwe1dYM09QVhM9pqbzwNqia3u4EQCYJXgBTlqVBEcIIT5JcV555FV3Dk5ZiW/gcUVOs
-	 d1g2kZhQea4TFptCQuTtySsZ+oXEgNH7Jj5Ilw6PG1eohGnCrjanoUl+Klsf0IpXu0Cja
-	 wfpexAwpN1ajs4gHDBFMfmQpkLLdS1xnJxsgSAK+0Wo0qQJC+yldMT/iwdUhkRm2/Cw==
+	t=1797743641;
+	b=xg4Sjh5qnpCLWYq210llzZEI5Q8AMt06qhRnjjsd1bn9+YNIpLcvis4+9NqhWS3qcqwQ
+	 U9o8EfG//wjqAEULOEJfhP6wAv0pX6GaStYin4hVPTcizc/54jE/lXT31ojOgbP6IpMis
+	 /ifigkIFJQF3dcSFutlZmdu9UczRQMdqYd9zCQtb/P4ZKy4QiQXbf0MP46P49GaaManGP
+	 HTCNGkzXZEKBjiMe4p66dQ0T1A1fcxg5Dl3zBwZPvgTsuDvI51aLkN5w6BHdCy5bY+AMf
+	 NPxe3CapxOA2oZnmnE821A2xcvuaQ7oFqvG6wVVR8gx15BeYGCkSdm1fC74nSqkVdrw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:
-	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-	b=10SB/i/gdZb2pAK2GwRDeDT3OTwBdYHTYcex1Ev/KBfdZHjINEcNIYWOYuf9OFDe0tFy
-	 ibJhl57CqXWqVT+wj1gjnPIo31hJYKT5XZ9+iiXx5tJ05My3v+SYWOXAP9uNMuqk8y4BG
-	 zjGBXlbPGUc93knyf6h7PscDapVjnBBduAasDexLWHqzMTFIokuK8SqcGe1LD02sYVN40
-	 6MLh8J+Y7gmwc5r+cpk9jiGFwwKBOillcypuq0Kd19XM23Aq6q2W1IASRlhBeTPzP7Oqe
-	 +88WidWCAsH/0bJLLuMK8+7JyybgpD2dgMNRV2aF+8LfPEVCQklQuzjVPUhCt35AJuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797743641;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zdUmW7dsVmbhsDDH/J6BC+97UMQ5HiNEe3L89wtNWus=;
+	b=3TQUk4c6rk+gR1zxaPCnv22QfNqk7ojbqx6+urjJGrin3mZlcOUGS/LSEJ/wyCIzxRHe
+	 BNHttGZ0hi0uuIxz8txWfs+8Cgb27aAzN9SDBzvVZL2YlTshYIwJc4BS9P8vM0DZSTfAS
+	 JKQgxOLVtUmEeqgcItAytQQnhLhi2BagCAhyVTTHce70GULJ90QSytg4Z21hlYR8k8avJ
+	 rWI4CgViVzkqPM97D+bJe7ChkDMMsDQGtsAn6iu+PB5Njr+dGXlSIai3P4Q2omOmyXv9+
+	 XITCOQP/dAUy0b07MsaMl+6XYGS/pPTELVL2QvHuZqC6/xcdE02pOsSiUeZsuGWFCmA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cOhU/Xqn";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Lxed9Gi6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.48
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012048.outbound.protection.outlook.com [52.101.66.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC3606A332
-	for <mfd@lists.linux.dev>; Sun, 20 Dec 2026 00:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59AC3606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C91606A33E
+	for <mfd@lists.linux.dev>; Sun, 20 Dec 2026 05:14:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C91606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cOhU/Xqn
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-92483006dbdso1922916d6.3
-        for <mfd@lists.linux.dev>; Sat, 19 Dec 2026 16:22:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797726171; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mbFdZKXWvp6qyIZJxjHQqzTkd/yteGWhh8Csy/nL3akI8ocW79b1OzGxEFkr/wSRZ1
-         OGxHjN4dl3iY2rMtVMqFVsAR73W5IfRMFYvnM1buiDxwDyEwz8964/4In+HuuvT0i+Xb
-         44/PMbPUsClQO93uQKuze7HrN2N0PSP8LHC54V7E0A1suixDGoHy44wlrsaDSYtzM8SD
-         5kPc2LIkIr8iHVOKCeLI5yB4HF2VnDMSfR4L/vtFm8YkfrH7qaXS4H12LURTVW6s70xT
-         7F36l2bj+uzoIHQusnoPjC1QuPsXcPVatbTFxnmdAPeITPqN15izTrAffi7gOqdAjuq1
-         gy0g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :in-reply-to:from:mime-version:dkim-signature;
-        bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-        fh=OiX+I30e1v0fVywdX1THt0emxZZLd6J82c04Pkqp0Mc=;
-        b=H0jnAymWGmZMfeMYX12LnBFfWN9CK8f4s92ppKQmBw3U8bnEEVU1UUSfSJ4iRotkpR
-         FKbf0/M6/LnRwaTfP5DaQFfB8wZdSbEAKG1WhL3TH1NxJOoF/qmHnwmfJuL6zDqcgbkl
-         a2BpVBs35B4MM4ujRiwD3W1qxoRYae5ci9gnQSeMOYKfELspz58cu3J4+qxz0xpV7/TS
-         g0Dtpw7Y091MM84hKbR920TyfxB1zhX6a0pzk+h4iMgklx/9i0B11CzCP19wYvNGR+o+
-         N+0BGv+b+pFhv8P+nJ3NDfM05zOk1keo9ckmTpQkVXsVcuxvZ7z7yJl+Dec7jTrBDw7g
-         FFfg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797726171; x=1798330971; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-        b=cOhU/Xqnvjs0pL7fOIEA/FmqrRi8ov9WbUB+FLlIBVKk9HaeI1Ns6sr0IPC8BmDcam
-         IF9RZ849Ad11HMW163Hs1Qo57RSrgBv1NRlh1HGWlriFvBWDqCQ/dXHAfEDy78xhng+L
-         tHpNXLxecjCwk8xAWbSJeNvmJLONxX5g5fFgY3lkHXWtlxycyIeq0ESXPIHBshCs/wsE
-         KM4xrPqhpkv1lRLju0Mt6RLehL755Hx7YslCyLeUWzqKNwg+1pIMDPaxCQt+gOIQ+Vtv
-         1MZYEctzn5iCFvgKJyofYCcsC/GSxuiFs/23XLBVzjzpQvSmqLBJQjEM3rsvc+JFX2t+
-         vKIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797726171; x=1798330971;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-        b=Rt/1ylqCQDGzghGBPvHOmSq3f2BPjrHQrbi/PgX98t40Xfy0cGe3gBW+tY8vkIhkRx
-         1M8wGYJSRrRWhbxQzUmthGmCmc8rdC8gJcaZydcbgwQmf80di7E02Kjpl4NnSR86OUm+
-         5lKLwXKNCobzH+hV45eGj6JE/VAD5/AahwuWbs77Ad1MaLf6q7a8LJOjwqlz9dpKHiZA
-         IjLVUPf6h4wUL80R/H6XctW+jUc6G1op4L9qvW5LVwkaTsh18lp6wr4J+LIpGe3NC9U8
-         Fn4k7Q3aYJR7AD9O1uM0UJdc1lN64G/emCdoHHx+f9vaxujdKtDx42B21MpI2Uikqdf7
-         odAg==
-X-Gm-Message-State: AB4q+uFMhdssDWAKNDhqfuaQcFhettpsuDWQNNS5FFG8UJFcGqEBrqrK
-	0eGjLUzGxjxuLC19zx0iEDWcWPkyAxgiWTWj2Q3TJXbxe9K3MlnAiuMg9PCMHunmYgdmNowLugA
-	EX+iUTb1zvY89M8cM4elgZ2fpfIywtxKWp8ijbHg=
-X-Gm-Gg: AZFdTZcqfer6vbl29ipfRnUcLtAfqUoBwcmPRz7KJF8ZWo7C3alb8608Nb3t9fIiJ7q
-	GPKicTe2jPwQk/X/sxJjQq+GsIjbHZemowHPsSHJaPUL6QHHsholUlxStoaeSzm3wfsi556cmVj
-	/jj/HksB0Z9iByL4KAJAvHarQbqeYxTWUhtvExlRFSrEHruE6Q+XB9Z+nbRTsOTRYpRgW1uOzfY
-	1dK3NDJmJcMCW/+X7QA6HPIGaKXKHvyDqDv+UqtSSqDAarqzXDcdBq7mdgEPw5NOzi+5iQTDc8c
-	qkYhLIMSCmf09Nqh8csPLNla2PCH5xPkJC6H7BTIPZyjX1AIImYMbP+bzcBhqluPjl7IJPuttPY
-	sPHGt3Zmvp7zruSrkyHjm1pdLj30qEajDHRqzFwtzeCqECn1mEDlDl7VR
-X-Received: by 2002:a05:6214:3bc3:b0:921:1632:1f8f with SMTP id
- 6a1803df08f44-92471d7d8afmr55842736d6.51.1797726171062; Sat, 19 Dec 2026
- 16:22:51 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 19 Dec 2026 19:22:50 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Lxed9Gi6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TsG8fSMr+tB7d1ytfzYZcc1TuddoeimXgm0DeMtkMUMv+57s5fWrG05EOBSyIDktOy9Ikx/8x4jonV9fp84aN6aHzrWV3SLcMnMriaABQzBfbBdhWeNQsOoIy7Jpezx3j6Reo/CVzcC1w3x7MUWcoX10o/bQPIdiJT7hnJxVIi3Tl1BtMHiPeoXkPPpq3ozg/7OIorZBC2I4GtscJUSPeIO7+7CuucTSA39XO+RoS49SV/8RRU57kbxOvucFw8TNuQmrS81C9Alg/FzFmy2OkbNDnbMDepXRq3Rxs6u5Dp5kY/HZcUIs4MJvBxz1wbTfOt+gustnF5G9EM6HQIH7vA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zdUmW7dsVmbhsDDH/J6BC+97UMQ5HiNEe3L89wtNWus=;
+ b=NdzKP3alwHxgRyfpKA+a5QArSny+pxV+KZ0xhX96WN6h4PZKrfWLiv293SkPL2AmBwUN3YQny8U4mX6YO1p7DAEA4OTluxXFW+KMUxgKw8fV0029XCKPptCs7T/hTIgrazapS57tlhia5Fr0lMUDzAiiWahUSDkx24/b9aJ+iuFUlq/DyYGjU9w6Gso+51JXssQc92rICGNUgZHOrySLPfzRL+r/7hp1kHaqlgTjoMaSUmGccQB/nlSIWd/8osGnehAA7gvtKugA2kcSYjgWIFT25VGBofDxsKsfoQGv3gnwq0ArW+9uDZ5G09j46vWYBSiY9ySDtkHVAvW48Wiq1w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zdUmW7dsVmbhsDDH/J6BC+97UMQ5HiNEe3L89wtNWus=;
+ b=Lxed9Gi6SyHoZJOculx9K53HQRYnyZFxfL/z27VkQuUWItuisepYN9hz/JgsRzK8p1uHvn7ePghh7zUorgmH9Gg4Ix8acdi7P6WD9XswghBuQoVvb90WVa/INUyEv7yB/mrcgr1/Fj+CWi43cR06Rnu4Pdw8W8jDnzyMbSyPsX5KRgQJtb8Z52q7MZxsXV9rdWpLNOnzTV6VTjufdQUvrXWrPuEBMNwgb4/PcnEVp6lQTjiCV0crb/DOwkWU1epJsPoo/kXspzR8pZ6NDnmg4+CMtZhLd4TdXwF02mCgHMQN9W/50mb9C2FH50z+pUl0JzlEiHiPmAd/Z8XAhRnsWw==
+Received: from AS4PR04MB9362.eurprd04.prod.outlook.com (2603:10a6:20b:4e7::9)
+ by AMBPR04MB226274.eurprd04.prod.outlook.com with HTTP via P2P; Sun, 20 Dec
+ 2026 05:13:57 +0000
+Received: from AS4PR04MB9362.eurprd04.prod.outlook.com
+ ([fe80::abe7:4a6e:a51:baf0]) by AS4PR04MB9362.eurprd04.prod.outlook.com
+ ([fe80::abe7:4a6e:a51:baf0%3]) with mapi id 15.21.0731.009; Sun, 20 Dec 2026
+ 05:13:57 +0000
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: "Frank Li (OSS)" <frank.li@oss.nxp.com>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+	"alexandre.belloni@bootlin.com" <alexandre.belloni@bootlin.com>,
+	"broonie@kernel.org" <broonie@kernel.org>, "mfd@lists.linux.dev"
+	<mfd@lists.linux.dev>, "lee@kernel.org" <lee@kernel.org>, Frank Li
+	<frank.li@nxp.com>, "lgirdwood@gmail.com" <lgirdwood@gmail.com>, Vikash
+ Bansal <vikash.bansal@nxp.com>, Priyanka Jain <priyanka.jain@nxp.com>, Aman
+ Kumar Pandey <aman.kumarpandey@nxp.com>
+Subject: RE: [PATCH v24 02/11] i3c: master: Fix firmware node reference
+ ownership
+Thread-Topic: [PATCH v24 02/11] i3c: master: Fix firmware node reference
+ ownership
+Thread-Index: AQHdjrwJJcWzvDWU3EyTd4GVBKj6dLdi95cAgAJryoA=
+Date: Sun, 20 Dec 2026 05:13:57 +0000
+Message-ID:
+ <AS4PR04MB93628277D5C942763886DE22FB5A2@AS4PR04MB9362.eurprd04.prod.outlook.com>
+References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+ <20261218065004.3915317-3-lakshay.piplani@nxp.com>
+ <ayVbWKZfhy1A3unP@lizhi-Precision-Tower-5810>
+In-Reply-To: <ayVbWKZfhy1A3unP@lizhi-Precision-Tower-5810>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Enabled=True;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SetDate=2026-12-20T05:13:33.0000000Z;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Name=NXP
+ Public;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_ContentBits=3;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9362:EE_|AMBPR04MB226274:EE_
+x-ms-publictraffictype: Email
+client-request-id: 0b789b3a-961f-4454-abbe-71143546fed0
+request-id: 04950a1a-d3df-40f0-83f1-08df5e580cf1
+x-ms-office365-filtering-correlation-id: 04950a1a-d3df-40f0-83f1-08df5e580cf1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|22082099003|18002099003|38070700021|10067099003|261009223027099003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ +CVeWmqR5X0PeN3TO/0wSjngYPy5tTzNfL7CAH2vE2AgmHgQSfkFN+DLPls81sLs/ud4AB9FfcxLtBNmS1ItuoovI1nyFmylwitTYBJRkRpliXpLaceSc00VLE76MUYhbPAGPWzHwpTzTsAwqnySPXVEPwFLskSUhruQMVPcYJ92/wyAhu6yFBti1gqoQj4S/gUy4CBFpc9nm5Bu6BMLJrpEgXeb9guDkfjk9FJN/YpvkVxh3ou2/Hg+ZikSK7L2RnBt775+ojDXLE/oJD2+lO9IxVNPy4JPt29G6xLJMK+nvmDPF184m+IVODUebZTnRMgTR7TN2BlvYJb1CCaHFPeuCZ3eFx5+sQwWclqN2PyeKY7qYK1plnkh4TSFm6zEivewRETVwMlom4+THdkZ+CWnHWrAiuohaejXvlfHkLB08SJsiRWhflsAvoRqAfa4cwXnrWBau9ox1Jz1KwqieZRQ7BR6CRov13MQEdb5TKY2MWss9AZmoekIjgnoQ2gN6oB/XB/wQ1p+BFVEmV00NSD6y5YbGE/NKdTluBLQaJlie9ieU6xd7KVAy9vVmGN3GnT0SN3e2AASIvr1poi47zS1c3XRL2LFiVVkfgDR0P9o+lOKo0OZ+9FDaIWOdC8VePaxxNNBgiT2qNlyZ4rFXfztBg+oqWiD9Dx8yz7UBQoR9BjduQlLHlPIlurIDxrr
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261009223027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?znuiIXnA5oT/fjvmJ8u60gZAmJbaw7JnYQz5ugIPswRjaZmb7ZRP2J4Lo3Hz?=
+ =?us-ascii?Q?zss609genUY47Rk7wWIzxwlmZEK7crRg8fkyOR4jYF9sdC+CQm6xLEja+dcv?=
+ =?us-ascii?Q?qu8qYMYyAclrS1y+o4a7ff9mOZfeCyS+QAQkbK1LCa3RmdRfG/KYuMAfVw+2?=
+ =?us-ascii?Q?uqXDGd187XruXgSUBmxnuvbU+P149s+nzaxR6g3ZhhnTXOp9xU28FVbCWDJE?=
+ =?us-ascii?Q?mY34yWZYwD7KT7sL2eNu0sT8eTPn3wH4wtvb/+y9tbzJUoXWn6sCyFHUOCQq?=
+ =?us-ascii?Q?KAD7tALmolrtWjXcpT1EuGwCDUOem2E4MttKS6SAFtCiz1IwIv807dYKLLg2?=
+ =?us-ascii?Q?i8NqbI4u7AFD5Sbcy7yZmkMOXNrBvTGDntI3j9MF4yIW5YjA18gae2voejvf?=
+ =?us-ascii?Q?AUVMUiMy/ipzdaXeYREs1oRG2a+UgazECZg2un2bAOXuLwrWrtNifOB0/VL+?=
+ =?us-ascii?Q?j1ZizuVkkHTc86LU4ZPSw6WZhD9t9l8sYthzt0Gh+XcTY7rF0syi1qtYNV+o?=
+ =?us-ascii?Q?DGkGpXJlCrehBrkFTBTvJA0E1W+pAOtw1DpDjavIVds3fYdvee0Laf7mubnh?=
+ =?us-ascii?Q?k/XWw5syRj4jNug9uptc5Td+jObBKEow5P/QryTzc0WvHvei6pQJPxmvTRPw?=
+ =?us-ascii?Q?pcl8tVAiMisJjCyel9Uja58FM2QTplv/jGEFlqB8whP3rYW7LxHsz4cNBApB?=
+ =?us-ascii?Q?mOYa8aYcubisTrF5Gj9jxpq4sD2DZAVXaHHCgKjpvP14oHGjvk4oFMn3nYhh?=
+ =?us-ascii?Q?7lZhANbaKmIuEUPcbDVCgevClEc5pkhjuIUhe7uvXFcla3eH4y9/br80BlMw?=
+ =?us-ascii?Q?zsGSUCqzUF8ZM++ICnbIOgqf9lgYcyVdSYKEWwbYYUK7JWTpuVV9r5G8yche?=
+ =?us-ascii?Q?fsjAgubmSiG7tUEfhHmdTeGAJlPiCffNtCKohzYAvan0rdEupBIL1xZaeBuW?=
+ =?us-ascii?Q?HoD43kKUTGAppT4POcci0kFdkT20c65Egy0o4Z3p86DeomOPbbm0HN9h/cUf?=
+ =?us-ascii?Q?6dQpLbme7q7yMq2ZOnRoOEwj5Y4/WqQ/E2m9LnwvJDLJFJvGtiWXTZeht74B?=
+ =?us-ascii?Q?2lHgLHpH/GteXk9H3dLSGPTWCs9nk82PMk39gFN1n2jjxu2LIfuUl0vlVIiw?=
+ =?us-ascii?Q?XXvuulFZNYX+jgro2z8T4T2z6gJAwrGg3kNr9I1BUpy5fVyO+6BU4ZnoHsl+?=
+ =?us-ascii?Q?gGjmxJozWZo9DO6WFFIf8Tssx63hpL4jcBA/ANV+wWchsqxk6WoM5U+PEtQ1?=
+ =?us-ascii?Q?ctZvs/DUHiOAYGBeMLqaoPSCGIzN5wmAEDXYu4mfBKWJmHwKG5gIPBGmkYcq?=
+ =?us-ascii?Q?GWNl2qhOERxJH1jbQ1FKlMDEBT8aTMAVvRttHdDoyOB6jVgPyeveK/7dAzI0?=
+ =?us-ascii?Q?xFvZj4ei3WHdIiG+w8o1QnmP98RFdPvevFnf6gsp5fZrpYHIpdQeb+gGi2g5?=
+ =?us-ascii?Q?ZXbPSqPn+EHhLdnBrb5DQBXOo/1E8u559Ksn/54DmXkF/0s8hI2HPDh9ywWo?=
+ =?us-ascii?Q?ZAeTc3+lNbhMnu8i6PMQptJEATXDYzLqgFcOdjhsdOTOihQ6Hm+14lgbLUql?=
+ =?us-ascii?Q?WO0i4nB22sidkgV5QQf+U9ihGsqno6b8xopFvRNBeCOOHRnU2jAIHm+XVONc?=
+ =?us-ascii?Q?+IaW5urGIVJv9euy927j5HvG5dK+sUGeJQdqBG5qifByVh56HIExens1l9bO?=
+ =?us-ascii?Q?r6Ladk1SJuFMGBHQWzCJNVUXHDShIVRZqRah2lMeN3XMUYwap6frzPphIdhI?=
+ =?us-ascii?Q?R1zsYMcUtg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -105,98 +155,40 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: yaozhonguwl@gmail.com
-In-Reply-To: <sashiko-outbox-274462@kernel.org>
-References: <20261217041427.926-1-yaozhonguwl@gmail.com> <20261217041427.926-4-yaozhonguwl@gmail.com>
- <sashiko-outbox-274462@kernel.org>
-Date: Sat, 19 Dec 2026 19:22:50 -0500
-X-Gm-Features: Aa3M54o1ckAMM4IAKRSf0UqRxZYIfkEYYyAxi7GS8n2jQx01jh9YuYFaAEwEfbs
-Message-ID: <CAMMoWhd7styOyN4_tMQSZ-gBK7SgDMdNauAwyUZYUgwMJFCq_Q@mail.gmail.com>
-Subject: Re: [PATCH v7 3/3] arm64: dts: rockchip: fix power-off on Firefly-RK3399
-To: mfd@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	lee@kernel.org, heiko@sntech.de, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9362.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 04950a1a-d3df-40f0-83f1-08df5e580cf1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Dec 2026 05:13:57.7090
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: bP1Ozn2JkHfXFWgtuz/6MaCkdxBnee8TEVWulCLq5HrTufZIm5ZHqP5o1S5/s2obYCu7pVJiVYLtooSXDoMZVA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB226274
 
-Thanks for pointing this out. Please hold off on applying 3/3 while
-I check the GPIO assignments.
+> > +   ret =3D i3c_master_publish_i3c_boardinfo(master, boardinfo, fwnode)=
+;
+> > +   if (ret) {
+> > +           devm_kfree(dev, boardinfo);
+>
+> This this function only call from probe, needn't devm_free(). If call fro=
+m other
+> place, should not use devm_ version.
+>
 
-In the v3 discussion I kept GPIO1_B5 with the backlight because I
-didn't have a schematic showing that the assignment was wrong.
-I've now checked the Firefly-RK3399 rev. 1.0 schematic [1].
+I just came across Alexandre's patch from December 2, which addresses the s=
+ame
+firmware node reference counting issues:
 
-Sheet 14 labels GPIO1_B5 as PWR_HOLD. It feeds PWR_EN through R78
-and D3 on sheet 15, and PWR_EN goes to the RK808 VDC input on
-sheet 17. BL_EN is GPIO1_A1. GPIO1_D0 is CPU_DET and goes to the
-MCU on sheet 16.
+https://lore.kernel.org/all/20261202223014.696672-2-alexandre.belloni@bootl=
+in.com/
 
-In earlier tests with pwm-backlight unbound, B5 was an input
-reading low. That doesn't cover firmware leaving it driven high.
-The v7 power-off test didn't record B5 at shutdown either.
-
-I'm considering moving the backlight enable to GPIO1_A1 and
-listing GPIO1_D0 followed by GPIO1_B5 in power-hold-gpios, in the
-order used by the BSP. This would give B5 a single owner. I still
-need to check the board revision and test the change on hardware.
-
-[1] https://github.com/armbian/armbian.github.io/blob/main/board-schematics=
-/firefly-rk3399.pdf
+I'll rework this patch on top of his fix to extract the shared boardinfo pu=
+blication
+helper needed by patch 5.
 
 Thanks,
-Yaozhong
+Lakshay
 
-
-
-On Thu, 17 Dec 2026 04:24:55 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] arm64: dts: rockchip: rk3399-firefly omits GPIO1_B5 from
->   power-hold-gpios
-> --
->
-> commit d6369a92e4eed0341f070f78c36258f8f01cfe21
-> Author: Yaozhong Li <yaozhonguwl@gmail.com>
->
-> arm64: dts: rockchip: fix power-off on Firefly-RK3399
->
-> This commit adds power-hold-gpios (GPIO1_D0) and power-hold-delay-ms to
-> the RK808 PMIC node in the Firefly-RK3399 devicetree so the hold pin is
-> released before shutdown.
->
-> > diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm=
-64/boot/dts/rockchip/rk3399-firefly.dts
-> > index 3d22ae64b234f..4de9adad9c784 100644
-> > --- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-> > +++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-> > @@ -343,6 +343,8 @@ rk808: pmic@1b {
-> >  		pinctrl-names =3D "default";
-> >  		pinctrl-0 =3D <&pmic_int_l>;
-> >  		system-power-controller;
-> > +		power-hold-gpios =3D <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>;
-> > +		power-hold-delay-ms =3D <200>;
-> >  		wakeup-source;
-> >
-> >  		vcc1-supply =3D <&vcc_sys>;
->
-> [Severity: Medium]
-> Can omitting GPIO1_B5 from power-hold-gpios still leave poweroff broken
-> when pwm-backlight is not bound?
->
-> In arm64 defconfig, CONFIG_MFD_RK8XX_I2C is built-in while
-> CONFIG_BACKLIGHT_PWM is a module.  When pwm-backlight is not loaded,
-> nothing deasserts GPIO1_B5 and rk808_power_off_prepare() only releases
-> GPIOs in power-hold-gpios.
->
-> If firmware or the bootloader leaves GPIO1_B5 high, poweroff will still
-> reboot the board instead of keeping it off.
->
-> Sharing GPIO1_B5 between power-hold-gpios and backlight enable-gpios
-> would defer or fail rk808 probing (CONFIG_GPIO_SHARED_PROXY is modular)
-> and conflict with backlight toggling, so checking the schematic to see
-> if GPIO1_B5 belongs in power-hold-gpios instead may be needed.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217041427.92=
-6-1-yaozhonguwl@gmail.com?part=3D3
+NXP Public
