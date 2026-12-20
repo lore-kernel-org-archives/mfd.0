@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797757527;
-	b=DtXN65/UCjg2XV7gPkwMc91/5U8PFgD1AHhL1Ecqg75b2ppE4hdNqQMhOtPx5y9VArb1
-	 J+QxyWCNbsbC/N2lIplpb/5WjluBbF5bxfw5ANgV/vjl5sd/ejlFrJxZQIF8vzyGE8drT
-	 lGPOA/zAsFxN5dS/61pcRlTpQigVuG0JUbOP7rhrPnFjrmz4aBWRsMJBeXAdJtIR4KpCh
-	 CHEoQemmTpnqoiGP3tNSPzFMpeRD49+49N3N865TOCGQz0sIYj6KxEqCnJwzkN8kXP/5j
-	 GPhw5b/sjlXh33E7cTZHJNcGUQSBCHAzEWu8rhsWLLXnlVX+EG/ndzGEXLSpbhdJakg==
+	t=1797757857;
+	b=vPlTzD/PNso7tji9XZ4j9M30rXW0GDW56tUzLEu+WIYrUOSb3JxDQ8HJNnKvGGxqwLeU
+	 U6JlCXphmQpki6YlVVfVKsZqOvUPV1oFruNcZu6yrr+luF7yv9jjs2fGhDydfNz4FYxtj
+	 g8XyYdHWZpzt3XZjTcwF1VAHY988sYGZCmwxYRHVe99lLMkvzF/pTzESmE7GnPK+PzlRq
+	 23SGmgAgPPCquxm95lndRRE7eXcIzdJEBJ7SW9fkwI3BDUUl9PpFTRrdZtNUvxU7lbZj0
+	 K4je/kDt5KfKYB+Tn4a/yKDrKMgdnI7MT9kagowpcUrtZlWLENn6JFX1GU8ctK4ycgA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757527;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ABNreCoflcGO+iYSFysiV6TVcSsJFmpyD5+QwYfaYBA=;
-	b=oty2J6mZ/dYnmJH/nJPZ9Q2g7a76xhszxNf8JdjybM3GqXUSZMoIzL0LWMsCKW6DTCt5
-	 hJdmf6F34e3aEVHlC044snPZC997N4qqabMFDhmVtYqSfX96JwGMZUXX9gDVRw9BZEJMr
-	 5EhWRLAVQgD4/j/17pUPvH5y+UgdHAJdYF/L+/sYPriTdxUlpJUiRU5TV7w14VP2K/2JU
-	 4eQnLyMixa8PJ6TzzV1Ip7SnECoPUvRN+xBCa3xEsqW9/DIrErcEXJFVDa6qA9qNNzEm8
-	 4Cr36JdGDevLY6adPYr9betGimUeiKIuGqsFNnwAkVZawZz8z6Y2Z2+JTjnuWM/ZeKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757857;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=S4i+nJVkhwn8avzbyvDR6Qkl0Aitt5Jpu3U7gFBZD/g=;
+	b=jRXgt1sAVHRIFLg+Tc2c5mGQ6YHkgELR9OSO6sJy7E98dzX3caHR2/IZE7zGjvmkPpYi
+	 l31ZLGimRNIs/1gSjOEOvw7UPNyaIK7TptlGr3Q5Q9RZJzJH7YOzyozsw2+Dsr66vkYWV
+	 IyfLguOwrr7vPhHhBm80PsP+tKaXsAKJOretlnxgjLbHQS6gs7ZBtSKpydFE+N3xCAYmf
+	 QEY2rB/Q4osxa+rLgnzxOU5G1zH2FZ64EpXyQBL6TTlq+2O8htiqzePw5+4VXMnsDy6Kc
+	 hg/YcKgDIeJ4j3CUoWkKM1Z3Z3IyaV2LTRdId0Akl012ibF1x/7g0qqejUiZyrgqdHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJBzUBTJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7XE0Pj1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0825606A33E;
-	Sun, 20 Dec 2026 09:05:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B134D606A33C;
+	Sun, 20 Dec 2026 09:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJBzUBTJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7XE0Pj1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797757527;
-	b=sG3B5HzKD00FOZMsd932lXDhOjn0K7JmEPzX7sNC/2eFpqlgBVQ86Cr8QkWp7spUZW00
-	 TKZOlgQYb44rT/OWkATGifpmObCBg4tI0QyTudxta/sHhB8sHkkTrxCwpKrXegBWVxrI/
-	 RLrD1VTmwCo1YusMor3KKnhwgVnAHhmHpip7vcL9SgNALHFMUweyRBMSa8VVSVh1WGcfA
-	 Gem9xX6seYwhXtQ0kP8qpr/bcq29aMzHwdRCSJpPzr+tycz/MyraovuMws+9/EExW5o47
-	 98W/yHMhOBgkUSBQGIdse2Dmab2AM6VvRbKqdBO5d6b9b8qA+UFxgrJiwmocgfl7emQ==
+	t=1797757857;
+	b=OeIrjx8KDmeTIJjsgDBXTit1uprQ2jSJVkVh6WCWxD6TwEXpvsuGZ36u2//8fuD7U+it
+	 PVlmBDmqZZ9gYKhHWf+g4T4oYYLlMqRSBS854TxzQmUqUU1VjoReR4XJ9KT4EHxVVYier
+	 1CqUPzRR5cjVcJQix2F2Sep6UPTA6sXCRwxTqoM9kUzutorn7B5Tk+gCTOVHe59Wr0w9/
+	 rsLM1Hwj7Kr7Ma71Q9QqvMcYoISEm59q7/E2jM4A0wG6gUVMjQiJgBmpld9c4AUj7gAeC
+	 X++U+scFBPy0O/D/8+LVv9tgeVO2h5KDsawURI8zXOU4+GPCN0fVQcDmrgpXxLBTJtg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797757527;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ABNreCoflcGO+iYSFysiV6TVcSsJFmpyD5+QwYfaYBA=;
-	b=QxSxNLNrOVW9t1Y4Xbk+CsHihFHLPwYH/247xmrG9DM5wHtGcKpumFxrORgNOnIPwbIt
-	 8u+GqDxArtr8iCFY5srMFY7A89S4UeucV1lAYuNkl5p0izhHHVkof6UKHADlh3hZHRvez
-	 mdHhW/sBIptqtEZE91v/yEYr9lxTxE4GSR0DHkoCxzPI7jBFUeWVo37aLgmhZ58t5DSOT
-	 NnYwujxBQAaxBQ0PKmlVDh0ioH7a7RXGIYSaovu41IjmFON/JC60qDNH9/mKW0VrDXNSe
-	 qU4D+BeeJNI0f+hcmvaKO6psSRbJcdNFzJsLFG2PVV5gVLnnrqF7ahI0RgyOFpni2zw==
+	c=relaxed/relaxed; t=1797757857;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=S4i+nJVkhwn8avzbyvDR6Qkl0Aitt5Jpu3U7gFBZD/g=;
+	b=Q9uZJcbdtTwo8wINdMJiIdQi31vXYHGF1rWKv3s2tqoI/M+I7YnZN1CizuyYWy3y6Tye
+	 gDyh8ZRIV8IsaGU3JF7g1vRvNR5QFOsy/WILPsW4qbucb3Ji/mJ/HT9UKjaeTWIwckWyt
+	 Z3Y0rxsa3FZRPfWKHLcMEVSFnLANMYqonbZ0wWQhON0t8TV9v1TgmB3ppuLfg4tYuyvXZ
+	 bDH5jFOrB+L/lnmV/2/m+XwgIzcOUq6tgO6vvpX05WN/uOxsHiGlENj32F7fSih6FzEFn
+	 5I2Kawn44NJ/2dWfhyVq9BIePve/ukeQAZviIDQcLryPuMrd4pVlVobJAl8GQG19TOQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F29971F000DB;
-	Sun, 20 Dec 2026 09:05:26 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D4BB1F000E7;
+	Sun, 20 Dec 2026 09:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797757527;
-	bh=ABNreCoflcGO+iYSFysiV6TVcSsJFmpyD5+QwYfaYBA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BJBzUBTJ/FRiktRy5CCoYlgFVw0rhDsCyVw2LIvCqhGUarHSsl0v9BHCagFvUjrvY
-	 58HzEnZf/OKw5jfJfwybHZ7732kJA3mPut+eTKMkjJi3jl2/4KvwwQi4+PJoFKGclq
-	 IhjOYfJCBAb4dWKs1JGl9wBNC6HDD2w9GLcvLA23c02uxcyTff2ux+knHWi/kS8H+D
-	 OtG6ivVyAdUlcnDjkGwZ4HQ8+F8lvopfzKbe4NTM5gU69YYdMWC8mQzGK4xocN3QUr
-	 nDA8vKD/wqB0JWSSxGVpwb2uF4qeGEfFWHYrJ63/6ylEfQ56SEertFQ2D6yM3k44Ps
-	 ZssD77R7Y1f0w==
+	s=k20260515; t=1797757857;
+	bh=S4i+nJVkhwn8avzbyvDR6Qkl0Aitt5Jpu3U7gFBZD/g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=f7XE0Pj1N2PQ9XViQ7cH3v5qdQmvgeqQ9uww84IfLM1dg/k6jypUa1f0y99tsSITX
+	 eBf+XIZ78QiCj7PYXvDSsC+Qffx9byb1SE3HDV/d7SyPIeaYV3CJTcj85lhPkE5FeE
+	 9zGVdWQYsGaAbq3kUXxMQfdPsSn38gQ+1NCEgwjzfK6xpBqXRcLGw5QVrQTtKbzpzF
+	 ZTf1HSXPCW2/WE9YBqc7BcOhkyZH+seetq6Xd+G+aIHieJnzLdXQ03EI0JtfLhLw5b
+	 GcynNGNaNlQ+XiUJJhCV6tgEH2aL3NPSrGNEV3BzPvfWccEoP/3yRsCiWccGrl18cL
+	 cA3jsmt5vRrog==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B7CE55BFF;
-	Sun, 20 Dec 2026 09:05:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8CA3755C14;
+	Sun, 20 Dec 2026 09:10:56 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 09:05:26 +0000
-Subject: [PATCH 2/2] mfd: exynos-lpass: Add Exynos7420 support
+Subject: [PATCH 0/2] power: supply: Add Maxim MAX77843 battery charger
+ support
+Date: Sun, 20 Dec 2026 09:10:55 +0000
+Message-Id: <20261220-power-supply-max77843-charger-v1-0-693fe7c64583@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -83,218 +85,58 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-mfd-exynos-lpass-exynos7420-v1-2-76a3c0d303cf@gmail.com>
-References: <20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com>
-In-Reply-To: <20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com>
-To: robh@kernel.org, peter.griffin@linaro.org, lee@kernel.org, 
- krzk+dt@kernel.org, s.nawrocki@samsung.com, conor+dt@kernel.org
-Cc: mfd@lists.linux.dev, linux-samsung-soc@vger.kernel.org, 
- alim.akhtar@samsung.com, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2OXQ7CIBAGr9LssyRAaSG9iunDAlvF2B+h1Zqmd
+ xetj7OZzLcbJIqBEjTFBpGeIYVxyCBOBbgrDhdiwWcGyWUtpORsGl8UWVqm6f5mPa5aG1Wy7MZ
+ LvhsU5ARiZY2A3JgidWH99c/twWmxN3LzN/o3Ij2WPDwfGlhMxNzY92FuCu6kdZq07gyq/EHla
+ 4+lRq5Mpo6098qSVNDu+wd8dgTpzQAAAA==
+X-Change-ID: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
+To: lee@kernel.org, sre@kernel.org, conor+dt@kernel.org, 
+ cw00.choi@samsung.com, robh@kernel.org, krzk@kernel.org
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mfd@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757525; l=6123;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757855; l=1300;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=C/zVFzcThLIKgfMEE29eZ1VvXOyh4ZW8cS7laoLcjy0=;
- b=iQAGLM683euRSyr7ujxonDsXiTcM+xgU37exJvVD7vxbGrbfOQqCPqYyfQGs9CFfZ6I/rLwK+
- qVWag7IcNLvAV1wZ7bSYICX3vmvvKImEfQmeQ63Ae7SvLlR6/UEFxGS
+ bh=xWYtt1JTwkFf02FaPcykL1wmBuoTGPdr9MhvkfMDbkM=;
+ b=2A/SW9xskBWwCmdCNHttHyT0+lUNTVHcjMGM2/S1giDqx9hhXnPUPu1atTUCQBOWNMpEy3Dwc
+ FO02La93gP1DIv+dm6Vc9wy7HiIeQGs398YogR2g/IknONA0UWVHxWJ
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+The MAX77843 MFD already provides the charger regmap. These changes
+add an optional charger child and a read-only wired power supply.
+Boards without the child keep their existing behavior. Polling reports
+status changes without modifying charger configuration or IRQ state.
 
-Use the Exynos7420 LPASS v3.70.210 sequence from the Samsung
-universal7420 audio driver. Enable DMAC and SRAMC, release memory before
-I2S and DMA and leave UART alone. Route SlimBus and PCM to the CPU and
-only SFR to the audio core. Keep the existing Exynos5433 masks and reset
-order.
-
-Acquire each set of clocks as a group. Do not touch LPASS registers if a
-clock fails to start. Unwind failed initialization before enumerating
-children and propagate errors on runtime resume. The Exynos7 AUD
-provider supplies ACLK_ADMA and ACLK_SRAMC.
+OpenAI Codex (GPT-6) assisted with a review of kernel conflicts,
+matching, error paths and submission rules, then revised the code,
+bindings and commit messages. Checks included git apply, checkpatch,
+arm64 W=1 object builds and targeted DT schema validation. These
+revisions have not been tested on hardware.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/mfd/exynos-lpass.c | 132 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 95 insertions(+), 37 deletions(-)
+Jiang Tianyou (2):
+      dt-bindings: mfd: maxim,max77843: Describe the charger child
+      power: supply: max77843: Report wired charger state
 
-diff --git a/drivers/mfd/exynos-lpass.c b/drivers/mfd/exynos-lpass.c
-index 646bdb8..d8f80d1 100644
---- a/drivers/mfd/exynos-lpass.c
-+++ b/drivers/mfd/exynos-lpass.c
-@@ -50,39 +50,47 @@
- 
--struct exynos_lpass {
--	/* pointer to the LPASS TOP regmap */
--	struct regmap *top;
--	struct clk *sfr0_clk;
-+struct exynos_lpass_data {
-+	const char *clk_names[2];
-+	unsigned int num_clks;
-+	u32 intr_ca5_mask;
-+	u32 intr_cpu_mask;
-+	u32 resets[4];
- };
- 
--static void exynos_lpass_core_sw_reset(struct exynos_lpass *lpass, int mask)
--{
--	unsigned int val = 0;
--
--	regmap_read(lpass->top, SFR_LPASS_CORE_SW_RESET, &val);
--
--	val &= ~mask;
--	regmap_write(lpass->top, SFR_LPASS_CORE_SW_RESET, val);
-+static const struct exynos_lpass_data exynos5433_lpass_data = {
-+	.clk_names = { "sfr0_ctrl" },
-+	.num_clks = 1,
-+	.intr_ca5_mask = LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S,
-+	.intr_cpu_mask = LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S |
-+			 LPASS_INTR_UART,
-+	.resets = { LPASS_I2S_SW_RESET, LPASS_DMA_SW_RESET, LPASS_MEM_SW_RESET,
-+		    LPASS_UART_SW_RESET },
-+};
- 
--	usleep_range(100, 150);
-+static const struct exynos_lpass_data exynos7420_lpass_data = {
-+	.clk_names = { "dmac", "sramc" },
-+	.num_clks = 2,
-+	.intr_ca5_mask = LPASS_INTR_SFR,
-+	.intr_cpu_mask = LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S |
-+			 LPASS_INTR_PCM | LPASS_INTR_SLIMBUS | LPASS_INTR_UART,
-+	/* Release SRAM before the DMA controller can access it. */
-+	.resets = { LPASS_MEM_SW_RESET, LPASS_I2S_SW_RESET, LPASS_DMA_SW_RESET },
-+};
- 
--	val |= mask;
--	regmap_write(lpass->top, SFR_LPASS_CORE_SW_RESET, val);
--}
-+struct exynos_lpass {
-+	struct regmap *top;
-+	struct clk_bulk_data clks[2];
-+	const struct exynos_lpass_data *data;
-+};
- 
--static void exynos_lpass_enable(struct exynos_lpass *lpass)
-+static int exynos_lpass_core_sw_reset(struct exynos_lpass *lpass, u32 mask)
- {
--	clk_prepare_enable(lpass->sfr0_clk);
-+	int ret;
- 
--	/* Unmask SFR, DMA and I2S interrupt */
--	regmap_write(lpass->top, SFR_LPASS_INTR_CA5_MASK,
--		     LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S);
-+	ret = regmap_clear_bits(lpass->top, SFR_LPASS_CORE_SW_RESET, mask);
-+	if (ret)
-+		return ret;
- 
--	regmap_write(lpass->top, SFR_LPASS_INTR_CPU_MASK,
--		     LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S |
--		     LPASS_INTR_UART);
-+	usleep_range(100, 150);
- 
--	exynos_lpass_core_sw_reset(lpass, LPASS_I2S_SW_RESET);
--	exynos_lpass_core_sw_reset(lpass, LPASS_DMA_SW_RESET);
--	exynos_lpass_core_sw_reset(lpass, LPASS_MEM_SW_RESET);
--	exynos_lpass_core_sw_reset(lpass, LPASS_UART_SW_RESET);
-+	return regmap_set_bits(lpass->top, SFR_LPASS_CORE_SW_RESET, mask);
- }
-@@ -95,3 +103,36 @@ static void exynos_lpass_disable(struct exynos_lpass *lpass)
- 
--	clk_disable_unprepare(lpass->sfr0_clk);
-+	clk_bulk_disable_unprepare(lpass->data->num_clks, lpass->clks);
-+}
-+
-+static int exynos_lpass_enable(struct exynos_lpass *lpass)
-+{
-+	const struct exynos_lpass_data *data = lpass->data;
-+	unsigned int i;
-+	int ret;
-+
-+	ret = clk_bulk_prepare_enable(data->num_clks, lpass->clks);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(lpass->top, SFR_LPASS_INTR_CA5_MASK,
-+			   data->intr_ca5_mask);
-+	if (ret)
-+		goto err_disable;
-+
-+	ret = regmap_write(lpass->top, SFR_LPASS_INTR_CPU_MASK,
-+			   data->intr_cpu_mask);
-+	if (ret)
-+		goto err_disable;
-+
-+	for (i = 0; i < ARRAY_SIZE(data->resets) && data->resets[i]; i++) {
-+		ret = exynos_lpass_core_sw_reset(lpass, data->resets[i]);
-+		if (ret)
-+			goto err_disable;
-+	}
-+
-+	return 0;
-+
-+err_disable:
-+	exynos_lpass_disable(lpass);
-+	return ret;
- }
-@@ -120,2 +161,3 @@ static int exynos_lpass_probe(struct platform_device *pdev)
- 	void __iomem *base_top;
-+	unsigned int i;
- 	int ret;
-@@ -126,2 +168,6 @@ static int exynos_lpass_probe(struct platform_device *pdev)
- 
-+	lpass->data = of_device_get_match_data(dev);
-+	if (!lpass->data)
-+		lpass->data = &exynos5433_lpass_data;
-+
- 	base_top = devm_platform_ioremap_resource(pdev, 0);
-@@ -130,5 +176,8 @@ static int exynos_lpass_probe(struct platform_device *pdev)
- 
--	lpass->sfr0_clk = devm_clk_get(dev, "sfr0_ctrl");
--	if (IS_ERR(lpass->sfr0_clk))
--		return PTR_ERR(lpass->sfr0_clk);
-+	for (i = 0; i < lpass->data->num_clks; i++)
-+		lpass->clks[i].id = lpass->data->clk_names[i];
-+
-+	ret = devm_clk_bulk_get(dev, lpass->data->num_clks, lpass->clks);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to get LPASS clocks\n");
- 
-@@ -142,5 +191,12 @@ static int exynos_lpass_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, lpass);
--	pm_runtime_set_active(dev);
-+	ret = exynos_lpass_enable(lpass);
-+	if (ret)
-+		return ret;
-+
-+	ret = pm_runtime_set_active(dev);
-+	if (ret) {
-+		exynos_lpass_disable(lpass);
-+		return ret;
-+	}
- 	pm_runtime_enable(dev);
--	exynos_lpass_enable(lpass);
- 
-@@ -166,5 +222,3 @@ static int __maybe_unused exynos_lpass_resume(struct device *dev)
- 
--	exynos_lpass_enable(lpass);
--
--	return 0;
-+	return exynos_lpass_enable(lpass);
- }
-@@ -178,2 +232,6 @@ static const struct dev_pm_ops lpass_pm_ops = {
- static const struct of_device_id exynos_lpass_of_match[] = {
-+	{
-+		.compatible = "samsung,exynos7420-lpass",
-+		.data = &exynos7420_lpass_data,
-+	},
- 	{ .compatible = "samsung,exynos5433-lpass" },
+ .../devicetree/bindings/mfd/maxim,max77843.yaml    |  18 +
+ drivers/power/supply/Kconfig                       |  11 +
+ drivers/power/supply/Makefile                      |   1 +
+ drivers/power/supply/max77843-charger.c            | 390 +++++++++++++++++++++
+ 4 files changed, 420 insertions(+)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
 
--- 
-2.56.1
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
 
