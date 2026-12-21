@@ -1,84 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830642;
-	b=f5hwLGrAM9vILhenptqKrnvt+8qmVOuICvu3Qz1eOOJ5yn/bHnyH3DD3GXFuPFKPTsxx
-	 SqJcQiCRGlVrhQYXUPEomN+ezDnZ/Lt6hRH5cQZILdigGIyPGeQYY8xNqEMnexuOIOrV8
-	 KurhnB9vTK/E0yQoW+M7NKK7F87y3AyZatLO36RR3YYSZ2my1a28h84jULGtaefvRPybR
-	 tee/KLm9uxF/xrsGa4n1B3LS7ak3tNLtP0Hc1a/SRIZU1p8TzM+kKDQFPoi2ClSkKRboE
-	 DhY7kAkFiros7Pd8cyU1OYxgSYR6DhqKcj6r4POdaLJ3jUx9iPwqCPknD0H6CVL9NuQ==
+	t=1797840273;
+	b=mMn9Tl7EcTdpNJgIjKEqQJRlKPwCldCZNNJ+J8xE4m5ONblLDzFv7KIiUoPCjjV4HPNK
+	 rFMvVsgTI8p7AqNl5uSwjoPJkOpcy5UvEHWxJXDNd4Vsq0TzkXNwTBKbyGtIERqpjlNrP
+	 3oADHBENIODkUnqhgNXbIFGLAXhDt2PncOEzfRO/dxbok6eREftq3v98nWaNt2JwQG4G0
+	 i1veE2qast5DP2/7jndKPvjhGCs0sgvxetHvxY9kH93a3xUs72wv0ngbDkuCI/SBJLtgl
+	 uUFxjxtxQE6y5CdPIG7DVU+kUAM9pcCuIdhnlS+6b6h+lJWCg2oP60Jam57cAcFpx6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830642;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=aWsNOOljmssJPRiKQmk8vVW+T82cbAR7MC4M6cpxS3I=;
-	b=tUorRWro+Uw6DK4YIRdhoOrqDQWFIQN525rs80o5sHccEFBG5oYDzGMxp0X+Bq/dSBSy
-	 vqM7po58oUx8UZ0l6JOpZEcwC1sS5lw2/PVmMwAeEXLWk9xD46aMBtek7eahJQ+rFkCIF
-	 PSF8mh7DKzp8/B4rWKfKstAfauRYf4wUYbM3I2k7gQY8UyqGBMA5xFMSLLTAt2OZtBX89
-	 UYAGi3fWKUN/gXfKRF1l+RgGh9xOV8DTCirBd0m7rhGFrIhLvz9ltAXCVv7t1h0dX++sl
-	 S1pZjrgCw7XTcYsviC8+9tPI3uCjffYNBleMV+3EmHGWknN0qtZ4sPYUOI5o7QNSAZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
+	b=KhwVHbf0pLtgneMMGEBtCVT9hpyNKStzNWbM56w7EZF0DfY2ItANwxD37iSD0EAdzYGV
+	 hRNa6ivLjP1jg5U6gWn3V1mwB12ik0D2xj5dRfai5WfTPbjRU9Oz8w0ZxlscTRrTDIB35
+	 nh9Aj4DsVRTbYPFpPjTVAnkERATqbEDjXdrq/TcES9GqVSQ3U3rMqLobZjC18bs8FQsXp
+	 4XCQOrRqgryO9J2EUKP/swG1WqFpWZH/YeV3zXgweAJh6yHFPJleGRsFjrcbo2vf2ztDP
+	 ZJ2q7vFUrXdJKwYMwbDMoXTPKs9KQS0EW90zRvWuZHmFWrgbA2MtKUKQklbLfxQoWhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SebymCbt;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ScXJ6qO3;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA65606A31A;
-	Mon, 21 Dec 2026 05:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FA65606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6D0606A338
+	for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 08:04:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD6D0606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SebymCbt
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ScXJ6qO3
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso9286325e9.0
+        for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 00:04:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797830641; x=1829366641;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=aWsNOOljmssJPRiKQmk8vVW+T82cbAR7MC4M6cpxS3I=;
-  b=SebymCbtDgn+n/gf8bV18K3nDyGJ04gxcsTu0jcyzpfZQrb53gbJC67j
-   iLN1pDLolc/G+0BXc3TsXSN2vpMpO5osjdJxiG1qyXf9q0SNPkT7MbuJc
-   3AvxYiN4PLNSJAuJn2Ws7iYU12nNzOs9YChFZ6xZmwjxzc/7xzno7GuyZ
-   sPbYGljyn7Z7YDzW4bsFxe1nG0pRiTg9KXFkqDlFNg2MQ4ji07SEzyx8Y
-   +KpxB4r5yGZsxYiIcbrMOKXqrKA3rjDr//2l0IoyTBrSkFGqxQxdBJ8Zz
-   7ayp/C1GXNRwWQyU48l3XhRRCjl6y2hHaj0v1S8POz/JmQXZoepOGufMO
-   Q==;
-X-CSE-ConnectionGUID: /CQb0O/7Q/a4HZkPXW/J9w==
-X-CSE-MsgGUID: qGuz85CuT5aIjgk4SCdMqA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6882312"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6882312"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:24:00 -0800
-X-CSE-ConnectionGUID: /Oik1wgXRzaxu+rhOj5jfQ==
-X-CSE-MsgGUID: VuEzFBKcRjqH+Teg+wxTZw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18511554"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 20 Dec 2026 21:23:57 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfVsI-000000000KN-42wD;
-	Mon, 21 Dec 2026 05:23:54 +0000
-Date: Mon, 21 Dec 2026 06:23:13 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yu-Chun Lin <eleanor.lin@realtek.com>, lee@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, tglx@kernel.org,
-	radu@rendec.net
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, james.tai@realtek.com,
-	cy.huang@realtek.com, stanley_chang@realtek.com,
-	eleanor.lin@realtek.com
-Subject: Re: [PATCH v6 3/6] irqchip/realtek-rtd1319: Add driver for Realtek
- DHC RTD1319 SoC
-Message-ID: <20261221061728.CIEACVAN-lkp@intel.com>
-References: <20261220154408.2351892-4-eleanor.lin@realtek.com>
+        d=baylibre.com; s=google; t=1797840271; x=1798445071; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
+        b=ScXJ6qO3gYHx/12aoQKS39L+leik5AGgtyr8GVErZZ0X4bhFX6KXooOTlZR2knXUNm
+         lafbcZbimLNRfuDPfoey/vVdFHmKbtwS+BvBeLA5e4Byj71LIxzAmXaMTLYFS0JS8N9r
+         BX8jN9IGRVmaRHfBqHdTDbPi0sA/kwH4VPP/4nVqT3b2C1FskS/Uzxd2daMyzFKp+Ct2
+         DrQDQpzghmII/8d7VYJfeHU/QO3LFXj9G2j+HgqbLwh9GCb9WhGcSG2z9ohwScGcRpS8
+         U3e/aHRoo8/bNOw2RH1xAluXVtYHvwRs26NIQn9NQiieUI8G31+WUZtiKEIAc9jOcDfq
+         C8cQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797840271; x=1798445071;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
+        b=Zp1eRrhrBMbRlYCTcAXJKG5YlcO6zPC0ziZu/do1EB1iVRnZZ8j1DQtcad8p08EzN5
+         gN30Elb6Pg/ePgIu+cTXrLEfmyprgugUFa572hqw7pJdBKq0P4dZqdX/02zi6r5Wto2k
+         hbUQFXN36cpeaYdjAe/9jGSSjRhd67Rkuv/inwybvtxiCh8m0kNH0AqsUtvz3nUTPjkp
+         W787ec6443t60wl2sEmoiTwWtlF3SnZJRLEo4BHAuQPgJWttfsYiZJ/Ut8i/zwxHRlzh
+         6Zjd6XrIIeqlqaR/g3DS65W6HGnPS5pQfXf91s839wvycxhTz1VLttY06DuBUyNo7Nog
+         S7Dw==
+X-Forwarded-Encrypted: i=1; AL+hErFCIC0GWQuTpMQYaOWmpB8PEKu41fEmXNJ1DNiZ2wLxmMvPQm1Va8UWnPwJfpPJyf6CXkc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGrXb571wqPXhcJ9ZBoeZcQYLQLOQRZ+Nz7SxV292tK/dnH+H3m
+	TzqHCFUwd+eu2MGrs9UimGofZtNzTz6NcYbNnIy4hzy2arQM198EKUd4Gdq5ajt4S3s=
+X-Gm-Gg: AZFdTZfWrEoUuQhMyky0nE4eOejcxoHz13fI0kESenJfOrIco1WeF6m3lrizKFA9QgZ
+	6GhxFF291sWZBMV/XJWjtZ/lpvtYHKRm9mttLkUKXvfDJTzp3YbuNcP9XSnTWr9c+G3+hSWPbZD
+	pN6BQ2i2KvWAV8O/XMNk5Qv2pkkyX3xgZPxiHgAqiobwWXePDfgscZhPB/xvIuUHPX1BZKy/0iv
+	pRJkXH/SQuLYftaaK5vjcYO1T1K6Xo7QGjknE/QYYIJcJ5FG5xWkvHSqckzoczO9u5Z8m63AyHX
+	FqMfEXUhR3KPadD4FKDxEPrINcDRWrf7uM29kX7QKTAb20xIT6krBAsGmMjGKz4DB0KoOXxtU2/
+	OfkJhN4o8i33Vd5RyHXaQaDn/T3PG7P8O/mjHW7V01lSqSVjaz1C2wlCsVfV7SFCUAXLhrUjlys
+	acBXs37DYKYaln8ubcizpB+CeFOxIYxuFr/AAQ9yoa3LBVjiTiKI6AgvNoL3OygFiBB6m5HXKLE
+	UEtLxWlziHLAdeDSI6BxSjLGvvBUIcKBQeTmUoXCrgiPHPoqHZoP55qtMnrtNSVlg6yN2cwxlrr
+	C/7EJhPRG6qeENABRV7jck98sxjSd/TEtflO+nb2u0rQNUM1LCBe1xeX2jqwZswV+LGMlOulJMO
+	tgHGxZHnkIKBSN1L/MSBVFlEip7yUglIieItOOw==
+X-Received: by 2002:a05:600c:4ecc:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdb28b8133mr109556835e9.31.1797840270825;
+        Mon, 21 Dec 2026 00:04:30 -0800 (PST)
+Received: from localhost (p200300f65f125a08249dda7ed5574628.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:249d:da7e:d557:4628])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm159001695e9.3.2026.12.21.00.04.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 00:04:28 -0800 (PST)
+Date: Mon, 21 Dec 2026 09:04:26 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jordan Crouse <jordan@cosmicpenguin.net>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Jon Hunter <jonathanh@nvidia.com>, Romain Gantois <romain.gantois@bootlin.com>, 
+	Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
+	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
+	Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
+	Yassine Oudjana <y.oudjana@protonmail.com>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4 driver
+Message-ID: <ayjc6_HlCSsanj_v@monoceros>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -88,151 +117,48 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="u55gmjnuyawbpbtd"
 Content-Disposition: inline
-In-Reply-To: <20261220154408.2351892-4-eleanor.lin@realtek.com>
-
-Hi Yu-Chun,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on tip/irq/core]
-[also build test WARNING on lee-leds/for-leds-next robh/for-next linus/master v7.4 next-20261218]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Yu-Chun-Lin/dt-bindings-mfd-Add-RTD1319-and-later-system-controllers/20261220-234403
-base:   tip/irq/core
-patch link:    https://lore.kernel.org/r/20261220154408.2351892-4-eleanor.lin%40realtek.com
-patch subject: [PATCH v6 3/6] irqchip/realtek-rtd1319: Add driver for Realtek DHC RTD1319 SoC
-config: um-randconfig-2000-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221061728.CIEACVAN-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221061728.CIEACVAN-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221061728.CIEACVAN-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   In file included from drivers/irqchip/irq-realtek-intc-common.c:9:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from arch/um/include/asm/hardirq.h:24:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/um/include/asm/io.h:24:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + port;
-         |                                                   ~~~~~~~~~~ ^
-   drivers/irqchip/irq-realtek-intc-common.c:105:2: error: call to undeclared function 'guard_chained_irq'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     105 |         guard_chained_irq(chip, desc);
-         |         ^
-   drivers/irqchip/irq-realtek-intc-common.c:382:17: error: call to undeclared function 'devm_irq_domain_create_linear'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     382 |         data->domain = devm_irq_domain_create_linear(dev, of_fwnode_handle(node),
-         |                        ^
-   drivers/irqchip/irq-realtek-intc-common.c:382:17: note: did you mean 'irq_domain_create_linear'?
-   include/linux/irqdomain.h:443:34: note: 'irq_domain_create_linear' declared here
-     443 | static inline struct irq_domain *irq_domain_create_linear(struct fwnode_handle *fwnode,
-         |                                  ^
-   drivers/irqchip/irq-realtek-intc-common.c:382:15: error: incompatible integer to pointer conversion assigning to 'struct irq_domain *' from 'int' [-Wint-conversion]
-     382 |         data->domain = devm_irq_domain_create_linear(dev, of_fwnode_handle(node),
-         |                      ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     383 |                                                      32 * desc->bank_num,
-         |                                                      ~~~~~~~~~~~~~~~~~~~~
-     384 |                                                      &realtek_intc_domain_ops, data);
-         |                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> drivers/irqchip/irq-realtek-intc-common.c:339:22: warning: unused variable 'node' [-Wunused-variable]
-     339 |         struct device_node *node = dev->of_node;
-         |                             ^~~~
-   2 warnings and 3 errors generated.
+In-Reply-To: <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
 
 
-vim +/node +339 drivers/irqchip/irq-realtek-intc-common.c
+--u55gmjnuyawbpbtd
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4 driver
+MIME-Version: 1.0
 
-c7de2a8082672c James Tai 2026-12-20  334  
-c7de2a8082672c James Tai 2026-12-20  335  int realtek_intc_probe(struct platform_device *pdev, const struct realtek_intc_desc *desc)
-c7de2a8082672c James Tai 2026-12-20  336  {
-c7de2a8082672c James Tai 2026-12-20  337  	struct realtek_intc_data *data;
-c7de2a8082672c James Tai 2026-12-20  338  	struct device *dev = &pdev->dev;
-c7de2a8082672c James Tai 2026-12-20 @339  	struct device_node *node = dev->of_node;
-c7de2a8082672c James Tai 2026-12-20  340  	void __iomem *regs;
-c7de2a8082672c James Tai 2026-12-20  341  	struct resource *res;
-c7de2a8082672c James Tai 2026-12-20  342  	unsigned int total_subset_num = 0;
-c7de2a8082672c James Tai 2026-12-20  343  	int ret, parent_irq = 0;
-c7de2a8082672c James Tai 2026-12-20  344  
-c7de2a8082672c James Tai 2026-12-20  345  	for (unsigned int i = 0; i < desc->bank_num; i++)
-c7de2a8082672c James Tai 2026-12-20  346  		total_subset_num += desc->banks[i].subset_num;
-c7de2a8082672c James Tai 2026-12-20  347  
-c7de2a8082672c James Tai 2026-12-20  348  	data = devm_kzalloc(dev, struct_size(data, subset_data, total_subset_num),
-c7de2a8082672c James Tai 2026-12-20  349  			    GFP_KERNEL);
-c7de2a8082672c James Tai 2026-12-20  350  	if (!data)
-c7de2a8082672c James Tai 2026-12-20  351  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  352  
-c7de2a8082672c James Tai 2026-12-20  353  	data->saved_en = devm_kcalloc(dev, desc->bank_num, sizeof(*data->saved_en), GFP_KERNEL);
-c7de2a8082672c James Tai 2026-12-20  354  	if (!data->saved_en)
-c7de2a8082672c James Tai 2026-12-20  355  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  356  
-c7de2a8082672c James Tai 2026-12-20  357  	data->wake_active = devm_kcalloc(dev, desc->bank_num, sizeof(*data->wake_active),
-c7de2a8082672c James Tai 2026-12-20  358  					 GFP_KERNEL);
-c7de2a8082672c James Tai 2026-12-20  359  	if (!data->wake_active)
-c7de2a8082672c James Tai 2026-12-20  360  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  361  
-c7de2a8082672c James Tai 2026-12-20  362  	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-c7de2a8082672c James Tai 2026-12-20  363  	if (!res) {
-c7de2a8082672c James Tai 2026-12-20  364  		dev_err(dev, "Failed to get memory resource\n");
-c7de2a8082672c James Tai 2026-12-20  365  		return -EINVAL;
-c7de2a8082672c James Tai 2026-12-20  366  	}
-c7de2a8082672c James Tai 2026-12-20  367  
-c7de2a8082672c James Tai 2026-12-20  368  	regs = devm_ioremap(dev, res->start, resource_size(res));
-c7de2a8082672c James Tai 2026-12-20  369  	if (!regs) {
-c7de2a8082672c James Tai 2026-12-20  370  		dev_err(dev, "Failed to ioremap shared memory\n");
-c7de2a8082672c James Tai 2026-12-20  371  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  372  	}
-c7de2a8082672c James Tai 2026-12-20  373  
-c7de2a8082672c James Tai 2026-12-20  374  	data->base = devm_regmap_init_mmio(dev, regs, &realtek_intc_regmap_config);
-c7de2a8082672c James Tai 2026-12-20  375  	if (IS_ERR(data->base)) {
-c7de2a8082672c James Tai 2026-12-20  376  		dev_err(dev, "Failed to init regmap\n");
-c7de2a8082672c James Tai 2026-12-20  377  		return PTR_ERR(data->base);
-c7de2a8082672c James Tai 2026-12-20  378  	}
-c7de2a8082672c James Tai 2026-12-20  379  
-c7de2a8082672c James Tai 2026-12-20  380  	data->desc = desc;
-c7de2a8082672c James Tai 2026-12-20  381  
-c7de2a8082672c James Tai 2026-12-20 @382  	data->domain = devm_irq_domain_create_linear(dev, of_fwnode_handle(node),
-c7de2a8082672c James Tai 2026-12-20  383  						     32 * desc->bank_num,
-c7de2a8082672c James Tai 2026-12-20  384  						     &realtek_intc_domain_ops, data);
-c7de2a8082672c James Tai 2026-12-20  385  	if (!data->domain)
-c7de2a8082672c James Tai 2026-12-20  386  		return -ENOMEM;
-c7de2a8082672c James Tai 2026-12-20  387  
-c7de2a8082672c James Tai 2026-12-20  388  	for (unsigned int i = 0; i < desc->bank_num; i++) {
-c7de2a8082672c James Tai 2026-12-20  389  		const struct realtek_intc_info *info = &desc->banks[i];
-c7de2a8082672c James Tai 2026-12-20  390  
-c7de2a8082672c James Tai 2026-12-20  391  		for (unsigned int j = 0; j < info->subset_num; j++) {
-c7de2a8082672c James Tai 2026-12-20  392  			ret = realtek_intc_subset(pdev, data, i, j, parent_irq);
-c7de2a8082672c James Tai 2026-12-20  393  			if (ret < 0) {
-c7de2a8082672c James Tai 2026-12-20  394  				dev_err(dev, "failed to init bank %u subset %u: %d\n",
-c7de2a8082672c James Tai 2026-12-20  395  					i, j, ret);
-c7de2a8082672c James Tai 2026-12-20  396  				goto irq_domain_cleanup;
-c7de2a8082672c James Tai 2026-12-20  397  			}
-c7de2a8082672c James Tai 2026-12-20  398  
-c7de2a8082672c James Tai 2026-12-20  399  			parent_irq++;
-c7de2a8082672c James Tai 2026-12-20  400  		}
-c7de2a8082672c James Tai 2026-12-20  401  	}
-c7de2a8082672c James Tai 2026-12-20  402  
-c7de2a8082672c James Tai 2026-12-20  403  	platform_set_drvdata(pdev, data);
-c7de2a8082672c James Tai 2026-12-20  404  
-c7de2a8082672c James Tai 2026-12-20  405  	return 0;
-c7de2a8082672c James Tai 2026-12-20  406  
-c7de2a8082672c James Tai 2026-12-20  407  irq_domain_cleanup:
-c7de2a8082672c James Tai 2026-12-20  408  	realtek_intc_teardown_irqs(data, dev, parent_irq);
-c7de2a8082672c James Tai 2026-12-20  409  
-c7de2a8082672c James Tai 2026-12-20  410  	return ret;
-c7de2a8082672c James Tai 2026-12-20  411  }
-c7de2a8082672c James Tai 2026-12-20  412  EXPORT_SYMBOL_GPL(realtek_intc_probe);
-c7de2a8082672c James Tai 2026-12-20  413  
+On Sat, Dec 19, 2026 at 01:12:07AM +0200, Dmitry Baryshkov wrote:
+> +#include <linux/mod_devicetable.h>
+> +[...]
+> +#include <linux/platform_device.h>
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Please don't include <linux/mod_devicetable.h>.
+<linux/platform_device.h> already gives you of_device_id, so
+<linux/mod_devicetable.h> can just be dropped.
+
+(Background is that <linux/mod_devicetable.h> is a dependency hog
+pulling in stuff from several subsystems and thus making your driver
+dependant on all of these. I'm working on removing that header for this
+reason, so it's great if no new users pop up.)
+
+Best regards
+Uwe
+
+--u55gmjnuyawbpbtd
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso3YcACgkQj4D7WH0S
+/k70JwgApyHg3tqEyrmJtYi/TsVYE/BgAJLdXvSHkbXf1BWTul7nz7L7YHtnfccT
++mkMVRNQDauX/zR+Jjo4EessxwMOo1205VxodM8EUunQEFNufato7ArsNi9svm8k
+CjCsla4tGswXrB2KpeVP+lQVn1TEelB9WCZ+mQVQ5Ga4BIyd6UZnpQoYmYpf8wdE
+Fw8a1CQR75Om6tWoDVb4e3dpyRkJcQmVccRXZLVaPvvxQFbUVX09LW7FZ4x847++
+Zuw6zlzfpkNQsZpUUKvY4uZk6mwY8RsP75ZrFJRsQclgmhiKBwnpKwDbJaM+7Ber
+1tAHM3Ck0CvOhtrxWF2gDawHdeQOnQ==
+=V+Ar
+-----END PGP SIGNATURE-----
+
+--u55gmjnuyawbpbtd--
