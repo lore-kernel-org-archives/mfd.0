@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857627;
-	b=lpwu4XB0zIutQxDr10gTxdIXt58tbrEg7AReC9tHNxGmLlELaBa9o6pB+OJD6xY5g0pB
-	 k6dlapZFm5EEiW4Q9KMpcFJfALej/an0zX+alffITFSfvCbKsZQwo1EbJ7As/7a3flpM2
-	 h4ox5qJJC7AxDZJTHJ3kAiQeHz22NdRziqd/r4nM/8JfAvZ+46ZP1ECeOjXwKxq0Rq9tY
-	 41frZQ+U/YLP482RJvLzf6guv5j2dAaOD0GRTY60sEWERbnYA7P1UcD3qpFV4E8+4dXL1
-	 4+sFHsn91yT6bINCGGT0BJnxLOrsJpk/3ufeP97KLWQeaOgbcZqBAFnEK6wfqulkS4A==
+	t=1797858237;
+	b=Nu/Iqh5Bl1NoT63N0WKjxuQG8bbHm8R1EC4TcbUntTG2f/TVqcLNK5LibKpBPlCR//j9
+	 gM6zH5cJ+mozG9cnl58xFc6NxiCcaF/nwq7U+ftzp+vVIZDEl2Zu/3lbXvAoCtWDWL/zi
+	 iPEOVcjtAV21fN3+KJwQ36nQKFvadOjqqMhVSVOEkFMX+rYGhxp0LbRTsLWsVtmOzlSZw
+	 xf0QB387JA2ELk7AcBFT48/J6rhy/nKvqoj9m87HbUA/iyS7J20lMSLG8tzIrbzS47vCR
+	 6Fns6XDY+Ps5Rxi7mFDKsBXIg/UxRbnWwxH/HwOBqXeM607hKTczWxePkLO2AbHMW4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857627;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3SoIsFokdjwjFxSw8KhImDYertxDXqpPIEEn0GqBS4w=;
-	b=snxohGqr2/ZaTTrCKFL5nLOtV9uQjpOSgzSd8bFHRZtwd8tK1iqmFa+ylXWMSrYz2gzP
-	 v0DxnK773BVbN8Z4lzpQOVgnjC/UcPp7gxGLwHr6+/3UWxum+36d6wTrBNAv3XpSLvS6Y
-	 G+LG6dMhIjm4U+o/xIM0H1IxahYoiDcnk04M4y7lYLows6ApAnC8ADrmkiB5hq7ZcrMJ1
-	 5LliJ5OtcB9DwjmR0QH/XFGrPwxnx1rFnEWM9h6ocgb+0UzQ/0bZXimMoRBpSHFYX751o
-	 3kEoQe12z+dxWVzk47A+/YSK5w0gP9O8W1/UH82rcx/7vfiI6QoxgrI8OpGF2PWIXFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858237;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=9msFC5N+5rKKo73XBrG3mMr+sGRnSTdTAXCJ5WTY3so=;
+	b=Ut4aRvWtWCinu8iNNrSi6rWZM3E5xuN7S0LT2aUMgwv+Zq6pHFcVUxvX1ZbUtqg0mMrL
+	 DIlhSrsifZKvU6oKGtvcqnY6kt8fqOQWwyhGTd5dKjkMHq3PgAzO+R0EgtYfEVwCCo6UU
+	 PmVyYx/S8mcIvYnOhN7zANiJcjJoaIM9tmLBPob4tCVKvDCUzZPzDRg7Nx4qVqz1vvprK
+	 mHkjAI3zdDKkGFgRT7Qr/QeKfBAiVQVvtEUuMZiYoelKOuUo4bgPTRd5atPlFQSIDD8i6
+	 HjNz5QSevkHQhgg9XnTE/iwX4yhFKZXxOWVKDdOaWIpEajlO0fEahkyROVCkW27/RQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=N6zV1FbA;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b="S40icM/c";
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7806D606A31A
-	for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 12:53:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7806D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9FE606A333
+	for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 13:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD9FE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=N6zV1FbA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797857624;
-	bh=OvGtB4KhBZWDwkx+HhhXpS7mjCdbuuu4R0brbyVJNJ0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=N6zV1FbA9BhHnAaneF5R9InB9Meec0atC2ZNZN/C5rSNH9lwoX/A+Z7hdAFh7SFz2
-	 0/84p9JEUXIDlMv6DpKEHWYXuIVJ+xjZLjjmJ2TLsAOnoN4+pjdiXMTiTlEObjTlKQ
-	 KvkMTKsA4jlDGEJijSN/YJmsGvJR2hpv8zeXyAFGagar+bqQ8rPkloZsDcsPctppgF
-	 f/8pfEl6RbNadSro7O/JqnxJCsOx6tpXDwuI+B2rZDIRh5P/Is43sQdjfWrabxdCBd
-	 SqJYT4jKdaF/6Bfss+fgMn6OmnD38YgfxFMGRzwvv7x+SXqAU3FooBvCVg/p3Ad1jM
-	 zAsBOdemVRROw==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4E52D17E0E6F;
-	Mon, 21 Dec 2026 13:53:44 +0100 (CET)
-Message-ID: <671dbe1d-4a27-4133-9e2f-eb7e4e845156@collabora.com>
-Date: Mon, 21 Dec 2026 13:53:44 +0100
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=S40icM/c
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5678b92ac1so615306366b.0
+        for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 05:03:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797858234; x=1798463034; darn=lists.linux.dev;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9msFC5N+5rKKo73XBrG3mMr+sGRnSTdTAXCJ5WTY3so=;
+        b=S40icM/cQdzYSwUhv8MsE0WtWZOz4ABVyiO5nG+yus3eoiNvDd/fztx/BNuq/8JTdM
+         Q3Emhe6rtThNYaf2ArKCKPUIZaGsAX8mIHD0gxIszSWrW3a/w1NyXHee4jvo9vDSM8oL
+         1LySWvXxZy+TZxwyf9nSH73eV3YFPKRqpNFmHWKSX9lxbkONoglgIyDteUKAohjksnrp
+         WPbpaOaWlR65LwFxqfRjLQndDA6Ee1Ix3ttH7CIWbwfxkt+Ze0ObjubwstsjiZYFxXxD
+         ZcdHUAcSV/MSLIIaVjlU+kACQccHkWYSnboIBT2myAw9FIq4vMBq+dcR3f6OVPKGQcta
+         Fggg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797858234; x=1798463034;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9msFC5N+5rKKo73XBrG3mMr+sGRnSTdTAXCJ5WTY3so=;
+        b=tdk+5amCPkd4UuikgUHb+gkEwh5zgjYG8Qp5Efgt0U/yftXKlOkE6PSk5gpeQcCUFj
+         4FXWydCtXZxqS8qZdmycnGtoM3m23NuSM7apex8HMAHiwXlw17zBF07bsFzriW4TQ2QW
+         xGCbKpT+251C6u9v1AwFLMDt51QJA3UCS4jlFc00guJpmMZKyD3zPGSIqH1TmRZdJnii
+         +hGNO4CwAkYR/RgGQ5Po7XccAYIMLyuJBihgLv/1CfonlK9NrrNlIuQt4DH/8PW8tvBG
+         gCftMPhiKHH0Cypt9ZSGCh3KkxPeOf59zDnMs7w7aSUcqQk3L9CPfd3yq8hsZmf7qt5d
+         QRtQ==
+X-Forwarded-Encrypted: i=1; AL+hErHgsr9RIApIYOkJXRuayLrX0QVkgdgAEdyC3HjrkNFMjkFoq1ej3/9Q31hw9KJUFawmlUA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFyP6iAfz5H+EsXsWzi/Fd2RzXRt6MpuFoZrVxsoV804+MFb7dS
+	Z0I3HFT7cRjf9WD2h3iTjfuA9ho2Qw/jMjppO2SLMruUPQFMs8XtxbHn78EZZBMQdeI=
+X-Gm-Gg: AZFdTZc0Vlwnpv/wssLEHdZVW+LsN85F9ZEgHGiJ3w5Vwdn6jYjcnrPZIWPjnwdehAh
+	G9xt08dnQ1kHSjVIJ2jHJXQzSJulKyPizRSXkLf0Fa8mzLd1MMrx2QqJoSIkfIASsNxQ+28lQTx
+	/5SQxl7+DO4d0JWfbiZLHzeMSbHGbDbqxf1lgaqPfY4LTQtnBkiR4IZcGDnJWqLybhrQirvVFuh
+	dFsu7CTQJsa11H8+VUJkjhASby4sAN6I3u0MXFKsmYwLimGqVQnvK5gImzjSVOBj2nb38lbK1cF
+	AA0h9N1btnqh28McsIne5gB19CbE4Arbpbu9qjGW/Jp2ycqoy/y+0PGybCsQ3ZGLBmj2VyWFYpR
+	/q//zcXhP6XdBnRTEZ2NqsPA5kwwvVnWA2Mpucn2aQZanDD4C720eANF8Rk2EnX0DD2oauClHuI
+	o7RY2hQx0sH0bSEbxFbbA53LL2DXo9CfGdRVZ+1Im1U//odRtQ049J9OjmUwOLPF6A+gAR7d131
+	FLiuFVhyZJBFDnDp1hWHvhtnWFxhI2Ix8TpHWKBLDApXuKAnzTZ5V6zTHKFuF4BHmMtdzzIEoUu
+	ZVpqa9stZJJPW0vymnSZJqpPImWmWpXfSweAnjCDlrF2pi9J+dJeoZB1PK7a0i6Gu2kZ/sH/HVr
+	CixGgDXWVU5ushCvKG0pm
+X-Received: by 2002:a17:906:4fc8:b0:c52:750d:881c with SMTP id a640c23a62f3a-c599c71927bmr403249866b.42.1797858234032;
+        Mon, 21 Dec 2026 05:03:54 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3368sm170817966b.38.2026.12.21.05.03.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:03:53 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,140 +88,105 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] pmdomain: mediatek: add mt6768 support
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- Matthias Brugger <mbrugger@suse.com>, linux-pm@vger.kernel.org
-References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
- <20261216-6768-pd-v1-3-290fc3556bfb@protonmail.com>
- <9b703128-d239-40dc-89c8-6b979660106b@collabora.com>
- <CvvknyWU_lOe-UtlWPCs0RZiREBpCTSZ7pcuEDWfwe5Md4SVOLSPkji8ma8MSLIdtPvBZKysAMiz0CCaXIhb89ZqBd511qJxBvEkIKmd5sQ=@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <CvvknyWU_lOe-UtlWPCs0RZiREBpCTSZ7pcuEDWfwe5Md4SVOLSPkji8ma8MSLIdtPvBZKysAMiz0CCaXIhb89ZqBd511qJxBvEkIKmd5sQ=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 14:03:53 +0100
+Message-Id: <DNQFJY8OHF50.3G4H13IE2ZM6M@fairphone.com>
+Cc: <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Konrad Dybcio"
+ <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Dmitry Baryshkov"
+ <lumag@kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Robert
+ Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
+ <c43cb8fc-5cfb-4237-8746-4d5ae7cb6389@oss.qualcomm.com>
+ <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
+ <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
+In-Reply-To: <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
 
-On 12/21/26 12:43, Roman Vivchar wrote:
-> Hi Angelo,
-> 
-> On Monday, December 21st, 2026 at 1:36 PM, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
-> 
->> On 12/16/26 21:31, Roman Vivchar via B4 Relay wrote:
->>> From: Roman Vivchar <rva333@protonmail.com>
+On Mon Dec 21, 2026 at 1:35 PM CET, Konrad Dybcio wrote:
+> On 12/21/26 1:32 PM, Luca Weiss wrote:
+>> On Mon Dec 21, 2026 at 1:29 PM CET, Konrad Dybcio wrote:
+>>> On 12/18/26 5:39 PM, Luca Weiss wrote:
+>>>> Add a node for the DIV_CLK1 block found on the PMK8350. This clock
+>>>> output can be muxed on GPIO_01 (special function 1) or GPIO_03 (specia=
+l
+>>>> function 2).
+>>>>
+>>>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+>>>> ---
+>>>>  arch/arm64/boot/dts/qcom/pmk8350.dtsi | 10 ++++++++++
+>>>>  1 file changed, 10 insertions(+)
+>>>>
+>>>> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot/d=
+ts/qcom/pmk8350.dtsi
+>>>> index 565752af2204..b846af3f5ec3 100644
+>>>> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>>> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>>> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
+>>>>  			status =3D "disabled";
+>>>>  		};
+>>>> =20
+>>>> +		pmk8350_clkdiv1: clock-controller@5e00 {
+>>>> +			compatible =3D "qcom,spmi-clkdiv";
+>>>> +			reg =3D <0x5e00>;
+>>>> +			#clock-cells =3D <1>;
+>>>> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer */
+>>>> +			clock-names =3D "xo";
 >>>
->>> Add support for mt6768 SoC power domains. IFR (INFRA) and DPY (DDRPHY)
->>> domains are not included since Linux must never touch them.
+>>> I think we can skip the -names here in bindings
 >>>
->>
->> Is INFRA just a power domain with MTK_SCPD_ALWAYS_ON cap?
-> 
-> No, as far as I remember, even adding this power domain with this flag
-> or pd_ignore_unused would make the device hang. I think it's controlled
-> by SPM anyway, so linux shouldn't know about it.
-> 
-
-Linux should know about everything - but okay this is one of those exceptions that
-can be made. Let's leave it out.
-
->>
->>> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
->>> ---
->>>    drivers/pmdomain/mediatek/mt6768-pm-domains.h | 265 ++++++++++++++++++++++++++
->>>    drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
->>>    2 files changed, 270 insertions(+)
+>>>> +			qcom,num-clkdivs =3D <1>;
 >>>
->>> diff --git a/drivers/pmdomain/mediatek/mt6768-pm-domains.h b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
->>> new file mode 100644
->>> index 000000000000..f147fc33d418
->>> --- /dev/null
->>> +++ b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
->>> @@ -0,0 +1,265 @@
->>> +/* SPDX-License-Identifier: GPL-2.0-only */
->>> +
->>> +#ifndef __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
->>> +#define __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
->>> +
->>> +#include <dt-bindings/power/mediatek,mt6768-power-controller.h>
->>> +#include <linux/soc/mediatek/infracfg.h>
->>> +#include "mtk-pm-domains.h"
->>> +
->>> +/* Bus protection masks */
->>> +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP1	BIT(7)
->>> +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP2	(BIT(3) | BIT(4))
->>> +#define MT6768_TOP_AXI_PROT_EN_1_MD1_STEP2	BIT(6)
->>> +
->>> +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP1	BIT(13)
->>> +#define MT6768_TOP_AXI_PROT_EN_1_CONN_STEP1	BIT(18)
->>> +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP2	(BIT(14) | BIT(16))
->>> +
->>> +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP1	(BIT(19) | BIT(20) | BIT(30) | BIT(31))
->>> +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP2	(BIT(16) | BIT(17))
->>> +#define MT6768_TOP_AXI_PROT_EN_MM_STEP3		(BIT(10) | BIT(11))
->>> +#define MT6768_TOP_AXI_PROT_EN_MM_STEP4		(BIT(1) | BIT(2))
->>> +
->>> +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP1	BIT(25)
->>> +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP2	(BIT(21) | BIT(22))
->>> +
->>> +#define MT6768_TOP_AXI_PROT_EN_1_ISP_STEP1	BIT(20)
->>> +#define MT6768_SMI_COMMON_CLAMP_ISP		BIT(2)
->>> +
->>> +#define MT6768_TOP_AXI_PROT_EN_1_CAM_STEP1	(BIT(19) | BIT(21))
->>> +#define MT6768_TOP_AXI_PROT_EN_CAM_STEP2	BIT(20)
->>> +#define MT6768_SMI_COMMON_CLAMP_CAM		BIT(3)
->>> +
->>> +#define MT6768_TOP_AXI_PROT_EN_1_VENC_STEP1	BIT(31)
->>> +#define MT6768_SMI_COMMON_CLAMP_VENC		BIT(4)
->>> +
->>> +#define MT6768_TOP_AXI_PROT_EN_1_VDEC_STEP1	BIT(30)
->>> +#define MT6768_SMI_COMMON_CLAMP_VDEC		BIT(1)
->>> +
->>> +static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6768[] = {
->>> +	BUS_PROT_BLOCK_INFRA, BUS_PROT_BLOCK_SMI
->>> +};
->>> +
->>> +static const struct scpsys_domain_data scpsys_domain_data_mt6768[] = {
->>> +	[MT6768_POWER_DOMAIN_MD1] = {
->>> +		.name = "md1",
->>> +		.sta_mask = PWR_STATUS_MD1,
->>> +		.ctl_offs = 0x320,
->>> +		.ext_buck_iso_offs = 0x398,
->>> +		.ext_buck_iso_mask = BIT(0),
->>> +		.pwr_sta_offs = 0x180,
->>> +		.pwr_sta2nd_offs = 0x184,
->>> +		.sram_pdn_bits = 0,
->>> +		.sram_pdn_ack_bits = 0,
->>
->> Those zero values can be simply omitted (so just remove both sram_pdn_bits,
->> sram_pdn_ack_bits).
->>
->> Now, if there is no SRAM power setting, are you sure that the MD1 and CONN domains
->> should really use the generic power sequence?
-> 
-> Conn.. I think so. It works fine here. Modem was correctly flagged by
-> sashiko. I will fix it in v2.
-> 
->> That's a bit strange... and also, this SoC is modern enough that *may* actually
->> enable the modem power domain through a secure call - are you sure that there's
->> no SMC for that?
-> 
-> mt6768 is kind of weird, it's not really modern, but they just keep
-> recycling it. Please take a look at DT series [1], which says that all
-> users must install custom TF-A (which has relaxed devapc) and U-Boot.
-> This is the best approach to avoid in-kernel hacks with 4.14-era TF-A
-> on these devices.
-> 
+>>> This should be a hardware fact (# of instances of this block)
+>>=20
+>> Are you suggesting to update the bindings and driver? Both are a
+>> requirement by bindings+driver currently.
+>
+> We can surely drop the -names requirement (as it doesn't impact
+> anyone) and use index-based lookup (since there's only one input
+> clk that's trivial)
+>
+> For the other property, it seems like there are no in-tree users
+> of this anyway, so perhaps we should just add another compatible
+> (pmk8350-spmi-clkdiv or what have you) and not require it there.
 
-I did, and I replied to you already on that one ;-)
+Looking at the .FLAT file for pm8150 (which has DIV_CLK1 0x5b00 and
+DIV_CLK2 0x5c00), I think it would even be reasonable to have two
+devicetree nodes for it, as it's probably just hardware copy-paste. And
+I'm guessing they're just completely indepent clocks with no need to
+manage two clocks from within the same driver.
 
-Let's try to do things properly as much as possible.
+Or otherwise have it like the PMIC GPIO driver, a one-line compatible
+entry that defines the number of GPIOs on a given PMIC. We could have
+the same here.
 
-Cheers,
-Angelo
+Most PMICs seem to have DIV_CLK1 only also.
+
+Regards
+Luca
+
+>
+> We can then probably drop the generic compatible given it was
+> never exercised.. Krzysztof?
+>
+> Konrad
+
+
