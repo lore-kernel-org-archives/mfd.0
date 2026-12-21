@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862586;
-	b=p2TwjfwewMmVd9PCnxEVMaGi2xexAJP0u9is0iyg+LU0bJJ0NauxxBvHbbMab88JTat8
-	 oRz9OGLtqIGcYCMeRz1W0ihI4yHGD8GBrJmGw9IfJ9UmLlW9ZmHyzQgXhH/zahpaTclra
-	 zjE4cAsCP8834R83GPiwirhhVzuOcVDJysHxDbHcF/V7wAnRaIOdSkyNiSR7tCCuYdMUk
-	 1FSeKeCnuL6Hzqsr9XgsRRGSc5AzNqgIj2BrZYMqF4giFAgK8lWwNkwNpUdYWW35OHOeT
-	 BJTs3uY9mUmMFWhY/HEMooptDLOy3FlXR3VECVpLIjUwcUf/y7vS2E9utWDx5qsmdtg==
+	t=1797866351;
+	b=d+Kd7LZ9rn89/t29iIoBMEkCPtkfJ65eCH/XDW7wSshqMa6HNoeeg2YgiCgs7OKaYgg7
+	 nMf4kx5rhD0+maifZSrBeS2Kz26KRHEGv9A2lYO9eTAj+dN84w3mH0/sSEtrhYFqH70uo
+	 jJbzsDHR63AZZyANChMFyT1F59tl69wNg4eLrrLnvzNzPsMH2DdPZWU6O62DyuOPejDEk
+	 H1V5pPpjPlqjizkHc1ftHe+fx2/UqgN4bjzypG3RDHWPYjyJMfocxeSS7D3ZgiN4ra808
+	 o/Q1NgJPPdKd9zfHSpGIs2w8pQ1FaklgIWD5uSMlRnESDhJ3cTKd7MblFdDHXG9W8UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862586;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bqEt+UQlKexcanGjLBC94uyX5jsK8Iv49rmLAPfJDT4=;
-	b=rMQiqOfqVAAJs6myyaxzao3tpWmpgUbs0N4f+PUwp4kVLq5Ez1wJ45dmynWc2PHqexLG
-	 V07OW2/am/9xayN2xb4cVYePBbt5JVG/Bn/xDxNSTU3PmikfQbRmle1UjuR48eHlZRoJi
-	 FdijKyxWTDvyWWdM9mYW+VglZbKsb28RELRweUfGxFtFjw1v3LsVNWIl5L3oRvchSjgFn
-	 jtw2YzRWpQOCE8FGGYBmVGblumfOtVBIicVHZu9HYMypNJSGhWS56Yo5MJVrtWJF0uJbs
-	 0E6aVf/fgmm2sZN6hIBj8/3fLCvlTlt8PVvjwqjd9rLCjb37+/6OH/cYSMc7bCua/zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866351;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=f/+1vecAZuBtVVyNIx8+0/F10/hhdCZT32frTD0ypsM=;
+	b=3WTBzm5WqJIdr7u0ZxWJq+syRKbLgvvRGE3oA8z8MpLkSwshLSpjvdpJb4A/TcEVOXWq
+	 On/pStwtKF7Hek2Jsr3SoWp3ujvTdRdVf53VR3A01BTBBR2ziZYHwj8bPb/qxRqR+pw0K
+	 zaS4537/E7sJQIvKyIm8viemMl1Fecd9pqBNN/C0vc98QNiDJfRIBSBScrP7Ozp4eJ87C
+	 YpW+MLcyFj0BfTviVYNfWzh7cR1dG8p81WAnVh/och5UTt7/CQjJJuQa1ZiqOF5O3Ws3H
+	 Qsr2uKJwNztbjCy6lF+/sEitE2hfYpPR+6nw7On5UbgmV/rHUSJDoc8yJMRSRgVuzsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plg7DMA4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kI9mhHv2;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66547606A31A;
-	Mon, 21 Dec 2026 14:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8933C606A333
+	for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 15:19:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8933C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Plg7DMA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88FDF1F000DA;
-	Mon, 21 Dec 2026 14:16:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862586;
-	bh=bqEt+UQlKexcanGjLBC94uyX5jsK8Iv49rmLAPfJDT4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Plg7DMA4/arJqslbMSn5kMBsN55CUC9S7VMSE4PfcuoWaJJfj6cCKvxuioaD1jGkv
-	 R/XAGnDHyHo7UApiCRLau++PM1KTgn0+qI7KntG2gv0GK2LTX+5ngeV1nWNnvRiYq+
-	 57HJKlv1d9njJ3GEJSEnR7cwI9BdAFAL/xkhWvMwhwW2b83j1mNuumcPWuk3fhq+Ze
-	 uSFhg8vPIW+5m5La8UlKIPAK4cnIR086HilNe7xm/8yYQ4FVVGyb9ZD4bXiqWrAm3k
-	 e5vGCy5mHqkTCBpE7v5NlEjGRpKyQmlDv4GtGN9t5Z8exFBV8l3vEb8YUrcnRAq0cz
-	 mr4rF4/aElExQ==
-Message-ID: <19c7e554-4c7f-4d12-8a3e-068e0331254d@kernel.org>
-Date: Mon, 21 Dec 2026 15:16:20 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kI9mhHv2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797866350; x=1829402350;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=f/+1vecAZuBtVVyNIx8+0/F10/hhdCZT32frTD0ypsM=;
+  b=kI9mhHv21VxcsFNbq7546y555ISWcAUDftqUvv6i5Xm+WneyOrQ4Dplq
+   i3f6pMdWFllW2Sbe7EOgaxe+wFmYvBZopPTnF8Clz1Bwid2oJtlN2b368
+   RFWT6rvCWXbcqjlu4ti4hd2jacHQ8RJTkQXPm5wI/LScyxY9WV8ozAe5z
+   rqXE4xAQsV39mOtpO8qAa3g8jh3ZAbzn8i1jlvrHwFPXCzkNCYMRM4HGi
+   JcP73qmNg5QIuVsQQcWq2ly3VgH/S6J4PFeq60T/lmZJxZebG220Jaifo
+   SCrPnqjGLbHXltr31uN1eXNKZZu77FBrFoBSZwVFhK4S/cYAt9B1rJ+ev
+   w==;
+X-CSE-ConnectionGUID: 6ZpRV7xARiu+ApbFL03ZIQ==
+X-CSE-MsgGUID: iP0+m6xFQB6iG5ySGv+ucQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6920955"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6920955"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 07:19:10 -0800
+X-CSE-ConnectionGUID: lZNKB6cYTryzyCGCYWWmKQ==
+X-CSE-MsgGUID: iMWYAC1ATF+D41mLsukIeA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18841140"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 21 Dec 2026 07:19:05 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id AAEA099; Mon, 21 Dec 2026 16:19:04 +0100 (CET)
+Date: Mon, 21 Dec 2026 16:19:04 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Andrey Derkach <gabin278@gmail.com>
+Cc: David Heidelberg <david@ixit.cz>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH 1/3] usb: typec: qcom: gen1: Report a partner attached
+ before toggling
+Message-ID: <aylDaN-fT7JreoI8@black.igk.intel.com>
+References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
+ <20261221093520.3310571-1-gabin278@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -51,79 +97,44 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] dt-bindings: mfd: Describe Samsung S2MPB02
-To: jiangtianyou189@gmail.com, lee@kernel.org, broonie@kernel.org,
- krzk+dt@kernel.org, robh@kernel.org, andre.draszik@linaro.org,
- conor+dt@kernel.org, lgirdwood@gmail.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- dsankouski@gmail.com
-References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
- <20261221-regulator-s2mpb02-v4-2-23b95da1b2c9@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261221-regulator-s2mpb02-v4-2-23b95da1b2c9@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221093520.3310571-1-gabin278@gmail.com>
 
-On 21/12/2026 14:27, Jiang Tianyou via B4 Relay wrote:
-> From: Jiang Tianyou <jiangtianyou189@gmail.com>
+On Mon, Dec 21, 2026 at 11:35:18AM +0200, Andrey Derkach wrote:
+> gen1_typec_start_toggling() disables the Type-C block and enables it
+> again, but a PM660 that sees a partner across that keeps CC_ATTACHED and
+> raises no interrupt. If TCPM already saw that CC while it was not
+> toggling, it then waits in TOGGLING for an event that never comes: no
+> partner and no PD contract until the cable is replugged.
 > 
-> Describe the PMIC at its shared I2C address, including its interrupt,
-> two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
-> flash LED outputs.
+> This happens when the port is registered with a cable plugged in and
+> the CC comes back during the port reset, for example because the
+> charger driver, which probes right after the port, rewrites the power
+> role command bits. On a Mi 9 SE it happened on both reloads of the
+> driver with a USB cable attached.
 > 
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> Read TYPEC_STATUS_4 after enabling the block and call tcpm_cc_change()
+> when a partner is already attached.
+> 
+> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
 > ---
->  .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 128 +++++++++++++++++++++
->  1 file changed, 128 insertions(+)
+> The change from my 19 Dec reply to 06/12, as a patch.
 
-Four versions within two or three days. It seems we need to stop
-reviewing and give you time.
+What are you referring to here? You should give a link to the patch in
+lore.kernel.org.
 
-Best regards,
-Krzysztof
+>  .../typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c   | 15 +++++++++++++++
+
+This look like the kind of crap that some of the LLMs generate. I sure
+hope you have actually compiled and tested this. This patch does not
+apply to any tree.
+
+Please start again. Use git tools to format and send your patches.
+Don't forget to include a proper changelog. I would also like to see a
+cover-letter since this series has multiple patches in the series.
+
+Thanks,
+
+-- 
+heikki
