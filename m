@@ -1,44 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857045;
-	b=NjeMiWA8MjSdkI3/GTzsrAdxMy/kLSE8A/9ujoDouel/5wiNBij7YXh0i5GIBgGF/zuT
-	 JbFTPp5esh2qPpmQVX8u4CxK5CYk3vt8joAvaUy7Fj9qOK+h1ewbSNfWiEocCk+WQH+SG
-	 TkUVPVQXcVLy+BshxseNQaqzWjVFDJYVhxltz83tjR/Wsg/Rli2HSG90Fy83mPepK5Zqn
-	 zCT4JYDEsGES5FJddbEGKlUlNjTGWMeqU11Bpqr1OifmgxTzg2OC6u32ChJ28H+MFgvcF
-	 BNW5qnIocXpiM4vDuNEJqNBNrFAtP91k36Pa9JsCKLZuUodVYZw0RVq5fxEfHDbjLdA==
+	t=1797857627;
+	b=lpwu4XB0zIutQxDr10gTxdIXt58tbrEg7AReC9tHNxGmLlELaBa9o6pB+OJD6xY5g0pB
+	 k6dlapZFm5EEiW4Q9KMpcFJfALej/an0zX+alffITFSfvCbKsZQwo1EbJ7As/7a3flpM2
+	 h4ox5qJJC7AxDZJTHJ3kAiQeHz22NdRziqd/r4nM/8JfAvZ+46ZP1ECeOjXwKxq0Rq9tY
+	 41frZQ+U/YLP482RJvLzf6guv5j2dAaOD0GRTY60sEWERbnYA7P1UcD3qpFV4E8+4dXL1
+	 4+sFHsn91yT6bINCGGT0BJnxLOrsJpk/3ufeP97KLWQeaOgbcZqBAFnEK6wfqulkS4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857045;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=oVlW7isj06C4YzP0Htk29Ws3RxCAuFWNIRaKJWLBImQ=;
-	b=FOCowEmE42ACjGJ5IfwdYM/yD1aO2St/lHKCv/eeMIjcAlWOUueHG5Ew4qhuwcVfl+NJ
-	 NjUt5ov4UsIVDA9BC5BQ/zRYbKGKTn8jRPphd51fFhvFMndvQ6Ve/vG4FYIClx9QDaI3q
-	 k87OOvfvU3wANvCYOT/8qHe85xUjSENOpANXYUi53dHN1o8ZvKnQzqT4i+Vop/Wjdc9+N
-	 QudfVwNTfZ2NKTrtzBkWhjTFIjJEdrs3alye4CC0QK+6Q0EYhQeIxpQDOAErmDl+gI9EG
-	 7tSX3QW/aQJH2QHeFCWCjuw1HLy4ydDS+qL12oK6xrRU6B10hxzjciAgOpq59L7aCIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857627;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3SoIsFokdjwjFxSw8KhImDYertxDXqpPIEEn0GqBS4w=;
+	b=snxohGqr2/ZaTTrCKFL5nLOtV9uQjpOSgzSd8bFHRZtwd8tK1iqmFa+ylXWMSrYz2gzP
+	 v0DxnK773BVbN8Z4lzpQOVgnjC/UcPp7gxGLwHr6+/3UWxum+36d6wTrBNAv3XpSLvS6Y
+	 G+LG6dMhIjm4U+o/xIM0H1IxahYoiDcnk04M4y7lYLows6ApAnC8ADrmkiB5hq7ZcrMJ1
+	 5LliJ5OtcB9DwjmR0QH/XFGrPwxnx1rFnEWM9h6ocgb+0UzQ/0bZXimMoRBpSHFYX751o
+	 3kEoQe12z+dxWVzk47A+/YSK5w0gP9O8W1/UH82rcx/7vfiI6QoxgrI8OpGF2PWIXFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ND8Z1S+N;
-	arc=none smtp.remote-ip=160.236.53.28
-Received: from mail-m1602365328.xmail.ntesmail.com (mail-m1602365328.xmail.ntesmail.com [160.236.53.28])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=N6zV1FbA;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444CD606A333;
-	Mon, 21 Dec 2026 12:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 444CD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7806D606A31A
+	for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 12:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7806D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ND8Z1S+N
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71b305bb3;
-	Mon, 21 Dec 2026 20:43:53 +0800 (GMT+08:00)
-Message-ID: <965821e1-e0c3-49ac-bccb-9acf442a1d87@rock-chips.com>
-Date: Mon, 21 Dec 2026 20:43:52 +0800
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=N6zV1FbA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797857624;
+	bh=OvGtB4KhBZWDwkx+HhhXpS7mjCdbuuu4R0brbyVJNJ0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=N6zV1FbA9BhHnAaneF5R9InB9Meec0atC2ZNZN/C5rSNH9lwoX/A+Z7hdAFh7SFz2
+	 0/84p9JEUXIDlMv6DpKEHWYXuIVJ+xjZLjjmJ2TLsAOnoN4+pjdiXMTiTlEObjTlKQ
+	 KvkMTKsA4jlDGEJijSN/YJmsGvJR2hpv8zeXyAFGagar+bqQ8rPkloZsDcsPctppgF
+	 f/8pfEl6RbNadSro7O/JqnxJCsOx6tpXDwuI+B2rZDIRh5P/Is43sQdjfWrabxdCBd
+	 SqJYT4jKdaF/6Bfss+fgMn6OmnD38YgfxFMGRzwvv7x+SXqAU3FooBvCVg/p3Ad1jM
+	 zAsBOdemVRROw==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4E52D17E0E6F;
+	Mon, 21 Dec 2026 13:53:44 +0100 (CET)
+Message-ID: <671dbe1d-4a27-4133-9e2f-eb7e4e845156@collabora.com>
+Date: Mon, 21 Dec 2026 13:53:44 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -49,80 +62,138 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 5/5] arm64: dts: rockchip: add PWM nodes to RK3576 SoC
- dtsi
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
- mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
- <20261221093424.3662272-6-damon.ding@rock-chips.com>
- <sashiko-outbox-281359@kernel.org>
+Subject: Re: [PATCH 3/3] pmdomain: mediatek: add mt6768 support
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ Matthias Brugger <mbrugger@suse.com>, linux-pm@vger.kernel.org
+References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
+ <20261216-6768-pd-v1-3-290fc3556bfb@protonmail.com>
+ <9b703128-d239-40dc-89c8-6b979660106b@collabora.com>
+ <CvvknyWU_lOe-UtlWPCs0RZiREBpCTSZ7pcuEDWfwe5Md4SVOLSPkji8ma8MSLIdtPvBZKysAMiz0CCaXIhb89ZqBd511qJxBvEkIKmd5sQ=@protonmail.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <sashiko-outbox-281359@kernel.org>
+In-Reply-To: <CvvknyWU_lOe-UtlWPCs0RZiREBpCTSZ7pcuEDWfwe5Md4SVOLSPkji8ma8MSLIdtPvBZKysAMiz0CCaXIhb89ZqBd511qJxBvEkIKmd5sQ=@protonmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa298a13b5f03a8kunmfc42b7ef2183fc
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0NMVk9DGB1DGEgaSkNJSlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=ND8Z1S+NGbkQPSUoQt5H04KVbto4hooE+ix8TLFpoVjIKP7lMUi4SKGjwhsAAJ/BGK9CeJL+yzAYOf7Esv7Ft9ynG9yD+6vsHXt3QoPZlzpKTkZtqt2XKvbtXId6LVCBat48Ourkw7ts+l5BmYuO6wgUgZkHe7JQ/NTCuU16WmA=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=oVlW7isj06C4YzP0Htk29Ws3RxCAuFWNIRaKJWLBImQ=;
-	h=date:mime-version:subject:message-id:from;
 
-On 12/21/2026 5:44 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] arm64: dts: rockchip: RK3576 PWM rc clocks orphaned at 0 Hz
-> --
+On 12/21/26 12:43, Roman Vivchar wrote:
+> Hi Angelo,
 > 
-> commit c941963eaf1f498d6fb32a51d898f855787e2a4d
-> Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> On Monday, December 21st, 2026 at 1:36 PM, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
 > 
-> arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
+>> On 12/16/26 21:31, Roman Vivchar via B4 Relay wrote:
+>>> From: Roman Vivchar <rva333@protonmail.com>
+>>>
+>>> Add support for mt6768 SoC power domains. IFR (INFRA) and DPY (DDRPHY)
+>>> domains are not included since Linux must never touch them.
+>>>
+>>
+>> Is INFRA just a power domain with MTK_SCPD_ALWAYS_ON cap?
 > 
-> This commit adds the 16 PWMv4 channel controller nodes across PWM0, PWM1,
-> and PWM2 to the RK3576 SoC devicetree.
-> 
->> diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
->> index 9d9e9d7868a0b..aedd655b5609c 100644
->> --- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
->> +++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
->> @@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
->>   			status = "disabled";
->>   		};
->>   
->> +		pwm0_2ch_0: pwm@27330000 {
->> +			compatible = "rockchip,rk3576-pwm";
->> +			reg = <0x0 0x27330000 0x0 0x1000>;
->> +			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
->> +				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
->> +			clock-names = "pwm", "pclk", "osc", "rc";
-> 
-> [Severity: Medium]
-> Will the rc clock source work here when CLK_PMU1PWM_RC, CLK_RC_PWM1, and
-> CLK_RC_PWM2 are orphaned at 0 Hz?
-> 
-> In drivers/clk/rockchip/clk-rk3576.c, all three gates name clk_pvtm_clkout
-> as their parent, which is not registered in the clock driver or the
-> devicetree, so clk_get_rate() returns 0.
-> 
-> If a board sets rockchip,clk-src = "rc", rockchip_pwm_v4_set_clk_src()
-> uses it as ddata->core, and rockchip_pwm_v4_round_wf_tohw() rejects every
-> non-zero PWM period with -EINVAL.  rockchip_pwm_v4_read_wf() also records
-> a zero rate, so active channels are reported as disabled.
-> 
-> Should clk_pvtm_clkout be defined or the parent of these three gates
-> fixed in clk-rk3576.c before wiring them up as the rc clock input?
+> No, as far as I remember, even adding this power domain with this flag
+> or pd_ignore_unused would make the device hang. I think it's controlled
+> by SPM anyway, so linux shouldn't know about it.
 > 
 
-The missing clk_pvtm_clkout parent is a pre-existing clk-rk3576.c
-issue and should be fixed in a separate commit; it is out of scope
-for this series.
+Linux should know about everything - but okay this is one of those exceptions that
+can be made. Let's leave it out.
 
-Best regards,
-Damon
+>>
+>>> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+>>> ---
+>>>    drivers/pmdomain/mediatek/mt6768-pm-domains.h | 265 ++++++++++++++++++++++++++
+>>>    drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
+>>>    2 files changed, 270 insertions(+)
+>>>
+>>> diff --git a/drivers/pmdomain/mediatek/mt6768-pm-domains.h b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
+>>> new file mode 100644
+>>> index 000000000000..f147fc33d418
+>>> --- /dev/null
+>>> +++ b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
+>>> @@ -0,0 +1,265 @@
+>>> +/* SPDX-License-Identifier: GPL-2.0-only */
+>>> +
+>>> +#ifndef __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
+>>> +#define __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
+>>> +
+>>> +#include <dt-bindings/power/mediatek,mt6768-power-controller.h>
+>>> +#include <linux/soc/mediatek/infracfg.h>
+>>> +#include "mtk-pm-domains.h"
+>>> +
+>>> +/* Bus protection masks */
+>>> +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP1	BIT(7)
+>>> +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP2	(BIT(3) | BIT(4))
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_MD1_STEP2	BIT(6)
+>>> +
+>>> +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP1	BIT(13)
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_CONN_STEP1	BIT(18)
+>>> +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP2	(BIT(14) | BIT(16))
+>>> +
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP1	(BIT(19) | BIT(20) | BIT(30) | BIT(31))
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP2	(BIT(16) | BIT(17))
+>>> +#define MT6768_TOP_AXI_PROT_EN_MM_STEP3		(BIT(10) | BIT(11))
+>>> +#define MT6768_TOP_AXI_PROT_EN_MM_STEP4		(BIT(1) | BIT(2))
+>>> +
+>>> +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP1	BIT(25)
+>>> +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP2	(BIT(21) | BIT(22))
+>>> +
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_ISP_STEP1	BIT(20)
+>>> +#define MT6768_SMI_COMMON_CLAMP_ISP		BIT(2)
+>>> +
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_CAM_STEP1	(BIT(19) | BIT(21))
+>>> +#define MT6768_TOP_AXI_PROT_EN_CAM_STEP2	BIT(20)
+>>> +#define MT6768_SMI_COMMON_CLAMP_CAM		BIT(3)
+>>> +
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_VENC_STEP1	BIT(31)
+>>> +#define MT6768_SMI_COMMON_CLAMP_VENC		BIT(4)
+>>> +
+>>> +#define MT6768_TOP_AXI_PROT_EN_1_VDEC_STEP1	BIT(30)
+>>> +#define MT6768_SMI_COMMON_CLAMP_VDEC		BIT(1)
+>>> +
+>>> +static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6768[] = {
+>>> +	BUS_PROT_BLOCK_INFRA, BUS_PROT_BLOCK_SMI
+>>> +};
+>>> +
+>>> +static const struct scpsys_domain_data scpsys_domain_data_mt6768[] = {
+>>> +	[MT6768_POWER_DOMAIN_MD1] = {
+>>> +		.name = "md1",
+>>> +		.sta_mask = PWR_STATUS_MD1,
+>>> +		.ctl_offs = 0x320,
+>>> +		.ext_buck_iso_offs = 0x398,
+>>> +		.ext_buck_iso_mask = BIT(0),
+>>> +		.pwr_sta_offs = 0x180,
+>>> +		.pwr_sta2nd_offs = 0x184,
+>>> +		.sram_pdn_bits = 0,
+>>> +		.sram_pdn_ack_bits = 0,
+>>
+>> Those zero values can be simply omitted (so just remove both sram_pdn_bits,
+>> sram_pdn_ack_bits).
+>>
+>> Now, if there is no SRAM power setting, are you sure that the MD1 and CONN domains
+>> should really use the generic power sequence?
+> 
+> Conn.. I think so. It works fine here. Modem was correctly flagged by
+> sashiko. I will fix it in v2.
+> 
+>> That's a bit strange... and also, this SoC is modern enough that *may* actually
+>> enable the modem power domain through a secure call - are you sure that there's
+>> no SMC for that?
+> 
+> mt6768 is kind of weird, it's not really modern, but they just keep
+> recycling it. Please take a look at DT series [1], which says that all
+> users must install custom TF-A (which has relaxed devapc) and U-Boot.
+> This is the best approach to avoid in-kernel hacks with 4.14-era TF-A
+> on these devices.
+> 
 
+I did, and I replied to you already on that one ;-)
+
+Let's try to do things properly as much as possible.
+
+Cheers,
+Angelo
