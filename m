@@ -1,59 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853776;
-	b=bDFl6zXHgkRKfwtoUerUFgd35kN3AOxxT87U4Pvf82DKvChG0tdk7m21Ff/cwHk1qC0d
-	 01+LLD3a9KSL+HaiEwSH9Fi3FQZ/LyuHJmrhMVGb+8VRhza3KyxJRV17TvjK6f3VezSHS
-	 D/Aaticjt8rMvDWEvNkVJK0dkov9OYZwYRR1zX+ZS3vi72FejDrn+4xXMlABlwDHntTVm
-	 GFPtGmdWhqsSi9QFzeU8vTheRvjxisKL87vJSvzqjMj8TovTEAhdfMDgy8+5qby8D9qME
-	 wHoFr3u0gmoqKfGw6Tajr1s6aQkDs6asBoNfO79kS+tvWKKQroBVapGIAfzCUgw99gg==
+	t=1797855195;
+	b=DqzdWMeQhnC29LIn8Ym4bc2kPdtvOzhDnUqmQZHJaoVlvaFK+NBCSZ40W//RKL8PClJY
+	 6BWfmj7NHX6uSnuWaQu+1cbRXKRgM3eyhXkAubQOp4oA6DhV/jI8UO0IjPnnTcZG01mRH
+	 gcNPHzfYcRs7KQdhK55/0ocKQkTUy8ibT6ioQVLPoySMQi0cYQWl36pToaGb31/GH1aAq
+	 Tr6Gf2ge1inm4fWB7kqRu+0PJ85fSlL6UH8mWDR2MdFe3lc+Hat8u7oFye3jxDfrNlNv/
+	 0gsvxBdYoqOW96FV50hSlgPi04VoZ1/cU4aEu4PNTF2HMn6OaprXLMYmLJbGmJEJmbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853776;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9xx5xRQl2xQNJCM0I+wfrkDVRZVFme1glWN7c0remd4=;
-	b=jm6Z5SIbDVZpBb0bk9NaHymZcdXCy4S94Vln5gfArsEtt1lnLnqUHjwwTILBKv+FSX58
-	 lWL8G3mqs9QrNx+OnEG65I/u7G+DW3GrP/XhJxXcBFLrmtqAm17DHrJbFUNWmJ7CiRRwy
-	 dPdxlVpl9TsxRfX4hOT7gvCYf5B3rcokx61COXV+NOoOeoXY7sNWGOPxnSwnltLY2ckXl
-	 52BYlCAKZ+u5QuF25eWVgTEfk9cjDXlyKvQF+uYjSt28+nj5+N/S6YB0OymKILsos/svs
-	 XjSt1MRL74CNbzfxMB9hu3x4NWctaXk6zpQYJd6ZU6YKhkxyMLkvMmWSBUogbal53iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855195;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=ee8e6YgXEPm4IgWrhDqMIIeVYVgJlFqsGo0q5RWW0Cs=;
+	b=xq/rApfAcXvFN020t112buXaPyDWYNetzUXAGiV9ZHC84Po1SfiI9Fk/o5kAKtD2gSIP
+	 OS8atvYHj2vcicWCLiLpKNLOvd8hqaX6SZJoQB9YcFbNLg/I14JRbs2DkPmVGA2O5gT18
+	 2C5WJNLeaYTop5wnE6OuHMKVq2EF8t/X7KwPcn1JmHZnxJCQkWoCAwCkt3hNhG94kPxN9
+	 O6NdGilkBfplBnd10eOfMexdp7iYevaZicv04KsybhvObX87qjGyZjAue20xdrmZRrCmT
+	 TOBQ2hpg5ySPbjpvjUfqMH+7b63zeJ8DF6kW39oGKpqAZmO97Rns/bpujxKLKg3zCMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMIJ6nAR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=TnFdrTH6;
+	arc=none smtp.remote-ip=160.236.53.216
+Received: from mail-m16023653216.xmail.ntesmail.com (mail-m16023653216.xmail.ntesmail.com [160.236.53.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71819606A333;
-	Mon, 21 Dec 2026 11:49:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816B2606A332;
+	Mon, 21 Dec 2026 12:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816B2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMIJ6nAR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2D41F000D9;
-	Mon, 21 Dec 2026 11:49:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853776;
-	bh=9xx5xRQl2xQNJCM0I+wfrkDVRZVFme1glWN7c0remd4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WMIJ6nAR0qpQVWGysJZe6ks3R4qmxoDNmTiCOU9AxTwZtpl1mPZ6DodxEIj1QML9o
-	 cKXPpImktNnNp4IZvWGXbKiEVyejQeoKROV6/DQyfW+6keCZJjGRI2u9uiLlCbvEdc
-	 m/FE8xTLQEyywlWHrI6BMd9sPTQMeH+M6qPM6HwmtEhg+81kYqJIQF2VNB8YixNK5Z
-	 EAWtkoc8OL2+Jd4pxrOnGNClon+jii1ob841ERfhCkEhuG88tVSNVgqMS7otY35Y4y
-	 goYkFGSn/8ntvbD08e+pglSxvOPwOyWG3NvinDo46BqfFkqxbhuaeznnqxnVkSNSlQ
-	 758Qp1Axlqz+Q==
-Date: Mon, 21 Dec 2026 12:49:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Tyler Baker <tyler.baker@oss.qualcomm.com>, 
-	devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev, linux-clk@vger.kernel.org, 
-	Brian Masney <bmasney+clk@redhat.com>, Lee Jones <lee@kernel.org>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: clock: qcom: rename the Seca TCSR
- clock controller compatible
-Message-ID: <20261221-faithful-primitive-mongrel-e752fc@quoll>
-References: <20261218-seca-tcsrcc-fix-name-v2-0-b2c23a755b4d@oss.qualcomm.com>
- <20261218-seca-tcsrcc-fix-name-v2-1-b2c23a755b4d@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=TnFdrTH6
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71b249511;
+	Mon, 21 Dec 2026 20:13:02 +0800 (GMT+08:00)
+Message-ID: <6f83f360-9c42-4c8a-9f82-3fc50c55b1d1@rock-chips.com>
+Date: Mon, 21 Dec 2026 20:13:02 +0800
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -63,33 +48,180 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-seca-tcsrcc-fix-name-v2-1-b2c23a755b4d@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 3/5] pwm: rockchip: Add support for PWMv4
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+ mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
+ <20261221093424.3662272-4-damon.ding@rock-chips.com>
+ <sashiko-outbox-281378@kernel.org>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <sashiko-outbox-281378@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa29884fdf203a8kunm0d385cd2215723
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSBodVkxOQk1JGklJSR1DS1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=TnFdrTH68x2SlJH83Hl6zJ/u5RR8svW8Nbcs52vJ8/31XQfpughjw/ij1ocMr43y6qEwpNHqxSyeAZ6KOeWpdtLykx6EclOWlTcaB4srqLrCQyfO4ILJjOTDN4RO6YVIleJO+mWnUSCE/nnEpgizp7FLaC4/z6s3AKW5QMDCODc=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=ee8e6YgXEPm4IgWrhDqMIIeVYVgJlFqsGo0q5RWW0Cs=;
+	h=date:mime-version:subject:message-id:from;
 
+On 12/21/2026 5:52 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] pwm: rockchip: unchecked regmap_write() calls in
+>    rockchip_pwm_v4_write_wf()
+> - [Medium] pwm: rockchip: missing system suspend/resume handling for
+>    PWMv4 channels
+> - [Medium] pwm: rockchip: PWMv4 ignores CLK_CTRL dividers and
+>    GLOBAL_CTRL_EN
+> - [Medium] pwm: rockchip: 100 ms fsleep() in rockchip_pwm_v4_write_wf()
+>    stalls pwm_lock
+> --
+> 
+> commit 4e360c4bce98616636f4f4ad888c876b23eedb47
+> Author: Damon Ding <damon.ding@rock-chips.com>
+> 
+> pwm: rockchip: Add support for PWMv4
+> 
+> This commit adds support for the Rockchip RK3576 PWMv4 IP to the
+> pwm-rockchip driver using the PWM core waveform API, obtaining its regmap
+> and clocks from the parent PWMv4 MFD device.
+> 
+>> diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
+>> index 050ca8aad0cad..e9a0ed232893f 100644
+>> --- a/drivers/pwm/pwm-rockchip.c
+>> +++ b/drivers/pwm/pwm-rockchip.c
+> 
+> [ ... ]
+> 
+>> @@ -236,6 +250,276 @@ static const struct pwm_ops rockchip_pwm_ops = {
+>>   	.apply = rockchip_pwm_apply,
+>>   };
+>>   
+> 
+> [ ... ]
+> 
+>> +static int rockchip_pwm_v4_round_wf_tohw(struct pwm_chip *chip, struct pwm_device *pwm,
+>> +					 const struct pwm_waveform *wf, void *_wfhw)
+>> +{
+>> +	struct rockchip_pwm_chip *pc = to_rockchip_pwm_chip(chip);
+>> +	struct rockchip_pwm_v4 *v4 = pc->v4;
+>> +	struct rockchip_pwm_v4_wf *wfhw = _wfhw;
+>> +	unsigned long rate;
+>> +	int ret = 0;
+>> +
+>> +	if (wf->period_length_ns > 0) {
+>> +		rate = clk_get_rate(v4->core);
+> 
+> [Severity: Medium]
+> Can PWMV4_REG_CLK_CTRL dividers or PWMV4_GLOBAL_CTRL_EN be left set from
+> firmware and break the PWM timing calculations here?
+> 
+> rockchip_pwm_v4_set_clk_src() in drivers/mfd/rockchip-pwm-v4.c writes only
+> the WM16-masked PWMV4_CLK_SRC bits, preserving any firmware-configured
+> prescale, scale, or global clock bits, and PWMV4_GLOBAL_CTRL_EN is never
+> cleared.
+> 
+> Because rockchip_pwm_v4_round_wf_tohw(), rockchip_pwm_v4_read_wf(), and
+> rockchip_pwm_v4_write_wf() all assume an undivided local v4->core rate,
+> output timing and readback values will be wrong and the disable delay can
+> gate v4->core early.
+> 
 
-On Fri, 18 Dec 2026 11:29:35 +0100, Bartosz Golaszewski wrote:
-> The GCC clock changes for Seca used the "qcom,seca-tcsr" compatible to
-> refer to the TCSR *clock controller*. However, on its cousin platform
-> Nord, we use "qcom,nord-tcsrcc" to that end while "qcom,nord-tcsr" refers
-> to the register block modelled as syscon and provided to the SCM driver.
+We don't consider values left by an earlier bootloader stage here;
+the driver assumes the block's reset defaults (undivided clock and
+GLOBAL_CTRL_EN cleared).
+
+> [ ... ]
 > 
-> In order to avoid confusion and free up "qcom,seca-tcsr" for the syscon
-> device on Seca, align the naming convention between Nord and Seca by
-> changing the compatible to "qcom,seca-tcsrcc".
+>> +	if (wfhw->rate) {
+>> +		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
+>> +		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
+>> +		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
+>> +	}
+>> +	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
+>> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
+>> +	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
 > 
-> Fixes: 2606a05944a6 ("dt-bindings: clock: qcom: document the Seca TCSR Clock Controller")
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  .../bindings/clock/{qcom,seca-tcsr.yaml => qcom,seca-tcsrcc.yaml}   | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+> [Severity: Medium]
+> Should the return values of these regmap_write() calls be checked?
+> 
+> The parent MFD initializes v4->map with devm_regmap_init_mmio_clk(), so
+> regmap_mmio_write() enables pclk on each access and can fail before
+> writing the register.  Ignoring errors here returns 0 to the PWM core and
+> leaves v4->core enabled and rate-locked on a failed enable, or releases
+> v4->core while the channel is still enabled on a failed disable.
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+The errors are ignored on purpose as [PATCH v10 2/5].
+
+>> +
+>> +	if (!wfhw->rate && was_enabled) {
+>> +		/*
+>> +		 * In continuous mode, disabling only takes effect at the end
+>> +		 * of the current period. Wait for it before gating the clock,
+>> +		 * so the output settles at the configured inactive polarity.
+>> +		 * Cap the wait so a very low frequency cannot stall the PWM
+>> +		 * subsystem for minutes.
+>> +		 */
+>> +		delay_us = min(delay_us, 100000ULL);
+>> +		if (delay_us)
+>> +			fsleep(delay_us);
+>> +	}
+> 
+> [Severity: Medium]
+> Does sleeping up to 100 ms here stall the global pwm_lock mutex?
+> 
+> pwm_cdev_ioctl() holds pwm_lock across pwm_set_waveform_might_sleep(), so
+> disabling a low-frequency channel through /dev/pwmchip* blocks all other
+> PWM controllers and consumers for up to 100 ms in uninterruptible msleep().
+> 
+> pwm_class_suspend() also disables exported channels sequentially, adding up
+> to 100 ms of suspend latency per active low-frequency channel.  Deferring
+> the clock disable and rate-exclusivity release to cancellable delayed work
+> would avoid sleeping under pwm_lock.
+
+The wait only happens on disable of a running channel and is capped
+at 100 ms. Deferring the clock release to work would add
+cancellation and lifetime handling for a rare bounded case; holding
+pwm_lock over sleeping callbacks is a chardev layer property.
+
+> 
+> [ ... ]
+> 
+>> @@ -394,6 +763,7 @@ static struct platform_driver rockchip_pwm_driver = {
+>>   	},
+>>   	.probe = rockchip_pwm_probe,
+>>   	.remove = rockchip_pwm_remove,
+>> +	.id_table = rockchip_pwm_driver_ids,
+>>   };
+> 
+> [Severity: Medium]
+> Does rockchip_pwm_driver need system suspend/resume callbacks for PWMv4?
+> 
+> The parent MFD's rockchip_pwm_v4_resume() restores only PWMV4_REG_CLK_CTRL,
+> and pwm_class_suspend() only handles sysfs-exported channels.
+> 
+> Across suspend/resume, an active channel used via /dev/pwmchip* loses its
+> period, duty, offset, ctrl, and enable registers, leaving the output
+> stopped while pc->rate_exclusive and pwm->state.enabled remain true and
+> v4->core stays enabled and rate-locked.
+> 
+
+Suspend/resume has never been implemented for any pwm-rockchip
+generation, and PWM state is left to consumers (e.g. pwm-backlight)
+and pwm_class_suspend(). The MFD core only restores CLK_CTRL
+because the clock source is a static DT property with no PWM API
+to change. A PM solution should cover the whole driver as a
+separate change.
 
 Best regards,
-Krzysztof
-
-
-
+Damon
 
