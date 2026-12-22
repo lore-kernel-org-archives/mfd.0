@@ -1,45 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.252.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892193;
-	b=wrPKN/3N0wi2Jei3V84G6V1PW9alpx6pehs8VvQXT46XCycjeJhOv+cYkQdwvRekPSHq
-	 y1aD57ZG8GpFfeKgMvbLVV6RGIDei2JaytdOPYEbO800MmDz9Iu+6W+h/ZXtZNt6iZa+g
-	 Mym0izZaRQbAW83bO/RU3eF5CMNe7phdcdzIe1Jp2jWAR10WCYxnB38E8VU3SMV3EmCZc
-	 4TFmkGPHRfHS7G8yZ87md3OLxB7YFEOEKDyoVWjzx/LI3ax1UN2GFBRRCteiERb3lB+Qd
-	 l5G2utFHFyrrtwbfO0RRAOguyt+s1pVPODjM+2YvE7+6IScSFUxJUYP/TxhdrWCMo6Q==
+	t=1797933646;
+	b=k2llUbqiYuu6EoooL/Xn9yvIDvm+RwnQ4eogWpXQ9vR7CSzughcMRLBYeC34tHs3DmZB
+	 iGwPQ20fo2kWy7TnacHdj9pTFJjvQucfVBBKaQUCYI5L1gmmcun1Q6EUj1uC3Jgy1hVFr
+	 evgRCJcxIfKeUJoVJtPXMLQe7JgynE3Wa5k954xSqfngQf9pVmzzW26sNXkcAJp4vtIcF
+	 I0501UPgxoWz3hPwWliFgRyw0XU+YWwRllConuw4RH5DB0d8Mv6zaKbUxfPi7jH/2QTsI
+	 P+IIuKm4XY1bx8ot0mVMWhD+kbmlyt0JF6VV/J1lxkh7l3UlQU0heuB7AFckG+RvOgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892193;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
-	 X-VR-SPAMCAUSE;
-	bh=suUuA+/ViwKxyEDBwb9+yL/5ixgdJYOl9MLkYYAhosc=;
-	b=pHnF+0TBHz1m0wJ2lozSW8e9DPJusMH+7oiKpanRY1pg0KDdnr6yw7FVT51WlWo3+HbK
-	 AeduOABKKt4y6SXdAx3kj0/uMJJEIw5CYnWadEyhKNFX9vVDrGVRsLDsjp60iPJufjyAa
-	 1duMoSh9iQVZ1iwEnVgxyzlr5JGmAW1jF+fcPqCua0ahdEIYPLopkIWAh59xAEn5iLkqK
-	 TxW+5JPe3JDPavWx7xdBOehlZA5iTjq0WubyzBXNZaD7hU9c5MJp2o4Yc/xpKHGuzT+Ka
-	 inv2dsKBXSoBbgT91T4ab6BV7MNt+zICewb/7adlru0lwi4SjgKzaFtMzy1+5mxhrSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933646;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3WmWGhw+lxchCreVWTUV3xxft25lWhwPgRmCjHb5akg=;
+	b=gFWFN+2Q3uauXq0tnMvdSHcZQ7NFtpfzlhh4PEzPxNoDvNbUzgKtQM++AsyNNHUdsj2p
+	 rZUhxuyN7os75yYZaNS8eI3p8Gj/lBUNVjG3KAABGcczJpD3Pkug8QXIRf02U1ljJp4TC
+	 prNgVBjVkXsnqnxWawTng2U5fswrooAeKUQjlUgnyO4BOV0nQjkq0EqN16KlsgDquWM+0
+	 loc1DFu7OiaMig5Ermq2UNeI1r2L9cMeR2L12VLjwapn9weJP9DthOpyibJDj8/e+cH3b
+	 VYbh1Mv6wr1hOWzkQjeDEkNQxcMVuf29zP2S5oYE8VN0P2XTLH0Xx7p2slEPvy3hHMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aliel.fr;
-	spf=pass smtp.mailfrom=aliel.fr;
-	dkim=fail reason="signature verification failed" header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM;
-	arc=none smtp.remote-ip=178.33.252.145
-Received: from 12.511.mail-out.ovh.net (12.511.mail-out.ovh.net [178.33.252.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUWbUuvH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50FB606A33F
-	for <mfd@lists.linux.dev>; Mon, 21 Dec 2026 22:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50FB606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784F7606A31A;
+	Tue, 22 Dec 2026 10:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM
-Received: from ex.mail.ovh.net (unknown [10.108.42.172])
-	by mo511.mail-out.ovh.net (Postfix) with SMTP id 4jtXxf52c5z9rwg;
-	Mon, 21 Dec 2026 22:29:42 +0000 (UTC)
-Message-ID: <9530f37c-2351-437f-a486-83242c8014fd@aliel.fr>
-Date: Mon, 21 Dec 2026 23:29:40 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUWbUuvH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0C91F000D9;
+	Tue, 22 Dec 2026 10:00:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797933646;
+	bh=3WmWGhw+lxchCreVWTUV3xxft25lWhwPgRmCjHb5akg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZUWbUuvHnMxVfg6hjRtOUoxLjuHMX0s55zzutqVO7qcd4VXdkiSddisLzRC2Yd0Xq
+	 ylEZeLthmm9PHcochoTsv/96YhZOkupzlg7lPMVjbnOf+z319zs0POt+Yo9ixVFdu8
+	 U3TQXtmejxAIABxA1Rd4bdCQOGOR/WlkhdAQyQYw5xYd5FLnTICBRaWxAmZc1gUINS
+	 eJG3C6Azq2Z7626uvGtOFogiv+J1b4/G2U5lpZjWCf59lsG7PjjT8h132P776c7SBy
+	 sEQZF5si6r5hoKtAENPWdasrTI/MFLM78xGqZExE+R70d1sgYAYjUtl8jdlERu+FfI
+	 zMoccCyzrKDPg==
+Date: Tue, 22 Dec 2026 11:00:42 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ben Grisdale <bengris32@protonmail.ch>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, 
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH 2/5] dt-bindings: mfd: mediatek,mt8195-scpsys: Add
+ mediatek,mt6797-scpsys
+Message-ID: <20261222-spirited-flying-boa-56e8a0@quoll>
+References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch>
+ <20261213-mt6797-power-domains-v1-2-2bb5854f6ed2@protonmail.ch>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -49,136 +63,26 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali
- GPU
-To: Neil Armstrong <neil.armstrong@linaro.org>, Lucas Tanure
-	<tanure@linux.com>
-CC: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lee Jones
-	<lee@kernel.org>, Kevin Hilman <khilman@baylibre.com>, Vinod Koul
-	<vkoul@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Martin Blumenstingl
-	<martin.blumenstingl@googlemail.com>, Manivannan Sadhasivam
-	<mani@kernel.org>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu
-	<jian.hu@amlogic.com>, Jianxin Pan <jianxin.pan@amlogic.com>,
-	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<mfd@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-phy@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-pm@vger.kernel.org>
-References: <20261213100421.907799-1-tanure@linux.com>
- <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
- <20261216154650.1406363-1-tanure@linux.com>
- <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Content-Language: en-US
-In-Reply-To: <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: CAS1.indiv.local (172.16.1.1) To DAG11EX2.indiv.local
- (172.16.2.112)
-DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
- c=relaxed/relaxed; t=1797892182; h=from:to:subject:date;
- bh=OtnAaM+WvoXIDR2Vmn7TfpXsfLugw4bB7nZcjXEzx88=;
- b=GEadZxuMk32toQmwRBPfMSD+kBe1mdQ5i64sNg43iREmmQveM4DVPtDE6O83QGi+ZWNNJbVUKzq8tA+xCkK4j7B2/HvnA3HQnJweHQS8l3Kc3Z2nI/bSnZsbPNJ5dtAyL7BD2lIdRlQS+Uxc8cnDnHOywu2qdFq3drC6wL0b9j6+ULwv4rdS5wXsc1nteLO0nVKxK9gErLWcvDDLHOsew6VcqkJGCJ5E5iA/cnjYxO71suwtBU0UlnTIi4Lj/8zTNgVd8hpKM9dBblTZXdkw/sP+nP3Gyk45HTU6vV9bfZMryZDRpAgiKe2JUvZBihckgGyQKo9OVxUzez3SvuYCUQ==
-x-ovh-tracer-id: 12130445596793245036
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFas81Bv4eovNunLCRFcQXoNrVJHDp7LEz21k/RslaqMnWDhnEkyU8QdYN9wiMlQrZ9RDLOQewAaHgbj4y13beO+J0qMS0XCZqgqQpfOdxdQU0eZILa3S4Qq/dOFii+wG5qOpbRUtQYzrUa/T3I8cdnC9ZGDnQPxHhiLwljLjQRKzS4E/MiDz8TyAlnk+ZWd8jpTpw7TMTVYwOoBtsulYck20/cbk0ne7NnpY0yOuDOXZgGp46+lSQimS0n0PHdTU4PADtVV1fWUVRBsVKF2uOSKPwKRq6HU6KVl97J7CJEf4PC+agRp04y6pvfc9nT1bhYDHAUGVQY5w3xeBURk/xPnPUGjHFnDayPkBbSydd4PQyT3eXXdJCnpTgetbhvYrMkiHFgIx+aJlO5DcFl1rmDx/GLUlp7aGPmvlFZujl+ZqQ5AwEiBPkrjL4moosMmyJLlV6z8k6pLQewtrOXM36hPokLDLJn2ktAuLOiV2sWSlpCDhqf6jOGimJZYI7HXKGXuOnm7jXhtnfaVDagVyvmDFtbQvjrorL90+6sJ6irylSJRKzyMkggz5eevQ1sEFjQ6XZoVhdEozlPZ6M6GqpTqO6QA8tPa3XDDB/wD300DkPP8Blbp+b5cl3w92k/WxuWybpp4erIo+z+P2GG1MI/GyxZ6LCL9Rr8beEis4Plew
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213-mt6797-power-domains-v1-2-2bb5854f6ed2@protonmail.ch>
 
-On 12/17/26 09:48, Neil Armstrong wrote:
-> On 12/16/26 16:46, Lucas Tanure wrote:
->> Hi Neil,
->>
->> On 12/14/26 09:51, Neil Armstrong wrote:
->>> It would be better to reuse the current drm/meson by making it more
->>> modular, try to move the current GX/G12 code into callbacks and
->>> implement
->>> the T7 with this.
->>
->> OK, I will do that. I compared the registers: of the 81 VPU registers in
->> the T7 driver that meson_registers.h also defines, 79 have the same
->> address as on G12A. Only the two OSD scaler control registers moved. So
->> most of the T7 VPU code is already in drm/meson, and the T7 part becomes
->> small: the encoder routing through the secure monitor, the per-OSD
->> colour matrix, the OSD blend and scaler setup, and the video clocks
->> through CCF.
->>
->> My plan:
->> 1. A refactor with no functional change: a per-SoC ops structure in the
->> =C2=A0=C2=A0=C2=A0 match data replaces the meson_vpu_is_compatible() che=
-cks in the
->> =C2=A0=C2=A0=C2=A0 plane, CRTC, VIU, VPP and HDMI encoder code. I can te=
-st G12 on a VIM3
->> =C2=A0=C2=A0=C2=A0 (G12B). I have no GX board, so I would need help to t=
-est GXBB, GXL
->> =C2=A0=C2=A0=C2=A0 and GXM.
->> 2. T7 VPU support as one more set of callbacks.
->=20
-> Great plan
->=20
->>
->> I would base this on Ronald's CCF series, because it also changes
->> meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
->> should I wait until it is merged?
->=20
-> Sync with Ronald, it's fine to rebase on pending patches
->=20
->>
->>> Separate nodes, as today for GX/G12.
->>
->> OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
->> (DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
->> node. The HDMI PLL and video clock setup stays on the VPU side, as
->> meson_encoder_hdmi does today.
->>
->> Other changes for the next version:
->> - The T7 HDMI TX PHY has its own register block in the analog control
->> =C2=A0=C2=A0 area, accessed by MMIO, so I would keep it as a separate PH=
-Y driver.
->> =C2=A0=C2=A0 If you and Martin prefer it inside phy-meson-hdmi-tx.c once=
- Ronald's
->> =C2=A0=C2=A0 series lands, I can move it there.
->=20
-> OK for a separate phy if it doesn't duplicate too much code
->=20
+On Sun, Dec 13, 2026 at 03:26:10PM +0000, Ben Grisdale wrote:
+> Move MT6797 SCPSYS to the new power domain controller binding, where
+> it is a syscon with the power controller as a child node. Add its
+> compatible there and drop it from the mediatek,mt2701-scpsys binding,
+> so that it is only described by one schema.
+> 
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> ---
+>  .../devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml |  1 +
+>  .../bindings/power/mediatek,mt2701-scpsys.yaml          | 17 -----------------
+>  2 files changed, 1 insertion(+), 17 deletions(-)
+>
 
-@Lucas,
+Feedback from Sashiko looks reasonable and I do not see it being
+responded to. Dropping from DT Patchwork.
 
-I think it should be an anactrl syscon for S4/T7 PHYs.
-
-
-@Neil,
-
-For v7 can I send something similar to v5 [0] but with a reg on DT
-binding. So it would keep consistency from meson8 to newer SoCs.
-
-[0]
-https://lore.kernel.org/all/20261127-meson-drm-create-hdmitx-phy-v5-0-88c43=
-eb95468@aliel.fr/
-
->> - The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
->> =C2=A0=C2=A0 their own series. My vid-pll-div patch does the same as Ron=
-ald's
->> =C2=A0=C2=A0 03/18, so I drop it and use his.
->> - The cursor plane comes later, as a separate patch.
->=20
-> I merged a patchset adding OSD2 for G12 on drm-misc-nect which can be
-> used as cursor plane,
-> base your code on this tree.
->=20
-> Neil
->=20
->>
->> Thanks,
->> Lucas
->=20
-
-
---=20
 Best regards,
-Ronald
+Krzysztof
+
