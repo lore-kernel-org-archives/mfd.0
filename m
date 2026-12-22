@@ -1,91 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942246;
-	b=H/vHpgFFXaYDoKfZ8JA0qGzhiUYlFDnom9WXk5/D1BXdQUBw1c0K0SR/yf7Bkd1uaxvX
-	 sELOg4s0At7FVOfbDcN8B2ZqjDHsOnfJCxCgk7vQG/u4A10u3wjdlgcYMItT9tvlCNfsq
-	 iOfz54tZ7HSADfeKx5f/PVBY0eEHMkl4FrdBnhonBa1JUca5cP+iP7ms+KsXrkA36GrfZ
-	 QlR96EMHOgQd9JuYcquDYu+Pq4SXMccgy35MYmFNalZ2vuWo3Cm0QGRfG/j5DEe3BDLwL
-	 w4LTEAD/INeR6neuP5MndRwU0/++hSS8WUsy8xDBVrN8ImoXowpPRuNWioL4ya/OQoA==
+	t=1797942328;
+	b=wYg4cCTzz7cOTM3X2A5uxUBRZeVkK6vTltVck32gzHrz0gCuQW7Y78oXpzWqEjtqCyLp
+	 cEfs4c0CvcLjOyzCzfi4lXk2IoeAzfk4Z9Int0K9mXKWn2eK2NQDmC0Bf2apBpbnNNDjO
+	 nB04aILOmmyrxTccuiw+ESzd3yMPFSMtnn9rrfvCc/PUShC7VDkJ26l9LRuOsGbcF3GJD
+	 bPXueL8RYkEpbB24bSvzh/8PgABq5ujjdlEF0jKrDh+HJDyJLfUPbbtbsAjXLIcQKaPh+
+	 7t1BVDPgWWLiTpQ4aZj1RvY7uYvgvgo4miZ9TW3B2W/VTSi8NaKGKYHDBK1jvCqfdzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942246;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=oyeFz+mUVar8E1ou1NzzoCsE+E9Rjy+/CoJhSuJr/uI=;
-	b=Gmzk600XTFu+DyWKK9j4F+flwXOxee4e4eK5ddKNN32h1LSetjbJ1Qr9OmgTcaNy6prG
-	 DMGINau2Zu1mDAr1RECG+UGcaUIOfakA9JYPgZ3wpDTaHNhExOOM/waVOUG0UHmg0W2P9
-	 scXXyU7VnfX6hRcoRmtkuf80DMVbCaicTUz48zBlneCMjTO0AS8o7K3atWP9RwDhxnNmE
-	 GGiUVDC1dkyGBa5QG34OGHeXJMIu86hrmEG4fPtDrAMOEJIolpbN3moqt/qfRV7JyThpY
-	 ZspjLV1j5VWASFEXs9fBDCTKjYpBHM8kKL6SDK1Ye7xgNqtqcbSJBSyUBg3ACiU9tbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942328;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=bvjQ1z1ULZBYJePt3lqZz2yaa2HTSKCvEqjr2QcjdoM=;
+	b=OKv8tbA5qo1vIC2jyEbpfql1LhAVsmPSOZmaa34ZwMI8NCFqYFTGg8mTvsARm0r30NfW
+	 +GxdolOWZH4KnsehIx3tsrXViDVfPimsl1GmuxGezZq6402aInE2bUwDvIOsg/qUmbjU/
+	 rZI+Y6TZWocYFlTuaMQhx5hvX+4IVXVJMP7N6VX2k3tgL+JZI3rvOQfO/EXYBmOv28+XI
+	 VIyZBX2SEObSZX4xXq2X52tyM9sfcD0JwM88juf0q0wfloB1YotuiMiq39ZBIyFSygS1N
+	 md32RA81k3qDhlEwSfKGEqYBmwKCqCXxvnQVsEj5Gy7SnGcCQKzSbslwcQRjuY08cGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Srhi9SXn;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=WjW8iH9u;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCB9606A31A;
-	Tue, 22 Dec 2026 12:24:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCB9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1EE4606A334
+	for <mfd@lists.linux.dev>; Tue, 22 Dec 2026 12:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1EE4606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Srhi9SXn
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BMCNukR61676589, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797942236; bh=oyeFz+mUVar8E1ou1NzzoCsE+E9Rjy+/CoJhSuJr/uI=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=Srhi9SXnQMjtCCMPUbg/aP8TGn4iFPBLbGLIdl24gssOxxoPz+MBSREuGG9chqtk8
-	 FR3IHSSFUKbgJOfbm0vQM3rj4ZI4D2BAufpWMqT+w0RupDoIcTYBF+kN0zadK/++Tr
-	 Q8tqVUy0Me6kwZCbM+snlTyQdCv4pZia63F0CadG+85cx5582cayheqlImARcDsmFQ
-	 1bKp8weqxk8FH5cIXQHImGdXUXID7eCAeYjwp5ECWH0QruZtC8k2WCKa8FwTGVeEuj
-	 QBYWdnlJ48zL08bIgmjhO35C33+cnz5/bDWxXK8AUaA8hgXPtZvUfHo1RfC36tF/gr
-	 Y7uUSoQb+xwyQ==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BMCNukR61676589
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 20:23:56 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 20:23:56 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 20:23:56 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Tue, 22 Dec 2026 20:23:56 +0800
-From: =?utf-8?B?WXUtQ2h1biBMaW4gW+ael+elkOWQm10=?= <eleanor.lin@realtek.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: "lee@kernel.org" <lee@kernel.org>, "robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>, "tglx@kernel.org" <tglx@kernel.org>, "radu@rendec.net"
-	<radu@rendec.net>, "mfd@lists.linux.dev" <mfd@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	=?utf-8?B?SmFtZXMgVGFpIFvmiLTlv5fls7Bd?= <james.tai@realtek.com>,
-	=?utf-8?B?Q1lfSHVhbmdb6buD6Ymm5pmPXQ==?= <cy.huang@realtek.com>,
-	=?utf-8?B?U3RhbmxleSBDaGFuZ1vmmIzogrLlvrdd?= <stanley_chang@realtek.com>
-Subject: RE: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
- controllers
-Thread-Topic: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
- controllers
-Thread-Index: AQHdkJjzCXfTGZgouUK1rWwCxg5kjrdlvVGAgAM/9PA=
-Date: Tue, 22 Dec 2026 12:23:55 +0000
-Message-ID: <c69acf48677b428bace98b0b0933f445@realtek.com>
-References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
- <20261220154408.2351892-2-eleanor.lin@realtek.com>
- <20261220-dazzling-industrious-wasp-c9bcda@quoll>
-In-Reply-To: <20261220-dazzling-industrious-wasp-c9bcda@quoll>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=WjW8iH9u
+Received: from lgs.. (unknown [101.76.242.43])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71d932c11;
+	Tue, 22 Dec 2026 20:25:20 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: lee@kernel.org,
+	sre@kernel.org
+Cc: mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v2 0/4] mfd: Release PMIC IRQ domains on teardown
+Date: Tue, 22 Dec 2026 20:25:15 +0800
+Message-ID: <20261222122519.1097131-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -95,39 +57,61 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29db69aab03a1kunme6171a6e141085
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSh5CVkxJSk1LHU4aTx0eTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTE
+	1NVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=WjW8iH9unmW+1oDl8zpklVPfysVrNlLkHiMzOmCejx360akhio/rAGUj68cc4+nL9Z+ZO6av3Q424YSwIYypdAz05r1vclU0EKLgesgCJveuAcJJi5Yt+k9Kvv8R7nUHSsclTtfA0PdhwufRaOshhU3qdXu230UYoyEa/OIqyxg=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=bvjQ1z1ULZBYJePt3lqZz2yaa2HTSKCvEqjr2QcjdoM=;
+	h=date:mime-version:subject:message-id:from;
 
-SGkgS3J6eXN6dG9mLA0KDQo+IE9uIFN1biwgRGVjIDIwLCAyMDI2IGF0IDExOjQ0OjAzUE0gKzA4
-MDAsIFl1LUNodW4gTGluIHdyb3RlOg0KPiA+ICtwcm9wZXJ0aWVzOg0KPiA+ICsgIGNvbXBhdGli
-bGU6DQo+ID4gKyAgICBpdGVtczoNCj4gPiArICAgICAgLSBlbnVtOg0KPiA+ICsgICAgICAgICAg
-LSByZWFsdGVrLHJ0ZDEzMTktaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMxOS1t
-aXNjDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMxOWQtaXNvDQo+ID4gKyAgICAgICAg
-ICAtIHJlYWx0ZWsscnRkMTMxOWQtbWlzYw0KPiA+ICsgICAgICAgICAgLSByZWFsdGVrLHJ0ZDEz
-MjUtaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMyNS1taXNjDQo+ID4gKyAgICAg
-ICAgICAtIHJlYWx0ZWsscnRkMTYxOWItaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRk
-MTYxOWItbWlzYw0KPiA+ICsgICAgICAgICAgLSByZWFsdGVrLHJ0ZDE2MjUtaXNvDQo+ID4gKyAg
-ICAgICAgICAtIHJlYWx0ZWsscnRkMTYyNS1pc29tDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWss
-cnRkMTYyNS1taXNjDQo+ID4gKyAgICAgIC0gY29uc3Q6IHN5c2Nvbg0KPiA+ICsgICAgICAtIGNv
-bnN0OiBzaW1wbGUtbWZkDQo+IA0KPiBZb3UgZG8gbm90IGhhdmUgYW55IGNoaWxkcmVuLg0KPiAN
-Cg0KSSB3aWxsIGRyb3AgJ3NpbXBsZS1tZmQnIHNpbmNlIHRoZXJlIGFyZSBubyBjaGlsZCBub2Rl
-cywgYW5kIG1vdmUgdGhpcw0KYmluZGluZyB1bmRlciAnRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVl
-L2JpbmRpbmdzL2ludGVycnVwdC1jb250cm9sbGVyLycNCmluc3RlYWQuDQoNCj4gPiArDQo+ID4g
-KyAgcmVnOg0KPiA+ICsgICAgbWF4SXRlbXM6IDENCj4gPiArDQo+ID4gKyAgaW50ZXJydXB0LWNv
-bnRyb2xsZXI6IHRydWUNCj4gPiArDQo+ID4gKyAgaW50ZXJydXB0czoNCj4gPiArICAgIG1pbkl0
-ZW1zOiAxDQo+ID4gKyAgICBtYXhJdGVtczogNA0KPiA+ICsgICAgZGVzY3JpcHRpb246DQo+ID4g
-KyAgICAgIENvbnRhaW5zIHRoZSBHSUMgU1BJIGludGVycnVwdHMgbWFwcGVkIHRvIHRoZSBleHRl
-cm5hbCBpbnRlcnJ1cHQNCj4gbGluZXMuDQo+IA0KPiBXaHkgaXMgdGhpcyBmbGV4aWJsZT8NCg0K
-SSdsbCBjb25zdHJhaW4gdGhlIGV4YWN0IGNvdW50IHBlciBjb21wYXRpYmxlIHdpdGggYWxsT2Yv
-aWYvdGhlbjoNCnJ0ZDE2MjUtaXNvOiAzLCBydGQxNjI1LW1pc2M6IDQsIHJ0ZDE2MjUtaXNvbTog
-MSBhbmQgY29ycmVzcG9uZGluZw0KdmFsdWVzIGZvciB0aGUgb3RoZXIgU29Dcy4NCg0KPiANCj4g
-PiArDQo+ID4gKyAgJyNpbnRlcnJ1cHQtY2VsbHMnOg0KPiA+ICsgICAgZW51bTogWzEsIDJdDQo+
-IA0KPiBXaHkgaXMgdGhpcyBmbGV4aWJsZT8NCj4gDQoNCk9yaWdpbmFsbHksIEkgaW50ZW5kZWQg
-dG8gdXNlIGFuIGV4dHJhIGNlbGwgZm9yICdyZWFsdGVrLHJ0ZDE2MjUtbWlzYycgdG8NCmRpc3Rp
-bmd1aXNoIGJldHdlZW4gaXRzIHR3byBpbnRlcnJ1cHQgc3RhdHVzIHJlZ2lzdGVycyAoJ01JU0Nf
-SVNSJyBhbmQNCidNSVNDMl9JU1InKS4NCiANCkhvd2V2ZXIsIG9uIHNlY29uZCB0aG91Z2h0LCBJ
-IHdpbGwgY2hhbmdlIGl0IHRvICdjb25zdDogMScgKG1hcHBpbmcgMC0zMQ0KdG8gJ01JU0NfSVNS
-JyBhbmQgMzItNjMgdG8gJ01JU0MyX0lTUicgZm9yICdyZWFsdGVrLHJ0ZDE2MjUtbWlzYycpLg0K
-DQo+ID4gKw0KPiA+ICtyZXF1aXJlZDoNCj4gPiArICAtIGNvbXBhdGlibGUNCj4gPiArICAtIHJl
-Zw0KPiA+ICsNCj4gPiArdW5ldmFsdWF0ZWRQcm9wZXJ0aWVzOiBmYWxzZQ0KPiANCj4gV2h5Pw0K
-DQpUaGVyZSBpcyBubyAnJHJlZicgdG8gYW5vdGhlciBzY2hlbWEgaGVyZSwgc28gSSB3aWxsIGNo
-YW5nZSBpdCB0bw0KJ2FkZGl0aW9uYWxQcm9wZXJ0aWVzOiBmYWxzZScuDQoNCkJlc3QgcmVnYXJk
-cywNCll1LUNodW4NCg==
+The MAX8925, MAX8998 and 88PM860x MFD drivers can leave IRQ domains and
+mappings registered after the underlying chip data is torn down on probe
+failure or driver unbind.
+
+Dispose of any mapped interrupts after child devices are removed and
+before removing each IRQ domain. The 88PM860x battery managed IRQ fix is
+split out into a preparatory patch so that child IRQs are released with
+the battery device before PM8607 tears down its domain; patches 3 and 4
+should therefore be applied in order.
+
+Changes in v2:
+- Declare new loop counters inside for() statements across the series.
+- Check for a valid parent IRQ before allocating descriptors and
+  creating legacy domains in max8925 and 88pm860x, and adjust the
+  max8925_probe() hunk context to avoid checkpatch's indent warning.
+- Downgrade the optional max8998->ono IRQ request failure log from
+  dev_err() to dev_warn() (e.g. exynos4210-universal_c210 wires gpx2-7
+  to both gpio-keys and max8998 ono).
+- Split the 88pm860x_battery managed IRQ lifetime fix into its own
+  preparatory patch ahead of the 88pm860x MFD teardown change, and
+  clean up the PM8607 domain if requesting core_irq fails.
+
+Compile-tested on x86_64 (COMPILE_TEST) with W=1.
+
+Guangshuo Li (4):
+  mfd: max8925: Release the IRQ domain on probe failure and removal
+  mfd: max8998: Remove the IRQ domain on probe failure
+  power: supply: 88pm860x_battery: Bind managed IRQs to the battery
+    device
+  mfd: 88pm860x: Release the PM8607 IRQ domain on removal
+
+ drivers/mfd/88pm860x-core.c             | 33 +++++++++++++++++----
+ drivers/mfd/max8925-core.c              | 38 +++++++++++++++++--------
+ drivers/mfd/max8925-i2c.c               | 17 ++++++++---
+ drivers/mfd/max8998-irq.c               | 24 ++++++++++++----
+ drivers/mfd/max8998.c                   |  5 +++-
+ drivers/power/supply/88pm860x_battery.c |  4 +--
+ include/linux/mfd/88pm860x.h            |  1 +
+ include/linux/mfd/max8925.h             |  1 +
+ 8 files changed, 93 insertions(+), 30 deletions(-)
+
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
+
