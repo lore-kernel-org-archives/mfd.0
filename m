@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939066;
-	b=0aLVT0BoUXzMIQaU2gTfqI32CLDjriA+jUe+s2/y9UHSz7jqcHzCRbGgJshYL2F+oIHx
-	 TNcoUEouo7JEZh7RvnlyMxCiDQLHixaUhogRFdpauUmA/gvs6hLilZfQJPdhrQXZjXHka
-	 +qt4Cm79Zo9sU34JQx7Y80oxHjL/TUITtqrwJa4g4iIwY6x5XswHMfbC9X8KaTNthmNi3
-	 xDLAGNXza4xUfx9Z7pipS5E/T0vH0CeZSrs02IIQ94c/O1b0SmhSqtNuw92uUNRxLUKLi
-	 CYKC9b0SQI8qgYMFPClqym0AgZFqECkWXZrkPtmI+z9BbhXwqE0NoLRlJ9LC76eOp4w==
+	t=1797942246;
+	b=H/vHpgFFXaYDoKfZ8JA0qGzhiUYlFDnom9WXk5/D1BXdQUBw1c0K0SR/yf7Bkd1uaxvX
+	 sELOg4s0At7FVOfbDcN8B2ZqjDHsOnfJCxCgk7vQG/u4A10u3wjdlgcYMItT9tvlCNfsq
+	 iOfz54tZ7HSADfeKx5f/PVBY0eEHMkl4FrdBnhonBa1JUca5cP+iP7ms+KsXrkA36GrfZ
+	 QlR96EMHOgQd9JuYcquDYu+Pq4SXMccgy35MYmFNalZ2vuWo3Cm0QGRfG/j5DEe3BDLwL
+	 w4LTEAD/INeR6neuP5MndRwU0/++hSS8WUsy8xDBVrN8ImoXowpPRuNWioL4ya/OQoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939066;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SsT8sLY1w7yQnqPguyFShodKwU3eS//8CUmtoiy8uRs=;
-	b=Sfpm5564skOEWIF0INGiRi35YsKH9MzazAjCAdCCz0WA6c37UsqCbaw4tHo8tM8BkcPb
-	 hZMC+7qBxvVEc1On8GK1ZxfmNudN9VYqd+ktSsd2+cfi+AkyQj0dsejNcT12tspWS2XlJ
-	 PitOaa6tjllJjimnnD90EgsH7KHwbcGyrfn5BQfDshqjtk4fhSQZduBeoYifmxIh1diVQ
-	 lBo4zHymwvElCF/jLg94XRxfALuDLOCljyNgYz/H7i79MZeS1IheLniVgElX7LzztdGS8
-	 ibvx1h2LHyPXDLkkaIBWdVcFg/Z9eCg/b7q5QV5JG5ZCENoSwV2p4uPPO/b95jXxpsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942246;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=oyeFz+mUVar8E1ou1NzzoCsE+E9Rjy+/CoJhSuJr/uI=;
+	b=Gmzk600XTFu+DyWKK9j4F+flwXOxee4e4eK5ddKNN32h1LSetjbJ1Qr9OmgTcaNy6prG
+	 DMGINau2Zu1mDAr1RECG+UGcaUIOfakA9JYPgZ3wpDTaHNhExOOM/waVOUG0UHmg0W2P9
+	 scXXyU7VnfX6hRcoRmtkuf80DMVbCaicTUz48zBlneCMjTO0AS8o7K3atWP9RwDhxnNmE
+	 GGiUVDC1dkyGBa5QG34OGHeXJMIu86hrmEG4fPtDrAMOEJIolpbN3moqt/qfRV7JyThpY
+	 ZspjLV1j5VWASFEXs9fBDCTKjYpBHM8kKL6SDK1Ye7xgNqtqcbSJBSyUBg3ACiU9tbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9ySLDs1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Srhi9SXn;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAD3606A31A;
-	Tue, 22 Dec 2026 11:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCB9606A31A;
+	Tue, 22 Dec 2026 12:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCB9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9ySLDs1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A824B1F000D9;
-	Tue, 22 Dec 2026 11:31:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797939066;
-	bh=SsT8sLY1w7yQnqPguyFShodKwU3eS//8CUmtoiy8uRs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P9ySLDs12syAyVq9g2K0rf6n/R1cdoF3N62threQ2DPScLQV/OwBQcR2wWZZv0/O3
-	 R1JLBvI7GnGSb7CQrilkqRnRdltZUD9bqMhRwL/ho+ok7DfZBvZ6ZM1wja4CU+7iRA
-	 mCPyXJUkKm8c3+4nAp8XBEy14Q3S9Auumx9JkMebNwKEH1WmJWQA3GxSfEO0kYYi4q
-	 nw4nUGCe3G0fdbaUpFXgxZmBr7DtYuoFiW/dQjD3DBqqtn7KCmD2Zyx74G0vXuqaO9
-	 wlTvOaZsyFeBXgj9G7B2UZdAm+1rGxR3OU7Yd+O4COx4P16p9oFHfCT2HfFveEEpOe
-	 LRxL9RYIBrNGg==
-Date: Tue, 22 Dec 2026 12:31:03 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: robh@kernel.org, peter.griffin@linaro.org, lee@kernel.org, 
-	krzk+dt@kernel.org, s.nawrocki@samsung.com, conor+dt@kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: mfd: samsung,exynos5433-lpass: Describe
- Exynos7420
-Message-ID: <20261222-cherubic-artificial-cockatrice-0fe68d@quoll>
-References: <20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com>
- <20261220-mfd-exynos-lpass-exynos7420-v1-1-76a3c0d303cf@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Srhi9SXn
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BMCNukR61676589, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797942236; bh=oyeFz+mUVar8E1ou1NzzoCsE+E9Rjy+/CoJhSuJr/uI=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Srhi9SXnQMjtCCMPUbg/aP8TGn4iFPBLbGLIdl24gssOxxoPz+MBSREuGG9chqtk8
+	 FR3IHSSFUKbgJOfbm0vQM3rj4ZI4D2BAufpWMqT+w0RupDoIcTYBF+kN0zadK/++Tr
+	 Q8tqVUy0Me6kwZCbM+snlTyQdCv4pZia63F0CadG+85cx5582cayheqlImARcDsmFQ
+	 1bKp8weqxk8FH5cIXQHImGdXUXID7eCAeYjwp5ECWH0QruZtC8k2WCKa8FwTGVeEuj
+	 QBYWdnlJ48zL08bIgmjhO35C33+cnz5/bDWxXK8AUaA8hgXPtZvUfHo1RfC36tF/gr
+	 Y7uUSoQb+xwyQ==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BMCNukR61676589
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 22 Dec 2026 20:23:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 20:23:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 20:23:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Tue, 22 Dec 2026 20:23:56 +0800
+From: =?utf-8?B?WXUtQ2h1biBMaW4gW+ael+elkOWQm10=?= <eleanor.lin@realtek.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+CC: "lee@kernel.org" <lee@kernel.org>, "robh@kernel.org" <robh@kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, "tglx@kernel.org" <tglx@kernel.org>, "radu@rendec.net"
+	<radu@rendec.net>, "mfd@lists.linux.dev" <mfd@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	=?utf-8?B?SmFtZXMgVGFpIFvmiLTlv5fls7Bd?= <james.tai@realtek.com>,
+	=?utf-8?B?Q1lfSHVhbmdb6buD6Ymm5pmPXQ==?= <cy.huang@realtek.com>,
+	=?utf-8?B?U3RhbmxleSBDaGFuZ1vmmIzogrLlvrdd?= <stanley_chang@realtek.com>
+Subject: RE: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
+ controllers
+Thread-Topic: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
+ controllers
+Thread-Index: AQHdkJjzCXfTGZgouUK1rWwCxg5kjrdlvVGAgAM/9PA=
+Date: Tue, 22 Dec 2026 12:23:55 +0000
+Message-ID: <c69acf48677b428bace98b0b0933f445@realtek.com>
+References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
+ <20261220154408.2351892-2-eleanor.lin@realtek.com>
+ <20261220-dazzling-industrious-wasp-c9bcda@quoll>
+In-Reply-To: <20261220-dazzling-industrious-wasp-c9bcda@quoll>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -60,122 +95,39 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261220-mfd-exynos-lpass-exynos7420-v1-1-76a3c0d303cf@gmail.com>
 
-On Sun, Dec 20, 2026 at 09:05:25AM +0000, Jiang Tianyou wrote:
-> Exynos7420 has a single LPASS TOP resource. Use the audio DMA and SRAM
-> bus clocks during reset. Keep the two register ranges and the sfr0_ctrl
-> clock required on Exynos5433. Child devices describe their own
-> registers.
-> 
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
-> ---
->  .../bindings/mfd/samsung,exynos5433-lpass.yaml     | 58 +++++++++++++++++++---
->  1 file changed, 50 insertions(+), 8 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml b/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml
-> index f154103..264391e 100644
-> --- a/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml
-> @@ -14,3 +14,5 @@ properties:
->    compatible:
-> -    const: samsung,exynos5433-lpass
-> +    enum:
-> +      - samsung,exynos5433-lpass
-> +      - samsung,exynos7420-lpass
->  
-> @@ -20,7 +22,8 @@ properties:
->    clocks:
-> -    maxItems: 1
-> +    minItems: 1
-> +    maxItems: 2
->  
->    clock-names:
-> -    items:
-> -      - const: sfr0_ctrl
-> +    minItems: 1
-> +    maxItems: 2
->  
-> @@ -32,3 +35,3 @@ properties:
->    reg:
-> -    minItems: 2
-> +    minItems: 1
->      maxItems: 2
-> @@ -57,2 +60,30 @@ required:
->  
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: samsung,exynos5433-lpass
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names:
-> +          items:
-> +            - const: sfr0_ctrl
-> +    else:
-> +      properties:
-> +        reg:
-> +          maxItems: 1
-> +        clocks:
-> +          items:
-
-You miss PCLK (sfr0_ctrl)
-
-
-> +            - description: Audio DMA controller bus clock
-
-And DMAC looks like you merged DMA controller here.
-
-> +            - description: Audio SRAM controller bus clock
-> +        clock-names:
-> +          items:
-> +            - const: dmac
-> +            - const: sramc
-> +
->  additionalProperties: false
-> @@ -67,2 +98,3 @@ examples:
->          reg = <0x11400000 0x100>, <0x11500000 0x08>;
-> +        ranges;
->          clocks = <&cmu_aud CLK_PCLK_SFR0_CTRL>;
-> @@ -72,3 +104,2 @@ examples:
->          #size-cells = <1>;
-> -        ranges;
->  
-> @@ -99,4 +130,4 @@ examples:
->              #clock-cells = <1>;
-> -            pinctrl-names = "default";
->              pinctrl-0 = <&i2s0_bus>;
-> +            pinctrl-names = "default";
->              power-domains = <&pd_aud>;
-> @@ -112,4 +143,4 @@ examples:
->              clock-names = "uart", "clk_uart_baud0";
-> -            pinctrl-names = "default";
->              pinctrl-0 = <&uart_aud_bus>;
-> +            pinctrl-names = "default";
->              power-domains = <&pd_aud>;
-> @@ -117 +148,12 @@ examples:
->      };
-> +
-> +  - |
-> +    audio-subsystem@11400000 {
-> +        compatible = "samsung,exynos7420-lpass";
-> +        reg = <0x11400000 0x100>;
-> +        ranges;
-> +        clocks = <&dmac_clk>, <&sramc_clk>;
-> +        clock-names = "dmac", "sramc";
-> +        #address-cells = <1>;
-> +        #size-cells = <1>;
-
-Quite incomplete.
-
-Best regards,
-Krzysztof
-
+SGkgS3J6eXN6dG9mLA0KDQo+IE9uIFN1biwgRGVjIDIwLCAyMDI2IGF0IDExOjQ0OjAzUE0gKzA4
+MDAsIFl1LUNodW4gTGluIHdyb3RlOg0KPiA+ICtwcm9wZXJ0aWVzOg0KPiA+ICsgIGNvbXBhdGli
+bGU6DQo+ID4gKyAgICBpdGVtczoNCj4gPiArICAgICAgLSBlbnVtOg0KPiA+ICsgICAgICAgICAg
+LSByZWFsdGVrLHJ0ZDEzMTktaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMxOS1t
+aXNjDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMxOWQtaXNvDQo+ID4gKyAgICAgICAg
+ICAtIHJlYWx0ZWsscnRkMTMxOWQtbWlzYw0KPiA+ICsgICAgICAgICAgLSByZWFsdGVrLHJ0ZDEz
+MjUtaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRkMTMyNS1taXNjDQo+ID4gKyAgICAg
+ICAgICAtIHJlYWx0ZWsscnRkMTYxOWItaXNvDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWsscnRk
+MTYxOWItbWlzYw0KPiA+ICsgICAgICAgICAgLSByZWFsdGVrLHJ0ZDE2MjUtaXNvDQo+ID4gKyAg
+ICAgICAgICAtIHJlYWx0ZWsscnRkMTYyNS1pc29tDQo+ID4gKyAgICAgICAgICAtIHJlYWx0ZWss
+cnRkMTYyNS1taXNjDQo+ID4gKyAgICAgIC0gY29uc3Q6IHN5c2Nvbg0KPiA+ICsgICAgICAtIGNv
+bnN0OiBzaW1wbGUtbWZkDQo+IA0KPiBZb3UgZG8gbm90IGhhdmUgYW55IGNoaWxkcmVuLg0KPiAN
+Cg0KSSB3aWxsIGRyb3AgJ3NpbXBsZS1tZmQnIHNpbmNlIHRoZXJlIGFyZSBubyBjaGlsZCBub2Rl
+cywgYW5kIG1vdmUgdGhpcw0KYmluZGluZyB1bmRlciAnRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVl
+L2JpbmRpbmdzL2ludGVycnVwdC1jb250cm9sbGVyLycNCmluc3RlYWQuDQoNCj4gPiArDQo+ID4g
+KyAgcmVnOg0KPiA+ICsgICAgbWF4SXRlbXM6IDENCj4gPiArDQo+ID4gKyAgaW50ZXJydXB0LWNv
+bnRyb2xsZXI6IHRydWUNCj4gPiArDQo+ID4gKyAgaW50ZXJydXB0czoNCj4gPiArICAgIG1pbkl0
+ZW1zOiAxDQo+ID4gKyAgICBtYXhJdGVtczogNA0KPiA+ICsgICAgZGVzY3JpcHRpb246DQo+ID4g
+KyAgICAgIENvbnRhaW5zIHRoZSBHSUMgU1BJIGludGVycnVwdHMgbWFwcGVkIHRvIHRoZSBleHRl
+cm5hbCBpbnRlcnJ1cHQNCj4gbGluZXMuDQo+IA0KPiBXaHkgaXMgdGhpcyBmbGV4aWJsZT8NCg0K
+SSdsbCBjb25zdHJhaW4gdGhlIGV4YWN0IGNvdW50IHBlciBjb21wYXRpYmxlIHdpdGggYWxsT2Yv
+aWYvdGhlbjoNCnJ0ZDE2MjUtaXNvOiAzLCBydGQxNjI1LW1pc2M6IDQsIHJ0ZDE2MjUtaXNvbTog
+MSBhbmQgY29ycmVzcG9uZGluZw0KdmFsdWVzIGZvciB0aGUgb3RoZXIgU29Dcy4NCg0KPiANCj4g
+PiArDQo+ID4gKyAgJyNpbnRlcnJ1cHQtY2VsbHMnOg0KPiA+ICsgICAgZW51bTogWzEsIDJdDQo+
+IA0KPiBXaHkgaXMgdGhpcyBmbGV4aWJsZT8NCj4gDQoNCk9yaWdpbmFsbHksIEkgaW50ZW5kZWQg
+dG8gdXNlIGFuIGV4dHJhIGNlbGwgZm9yICdyZWFsdGVrLHJ0ZDE2MjUtbWlzYycgdG8NCmRpc3Rp
+bmd1aXNoIGJldHdlZW4gaXRzIHR3byBpbnRlcnJ1cHQgc3RhdHVzIHJlZ2lzdGVycyAoJ01JU0Nf
+SVNSJyBhbmQNCidNSVNDMl9JU1InKS4NCiANCkhvd2V2ZXIsIG9uIHNlY29uZCB0aG91Z2h0LCBJ
+IHdpbGwgY2hhbmdlIGl0IHRvICdjb25zdDogMScgKG1hcHBpbmcgMC0zMQ0KdG8gJ01JU0NfSVNS
+JyBhbmQgMzItNjMgdG8gJ01JU0MyX0lTUicgZm9yICdyZWFsdGVrLHJ0ZDE2MjUtbWlzYycpLg0K
+DQo+ID4gKw0KPiA+ICtyZXF1aXJlZDoNCj4gPiArICAtIGNvbXBhdGlibGUNCj4gPiArICAtIHJl
+Zw0KPiA+ICsNCj4gPiArdW5ldmFsdWF0ZWRQcm9wZXJ0aWVzOiBmYWxzZQ0KPiANCj4gV2h5Pw0K
+DQpUaGVyZSBpcyBubyAnJHJlZicgdG8gYW5vdGhlciBzY2hlbWEgaGVyZSwgc28gSSB3aWxsIGNo
+YW5nZSBpdCB0bw0KJ2FkZGl0aW9uYWxQcm9wZXJ0aWVzOiBmYWxzZScuDQoNCkJlc3QgcmVnYXJk
+cywNCll1LUNodW4NCg==
