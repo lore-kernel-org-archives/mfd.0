@@ -1,58 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797937000;
-	b=lUrkGQx+8Ww3qjHI4JOdKzXzt1Y8eAQYWE91PoGYE7AvhcxGNxsUKajuGv++gIel6okb
-	 Z3EFcTBDdFUhY7CNZYaJpTljxdRhBm9DW36SiB9hKgt73rcx+nVsgNMrhNJ3Pts+Yuybc
-	 TvTOdjNwaEK4YjucgDqfb6cchTRojNHTZkcVGQx/pKMwMDe7Li2eAsRSMJsoar6enW5bm
-	 m202BQSHDRgEL0LZCBq6mDl2Ha1kSJuiXPUZvdzJDyQApby/tP5Hgn0XK7Za6acwCJTut
-	 gsgTvnm9Vq07tVeUOm8EgreaC+837k0pVDaMcb64qpu76vyphyegp+64bKiND9rHBeQ==
+	b=S+G6yXSytdYHeYgHDWZ+aBUqvAbQtxp2j+431UOVTLO5rDOJWkQduHlUtOKr62s8jo8r
+	 qqlrrDnyIWhvRBXMfjloNtZOEm20UstybBeD/Ad9GfTtqksnfLWd+stG/xtq+ZLG4oMPm
+	 T1IlZEh3bAunWx1rOVEB0xBtQdt/4u8Ku5WjJTmwWrAHDzPwZ2vSp4iJ4mDD09ZjzJSwq
+	 qmAMQMG1XLT19Nlu93HfcUMGAqTQDA30nDLdeJod52BAPNbfkIuTmoanG3JGEdf2kH7VO
+	 xmPb4QxKj3PRV0DDhcF4g45fxnBVwbhv1f+fFFh8MK+M/IXcJeeYVYQt7dE1ndbyVww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797937000;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3di0qnMahxBeVpSDnmGSOW+MDLarjJKH4mdJcGQtkGk=;
-	b=rrpfdrzH7HpbwMkPKk0oF/FDLb9b3LynHXuEEXOqir1HfG5Pv9iJ9k1jsNCN7ox9KHYz
-	 M3j5+iSeZcIpRaLlqRGO1tKwHONa+XPOWRuh2WDwtJEfjzzSHmVxRpPdTK+xZY3Snh9nM
-	 Ql/W5MPQ2x7zXTj7boX8LxQmGlL6A481FvIJ+ECKNv8x9kDmMSjl/P9HQ7sND+infwG8R
-	 tOxUEN4vl3OAuRfTND4Ld8lFdWXqamzaRcsQ451zozft86/ITIkKVOAuG6DBWJae46rkE
-	 UErFiFjNV+S885r/kgHYcCjP3GiSQl12Pu6h7aVfJkLOMiKGz91tlUD8K42g7GRL2+g==
+	bh=3JgWVurC+KOGxBrkWlEKr3S7txBaesLoXar1eU4+Z74=;
+	b=dchaZ3YCT1pxlXF+tct1YUillJurnZdwQHlG0gQYPXV1dJIt0NnyhQrueJHzcaOtEYI6
+	 BY9dM1pYQFw/EGdk4XqvFKXV9Vs1vGGPoVQP7d6YBjmpuP16zqLtftikQNBwN4flTQc55
+	 7LS5C75BxxXvpm6tmqMej4iZSLsWV/ZDHEbr69XPFLMpfkoU3Ps4m5cqazv0jYqP2O2Cd
+	 CliCfSm2lsV46neFgq0qCilxbpKQT8xQrngbensw3e10fYcOBKWqqIyQg9rqQv7cKtY+R
+	 rhkHXZ+jgZzix+cb2lPYCZG9J4RoTmbuQWVV8dMs2ULVLjlZjgjEiKOAaz+7zAQa7xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzxkYVL9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdfyZezy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6418D606A339;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868E6606A683;
 	Tue, 22 Dec 2026 10:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzxkYVL9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C88F1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdfyZezy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75531F000DE;
 	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797937000;
-	bh=3di0qnMahxBeVpSDnmGSOW+MDLarjJKH4mdJcGQtkGk=;
+	bh=3JgWVurC+KOGxBrkWlEKr3S7txBaesLoXar1eU4+Z74=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EzxkYVL9VtCHYoOtMj9r0fLGa35yHWh6M2J2MOS2PqVHwjQP6I5LY1OVaW0a7S0t6
-	 Z81wl/oN8sXmSw3MWpeTVHqPoB3eEfc1FGQ6hsLhnHdCY7RoC1SsoWvFeijWZmgqgj
-	 15DUNrwmi8P7UPqBNqKTetPT6N/sSpRyGMDmJKNx+/SsWaA8AjzXovXvUftXFsdljz
-	 ofLiEqX16TexVZHq9VCaBfsgO2YUkPluG3PbdRCpCAu/VZTUjflekbkFQYDfVgjsvj
-	 VlASE6qk+6pH7MjiYaWmyD2mkKpNQhP//0+VEvFNV8205MoFkCppwvi8PIAzgwt/N6
-	 GUeSjq+4cg8Eg==
-Date: Tue, 22 Dec 2026 11:56:37 +0100
+	b=OdfyZezysQmpcF8fZZwoDZbJWEnoUy0dyXuYxL91zg2DKVefTluW7l8IzPc8r0rYc
+	 UZn8WkiT9cXpHPXJSeFRWdfRwdXWGI5XeMyIMcqylWaMyKPbXvdYalDs6UXvAVxXdm
+	 zVpempDzmK+s1w90W3F/HYrSBwRMK9sfHvHop5AIjqVdBnRv5QsCsqtQ/yONH3HnUS
+	 UpH9seDAdev+kDmakiN3fJw3WfH//FwDyKovv3YGB2aqlItRyckseMd8ZHC2vvFq4T
+	 Nk3ozuGqM6HMvvadSwGLTnB0l0Yo6SxtVv/WaDwWvayvzF8jxICmxjqmpzetPlD/1L
+	 hgdZ8LE6VA8NA==
+Date: Tue, 22 Dec 2026 11:56:38 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Rob Herring <robh@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
-	Matthias Brugger <mbrugger@suse.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/3] dt-bindings: mfd: mediatek,mt8195-scpsys: add mt6768
-Message-ID: <20261222-cryptic-flashy-sawfly-edfda0@quoll>
-References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
- <20261216-6768-pd-v1-1-290fc3556bfb@protonmail.com>
+To: Luca Weiss <luca.weiss@fairphone.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Robert Foss <rfoss@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Bjorn Andersson <andersson@kernel.org>, 
+	devicetree@vger.kernel.org, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	~postmarketos/upstreaming@lists.sr.ht, David Airlie <airlied@gmail.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Luca Ceresoli <luca.ceresoli@bootlin.com>, Stephen Boyd <sboyd@kernel.org>, mfd@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Konrad Dybcio <konradybcio@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	phone-devel@vger.kernel.org, Lee Jones <lee@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
+	Rob Herring <robh@kernel.org>, dri-devel@lists.freedesktop.org, Abel Vesa <abelvesa@kernel.org>, 
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 1/8] dt-bindings: mfd: qcom,spmi-pmic: Add
+ clock-controller to SPMI device types
+Message-ID: <20261222-nippy-faithful-beetle-1cae18@quoll>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-1-ec6569ea3b1c@fairphone.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -64,19 +70,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216-6768-pd-v1-1-290fc3556bfb@protonmail.com>
+In-Reply-To: <20261218-px8618-v1-1-ec6569ea3b1c@fairphone.com>
 
 
-On Wed, 16 Dec 2026 22:31:12 +0200, Roman Vivchar wrote:
-> Add a compatible string for the mt6768 SoC.
+On Fri, 18 Dec 2026 17:39:39 +0100, Luca Weiss wrote:
+> Add the clock-controller name for spmi-clkdiv to the allowed subnodes.
 > 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 > ---
->  Documentation/devicetree/bindings/mfd/mediatek,mt8195-scpsys.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
