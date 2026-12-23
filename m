@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000282;
-	b=vzvkmH7mA/7NDILfLXUSuOq/HgONa3hxgH1jrVfgh3NfoacIYA7st4FSQtIXyjIGt5J9
-	 4otFkmuYhq6GKmQ1e2pBVrdEY2k6hnrlQbkns5pv3k19g55gtMAw8AgRLEm9jpa3zSdkX
-	 jTJ17iqtSdrKIndhJLDdlUVwsrW4b1Qfo7JzG5/29zzA1RnErRXAVjqhajETWrKL2gcQX
-	 csSTpTnBfALw2VKYYl7QtQYZEtwmvdyBqWfFlwQGk/NI5qVS4GoBbLYXrOT1U7GPhtsOu
-	 1Sc47UiNkGxhHQtrTd6f1MYnrZoDrGuIMCvQ5jeVGXhxqfT9apiXBMgqjQ0E6Ybw3Ww==
+	t=1798013562;
+	b=gJsM6OV5UWK7veShlGL3CmPU9xrDWwo05Ay221sFwoEM5a+ba7b7WD+3HgwJjP0QT8BJ
+	 NR0grV1Zx6CJQs3u+ov/DMNCXtLnPaJv21HujUPwu99fsxHm+LchPSqxIcaq3MQPfx/sT
+	 SLuJfFbiXEF93VQWW95+qvDTT1MGSoASC9cV4rnWYlCgTJcUiuFOM727pLWjijep4H4Tt
+	 vir1IuxNotK7qCcyKOndTdlDk7OnVAq1DqkCbMxikJLs2ABFFS7er2W8aNjW40/tf2Csi
+	 Iw1mAiiVDLpjbPanJ8i57AG32hDjVqipZLT2CwBc/DU5ikLpmh6lMKyfbZqsuOhL9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000282;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/RBzPsMGT7K7YSrJK6jOU5bTSFBQ2/sUPiRCtLYJr00=;
-	b=2J1bjbpMFHoUfwKN8UHKZQzUSGXc5iJGBfgrIaglnTSbFe8l40wHZitxyw2Nqj/Lpqxz
-	 HFQwmCw8enKJzXNFEhXwKgi9xmUJjXttulBIdVsjfh3CpnMmJhpZxwXRChvWK5r+jKE6x
-	 GQdg8XvSDXjoGxsrqS8BSJ9yJcB+cdj4U/w+dpeS2fDONerwBYQbktM049aaDwDsJOOVi
-	 HHBycX/ReOl4SDtlhmdYl6mCCIPsTixiph2V/i+HGjdaLCl2YSKoG9y5AMUWxSuzHv0nr
-	 MALc81V65EG7ok8B4Jx5WJpX00ABI5bRBcl/xgE2Ky8w9L2UBDOjuo3mYvcRfuQRAGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013562;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
+	b=rLlFZUMBqnUSAmR+9BFJTDIHQa+HFDZL9+Si3zSN0l2dNY1SGyV8PpwVIzICJCzPMW+M
+	 2xgtHAuHK9H+Dxo10aM+YoQEqL2zbu9K7hf81FJhuXKa8JSFYReol12x7SQv15oqB+9LW
+	 2C4rodk5HcU5W/MqiVyjRJH9aGXoul6SOxUs4mLbcyQHT5LfN61HmPBUzKvWJ0EmqqnZ+
+	 NdVtsZZDEIPgUMEa6jzx71olc3lnnTQ/xlI+8NaZpiknjpd4Lv7V3oT3KkSC5RqtuO2Yn
+	 w1erypiSP4fmYpG4+JXCdnDaryq2rm0/pmCwF3LKILeHa1F4au0QkZMafOdbD/njiMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/vmI6ff";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BD9606A31A;
-	Wed, 23 Dec 2026 04:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BCF606A31A;
+	Wed, 23 Dec 2026 08:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/vmI6ff
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439691F000DB;
-	Wed, 23 Dec 2026 04:31:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DCA1F000D9;
+	Wed, 23 Dec 2026 08:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000282;
-	bh=/RBzPsMGT7K7YSrJK6jOU5bTSFBQ2/sUPiRCtLYJr00=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H/vmI6ffd5P4eszSVCGpVXj+I4pS70hDj83XK4KHmG51qsB/Uln5skjfkfy8a9aBq
-	 t4lku+2EiKgnpUtIS5cuGOZdPs4lX4w/8ViYbpMH16INQ9WeHnpDICpREz8svxacZD
-	 z9RW99pT1zex3/Bcq6PqbB7TwqQfpTjmHVp8VRLK9dRhuMM71hsdsX1tSIDWaeHVBe
-	 AWtWssDf7GADZsKjeFmNyIdVroR+4J6cGbaQnq8W6wSzVdaAK4zOHt2TDf49n0xqgf
-	 dG6i15fmgXMXfBBC0P2jccipAZxkHBImvAY5kAqehkDUgA0kpzvy1JZBVNOUM7XjMP
-	 VcjCUIJtFc5Jw==
-Message-ID: <sashiko-outbox-285495@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 0/6] Add support for Rockchip PWMv4
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: linux-pwm@vger.kernel.org, mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261223035832.3903082-1-damon.ding@rock-chips.com>
-References: <20261223035832.3903082-1-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798013562;
+	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=dvjiwB8cEizRw+C5Qzq7EywuzJKTXfmFzRKKRW3b299Rx5egy9ykOYxLUZtVdI85E
+	 Gz8ox4tALjYWTtX610kTsCPlN9yM32io0G2/duLAh1XwTkIr4VC8mBmBrUEiIsYkR4
+	 uzWs3u3SAkIiww5+gjRxypPVQAgMzTqau5D85R8Z9U7Yw3WCs6ZEpvGXF8SJMnplPp
+	 L04T7gd88lRAUYVSDLSp5k3STTz3Bosjmc5sLiIcoENQanHP8jmt9AtcARbhf9/Ae7
+	 rEW+QtHXwb8rmfDwlEJNeSmHtlI3zttUMYNBURA5spnAE/49QB5klxZvXoehCVx9nP
+	 Uh8ex/6Wfepmg==
+Message-ID: <69555042-1d0c-42eb-8fbb-e3b74b44d06d@kernel.org>
+Date: Wed, 23 Dec 2026 09:12:36 +0100
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,23 +51,84 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:31:21 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/4] dt-bindings: mfd: add Metanoia MT2824 CFG system
+ controller
+To: =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>,
+ Lee Jones <lee@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ =?UTF-8?B?UmFuZG9scGggU2hlbmctS2FpIExpbijmnpfogZblh7Ep?=
+ <randolph@andestech.com>, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
+ <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 6-patch series:
+On 18/12/2026 10:47, Benoît Monin wrote:
+> +
+> +description:
+> +  The MT2824 CFG block is a shared system controller, containing system
+> +  configuration, clock gates and pin mux registers. The clock gate
+> +  provider consumes the platform clock dividers and exposes one gate
+> +  clock per peripheral.
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: metanoia,mt2824-cfg
+You need to be clear in commit msg that you have dependency and this
+CANNOT be merged before vendor prefix reaches next.
 
-- Patches 1 and 4: no issues found.
-- Patch 2 ("mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core driver"): 1
-  potential issue (1 Medium)
-- Patch 3 ("pwm: rockchip: Add support for PWMv4"): 2 potential issues
-  (2 Medium)
-- Patch 5 ("counter: Add rockchip-pwm-capture driver"): 3 potential
-  issues (3 Medium)
-- Patch 6 ("arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi"): 1
-  potential issue (1 Medium)
-
-Detailed reviews have been sent as separate replies to patches 2, 3, 5,
-and 6.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223035832.3903=
-082-1-damon.ding@rock-chips.com
+Best regards,
+Krzysztof
