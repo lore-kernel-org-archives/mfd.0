@@ -1,107 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798031565;
-	b=snnVvUOZttaebaL0OAnJOpkilxwub+eykhvOFuNlave+fjdGvqE0UjMcj7aXj9zLSAVS
-	 97Jiawm1So7jnQRki2ceAkQJfsXelXTNiOnh/wnWUF3nOlDlCKUfoE9cxegE8mQe0pYqc
-	 o0UBSvuKreY7Yi1IbeCvOMLbIOsa2hd71BmWe2XuFTiuWOJt9SiOMZjYlTP1PYT1AuU1j
-	 8cn2GIXGPpBUTex5/6LC2mMyjldaNGPpO7VHWUMeHFMRMLKVGGJAC2YK6JXBNIiZwBBTU
-	 PMrQ4K7/dbIP2IkoYpQWcT6qvVw3hfKPwU13GsMXXgGp0eMgkLv9z+tIOIaKd5N5Jew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031565;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798034905;
+	b=Mk/SB0aT8imDjmCHDM1ZvqgduMWaE5ZSvRUXO6W0LVjxGqwNVsY2k93nct9nKT8ddD0s
+	 Bi2+26sDFZCX2rRwItGF1vQNILPs5WKEPXrRQYrlGAHASCPtJ50ehJqYe8LlUKoX1+Oes
+	 cvI1Jofg8cL9oolrD//OpE5iehh5ytvPOW8ov/tTUBRZaKNvIT3h99xudlvugGWQw+hi/
+	 oQp4emCNLjfyKuYx4gbLaH3/FvRruz/0cZpA9vCfYo2jErPWk99WC9UV7wpOfY1OYqs8g
+	 KZ9Co/F/ykZjOljH1xYUkGNUiYSbxo0TpotY53AXVHKmu7oXhw+8goIPQ5wgIQWSRgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034905;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-	b=LGgZ2DICvoBG5yPCMbrYhLkzFVZ+Y7eme0t/bzW0AlwMaVv8N4QChTP2OSKIM7V8ae9u
-	 Va0GWX+3Neqntv2xYTO6xr8kFW25rl+W4ommmqUcefVfflVVkov/OSRkeMkcaHHpUS/5U
-	 FLBTfwc7vTYUh4yrWaCbgFZIK2yfdF/GyKlx1G2ukbF8r0aT9VeZN5e7zdkMDHJGBf7sJ
-	 HWeMH6xfmgkoFhgFE/Hl3/RHYUaC1wHgB2Eg1e+qdWYbbxm5JGMTYLfqzx9yUz+Dz0GpX
-	 vLW/AeieiSg7aEb3OrqMX7Owm9zI6QK1Q3EcBQZIEasYqAtgFbMQuWAQnL6dmzoEang==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmgfCSWU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+	b=w4Iu7DX+RjXxl7KMbVZ9x5ZszvfjdCGTQqSB8/Q0Wkch8jjV/7divMXcQQ8HRNW2/fx0
+	 S5kDxgyg13AkZe2+V0J8WtMMACdAGao5pUxmZ5SB5IZPcov8U4Puh13EP3ofzXxxvFWqt
+	 7ywzMH+qwbapPdpT393V7Uuzo5MLJvj33lXuhD7pxT15hMRdfgfQb6LGScPrP52CYXblv
+	 j+dcnCZnANOfD5VuqriW8UwJMRd9GPJ/8ZJRwkRRbdm/poctdrDqoZ5tRjlIU88bFPItP
+	 rsMRS9c8/fVCN+g39tEJPJd7t8K4hpoVmA2m+Kr+qaI+s40SWmjeoltJMSNySBQWEFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BdKfSiym;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD98606A31F
-	for <mfd@lists.linux.dev>; Wed, 23 Dec 2026 13:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BD98606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEEF606A31A
+	for <mfd@lists.linux.dev>; Wed, 23 Dec 2026 14:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AEEF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmgfCSWU
-Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-86667e950fcso349787a34.0
-        for <mfd@lists.linux.dev>; Wed, 23 Dec 2026 05:12:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798031564; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cC2YGlG3ee0QKhx8Tmm7UM6fLphGTWHVC1hARe/Hbr2rFx7a+VHk2/duYLjiACYEjL
-         msRYgXyZdJtIb95ymblpNfJ4osx7RktmpExLXM2zenxDpOA4vsQxnRHGuxEUykSen77a
-         pEIbKRlVYGxQtsAl4PcNp8jLtH+7gfBOamAW17Cx/jqJndlI1Mu7nZcT/lcsSuVAmLJS
-         nYbRDOdoo46DnDXCakTzB9OAwN8gCJ/KxTJYnZ0Hb7EEM7v3AfN7UcHctcaRVP3UqiPv
-         C+WHEP9bdu4MS4/wZKjbUrkjd4teOB84utEM8Jrpuh9I2jSUeqIwq2QngqMsWY+wSPIV
-         f4IQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-        fh=sdaPDNI/nqPxjYTOcLXAq9ob8Lhs6egUZq9JOmlarHs=;
-        b=EyLNpWubb5ijayqpAVa+4vAhduRmJtHYqBz5FcmAYeqlZGSWK1uPq8fmRsfo2yBf+9
-         roj8U/cR3uM7BiDKMREDQCCcMLNZ6MDc8ROcFg/SCaqR/glRKv0YacA15rlu3IcnF8UV
-         JNi6b6VpfqUdfAe+Mt1jUyLrRV4SDasMkYWJCfzNeHIYYssDPLMGSkuhHY4RMZ9195D4
-         lHZENnN7hX8u01ej64XbSZg0pHv4m28Ts6JVF7sOkp2kWUS36eM8N/hsQOdvdBGPEgZ2
-         utbC44VGpXysFq3CKY4wfAwB48cu7ikuTQfHbpHYtVrKwLBwp/tTJ4AdorxJbc1TS2GK
-         lIuQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=BdKfSiym
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso13881015e9.0
+        for <mfd@lists.linux.dev>; Wed, 23 Dec 2026 06:08:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031564; x=1798636364; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-        b=BmgfCSWU74kXlFoLjQ9FYgEnnAlHSuIJ7YDBBsiDPAz43TjUVIWmV020CZ37VGkxwU
-         fDa/FQ8LJcMBX+fc6UMfLhAAqFPcUFcPsQERQrtf9jMEN7hATzvQUbFEd/5oh+/GYWC8
-         NHHe4h2PJWylG7JCGujfCS6N2oE8QRp9BeJHQUqM9HSV/UgFr2kO/8WNk1Rl9c+H6ROs
-         cdjJZ41w4Jb7Ufi9K1bwX15758xplb4e2zxQvPO6x5LLlcFadfzMCjgu2xxNJeSUVpee
-         8jPHjaoJsDZ/mGZhkn5lO0UuZLlfPkTGQ14QhTVAYOhRGXk5HzA023eRy10VgrWA0goB
-         8tOA==
+        d=linaro.org; s=google; t=1798034903; x=1798639703; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+        b=BdKfSiymmBxlHLai7fjprvJ4ugtpGbi4cfDzfR0rlghH45D3RmiIZZeP1ryLSKzdvJ
+         tneFxWeJc9tTpJ8k0VqkSpR33Yqx36U+De5YHOl5xl8325a7eLOk4/Yi4ZZcLmx1z2Rv
+         ZDN/6EmPaCy0cXPP26IbuLGA4lEOaHJQxiPK6+3dQ7HyLew4F/eV2DOtbwV43Y8NzTUJ
+         l4flub8udrgXs4Zb/gk4ls+ReLI8VN6Z4NgBNIHb6hP1TmNwIuGHdLKvvRycz8wUoTwQ
+         tzO6Eipsi8cqN4SXqj+2Oy9f0ZW32ZTy5lg4y2BXj353Cqm9AHSv7f19A6a1S5F8KWoI
+         wPkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031564; x=1798636364;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:x-gm-gg
+        d=1e100.net; s=20260707; t=1798034903; x=1798639703;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-        b=1pEXCNRDUDRdcCDVLqMp2436Xi8RyoYSdsd2cYlVBlxTjKoBYaAxJpCrr/1qnk87Yk
-         nKCqLhw6YXMW6zTXKAjLEc8reOmjuBVJ9lu/1SW/P8Jsxh2pbCfa2yjj/CcK6jSGcS4+
-         OpgvE42KZoeaD/G9GdNIWY6Gu3uAJEi5OI02AwJ1diE/ulyYWjMBFB7yghmj/Js/nt+w
-         VJ48UMxQAc5Rz+kVeVnEvypBPJ7sNKX7ZrHXkgcZsTQD7zMcMewBc85DYt1RI9WLoqfe
-         HoV3LlKVsS4syVr/RuJfdm0p69XEoqXtF3q2D+AZ7tU0N3xb5rXdyVTKP3oXFU7RYcyL
-         Wajw==
-X-Forwarded-Encrypted: i=1; AL+hErGV4uc9fBS2FZ/GmXWuYMxvafOXHButSrl5oELE/z+H7KxiWm8XPVshNCTEBeCEJ1LFYWs=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGPFLIiOnXvJrq1cA63bJ/oHerTW77OjJZ1y4LqKTOTP1dykyB9
-	+nR/AVnDO67MFitUNCaekxoopGlwk7O69n6QqtKXlFok/fqCmnEJYiQnpdCls+IM+upsOGmp4Br
-	qA/oRJdgMYMVPF5CmxT8aZhNxHC2S5dU=
-X-Gm-Gg: AZFdTZdPCvWTOT44sXNhZuKD66WNN3Pq9DF8kHj5lX9x4MxZtmEHhsqKWzBdaMWVBVE
-	FaItOZ7+bwSAaRSUvEvV3emS1q2DVg2AJbVhIOt8nc4AosN7sG8FnKJ7PRvGZRvxFfdOgEr+OsT
-	Jmr2eLgudGzBLEnvoAGfUp4p2V732fSsrOCYsyJVmfO4wU2Vb6yE+ZYj83Tut/jtzTfoP3gcBVV
-	eeOYfWY4KBgSXXY2keOuefFtYIKToL8tLbn8GdhqKixxpICpQI7n2iB2oTmay4tOOgLp17+pOTj
-	JmBWDum8AbZ2J6TkVoNHMx/5FOgHtwSSI9dctyLg1yfxPZuI0J5gHGW3UBRrMI5D81rPd6nkd0A
-	ME9z4Cbw5NlkYLi7vAFtaEvwWWjW1khcA/0skE0sU339gc6j73FHrj9Ar
-X-Received: by 2002:a05:6820:341c:20b0:717:da:ba2f with SMTP id
- 006d021491bc7-73ac62a34abmr3321929eaf.49.1798031564482; Wed, 23 Dec 2026
- 05:12:44 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 23 Dec 2026 05:12:44 -0800
-In-Reply-To: <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
+        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+        b=Txd706UT/n2bTrHDzJnXU7ScFdlKwh6OJ2fYTURSgWZ8cJRCx5Emauv0Y0JJkxV2BL
+         SZIyxFrWooTx36YTTBPoR+9I5YEwvHQuNGkA7CLKoCOqp8xSG/MaG8imN8M66T9ZoEcn
+         AH6A2m3JLyAuPqSJ3WZ/UoCHEe5HvNTNKEOnmaW0zD1zhUmjuTxU9Au03WBolPUNg8z2
+         Iz/BZK0eqCq9OGBD0Qywlq8yCd3DXzFm6XAX36o5K7gE0CSI29kxW4A4VGNs4R8p8mRf
+         G4uORIWc2EEjiawoK7GPHW12a+OQXrJu5QH1Zl7h43Hx7cAUKNlGkVjlK8h3ZoNo5gmw
+         USGA==
+X-Forwarded-Encrypted: i=1; AL+hErFc4IiBBtI1DYJyz4xykd7M1Ni1L+0+GjAgN54b0m9WfOu+KhWfeNUh9pTnD9gmtmOXDNU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHC87sllkWjQphU6C1u6Am9dq5m4OBE0ZrXPT7kbm0AoG+cXTz2
+	k4IHu8eNJnVSnHRPzkUuQQyc4erpE2PmQn10XyFo59I++b0ivTJLYoaCFNNQF230xyw=
+X-Gm-Gg: AZFdTZcBp+727DE82swxzbR1feTZM5SzEk4aZ2vd92AQEryNbqqOhnx1e/yMZotYRk+
+	rCZcPglxK0iEfO/Cpw85COJ4XDht6GcwY3IdbsnXDlWSQjXCh/csdXYpXWRhcIvy+QeThirvk4F
+	aFcIa1bQuyGfLEtSDGMubjoF/yIDi9qY2fiT+T4fbON0rUGjLGiUXduzp7VjPNLN1OQ8MhWzym7
+	bkKhlrWiDIGCW7DJ0+mvd43YJVVSMRoBfzXajrf3Pvz/zpYr9FfJrU0ZMhVaoq/qrs09+PqugWH
+	+pXZaz2GrGQVxmClNwF+5pPdWJxA/1l8KESH1wUumQ+dKq7vJ1rBfpvr+9xzRpqXwRCHV7/cN03
+	jusluGwxoIuotHej8LXW9jq0z7i+SOONsaJ73XtdAlhQu32VICqZglRdiXJ+1wGmTsp8FDt5tNE
+	yrbXysOoGWLVnEMtx/yfDqk7fpiw0UfFUrz22EX9qOnJ307nYLjlsS0DJtzzlWdFULQZhoEQlKb
+	tSthE5Xd98PGPd1EKSQ0n5CUNMdjuu6/O+/z+ddyx78Y0LCiCJJ/BfCA8bO4q2AZ98M6Lbqg9re
+	stDFMRg7Csi3njRuVxCxmBr+TALQ7LEwp9anruednKOBDwVSYu2kTEAO
+X-Received: by 2002:a05:600c:6016:b0:4bc:39a6:e418 with SMTP id 5b1f17b1804b1-4bdcf8b9317mr74964775e9.28.1798034903492;
+        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm21902571f8f.6.2026.12.23.06.08.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
+Message-ID: <4f47f7c134e9184df8bc10056172a8804e83bed7.camel@linaro.org>
+Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org,
+ broonie@kernel.org, 	lgirdwood@gmail.com, robh@kernel.org,
+ devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-samsung-soc@vger.kernel.org
+Date: Wed, 23 Dec 2026 14:09:10 +0000
+In-Reply-To: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
 References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-		 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
-	 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
-	 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com> <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
+			 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
+		 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
+		 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com>
+	 <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
+	 <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -111,65 +108,16 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Wed, 23 Dec 2026 05:12:44 -0800
-X-Gm-Features: Aa3M54qQmCWQkQ1wxMvOFkOQiGb6Ckl4vwVd20NrOVN49HubTZcekJv9-ImBV5s
-Message-ID: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
-To: andre.draszik@linaro.org
-Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org, 
-	broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Andr=C3=A9,
+On Wed, 2026-12-23 at 05:12 -0800, Jiang Tianyou wrote:
+> One small detail: since INT1 is clear-on-read in Samsung's vendor
+> driver (so ack_base is omitted), would you prefer setting
+> .init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
+> performs one initial read of INT1 to clear any bootloader-latched
+> status, or keeping it omitted to match s2mpg10/s2mpg11?
 
-On Tue, 2026-12-22 at 17:12 +0000, Andr=C3=A9 Draszik wrote:
-> I'd prefer adding a regmap_irq_chip for S2MPB02 in sec-irq.c to match
-> the other Samsung PMICs rather than special-casing it together with
-> S2DOS05 (which has no interrupt support at all).
->
-> Both S2MPU02 (regulator child only) and S2MPG11 (no child consuming a
-> PMIC IRQ) already register their regmap_irq_chip in sec-irq.c even
-> without an active consumer. That way:
->
-> - With 'interrupts' in DT: regmap_add_irq_chip() masks the
->   interrupts in INT1M at probe and avoids potential spurious
->   interrupts.
->   For the remaining undocumented bits in INT1/INT1M, you can add an
->   _UNUSED entry covering the rest of the register (similar to
->   S2MPG10_COMMON_IRQ_UNUSED / S2MPG11_COMMON_IRQ_UNUSED) so all 8
->   bits get masked.
-> - Without 'interrupts' in DT: sec_irq_init() already returns NULL
->   without requesting an IRQ (and with your patch 1, suspend/resume
->   won't touch it).
-> - Future child drivers (like the flash LED) get the IRQ domain
->   without needing another MFD change.
->
-> Marking INT1 (0x01) as precious in s2mpb02_regmap_config (and INT1M
-> as non-volatile if cached) does make sense.
+Yes, setting .init_ack_masked =3D true makes sense - it avoids
+a potential spurious IRQ_NONE during probe.
 
-That makes sense, and I have updated my local v5 draft accordingly:
-adding s2mpb02_irq_chip in sec-irq.c with S2MPB02_IRQ_IRLED_END
-(BIT(5)) and S2MPB02_IRQ_UNUSED (GENMASK(7, 6) | GENMASK(4, 0)),
-marking INT1 (0x01) precious, and keeping INT1M (0x02) non-volatile
-under REGCACHE_FLAT_S.
-
-I also checked INT1M on an SM-G9209 (Exynos7420) board: its boot
-value is 0xdf (bit 5 unmasked, matching the remaining 7 bits), and
-masking it to 0xff works cleanly without affecting the regulator rails.
-
-One small detail: since INT1 is clear-on-read in Samsung's vendor
-driver (so ack_base is omitted), would you prefer setting
-.init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
-performs one initial read of INT1 to clear any bootloader-latched
-status, or keeping it omitted to match s2mpg10/s2mpg11?
-
-I'll hold v5 until the rest of the review comments settle so we don't
-reroll too quickly.
-
-Best regards,
-Jiang Tianyou
+Cheers,
+A.
