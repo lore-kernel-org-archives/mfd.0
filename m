@@ -1,54 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048899;
-	b=KfsouKBiarJlNbIVHtDOf+LYi7hgnnlyguO6wErU2k/oBDsUEzk4xL8fv8eLys1CO2qP
-	 RXP89msqlthTtspsf3f6gzRkGveptFC6X2qdLsL6/lgbHxsBnbfAc5nEjKb4NEiRcLY2D
-	 +0Khx7rFIxTBkJsq/ekLANFlRvhXRni9GF2yQ4eEjf4pKEs84q8DdTJhm/CaKlKgzMPAe
-	 zFh1vA4ExiOey8UkPiJqcchpzuRE4xw1rO/Ww8byoDXUzpyiy18YFIsmL+zIQ5krc74Jn
-	 z/kQT7CrUzwnjZHQyLurusT5k2fynZd4+0iwN2WYWSdAzsJqTMbju/RAGpAtUKsGkSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048899;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zhxI2uWXHEQCW4LMd9ykSkuzcWC8Z+DVMUMLhDDrdJY=;
-	b=t6Cfio9S8Tedv9QZH2kV9IgU4knbt12wKCbI8UF7JLYoeFq9VUV+5QwZrHidewcTRb2h
-	 KiYEQsVpujs+ys1d1bJeCO3H71aHr72HsiLN0J6HKqnO70RtllBjdivsY0vQFcQ75US0E
-	 JwgGTygsiypcHbBuhETkkkZyQH+NcxGmpqcoqb6WuOhksM3caW80x0CQl7K+2NqLwLaDw
-	 lNvlAb/BTfQXEQV9L7/XerSM3pEOB+UhCk9p/WybHxAQ16GbfDsJ15c4CparlxjHbBnCg
-	 XqA9R2UgzHWLarLkNusWvGzYrFC25rxuqvmpR0Rv48zP5NbBIY1N9ESZSEOx+U/jo1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcL29zhO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798082658;
+	b=05qaz+1NDx8hkeqQXsnUCkRVApG5Ur6RSeI0y07K6aHYHxE/l38wQPPW5tx5RY909MBQ
+	 KHGtMq7d1X1XH9sD+GPILVoNVl2eJEkpp0byo4TF/he3nIQuFhFNzGuy9x1XoOlK2D27G
+	 nvytcZ+jfKWEbhJN/1ovc82/FLT5TLXF/JE0/E7uNMX2kzaNs2SU/9/SdglZTIOIoUWju
+	 ALFqUu5FEY4swnre+ayYp122pY6eo1x/lnP5QpozFE3yfIqHP/6M33MzVhDt++YXW/PJu
+	 nOcal8ufYfCz7GASGuziSP3UFvJZyMVD7J1Xo4545ItnKvtTa206/1A+9S5OjMueQdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082658;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LJWWk0A4GaR4F/JLtUiLLWG2rQYCQG67qvvb0q8Kgmg=;
+	b=iaMpchRYFFgDTMP3xjpIOoMCnDd1XSDY78GMFJ3FNs+sNwnqLP6Q90xsHbLluohmHZPk
+	 gICGGBTB8dqAKauuegc40ESk1go43L4LtmpVeFVFui83Ukt+NR8/XBXHOC/5uUrkCoMnC
+	 YmohSFDM7wARr0Bituv2ULgx7jTXZCmTsYzRUPGIm6Mvk/BQCb1+D5K3XFPSY8ydAY34O
+	 YfYUfmGXMNuYLv+IDOSfshoyAjUMtVpvptfCoEHGpWfRRrhwWfCIjHupQWeABuP5SzY54
+	 T1DRNT2UwSNO+u7O1exSY0RenSdlzEOjKD04qc5ZuJljAXqBnSY9wBt1C5NZcEycwZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=g6MYHafA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.70
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011070.outbound.protection.outlook.com [52.101.65.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31373606A31A
-	for <mfd@lists.linux.dev>; Wed, 23 Dec 2026 18:01:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85321606A333
+	for <mfd@lists.linux.dev>; Thu, 24 Dec 2026 03:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85321606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcL29zhO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E9FA1F000DA;
-	Wed, 23 Dec 2026 18:01:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798048898;
-	bh=zhxI2uWXHEQCW4LMd9ykSkuzcWC8Z+DVMUMLhDDrdJY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PcL29zhOG1ywMJFUVSYhz9bGo1/1QnoR2FjlH+1k+J3TF2tP85pc1zHrnyo2ABVdv
-	 eyOpibzJVlItIf6GZrvx3eZG6QcT5bFgTf+2LUBkTusgsfln85uvErpq1icXFIzH21
-	 wPQijMRvcAoJmmuCNcGnHeqn5Ol5QW1WO3OvxgZXHe+N9haavwlV+K9uqyGhqC4byg
-	 SR0slyO5NyLPz+SwJtlsdvKaZMLJqSaR/AIre69AkdeyYbKXibhB7xTcAwAVaGDcnJ
-	 RgpxD3b3jXrnmLa12k/zAfBqsXIfCjvR+Nlg7tiGnO/pa+BSahq5rxziWn2Y7jgn5C
-	 eAvQNWEoIzFbQ==
-Message-ID: <sashiko-outbox-286517@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: Add EP93xx MFD driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: vikashdyota-star <vikash.dyota@gmail.com>
-Cc: mfd@lists.linux.dev, dri-devel@lists.freedesktop.org, lee@kernel.org
-In-Reply-To: <20261223174612.639100-1-vikash.dyota@gmail.com>
-References: <20261223174612.639100-1-vikash.dyota@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=g6MYHafA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=S8AuA7CtGg4p1D6+3p4/xXAeiuR4WFW8jZbsm/T9aEreHXVaymerfaO9OS+6mwfRdEXnBlsHAxEvWhsgegv5+42dATWY+J0vbSSWlxKz86ynL8elMkZQaPdbrjEWUZ8L1/EGzs0dJYEIsB5toy+DPjcomhR8J4j4fcC26jjIzsueOqIEZjWqIA0IF0DdB3Ytb3P4xVy7+woo3Tfdd+AZaod20Zdef8LurRPj/AKh7/gkO9yMfkPweQ50w2HWS1VcjuQbcaQfFzqAFIxj4GucWRys+q8vXbSZy5KxZcbXGM0diVHgTxV7m9hsAJz/H87TBZs/qMX/RYFj81CAHlRHpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LJWWk0A4GaR4F/JLtUiLLWG2rQYCQG67qvvb0q8Kgmg=;
+ b=cyEFN6WH7yPxtdmqeuawWWPI3ODsa4DgRkinMPIz+/aT+pyuQBUgWoqE09FL8AGkY527O9ijS2CraHkTPKahBPTVssNySZ93hIwEUEZFV30/+/U9MxzwbdG+J3NFQN/S3gFAoXKQc9mJ495BP+xeIlvofHzNBJ2ut6Eu+PRVk3u0P6SSbxE45XCIQrXa0A25676OyrWs2qFP6jJhYxbwxWw/XQ67w+Ucn/fiXAUoXHyZfyEb0NU76iSkYsCrVwtueW6beRYtyr/VvPmA702fiqPPibtT0MeZq3BMhW8irBiTYSXVHOiAOwf4nMyqW8uU8/nyHIltvRcCWI93zgGVBg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LJWWk0A4GaR4F/JLtUiLLWG2rQYCQG67qvvb0q8Kgmg=;
+ b=g6MYHafAxdm98uyPNw1HTR3EEcOmWDk2HPRdPYq39NzdZ4U8AWsaU5x7se0L9VHkr1QnjyLmKKwXHnSHGAd00FH+VQiTq89Af67zz7kJCSId6pSXdk2XK6/TKquh9QzjStRB2VWhqIPluP37OFaKNwLxwASfxLWiZwp2pTChkOus6WLl+/7xbWTAv8bxw1tmYPWQGpo+i4OfnsKWxFblZI3H6IxBSDNmk2QpRkhK7b/FWxgvWkF/M5JwSvFSa2uVRvDwFL5kDBMdr0H46iw7ZpZIibguL1N1CXV7iHf1jxEQgM6NByHn2ilviDml1WGMq0NEDXi4+BArNNZRvf/uGA==
+Received: from AS4PR04MB9362.eurprd04.prod.outlook.com (2603:10a6:20b:4e7::9)
+ by PAWPR04MB9864.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
+ 2026 03:24:13 +0000
+Received: from AS4PR04MB9362.eurprd04.prod.outlook.com
+ ([fe80::abe7:4a6e:a51:baf0]) by AS4PR04MB9362.eurprd04.prod.outlook.com
+ ([fe80::abe7:4a6e:a51:baf0%3]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 03:24:13 +0000
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: "Frank Li (OSS)" <frank.li@oss.nxp.com>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
+	"alexandre.belloni@bootlin.com" <alexandre.belloni@bootlin.com>,
+	"broonie@kernel.org" <broonie@kernel.org>, "mfd@lists.linux.dev"
+	<mfd@lists.linux.dev>, "lee@kernel.org" <lee@kernel.org>, Frank Li
+	<frank.li@nxp.com>, "lgirdwood@gmail.com" <lgirdwood@gmail.com>, Vikash
+ Bansal <vikash.bansal@nxp.com>, Priyanka Jain <priyanka.jain@nxp.com>, Aman
+ Kumar Pandey <aman.kumarpandey@nxp.com>
+Subject: RE: [PATCH v24 08/11] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c
+ hub and on-die regulator
+Thread-Topic: [PATCH v24 08/11] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c
+ hub and on-die regulator
+Thread-Index: AQHdjrwSa0qtnYINw0uXdEsv9ibPvrdjAR+AgAiM7xA=
+Date: Thu, 24 Dec 2026 03:24:13 +0000
+Message-ID:
+ <AS4PR04MB9362669AB03537A5DF09A935FB26A@AS4PR04MB9362.eurprd04.prod.outlook.com>
+References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+ <20261218065004.3915317-9-lakshay.piplani@nxp.com>
+ <ayVjV-UmWT-yBPTR@lizhi-Precision-Tower-5810>
+In-Reply-To: <ayVjV-UmWT-yBPTR@lizhi-Precision-Tower-5810>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Enabled=True;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SetDate=2026-12-24T03:20:48.0000000Z;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Name=NXP
+ Public;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_ContentBits=3;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AS4PR04MB9362:EE_|PAWPR04MB9864:EE_
+x-ms-publictraffictype: Email
+client-request-id: a6d21d70-07c1-45e6-b695-5ba89c55e475
+request-id: 23a45bb3-b0cb-4f98-d2ca-08df616d6204
+x-ms-office365-filtering-correlation-id: 23a45bb3-b0cb-4f98-d2ca-08df616d6204
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|19092799006|18002099003|22082099003|38070700021|10067099003|261009223027099003|11063799006|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ jvGxFJws88/0W1fJPudwr6PJIQ3FPvABGNwkanae2M+SrNYPilHLLZzu2te9JFpzfsCDajzG3uVrh8MJoY487RHn1URpYebQlkPJzTYaO+qbih2y/6Mlf6k0dtz2uMrWes9rQgOreY5sc0SlClT4Ev9+vE/aBekx1iGm569gRD7vB8Isx1rfcU5QTilUtaZX+wGrxcingoseCQn/59rCo9JqxYP+ff8/psE0SDM9dJexldBRLnGkOtFtETjPtNY3wxxktweift10vq0vYLFSyYLqDENSO37OpWRys2opuEuCYPBHfcSAAisIVR2TFoBMSH1AY7pBnjojnBUGCqzJT3TU+hU4pD1Qsz9U1SMNok001reWNirYbv3NgmTPekyx5Ryduzb1ai32gYe4dKPnXWd5EO75h9YZNlywxuoY1hxhXgCCPDdQB3tbx+7dYy1D4SRbm2/CRaHG8/OO3ezhUhmKjNyOp6780YgpiRLZ41ulYcmlBUe1BInG9s/ewsqOC0WSdWWtHl3c9i+4e3qPQB2Q1Tu6t/lQk6uu7ddrXgbzbQT8KYvkbhhm8Y1JmPX8tdSRFImPZotsX5XadCCc4Nw6CXHB/JnpXap59l3FgaD4D/C3uSSdIF4CqNkkuC1ew7DxzH/fKCjADNuPszeStwlPRHaBRGo2qRvgvwH1McG8Jl++xjgP2k05K3F+X3npz+SgKNfifHV02bzV62oBB/wAT+UAillL7SPKkeFzMzA=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(19092799006)(18002099003)(22082099003)(38070700021)(10067099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?Gzoyy4DiojzRza9SslTpEAuhLlpV5PGAYC0hiryTCvGThFBq2Zq6o6lYzivY?=
+ =?us-ascii?Q?M8kD05AmPRerod4e3LGB6qUARgxLRcs866/cMcpQnEjRYXRjtpOCKswJTF4V?=
+ =?us-ascii?Q?BSrO6wGBURIHpFm08cC1uiV+CR7TnokZSW9CT+OLRV4NTmaF4cI629qY9Rr+?=
+ =?us-ascii?Q?io6m//ER+MV+YX/XRFzWS2cbX/kC+CPOomZHYA0iIVFG69Smw+S5Yjb2CpSS?=
+ =?us-ascii?Q?w3aktYba7mzrEhTtL0xhmtnr4XB47qC8QFIJeRmcne6chfh8gSk6EL5vac+s?=
+ =?us-ascii?Q?P73xy9WmurUmv4uIaxahotf9jceXK0H2L65ha/AEJupqs1Jnq5OU7mLUlLUy?=
+ =?us-ascii?Q?q/u1Eqi2bRKt9N3wUfILAEoV+CE9b+O8sL4y+xhwmsWPxck0Dcxl9iphvI5/?=
+ =?us-ascii?Q?8G1kpINx94Q4q+8m7CqnAHM/lcdLZJx7PaAIsywxXvt4EqZk1LMiOwUxCNUN?=
+ =?us-ascii?Q?uygcDg0pPs519TyLoMo0tfyyC9dPXzbGHBzzh9daGZffxnsu55MBp4Vercet?=
+ =?us-ascii?Q?ekX/+xd5FlmhJVFfZj/Vs0twv/R/vHJBywsxez2Dewgs9Qub7xHJpWkKxCPn?=
+ =?us-ascii?Q?lQxbNWTwPsBh7W/YV278fh/nKI+O1sYGse5GoZP5mNDXceQTZF0It9I/0GzO?=
+ =?us-ascii?Q?xP0kjy63gcNt92SyzwzVyfjgOow2WKOq0168nVa5E8njXafSa9F66M029E3p?=
+ =?us-ascii?Q?al7c1WLwiB0UeHSCiAaUqs5jRxyC8t6YbT1jcYqgd6XJVVHHEYxOEWC/NCNH?=
+ =?us-ascii?Q?MiWt5k07dM01AWfdqZJ80Ae7EzSAjEXLYFnX6LrwhKw/nkhSMFeIuZG92Dje?=
+ =?us-ascii?Q?AgwovkzU9Ku445JYOOefLiIRQ2tyKmsIayUTxmFR5RiXYFLWV3Z1ZEqRIvvz?=
+ =?us-ascii?Q?hEN1MYjVxvqY4IMjIs/BBU+btxFu++2+RVQiGiUrwsvnnGxlGkKgFI/Bl4uC?=
+ =?us-ascii?Q?dklKo6vnJoaBVkixslw4jv9Gu+f0me+WE3xejdOFk85EIgElndlI6gwCCCWm?=
+ =?us-ascii?Q?HFNK36iE5G+EKB0r7Ei0PYc/kFEbryBNvOoXJXtj06s9qo5aFKvIDF41InOd?=
+ =?us-ascii?Q?hEwh5ymUyNyk9vam/GFoxX51CcnLz/3BU+bsuK+Vt9bbhBiFedAecuHnXLJW?=
+ =?us-ascii?Q?Odezbpz0qZxXZALHSj1+LrtcfSwVZa1IzPQ8iuTronZs3x9aCXiRQQnG9EUC?=
+ =?us-ascii?Q?dZlLFJTdloLZXeGLobQryOWWw1vIKJpJ5IeNIcMiYQQX6I1cho6+QxlhIp7s?=
+ =?us-ascii?Q?VHmQMZ2qfuu7VHopgF06kxFcQbbvjzkGT6rwO6DfFvqpwMd1V5lHfCuPBm8G?=
+ =?us-ascii?Q?RNGrk62L7Fm2IvGiDjIQNY/0bRE2TWjiq20rMX/7Ry6slopvYe6+aH/yPW4q?=
+ =?us-ascii?Q?yLFBC2L2huPCj+4bJMyYUPh/LCMsQl+OwR/h9FQ9FPutIVbZtE+yDLb8np+3?=
+ =?us-ascii?Q?rvDgmch1k7x9JldF1pbdO9PZgltDrvdDD0FtMcix2202St9NTS+DLYOMLluu?=
+ =?us-ascii?Q?rhzpdzjpVd52rIpjguKQstOAQ7Lztpaay7EWxcs15EuMNRft/VFgx7eJShE+?=
+ =?us-ascii?Q?lNkpsN9gVnluaTRjfNiqcZanjLvq56qLizltdHwK1ZUoLlk9IKvsE/x1psRf?=
+ =?us-ascii?Q?4TP7gsB6Dlngqq80qx288Ee8D/p90kmh3DBAvzKiUq4mpTXdRNuApfG5RUUp?=
+ =?us-ascii?Q?hvQ/E3rU/tMkk3nyGuHRLh1r+nTOG2vR7IudZuc81OQ/0pe73R9xzcp5fVvQ?=
+ =?us-ascii?Q?jcOtnWygAQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
@@ -59,294 +156,30 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 18:01:38 +0000
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9362.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 23a45bb3-b0cb-4f98-d2ca-08df616d6204
+X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 03:24:13.3367
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: jPCDYhPqYwXqGV16E43Wg/5gKMGapCch4nUMSjXGmWwgriF5W9KJajt1vWBovUubFrkD1UgsLAYwEB8gvuVyOQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB9864
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] mfd: ep93xx: max_register 0x400 blocks COLOR_LUT writes at
-  0x404..0x7fc
-- [High] mfd: ep93xx: missing DT/module match breaks probing of MFD and
-  children
-- [High] backlight: ep93xx_bl writes brightness to SCREEN_PAGE offset
-  0x28 not 0x20
-- [High] mfd: ep93xx-fb clock lookup fails on MFD child without OF node
-  or static name
-- [Medium] fbdev: ep93xxfb_probe() passes NULL platform_data to
-  setup()/teardown()
-- [Medium] mfd: ep93xx: FB_EP93XX and BACKLIGHT_EP93XX lack MFD_EP93XX
-  dependency
-- [Low] mfd: ep93xx: commit message and naming violate MFD subsystem
-  guidelines
-- [Low] mfd: ep93xx: redundant regmap_config copy, open-coded ioremap,
-  unused of.h
-- [Low] backlight: ep93xx_bl: reverts devm_kzalloc_obj() and mixes
-  unrelated cleanups
-- [Low] mfd: ep93xx: violates MFD driver naming and commit-subject
-  conventions
---
-
-commit 45213315200a10ee0931dcbfe5f01f131938b0e2
-Author: vikashdyota-star <vikash.dyota@gmail.com>
-
-> mfd: Add EP93xx MFD driver
+> > +   I3C_DCR_HUB =3D 0xC2,
 >
-> Signed-off-by: vikashdyota-star <vikash.dyota@gmail.com>
+> This one only use p3h2x4x_i3c_ids, so you can direct use 0xc2 at there
+> without touch this file.
+>
+> So Lee can pick this patch independently.
 
-[Severity: Low]
-MFD commit subjects follow the format "mfd: <driver>: <Capitalized
-description>" without including MFD in the description.  The commit body is
-also empty despite cross-subsystem behavioral changes such as removing
-standalone MMIO probing from ep93xx-fb and ep93xx_bl.
+I'll use 0xc2 directly in the device ID table and drop the changes to
+include/linux/i3c/device.h to make the MFD patch independent of the
+I3C core changes.
 
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 87ed55c155f03..9a7a3d5f55cf9 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -6,6 +6,17 @@
->  if HAS_IOMEM
->  menu "Multifunction device drivers"
-> =20
-> +config MFD_EP93XX
-> +	tristate "Cirrus Logic EP93xx Display MFD support"
-> +	depends on ARCH_EP93XX || COMPILE_TEST
-> +	select MFD_CORE
-> +	select REGMAP_MMIO
-> +	help
-> +	  Say yes here to enable support for the Cirrus Logic EP93xx
-> +	  shared display and backlight Multi-Function Device core.
-> +	  This driver claims the shared MMIO register space and registers
-> +	  the ep93xx-fb and ep93xx-bl child platform devices.
+Thanks,
+Lakshay
 
-[Severity: Medium]
-Should FB_EP93XX and BACKLIGHT_EP93XX depend on MFD_EP93XX, and should
-arch/arm/configs/ep93xx_defconfig enable CONFIG_MFD_EP93XX?
-
-Both ep93xxfb_probe() and ep93xxbl_probe() now fail with -ENODEV without a
-parent regmap, while MFD_EP93XX defaults to n and ep93xx_defconfig enables
-CONFIG_FB_EP93XX=3Dy without CONFIG_MFD_EP93XX.  Existing configs and the
-default EP93xx defconfig will therefore build non-functional framebuffer and
-backlight drivers.
-
-> diff --git a/drivers/mfd/ep93xx-mfd.c b/drivers/mfd/ep93xx-mfd.c
-> new file mode 100644
-> index 0000000000000..db6028665f7e4
-> --- /dev/null
-> +++ b/drivers/mfd/ep93xx-mfd.c
-> @@ -0,0 +1,68 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +#include <linux/io.h>
-> +#include <linux/ioport.h>
-> +#include <linux/mfd/core.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/regmap.h>
-> +
-> +static const struct mfd_cell ep93xx_cells[] =3D {
-> +	{ .name =3D "ep93xx-fb", },
-> +	{ .name =3D "ep93xx-bl", },
-> +};
-> +
-> +static const struct regmap_config ep93xx_mfd_regmap_config =3D {
-> +	.reg_bits =3D 32,
-> +	.val_bits =3D 32,
-> +	.reg_stride =3D 4,
-> +	.max_register =3D 0x400,
-> +};
-
-[Severity: High]
-Does .max_register =3D 0x400 reject color LUT writes from ep93xx-fb?
-
-In drivers/video/fbdev/ep93xx-fb.c, EP93XXFB_COLOR_LUT starts at 0x0400 and
-spans 256 32-bit entries up to 0x07fc.  When ep93xxfb_setcolreg() programs
-entries 1 through 255 in FB_VISUAL_PSEUDOCOLOR mode, _regmap_write() returns
--EIO for offsets above 0x400, and ep93xxfb_writel() discards the error,
-leaving the hardware palette unprogrammed.  Raising max_register to at least
-0x7fc would cover the full LUT.
-
-> +
-> +static int ep93xx_mfd_probe(struct platform_device *pdev)
-> +{
-> +	struct regmap_config const regmap_config =3D ep93xx_mfd_regmap_config;
-> +	struct resource *mem_res;
-> +	void __iomem *base;
-> +	struct regmap *regmap;
-> +
-> +	/* Get the MMIO resource from the platform device */
-> +	mem_res =3D platform_get_resource(pdev, IORESOURCE_MEM, 0);
-> +	if (!mem_res)
-> +		return -ENXIO;
-> +
-> +	/* Reserve the MMIO resource */
-> +	if (!devm_request_mem_region(&pdev->dev, mem_res->start,
-> +				     resource_size(mem_res),
-> +				     dev_name(&pdev->dev)))
-> +		return -EBUSY;
-> +
-> +	/* Map the MMIO resource into kernel virtual address space */
-> +	base =3D devm_ioremap(&pdev->dev, mem_res->start,
-> +			    resource_size(mem_res));
-> +	if (!base)
-> +		return -ENOMEM;
-
-[Severity: Low]
-Can ep93xx_mfd_probe() pass &ep93xx_mfd_regmap_config directly instead of
-copying it onto the stack, and replace platform_get_resource(),
-devm_request_mem_region(), and devm_ioremap() with
-devm_platform_ioremap_resource(pdev, 0)?  Also, linux/of.h is unused here.
-
-[ ... ]
-
-> +	/* Spawn BOTH "ep93xx-fb" and "ep93xx-bl" platform_devices */
-> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
-> +				    ep93xx_cells, ARRAY_SIZE(ep93xx_cells),
-> +				    NULL, 0, NULL);
-> +}
-
-[Severity: High]
-Will ep93xxfb_probe() always fail with -ENOENT when looking up its video
-clock?
-
-ep93xx_cells[0] has no .of_compatible, so mfd_add_device() leaves the child
-device with a NULL of_node, and PLATFORM_DEVID_AUTO names it
-"ep93xx-fb.<id>.auto".  Because drivers/clk/clk-ep93xx.c registers
-EP93XX_CLK_VIDEO only via devm_of_clk_add_hw_provider(),
-devm_clk_get(&pdev->dev, NULL) in ep93xxfb_probe() cannot resolve the clock.
-
-> +
-> +static struct platform_driver ep93xx_mfd =3D {
-> +	.driver =3D {
-> +		.name =3D "ep93xx_mfd",
-> +	},
-> +	.probe =3D ep93xx_mfd_probe,
-> +};
-
-[Severity: Low]
-MFD naming conventions avoid embedding "mfd" in filenames, driver names, and
-symbols (drivers/mfd/ep93xx-mfd.c, ep93xx_mfd_regmap_config,
-ep93xx_mfd_probe, ep93xx_mfd, and .name =3D "ep93xx_mfd", which also uses an
-underscore unlike ep93xx-fb and ep93xx-bl).
-
-> +module_platform_driver(ep93xx_mfd);
-
-[Severity: High]
-Can this driver probe on ARCH_EP93XX or autoload as a module?
-
-ARCH_EP93XX is Device Tree only and nothing registers a platform device
-named "ep93xx_mfd", yet ep93xx_mfd has no of_match_table, id_table,
-MODULE_DEVICE_TABLE, or MODULE_ALIAS.  Meanwhile, ep93xx-fb and ep93xx_bl
-drop standalone MMIO probing, and ep93xxfb_probe() still rejects probe with
--EINVAL when struct ep93xxfb_mach_info platform data is absent, which is
-always the case under DT.  Standard DT bindings such as simple-mfd or syscon
-may also fit here instead of a custom MFD driver.
-
-> diff --git a/drivers/video/backlight/ep93xx_bl.c b/drivers/video/backligh=
-t/ep93xx_bl.c
-> index bcfbea77abd1b..83cb5399d3d1a 100644
-> --- a/drivers/video/backlight/ep93xx_bl.c
-> +++ b/drivers/video/backlight/ep93xx_bl.c
-> @@ -8,25 +8,30 @@
->   * BRIGHT, on the Cirrus EP9307, EP9312, and EP9315 processors.
->   */
-> =20
-> +#include <linux/backlight.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
-> -#include <linux/io.h>
-> -#include <linux/backlight.h>
-> +#include <linux/regmap.h>
-> =20
-> +#define EP93XX_BRIGHTNESS_REG		0x28
->  #define EP93XX_MAX_COUNT		255
->  #define EP93XX_MAX_BRIGHT		255
->  #define EP93XX_DEF_BRIGHT		128
-> =20
->  struct ep93xxbl {
-> -	void __iomem *mmio;
-> +	struct regmap *regmap;
->  	int brightness;
->  };
-> =20
->  static int ep93xxbl_set(struct backlight_device *bl, int brightness)
->  {
->  	struct ep93xxbl *ep93xxbl =3D bl_get_data(bl);
-> +	int ret;
-> =20
-> -	writel((brightness << 8) | EP93XX_MAX_COUNT, ep93xxbl->mmio);
-> +	ret =3D regmap_write(ep93xxbl->regmap, EP93XX_BRIGHTNESS_REG,
-> +			   (brightness << 8) | EP93XX_MAX_COUNT);
-
-[Severity: High]
-Should EP93XX_BRIGHTNESS_REG be 0x20 instead of 0x28?
-
-In drivers/video/fbdev/ep93xx-fb.c, EP93XXFB_BRIGHTNESS is at 0x0020 while
-0x0028 is EP93XXFB_SCREEN_PAGE, which holds the framebuffer physical DMA
-base address.  Every backlight update, starting in ep93xxbl_probe(), writes
-(brightness << 8) | 0xff into EP93XXFB_SCREEN_PAGE instead of the PWM
-register, breaking backlight control and pointing raster DMA at low physical
-memory.
-
-[ ... ]
-
-> @@ -50,53 +55,38 @@ static const struct backlight_ops ep93xxbl_ops =3D {
->  	.get_brightness	=3D ep93xxbl_get_brightness,
->  };
-> =20
-> -static int ep93xxbl_probe(struct platform_device *dev)
-> +static int ep93xxbl_probe(struct platform_device *pdev)
->  {
-> +	struct device *dev =3D &pdev->dev;
->  	struct ep93xxbl *ep93xxbl;
->  	struct backlight_device *bl;
-> -	struct backlight_properties props;
-> -	struct resource *res;
-> +	struct backlight_properties props =3D {
-> +		.type =3D BACKLIGHT_RAW,
-> +		.max_brightness =3D EP93XX_MAX_BRIGHT,
-> +	};
-> =20
-> -	ep93xxbl =3D devm_kzalloc_obj(&dev->dev, *ep93xxbl);
-> +	ep93xxbl =3D devm_kzalloc(dev, sizeof(*ep93xxbl), GFP_KERNEL);
-
-[Severity: Low]
-Was devm_kzalloc_obj() from commit 4dd10fbbeb9c ("treewide: Convert
-devm_kmalloc() family to the devm_kmalloc_obj() family") unintentionally
-reverted back to devm_kzalloc()?
-
-This patch also mixes in unrelated cleanups without noting them in the
-commit message, converting ep93xxbl_pm_ops to DEFINE_SIMPLE_DEV_PM_OPS() and
-changing kfree(info) to framebuffer_release(info) in ep93xxfb_probe() while
-leaving kfree(info) in ep93xxfb_remove().
-
-> diff --git a/drivers/video/fbdev/ep93xx-fb.c b/drivers/video/fbdev/ep93xx=
--fb.c
-> index 801ef427f1baf..702f50648b0d8 100644
-> --- a/drivers/video/fbdev/ep93xx-fb.c
-> +++ b/drivers/video/fbdev/ep93xx-fb.c
-> @@ -464,13 +466,20 @@ static int ep93xxfb_probe(struct platform_device *p=
-dev)
->  	struct ep93xxfb_mach_info *mach_info =3D dev_get_platdata(&pdev->dev);
->  	struct fb_info *info;
->  	struct ep93xx_fbi *fbi;
-> -	struct resource *res;
-> +	struct regmap *regmap;
->  	char *video_mode;
->  	int err;
-> =20
-> +	if (!mach_info && pdev->dev.parent)
-> +		mach_info =3D dev_get_platdata(pdev->dev.parent);
-
-[Severity: Medium]
-Does falling back to dev_get_platdata(pdev->dev.parent) leave
-pdev->dev.platform_data NULL when mach_info->setup(pdev) and
-mach_info->teardown(pdev) are called?
-
-Because ep93xx_cells does not pass platform data to the child, child
-pdev->dev.platform_data remains NULL.  Documentation/fb/ep93xx-fb.rst
-documents that board setup() and teardown() callbacks read
-struct ep93xxfb_mach_info from pdev->dev.platform_data, so callbacks
-following that contract will receive NULL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223174612.6391=
-00-1-vikash.dyota@gmail.com?part=3D1
+NXP Public
