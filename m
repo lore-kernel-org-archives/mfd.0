@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798104001;
-	b=hL7q+M1XqLGd4iB7Iam+ajJQvMXDuLV8A9lLRDTFauzL9PwBssaoSS+/hNIC03ptngkz
-	 l58OE6bL/26ZwI3EQj1DMTNazZ/1RDDTGq1+SZqkdIYJTfTXhZ0IeE+ooTRSHu5Mx+iAl
-	 t4QJcQwcT22V+DzGO0RB6tjWp4LqToNY6nc5Q5p6zs5ZbJho6i84wNL+FBwzWQ8zkEnoc
-	 iyoC2dd5I+FvaWR+uyjdan5evzVuKEOv8Irzuz1mAxwkP/J/aMjGaWyUbjtFAAEHjz0Gq
-	 JC4SY4ULf84Ue2lcXTFR9nJhe2nXkktRZIfn/KQ3epyIc0hH18WyyE/2bpEpcY2X83Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YFtMQnDg1fan3aSQrmtq0Y+WmtMhtRGmVBgIveMg1Yw=;
-	b=ixfw4q7or6TsePVh9iq4HP6eEIJjpq7QUiPfcgTwDnerFlaW9s91SREfO3AZImu67LM8
-	 dWOyKfUwCGh4D86Pa50eLujPwohzOGOI4lSbOCXVmuleDaipJ/AkKK53i2Bzm3vo4bogb
-	 ngVVQn35Y62NtWpI1ITb2yroh48oEgVKtQrI6nomiD5WUoZtOvRpQJOSxo5AwqkJtRoNS
-	 FQcCZqiHPazp2eeKOaC1fNbmtD29njQwNQU5V5mGVyBp/TKI1QZsXcNSlfIOeIwJIdOl1
-	 WbHONUdWusVvTZ5GYEe5+a5Ij0egpw/RyIE9i6BGdUwhA2CAL/6xZ5VH9wbzHbjLQ3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbF5EXNL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798220835;
+	b=Nwq3orCfq3oV6qiuJhv4IT5WGTtANqimg2bLMeybfkt44vs7Txz8MR7lpN64aWvZWAb0
+	 4AY6UoBZxn5smDkw4ZC+PYrTp70BFSxicednS8+veNoDK4qgwvb/6UXcSjcg4Y5lUTVzf
+	 tZPpj8YeOhlOyFkJjPLrPMq4X+/lyJG1iAsjrzA79M6dCjenZVs13VoUUyxwNc9XVgC6v
+	 i+4RXtutw8rHJjLlfPbdKoPbeFujyZpmbcq0pp2RnJAMOmxQxB07TLPxXZ6EsrcqqZ9Cd
+	 vWvQwfl9ITwNncriHOE82a7DS2itadR0Lu8mzZ8RwwqLrIh2thlYKZtg3BOOITOc3CA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220835;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7PHDW6Ga85RiuwdtWeyznMRC1EnBnGaiJk8oxEKQ9jY=;
+	b=rH/n6cKW0Yra/9AQ9LAqxdVq8iXTMlrosSFQtES6TcnbHmG8n/sFybns5RSn4AjxrSDc
+	 wSrSgnIOF/+7jJbkWCcwYDIucMkWJpCEzuf/WrRqnjdJpZgfvT3yXP3rI9HGhNybrfVUC
+	 g0kNyM57LyLBbbHEWhifoVdD2dgNvsbdNPgiqkX5yRxNE+fASETLlQ9sJjQBvHSMjqomW
+	 A7oKffDm0ljI0kzQuigfD3boHV2QPrV5cJGuol5iJNaqYsmYfsq4yeXdPdRwlJfCiqnHn
+	 DEzHS6QHTjPoEVOXlXhXHs5pwp9Qyi1ElEV4oFRll0FZqCLktOpezHCMZI6ciwTv6Vw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmiw5OCs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01838606A339
-	for <mfd@lists.linux.dev>; Thu, 24 Dec 2026 09:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01838606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63364606A690;
+	Fri, 25 Dec 2026 17:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbF5EXNL
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-926505c05cbso16121556d6.3
-        for <mfd@lists.linux.dev>; Thu, 24 Dec 2026 01:20:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798104000; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Foai/x/NX7fO/cNV4HLBlQjUy6aoZVCPtJXp+bwGTPU/tAmqCmDgCAx/uvAV666N6r
-         V3qfe/Hih7bnfBM/KTBQA7zKQSP4zMV4oGvlUZ0WjnvFDhrui/JLNx2778JWZ2qw0pdo
-         9J8BK3EUH7Yd4dFk9/BbwZNowmnM0siVccF3aBnUJfz2nwSDbbnMeLWkyshak0zu81ke
-         aBYvmEYFej27FVLGg+urJ5RWHOwpV1EYxkGBA2aLOVX5n1bFW5hk/VV/0kY5i53usbBN
-         wJkoWCP0feTDAUlF/FIh7CmDkYgMQHtq/NRmvPd9QQ4DTO9JDF84Z3W7J0cxeaO09pTx
-         F3Qg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YFtMQnDg1fan3aSQrmtq0Y+WmtMhtRGmVBgIveMg1Yw=;
-        fh=SKlRGCwKdtdyEF8Kb5l+vwcMyvzCcNyahRdpojZj6w8=;
-        b=ac1+fybZwFlfKJZ7pQBeQNBzs90ClQwi9HNawJNzON7s/eTlGAv8mpf5hVX0ZFhNeV
-         hrnaKa1nGC1AK3aN1qR5Zb7slV2JX5ckNkISVc5CFk7NZdxn75C/tAeL5XPDD2Ssz/LV
-         EBP0ceRrrfxodyLMScgEg28ROT0waiCRANJ/2qU/XJr2Ehl8ALEBzqdAwZPlPL+tn4KF
-         2g3lECKUY7dAMcFCZQLQ7OEv/aTKt4srwgvCMpa89n00zC1p5kj9V0oyVt4kmWVkfYrf
-         42PD9Y3FZJpQx99zqy9YB4MyKBNDMzSZOJjYJn+IuxSmvTVF3nN3WozbCGKdXyB+C+sP
-         RXXw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798104000; x=1798708800; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YFtMQnDg1fan3aSQrmtq0Y+WmtMhtRGmVBgIveMg1Yw=;
-        b=xbF5EXNLRHI2MY/cLrs1g1nSj5kgmfIYVHMFXvaEM1niEm3zhw3emLiJFJPZtO2jg8
-         OHIN2jY8mKBzPj2LV1j84z8yVmYdN7SRw7I8GHm8oGSGUxtSpAGbzSa06ttaveD6THjt
-         +2A9UnMFufaZtv3sDU9oyflitj51acu3O9WCI/UAYChV7O2sgM+7YKfRAfXY6JDCLUSJ
-         0a7KW37N35p5iX5dTyRQtp/fu/vBczPUm11kbat0O/vpO7R4KLKaNFDNTJQ483H8R98I
-         YdsfwLSgti0JrMTIV1hCVbPnqVC1L099PoO2NW2MEHHGD6zcL4O/7z2333br3gWWvXWb
-         FoGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798104000; x=1798708800;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YFtMQnDg1fan3aSQrmtq0Y+WmtMhtRGmVBgIveMg1Yw=;
-        b=NIFxXYC41GiavgsaY37DJS5TWlgDhoZ7mwSOPTHJRkXMzcnX8sglND9/jaqIJXUezX
-         qxOZGYTgL0hgI69RK8NPb//C/Kg0YCijJEzglpQBZF5tZcTkQJTSbNna0n+0wrJSrUKg
-         UolkC2K3lOUABTpHWjv9uYhMT6xxnZmSCNbFxZS/YE9W3xi9BulPiek2dGJ8tPUgCTPX
-         piZxb4iAI09/hsY4s4SZVRb1GnPZZDNBkeqe6Wn7GL3E+Gsh52jPc5uMjC8baCFyM2cx
-         7JmwJQOXXhh8/w8CDTV0t4iq2F9oJARaTJ2qZYf7UcQ2xOLD0mf/gZcFRPtoDTEXuXRg
-         Mpmw==
-X-Gm-Message-State: AB4q+uEHxpOjL1TzAHU0RVN7ch5lU4vUc9HGzwEcmJ+dNAESt+46Ho/T
-	AzLCmjrsUeIl1E4BSl9gcjRvsa2iGa5HgZ1YfriL1WzcgyfI9sld0Skt9oKJmuFs7kG/16JGXxz
-	GtjtXM3As/dMmmtQ+LxudiPPrKCmHgsY=
-X-Gm-Gg: AZFdTZekhkhYlePKjdNbMqyoLVdupZ43uaa8i6UAJPSap+8c0+/KzsMCrW+IW3L40V6
-	w4w32fqkrqVNkzMLdyoAzkYuZps7NXjHZNLBP5rMEEhetXGd4b90oGuARLl5IAX+ffrQFnhoVLA
-	pIjROQ6+SxrCXPCSwSkEh7TtRf0G7aa724Ub8rTqEZ8UGM5yhCx3fauuCVTsrTgjz3c4qj/SBnh
-	11MF5ey/4zW3iomiYTUW6rk4OVjle0w+6du7lVVojtAJNiJsMHQnP7UJ7DfWxpZSXkSD5Al+Mhl
-	AvZlSkEO2w803PJ3UZbFF0BUF03eOQMaGKGBuR57znoFFP8wn6TSD3Ihl13IErPLE1kNf9o41s5
-	AvEQ9yCoDppWZCuNOUGup44tNrRglFmNN4AGl+WxhllWms2CG3iPCdtfAc5rglO6Ie9lONyKcoN
-	1fhjKt
-X-Received: by 2002:a05:6214:1c85:b0:924:7940:6ed0 with SMTP id
- 6a1803df08f44-9249fd35aecmr160648206d6.19.1798103999691; Thu, 24 Dec 2026
- 01:19:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmiw5OCs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC7E1F000DA;
+	Fri, 25 Dec 2026 17:47:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798220835;
+	bh=7PHDW6Ga85RiuwdtWeyznMRC1EnBnGaiJk8oxEKQ9jY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Jmiw5OCsMdd7Lfb+s/GjEVFPB2itm4rb50KdgUmGViMBBsCyN1dDFKaRNGEZiNmmA
+	 ae+qSwNyuFRYJ7duMjYoflu8FsfxlUU+ta0negnoKDvIz+wcKcikrUXKKlT0sMYQax
+	 ykRktcKK8WCynU1BeYmEMplvRVf3E2XO1dyof20oyFU5kERM4YpX2BXHclPH3OV0aB
+	 dn1eunC2wBloh5NxCOwUjcQoj37f0+KTOJ60+Ayy2Oo84yd7xOc648HfyQ6FKsYkjn
+	 hs83ufDhtqhAlZCY+KyjCsd2ZCZOE6ZbMZ+WrtmFIzSPtXPRtESuL9WsHbPyPCEtA+
+	 qWj5VWtlwyouA==
+Date: Fri, 25 Dec 2026 18:47:12 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jordan Crouse <jordan@cosmicpenguin.net>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Jon Hunter <jonathanh@nvidia.com>, Romain Gantois <romain.gantois@bootlin.com>, 
+	Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
+	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
+	Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
+	Yassine Oudjana <y.oudjana@protonmail.com>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org
+Subject: Re: [PATCH v16 16/70] dt-bindings: soc: qcom: cpr3: add the GFX CPR
+ controllers
+Message-ID: <20261225-hallowed-coua-of-force-cda7f3@quoll>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-16-34de6f321794@oss.qualcomm.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -104,248 +76,256 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210091813.2572606-1-a0282524688@gmail.com>
- <20261210091813.2572606-14-a0282524688@gmail.com> <sashiko-outbox-260712@kernel.org>
-In-Reply-To: <sashiko-outbox-260712@kernel.org>
-From: Ming Yu <a0282524688@gmail.com>
-Date: Thu, 24 Dec 2026 17:19:49 +0800
-X-Gm-Features: Aa3M54qWiwfXaJUOhgaCDggIbFWXBZB9CkOPOudtXBbTbhLNgV8y1-UWTE8GSvI
-Message-ID: <CAOoeyxUbXXwC+s3apiPgSFNK6Gnj7xdSVEH1A2DKYYuKkNre6g@mail.gmail.com>
-Subject: Re: [PATCH v11 13/13] mfd: nct6694: Add Host Interface (HIF) eSPI
- transport driver
-To: sashiko-reviews@lists.linux.dev
-Cc: mfd@lists.linux.dev, lee@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261219-cpr3-gfx-v16-16-34de6f321794@oss.qualcomm.com>
 
-<sashiko-bot@kernel.org> =E6=96=BC 2026=E5=B9=B412=E6=9C=8810=E6=97=A5=E9=
-=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=885:44=E5=AF=AB=E9=81=93=EF=BC=9A
->
-...
-> > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> > index 8b969dc37312a..82ba54d74319c 100644
-> > --- a/drivers/mfd/Kconfig
-> > +++ b/drivers/mfd/Kconfig
-> > @@ -1194,6 +1194,19 @@ config MFD_NCT6694
-> >         Additional drivers must be enabled to utilize the specific
-> >         functionalities of the device.
-> >
-> > +config MFD_NCT6694_HIF
-> > +     tristate "Nuvoton NCT6694 HIF (eSPI) interface support"
-> > +     depends on MFD_NCT6694 && HAS_IOPORT && ACPI
-> > +     select REGMAP_MMIO
->
-> [Severity: Low]
-> Can CAN_NCT6694 be selected when MFD_NCT6694_HIF is enabled without
-> CONFIG_USB?
->
-> nct6694_hif_devs[] registers two nct6694-canfd cells, and nct6694_canfd.c
-> uses only the MFD regmap interface with no USB calls.  However,
-> CAN_NCT6694 lives inside "menu \"CAN USB interfaces\"" in
-> drivers/net/can/usb/Kconfig, which has "depends on USB", so CAN-FD
-> support cannot be built on USB-less HIF configurations.
->
+On Sat, Dec 19, 2026 at 01:11:42AM +0200, Dmitry Baryshkov wrote:
+> Besides the CPU CPRh, MSM8996, MSM8996Pro, MSM8998, SDM630 and SDM660
+> have a CPR controller for the GPU, which the binding cannot describe:
+> it has a single register region and its own clocks and fuse layout.
+> 
 
-Correct. This needs a change in the CAN tree, so I will send it to
-linux-can as a separate patch.
+There is some Sashiko feedback...
 
-> > diff --git a/drivers/mfd/nct6694-hif.c b/drivers/mfd/nct6694-hif.c
-> > new file mode 100644
-> > index 0000000000000..9e07cf3442f46
-> > --- /dev/null
-> > +++ b/drivers/mfd/nct6694-hif.c
-> > @@ -0,0 +1,543 @@
->
-> [ ... ]
->
-> > +#define NCT6694_POLL_INTERVAL_US     10
-> > +#define NCT6694_POLL_TIMEOUT_US              10000
->
-> [Severity: High]
-> Is a 10 ms poll timeout long enough for synchronous I2C commands?
->
-> nct6694_hif_devs[] registers six nct6694-i2c adapters, and i2c-nct6694.c
-> allows up to 64-byte synchronous transfers at baud rates down to 25 kHz.
-> A 64-byte transaction at 25 kHz takes at least 23.4 ms on the wire
-> (11.7 ms at 50 kHz), and modest clock stretching can also push 100 kHz
-> transfers past 10 ms.
->
-> When readb_poll_timeout() in nct6694_hif_xfer_msg() aborts with -ETIMEDOU=
-T
-> while firmware is still running the transfer, hctrl remains non-zero and
-> stalls subsequent HIF commands while holding ddata->regmap->mutex.  The
-> sibling USB transport uses a 1000 ms timeout (NCT6694_URB_TIMEOUT) for th=
-e
-> same firmware commands.
->
+> - MSM8996 and MSM8996Pro use a CPR3 controller with core, iface and
+>   bus clocks. They fuse the speed bin, the fusing revision, four
+>   initial voltages, the initial aging sensor difference and closed-loop
+>   offsets for the SVS and Turbo fuse corners.
+> - MSM8998 uses a CPR4 controller with a single clock. It has no speed
+>   bin, but fuses a limitation, a force-highest-corner flag and
+>   closed-loop offsets for every fuse corner.
+> - On SDM630 and SDM660 the GPU has no rail of its own and runs from
+>   VDD_CX through a head switch. The controller is described with CX as
+>   its power domain and no vdd supply, plus the TCSR holding the GFX
+>   memory accelerator selector. It fuses six fuse corners, offsets for
+>   the top three, and per-corner LDO enable and LDO closed-loop enable
+>   bits, since the vendor kernel closes the loop only while the GPU runs
+>   from its LDO. The SDM660 controller is the SDM630 one.
+> 
+> The MSM8996, MSM8996Pro and MSM8998 controllers set the GFX rail
+> voltage and run the closed loop, so they require the vdd supply and
+> the interrupt, as well as the memory accelerator selector.
+> 
+> Each GFX controller provides a single power domain, so it takes no
+> power domain specifier.
+> 
+> The TCSR holding the GFX memory accelerator selector is referenced
+> as acc-syscon, as in qcom,cpr.yaml.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/soc/qcom/qcom,cpr3.yaml    | 171 ++++++++++++++++++++-
+>  1 file changed, 164 insertions(+), 7 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
+> index cc26bddd0b01..0c5462898a12 100644
+> --- a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
+> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
+> @@ -19,12 +19,21 @@ maintainers:
+>  
+>  properties:
+>    compatible:
+> -    enum:
+> -      - qcom,msm8998-cprh
+> -      - qcom,sdm630-cprh
+> -      - qcom,sdm660-cprh
+> +    oneOf:
+> +      - enum:
+> +          - qcom,msm8996-cpr3-gfx
+> +          - qcom,msm8996pro-cpr3-gfx
+> +          - qcom,msm8998-cpr4-gfx
+> +          - qcom,sdm630-cpr4-gfx
+> +          - qcom,msm8998-cprh
+> +          - qcom,sdm630-cprh
+> +          - qcom,sdm660-cprh
+> +      - items:
+> +          - const: qcom,sdm660-cpr4-gfx
+> +          - const: qcom,sdm630-cpr4-gfx
+>  
+>    reg:
+> +    minItems: 1
+>      items:
+>        - description: Register space of the CPR controller0
+>        - description: Register space of the CPR controller1
+> @@ -33,14 +42,22 @@ properties:
+>      maxItems: 1
+>  
+>    clocks:
+> -    items:
+> -      - description: CPR reference clock
+> +    minItems: 1
+> +    maxItems: 3
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    maxItems: 3
+>  
+>    vdd-supply:
+>      description: Autonomous Phase Control (APC) or other power supply
+>  
+>    '#power-domain-cells':
+> -    const: 1
 
-Will fix in v12.
+Are you changing other in-flight patch? Feels like that and instead this
+should be rather combined/squashed.
 
-> [ ... ]
->
-> > +static int nct6694_hif_err_handling(struct nct6694 *ddata, unsigned ch=
-ar err_status)
-> > +{
-> > +     switch (err_status) {
-> > +     case NCT6694_NO_ERROR:
-> > +             return 0;
->
-> [Severity: Low]
-> Can nct6694_hif_err_handling() share an implementation with
-> nct6694_usb_err_handling() in nct6694-core.c?
->
-> The two functions are identical, and both transport modules already depen=
-d
-> on nct6694-core.c.  Exporting a single helper from the core avoids keepin=
-g
-> the firmware status decoding in sync across two files.
->
+> +    enum: [0, 1]
+> +
+> +  acc-syscon:
 
-Will fix in v12.
+This must have qcom, vendor prefix.
 
-> [ ... ]
->
-> > +static int nct6694_hif_regmap_read(void *context, const void *reg_buf,
-> > +                                size_t reg_size, void *val_buf,
-> > +                                size_t val_size)
-> > +{
-> > +     struct nct6694 *ddata =3D context;
-> > +     struct nct6694_hif_data *hif_data =3D to_nct6694_hif_data(ddata);
-> > +     u32 reg =3D get_unaligned_be32(reg_buf);
-> > +     u8 hctrl =3D FIELD_GET(NCT6694_REG_HCTRL, reg);
-> > +     const struct nct6694_cmd_header cmd_hd =3D {
-> > +             .mod =3D FIELD_GET(NCT6694_REG_MOD, reg),
-> > +             .offset =3D cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg=
-)),
-> > +             .len =3D cpu_to_le16(val_size),
-> > +     };
-> > +
-> > +     if (val_size > NCT6694_MAX_DATA_LEN)
-> > +             return -EINVAL;
-> > +
-> > +     if (cmd_hd.mod =3D=3D NCT6694_RPT_MOD)
-> > +             return regmap_bulk_read(hif_data->rpt_regmap,
-> > +                                     FIELD_GET(NCT6694_REG_OFFSET, reg=
-),
-> > +                                     val_buf, val_size);
->
-> [Severity: Medium]
-> Does dispatching NCT6694_RPT_MOD inside the regmap_bus callbacks serializ=
-e
-> fast MMIO report accesses behind firmware polling?
->
-> regmap_raw_read() and regmap_raw_write() take ddata->regmap->mutex before
-> calling the bus callbacks.  Because gpio-nct6694.c uses NCT6694_RPT_MOD
-> for GPIO operations and its IRQ handler, fast MMIO accesses block behind
-> millisecond-scale I2C or CAN-FD polls in nct6694_hif_xfer_msg().
->
-> rpt_regmap is an independent MMIO region with its own fast_io spinlock an=
-d
-> is already read without ddata->regmap->mutex in nct6694_hif_irq_handler()=
-.
-> Storing an optional rpt_regmap in struct nct6694 and dispatching
-> NCT6694_RPT_MOD directly in nct6694_{read,write}_msg() would avoid this.
->
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description: phandle to syscon for writing ACC settings
+>  
+>    nvmem-cells:
+>      description: Cells containing the fuse corners and revision data
+> @@ -72,6 +89,146 @@ required:
+>  additionalProperties: false
+>  
+>  allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - qcom,msm8996-cpr3-gfx
+> +              - qcom,msm8996pro-cpr3-gfx
+> +              - qcom,msm8998-cpr4-gfx
+> +              - qcom,sdm630-cpr4-gfx
+> +    then:
+> +      properties:
+> +        '#power-domain-cells':
+> +          const: 0
+> +    else:
+> +      properties:
+> +        '#power-domain-cells':
+> +          const: 1
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - qcom,msm8996-cpr3-gfx
+> +              - qcom,msm8996pro-cpr3-gfx
+> +              - qcom,msm8998-cpr4-gfx
+> +              - qcom,sdm630-cpr4-gfx
+> +    then:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+> +    else:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        clocks:
+> +          maxItems: 1
+> +        clock-names: false
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - qcom,msm8996-cpr3-gfx
+> +              - qcom,msm8996pro-cpr3-gfx
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: CPR core reference clock
+> +            - description: interface clock
+> +            - description: bus clock
+> +        clock-names:
+> +          items:
+> +            - const: core
+> +            - const: iface
+> +            - const: bus
+> +        nvmem-cell-names:
+> +          items:
+> +            - const: cpr_speed_bin
+> +            - const: cpr_fuse_revision
+> +            - const: cpr_limitation
+> +            - const: cpr_init_voltage1
+> +            - const: cpr_init_voltage2
+> +            - const: cpr_init_voltage3
+> +            - const: cpr_init_voltage4
+> +            - const: cpr_aging_quot_diff
+> +            - const: cpr_offset_voltage2
+> +            - const: cpr_offset_voltage4
+> +      required:
+> +        - interrupts
+> +        - vdd-supply
+> +        - acc-syscon
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,msm8998-cpr4-gfx
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: CPR core reference clock
+> +        clock-names:
+> +          items:
+> +            - const: core
+> +        nvmem-cell-names:
+> +          items:
+> +            - const: cpr_fuse_revision
+> +            - const: cpr_limitation
+> +            - const: cpr_force_highest_corner
+> +            - const: cpr_init_voltage1
+> +            - const: cpr_init_voltage2
+> +            - const: cpr_init_voltage3
+> +            - const: cpr_init_voltage4
+> +            - const: cpr_offset_voltage1
+> +            - const: cpr_offset_voltage2
+> +            - const: cpr_offset_voltage3
+> +            - const: cpr_offset_voltage4
+> +      required:
+> +        - interrupts
+> +        - vdd-supply
+> +        - acc-syscon
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sdm630-cpr4-gfx
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: CPR core reference clock
+> +        clock-names:
+> +          items:
+> +            - const: core
+> +        vdd-supply: false
+> +        power-domains:
+> +          description: VDD_CX, which supplies the GPU through a head switch
+> +        nvmem-cell-names:
+> +          items:
+> +            - const: cpr_fuse_revision
+> +            - const: cpr_ldo_closed_loop_enable
+> +            - const: cpr_init_voltage1
+> +            - const: cpr_init_voltage2
+> +            - const: cpr_init_voltage3
+> +            - const: cpr_init_voltage4
+> +            - const: cpr_init_voltage5
+> +            - const: cpr_init_voltage6
+> +            - const: cpr_offset_voltage4
+> +            - const: cpr_offset_voltage5
+> +            - const: cpr_offset_voltage6
+> +            - const: cpr_ldo_enable1
+> +            - const: cpr_ldo_enable2
+> +            - const: cpr_ldo_enable3
+> +            - const: cpr_ldo_enable4
+> +            - const: cpr_ldo_enable5
+> +            - const: cpr_ldo_enable6
 
-Will fix in v12.
+nvmem cells?
 
-> [ ... ]
->
-> > +static int nct6694_hif_irq_init(struct nct6694_hif_data *hif_data, int=
- irq)
-> > +{
-> > +     struct nct6694_sio_data *sio_data =3D hif_data->sio_data;
-> > +     struct irq_data *irq_data;
-> > +     irq_hw_number_t hwirq;
-> > +     int ret;
-> > +
-> > +     /* The chip is programmed with the SIRQ line, not the Linux irq n=
-umber */
-> > +     irq_data =3D irq_get_irq_data(irq);
-> > +     if (!irq_data)
-> > +             return -EINVAL;
-> > +
-> > +     hwirq =3D irqd_to_hwirq(irq_data);
-> > +     if (hwirq > SIO_SHM_IRQ_NR_MAX)
-> > +             return -ERANGE;
->
-> [Severity: Medium]
-> Can irqd_to_hwirq() program 0 or the wrong SIRQ line into
-> SIO_REG_SHM_IRQ_NR?
->
-> On legacy 8259A PIC x86 systems (such as noapic or !CONFIG_X86_IO_APIC),
-> acpi_register_gsi_pic() returns the ISA IRQ without an irq_domain and
-> init_ISA_irqs() leaves irq_data->hwirq at 0.  Because 0 is not rejected,
-> SIO_REG_SHM_IRQ_NR is programmed with 0, which silently disables SHM
-> interrupts.
->
-> On multi-IO-APIC systems, mp_irqdomain_alloc() stores the per-IO-APIC pin
-> index rather than the global GSI in irq_data->hwirq.  A GSI >=3D 24 on a
-> secondary IO-APIC with local pin 1..15 passes this check and routes SHM
-> interrupts to the wrong ISA SIRQ line.
->
 
-Will reject hwirq 0 in v12. The multi-IO-APIC case does not apply:
-serial IRQs are delivered to the chipset IO-APIC, which serves GSI
-0-23, so its pin number is the ISA IRQ.
+Best regards,
+Krzysztof
 
-> [ ... ]
->
-> > +     superio_outb(sio_data, SIO_REG_SHM_IRQ_NR, hwirq);
-> > +
-> > +     superio_exit(sio_data);
-> > +
-> > +     if (!devm_request_region(hif_data->core.dev,
-> > +                              hif_data->shm_base + NCT6694_SHM_COFS_ST=
-S,
-> > +                              NCT6694_SHM_COFS_LEN, "nct6694-hif"))
-> > +             return -EBUSY;
-> > +
-> > +     /* Keep the device quiet until the IRQ domain is ready */
-> > +     nct6694_hif_irq_disable(hif_data);
-> > +     outb(NCT6694_SHM_COFS_STS_COFS4W, hif_data->shm_base + NCT6694_SH=
-M_COFS_STS);
->
-> [Severity: Medium]
-> Should SIO_REG_SHM_IRQ_NR be programmed only after claiming the COFS port=
-s
-> and masking the interrupt?
->
-> Routing the SHM interrupt before masking COFS4W_IE and clearing stale
-> COFS4W status opens a spurious-IRQ window on a shared SIRQ line if
-> firmware or kexec left them set.  If devm_request_region() then returns
-> -EBUSY, probe aborts with SIO_REG_SHM_IRQ_NR already modified in hardware=
-.
->
-> Exiting Super-I/O after reading shm_base, claiming the COFS region, and
-> masking and clearing COFS4W before writing SIO_REG_SHM_IRQ_NR avoids both=
-.
->
-
-Will fix in v12.
-
-> [ ... ]
->
-> > +     ret =3D devm_request_threaded_irq(dev, irq, NULL, nct6694_hif_irq=
-_handler,
-> > +                                     IRQF_ONESHOT | IRQF_SHARED,
-> > +                                     dev_name(dev), hif_data);
->
-> [Severity: Medium]
-> Why is nct6694_hif_irq_handler() registered as a threaded-only
-> IRQF_ONESHOT handler when it never sleeps?
->
-> The handler only performs inb()/outb(), a regmap_bulk_read() on the
-> fast_io MMIO rpt_regmap, and generic_handle_domain_irq_safe().  Using
-> IRQF_ONESHOT | IRQF_SHARED causes __setup_irq() to fail with -EBUSY if th=
-e
-> ISA SIRQ is shared with any non-ONESHOT hardirq driver.
->
-> In addition, child drivers (nct6694-canfd and nct6694-gpio) already run
-> threaded IRQ handlers on the domain virq, so running the parent dispatche=
-r
-> in a thread doubles kthread wakeups per interrupt.  Requesting the IRQ
-> with devm_request_irq() and IRQF_SHARED avoids both issues.
->
-
-Will fix in v12.
