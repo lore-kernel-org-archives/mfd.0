@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285762;
-	b=hLY2yQyD5/CAC3460IVqgHDB74WbmCC9hzHpLxtK3HteTNmCPnUCkMkQnN1o34vREjy2
-	 mamP0FfvXzeA/04E2U2zBlvUhzFS9CD143pnfm0+X+hxfnjr1eoAl5nopMM/MrqBxEtco
-	 S4wttK+ydqKjZF1hkvbTCGg5ri9wvmUVFnQcIvpNphs1tzC1S73TfB5G4Ox5bNaGLYfS4
-	 a0ok/9GPf/lLHKbXkPLwCMLpUfh7Pth2vIyDLWTqWALB/Ft4X/leMNoAq8I9TaNfApZeD
-	 AnOq6NRzjifecK7C+z86enPXthOFypjE/ufVNrKIJIQE91awiQH9uw56r9APF5URFHA==
+	t=1798285771;
+	b=hjZX+ofoDuBPr8Nso29ahSIDEIHLJdSQ4+ZWllEbf0C0Nwi53P6A5RXKUez3gQINs266
+	 eex0k6YwMGNihdd53hI6fYPcs8IFRcR4lt+sqGzU/Fe+5JS+a2IfuNIFMCDv5Mp93SFgD
+	 wL6Zb6SZAimCVcS5ZFj9kv6/D5ToejyZHeeYy+zReYU8jA2H716M9xr8Njh4rn/kHV/Q8
+	 QqPCdrqkz8aCzpAdCgVjr3l+xKyb9obeikn2AsGkwjyTnp8NTkRNhyAcc49K73DCN4XaQ
+	 Erx5mdq0L29ux+u90y+b3+b9JOdNz0DaUWa641urLeBpSvKXOvW/Dwfb3JKl5rCc3jA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285762;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kbDJB/cdgVp7G5/cALD/HxfhYu15Wq9TyMTRgf/K1xk=;
-	b=FotnFRhY94x1MDq/HaMNhXhtAtOA5lR1AvHcFZ8teVssOzbZmM1wKN38gSAiGJoPtRte
-	 Lu8Qa39abmIJkUuR7HGbH8ZgbRFTeeucac20JZ/NLCh54slq0JPT8K76+yrDvHIz9my1a
-	 ud24A+Zi5Jiiuk6hqckWUGfQtEH7Hir0P8ejTB9r2l20iTbCoYcPeCzAmtlYgs4yhjuIw
-	 MFSAEp0+UiO1ya49VeR1W9fb6Eq8RlynNcHG+59KtxElFYdplWymZ0EJyxlrae9oWEwKv
-	 RxtSHydxclUiggqedvEJXN+Ddstqyx6sCd0XmWOpZwRznytsW1jBR5kB/OeoJMJmnGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285771;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=84z6XK3vSdj3O1OYRGmAQ8HpeSvjvSi30YMUdjFWPL8=;
+	b=4KycocS/30qoRMV5flJq7ZdKHaCx8gbHViDGJB+oRwjImpc88/x7n9qhRUEV+BGYy9oG
+	 rrZHRqG76Vznd+kY56Z9/QOmr0KMg/p2k7hF/jUbsaOPhk4RsZLfXwVwCRLExtcSjrEb/
+	 HE1B9HesLCcFWupzPOIoN8WWhAtNzXPLQp3YXqUW9gAvio6kaEVGQdyu1oH0JQtxBvu3e
+	 RrSMV5ojD2BygpOlF8z8HZA3CfnmTHGlICh3+doP9B6s1lxDIcHG4M0u/hUW1ZRD7KsRr
+	 HYkkJbzj/O7/DBWC5WRU1q0w6xF8Hv4mQ98OqNnp/Wr3VeR3REuR5KoGMDVV8yoCUUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZgfzww5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiakMq+0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75081606A326;
-	Sat, 26 Dec 2026 11:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6843C606A32D;
+	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZgfzww5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiakMq+0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285762;
-	b=SvDXKqWgcCuwI9NGOfgVLlprzdVNnamptNN448tTyxqhOsSFJXH9SEmA5zfDPpJzBT47
-	 rc6zzXbrEb+Xkhj1qMRMl4g2DcmdozTq/pvUCCdheBvARstzwIyk1QzF4Pcl0IfeSy6r9
-	 YF5JcxHNxYy9Djsy+q3LQeeT5mPcVUVgGa6iGNwf43oXh7lbwA6qio/eYGxGXHZ0tI4KB
-	 emTNMp77n3Axw6vhHra1mhM+knjRGt3aNt2wEGjlRdN+Uxe7YrG8bZ1gzhZcl12zAegDH
-	 FE2geocfp/Q1iwfaa9B5uU5M2xBm3QdZJ5M7fk7ilfvafXaDzWnciAgaZh819JOagrw==
+	t=1798285771;
+	b=cNH9ez1/Dg1g6HSENDpW6U5X7aFaXdr5avpY02uRHoNqz3pbzhA/Xa/GD1eflC9Ei447
+	 1I51iU/UgDJnXzydPQrWYCWq6EzL4Z8WlvQGrMUWya6fsWiD3r/kFtv5IA3FhIjsQ/ISL
+	 nkZ/7b2Wqe5y+VPHpgiKKhN/zc4Z3yS8ZUOzh7oaT1Zmv8uk4imTZPBeCPmjr6eV/EYVg
+	 GVC1OUQuKTOTJOEjReFZjKNMzDPpd1nTnbcrDucuwiRoeMzSVyv9pclcbyp9NgqMW6d6O
+	 tyef/8qUmZENjOZTS/ucnrn8XiCH7XmoU4MkNVHrxwR4n2LyUvE1qg0+kyKAP/NGxeA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285762;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kbDJB/cdgVp7G5/cALD/HxfhYu15Wq9TyMTRgf/K1xk=;
-	b=qouz8zbvqF/bzCQSKm6Sht9O6qrv3YQm+xaqnGxyzKNiVc1x3SuWRl23hLBWaURI2Jkn
-	 n7sp7efb6xMMYKEvvoQ9qmw0ZKkwXrgUuWiX+XliEDkiXlni73t9mGc+MkMMhBcdM5dX2
-	 eBQIRy0n1o3auLBZkeb3lW2x4FxKaNeDh1Up8Dvh9QNxRvq1NsE2nJKjyL1Eot5vZTOXo
-	 OkPHX8RKw5DasCrDKZVedP3ZNBk31P/40zyhjhAU77fMbsLD/vq15QXeoQ8gOBtXGsFDe
-	 9sSGnkbr2AgDG9kaulmYGBE/I9RxY/pkOYQzw2TFnPcVRuj7YckD6UV53rTHTmBHChA==
+	c=relaxed/relaxed; t=1798285771;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=84z6XK3vSdj3O1OYRGmAQ8HpeSvjvSi30YMUdjFWPL8=;
+	b=UiOG3PxyaiMk82Ugcj/SbC8415RagI54Izl3JfAeflCHLOS4GPjXt2LLmglmglRW8gmo
+	 6xGK4EwnzaT/xmtQ6sKSqezT8+payQdCLuwGz0tzsD9Vc+h1mF+20mw1obW2h2xsmHSIH
+	 0xywKz+Hmu1L6c0w2HdguFFQ+F7Upc+F0ahKKGAAs+ZL+DeQ8evarkBQY5XW7+ts2ic51
+	 kXS+gUAJM4qf2ZxpW2y7Dng0Ji1Sl8gsfywUvmxHXW+jl5/OW8N7wVnKDwLt2MDamoxqZ
+	 fwXHGx5MFzFkqmWrrkBBsdeQ3JWpASSU0A1R6BKekcW8fGcaky0dB+YVb0Xv8aRGokw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F6811F00ACA;
-	Sat, 26 Dec 2026 11:49:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8B9831F000DB;
+	Sat, 26 Dec 2026 11:49:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285762;
-	bh=kbDJB/cdgVp7G5/cALD/HxfhYu15Wq9TyMTRgf/K1xk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VZgfzww5nV+Vmp6iMt3ZgIYtbg4dNBGP30ZIg2vN98M3YuOqaOrezjKp/ZmomKdlh
-	 gm/bf6T5zXmKR42rERvUo3JjHH+c6Rw5Kp2DkO3XedSEbuwNukUtqIMbYeMIu4iKH1
-	 X1+T4Sgp77ldFOoJVQy+6p8ii7MAsaLERvfqSWydjw68Angw1E7dXUuMsQHBzU8Gb4
-	 +NmaiYTyzUMwI1Nz/O6sX3zMJx0KeWol1z5EKL4BCWH/MSrBTtYjTQSZ373lJ7MRMI
-	 SJQdiJBk32Xm95CEgeuxr5qAB9HyrkfayeaIOt5LVHrZz/UpdhVbXUi/KaWSNAc1wQ
-	 3r9NSGvZTJZ/Q==
+	s=k20260515; t=1798285771;
+	bh=84z6XK3vSdj3O1OYRGmAQ8HpeSvjvSi30YMUdjFWPL8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JiakMq+009Q0YHk+iG5wweSHiDbXP+qsiuuTYtLJvmKuOM/NTSW2wNTm0F/qo4ajr
+	 Taa5yfdtMC7C6+bhdDOzMdJG9lVJvwD/pUtbOSH81alAsuCRBzL6+ebtz+anVEOyhq
+	 ClhLQbZ3iFSCHmuKHZq/CaK0JgRXA+BuYcQ+MBGrPkkvIlU1LnpW0MBR6RTjmrjrBp
+	 2uIfJxsu0VIF/1peQ4/nMgsR4h760VQ1n9V1hf81z/BBsuaCKYVyaTpwhxyySDTE85
+	 wYTLyJSrqO6qYSESBkdZIykI0TMVtAh4beEg37t7rjQPmloQR41JLb4fD8shnCjkpk
+	 3LynIvqfAcBXQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B4F157C65;
-	Sat, 26 Dec 2026 11:49:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 18C1C57C46;
+	Sat, 26 Dec 2026 11:49:30 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:20 +0000
-Subject: [PATCH v5 3/4] mfd: sec: Add support for Samsung S2MPB02
+Subject: [PATCH v4 0/5] power: supply: Add Maxim MAX77843 wired charger
+ support
+Date: Sat, 26 Dec 2026 11:49:28 +0000
+Message-Id: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -83,340 +85,88 @@ List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
-References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-In-Reply-To: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-To: broonie@kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com, 
- conor+dt@kernel.org, robh@kernel.org, andre.draszik@linaro.org, 
- lee@kernel.org
-Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
- linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
- linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XPTU7DMBAF4KtEXmPkv8SmK+6BWIztSWrUNKmdh
+ FZV7s40ZVGxAZbPevrm+coK5oSF7aory7ikkoYjBfNUsbCHY4c8RcpMCdVIpQQfh0/MvMzjeLj
+ wHs7WOqM5dXNH7w4kBglQeycZGWPGNp03/+39nsvsPzBMN/S7kfE00+HpXmMeCvIw9H2adpUIy
+ geL1rYODC2oYxNBWxDGUWrRxmg8KsNu+j6VaciX7TOL3LA/7l4kF7x50QSGxtROv3Y9pMMzzdj
+ kRf1LU6RFZwC1E02A+FPTj5r8TdOkoTfgbASQUj1q67p+AUlZAHzEAQAA
+X-Change-ID: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
+To: lee@kernel.org, sre@kernel.org, krzk@kernel.org, cw00.choi@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, mfd@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285757; l=10255;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285768; l=2984;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=NauufEgInhtWGB+ekeb5dphjU2f1d4ziIHrHNyHWuEg=;
- b=h9ALlTaAwtLvKyYnUQ09spp553omx0ENcYulQKOjVPin1ZQQQK85hcuDZeEWA2uJ8vroaKM7/
- 7WA+m4GoQ9/DBJT+RlubHaWsAqxT71Aw/bMd5CGkItYATO/AaMpikIF
+ bh=62YodJu4T6H2OWfnqHpdM9I9JdczA01u9py04Qr8aGE=;
+ b=+SIh+afPQPTjedVMB5PO7x3qn4nNLysoD6iwxmRkblYV3XPIemyGoAvfV0/w0p5sZ7fSGmyyx
+ Chk0pr9uAhOBA3jdNQ1myA2KIA2UmVRl8Rp8+rgFhjry85511W2zNbL
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+First fix MUIC and MFD teardown on adapter removal and preserve the
+OTG limit when programming the charger regulator. These fixes can be
+applied independently of the new driver. The MUIC cleanup should
+precede enabling MFD child removal.
 
-The S2MPB02 companion PMIC shares its I2C address between the
-regulators and a flash controller. Match it in the Samsung I2C
-transport and limit accesses to the common register range through
-LDO_DSCH3. As on S2MPS11 the revision register is at offset zero.
+The last two patches use the existing platform cells without a new
+DT binding and add read-only status polling every five seconds while
+awake, with an immediate refresh after resume. Boards loading the
+driver will see the new power supply.
 
-Add a regmap_irq_chip for S2MPB02 in sec-irq.c so that, when
-interrupts is present in DT, all eight bits of INT1M (0x02) are
-masked at probe while future child drivers can consume the domain.
-Cover the documented IRLED_END source (bit 5) and group the seven
-undocumented bits under an explicit 8-bit _UNUSED mask matching the
-S2MPG10/S2MPG11 convention. INT1 (0x01) is clear-on-read in
-Samsung's vendor driver, so omit ack_base, set .init_ack_masked = true
-to perform an initial status read during probe, mark INT1 precious,
-and keep INT1M non-volatile under REGCACHE_FLAT_S so incidental reads
-do not clear pending status or trigger zero-initialized cache warnings.
-When interrupts is absent in DT, sec_irq_init() still returns NULL.
+Changes in v4
+- Fix child and work lifetimes and preserve the OTG current limit.
+- Serialize MUIC IRQ flags with a dedicated spinlock so the shared
+  threaded IRQ does not block on worker I2C or extcon notifiers.
+- Avoid duplicate charger init error logging in max77843_probe().
+- Drop both unsupported firmware lookups and clarify MFD matching.
+- Align top-off and high-temperature foldback reporting with the
+  in-tree MAX77693 driver and refresh state immediately on resume.
+- Compare the fields used by the charger, including both programmed
+  currents. Cover the new file in the Maxim PMIC MAINTAINERS entry.
+- Link to v3: https://lore.kernel.org/r/20261221-power-supply-max77843-charger-v3-0-eb4a87daa112@gmail.com
 
-Define the register offsets, regulator bitfield masks and regulator
-IDs shared with the regulator driver in
-include/linux/mfd/samsung/s2mpb02.h.
+Changes in v3
+- Drop the proposed DT child. Match the charger by platform name,
+  use the parent firmware node and provide a platform module alias.
+- Remove the redundant OF and device table includes.
+- Link to v2: https://lore.kernel.org/r/20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+Changes in v2
+- Ignore self-supplied VBUS in OTG mode.
+- Poll the OTG state as well as the input and battery status registers
+  and discard incomplete samples on read failure.
+- Link to v1: https://lore.kernel.org/r/20261220-power-supply-max77843-charger-v1-0-693fe7c64583@gmail.com
+
+OpenAI Codex (GPT-6) assisted with development, commit messages and
+local tests. Sashiko assisted with review. No hardware testing yet.
+
 ---
- drivers/mfd/Kconfig                 |  2 +-
- drivers/mfd/sec-common.c            |  8 +++++
- drivers/mfd/sec-i2c.c               | 32 ++++++++++++++++++
- drivers/mfd/sec-irq.c               | 20 ++++++++++++
- include/linux/mfd/samsung/core.h    |  1 +
- include/linux/mfd/samsung/irq.h     | 12 +++++++
- include/linux/mfd/samsung/s2mpb02.h | 65 +++++++++++++++++++++++++++++++++++++
- 7 files changed, 139 insertions(+), 1 deletion(-)
+Jiang Tianyou (5):
+      extcon: max77843: Drain MUIC work before releasing the IRQ domain
+      mfd: max77843: Remove children before releasing the charger regmap
+      regulator: max77693: Preserve the MAX77843 OTG current limit
+      mfd: max77843: Match the charger and fuel gauge by platform name
+      power: supply: max77843: Report wired charger state
 
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c..246c744 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1456,7 +1456,7 @@ config MFD_SEC_ACPM
- 	  called sec-acpm.
- 
- config MFD_SEC_I2C
--	tristate "Samsung Electronics S2MPA/S2MPS1X/S2MPU/S5M series PMICs"
-+	tristate "Samsung Electronics S2MPA/S2MPB/S2MPS1X/S2MPU/S5M series PMICs"
- 	depends on I2C=y
- 	depends on OF
- 	select MFD_SEC_CORE
-diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-index 362d582..ff6ef70 100644
---- a/drivers/mfd/sec-common.c
-+++ b/drivers/mfd/sec-common.c
-@@ -96,6 +96,10 @@ static const struct mfd_cell s2mpa01_devs[] = {
- 	MFD_CELL_RES("s2mps14-rtc", s2mps14_rtc_resources),
- };
- 
-+static const struct mfd_cell s2mpb02_devs[] = {
-+	MFD_CELL_NAME("s2mpb02-regulator"),
-+};
-+
- static const struct mfd_cell s2mpu02_devs[] = {
- 	MFD_CELL_NAME("s2mpu02-regulator"),
- };
-@@ -299,6 +303,10 @@ int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
- 		sec_devs = s2mpa01_devs;
- 		num_sec_devs = ARRAY_SIZE(s2mpa01_devs);
- 		break;
-+	case S2MPB02:
-+		sec_devs = s2mpb02_devs;
-+		num_sec_devs = ARRAY_SIZE(s2mpb02_devs);
-+		break;
- 	case S2MPG10:
- 		sec_devs = s2mpg10_devs;
- 		num_sec_devs = ARRAY_SIZE(s2mpg10_devs);
-diff --git a/drivers/mfd/sec-i2c.c b/drivers/mfd/sec-i2c.c
-index 4eec8f7..df20abe 100644
---- a/drivers/mfd/sec-i2c.c
-+++ b/drivers/mfd/sec-i2c.c
-@@ -12,6 +12,7 @@
- #include <linux/i2c.h>
- #include <linux/mfd/samsung/core.h>
- #include <linux/mfd/samsung/s2mpa01.h>
-+#include <linux/mfd/samsung/s2mpb02.h>
- #include <linux/mfd/samsung/s2mps11.h>
- #include <linux/mfd/samsung/s2mps13.h>
- #include <linux/mfd/samsung/s2mps14.h>
-@@ -42,6 +43,21 @@ static bool s2mpa01_volatile(struct device *dev, unsigned int reg)
- 	}
- }
- 
-+static bool s2mpb02_volatile(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case S2MPB02_REG_INT1M:
-+		return false;
-+	default:
-+		return true;
-+	}
-+}
-+
-+static bool s2mpb02_precious(struct device *dev, unsigned int reg)
-+{
-+	return reg == S2MPB02_REG_INT1;
-+}
-+
- static bool s2mps11_volatile(struct device *dev, unsigned int reg)
- {
- 	switch (reg) {
-@@ -93,6 +109,16 @@ static const struct regmap_config s2mpa01_regmap_config = {
- 	.cache_type = REGCACHE_FLAT,
- };
- 
-+static const struct regmap_config s2mpb02_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+
-+	.max_register = S2MPB02_REG_LDO_DSCH3,
-+	.volatile_reg = s2mpb02_volatile,
-+	.precious_reg = s2mpb02_precious,
-+	.cache_type = REGCACHE_FLAT_S,
-+};
-+
- static const struct regmap_config s2mps11_regmap_config = {
- 	.reg_bits = 8,
- 	.val_bits = 8,
-@@ -195,6 +221,11 @@ static const struct sec_pmic_i2c_platform_data s2mpa01_data = {
- 	.device_type = S2MPA01,
- };
- 
-+static const struct sec_pmic_i2c_platform_data s2mpb02_data = {
-+	.regmap_cfg = &s2mpb02_regmap_config,
-+	.device_type = S2MPB02,
-+};
-+
- static const struct sec_pmic_i2c_platform_data s2mps11_data = {
- 	.regmap_cfg = &s2mps11_regmap_config,
- 	.device_type = S2MPS11X,
-@@ -238,6 +269,7 @@ static const struct sec_pmic_i2c_platform_data s5m8767_data = {
- static const struct of_device_id sec_pmic_i2c_of_match[] = {
- 	{ .compatible = "samsung,s2dos05", .data = &s2dos05_data, },
- 	{ .compatible = "samsung,s2mpa01-pmic", .data = &s2mpa01_data, },
-+	{ .compatible = "samsung,s2mpb02", .data = &s2mpb02_data, },
- 	{ .compatible = "samsung,s2mps11-pmic", .data = &s2mps11_data, },
- 	{ .compatible = "samsung,s2mps13-pmic", .data = &s2mps13_data, },
- 	{ .compatible = "samsung,s2mps14-pmic", .data = &s2mps14_data, },
-diff --git a/drivers/mfd/sec-irq.c b/drivers/mfd/sec-irq.c
-index 4286280..9aa9115 100644
---- a/drivers/mfd/sec-irq.c
-+++ b/drivers/mfd/sec-irq.c
-@@ -10,6 +10,7 @@
- #include <linux/irq.h>
- #include <linux/mfd/samsung/core.h>
- #include <linux/mfd/samsung/irq.h>
-+#include <linux/mfd/samsung/s2mpb02.h>
- #include <linux/mfd/samsung/s2mpg10.h>
- #include <linux/mfd/samsung/s2mpg11.h>
- #include <linux/mfd/samsung/s2mps11.h>
-@@ -21,6 +22,12 @@
- #include <linux/regmap.h>
- #include "sec-core.h"
- 
-+static const struct regmap_irq s2mpb02_irqs[] = {
-+	REGMAP_IRQ_REG(S2MPB02_IRQ_IRLED_END, 0, S2MPB02_IRQ_IRLED_END_MASK),
-+	/* No documentation or other reference for remaining bits */
-+	REGMAP_IRQ_REG(S2MPB02_IRQ_UNUSED, 0, S2MPB02_IRQ_UNUSED_MASK),
-+};
-+
- static const struct regmap_irq s2mpg10_irqs[] = {
- 	REGMAP_IRQ_REG(S2MPG10_COMMON_IRQ_PMIC, 0, S2MPG10_COMMON_INT_SRC_PMIC),
- 	/* No documentation or other reference for remaining bits */
-@@ -305,6 +312,16 @@ static const struct regmap_irq s5m8767_irqs[] = {
- 	REGMAP_IRQ_REG(S5M8767_IRQ_WTSR, 2, S5M8767_IRQ_WTSR_MASK),
- };
- 
-+static const struct regmap_irq_chip s2mpb02_irq_chip = {
-+	.name = "s2mpb02",
-+	.status_base = S2MPB02_REG_INT1,
-+	.mask_base = S2MPB02_REG_INT1M,
-+	.num_regs = 1,
-+	.irqs = s2mpb02_irqs,
-+	.num_irqs = ARRAY_SIZE(s2mpb02_irqs),
-+	.init_ack_masked = true,
-+};
-+
- /* All S2MPG1x interrupt sources are read-only and don't require clearing */
- static const struct regmap_irq_chip s2mpg10_irq_chip = {
- 	.name = "s2mpg10",
-@@ -491,6 +508,9 @@ struct regmap_irq_chip_data *sec_irq_init(struct sec_pmic_dev *sec_pmic)
- 	case S2MPA01:
- 		sec_irq_chip = &s2mps14_irq_chip;
- 		break;
-+	case S2MPB02:
-+		sec_irq_chip = &s2mpb02_irq_chip;
-+		break;
- 	case S2MPG10:
- 	case S2MPG11:
- 		return sec_irq_init_s2mpg1x(sec_pmic);
-diff --git a/include/linux/mfd/samsung/core.h b/include/linux/mfd/samsung/core.h
-index 0308032..9eff3c0 100644
---- a/include/linux/mfd/samsung/core.h
-+++ b/include/linux/mfd/samsung/core.h
-@@ -39,6 +39,7 @@ enum sec_device_type {
- 	S5M8767X,
- 	S2DOS05,
- 	S2MPA01,
-+	S2MPB02,
- 	S2MPG10,
- 	S2MPG11,
- 	S2MPS11X,
-diff --git a/include/linux/mfd/samsung/irq.h b/include/linux/mfd/samsung/irq.h
-index 19d0f0e..c499960 100644
---- a/include/linux/mfd/samsung/irq.h
-+++ b/include/linux/mfd/samsung/irq.h
-@@ -7,6 +7,8 @@
- #ifndef __LINUX_MFD_SEC_IRQ_H
- #define __LINUX_MFD_SEC_IRQ_H
- 
-+#include <linux/bits.h>
-+
- enum s2mpa01_irq {
- 	S2MPA01_IRQ_PWRONF,
- 	S2MPA01_IRQ_PWRONR,
-@@ -57,6 +59,16 @@ enum s2mpa01_irq {
- #define S2MPA01_IRQ_B24_TSD_MASK	(1 << 4)
- #define S2MPA01_IRQ_B35_TSD_MASK	(1 << 5)
- 
-+enum s2mpb02_irq {
-+	S2MPB02_IRQ_IRLED_END,
-+	S2MPB02_IRQ_UNUSED,
-+
-+	S2MPB02_IRQ_NR,
-+};
-+
-+#define S2MPB02_IRQ_IRLED_END_MASK	BIT(5)
-+#define S2MPB02_IRQ_UNUSED_MASK		(GENMASK(7, 6) | GENMASK(4, 0))
-+
- enum s2mpg10_common_irq {
- 	/* Top-level (common) block */
- 	S2MPG10_COMMON_IRQ_PMIC,
-diff --git a/include/linux/mfd/samsung/s2mpb02.h b/include/linux/mfd/samsung/s2mpb02.h
-new file mode 100644
-index 0000000..5c2f0f6
---- /dev/null
-+++ b/include/linux/mfd/samsung/s2mpb02.h
-@@ -0,0 +1,65 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __LINUX_MFD_SAMSUNG_S2MPB02_H
-+#define __LINUX_MFD_SAMSUNG_S2MPB02_H
-+
-+#include <linux/bits.h>
-+
-+#define S2MPB02_REG_ID			0x00
-+#define S2MPB02_REG_INT1		0x01
-+#define S2MPB02_REG_INT1M		0x02
-+#define S2MPB02_REG_B1CTRL1		0x0b
-+#define S2MPB02_REG_B1CTRL2		0x0c
-+#define S2MPB02_REG_B2CTRL1		0x0d
-+#define S2MPB02_REG_B2CTRL2		0x0e
-+#define S2MPB02_REG_BB1CTRL1		0x0f
-+#define S2MPB02_REG_BB1CTRL2		0x10
-+#define S2MPB02_REG_LDO1		0x1e
-+#define S2MPB02_REG_LDO2		0x1f
-+#define S2MPB02_REG_LDO3		0x20
-+#define S2MPB02_REG_LDO4		0x21
-+#define S2MPB02_REG_LDO5		0x22
-+#define S2MPB02_REG_LDO6		0x23
-+#define S2MPB02_REG_LDO7		0x24
-+#define S2MPB02_REG_LDO8		0x25
-+#define S2MPB02_REG_LDO9		0x26
-+#define S2MPB02_REG_LDO10		0x27
-+#define S2MPB02_REG_LDO11		0x28
-+#define S2MPB02_REG_LDO12		0x29
-+#define S2MPB02_REG_LDO13		0x2a
-+#define S2MPB02_REG_LDO14		0x2b
-+#define S2MPB02_REG_LDO15		0x2c
-+#define S2MPB02_REG_LDO16		0x2d
-+#define S2MPB02_REG_LDO17		0x2e
-+#define S2MPB02_REG_LDO18		0x2f
-+#define S2MPB02_REG_LDO_DSCH3		0x32
-+
-+#define S2MPB02_BUCK_ENABLE_MASK	GENMASK(7, 6)
-+#define S2MPB02_BUCK_VSEL_MASK		GENMASK(7, 0)
-+#define S2MPB02_LDO_VSEL_MASK		GENMASK(6, 0)
-+#define S2MPB02_LDO_ENABLE_MASK		BIT(7)
-+
-+enum s2mpb02_regulators {
-+	S2MPB02_BUCK1,
-+	S2MPB02_BUCK2,
-+	S2MPB02_BB1,
-+	S2MPB02_LDO1,
-+	S2MPB02_LDO2,
-+	S2MPB02_LDO3,
-+	S2MPB02_LDO4,
-+	S2MPB02_LDO5,
-+	S2MPB02_LDO6,
-+	S2MPB02_LDO7,
-+	S2MPB02_LDO8,
-+	S2MPB02_LDO9,
-+	S2MPB02_LDO10,
-+	S2MPB02_LDO11,
-+	S2MPB02_LDO12,
-+	S2MPB02_LDO13,
-+	S2MPB02_LDO14,
-+	S2MPB02_LDO15,
-+	S2MPB02_LDO16,
-+	S2MPB02_LDO17,
-+	S2MPB02_LDO18,
-+};
-+
-+#endif /* __LINUX_MFD_SAMSUNG_S2MPB02_H */
+ MAINTAINERS                             |   1 +
+ drivers/extcon/extcon-max77843.c        | 170 ++++++------
+ drivers/mfd/max77843.c                  |  69 ++---
+ drivers/power/supply/Kconfig            |  11 +
+ drivers/power/supply/Makefile           |   1 +
+ drivers/power/supply/max77843-charger.c | 462 ++++++++++++++++++++++++++++++++
+ drivers/regulator/max77693-regulator.c  |  11 +-
+ 7 files changed, 597 insertions(+), 128 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-power-supply-max77843-charger-8a1ec1aa5b81
 
--- 
-2.98.0
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
 
