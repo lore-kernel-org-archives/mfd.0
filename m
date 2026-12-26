@@ -1,150 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798222677;
-	b=Br6sGZQ0GNdDIegeXBan4WvYJeHK3LcZJDmJqtOHH2SERSwBQmxykzToyBdDngfMqHfF
-	 yqh2B65eABsXUZ1zj7viLL53R4CsGqlDqGZy8CJzfZifMvWHBe+Rd+Wo8u9WRvAYQDvmQ
-	 17ft8S/oihQcwneDULebH+Twmsk6fxOdtV/adwq3dyLYV3jC93gTzp79xuiubjqKC95mg
-	 dyRNOWQlghzXZXFa3JMwB4+82Jpu4hfdoV2PsajfTG/CzAcZIRTG9zW4MSPV9kCWfn3VT
-	 XHO1kG96YYWyc0aBwU2ekUEkW8Fkq3FxdVozXoEKlIU1Qtw4Po/vtgmeJ9AYyY1JDNA==
+	t=1798272098;
+	b=1akmlynmT20Dh0L1Fb192Ow57++wUXfxia7Yvd80hxTexzPrZr52zVanEWyyPId+XIAy
+	 Jp2S8nZ5LV2KqDu4wMJqYe6zi7CAmBniF7YpyR1befFXnUCwnb+Mo6U7P7S1a5XN5jzNG
+	 HQsVTPXakTc7OkHhPm6tWg+IYZALFX8G6VaibQ96X6PaxzjeXXDnGwMOdPqbyo0koSTqa
+	 KHPFw+FVowiiVI9ax8ucrn/+oE6ZimCF5o56/BiF0/ZkIadIq1rLDi9HBQmgKD6IHNhs5
+	 FkKixtFnH8n27xKsHygKbMRnutXIdRU1NWswoNUfOJsdYTjAUsK6gp+rYBd6jzN4vEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798222677;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ibGUq7MGpMtF7CYpm+tlt7FgvrizsWQrS+6b8Mti7Ps=;
-	b=s0/d2LwsZ9u8mmwD7VzO6DBMrviSdq02zmHnKeaqgHmBbLOaqaoTzC59sDNCe+h9+/W2
-	 EfsSFHFAXjWyklNKxP6h24RTnqEJoUOynCefNWGBCeyF5OaEqVwULppJhGgxqz30WlvHm
-	 u8+mV0rUcDGhWw2ckRH74L5hGhRfrDo6a8+dgyL514FWz0wMPmBhqYc8+fb/j7HUQ6WeS
-	 gE6rzx1gefBILaeUPonp7X92kcIGoCF3YikycGR1jBsMxX2q0qsJmWUjOEd9TPdwP+6Lp
-	 kwlal4+gJ7pxwCtf0KLpvJPzu5/pNwYFWRwLpZOaXnQ55tWxIsdm0mWiA4bqVNN6Ahw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272098;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=sBx00cz++gV/Pyvgzy4Vy4wiW+rdtgyqmEnY7atd/w8=;
+	b=m1E2wk0AgjF0mEqVELsAZGFnkThDNqwL+xVTsN6wYXT/M1ERAhPSV1y832oERRLX0Q1W
+	 HyUrCbXuSZ65vtUu+iLp+Uzqgd4NxtncXIy5nbrRd7pElt0a9faU5104Y6NJGH/mTHmUs
+	 aU5YDUnQ1k04OzKiegMlkvl0d/6+J8li9T8visKWmpmExhFFlxR1yWQIzjk2phjIg4HA3
+	 pXDJDZMFScnzifnMC6hWAqclV2yjV83kqJ4uCKLY8M0DT+i0mr5PgDZ+Smwd6d6T6U34e
+	 nEQqSaFBXl534xy7/QhI2NuXzISG8AW0S9taq9TOegp3m9tdBEQt8lBwnYogGfucEgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Swxv6dkA;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TylK6wR6;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EJuJZQDb;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24CF606A320
-	for <mfd@lists.linux.dev>; Fri, 25 Dec 2026 18:17:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C24CF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4490C606A320
+	for <mfd@lists.linux.dev>; Sat, 26 Dec 2026 08:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4490C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Swxv6dkA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TylK6wR6
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPG1BQ91040613
-	for <mfd@lists.linux.dev>; Fri, 25 Dec 2026 18:17:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=ibGUq7MGpMtF7CYpm+tlt7Fg
-	vrizsWQrS+6b8Mti7Ps=; b=Swxv6dkAF3nwDd2MMIahxYpm57JLa2Ziz+cnsxhu
-	b6yIY6Q0BqOYw/LHh17vydhYzung3PUvv3gqKdsUdbZmXKfDD395C5pUb7Gjg72c
-	2QVg+mBY0mMSL2VXOXYWcyBqdUvI+IM7p3VF18z4pIRtu3JPtNemcYhDDp08+hal
-	vv8+Dtif2R6ZHLhVWP5KoWuLBrJgMTrIomzIp7iYB/y41g4YL8pf2ha6/yW3LsCl
-	arcMyfP4pu8h3Aq9vv1gbg+aA3SXXLl0cDIM62S7HAJpagmOM8XDlJkwEHeEZm5g
-	aV95mGrUWjPodYT71l06I2QZIbWGlGI87GbhanzpDnyX2A==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js278bt57-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Fri, 25 Dec 2026 18:17:55 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94c91069873so702169585a.2
-        for <mfd@lists.linux.dev>; Fri, 25 Dec 2026 10:17:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EJuJZQDb
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efce145bdbso2335806f8f.0
+        for <mfd@lists.linux.dev>; Sat, 26 Dec 2026 00:01:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798222675; x=1798827475; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ibGUq7MGpMtF7CYpm+tlt7FgvrizsWQrS+6b8Mti7Ps=;
-        b=TylK6wR6/4UHsALXae7FF/+NkVFSRnOQl3dfBwhAnZ4sfD5J80cobQAhmfQUiYoWlt
-         XvfgvLB7aoOJEcadHe88v5HtgQYSPs/QYgkAU2DmFJgB8m3nhXPQbHudnGTRMrVOAmVP
-         8CtxDVaQZYuiVwrErMY55XwjcrF5e9wmjckLgba3el8ZTCPmKmXg4IrGRaPF3WwLsEqH
-         /p2LPXcsFInlajATSoVIVStWN+d/AT/qJhsQWS8IJl0wDeaYBQAQwr8HVUYNuL0c7Itp
-         TCwEBjiZ78ayWhHp66MAEJ30Z7/YGUrEDcbEO4wQZzILiCfq6FPD8YPeO5IBGw4PoXfS
-         CZDA==
+        d=linaro.org; s=google; t=1798272092; x=1798876892; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=sBx00cz++gV/Pyvgzy4Vy4wiW+rdtgyqmEnY7atd/w8=;
+        b=EJuJZQDb7e72xHZOGkzKb1pYyq+wgnb9ZssAq2n+FZoyNa7njlkNJ8aLIW+lNf4SKq
+         r1uxQu8IsKhNmqquWH65eeOWU6lEuBJjxLvz33Yxs6DPkeb4fo1/hd+DmpUuSXS8ORoE
+         f40v75tgDnaUT1y+kZKZExanOEDR+a5u7aVDblBPGmhddCzKdbfV1zBNN1YQ+DUdSqLL
+         541/RalMU9zTapAChQif+8QC24JnEyH5qBUGxGt6Mrtdn2P0IpxqEFKCk4JxVrwatISK
+         RORoU7OAwwVEjtC0VtujsKY+incOhPwEp4Lq9DZzBXEEp5LSzq6ERNoX2D1cQ/bytxzl
+         qT4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798222675; x=1798827475;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798272092; x=1798876892;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ibGUq7MGpMtF7CYpm+tlt7FgvrizsWQrS+6b8Mti7Ps=;
-        b=oXoAWIF8uvqPyKrDx1/f3OFbJfarWGwXpN0Dxd3rsrw/hM/sDEfx6mLLfpiAHrZTtJ
-         DTGNah5U3ko9m3P0mHz5d3XWK+dkkhBAbx3k2mbE9jFeCE7xCwO5AkTxRW0Lo6k8aVFf
-         ftHCqc+PpVFampBJv1TrOk0hmgRdGS3aGveXJLxWX2+8D0E4AD1zhqjiDhDo/mCWXk1n
-         DW6dQOJrmtAvPkg7/g3WazbquELhsO6c1W6rZGOHRNaLpc1JG9e6HKivzRtMUhSlyqcq
-         EBV0OK+GvrbvYtGqyddZsB0PsWan6aqXnlkQQ7IYK7+vX6adr7BfAmxAp4CwfibAlXI0
-         UOYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcl0LvOQ1GxcvHj181KCHNk34EvGykN78wWuR7YUZ+w2CFq+cC5+KVzKgnBxcbZcRKX9w=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF2BzVT/e3AdL3jmercrkZQkZJk+7JXkzgmZvhnNBZT5XJvl2UH
-	FNX5FXx/Qp09e8MU9NQrMkB0cxsnGgX3MUcP9dnKk6+l2wWdHHzqQNsYIDignIy0ANyg1zzsX1f
-	DDSS4EPjLjbQh4AVg9hvfPFNGWe4i4JIh52fYRWuocZpJpX6tiktquAI=
-X-Gm-Gg: AZFdTZehoixN+FnzOF52sjIM+Ku7l52LjD1j0hZbreNpwv98C7dwQTjFnLw9S1ndhIf
-	RRUgccguG+xb+MQDMX2zomkUZ38Pk/o7Jfsadd6dOel9w3IGH1jdVQgwX68kvnO8gQiLno52miL
-	iUHb1NVr9wo3OIGLz7bxxjNHQ2dBQciYKRNR1l60JWSa9H0KdKn3RvtkKqqVyOS1uJHZWT7YFLH
-	pXM3EoFe98i/cfFZ+h+AZ3dS4foc8k+UOUWkbWYUXXUyXmkfPIqKUVcdZZ4W0c5ZKucquichmhF
-	Rfa/wIhRNqQhQN3RnbFnHS7TM37hEomDVv1YM5ZCT+dVZRbn9YKgRTIjMzmkMo8QhdoRp2vRVRD
-	ZeUobtcTQ07KJYMNtDFLRExxJ4oBjRkCixAEwVN9QdWVAqjj1FSJjI+IuTpqt9dC5tBHJO8PGXp
-	KfgFQ+8+qQmtnlTgUult9WXPpeNkU4rizlTXlLLrN5vDsEedUzNkbP9dBz7ya3kBGH3DrGBTfO
-X-Received: by 2002:a05:620a:430b:b0:94e:54ca:2d4d with SMTP id af79cd13be357-9562d36e0b7mr1790301085a.76.1798222675076;
-        Fri, 25 Dec 2026 10:17:55 -0800 (PST)
-X-Received: by 2002:a05:620a:430b:b0:94e:54ca:2d4d with SMTP id af79cd13be357-9562d36e0b7mr1790299385a.76.1798222674680;
-        Fri, 25 Dec 2026 10:17:54 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27baf0sm46779461fa.16.2026.12.25.10.17.52
+        bh=sBx00cz++gV/Pyvgzy4Vy4wiW+rdtgyqmEnY7atd/w8=;
+        b=iZjeoRaltWTfVyHzoKb0i9+mc1TQIzqYDUm86RH6gPoFCl2oSncR3mB3jWL9tC6buL
+         p8DQIkUSIK8RwldtIBiWqIxiCBk79Lj5Gcm5wNQn6qvM9/tU3/9WjBi2AwGwgH2WcYRf
+         KNLF343qcnXSCEChAzWalQW/Q3u9DqInWu7OB2yMTAGGdxGu5ar1QbnWVVztMc27RegC
+         R6vqDpJaA1lW9w5vXiud1I99RI9CzH+NyvLRi+l26PA8ZN0UXjzy6qeM4I9S2vs4eLHs
+         5xnG4Rb5NBxKv4SxomZD59Vc11lA4h9BbtT+cO5Ls3aOR216k+uVhNrsMvThAFnTHP8i
+         wxUw==
+X-Forwarded-Encrypted: i=1; AL+hErFZBP7Tj361VQp3/Z/5KgjijKuFNySS/3vfMp3jqBC3TNM70w2XP2wZG6vQgzBBn6Esf5U=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHZ4hUsacGEatKlRxHGZY2cyH+YH1wtPMj+nfn8bgo+8uftuPXD
+	gq0hcqCw6u5dTAoiBtgpkIDPAzDhZZPdbV9Ha+v+nHTt/k5T0Ysc9bjqJvYZ0oXpNxtFVcKMXFL
+	pbgA5
+X-Gm-Gg: AZFdTZdOgmnnOR0MbitMYEYsGHVLWgikYDmwVH8nuQck7lXWAaXl0w7FoKnXd5xPx9H
+	ZFn9MBxQuYzVbECvPlJaxUzfV3asmaFiH0U6uVPVaHXIleFRljuWKRyoXQ/XP/LLvnDZ5QPGRbz
+	OdLS/n+9C03jQQSJqZFqJOS8z9Awb8AN8jQXCUBdt2rUfs3fujha4KxQ/G47hqNJbaYwewg1ZlS
+	Y/Igsh2Nc8jDHok+U6I+l4/ZNBRiZYRVKDpGG5ynwSWUUF97D0NwnSjDuIO3HxcSeHxpVwy/XWk
+	YKbvv0IT5zVShFkkDEucGV7ffzGhVpYeXkNZbFMV23M0xFLEPPZzej5zMgJjJM6mwHIFk0EmEJk
+	qMoLDmhFBuB1uGs4SWbqunScRtShPSN2I5VPapK1h8m8qgwJO6MVGG23s1LbmArZm9HId3qRbie
+	X84xN4NqDjAg34oxMunC2Vj70Zf+xMpQWKbo08EYDnFgTbPPCK72OngGQxL0JakcSwxpRH6aQsE
+	9ThlItXDuikNCOxz0OWMD+Z0UUzek1Ksei2Jb5+cB9dX2pCabwHKe2wdAb0u7ckAvx9K2t5ajMf
+	+yhryZHZAu0sbna/vLbL8e4put/C/UMvahskqqYPvcxqQnl+N1JxPM2igpr6+jUJh+TxNQlMl58
+	Yng==
+X-Received: by 2002:a05:6000:4503:b0:4f1:4c52:2738 with SMTP id ffacd0b85a97d-4f14c52296bmr9047687f8f.48.1798272091612;
+        Sat, 26 Dec 2026 00:01:31 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm40667064f8f.24.2026.12.26.00.01.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:17:52 -0800 (PST)
-Date: Fri, 25 Dec 2026 20:17:50 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Oleksij Rempel <o.rempel@pengutronix.de>,
-        Jon Hunter <jonathanh@nvidia.com>,
-        Romain Gantois <romain.gantois@bootlin.com>,
-        Robert Marko <robimarko@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-        Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>,
-        Yassine Oudjana <y.oudjana@protonmail.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        mfd@lists.linux.dev, linux-clk@vger.kernel.org,
-        Krzysztof Kozlowski <krzk@kernel.org>
-Subject: Re: [PATCH v16 58/70] arm64: dts: qcom: apq8096sg-db820c: raise the
- GPU rail limit
-Message-ID: <4lut2jhxecojshrkaxqzwpgzvwsdvapz5k2hetikxl5l3rn5ly@uhnwpw7iqsla>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-58-34de6f321794@oss.qualcomm.com>
- <fdd3ef68-18ec-474c-a907-0040c42f054a@oss.qualcomm.com>
- <09265fe8-21ff-42b5-94c6-bf0e001d1a5a@oss.qualcomm.com>
+        Sat, 26 Dec 2026 00:01:30 -0800 (PST)
+Message-ID: <0ad0867212bc0ce100370cf609603c18a21a10de.camel@linaro.org>
+Subject: Re: [PATCH v4 4/4] regulator: Add support for Samsung S2MPB02
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: jiangtianyou189@gmail.com, lee@kernel.org, broonie@kernel.org, 
+	krzk+dt@kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ lgirdwood@gmail.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ mfd@lists.linux.dev, 	dsankouski@gmail.com
+Date: Sat, 26 Dec 2026 08:02:20 +0000
+In-Reply-To: <20261221-regulator-s2mpb02-v4-4-23b95da1b2c9@gmail.com>
+References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
+	 <20261221-regulator-s2mpb02-v4-4-23b95da1b2c9@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -154,59 +106,209 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <09265fe8-21ff-42b5-94c6-bf0e001d1a5a@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfXzFqpy01U1TwM
- fBnx9B+x0CdyywFfhcZLKfyDQQpdwc7w5GvFRKKpkeS2dI/zZeooO5NhZEDwQZtIHaoUJWDww7L
- abLVWH9NP7m7D7LsCM9sG1FP3fbRuXToIGk7d2tcw1L1o/zIBFS/hCkpmR8Hhk24lOCWnjARDN4
- 00SffbOrCcLmZhdjA2A6FZQLObs7XVVyT7bsE2WXPJHCqpc9foALmNRpyrBtuNpvXrstJnOk2Gc
- oDSr09GroFYYPRIyWnwkHGaMwREuaUrtVZZdfe6tZ1KWBwTouY/tfcB+3Kb2C2vUK+toiCog86i
- bPmHeoyeGJEhsk8QxoIz/frQLLhGez6Esc0i8ACnY/MTDYoUyqQnP+4DXZvq4AdalA4NkRoTnqG
- MgxndLfl3Zf6/6k/rDVywEW7HAbr6G1iGeO3CX3NncJprkNcy7hY66rbW0Lbmc/CcG3+a0c2n5H
- ubu6fWCABAgCC7POgSA==
-X-Authority-Analysis: v=2.4 cv=FP6OVOos c=1 sm=1 tr=0 ts=6b2eb353 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=JtnVyXTW4uUqAZC1aK8A:9 a=CjuIK1q_8ugA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfX/InqOG9NsNA3
- UJVnYlD9JPlpbWBMWqo1sHrIWONwHYLiSEy1/y5nsqngKX9RomKU1qPoGlY9fWLOIIePjT/DyiC
- 4BKWLnfe46dZm3P61aOtmjtveIhlQk0=
-X-Proofpoint-ORIG-GUID: VW6QfSIEuInJ1NjyUyeoDGfaWyoTHCXE
-X-Proofpoint-GUID: VW6QfSIEuInJ1NjyUyeoDGfaWyoTHCXE
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 bulkscore=0 adultscore=0
- suspectscore=0 impostorscore=0 phishscore=0 malwarescore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250072
 
-On Mon, Dec 21, 2026 at 10:21:54AM +0100, Konrad Dybcio wrote:
-> On 12/21/26 10:21 AM, Konrad Dybcio wrote:
-> > On 12/19/26 12:12 AM, Dmitry Baryshkov via B4 Relay wrote:
-> >> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> >>
-> >> The SG variant inherits the 1015 mV VDD_GFX limit of the APQ8096 board,
-> >> but the MSM8996 Pro GPU is characterized up to 1065 mV for its 652.8 MHz
-> >> corner, the limit the vendor DT uses for that SoC. Once the GFX CPR
-> >> scales the rail, the top corner can ask for more than the regulator
-> >> allows.
-> >>
-> >> Raise the limit to 1065 mV, as the Xiaomi MSM8996 Pro boards already do.
-> >>
-> >> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> >> ---
-> > 
-> > This belongs in pro.dtsi instead
-> 
-> Oh hmm this is a spmi regulator.. perhaps we should just create
-> msm8996-pm8996.dtsi like with glymur..
+On Mon, 2026-12-21 at 13:27 +0000, Jiang Tianyou via B4 Relay wrote:
+> diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+> index 83a76b7..b671ef8 100644
+> --- a/drivers/regulator/Kconfig
+> +++ b/drivers/regulator/Kconfig
+> @@ -1480,6 +1480,17 @@ config REGULATOR_S2MPA01
+> =C2=A0=09 This driver controls Samsung S2MPA01 voltage output regulator
+> =C2=A0=09 via I2C bus. S2MPA01 has 10 Bucks and 26 LDO outputs.
+> =C2=A0
+> +config REGULATOR_S2MPB02
+> +=09tristate "Samsung S2MPB02 voltage regulator"
+> +=09depends on MFD_SEC_I2C
 
-Or like msm8916-pm8916.
+Use depends on MFD_SEC_I2C || COMPILE_TEST (all sibling drivers
+REGULATOR_S2DOS05, S2MPA01, S2MPS11, S5M8767 allow || COMPILE_TEST, and
+regmap.h has !CONFIG_REGMAP stubs
 
--- 
-With best wishes
-Dmitry
+> +=09help
+> +=09=C2=A0 Support the two buck converters, one buck-boost converter and
+> +=09=C2=A0 eighteen low-dropout regulators of the Samsung S2MPB02 PMIC.
+> +=09=C2=A0 The Samsung I2C PMIC driver creates this regulator device and
+> +=09=C2=A0 provides access to the shared register map.
+> +
+> +=09=C2=A0 If built as a module, it will be called s2mpb02-regulator.
+> +
+> =C2=A0config REGULATOR_S2MPS11
+> =C2=A0=09tristate "Samsung S2MPS11/13/14/15/S2MPU02/05 voltage regulator"
+> =C2=A0=09depends on MFD_SEC_CORE || COMPILE_TEST
+> diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+> index 6aabcc5..25063cf 100644
+> --- a/drivers/regulator/Makefile
+> +++ b/drivers/regulator/Makefile
+> @@ -170,6 +170,7 @@ obj-$(CONFIG_REGULATOR_RTQ6752)=09+=3D rtq6752-regula=
+tor.o
+> =C2=A0obj-$(CONFIG_REGULATOR_RTQ2208) +=3D rtq2208-regulator.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S2DOS05) +=3D s2dos05-regulator.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S2MPA01) +=3D s2mpa01.o
+> +obj-$(CONFIG_REGULATOR_S2MPB02) +=3D s2mpb02-regulator.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S2MPS11) +=3D s2mps11.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S5M8767) +=3D s5m8767.o
+> =C2=A0obj-$(CONFIG_REGULATOR_SC2730) +=3D sc2730-regulator.o
+> diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2=
+mpb02-regulator.c
+> new file mode 100644
+> index 0000000..e151112
+> --- /dev/null
+> +++ b/drivers/regulator/s2mpb02-regulator.c
+> @@ -0,0 +1,214 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Regulator driver for the Samsung S2MPB02 companion PMIC.
+> + */
+> +
+> +#include <linux/bits.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/driver.h>
+
+linux/array_size.h linux/err.h linux/dev_printk.h are pulled in only transi=
+tively
+and should probably be added explictly.
+
+> +
+> +#define S2MPB02_REG_B1CTRL1=09=090x0b
+> +#define S2MPB02_REG_B1CTRL2=09=090x0c
+> +#define S2MPB02_REG_B2CTRL1=09=090x0d
+> +#define S2MPB02_REG_B2CTRL2=09=090x0e
+> +#define S2MPB02_REG_BB1CTRL1=09=090x0f
+> +#define S2MPB02_REG_BB1CTRL2=09=090x10
+> +#define S2MPB02_REG_LDO1=09=090x1e
+> +#define S2MPB02_REG_LDO2=09=090x1f
+> +#define S2MPB02_REG_LDO3=09=090x20
+> +#define S2MPB02_REG_LDO4=09=090x21
+> +#define S2MPB02_REG_LDO5=09=090x22
+> +#define S2MPB02_REG_LDO6=09=090x23
+> +#define S2MPB02_REG_LDO7=09=090x24
+> +#define S2MPB02_REG_LDO8=09=090x25
+> +#define S2MPB02_REG_LDO9=09=090x26
+> +#define S2MPB02_REG_LDO10=09=090x27
+> +#define S2MPB02_REG_LDO11=09=090x28
+> +#define S2MPB02_REG_LDO12=09=090x29
+> +#define S2MPB02_REG_LDO13=09=090x2a
+> +#define S2MPB02_REG_LDO14=09=090x2b
+> +#define S2MPB02_REG_LDO15=09=090x2c
+> +#define S2MPB02_REG_LDO16=09=090x2d
+> +#define S2MPB02_REG_LDO17=09=090x2e
+> +#define S2MPB02_REG_LDO18=09=090x2f
+> +
+> +#define S2MPB02_BUCK_ENABLE_MASK=09GENMASK(7, 6)
+> +#define S2MPB02_LDO_VSEL_MASK=09=09GENMASK(6, 0)
+> +#define S2MPB02_LDO_ENABLE_MASK=09=09BIT(7)
+
+sec-i2c.c and sec-irq.c will need S2MPB02 register and IRQ constants,
+based on the discussion in v3, so they should live in
+include/linux/mfd/samsung/s2mpb02.h (and S2MPB02_IRQ_* in
+include/linux/mfd/samsung/irq.h) like every other sec-* PMIC driver,
+rather than defining regulator registers privately inside here and
+MFD registers separately.
+
+Pull S2MPB02_REG_* (and masks) from include/linux/mfd/samsung/s2mpb02.h
+once Patch 3 adds it, instead of keeping private #defines in the
+regulator driver.
+
+> +
+> +static const struct regulator_ops s2mpb02_ldo_ops =3D {
+> +=09.list_voltage =3D regulator_list_voltage_linear,
+> +=09.map_voltage =3D regulator_map_voltage_linear,
+> +=09.get_voltage_sel =3D regulator_get_voltage_sel_regmap,
+> +=09.set_voltage_sel =3D regulator_set_voltage_sel_regmap,
+> +=09.is_enabled =3D regulator_is_enabled_regmap,
+> +=09.enable =3D regulator_enable_regmap,
+> +=09.disable =3D regulator_disable_regmap,
+> +};
+> +
+> +static int s2mpb02_buck_enable(struct regulator_dev *rdev)
+> +{
+> +=09const unsigned int *mode =3D rdev_get_drvdata(rdev);
+> +
+> +=09return regmap_update_bits(rdev->regmap, rdev->desc->enable_reg,
+> +=09=09=09=09=C2=A0 S2MPB02_BUCK_ENABLE_MASK, *mode);
+> +}
+
+This hardcodes S2MPB02_BUCK_ENABLE_MASK, while s2mpb02_probe() uses
+desc->enable_mask - using rdev->desc->enable_mask would be more
+consistent.
+
+> +
+> +static const struct regulator_ops s2mpb02_buck_ops =3D {
+> +=09.list_voltage =3D regulator_list_voltage_linear,
+> +=09.map_voltage =3D regulator_map_voltage_linear,
+> +=09.get_voltage_sel =3D regulator_get_voltage_sel_regmap,
+> +=09.set_voltage_sel =3D regulator_set_voltage_sel_regmap,
+> +=09.is_enabled =3D regulator_is_enabled_regmap,
+> +=09.enable =3D s2mpb02_buck_enable,
+> +=09.disable =3D regulator_disable_regmap,
+> +};
+> +
+> +#define S2MPB02_LDO(n, step) {=09=09=09=09=09=09\
+> +=09.name =3D "LDO" #n,=09=09=09=09=09=09\
+> +=09.of_match =3D "ldo" #n,=09=09=09=09=09=09\
+> +=09.regulators_node =3D "regulators",=09=09=09=09\
+> +=09.id =3D (n),=09=09=09=09=09=09=09\
+
+An enum for regulator IDs is clearer than magic 18 + (n) and 21.
+
+> +=09.ops =3D &s2mpb02_ldo_ops,=09=09=09=09=09\
+> +=09.type =3D REGULATOR_VOLTAGE,=09=09=09=09=09\
+> +=09.owner =3D THIS_MODULE,=09=09=09=09=09=09\
+> +=09.min_uV =3D 600000,=09=09=09=09=09=09\
+> +=09.uV_step =3D (step),=09=09=09=09=09=09\
+> +=09.n_voltages =3D 128,=09=09=09=09=09=09\
+> +=09.vsel_reg =3D S2MPB02_REG_LDO##n,=09=09=09=09=09\
+> +=09.vsel_mask =3D S2MPB02_LDO_VSEL_MASK,=09=09=09=09\
+> +=09.enable_reg =3D S2MPB02_REG_LDO##n,=09=09=09=09\
+> +=09.enable_mask =3D S2MPB02_LDO_ENABLE_MASK,=09=09=09=09\
+> +=09.ramp_delay =3D 12000,=09=09=09=09=09=09\
+> +=09.enable_time =3D 180,=09=09=09=09=09=09\
+> +}
+> +
+> +#define S2MPB02_BUCK(n) {=09=09=09=09=09=09\
+> +=09.name =3D "BUCK" #n,=09=09=09=09=09=09\
+> +=09.of_match =3D "buck" #n,=09=09=09=09=09=09\
+> +=09.regulators_node =3D "regulators",=09=09=09=09\
+> +=09.id =3D 18 + (n),=09=09=09=09=09=09=09\
+
+An enum for regulator IDs is clearer than magic 18 + (n) and 21.
+
+> +=09.ops =3D &s2mpb02_buck_ops,=09=09=09=09=09\
+> +=09.type =3D REGULATOR_VOLTAGE,=09=09=09=09=09\
+> +=09.owner =3D THIS_MODULE,=09=09=09=09=09=09\
+> +=09.min_uV =3D 400000,=09=09=09=09=09=09\
+> +=09.uV_step =3D 6250,=09=09=09=09=09=09\
+> +=09.n_voltages =3D 256,=09=09=09=09=09=09\
+> +=09.vsel_reg =3D S2MPB02_REG_B##n##CTRL2,=09=09=09=09\
+> +=09.vsel_mask =3D 0xff,=09=09=09=09=09=09\
+
+Use GENMASK(7, 0) (or a S2MPB02_BUCK_VSEL_MASK macro) for .vsel_mask instea=
+d
+of the raw value.
+
+> +=09.enable_reg =3D S2MPB02_REG_B##n##CTRL1,=09=09=09=09\
+> +=09.enable_mask =3D S2MPB02_BUCK_ENABLE_MASK,=09=09=09\
+> +=09.ramp_delay =3D 12000,=09=09=09=09=09=09\
+> +=09.enable_time =3D 100,=09=09=09=09=09=09\
+> +}
+> +
+> +static const struct regulator_desc s2mpb02_regulators[] =3D {
+> +=09S2MPB02_BUCK(1),
+> +=09S2MPB02_BUCK(2),
+> +=09{
+> +=09=09.name =3D "BB1",
+> +=09=09.of_match =3D "bb1",
+> +=09=09.regulators_node =3D "regulators",
+> +=09=09.id =3D 21,
+
+An enum for regulator IDs is clearer than magic 18 + (n) and 21.
+
+All the other Samsung regulator drivers (s2dos05, s2mpa01, s2mps11,
+s5m8767) use an enum (e.g. S2MPB02_LDO1..18, S2MPB02_BUCK1..2,
+S2MPB02_BB1) instead of hardcoded 18 + (n) and 21.
+
+
+Cheers,
+A.
