@@ -1,100 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798293778;
-	b=shkHs9lofPYgC2m2ku+ZI0Yh58t/jQyKkOsBKtq2kUiMvDYoMULxxV8eXN22VX3YDZYI
-	 hhatUKfJMdCKdQfDQmeGdgCreY+4RMfYe02UX0ymCrYHs65ljv/sHqvd1QYQ5+wL161hx
-	 VKObjJAHf1i9ZktRJ6/sxYX+zxhsEQa+mLoVfink+AHurdMqkmDkOAU1gltcurG9bDuZj
-	 dRSAfsjVs09wyCSLbHGu8U31lODddBRsbIEfAOdaiAhZOwkugL28PV76cSySdqDhi/TqP
-	 3Vbmax3xwZSqEAmNX+UjWHJSpPRugjhIK7JhAsZZmiQpPbp03Ci7aLr1bIE+hMzx7nQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293778;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
-	b=vK3bAHt34mCTD+EHa8vefF30Tuy4m5QKqhy/LQHwSjL5DKJ+ruxABr1RR6NRtIuiu7du
-	 gHOohzXd5lOh7i+Kf5oHIwSfaa7AygTJe84Dvrtn2e+t/aeS/H9ZCkNBLns8uMwoxY3q6
-	 F50b3Gbg2aBYSRTKXvBiBaLr7k+O7IWugleuKrD1CUvs+V3T2J29L7WzOxeodCnhH/97/
-	 pP9banajqXv1kNoGWs05Cl8oV4zHQb8/KHGDKAZVcok1EsY65LPGYUvIri6M6lfdoVM87
-	 Zk4gzbc42tb5/b2Kp6Tc+5oj9GOXl1HKaLyO6xRrfMJVYEiByG1vx6SEuYO0z2w972g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kDzw9tcV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798297005;
+	b=Vivaex1XgJntas83HA2ufJMXfAnBAibxCqRcs6m2QY/bp8U1d53ePj0g2/JJF7rScM0t
+	 1e9e3q6HKE6M1RD5SpkIleFML+LvOTo3Gvt4zS1tAjO+i4whF4d/rVJS8a3nf/Q4i60el
+	 tu4JoIamv5uKEdla7JurRFfPDKwnJc1KXmFRNNr9lbBGqu8o1R0TE2RthecLjhyc28dMC
+	 b4QJbNzUwDtdslEBZYitcrDQgbseqBYQV6xRmDkZdapCDh7obIrPKzqqFxpgTB92JWvHn
+	 XaSqK5WrtNyxBoPArCPACZIzosSD7SVN/fzAk3+TnbKZrpMkOSLePl/QbP5SjZFDvPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798297005;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
+	b=zdU07BbJu1Otevld65fJwv4X38SZU9hdG6JAA6oSIntjqq7c4italkWaV0P/tID+dpCd
+	 KWlwwRQITrror5LMT5SyJsgIUdjYY4EwzVyWH/n6Gn2R67+FQ7lM82KTRaiXXGyHE+A3T
+	 1zHucQOhaOjx5LGzIYPGP208kFp7IsyQW4oYxJrV7KSmyVBTLK+53163T+kUbB6oHdVGh
+	 V/mtPgO7oezDlgw8BmnVIO+wDohc7VwBdkPrPg5fKn69++HfY57vDdK3kiEyOfPIg30mE
+	 enAfBmWMsyawpQg27R/pOImZkYDCHGf+0DR7aQOj9WOQI3SbdsH9gSvHya15FdT4bvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vip.qq.com;
+	spf=pass smtp.mailfrom=vip.qq.com;
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec;
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0180D606A31F
-	for <mfd@lists.linux.dev>; Sat, 26 Dec 2026 14:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0180D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A3D606A32C
+	for <mfd@lists.linux.dev>; Sat, 26 Dec 2026 14:56:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0A3D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kDzw9tcV
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56075a8ef5cso41678401cf.2
-        for <mfd@lists.linux.dev>; Sat, 26 Dec 2026 06:02:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798293777; cv=none;
-        d=google.com; s=arc-20260327;
-        b=T2Jkij6Iy4fmEu+fJWo0YhHsAoSaNdx1f4A00LQhMhjGtCTC6qJJ5t7BLboNFbqbOy
-         a+f9mD00V7Z5F2/hmNV0RxE5J0UmwIehLnffYFQFqHTVshthbOIufVNJIOHKoY0hm5Oc
-         kcquLo2jLtzWoIeH8pzWbgvJnR1meTmYC7Xcwh0S3Qlws9miAyIY/nQKoAtJxMQMbqjv
-         3zOehZXdNOog2+TP2oaliTsp0yHIP/9bPK3oaktHCJiozg32gJokIRg5Jhu6DJE1Ar9Y
-         H6nr5gZQ6jQ1thLw5E18ByZHd+bq5UbckOK/+Q60LwFKbwsrXGEehMXHtlA6UbarVgeh
-         1uGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
-        fh=yDLgnHaw+ctUPa0GX2bQqb2OfDUokr9OFcZb/grjdso=;
-        b=kAA6DL5/sQXWSwITW9eU1mG7qaDWFNItWO19U3+AuQosDPEzDX968qXq/IKIo3jx/N
-         uWPeeSqoQ0PuA+K2TrL+9V1XgrIGBkB1AGNjKB1GSyN7k7/3/OQvvziHzzHJxIBDgwMI
-         IVSGCpaiICK8lprz4NBI3Xptn18BLJVjLVMXJFJnoYbJa4wnjpvj6SI0wgn84Z1p4xwD
-         Ius4Fx9nwIF7P5ii5xXiddP3sWhloDKr2LfV8q6oVLI71bMgTivbhDtJrTvdW2prT8e1
-         UwzT2RXKqbxauMmhV7c5VhpiSvhP3uhtZi1mQoVhhiPDxfGh2iyXeOYYEa1yd5nFyH5o
-         kMOw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798293777; x=1798898577; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
-        b=kDzw9tcVg5kRxmb26p5M6g/Vjko6MQlgYsX7Jv6/ePPtMXDaRz6hm0NuWqWIdTSGtw
-         oqN5iNbDRtaMJeIo/biZ1ENsGuhasZ4QGSPtwi3lXGJPXvoh9zxL5Id786Hc3Phxbo06
-         b+ZK7uOGCJA39hc1v9tJfuBr/PTuypgnWx6XElqW8XwzgjzBvC9pJwlkaxicqzQabb/R
-         qMQJtzzWA25UX2Sp2275GjUyDfV4GjyCBlYN9oXT3kZHVxJn+zSXtnHGx233lLvQF8PI
-         5rMcxsKfxcLrVAvl80gmpBA0+hKWj9dFnSQrUpHy028Exf1VjYmOmEsQcp1s6Zg4AZiC
-         z26w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798293777; x=1798898577;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
-        b=zcZ88+cK5N9HCFddXpc66KK3TP2/oJKnAkYIslyunV3itg6xnpzO/BDXxVHEeLLaff
-         9IuvbFmDwUk7Q8YYuSERIIjfCbbq7NX/pHTNMBVeZd1nbWOdT2oVwfxflL96xYOVZPal
-         TgkqXUbbkvc+DEqF9aOT85yXe6cT/LkhxxmbwDHY0bzH/rjieybHENddWEV3/1Pr9vhK
-         RB+Tu3I7ffRQ9RBx1gB4yZ2KcwNbXWf2aJ3O/WM1UVjX1nD1TMlRLUa+CkC/WjJLVqH1
-         zk8Zso03BBQ/5Vm98rpCGfRkMNVmCx5emZLIjD2G+6d6TZfmYui/wviPAmN/lz/zB/IH
-         VQeA==
-X-Forwarded-Encrypted: i=1; AL+hErEHL+qUNIGTK4DnIQyS7rn9r+r+Wjlsr9CDABzY/ehScjIFIodwVEJLM4PQ1ApNStMe8go=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFAV/maLgmCG7j6mEGcIG5HnyHtmGRVTOsT7N/Z1vuGP1AZkbz8
-	RgXxFFWcUKr+207v5NhWX7X0hxhrnYxuMYTRXcr+WgTSvAQjnezmDcFK4hb0vZSTxASL7ImPbA/
-	Y7y2NECBkEi6CqD7LoXlnkpuqkXWakYE=
-X-Gm-Gg: AZFdTZcMRpPFgMZETecBOiiBlAyOvd+28oltbQlBdNp5lYhLDFxZThd6LyhmDQCA9u9
-	Z0FoHWWkN/QT7EqtiEmUnR/so61PrU1qhOTZR4Zs65j5Z9LVonVx+Tebo4eYrChQmGlsx+DvVUT
-	ZcZeXHIvkLnUCkFXOfjtDtejx8GSE2TM/75wfY4Yu/XP/QRcm4M40VTKpX3jAR9jNvut6n63Z2G
-	oJIHpsfv2DmlWW7qRJZiN3gO1PiXv7lSHYnlLS7txn/DmvlkkocAFNM1otCfsAppxgy4TpDtAPV
-	oadX5J/cpAuffsTjX8wn3Kbe6MLmPbQKex5hY1wuT64/vdUwZLTY+nWzRePpK8R9J034H0ZrKUR
-	7HN0Y2PQsrWzaGMXx6K9rrV5rx6S7KJaGJvhIb+JhWST7nCiUM8uM2jCMYNLVFNk5hBfrWR2YuD
-	Y=
-X-Received: by 2002:a05:622a:8c1b:b0:560:94ee:96e0 with SMTP id
- d75a77b69052e-56094eeab54mr245806101cf.75.1798293776958; Sat, 26 Dec 2026
- 06:02:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798296993;
+	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=wzV247ecpGy7pCH6W1baZWoNHOXmv8cTgaSBeCywqDg2INQpXAJkH3Doi4ZRQfkJ6
+	 hHv38uZyktQhPBDRXQ6ePaWJN3o4dnIM0nEvgzAhvR2QHSk8LOBYDe/61tSWIxQ/Is
+	 TtbsXzPDcE1cQYCVqBN2jfRHxslaIu+DNfr7KdoA=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id E1E97A22; Sat, 26 Dec 2026 22:56:30 +0800
+X-QQ-mid: xmsmtpt1798296990tnlou1s05
+Message-ID: <tencent_8A48C2FFB0119D12F37A2EAE59EF62114708@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5Q0zt4vu2FmsZgEVeZLAj9CN0x3TAIDRNmWZS2OORoPjs/R/y68
+	 /QXtEuQIlXTdzs8ONuOI2bTtVLB3ZTOKKGOdTyHHPa1WarBTXB9rT3BJlXvlItpve8YBL1ccrPwM
+	 w1YnYDYbrmiao5bYeZ/VDKV5hSvfiuap/zshGz08on5KtY5JE4HTe0pZYsySAoopxGZ82rqKfI8f
+	 MTiAZYq5cHwNxo24FXQKmWc846opMPpzpNDpunve/fG74CqkBH3fomWPEA/WxccjMQSPMQN2n56X
+	 imkjFrSpCPiSwI1EWRTn+zFoZ8CnVoiyz1wX9bfFHbldnOC0PGeDD28o6VDgSV0dzzCkRgxuixfG
+	 KOPb4rpHDuw4TIJT+ZowsMWKjWUEld8zXDq+APA0IoHT1uY+P+uz/XZXCghEpbfcYJLMZ/sOKXId
+	 XJ6o4QIy+vC4uozR7L5Sr4vXhktdSxZ8A/d9S2kOrtttS6rnLM7fzkYE3uT4R6hFjdclkpvz2JUx
+	 giROmsRI9yX4aT057YEA58mlBdG6I8wsZNh4HgvbcOhv+CyYJuLDPVOpwAEWNj1Z0xFKHPDWiIaz
+	 YXx2y/BrAnBDUXAbaxConUKMPG2a1EzBsWCLV2TZbHykZF0nLumXnShDTmw+lyDAbb0SuTlblHPr
+	 3gtkfyniiVsubHV/bLb1l+pxPYgyQxUhrZZ9v3E2RiTGtAfctKXSfJ9X3/qyXb/0wJD5BoUIhmA0
+	 U8FG3ssiLpbJ7bUh4i2AguF6bT/9BoWGjpFZCxGr5aHI6yjuPOIG/pUbmtKc1exTMzAdMIGvQGlg
+	 lKIimNHJEK7RZhRgqPX1GXzMRxOWCBXp1NyMU282y5w6IH2RlLP8VCxmJ+VgeEv1TsTwDXmwQDcX
+	 oTcMhn4nsdxzRZKMrQzXaHuKoqN1TkJlHCEUvgPmuG51DteVwGiDn7PTijbj9iyovyfUQEa1s/Mw
+	 yM38nUZPUTafDjjh8OEBvAyM1FV1WoQTWfbOL9LTxWwjtn2ul/bucUnBlPuibIu7Gma7mybPyiVo
+	 BB4DigZubFqG6lGgkkrcy71GKq7W/KIrnUmgT/sDeIaOIafzdMzSSSeV1CJ260+Hec1VOazg==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+Sender: pnut@vip.qq.com
+X-OQ-MSGID: <5b6bb58334a470b5242812f75df79677@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+    Mark Brown <broonie@kernel.org>,
+    Sebastian Reichel <sebastian.reichel@collabora.com>,
+    Lee Jones <lee@kernel.org>, linux-spi@vger.kernel.org,
+    linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+    linux-input@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH 1/4] Input: rk805-pwrkey - enable the wakeup interrupt
+ during system suspend
+In-Reply-To: <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
+ <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-1-cb12621c1fb4@cherry.de>
+ <avUGEQhSKlko0Fm9@google.com>
+ <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+Date: Sat, 26 Dec 2026 22:56:14 +0800
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -104,58 +88,57 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20260716171733.300885-1-akkun11.open@gmail.com>
- <20260716171733.300885-2-akkun11.open@gmail.com> <4fa4fb82-2118-4ddf-9b8c-510b58835b5f@collabora.com>
-In-Reply-To: <4fa4fb82-2118-4ddf-9b8c-510b58835b5f@collabora.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Sat, 26 Dec 2026 23:02:46 +0900
-X-Gm-Features: Aa3M54o86pKbdKNvxs6lfbalsLbbDWzT39tteLjyuQYrGudTYHxIPDrRP1Lwos8
-Message-ID: <CAKr_iV4Gqb2zqh-Dr3RuAWwbWGvahONu5SfwycOc=5vwdLA6fQ@mail.gmail.com>
-Subject: Re: [PATCH 1/3] dt-bindings: soc: mediatek: pwrap: Add compatible for
- MT6589 SoC
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Sen Chu <sen.chu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
-	Macpaul Lin <macpaul.lin@mediatek.com>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Flora Fu <flora.fu@mediatek.com>, 
-	Alexandre Mergnat <amergnat@baylibre.com>, 
-	"open list:MEDIATEK BOARD LEVEL SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
-	"open list:MULTIFUNCTION DEVICES (MFD)" <mfd@lists.linux.dev>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
-	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Hi Angelo,
+Hi Jakob,
 
-Sorry for the late reply...
-I'm currently working on v2 of this series.
+I tested the spi-rockchip.c draft in your November 20 reply on a
+Cool Pi CM5 GenBook (RK3588, RK806 on SPI2). Both kernels used the
+same Armbian-based 7.3.10 tree with the Inno USB2 v5 series, DT and
+config apart from the release suffix. The only source change was
+your controller draft (resulting blob 504068b15c184).
 
-> > @@ -19,8 +19,8 @@ description:
-> >
-> >     IP Pairing
-> >
-> > -  On MT8135 the pins of some SoC internal peripherals can be on the PMIC.
-> > -  The signals of these pins are routed over the SPI bus using the pwrap
-> > +  On MT6589 and MT8135, the pins of some SoC internal peripherals can be on the
->
-> Soon, this will become
->
-> "On MT6589, MT8135, MT1234, MT3456, MT...." :-)
->
-> So, perhaps, it's a better idea if we say:
->
-> "In some SoCs, some of the internal peripherals may be accessible only
-> through the PMIC.
-> The signals of these pins are routed (blahblah)"
+I used RTC wake from s2idle (freeze). Without the draft, all four
+cycles failed to read RK806 IRQ status on resume. The trace showed
+4, 3, 3 and 3 failed reads respectively. Each logged three messages.
 
-As far as I've researched, only MT6589 and MT8135 support this feature,
-and since they are quite old, it's unlikely to be added to future SoCs.
+  spi_master spi2: Failed to power device: -13
+  spi_master spi2: noqueue transfer failed
+  rk8xx-spi spi2.0: Failed to read IRQ status: -13
 
-Since the list won't grow, do we still need to change it?
-Or is your point to improve the overall description of this section
-while adding support for the new SoC?
+All 13 reads fell between resume_device_irqs() and the outer
+pm_runtime_enable() for the SPI controller, a 0.79-1.04 ms window.
 
-Best regards,
-Akari
+With the draft there were no such errors in four matched cycles.
+In each cycle both four-byte transfers completed and read_irq_data()
+returned 0 while runtime PM was still disabled (depth 1). The IRQ
+thread dispatched a nested IRQ and returned IRQ_HANDLED in all four
+cycles. In two of them the thread returned after the outer enable.
+
+The controller returned to autosuspend with zero usage after resume
+and again after a follow-up read. I also saw one get and one put on
+both pm_test=devices and pm_test=platform unwind paths.
+
+In each set three cycles started with SPI runtime-suspended, but
+sugov traffic woke it before the regular suspend callback. The fourth
+started with a verified SPI read. This leaves the fully idle case and
+a physical power-button press untested. Deep sleep is on hold pending
+SMMUv3 system PM support for PCIe on this board.
+
+An independent verifier ran a fifth s2idle cycle with the draft.
+Across my four matched cycles and that fifth cycle, the counts for
+the three messages above were 0/0/0. In the fifth cycle,
+read_irq_data() returned 0 just 35 us before the outer
+pm_runtime_enable(). The verifier also ran pm_test=devices and
+pm_test=platform back to back. Both completed with balanced runtime
+PM references and none of the three errors.
+
+These results apply only to the November 20 draft. I did not test
+patches 2 and 3 of v1 or a formal v2 in this comparison.
+
+Tool assistance: Antigravity CLI (Gemini Neon) coordinated the plan.
+OpenAI Codex (GPT-6) automated the tests, analyzed traces and drafted
+this reply. A separate Antigravity CLI (Gemini Neon) session completed
+independent blind verification of the SPI results.
+
