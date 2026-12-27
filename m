@@ -1,129 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798336556;
-	b=umY3TqPGXCXujQh3t5C1aHWjolFUriCqSVDFZYqFNr7SWnmuebNJF7EblwsVoHz/AEJW
-	 IUSA+7VtaLEEsqug4z883F7lzP+qUkPU8WbcsXZk9jbcEsGu9qlRxP95HsW0RGFOwCaPr
-	 iZ46q+xeIkUyvnRIjvSZWPac+yAQBUeILfczsF4DFoCXPJ6W/h4E6433uR5Mos3pCS58v
-	 2WC8WmxM2O2WIyCFHRSLOYGId+UW+0d7QxMwpUHTYQy6RaJlGHFnWeZXozdauG4wcPEYB
-	 lG+eTiYV4c7FSKzwBn7bAgmaL4WPXJ0NuoQXZ7sU4g91jezcNnooTuYMyg5y/IAGWXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798336556;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZGjKb+lqdHe/NxGWFIkW2HaHenNGTEIVmbtEIZBn/tk=;
-	b=AQPJ5dTxMoFpBzGUCK14GHy3vhc+Zz+xUoNLJX84dAvARt3MJI/cxJsc6eguiKlZSuaU
-	 eCkLWgfNNh695yd1M/qOMd9zzdqjqZ/zPe/KdnvK00dXQbcXgmmxYNnIH5oDtw4XAWlpy
-	 /E71tdIxwYtylh0kz+bnnHEcIl/dJPl/drwWr5rB62gZoL49kXsGLIcsxjRJIAHblveXN
-	 o/ix/It7dzYntooafXeF/pWdN5F+Rtk04j+HFFnD/ujV+ezTkihij6xkIke66RT7iEIGr
-	 nSHWAwNehl2pEbAOsqmyAuENlYE8y5jtnGg13zuMNutx31dkgUi9Q2vFH6m3EEG2YWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="f7/s1vmb";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cGG3NO07;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798343761;
+	b=XeBvxYqLVAhd/+LBokDxeEE2G0yDCJAuSoDMdqwijeG2Dicl+FSTSzYM+b8hs/Rzz/vs
+	 LKLP/8JdUs/3Tbl4XmC5QYkgvhg7slQLitXmxqANuBJbKM0x6eB7VTV3j+lVs14zIQOW/
+	 ESi33W6pbTGH2JkWepC2Dnf8r5S/fdKl841Z0BODKiSbO7F7DW67EvS55E40Fv0KEQpZw
+	 /42d6JxTSVFplU26a3kAEzFirer5PE7ziaNYbrHWLAbZ1aXXn4gqwWcmH7F+AsSjnVGyb
+	 6XyaOardvKYKVhAYLM0NubeWiuYSyo22V321fUsv84NCdi68fUPuVqSYN/IhNyinqmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343761;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=fk4IQiLYpBOdPg+H3YvXd6vrUJDaLs7XghOd3C8+pW919LCx6rOYGcFDmMD1P28cug+v
+	 Xc1z5+dZSC8UhB49vjBhRFMmqh/uVcDmkloUFqEbERPYWBE1LFldT9WkAIplC5jS+ikhn
+	 7C3uJcR0Ib2wZT6PtXT7vnfCuFbO8tzw0Ks7N6lasm7iHghjFrPu1jFwxX9pMV8OVnecK
+	 3yIjLb/gA91hmdCTXKVfn2fePJ6yG4P8/JJGHG2ObBhYIUpzS6SWCAdkdR2zACfFamqOj
+	 Gy6OTrh9kwgq9SyucRER+QjIHJ62y9BOja1G7NN31IQHtEaZA6dAECQaFuwStxDtCoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBB1606A320;
+	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798343760;
+	b=D0briJVpyPJGn3x2+7XHvVaDsodOjKhxSfnu2QntfClWfYXhxvXS/jcZucg7/+5AGEbb
+	 n/RVmPeKb4C0dsLdE2CoLtjL42ySk+QoSzOr1KcdBxXQRernjndRBKBuSIvVmllZ2OnKQ
+	 lsAyC+E7pCN9OSG+CA2cWlrLqgetOGkqvg8lrY2XmxL/oWk5n7lcq60ddEjPwKEMKRA6t
+	 URt1WKFo6upJcVc3cAsJpSO+AhKG5Lu/6aNOHAv5FqKBVJhYkQVQdQfx4GxKlfGz6cfvd
+	 hSXRpho1pwRkcINt3wyhEIaRqXss7nW38kY5OAMO1MqZwdl+DHrPi6GEdbD7r4EPN/w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798343760;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=AqCZiP+mAfVHW/hiw6mwz7MSgB8itDzw7Cy9Pa9wba0DnpANHknuBqMis1c+Q8FZ/swW
+	 xLbp5ZtTxeLMHXTxXboHdoebfQ7GeccOVOgBbfLMKYFbzqcWnAZdJK/aNV1yyTIFRlVEs
+	 RI1tXFgVsPvGyRcb0GcvPaFKmtXStcGZWLTMLC79FRH0BOZjYqYPQpUKZaVoX/a6ImK28
+	 N1o0BbzTGBxZTOaMr3906BH0lWQuzqKGxuYtcDg0r2nYI0KyuBs0AJQsLbNl55jveB8Lu
+	 Oj00UHfTedR+iMLj82gRdHcyOPLYF+/8FtcoCAMaMJZZnmzsKC8AnpnmzJbjJ7nT6/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1554D606A321
-	for <mfd@lists.linux.dev>; Sun, 27 Dec 2026 01:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1554D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f7/s1vmb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cGG3NO07
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BR0kYx6426919
-	for <mfd@lists.linux.dev>; Sun, 27 Dec 2026 01:55:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=ZGjKb+lqdHe/NxGWFIkW2HaH
-	enNGTEIVmbtEIZBn/tk=; b=f7/s1vmboHJhTjGYgdU9BzQNFmmeGdJoTf9XVHho
-	VwlEOWr6gHMgsLtSHOVks+pygrbCHpCXsokQ4TU7MMrkQmjufDIQVzkxzpxVUxnx
-	N40VOHV/LOeIISU7iAN+oSpJxiWhs1Dd6hOC5o9kNA6Ex6Kzlnj4EzCFUD+r5hlk
-	WkLA5zWJZ454yGovGtTZD0VywqvwJee2qe+rrpWGGWWwrauAy8tI8sNZNuXeIQYR
-	QM67/nF8BAlvZcxGubvvIdFqkuuvAMzxeXzB0H3Ryx83Yw0iZ+w8GbRnfPPvRdXe
-	YJbIdvXP360kDHLKtBI9ndvQk2T05Z5b0tJjobMN4x4czg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt55yhqvm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <mfd@lists.linux.dev>; Sun, 27 Dec 2026 01:55:54 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9531f865af0so816571585a.2
-        for <mfd@lists.linux.dev>; Sat, 26 Dec 2026 17:55:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798336554; x=1798941354; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZGjKb+lqdHe/NxGWFIkW2HaHenNGTEIVmbtEIZBn/tk=;
-        b=cGG3NO075jVdM4eKYnq1ITgW51cDUZYSCaFD5uGoVVQ3dUd9rThNzuYivwbSZcIEzv
-         iS88Nu4zyYf+juPY3yo/ohlt0znHSRpIKSfxemdqtsVDJtaR8V4ekUjpgJfrCK5vNJtl
-         ftVnDD0j/17VdqCdJU14ZY0Gxro26+N7J2G3rfH+3qtd+Fmm6LUO0XFIya0Ki6/70W5A
-         yBCDVJSz4wwmZLQPk9OD+JahBgRKyGNxwfjrMoYlmOZ0L45pKyLk9FJTGEIOkE9EGqlr
-         BCluYWy97fhO+quWcmmZVbtPxwNAQuW5m7bkWpX4pfSPJqg3PXwHAAFssR8LfHkLeQ0d
-         W/LQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798336554; x=1798941354;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZGjKb+lqdHe/NxGWFIkW2HaHenNGTEIVmbtEIZBn/tk=;
-        b=AjYLNQh4itFtOZcBQpOCRV5oBVcJ0arxLKg+GOPf6TjVz+0bFpIL7CkuFCCtyI8+bL
-         S3w+H35AY/uYRAJVbx8UbzX5tpNS6XS9PgV+Z8kUdxEMbKuZ4tEJh26mQa9v8PfQ4gQt
-         XDpR7TWJwenOcpki6PMkEYRDLD7tMkt/4aLolFAp+9QQpAEsRIzR1ib8BqVjZLCIczDj
-         rFLg44AEkGeX2FzLOkhF1HvBWww7hJLJM3GG8og+htGuRooooSWKhM8BSkLBh9Wn6ULD
-         sPM5I16kF9Ft1MzIpncOjpBH7YRjXy/bdM5BDbPfZq0CAbjzHBplPTg98mol4R8St66z
-         hK2w==
-X-Forwarded-Encrypted: i=1; AL+hErEb11LB4wJEWW+ILkNvTfE4rArAftrZ6tA4h3r5WYLhEBz2kgh2tLmIx6+wBnnVrMcHt0U=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEV+UO7vgnB/mq4KaeWJMd5xcI2ckcEOHhmIjn0WDUUEiRtalqJ
-	hxW/pOEkCELyPMKYdnlyNO39SRUdJN2n349lLNbydZrXVUormgXW4W7SbSENTFzSxVzUs4jP1EV
-	8ji2mhtt583P5AzwRxG2S8hSO9WYG/fUw5hkcj6h0anrCEz6xZCDAfDo=
-X-Gm-Gg: AZFdTZeDF5jPV4uUi45ArKYuzspLFBZz3Iy9cX712HyrdfWa7OacKDitlz6UaNaVpjt
-	yGuqEJie8VPsLhq42GfT9ePCoBBXJ6qDAmy7ue/GJQragqHFw1p0bNxhHMclcEoPJCFN2tMUWYK
-	k6GpR3OGs7mx++qX+cWvxcZwWIF28XHRXUOq7SSRAmFoRHckUJ2becYgOpM552C1OhZrCuYMDcZ
-	Glzm7yFOjjMlzpO3zcr4Z190SAjfzt73fGVJWtrI1A0N/o2N5dhe0lyiTpWjVV2U/Z8lWdbD3mK
-	rcKa+Nh/suV34mxiLQpP/k/E0JeIUBGPToKtfjN1p+QFUbvCNGUCXqg1mFD8adYAo0llNwzVrOo
-	bwkQTONuEwXma/gXAOXcWpUtk1E4I5ZfKu/MjszrxtuEveFmsmLUToJePrRZkKqMLamdh+ELcbR
-	cSK+xg1siEGTjNi6XTqLtBsPRSjVcoZL4vxyy7jwfcQiIz0vV5dERCcAH2D9VFY2H0qc2IgyYs
-X-Received: by 2002:a05:620a:a404:20b0:949:6193:acc5 with SMTP id af79cd13be357-9562b93e360mr1959128485a.74.1798336554140;
-        Sat, 26 Dec 2026 17:55:54 -0800 (PST)
-X-Received: by 2002:a05:620a:a404:20b0:949:6193:acc5 with SMTP id af79cd13be357-9562b93e360mr1959126485a.74.1798336553618;
-        Sat, 26 Dec 2026 17:55:53 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e8d6842sm4395287e87.6.2026.12.26.17.55.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 17:55:52 -0800 (PST)
-Date: Sun, 27 Dec 2026 03:55:49 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-        Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-        Kiran Gunda <quic_kgunda@quicinc.com>,
-        Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, mfd@lists.linux.dev,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v4 4/6] arm64: dts: qcom: sm8150-hdk: fix FSA4480 address
-Message-ID: <zrqlip7em7ey7hv2kt77f2x2hvdcegmsv6whwwa4jcqbxsya2v@qq75llsanjlu>
-References: <20261219-sm8150-display-card-v4-0-693ea967f968@oss.qualcomm.com>
- <20261219-sm8150-display-card-v4-4-693ea967f968@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A71C51F000DE;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798343760;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=X43rJVTmx3xr+u7PGpb9oJ5JJGNJkDmJLbsX/Zgs77RJWX3CzeIXtuCXASVEn28fD
+	 PWZKM8Xr3FwMVOujmVKaIODP37oqMvwXRWtklT6fIDnM8TrSLRGS7gK+obamPbi73G
+	 Q06Yy8f2tMUieBXVvs62PEH1lz7yVpe68OQTmAFGg12VgsD1Uy4/DgyfuE1acfILRj
+	 dNnneolhpDW9r/bITYzO7q9P4vheVWIlIszGmBOJT5wSn4RCt/hq5smmDeKcnY9i1M
+	 b2antXDdOKvT1gzzARpW/evc1BVNOoPrzpu58Wws/qDaG/LEu6Gd7U64A6yjEdPvsw
+	 aGXb7EjHaKUoA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3321957F06;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Date: Sun, 27 Dec 2026 05:55:06 +0200
+Subject: [PATCH RFC 02/48] dt-bindings: leds: leds-qcom-lpg: Allow using
+ NVMEM cells for SDAM
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -133,56 +83,167 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219-sm8150-display-card-v4-4-693ea967f968@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAwNyBTYWx0ZWRfXz6lnzrWBIEG2
- 9J4eBmsZwu9R04MXUFfe3gH1mZdGUKO8Lnkfu2LAJ0X/JUg4T71jj2XUW7uUiiYRBPMmmjZZVWt
- mwXimQSdGKvbJI+WOGFJD9HM9qBGtJM=
-X-Proofpoint-ORIG-GUID: Tp4n3X9s6W0OL1_q9A6UUm2vEOp0agGJ
-X-Proofpoint-GUID: Tp4n3X9s6W0OL1_q9A6UUm2vEOp0agGJ
-X-Authority-Analysis: v=2.4 cv=c/Q+0h9l c=1 sm=1 tr=0 ts=6b30702a cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=VwQbUJbxAAAA:8 a=7xGhp1MdaaFubPLcB6IA:9 a=CjuIK1q_8ugA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAwNyBTYWx0ZWRfX/aVMqEgnALPq
- Ef4b0JcZgoejUmSb40NMqc7dIa4peF4a0EzpgVxTslC5TpQIzlRYsNRGi1+qPnTJYuWB0F/6XvS
- E3Z6ryRRpoyq/6jc7WgRXLxZvhH/YBbL0yDLAueB+C+XIuNnlL0GlpnaNwALMnnJcp9mS2aUasz
- 9tko5+J7SE2QAIeWBhtoNEnd4e0R/SgJQ2Nvq/5Eezaj2AQIchotxF+NLZ153/QDX+W1HQmd+qh
- Y0GK+l5Yka2dXKrDuSNKGP+Vrqda/2Gnj4v0H6dfksYBlwmNbtb5FOGQU2T9oSk87j6WC0cvrAl
- LpJ8/pV51Bv0emS2DWCuqPZ6c5rga6FwdsS0GrHa9xmiJtUptki8P7lMd0MP33DQ4ZLcjkqoTXk
- hq1OvxzglQIxOqI27lGqKibJqzYBlSRLHBt1Au+N/zfgd8DVXZulBvaZBf6sjV+ESwAGcLYsepF
- IuKGHH+oKyrCNFmvNig==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-27_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 adultscore=0 clxscore=1015 impostorscore=0
- spamscore=0 phishscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270007
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-2-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2832;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=I/u15OLiBATCQosvxaOss6w2kmgCUPtte82dxqdy+Zw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwe0UhrFD00BV0uB/JS7La8I/c8hwdVPZxab
+ a8HfGFZAymJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHgAKCRCLPIo+Aiko
+ 1WQoCACVYprXMdFbrd/6oyrsEB8nmiKvRxnfmh+Ne5OBLJ2fwsyF/SbOsiXGzQ9wRG7BBa/ieGg
+ TQ9T+sIU2qSTqCCJ2Ff4C2IyhqM8XK/IRtpDixNhgTMn7Y3sbRgBsnjag19LepDk6Qbzntzlor6
+ QQBTsTQ7CX/1IXCb8LnuweKqu8uKXswqXLI3AHnc/GdyKal68/a7Fw1unPIw38Oi2O7LrFP4Bpx
+ oze4GQK1FWC/ME5EdW43rGgIL157QK30B6rtbjRz/gJlC3tt1oEORnXCE5auIObY237XJdtFC1E
+ XAxyW7vlC3mFE/9ZqbRFg3JZZxLkaHPI5v3y01VCnLpkUiQp
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 01:13:00PM +0200, Dmitry Baryshkov wrote:
-> The FSA4480 on the SM8150 HDK responds at 0x43 rather than 0x42. With
-> the wrong address the mux driver fails to probe, the Type-C controller
-> and the DisplayPort controller keep waiting for it and the display
-> subsystem never binds.
-> 
-> Fixes: ba712fd55c7b ("arm64: dts: qcom: sm8150-hdk: enable DisplayPort and USB-C altmode")
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/sm8150-hdk.dts | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-FWIW:
+The LPG uses the nvmem property to refer to the SDAM modules with the
+channel data and the LUT, which requires each module to be an NVMEM device.
+This is not the case for the PMICs described by a single node: they have
+one NVMEM device for all SDAM modules and the nvmem property has no way to
+select one of them.
 
-Cc: stable@vger.kernel.org
+Allow describing the modules with the NVMEM cells instead.
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ .../devicetree/bindings/leds/leds-qcom-lpg.yaml    | 51 ++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+index 3da0fe532e74..893081907ce5 100644
+--- a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+@@ -94,6 +94,20 @@ properties:
+       - const: lpg_chan_sdam
+       - const: lut_sdam
+ 
++  nvmem-cells:
++    description:
++      The same SDAM modules as in the nvmem property, described by the cells
++      covering the whole memory of the module (128 bytes). It has to be used if
++      the PMIC provides a single NVMEM device for all of its SDAM modules.
++    minItems: 1
++    maxItems: 2
++
++  nvmem-cell-names:
++    minItems: 1
++    items:
++      - const: lpg_chan_sdam
++      - const: lut_sdam
++
+   qcom,pbs:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: >
+@@ -165,6 +179,8 @@ allOf:
+       properties:
+         nvmem: false
+         nvmem-names: false
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+   - if:
+       properties:
+@@ -177,6 +193,10 @@ allOf:
+           maxItems: 1
+         nvmem-names:
+           maxItems: 1
++        nvmem-cells:
++          maxItems: 1
++        nvmem-cell-names:
++          maxItems: 1
+ 
+   - if:
+       properties:
+@@ -190,6 +210,18 @@ allOf:
+           minItems: 2
+         nvmem-names:
+           minItems: 2
++        nvmem-cells:
++          minItems: 2
++        nvmem-cell-names:
++          minItems: 2
++
++  - if:
++      required:
++        - nvmem
++    then:
++      properties:
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+ examples:
+   - |
+@@ -306,3 +338,22 @@ examples:
+         label = "blue";
+       };
+     };
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    led-controller {
++      compatible = "qcom,pm8350c-pwm";
++
++      #address-cells = <1>;
++      #size-cells = <0>;
++      #pwm-cells = <2>;
++
++      nvmem-cells = <&lpg_chan_sdam>, <&lut_sdam>;
++      nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
++
++      led@1 {
++        reg = <1>;
++        color = <LED_COLOR_ID_GREEN>;
++        function = LED_FUNCTION_INDICATOR;
++      };
++    };
 
 -- 
-With best wishes
-Dmitry
+2.47.3
+
+
