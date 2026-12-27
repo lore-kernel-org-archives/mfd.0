@@ -1,99 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364770;
-	b=B4cV5YVQD5ekQqVgddSLwHAlHeWUDysG4EYed6mJ74ytzO/743cBd/UyBlZlytohf/XT
-	 osPBkQhQ9h4J2qf27b5g6sSxq/oHHyeb/ITX6qaGa5Vr9CBUDMQd7Knj9jFPpMcFVWKiu
-	 v2xvIjKy0+bhukxaUnwof775aHcAJRf9+RMYS8Oiyu0r6EzySRibhwXY64I6QsFR4x+rZ
-	 NgapoznIWKJrKSmHRrxquggkG5I2fg4fiIsSGDIwfv7k6KuV51DQnu1F9iaqIIFMf5jLr
-	 yEU1zBq0BYaUgXu0rIHkDGzddmjmJSumWHtIf4mJ9Z3+oW6Rpr3s/aJg6/hbF0tGwIw==
+	t=1798412732;
+	b=Em282Y+E3L4Z1zgSavxfu/WUiSTbrI8tfi9+WhFEgQPtP4+cW6S4siZPkZjx2AjoPsZw
+	 vnI7QlFPc7fvRtsWZ6L9I3EIz1siqr1SHfSxYvePddOb84p3yvc2No7bH/MjkGCIRE6jg
+	 uT0s0ik1QsKphmeUptP+4IPBEsIzrSk8JjK0gUNDu9gZjMVuC7tZWuj5TNPguwXT7Y5Bx
+	 SvxbiCg/m9f4aOZ12YHJ+uCaicKTdvTBR8VAcFsP8KJAA9wegpVCiJ0pXHM09avvdIhm2
+	 OtTqwqkGFFOI531MM6eyUeIs997kdDEEky09RH/btmZnhedkQ3a8H2SPIwEMgEM7Xiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364770;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-	b=bU1MFPbItBbJ6AI9WIGfXKsIgN/Rk6riGKmWbLPkEArFQtYf4mcVPbEtpShcT04B5aBW
-	 3dw0fEgP3qr7+/dSQZdQTAz0iJrxXhye3mpuPjr4aOhluhvhlefmImLTCyqbN2q/B3jTp
-	 OWg0viwh/rZdYTtwHiUlpF3QMMtBmx8181mZAEbtmtiaQjEO+685eZ1Ts0s84UjjoDUEr
-	 +4883tG2tCX8Ra5IKiKMMhCEFy1zT56SwOLsgzGr6Z6rXsq/u0erGN3htKT1ruboiXKL5
-	 35W3lvNL2JMz5/vgZ+R/fHpPlWq2IAoW/kjvbWrxb/Ar4nA71qROkWfcjRsqDS/gf0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412732;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=UNwpFAINjsJJKH3iBQ/nFx0vWX7NL8MgXmhycjJaGsU=;
+	b=nWsSjdHwHcULXm8InBA4FtLDO7YUuU33JqfEU77BXahgbP2CicetHUijPFsEkZj4UoLM
+	 a238BP1DbkrHnnOmQ5ItoqGdZyGK9SkpPCfgmCYvlw21Wj7cpeF+HcNUsaWNIFgRmBRwI
+	 iaILkBDOoTKAOU4cUjw8oPcqClvK3dtvt8HwcI9boZ+nVWK7ttx/1TnRy5bM84KWyBSf0
+	 bqQU+T0GVqVDevQ93sJgNTYhNoYb9XNI456cy9lLwuEE0MehA44+NrWz+E5R1EKAGGWgP
+	 uRyt55R5GCn9W6uYc7Hc4OqSRynDnNIL/f22yeQj5K9luxhfeTt2XXxLKk3QJWfXc2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u3n8xJHL;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhcVM+fD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49881606A320
-	for <mfd@lists.linux.dev>; Sun, 27 Dec 2026 09:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49881606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E2606A338;
+	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u3n8xJHL
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so40063275e9.1
-        for <mfd@lists.linux.dev>; Sun, 27 Dec 2026 01:46:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798364767; x=1798969567; darn=lists.linux.dev;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-        b=u3n8xJHL1+enAm3qvz/AgfC9Cq2zBtLewoJB45tZntAj6Ow4OK2s+mCNneCFUGA6k8
-         /BwfvcuJ2c5JgPl6mJbGWkkO+KsU8J7Y2bjUAqeIzEcSflrnKhFyqwpbfZhrBJV7UsF+
-         HltsyTFzMYskJzQVW/h+vD+dbjjv4dzQTovP6pxg+UeSiqMRLQf4T4nDvYPLlW00WrxP
-         Bz1VjsUs/jc0cS4nsSl1f39kREFBHBxPM+mE9jENdkESgO0326Jdm2goXHRHzSado1WI
-         WH+6HnK4RtAaTEcOUu6Pj0HzLIz7fU3Gq13k9xvwUruEjnb/fE7voNktd+EpZ7vQMG7o
-         6tdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364767; x=1798969567;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-        b=mOvg+0kegV1h+NTVcdUDVMC80/9JdvY+ljjlFHN/up/I2zSVdoGtnYrnoSKlLGj678
-         Gs+aqB3nuJjEfvZb4Bxcj2heJNzUsXArHalAXE7Gef22WSKTtv8/AHE64NFpD1VJVGOh
-         RXA7wZYe3OLDGPSAmB+WO4m5tuiXLsml3jl0gzuWIIWbIpbBrNLDPLFPmDFwqRzm2cRJ
-         8DqwxFeDWZwj3Sz0r1BmOKjXQ2gWZ1cYhMCJfydAocGLVVu3nXML3yCRUB057+TgeJLA
-         aBNyOR1TxTeMSSlR7WZcNjASs5NzsxOwO/g7oqRtxqnYhfGu6UBXI3JC1GlKATC0g/NZ
-         pDzA==
-X-Forwarded-Encrypted: i=1; AL+hErGj1QuGV5YYpF9Pr1hZk+vyNFSNTn32chEfDM9t/yQxTuXltUsxS8ITk7GLfGyol3GEIac=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHt2h6cCIxp9Vzh3XeH1u8UjlItAtHe/GS6G3bQcJ7AwsNuU0mA
-	HttT23NmL9PFjob0jSIv9tpAOHHO5A3r/dbzspKuYXitucr/My8652/sogyibbLPbY8=
-X-Gm-Gg: AZFdTZevtTb+ocn19pY0pOMH32muO3EFQjEw0vjVvJ2D7OFUMlDhtcozn4WtHvh0erb
-	iYSPys/hBJJc4jUozs5y9RLG6whoBuyWCGy7vWKCwaJ+EM6s5QMx1M/ySIw6NwUwzQRxaUSe7Ab
-	0Z+G6Gyp7aSn0BiS/UCU8LjNOq3mGj5KBxL0YAFtFq0r9aJqrJ1VhiQPIJIl0FL79ZObTVoptpR
-	hdAO1fiFYv+UdDEVQUAFNFmtWnhrwQxV/H90Kyaq09fke3LBnhTkEKE74D9MlG7mbep/Wt29HKE
-	lDyi8bRbxEAK3Fz25XNRsiNh+q/mNBl2xMZfAu3/dqRBRJeVgyufryliEbPhkvyWK2Q2fGy5r3A
-	Ac8BbghM5a8rOBHfy4ouzdJBnS374AbuQ6O48ueVKVGo/HqlvUOvJCv7fuduKAvXLznt2giHruY
-	uvhO0i/HJxAX3GLqHdpL81PgfMSwBGtpMyk6+nFRm4CYrZCRPY4OE6+81CR8kI6/6w9p/x2itGc
-	bknHb2DJwA05eNoIOcuvH+u3G0l2SFjuy1lWi7VQGPLaCrwW442B47f73L5bkrJVMvr34pUmAu5
-	rAnQHrhjrCiuV6qGtjpJ2PmEIff3AVZ6zoOk1nr5VjitTYRMnzZyIu4=
-X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr273173135e9.21.1798364767630;
-        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm704189235e9.3.2026.12.27.01.46.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
-Message-ID: <a87ffbd9e82d98dccd24bf26961645829ec15846.camel@linaro.org>
-Subject: Re: [PATCH v5 3/4] mfd: sec: Add support for Samsung S2MPB02
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: jiangtianyou189@gmail.com, broonie@kernel.org, krzk+dt@kernel.org, 
-	lgirdwood@gmail.com, conor+dt@kernel.org, robh@kernel.org, lee@kernel.org
-Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
-Date: Sun, 27 Dec 2026 09:46:56 +0000
-In-Reply-To: <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
-References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-	 <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhcVM+fD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FD051F000DC;
+	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798412732;
+	bh=UNwpFAINjsJJKH3iBQ/nFx0vWX7NL8MgXmhycjJaGsU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=EhcVM+fDIpK0o9HKPalJuPTz9Z5spCdngSwlwPBVW7WRp7q5w98a/dCxfuMme24QN
+	 FeP8equB1FBqZSNYGOwyvZchivOLLgmRQjI4iqAdtW6Oeg+Dq96FHECZIHvJLkGxGL
+	 ndyOvSEPIQopmHpOPYVHRBfDjHJc07vR8aoyqseyQhQiqCMUsicfRy1ahlGKYqkAkR
+	 1AwbkkTxykJtEmUnpu6iJvDotrJygts+FTNwyYNefYZejfU/E8W/iIAUmnjhB1Oqc6
+	 u1VfnIHpX18eQcajBTWhAAR4NirIfG1QhUHFfkn/qH+HEWwdt7hgUCJRH0pr0M90+w
+	 ax4K48uMFZHNA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 1D0864172D7A;
+	Sun, 27 Dec 2026 23:05:30 +0000 (GMT)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -103,46 +52,72 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC 29/48] ASoC: codecs: msm8916-wcd-analog: Support
+ devices created by the PMIC driver
+From: Mark Brown <broonie@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-29-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-29-b3488aad9392@oss.qualcomm.com>
+Date: Sun, 27 Dec 2026 23:05:17 +0000
+Message-Id: <179841271702.962067.18028455594280198806.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=549; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=4XrK1qElzPO17pXBb4DISALGgiufHv/6zDcSxH1VbR8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINZ+7MTnx8h03h2P3U+1U7XkyqLt80+f3xufwL9kk8V
+ BG5kWDf11HKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJNAcz/PdM7QhUmcR5Yn78
+ 9FOZb45/W/NKoMMsoZXljZ64xnej6COMDL860su4XKV8/sx5lW912fXPtoqFy+Z0Ki6Z1WF7cL+
+ qJDcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 2026-12-26 at 11:49 +0000, Jiang Tianyou via B4 Relay wrote:
-> From: Jiang Tianyou <jiangtianyou189@gmail.com>
->=20
-> The S2MPB02 companion PMIC shares its I2C address between the
-> regulators and a flash controller. Match it in the Samsung I2C
-> transport and limit accesses to the common register range through
-> LDO_DSCH3. As on S2MPS11 the revision register is at offset zero.
->=20
-> Add a regmap_irq_chip for S2MPB02 in sec-irq.c so that, when
-> interrupts is present in DT, all eight bits of INT1M (0x02) are
-> masked at probe while future child drivers can consume the domain.
-> Cover the documented IRLED_END source (bit 5) and group the seven
-> undocumented bits under an explicit 8-bit _UNUSED mask matching the
-> S2MPG10/S2MPG11 convention. INT1 (0x01) is clear-on-read in
-> Samsung's vendor driver, so omit ack_base, set .init_ack_masked =3D true
-> to perform an initial status read during probe, mark INT1 precious,
-> and keep INT1M non-volatile under REGCACHE_FLAT_S so incidental reads
-> do not clear pending status or trigger zero-initialized cache warnings.
-> When interrupts is absent in DT, sec_irq_init() still returns NULL.
->=20
-> Define the register offsets, regulator bitfield masks and regulator
-> IDs shared with the regulator driver in
-> include/linux/mfd/samsung/s2mpb02.h.
->=20
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
-> ---
-> =C2=A0drivers/mfd/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2 +-
-> =C2=A0drivers/mfd/sec-common.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 8 +++++
-> =C2=A0drivers/mfd/sec-i2c.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 32 ++++++++++++++++++
-> =C2=A0drivers/mfd/sec-irq.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 20 ++++++++++++
-> =C2=A0include/linux/mfd/samsung/core.h=C2=A0=C2=A0=C2=A0 |=C2=A0 1 +
-> =C2=A0include/linux/mfd/samsung/irq.h=C2=A0=C2=A0=C2=A0=C2=A0 | 12 ++++++=
-+
-> =C2=A0include/linux/mfd/samsung/s2mpb02.h | 65 ++++++++++++++++++++++++++=
-+++++++++++
-> =C2=A07 files changed, 139 insertions(+), 1 deletion(-)
+On Sun, 27 Dec 2026 05:55:33 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> The driver gets the initial register values from the OF match data. This
+> prevents it from being used if the codec is instantiated by the PMIC
+> driver, as such a device has no compatible property.
+> 
+> Use the helper which supports both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> [...]
 
-Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+Acked-by: Mark Brown <broonie@kernel.org>
+
+-- 
+Mark Brown <broonie@kernel.org>
