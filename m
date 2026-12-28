@@ -1,47 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446500;
-	b=VInunpRbrl0epmQltoij1MzUw68MZj+iliSWs0R00v4MMkMDmYSUTBxww3FC2wGBdxP0
-	 CZBIcEtfnnX1dop1I7C+GcSmcmoguxHfk20JRm7LiB1FjIKrW5l9xDIViOz4KRai4XhT/
-	 KZuI/r6cWYfdpZ+TvAmQAr4IwKpcaUyi6DrsQbj4dYcDxIa+he62DSNxHOn+JKg0UOkUE
-	 zHdqIag9OeuwQAeA86+5oYBU5C0NaRzHDSKFcFJUvMRs8SdLvaskBnPz7FQALSSVGol7X
-	 2aNEv/IWx/FBCv6E5GbBDhCSsfEJwiHBIEho4shsvfC9Z4/a64pGYR9n+WNwAHh6Yhw==
+	t=1798449879;
+	b=5o3WYlhTDLQzfHdaa4zRsqsdH/tfDODi8jIZClbP/6m6IdYRwg7xnRmr6PI83bQvsGd1
+	 v3C2JqR5CLHIuCUt16a3f+5fOD62EQXpFYtx8c8ofm4NjpGstxrqgfVOjtc2wK5KpUwSI
+	 UQnEatjD2RRhwbAzPIM+GxxAC/3iwNWaUoB3BcAThUvBV5CKS5QGAKSdZsRholxXCpo2C
+	 sP2OqEL0nMIH1R2BKmHHURZgP01SdH/j3SqEFtjYJp1rJrPtK16sSru9Dt1l37HHHlV7u
+	 uJCoC/nUUPSq4YnK+cTS7POlyQEFQFnZy0zlIkTkDu0fGk83s7nVXRE84SEVubmdT7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446500;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3nuBIlV30r7RcYJwkqo7RO9edguoJ8mOf91qZBFwNxY=;
-	b=t74iNYiRqUkYCzj5JdRwa8PnVndDXWGYNH8WVUSIVETyWE9Y0Xc5UsjCs5A1+G8Ajgt+
-	 jpCXSIqvmvQOFioy+Nt8AfTPCTamdsVMNhYR4OcJMzf/aMf7aoVd39BU0WDt0FtIaB11x
-	 hojHN+Wiqte2r7mELj6XqI3AJr59tfJzwA5WfMDHT8KqVVlhWsdhu4DiCPM5gRqzaw82+
-	 2Igsled4HQaW48YQeS0VGIMF7EXUf7IgL+gcoRLdtmqliWhJm0U2/m5qNE3+/aVdmRnV8
-	 qGWxV+10FCLlW5505q3B2bEIJ+lnN80cBfZfdLJSvINl3pCH/kc2m3CDGMcZBoJTHTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449879;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=;
+	b=HJZtk95Ny+gZ30yTu/1gKDcWQ+exDf63LiT4yGdHW5KgrAydHvlHZOGVSJn4AvCIBmQV
+	 rvStp++R+AtqvliVVB5fam/wIs/4VX0CvQVxRigss+4LaT3HTaYjmowP7ZxxIviSkzPnU
+	 mHx0nLP2HvOayTrY9E3i5dO+TECmqV6CqCOjvVADqTyjwz9H9t2mRftH7RIXZR4+mZ+Wv
+	 uMJ/JnvunkYj71YrqyKtZ/6OXrHdWbwTuPTEjMISU6LKbJjnEZe5T+jwA79ZVQ9gXjFeW
+	 Hz9UliOnvftKomtaErI1O7p8YL9SBuvwI4dJgTE1Jh4ykUrZBGnFBFw0BXz+o5vrS+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKaqxLKV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="W/783JUP";
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99773606A682;
-	Mon, 28 Dec 2026 08:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812D0606A31F
+	for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 09:24:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 812D0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKaqxLKV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4C081F000DA;
-	Mon, 28 Dec 2026 08:28:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798446500;
-	bh=3nuBIlV30r7RcYJwkqo7RO9edguoJ8mOf91qZBFwNxY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GKaqxLKVut/dJ65k/HMvw20THpFdQgTdSQMOY1T8atnopjYBOvEBn5SLNlAXPXQGd
-	 NYnOJ0nEpvk8OfS1mjc1L1DQJbvuVwaQQbKtgBqryHnWTabhLY9EQcvuvhWXe0VuxE
-	 9V62CBvtp4VfIJkYWfr8HagLy1WmayQIp8p8XJM58AF0TBH1B8sjTblfzpymFff3o5
-	 Dw6kUnFoU+c63JSZCM6zx3ZC9USOrhnkjQsTQj4sCMOvQfYpbsws5oYCjbzoO6kHVg
-	 dCyhQEuRzXE5jChhjFky1viPnl+4Ol6kEuP9U4Y66rei9MLN4kV2/FnMqQN34bQsoQ
-	 uQ5u7nmYW0LJg==
-Message-ID: <c6b02699-ebf9-4d79-ba3f-dea88917007d@kernel.org>
-Date: Mon, 28 Dec 2026 09:28:12 +0100
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=W/783JUP
+Received: from abreu.localdomain (dynamic-078-054-023-170.78.54.pool.telefonica.de [78.54.23.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 155324C4DE3C4F;
+	Mon, 28 Dec 2026 10:23:40 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Eddie Huang <eddie.huang@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Lee Jones <lee@kernel.org>,
+	Macpaul Lin <macpaul.lin@mediatek.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: [PATCH] rtc: mt6397: Count the years from 1968 again
+Date: Mon, 28 Dec 2026 10:23:24 +0100
+Message-ID: <20261228092327.410425-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -51,88 +66,125 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: mfd: qcom,tcsr: document the Seca TCSR
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
- devicetree@vger.kernel.org
-References: <20261215-seca-tcsr-v1-1-80a26802d220@oss.qualcomm.com>
- <179741278357.18224.1634271520004680559.b4-reply@b4>
- <th3ef237o6kymr4fbazh7xaknchv67nn6qvx7chlhmqfhyl6pf@du2nhb7vtns3>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <th3ef237o6kymr4fbazh7xaknchv67nn6qvx7chlhmqfhyl6pf@du2nhb7vtns3>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798449821; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=; 
+	b=W/783JUPQS9+nPk6D8CfQkpXtabiSC1eA9Y5qOpLJyUm3j4+93DNeBnA0FBhpuitvQ2DpiTRxxtr
+	/atbekvWvjrSYdDSIRD6YKu0smWHttgGfboU09Flm5wXRXL7Lv0fzEMnrU6JDtvfU+eNYmJsxml6Se
+	E3l8wZqW+v2MRYdJd/0I8fHkqaQ/4lTnqiUhbHX6pLMC1x4bw0lTMeFptLUiCoJckk0TPvhkgPbcsy
+	GJbTMLozLYab47qoydyWtOIWCWSB5o2ucnwiTD5UHSb6rhFGJh1DtoB2VTA/oOuBtAVIorgRcGu28h
+	wvUUCL37+ERdVqKXyioq9MK3TmGuFVWg==
 
-On 16/12/2026 11:20, Bartosz Golaszewski wrote:
-> On Wed, Dec 16, 2026 at 10:19:43AM +0100, Krzysztof Kozlowski wrote:
->> On 2026-12-15 16:19 +0100, Bartosz Golaszewski wrote:
->>> Document the TCSR register block on the Qualcomm Seca SoC.
->>>
->>> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
->>> ---
->>> This depends on the series fixing the compatible for the Seca TCSR Clock
->>> Controller[1].
->>
->> Then please stack them together rather, so dependency will be explicit
->> and Lee could ack it so everything will go via one tree.
->>
-> 
-> Why though? This is targetting a different tree, Lee should take it.
-> This is not a fix, it's v7.6 material while the compatible fix should go
-> into v7.5. Isn't it what b4 dependencies are for after all?
+Since Linux 6.13, the date is wrong on the Acer Chromebook R13 (MT8173 with
+MT6397) after switching between kernels. Linux 7.4 reads the date set by
+Linux 6.12 as 2086:
 
-No, b4 dependencies are for tools. Maintainers cannot take your patch if
-it has dependencies. How do you even imagine this working? You apply and
-you get bunch of other patches which were never acked?
+    mt6397-rtc mt6397-rtc: setting system clock to 2086-12-27T08:17:30 UTC (3691815450)
 
-Best regards,
-Krzysztofs
+After Linux 7.4 has set the clock, Linux 6.12 reads the year 2094.
+
+The year register has seven bits. Before the commit below, the driver stored
+the year minus 1968, so 2026 is 58. Now it stores the year minus 1900, so
+2026 is 126. The commit wants to keep the reading, and sets start_secs to
+1968-01-02 for that, but this only selects the window of 128 years. The
+content of the register still differs: 58 is read as 1958, and moved by 128
+years to 2086. The day is missing, as 1900 is not a leap year.
+
+The firmware (coreboot, src/soc/mediatek/common/rtc.c) counts from 1968, too.
+
+Counting from 1900 also breaks after February 2028. The register value is 0
+then, so Linux treats the year as 1900, which has no February 29th. With 1968
+as the base, the leap years match until the end of the range in 2095.
+
+So, subtract 1968 again, and set the range to what the register can hold. The
+offset by the RTC core is then not needed, and the devicetree property
+start-year still works.
+
+The date is wrong once after updating from a kernel with the commit below,
+until the clock is set again.
+
+Fixes: 34bbdc12d04e ("rtc: mt6359: Add RTC hardware range and add support for start-year")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Written with the help of Claude Code (claude-opus-5-6); cause calculated from boot logs of the device.
+
+ drivers/rtc/rtc-mt6397.c       | 15 +++++++--------
+ include/linux/mfd/mt6397/rtc.h |  4 ++++
+ 2 files changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index ab402f9f85c3c..c6d39ea0dd72c 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -78,7 +78,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
+ 	tm->tm_mday = data[RTC_OFFSET_DOM];
+ 	tm->tm_wday = data[RTC_OFFSET_DOW];
+ 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
+-	tm->tm_year = data[RTC_OFFSET_YEAR];
++	tm->tm_year = data[RTC_OFFSET_YEAR] + RTC_MIN_YEAR_OFFSET;
+ 
+ 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
+ exit:
+@@ -120,7 +120,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	data[RTC_OFFSET_DOM] = tm->tm_mday;
+ 	data[RTC_OFFSET_DOW] = tm->tm_wday;
+ 	data[RTC_OFFSET_MTH] = tm->tm_mon;
+-	data[RTC_OFFSET_YEAR] = tm->tm_year;
++	data[RTC_OFFSET_YEAR] = tm->tm_year - RTC_MIN_YEAR_OFFSET;
+ 
+ 	mutex_lock(&rtc->lock);
+ 	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
+@@ -166,7 +166,7 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
+ 	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
+ 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
+-	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
++	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) + RTC_MIN_YEAR_OFFSET;
+ 
+ 	tm->tm_mon--;
+ 
+@@ -202,7 +202,7 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
+ 				(tm->tm_mon & RTC_AL_MTH_MASK));
+ 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
+-				(tm->tm_year & RTC_AL_YEA_MASK));
++				((tm->tm_year - RTC_MIN_YEAR_OFFSET) & RTC_AL_YEA_MASK));
+ 
+ 	if (alm->enabled) {
+ 		ret = regmap_bulk_write(rtc->regmap,
+@@ -371,10 +371,9 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	device_init_wakeup(&pdev->dev, true);
+ 
+ 	rtc->rtc_dev->ops = &mtk_rtc_ops;
+-	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
+-	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
+-	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
+-	rtc->rtc_dev->set_start_time = true;
++	/* The year register has 7 bits, and firmware and Linux count from 1968. */
++	rtc->rtc_dev->range_min = mktime64(RTC_MIN_YEAR, 1, 1, 0, 0, 0);
++	rtc->rtc_dev->range_max = mktime64(RTC_MIN_YEAR + 127, 12, 31, 23, 59, 59);
+ 
+ 	ret = devm_rtc_register_device(rtc->rtc_dev);
+ 	if (ret)
+diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
+index f4da579ec6385..f9a7224d5dcff 100644
+--- a/include/linux/mfd/mt6397/rtc.h
++++ b/include/linux/mfd/mt6397/rtc.h
+@@ -67,6 +67,10 @@
+ #define RTC_PDN2               0x002e
+ #define RTC_PDN2_PWRON_ALARM   BIT(4)
+ 
++#define RTC_MIN_YEAR           1968
++#define RTC_BASE_YEAR          1900
++#define RTC_MIN_YEAR_OFFSET    (RTC_MIN_YEAR - RTC_BASE_YEAR)
++
+ #define MTK_RTC_POLL_DELAY_US  10
+ #define MTK_RTC_POLL_TIMEOUT   (jiffies_to_usecs(HZ))
+ 
+-- 
+2.56.1
+
