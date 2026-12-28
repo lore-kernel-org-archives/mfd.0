@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798421963;
-	b=Rlo5WfgPCdQbULmch/CDVo+nN5Yz545vBCpnz1lo+0q2e5vACstHS7Ki1omQNChmPIRH
-	 WJWMKLJQOLgcnHiKHJtwm7XfnMF7UbGXhFesv0NJts0ssUO58G9dZ/O7VykOS72JCluzw
-	 sVXFM4h12j2fSZ+2ZCBa7Zsle9CmrRHV6hAMxRh17WTDq+yfXg6QRO3PvNqPgTXkWWX3c
-	 VbmukKbO8BXfSVycyGxQKpFkE+0SQAcpUhMQbbBieJfomAGnWTNOets3nBeHiNnOxGjkE
-	 fI06PwAy39sqj+oROVRKZdxGVvDSYILUFi0nihEr/vuBMhJXpksIWH3B2lJXs7WW0Yg==
+	t=1798422147;
+	b=hDX8sT2GuCSP9R1WF3UtFjvhQLulEoSeNJOmLoHzZ0CLe1jrW6MuJclRWfH9nAvkLrNf
+	 qXfNQ++MSJcvdCz5Nr5lGdcEyVf/BqqAWdgUZ18liYeHcJHrtgWRgwuLQ++a4iCqENiMX
+	 BT2MFDN0uRrJAoYKmKoWWGbLO1/sNUGFdkdyV9eM/9jYzXbay+AvEEiYY4uAxbHJJD6X8
+	 5MP2FHohCUMMafl01igpq9SA0j9El5z0k6PBR9EsK2t1xGiVi8nGSocSBzoBGPR3d3Ie/
+	 U84UnPLPwdLSnjHrJsM/4ywlRUtf0jw1T2+mtvfrHmodxwHD0hJ6aI7AJRKzAwJotEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798421963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422147;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/71Fn0veezxIM4KkMBL0tynnM+NA0d2RMnwxRZvwqGw=;
-	b=t1Kq7JiWJjHkJ7uZFleBuRz4/AL5DCG0P1sZ+0oxaIFe5cij+lxj6PIvWm1AHi5Qh+Bn
-	 eGsUxWDwvl/GlJ0YrzZTyUbBDUBZQODVAzU6Jhjt6X+ah2WlDdqazypgNCYSNAhfI/S4W
-	 aFz34iJROfXg/P72tqTRzApa/LGTkOi+ZIJh0SIotwTf+lNW+QOP+M3Hg3+8sAc21yXUc
-	 lJQQs+kY9I3gb/Oa0DByiBhh2E5h4WUjoEGmn8um/R0pwBZpifeDzA6S+FlX0ymcciw98
-	 QE+zLNUY0QFgBIsrojyi2Yp4emrgRrCJPoQzVRee8QRVOR5HCwc9Q1z5FUZCiZ2Aexw==
+	bh=/JWy8+TLV1KqeB20s6mcM10gT06LbC/njr+RCEz3EZY=;
+	b=i3IkVMXyxUXFi61L3wadCdnkaExGLbNEVcIt/RMliJAquobEw1WMZJZe0TFItpUEiFKS
+	 ulWudslRUV5I8edXx67hVl0JcplK814oL8GOUyf+yWBHOHu8QECu5MTcZJnAgvA4XDAJr
+	 EJ2AUZk6G/UJNzunNGnJOczx+MuiqSNphVbHOQD8iToCveG5AMqkdRmERPMe/UgCIMHfl
+	 0ySC+289LUvRBSiLYvmbqv8sa9otje2ZoogZadlShhiPMziEMBHwnNEruTdFAipHKgTkX
+	 Dh/r1g9yxkde86/YCpxNKqGfWs6mJQx3kgTzGuN3ynQB/PeAUWkt1b8lGndEuauDkMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5iEZd0d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQjOzfIR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4595606A31F;
-	Mon, 28 Dec 2026 01:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E04E606A31F;
+	Mon, 28 Dec 2026 01:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5iEZd0d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E416C1F000D9;
-	Mon, 28 Dec 2026 01:39:22 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQjOzfIR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60A0B1F000D9;
+	Mon, 28 Dec 2026 01:42:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798421963;
-	bh=/71Fn0veezxIM4KkMBL0tynnM+NA0d2RMnwxRZvwqGw=;
+	s=k20260515; t=1798422146;
+	bh=/JWy8+TLV1KqeB20s6mcM10gT06LbC/njr+RCEz3EZY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E5iEZd0djD3S9hEc6A/P0dWuDblqmC25mUuPuCTC4jM12LyLpa31nCmNitb5lSUdX
-	 xUDpYLeNgN5vlxghD7x3zjZ/tXmoomUzXdENbsOgSGlqzrqC9AAAWxGXI/Gl4/+BVE
-	 rEAJZ48uc5BMGh6YY/tbTCHYag1UWLRIbbGa6bSLVu03Irzkxy0neT+Q5QcYKo0/k8
-	 DFqk2b2100Oz/sQYKKV8iaBhhP2GlPODCVFCgGAV+jKfrePwmQN4TmBbZpyuK7JPMQ
-	 NkVEp/6JK3pC1M/hHyR1FWyQHp1q0rW1WRPhx6k0x6cgSVUGkScRrxPe74tnnbimuY
-	 99Tp8mPGfiDOQ==
-Message-ID: <sashiko-outbox-289918@kernel.org>
+	b=NQjOzfIRi2qmBfH5Gc2hRzTJ7YWcT5od61+usiERarho3LaQxz5J7T9yq+pDFcvFT
+	 76dKd9U97HjD+FTwKiAIgHsmWGuDDP8/SPDDsbmay5Frgq5a92LLEzRZI9jlD/fL4x
+	 rdLy9TvSqJFUsCOXWFvdZc8vI6ft6TgHHS1rvFAmHohiC6peX7TWAnFRVfftbaaoWd
+	 3Kh0HH5nCj1Z/EIiBQcZZLPNXGa5aD3gIT6z6gxyKQhl+uR7w/V/8gD0vxYfo2nsv4
+	 h5TvYue2Ki7tVQlHpWIleglwsKdAS3B0ILSsqvCyV0yBXtnEqpLxqocve5yfUdCUZ0
+	 ZoHFdSkXvo60g==
+Message-ID: <sashiko-outbox-289919@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/7] media: sophgo: Add SG2000 MIPI CSI-2 receiver
- driver
+Subject: Re: [PATCH 5/7] media: sophgo: Add SG2000 ISP RAW capture driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shuwei Wu" <shuwei.wu@mailbox.org>
 Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, lee@kernel.org
-In-Reply-To: <20261228-sg2000-camera-v1-4-f5e7c5b5377e@mailbox.org>
+In-Reply-To: <20261228-sg2000-camera-v1-5-f5e7c5b5377e@mailbox.org>
 References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-4-f5e7c5b5377e@mailbox.org>
+ <20261228-sg2000-camera-v1-5-f5e7c5b5377e@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
@@ -61,112 +60,255 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 01:39:22 +0000
+Date: Mon, 28 Dec 2026 01:42:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: sophgo: inverted async unregistration order in
-  sg2000-csi2
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] media: sophgo: lockless remote pad lookup and UAF in capture
+  streaming ops
+- [Medium] media: sophgo: incomplete front-end stop and idle check
+  during stream quiesce
+- [Medium] media: sg2000-isp: unregister async notifier before capture
+  video devices
+- [Low] media: sophgo: mix goto and scoped_guard() in
+  sg2000_capture_start_streaming()
 --
 
-commit eed8a3b9e9e34b95d6d24ac33d7c3bbd26f6a23d
+commit 6c193c05b5bb61df04eb4f03a9ccf3574f252650
 Author: Shuwei Wu <shuwei.wu@mailbox.org>
 
-media: sophgo: Add SG2000 MIPI CSI-2 receiver driver
+media: sophgo: Add SG2000 ISP RAW capture driver
 
-This commit adds a V4L2 subdevice driver for the dual-MAC MIPI CSI-2 receiv=
-er
-and shared six-lane D-PHY on Sophgo SG2000 SoCs.
+This commit adds a V4L2 and Media Controller driver for the RAW capture
+front ends of the Sophgo SG2000 ISP, exposing two video capture nodes for
+FE0 and FE1 that write linear Bayer RAW10 input to memory as packed
+RAW12P.
 
-> diff --git a/drivers/media/platform/sophgo/sg2000/csi2/sg2000-csi2.c b/dr=
-ivers/media/platform/sophgo/sg2000/csi2/sg2000-csi2.c
+> diff --git a/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-capture.=
+c b/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-capture.c
 > new file mode 100644
-> index 0000000000000..e6b90d5fc8041
+> index 0000000000000..259780b682c58
 > --- /dev/null
-> +++ b/drivers/media/platform/sophgo/sg2000/csi2/sg2000-csi2.c
-> @@ -0,0 +1,746 @@
+> +++ b/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-capture.c
+> @@ -0,0 +1,637 @@
 
 [ ... ]
 
-> +static int sg2000_csi2_async_register(struct sg2000_csi2_dev *csi_dev)
-> +{
-> +	unsigned int i;
-> +	int ret;
-> +
-> +	for (i =3D 0; i < SG2000_CSI2_NUM_MACS; i++) {
-> +		struct sg2000_csi2_mac *mac =3D &csi_dev->macs[i];
-> +
-> +		if (mac->has_sensor) {
-> +			ret =3D v4l2_async_nf_register(&mac->notifier);
-> +			if (ret)
-> +				goto err_unregister;
+> +		if (frame_done) {
+> +			if (cap->stopping) {
+> +				complete(&cap->last_frame_done);
+> +			} else {
+> +				if (cap->frame_error)
+> +					state =3D VB2_BUF_STATE_ERROR;
+> +				done =3D sg2000_capture_finish_frame(cap);
+> +			}
 > +		}
-> +
-> +		ret =3D v4l2_async_register_subdev(&mac->sd);
-> +		if (ret) {
-> +			if (mac->has_sensor)
-> +				v4l2_async_nf_unregister(&mac->notifier);
-> +			goto err_unregister;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +
-> +err_unregister:
-> +	while (i--) {
-> +		struct sg2000_csi2_mac *mac =3D &csi_dev->macs[i];
-> +
-> +		v4l2_async_unregister_subdev(&mac->sd);
-> +		if (mac->has_sensor)
-> +			v4l2_async_nf_unregister(&mac->notifier);
-> +	}
-> +	return ret;
-> +}
-> +
-> +static void sg2000_csi2_async_unregister(struct sg2000_csi2_dev *csi_dev)
+
+[ ... ]
+
+> +static void sg2000_capture_quiesce(struct sg2000_capture *cap)
 > +{
-> +	unsigned int i;
+> +	unsigned long left;
 > +
-> +	for (i =3D 0; i < SG2000_CSI2_NUM_MACS; i++) {
-> +		struct sg2000_csi2_mac *mac =3D &csi_dev->macs[i];
+> +	scoped_guard(spinlock_irqsave, &cap->qlock)
+> +		cap->stopping =3D true;
 > +
-> +		v4l2_async_unregister_subdev(&mac->sd);
-> +		if (mac->has_sensor)
-> +			v4l2_async_nf_unregister(&mac->notifier);
+> +	left =3D wait_for_completion_timeout(&cap->last_frame_done,
+> +					   msecs_to_jiffies(SG2000_EOF_MS));
+> +
+> +	scoped_guard(spinlock_irqsave, &cap->qlock) {
+> +		cap->stopping =3D false;
+> +		cap->streaming =3D false;
+> +		sg2000_isp_fe_stop(cap);
+> +		sg2000_isp_top_stop(cap);
 > +	}
 > +
-> +	sg2000_csi2_async_cleanup(csi_dev);
+> +	synchronize_irq(cap->isp->irq);
+> +	if (!left)
+> +		sg2000_isp_fe_recover(cap);
 > +}
 
 [Severity: Medium]
-Can unregistering mac->sd before mac->notifier hit BUG_ON(!mdev) when a
-sensor binds concurrently?
+Can CSIBDG be disabled mid-frame and left busy here when stopping a
+stream?
 
-Because mac->notifier is registered directly rather than through
-sd->subdev_notifier, v4l2_async_unregister_subdev() leaves mac->notifier
-active on notifier_list with its parent still pointing to the root notifier,
-while tearing down mac->sd's media entity and clearing graph_obj.mdev:
+sg2000_capture_stop_streaming() calls sg2000_capture_quiesce() before
+v4l2_subdev_disable_streams(), so upstream frames keep arriving.  When
+frame_done fires with cap->stopping set, sg2000_isp_capture_irq() wakes
+the waiter without calling sg2000_isp_fe_stop():
 
-CPU0                            CPU1
-sg2000_csi2_async_unregister()
-  v4l2_async_unregister_subdev()
-    ...
-    media_gobj_destroy()
-      graph_obj.mdev =3D NULL
-                                v4l2_async_register_subdev(sensor)
-                                  ... (matches mac->notifier)
-                                  sg2000_csi2_notify_bound()
-                                    v4l2_create_fwnode_links_to_pad()
-                                      media_create_pad_link()
-                                        media_gobj_create(NULL, ...)
-                                          <-- BUG_ON(!mdev)
-  v4l2_async_nf_unregister()
+CPU0                               <hardirq>
+sg2000_capture_quiesce()
+  wait_for_completion_timeout()
+                                   sg2000_isp_capture_irq()
+                                     complete(&cap->last_frame_done)
+  (scheduling delay > VBLANK)      /* CSIBDG still enabled, next */
+                                   /* frame starts               */
+  sg2000_isp_fe_stop(cap)          <-- stops CSIBDG mid-frame
+  synchronize_irq()
+  if (!left) /* false, skipped */
 
-Both sg2000_csi2_async_unregister() and the err_unregister path in
-sg2000_csi2_async_register() use this order.  Unregistering mac->notifier
-before mac->sd removes the notifier while mac->sd.entity is still registere=
-d.
+Because wait_for_completion_timeout() returned non-zero,
+sg2000_isp_fe_recover() is skipped and SG2000_CSIBDG_CH0_IDLE_STATUS is
+never checked before freeing cap->scratch and returning VB2 buffers.
+This can leave the channel wedged or allow active DMA to outlive buffer
+teardown when the other channel keeps runtime PM active.
+
+Calling sg2000_isp_fe_stop() directly in the cap->stopping branch of
+sg2000_isp_capture_irq() and calling sg2000_isp_fe_recover()
+unconditionally after synchronize_irq() (it already returns immediately
+when idle) would close this window.
+
+[ ... ]
+
+> +static int sg2000_capture_start_streaming(struct vb2_queue *queue,
+> +					  unsigned int count)
+> +{
+> +	struct sg2000_capture *cap =3D vb2_get_drv_priv(queue);
+> +	struct sg2000_isp *isp =3D cap->isp;
+> +	struct media_pad *src_pad;
+> +	struct v4l2_subdev *src_sd;
+> +	int ret;
+> +
+> +	src_pad =3D media_pad_remote_pad_unique(&cap->pad);
+> +	if (IS_ERR(src_pad)) {
+> +		ret =3D PTR_ERR(src_pad);
+> +		goto err_buffers;
+> +	}
+> +	src_sd =3D media_entity_to_v4l2_subdev(src_pad->entity);
+> +
+> +	ret =3D video_device_pipeline_alloc_start(&cap->vdev);
+> +	if (ret)
+> +		goto err_buffers;
+> +
+> +	ret =3D sg2000_capture_alloc_scratch(cap);
+> +	if (ret)
+> +		goto err_pipeline;
+> +
+> +	ret =3D pm_runtime_resume_and_get(isp->dev);
+> +	if (ret < 0)
+> +		goto err_scratch;
+> +
+> +	ret =3D v4l2_subdev_enable_streams(src_sd, src_pad->index, BIT_ULL(0));
+> +	if (ret)
+> +		goto err_pm;
+> +
+> +	reinit_completion(&cap->last_frame_done);
+> +	cap->sequence =3D 0;
+> +	cap->frame_error =3D false;
+> +
+> +	scoped_guard(spinlock_irqsave, &cap->qlock) {
+> +		dma_addr_t addr =3D sg2000_capture_next_buffer(cap);
+> +
+> +		sg2000_isp_top_start(cap);
+> +		sg2000_isp_fe_start(cap, addr);
+> +		cap->streaming =3D true;
+> +	}
+
+[Severity: Low]
+This isn't a bug, but sg2000_capture_start_streaming() mixes goto-based
+error unwinding with scoped_guard().  Using explicit
+spin_lock_irqsave()/spin_unlock_irqrestore() (or converting the whole
+function to scope-based cleanup) would match the cleanup API convention.
+
+[ ... ]
+
+> +static void sg2000_capture_stop_streaming(struct vb2_queue *queue)
+> +{
+> +	struct sg2000_capture *cap =3D vb2_get_drv_priv(queue);
+> +	struct media_pad *src_pad =3D media_pad_remote_pad_unique(&cap->pad);
+> +	struct v4l2_subdev *src_sd;
+> +	int ret;
+> +
+> +	sg2000_capture_quiesce(cap);
+> +
+> +	if (!IS_ERR(src_pad)) {
+> +		src_sd =3D media_entity_to_v4l2_subdev(src_pad->entity);
+> +		ret =3D v4l2_subdev_disable_streams(src_sd, src_pad->index,
+> +						  BIT_ULL(0));
+
+[Severity: Medium]
+Can sg2000_capture_stop_streaming() dereference a freed src_pad and
+src_sd after sg2000_capture_quiesce()?
+
+src_pad is looked up before sg2000_capture_quiesce() sleeps for up to
+500 ms.  If sg2000-csi2 is unbound via sysfs during that window, its
+subdev and device memory are torn down before the cached pointer is used:
+
+CPU0                               CPU1
+sg2000_capture_stop_streaming()
+  src_pad =3D media_pad_remote_pad_unique()
+  sg2000_capture_quiesce()
+    wait_for_completion_timeout()
+                                   sg2000_csi2_remove()
+                                     sg2000_csi2_async_unregister()
+                                     sg2000_csi2_pm_disable()
+                                     sg2000_csi2_subdev_deinit()
+                                     devres frees sg2000_csi2_dev
+  src_sd =3D media_entity_to_v4l2_subdev(src_pad->entity)
+  v4l2_subdev_disable_streams(src_sd, ...)
+                                   <-- use-after-free
+
+Both sg2000_capture_start_streaming() and sg2000_capture_stop_streaming()
+also call media_pad_remote_pad_unique(&cap->pad) without holding
+isp->media_dev.graph_mutex (and before video_device_pipeline_alloc_start()
+in start_streaming()).  That walks cap->vdev.entity.links locklessly and
+races with media_create_pad_link() adding a zeroed backlink during async
+bind and __media_entity_remove_link() unlinking and freeing it on unbind.
+
+> diff --git a/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-dev.c b/=
+drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-dev.c
+> new file mode 100644
+> index 0000000000000..338c0ea6bbf34
+> --- /dev/null
+> +++ b/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-dev.c
+> @@ -0,0 +1,472 @@
+
+[ ... ]
+
+> +static void sg2000_isp_remove(struct platform_device *pdev)
+> +{
+> +	struct sg2000_isp *isp =3D platform_get_drvdata(pdev);
+> +
+> +	sg2000_isp_captures_unregister(isp);
+> +	sg2000_isp_async_nf_unregister(isp);
+> +	sg2000_isp_pm_disable(&pdev->dev);
+> +}
+
+[Severity: Medium]
+Can unregistering the capture devices before the async notifier trigger a
+BUG_ON(!mdev) panic in media_gobj_create()?
+
+When no userspace file descriptor is open, sg2000_isp_captures_unregister()
+immediately runs v4l2_device_release(), which unregisters the capture
+media entity and clears vdev->entity.graph_obj.mdev to NULL.  Because
+isp->notifier is still registered until sg2000_isp_async_nf_unregister(),
+a concurrently probing upstream CSI-2 subdevice can bind in that window:
+
+CPU0                               CPU1
+sg2000_isp_remove()
+  sg2000_isp_captures_unregister()
+    vb2_video_unregister_device()
+      ...
+        media_gobj_destroy()       /* entity.graph_obj.mdev =3D NULL */
+                                   v4l2_async_register_subdev()
+                                     sg2000_isp_notify_bound()
+                                       v4l2_create_fwnode_links_to_pad()
+                                         media_create_pad_link()
+                                           media_gobj_create(NULL, ...)
+                                           <-- BUG_ON(!mdev)
+  sg2000_isp_async_nf_unregister()
+
+If all async connections finish binding in the same window,
+sg2000_isp_notify_complete() can also register subdev nodes during device
+removal.
+
+Note that simply swapping the two calls is not sufficient while streaming
+is active, because sg2000_capture_stop_streaming() looks up the upstream
+subdev via the media link that sg2000_isp_async_nf_unregister() removes;
+active queues need to be stopped (or the bound upstream subdev tracked
+directly) before unregistering the notifier.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-sg2000-cam=
-era-v1-0-f5e7c5b5377e@mailbox.org?part=3D4
+era-v1-0-f5e7c5b5377e@mailbox.org?part=3D5
