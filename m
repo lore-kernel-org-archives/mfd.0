@@ -1,77 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798463933;
-	b=10bQ6a/+mgcXc0rpl1IC9Zfl7zAlZFXajuU+y2zeloi3ToPa4nOZ6n0HVu7edlLeq/ww
-	 m5AAoHs0rTyzS/lNVAdcwOikaEFgOasxOPlqJl1RDkm0k2Kegc7Kj+iGLPsdeknSdVXD7
-	 D++PACmH+j8VfQDXCM5xISsyYqkp8HoBdu1SNwQftzZrDvP7cvDpjWm03LCbOKrP03Dsf
-	 6GjlYCEFuYJJMCzyZ3P3JInGObRPJ09OLGVCXIiyNhpyzdsuRXGWl5pLgT4NtSayohhGM
-	 2FYm1l9GN87Zxkxhh7ShVeIyx/kqTqE/lyP/Y3mYZ0Xk91W9kE5aGPzilXcXUnqW3hA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463933;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=ThEXeWgI6MnFX5r1kYItZ0y+skLRtuexzEyNj0jSIh4=;
-	b=EZ/5wW8cduvqKXpyPI6NwHW5iBBeJlRXBLmq5saQvfhC4AkuVdWyMnFkWWzza+D+XY2q
-	 a5Yg1ylIHBJv0Jwpvpg/nPIq6X2aYuC/nUkE7jxc1D6aaDC0Zjkr7AvlC7nTS2mglH7gu
-	 EWhy6okN7mdtAByHx6LzANpFrudQENR3ZtuHbBN3avbx+hItQ7B0PVLFSnzmGlF/MUCii
-	 JulPdFcv5Wxkgl8AkiB46w43Gm+C9VX69hxJfugM005hy0mB8fkRQ63XTMAi4AL/ebcsV
-	 BYU6YlMm3GJGRiDaq6zb9moeJSjeEHf0Fql/953kFeGkKCfO4MVJrt5P/I2tYy+V3ag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=adinetech.com;
-	spf=pass smtp.mailfrom=adinetech.com;
-	dkim=pass header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=iTrZYIak;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.52
-Received: from sender-of-o52.zoho.in (sender-of-o52.zoho.in [103.117.158.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798469700;
+	b=X9mW8pkIcUxvzkLi/khwkY3rf6wyPboD59QQNjZkPLLLLVRPmMDRcUr30zMveILLXLpI
+	 BXvJvN6v022UDeaPAa79xdBnT2yGlpfI7OLhPGpiI3bA+xqUICgvWhObhhf4iMB4LOVrX
+	 Z05DejkZyq4OHzwlONuj6Nd1Buja+PghYXkED58mZAtwZNCmOedKoQ7vddJDf8EC303gP
+	 HLG1QRhIM8IQ9GrbbksC66idGhT58bBV9XDxlmISMkg/sgDfb20rWQsCFWCG9xdVqE7Xw
+	 vwyuZs2obRcmsvd+PYRZZd/WJoP+QaCJTpncGD78I6y2l/SKkgMmFyyohYIJFRRAcew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469700;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Yp1v1dlLWbb0YqC9pg8WPVI1xZVnbZUVHfKZBni6mu4=;
+	b=CIQuTcArxpoiJbnHhKwJ6yG1ZVHDpE5tJ29k5tMIlI0WDIrPXGSS2xH50+Yd33bKWLfn
+	 BASocyZyrcH2WxMpNfTO5GRiHvowqHreCNcc9wtQJygH7TR3F6zZIi0KircKivas/XZKp
+	 jpqiJx40NYC4qkcUZuTfYfXILHDebwLEhTR110p8emasMXhmxO2c3AX3fidTPNMah2Mii
+	 GxLiDCe9Lc/9kkXtDksvM+Ofh5HOKfd4hESs+UvVKNNAZqa5UYO1X9lkAb1Rk61VRntiZ
+	 wduooJ5E6faA+c0MWJmS7TY4QOQls5PjCniQmxqVeLcsCGWlG+WSx6wYZiklAeyXW/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCPIahLl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B1D606A31F
-	for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 13:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3B1D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=adinetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=adinetech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF12606A682;
+	Mon, 28 Dec 2026 14:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=iTrZYIak
-ARC-Seal: i=1; a=rsa-sha256; t=1798463911; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=VdXeWNp1CiWM7uMcUHK47Pj4wF3Ulcj6feoDKIKqNlQc4W+fL6SwNi0CZ5K2lbLU0P4t6Y2f1ydwm37OctdmA3gKo/Qle29b6pwM+juU1MQUrR6rLLkHt4iFAFJ2IaknfqDIEh75kZTr9U+5RQIn0fAmcisJscPzSnLXy+NWKXE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1798463911; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ThEXeWgI6MnFX5r1kYItZ0y+skLRtuexzEyNj0jSIh4=; 
-	b=W4wfoJTBDnH8clyiqtBfBWZ5Rii9MLz3YYRsJY3x+xXnzFfauspVLijFMJkawSogd0K6w+Al93bI3bjBFW766HIyZconYzVTqki3r9YfM2kWPPvsgy9afioiJc2DFVPonEoOv9S6+E25v9wglxSxBwRMFlR4LQoUpmV654D6wWk=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=adinetech.com;
-	spf=pass  smtp.mailfrom=hello@adinetech.com;
-	dmarc=pass header.from=<hello@adinetech.com>
-DKIM-Signature: a=rsa-sha256; b=iTrZYIakxngeo5IQb4NHUMPii0xF5RClyI1UQZcQzQ3NTDmr/hmHBYVwugftqF31VcyG419055Amy40dKuTgNNyR4Vg8yQvsaNLROJJsMikvVq7TG7wa9SyBCPSfUxXgbOpXYdNVZIYApkE9yTQhvb0l+apkH1a2AacxpRCN/y4=; c=relaxed/relaxed; s=zmail; d=adinetech.com; v=1; bh=ThEXeWgI6MnFX5r1kYItZ0y+skLRtuexzEyNj0jSIh4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1798463909122326.5977637526739;
-	Mon, 28 Dec 2026 18:48:29 +0530 (IST)
-From: Adine Vikash <hello@adinetech.com>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCPIahLl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733C91F000D9;
+	Mon, 28 Dec 2026 14:54:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798469699;
+	bh=Yp1v1dlLWbb0YqC9pg8WPVI1xZVnbZUVHfKZBni6mu4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NCPIahLl6D3qX5JePFtWOelL2m6YTO/+H0mJT19iQQoUX7lDVjiBxu5iw/dn80rqC
+	 xUzvkhZYnZxszpo4KQW7qhLIUKPmzFD4U01Jp9IeaG13HDG0DxoqLhP1AiWs10q245
+	 dBdZrPJdq8CpK0MFjGeF1yNoHidJCUruNPoUafPY/Bt2Np4bIRs1pDFuFiZT18rvmt
+	 0t1UVJmJIpvDw7g1XXUqRvTBVI/MuaGzbT1QjG2emwqn+ivggErkWCgxsNiPZO2oG0
+	 qGunR7gSApHwUKCyyF08DMLH2hinHQ1aij2HBO1rTJPTqT2SV/6nCxnlSuqV40/twy
+	 ljKzgUw2vYBLA==
+Date: Mon, 28 Dec 2026 08:54:58 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Ho Jie Feng <hjf3108@gmail.com>
+Cc: Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Brian Masney <bmasney+clk@redhat.com>, mfd@lists.linux.dev,
+	Linus Walleij <linusw@kernel.org>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	linux-doc@vger.kernel.org,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-pm@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-	Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-	Burke Cates <burke.cates@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 7/7] mfd: qcom-pm8008: Tolerate missing interrupt
-Date: Mon, 28 Dec 2026 18:48:25 +0530
-Message-ID: <20261228131825.26162-1-hello@adinetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261218-pm8010_i2c_support-v9-7-d2559081e265@oss.qualcomm.com>
-References: <20261218-pm8010_i2c_support-v9-7-d2559081e265@oss.qualcomm.com>
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ulf Hansson <ulfh@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Lee Jones <lee@kernel.org>, Kursad Oney <kursad.oney@broadcom.com>,
+	linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+	Stephen Boyd <sboyd@kernel.org>, linux-hwmon@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH 1/7] dt-bindings: mfd: brcm,bcm6846-pmc: Add BCM47622
+Message-ID: <179846969765.4174581.2031752270984989668.robh@kernel.org>
+References: <20261224073316.285601-1-hjf3108@gmail.com>
+ <20261224073316.285601-2-hjf3108@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -81,32 +75,28 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224073316.285601-2-hjf3108@gmail.com>
 
-On Fri, Dec 18, 2026 at 05:14:06PM +0530, Kamal Wadhwa wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->
-> PM8010 is often wired up with the interrupt pin tied to ground. Only
-> register the IRQ infrastructure if we have a parent irq.
->
-> When there is no parent IRQ, also skip adding the qpnp-temp-alarm MFD
-> cell and its IRQ resource, since that cell depends on the IRQ domain
-> created by pm8008_irq_config().
 
-Just adding a data point from PM8008 hardware as well: the Realme 8 Pro
-(RMX3081 / SM7125) wires a PM8008 solely for its camera sensor LDOs with
-no interrupt line connected, and hits the exact same probe failure
-without this change.
+On Thu, 24 Dec 2026 15:32:53 +0800, Ho Jie Feng wrote:
+> The BCM47622 has the same PMC3 Power Management Bus as the BCM6846.
+> 
+> Add its compatibles, and BCM47622 specific data.
+> 
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+> ---
+>  .../bindings/mfd/brcm,bcm6846-pmc.yaml        | 35 ++++++++++++++-----
+>  MAINTAINERS                                   |  3 ++
+>  include/dt-bindings/clock/brcm,bcm47622-pmb.h |  8 +++++
+>  include/dt-bindings/power/brcm,bcm47622-pmb.h |  8 +++++
+>  include/dt-bindings/reset/brcm,bcm47622-pmb.h |  8 +++++
+>  5 files changed, 53 insertions(+), 9 deletions(-)
+>  create mode 100644 include/dt-bindings/clock/brcm,bcm47622-pmb.h
+>  create mode 100644 include/dt-bindings/power/brcm,bcm47622-pmb.h
+>  create mode 100644 include/dt-bindings/reset/brcm,bcm47622-pmb.h
+> 
 
-I have been running an equivalent regulator-only no-IRQ fallback on
-6.14.7 on RMX3081 (registering only the pm8008-regulator cell when no
-IRQ is present), and this patch handles the TYPE_PM8008 path cleanly as
-well via pm8008_no_irq_cells and regmap_irq_get_domain(NULL) returning
-NULL.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-(Minor note for completeness: on TYPE_PM8008, pm8008_no_irq_cells also
-omits pm8008-gpio in addition to qpnp-temp-alarm, which matches skipping
-the IRQ domain.)
-
-Reviewed-by: Adine Vikash <hello@adinetech.com>
