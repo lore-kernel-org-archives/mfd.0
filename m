@@ -1,103 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798459704;
-	b=bwgayzoDsna1eV3BbsVlZF2UTpVrzZEWxlIpNsD8uWhG1T99PvsDo3+WUTmN63t9P1oZ
-	 RJEAenKsccZzbiYZRNlklW46MBAguB6hUXMEjQrp9jVat5EPbFwp1TRr66qUDYGe+mDFN
-	 lCvJ2wHI9CLDjSMQMZYGPM8kvpBMPQvZRDzfsyK+WP5HXXXC507a2sqKfOBAbAd8DwMeg
-	 8of/JhIoPa5ZBVxQVEA5GMZokbKspYKPz+Q6ZOux5wAolv6okV8fV2B1Z2CEaC6iVcmKL
-	 +C2v3ME+NEJgx3FwqO1CxtO9NRWzedyeG6DtFCN0ZCIx0QcnzuEpdUJVjrXwpQjpseg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459704;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
-	b=TXs8q5U753q5b9Q0e2TFTdLdig3k6uJy+ZLFY+o2OuURDt0i7AulQqsDR8aCtyLcnzS4
-	 IFKuI7sbjI1ZiMPtuNfFc4FuqDhysADn+Y/cfVpYfPw0HJsoKde4ZMaFk/l79Sv/6d/nl
-	 mEh4RNQfRswr8LN/uKDsh47dX/lcrFuxz0jlkXzvnJ8B1vn7xCIPRYirUrSFXk//Ev8A6
-	 r1XxyV1+4pqfDXkuIh1vPqFOUy1xVdNXthj21SpqWw7hbbefogU7t3KmamfJAuw3rqJK0
-	 CFvGMSaPMt6K6pX+Zm/GqqHvS78kQK3/jOa0LOueHgVEHnBMcVH4fGso4OFZryP/3HQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJb4hM+Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798461066;
+	b=oYYC7NTw0Ry2Zhma/veZ4f635u3cVw9BGWapViZLZjwyakqcOQClpzvSAVL5WxoaI2eF
+	 DzYhRF7qD+STjRXKt8CcAH8MSJg+viimty45+/BFaJsXe37IPN96PVUISI9Onn5/8ffsE
+	 iPwXCkMD0tr3ym90a4RfYJgtm3S2QNOE0eglPuMqM0YJx7AjjA6Gdnh4ZsL8XqZ2fLL7K
+	 04wGssIDpOvJaKKjNC4ZnlvolFFulNcl5eRoa2QDKRIRSyWe3FLd7VLcaCrcxxUp8V2t8
+	 kDE7HoeCZ9P1QlqU67BJK22qVMyNZ5dhmCoxrl2/N5wiKMsob4Z/FyUNLCESj3RgS1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461066;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F94FQFVPtHFNIT8SFWKEcmrS59DGOwDxWU4U5bDuy2E=;
+	b=x05NGRki1IWPzXMIjJ3/I+RGSFMAOm/xfdLvHvPEljNSpwxoijetPtm4lZQdUk9OJaGh
+	 rZxu8grMXNVjFEldraLTMmvsKwlevTaskt2WpA3XoSY61GkmDWicPfazO42D+f4fNO3eo
+	 cZgX3BYbxoLumIhdIpZG5Gx8FOxMkyWjD5vjXonLm7zQpFjdAvxgr3D1YxvQdJFDc/3Lr
+	 zRxBuJfCXDQk2mowS5lifBt1tb4s9xZ0TiJfQtQ11XVf/9+WuDORiOLRaSMY6BYi/yGM+
+	 hsO2lZBSOIgz4O/m1ZbsO6hxPtrkTrwmTuL6CZ/EXNIeZ5XFRfeh/dZqXJhCWu3eaPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYj1641M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2E1606A682
-	for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 12:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD2E1606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF22C606A682;
+	Mon, 28 Dec 2026 12:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJb4hM+Q
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b95772f672so12193527b3.3
-        for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 04:08:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798459703; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ho58AK++Mdy7d8D4mCsfuMc76Fmcq95lQ8gf++6uV9oa9StpaoPSVlZmwAIsGTpl6E
-         y5VFDYAOcWxvI9elNKrhWUGeDaSWaRctrUZPbYKZsaiacJVD6UQdLCAlRHT0vs/QhNTc
-         zfuHv3Bs27reFvk88J0XBSQiRNBQnK/P5AvcmRjnjEAnoqE0HMjkjuH1RbFO0mtoe35c
-         vWIxKiDBYFC3G2F6waqk0I0HwJuZgbQq5CiKssRuwXzOhckh+5FJdE93Er2CzNgq/nIB
-         Sv46NONE86XZf6Vl6FU5M2Z7txKMuTl7atyitnyUXkeCBp8cYBtI/F/8HtvEJNCo/q4A
-         Nv7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
-        fh=1ohg0cR02POgD7N6AxjIEbKnIRYkUVXJ5T0sUbFWDhs=;
-        b=fQKaOlFXzqc8Qe3gSRVNmDJKrSZsd0tY/x+H6TqPQ9Fq14Ig43ywZ0bhkLqYcjhGrp
-         quxbYC9GUQZ+GLIPKu7VxgV0xhv7Qn6gnG1pkRSPHA69x+37G2+HVbtLhEeQ7GXyWym5
-         ZSAk4BLwCZwTpwVwH9mB2x7R2INcjBn5r+rGwcczeB0fYE9T0h7IbFyyYnbD4bJMWqgW
-         SODLpBiku4F4BhqeEv+VsHYf143WfW1SVwQvqli/DXmdWD5OlamuKNynR2Fp3xrUIqRJ
-         obPpgX5r/BlY5dHyPsgrE+Hx5iIyK5Jdnle8If0D0T7TrZSmdq2NLL8cF5RcAVaHAu4q
-         LJMA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798459703; x=1799064503; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
-        b=aJb4hM+Q7roZ8Wc2zGY9fnbjpLWlwu4o/pxGZz7Ga6X147NqIaD0R6+DbhI8YZmpUx
-         trtxK0HC6xuB+bM8Ex4A5cS3TRrLYQScL1kg1qVJf36At5NJR9ATTjh9r+hL41oT72cs
-         iCW1GimLvaeuXIY22Y7NrYJLUePY9umOjDrLfor6wRmRiydkz2ZheOhbWjiXWzjbpF2E
-         HJ/+D+pnQkR5qE69nNVhdRh2/Pzs4o9pFQWaFAwJxaaTTR9ZKGQm3ZXx0THLb7kc0htd
-         sZXl5f1PEyM4S6TIxgy3w3U2wxqStZ6YDyozCoeesNfAQxcr7rQY1vaxPHF8MMq1DSls
-         /O0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798459703; x=1799064503;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
-        b=ovydrs8F9lKwQ8I12sKGqTuawwR4cD8SmF2lt38dH0ehYyAXKj4YeVJMXVhccPSMN7
-         noEHgFlng7Da2NB3jCyKBoPMkaQ5tGXgtL9PffC1qF6t+CRY3hQJuVo1e/ScyH0wi058
-         TCKvaFkk+fAISsWVQg5GyvPToUi18uUpj/Vm0frR/iiTBsdjJA08WcdtxRz7ubdO2w01
-         ecUdLbW7RjBWWjb2p4bXnUusNJ4VCmd4w7EE+RjmJ0gh5BCtXyyYrSahdi6jrQAtb7ZN
-         NwZM9Fx5DDtsz+1QlqqAXR/mE9Mu0hjhihDDFPdAZn54EHWGcYyoFM3qF/53Yc6FN/sJ
-         samw==
-X-Forwarded-Encrypted: i=1; AL+hErHZ2OVYzVY+VN1s/vsNIhPJTH1v+RCCzoKgPphFKrmRttSTi/SvmjQ8fQrKG+/RSz1oDkU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGBzgaPHnsNVLMcHhbCusdZDkg4EYAr97FlMFf4sk0MmzqXEf0i
-	Ygix9j5H5XWTM77bha9UYM/9JkIVzdU2lazsLCyqthpqsmBwGQi3On4gXP0TNgn4958q2aIZwLE
-	1EbCjmTbLBfUzBkgcwab5yEOXBHESHIE=
-X-Gm-Gg: AZFdTZcoR5JU41hvtMTHdZLOyzmtKvsusTpJlYpiobsISSdaXCS6eduXTX2B6DplrHE
-	Tpyd8uwSig+2+otfakeVQDmTVQFakCtRTsTuF68hrAJ8/XL8B50vkwUSf/PvFqhJH7jW6ig6S5E
-	gI5d5e+JKsX4NAIGSXtS84PpmnWuUs4NOWz8SG7uvEeX1JWN0Red9Te/L8T660+jz+JmBEZelqn
-	mia2xkr8IQumRMHIC81gNH5Cz8hTvYdhEVjpwgcKV/M7tjDpoXcvb8DiWplp7Opx8sdd5miOvhu
-	KNPNJdTYE4tpgiBxyuutINUqDZ0/uqhcj7qLfav3wfAdyZFURfGtw2kilNoYgvDuLNLoZUQpwqQ
-	H1xCrELw7+nAsTHE6PWgLQ0qHhsEMXaVs7srMp4Z8JwxR4MTqbHQByp0kGV454L+mbcNwdiJKbC
-	J7yTe6wVK4O9tT3jktTnMv+VpMP/9ZK//3ZrvfVuqCtDRWUiatuEOJO4Tl5HBaGtAhuMDgGAzRp
-	dqQWiyVUOECqholPker0Ojf8sosujg9PXX5o7y4imk34AD7NOY8/4Wkoz4Bc9xa1xoQbkw8D7An
-	rP3XW7XkMrCvevsm5MENYPtnRhlYJRcIsJGo3WQ=
-X-Received: by 2002:a05:690e:4006:b0:681:f5f5:3ea3 with SMTP id
- 956f58d0204a3-6820eb723bbmr6153248d50.37.1798459702649; Mon, 28 Dec 2026
- 04:08:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYj1641M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908AF1F000DA;
+	Mon, 28 Dec 2026 12:30:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798461065;
+	bh=F94FQFVPtHFNIT8SFWKEcmrS59DGOwDxWU4U5bDuy2E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=XYj1641MtAJq5gpmAuaxKPDTL0O/rzOlM7A9/6Vf5y6kkOglz73IstIWWYxEIsZrC
+	 FL/2D7parptaJ30yGiXLnrAev9qUdQD5z1I+/p5n6nVj/T2pqX2PWrPhFlgHFwM8/M
+	 ml2eSahm7/JO7+ME9ZCZJzbFpRwVyPuIikwOb7SRa4ArE/IgZn6RNrBhNpeQ42tz2+
+	 NC3jZHtGLB2PMpnUBsaEyc3Q48sqQLtgCGtjH9sQieVX5WT2HYcRWOTS+1lVIBDCtm
+	 QsJjJ3PhLDC5sxhxtTfx4MRZmFi1xtZPvnc09F7E7EgjXD9qQU6lnIKfKmR8fFFead
+	 MEh9X3IRU3KzQ==
+Date: Mon, 28 Dec 2026 12:30:40 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 31/48] mfd: qcom-spmi-pmic: Support PMICs described
+ by a single device node
+Message-ID: <20261228123040.0462e805@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-31-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-31-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -107,80 +90,141 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com> <20261228113320.30109780@jic23-hlaptop>
-In-Reply-To: <20261228113320.30109780@jic23-hlaptop>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Mon, 28 Dec 2026 14:07:46 +0200
-X-Gm-Features: Aa3M54pkHcfDxmNy-8sOirGOKkkxZTpWqf2ldsrdy3S4no96dvfQP_tazPZ7-cg
-Message-ID: <CAHp75Vdtm6hwy_DwNoeb0vxKgBEQRX61Ey2N_DTh9qqRsJtLgg@mail.gmail.com>
-Subject: Re: [PATCH RFC 05/48] driver core: platform: Add platform_get_match_data()
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>, 
-	dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
-	Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Sebastian Reichel <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Nam Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela <perex@perex.cz>, 
-	Takashi Iwai <tiwai@suse.com>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
-	linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 1:33=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
- wrote:
->
-> On Sun, 27 Dec 2026 05:55:09 +0200
-> Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@=
-kernel.org> wrote:
->
-> > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> >
-> > A platform device can be matched either by the firmware node or by the
-> > platform device ID table. device_get_match_data() handles only the form=
-er
-> > case, so the drivers which support both have to look at the ID table en=
-try
-> > on their own.
-> >
-> > Add a helper which checks both, similar to i2c_get_match_data() and
-> > spi_get_device_match_data().
-> >
-> > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> Good.  I've asked a few folk to do this as part of various driver submiss=
-ions
-> over the years, but it never quite happened and I never got to it myself.
->
-> There are some sashiko comments on possible use after free, but I think
-> they apply to paths that don't matter for the ways this will typically
-> be used.  Maybe it could be hardened though so take a look and
-> make your own choice.
->
-> For me this is good enough!
+On Sun, 27 Dec 2026 05:55:35 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-The very similar code was already submitted as a part of some other
-series (and I believe Jonathan in the Cc list there as well). Since
-that one is not an RFC, I believe it has more chances to land first.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver relies on the device tree to describe all functions of the
+> PMIC, including register offsets and interrupts. These do not depend on
+> the board, so all users have to repeat the same data, adjusting the
+> SPMI user ID in each of the interrupts specifiers if the PMIC is
+> assigned a different one.
+> 
+> Let the driver supply this data for PM8150. If the PMIC node uses the
+> new bindings, register an SPMI device for each additional user ID listed
+> in the reg property and create platform devices for the PMIC functions,
+> passing the resources to them. The parent of each function is the SPMI
+> device it is accessed through, so function drivers can continue looking
+> up the regmap and the PMIC in the same way.
+> 
+> PMICs described by the old device trees are handled as before. The new
+> description is recognised by the lack of #address-cells and by the reg
+> property listing all user IDs. The former is not enough on its own: the
+> second nodes of PM6125, PMC8180C, PMP8074 and PMS405 omit it.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
---=20
-With Best Regards,
-Andy Shevchenko
+Mostly looks fine to me. Most of the comments are about not following the guidance
+in cleanup.h.   Whilst you probably won't get a grumpy Linus reply like the ones
+that motivated that set of docs being written, it is definitely good practice to
+follow them even if it results in a bit of jumping through hoops.
+
+Jonathan
+
+> ---
+>  drivers/mfd/qcom-spmi-pmic.c | 346 ++++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 343 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
+> index 5ac75acc3c77..05c2d11645a2 100644
+> --- a/drivers/mfd/qcom-spmi-pmic.c
+> +++ b/drivers/mfd/qcom-spmi-pmic.c
+
+
+
+> +static int pmic_spmi_add_cell(struct spmi_device *base, struct spmi_device *parent,
+> +			      struct device_node *irq_np, const struct pmic_spmi_cell *cell)
+> +{
+> +	struct device *dev = &base->dev;
+> +	struct platform_device_info info = {
+> +		.parent = &parent->dev,
+> +		.name = cell->name,
+> +		.id = PLATFORM_DEVID_AUTO,
+> +	};
+> +	struct device_node *np __free(device_node) = NULL;
+> +	struct resource *res __free(kfree) = NULL;
+
+This is not following the guidance in cleanup.h. Linus got marginally grumpy
+about people not declaring these at the top and wanting to have constructor
+and destructor next to each other.  I've not seen anything saying he changed
+his mind of that and in general I agree with that it makes things easier to read
+than doing this + avoids subtle ordering issues.
+
+
+> +	struct platform_device *pdev;
+> +	unsigned int i, num_res = 0;
+> +	int virq;
+> +
+> +	if (cell->prop && !pmic_spmi_has_prop(dev->of_node, cell->prop))
+> +		return 0;
+> +
+
+As you only need a reference in one path here, the best you can do
+is put the destructor as near as possible so declare np here. Or you 'could'
+avoid the problem by factoring this out to a helper and instead getting
+a reference on the fwnode in both paths. That way it's unconditional
+that we need to release it. Bit fiddlier but I think that is my preference.
+
+
+	
+
+ +	if (cell->node) {
+> +		np = of_get_child_by_name(dev->of_node, cell->node);
+> +		if (np ? !of_device_is_available(np) : !cell->optional)
+> +			return 0;
+> +
+> +		info.fwnode = of_fwnode_handle(np);
+> +	} else {
+> +		info.fwnode = dev_fwnode(dev);
+> +		info.of_node_reused = true;
+> +	}
+> +
+	struct resource *res __free(kfree) = 
+		kcalloc_objs();
+should do the job I think.
+
+> +	res = kcalloc(ARRAY_SIZE(cell->reg) + cell->num_irqs, sizeof(*res), GFP_KERNEL);
+> +	if (!res)
+> +		return -ENOMEM;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(cell->reg) && cell->reg[i]; i++)
+> +		res[num_res++] = DEFINE_RES_REG(cell->reg[i], PMIC_PERIPH_SIZE);
+> +
+> +	for (i = 0; i < cell->num_irqs; i++) {
+> +		virq = pmic_spmi_map_irq(base, parent, irq_np, &cell->irqs[i]);
+> +		if (virq < 0) {
+> +			dev_warn(dev, "%s: failed to map IRQ %#x.%u, skipping\n",
+> +				 cell->name, cell->irqs[i].periph, cell->irqs[i].irq);
+> +			return 0;
+> +		}
+> +
+> +		res[num_res++] = DEFINE_RES_IRQ_NAMED(virq, cell->irqs[i].name);
+
+Ah. This is where you can't get the IRQ type in needed in the thermal driver.
+Just define the resource manually and you should be able to do so.
+Something like.
+		res[num_res++] = (struct resource) {
+			.name = cell->irqs[i].name,
+			.flags = IRQ_RESOURCE_IRQ | IORESOURCE_IRQ_HIGHEDGE | IORESOURCE_IRQ_LOWEDGE,
+			....
+		};
+Those helper macros are for common corners, not exhaustive set of what can be
+provided I think.
+
+> +	}
+> +
+> +	info.res = res;
+> +	info.num_res = num_res;
+> +
+> +	pdev = platform_device_register_full(&info);
+> +	if (IS_ERR(pdev))
+> +		return PTR_ERR(pdev);
+> +
+> +	return devm_add_action_or_reset(dev, pmic_spmi_cell_unregister, pdev);
+> +}
+
+
