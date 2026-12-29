@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524022;
-	b=iaMwbGoF88JJ0BrfpTqMTq974ZAW6UjMY+9DU3IlMZABXFw4NJwZS85AwpoQ3ltXf0Qe
-	 y+thBWL8Of4w5lKNleQC7CeM73ZGuFW0Qfw1qmABxsZyeAe8PusKfTo27OloHinSxclvT
-	 wizIR5/1lbcxeDptIGwMpr+adhK2CiU/5KIUo9ssRlZKzfwMt7PjypcDTgQ2yhIPHheP2
-	 ++1iigUJJQuDbGAVg3z9GsRbZir6omOWbfgrsA/rPzLridHjw9XCc5V/12dGOSai+2EJU
-	 GULKy+IRczv7OBh6aIiP7cnVnvBGe+YdqUl7XO+ByVTaR3A9B8Ek/1gJ8aF5m7V7ZRQ==
+	t=1798524025;
+	b=eOUdXJfu5UfXkXSB+YxxUbP/DooY5VqReunH0tyxOhTTZdj75IDg/F5SRPhtmqu+v+F5
+	 pt+qrE/WAtSNasIYeuTElBEeNiK67YycY2geSBzeDTvkQsml5Z4p5HpDOR3Tk81BPz4i0
+	 waO8Yu3lQKw8SeFd03fxV4PHiGeeL/gWgZv7MFAaOQLhXIQQsfNycqpEy0214czDupSjJ
+	 BBqfqaD9Mx60AMrWdnT6jIcO2sMsjdS9TUPfWup2ssDueecsIsYPH+g9iu7HMtZNk3+4/
+	 OOc73oKePjBqt1QxPY6Bi7lc/jVJNgfUyWVNuXEp+jKXRBLChfTfbJyCRO2QG7XCChA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524025;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RPooRXC2w9gaOO5FlVLgfktPUQvtdJ+zCD3Oe6DRVRU=;
-	b=1+ZqkrkqMcCIWcbbR9cf/LiECPa0yqSks8ze8eXOmvO41+DZXa6Q0/ZPfVKTArJBhs2c
-	 LC8EWKzpRqXkM011mJ4RUuVzPdmdS6MHcJYfV7lAZhyqlnjz7NpoL4RNSs7/H8KWFy5SN
-	 pAXz7+YlzojazU/ytvUPU9H+4skrJo2anIbCiSA4epKNzcx0qn2lp620xw6xb2ZuJ6bso
-	 rHdAB+via4D2rw0eF5MrGnw8Ed0U4x1Pb/vdb/y/HfUUM+kuNuD1sbWif+yUNvYYzdn6z
-	 S0JWSWFDK4vOYrXNpDAFI02fgVFarJQkv8LkoSuHkLtMtjV0QVwt7c6EnN89LRo5ufA==
+	bh=h5rLhIEq75U03MGLc8NwKJClkt79/yVs2GfdeQB9qNM=;
+	b=H9nPt5hnKCNXg2IcCpdwY/61EBFuNqoTOyJ4L40+N2HI5h0wuKG8LYRICxeO5ID1RE3A
+	 XRVfPnEOkapLX2jP21qXaQbfB8SLS4DtF+0ogfuLKHo7pq/wWtNjx2bQ8WC+HhST2GdYy
+	 iCEwssv+TVrQsKTUiuKSNF4IbmtWbfPFFpp6h48yBLGHJbdiYn+9J47t+QA8f4FskM3L6
+	 PnKU20tFOBRxblGYHI/zJldOPAacmNvkLlmXjdY7wcTqf9BdKpqX4RXJRZzOhxURP/DMG
+	 J5Lj5ZCzzMeB8bymDfebq5OkVooXXan/goy42CM7AYi439VhtFgAr87exuGPiTHHEJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQUZyWru;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O378YFuZ;
+	arc=none smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99AAE606A687
-	for <mfd@lists.linux.dev>; Tue, 29 Dec 2026 06:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99AAE606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29E5606A683
+	for <mfd@lists.linux.dev>; Tue, 29 Dec 2026 06:00:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A29E5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQUZyWru
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-732d3364b75so3356753eaf.3
-        for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 22:00:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O378YFuZ
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71dfdc6c0a2so3680722eaf.2
+        for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 22:00:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798524021; x=1799128821; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798524023; x=1799128823; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RPooRXC2w9gaOO5FlVLgfktPUQvtdJ+zCD3Oe6DRVRU=;
-        b=KQUZyWruV3z/aAP2FFa6foyUzmtWEqMwHYKQWg5LCm47M5cozLu4UAgcchLCdYNhf/
-         fH5Erd14fBTr4HOvLZLYt8WbSpMTIQNH0ncLNg5wvd+xiirJX5x8C4zqCd0iqHND/RF6
-         QQ9Lr2yUis5iz83IlEBsknz4pbeY7Ahud2G4s2Z+sL7xk7o1yybFI/6/XPbS3hk7zlFV
-         qHXMjlrZvXL2dQWe4FOqftkFpxbKlA2bOZt11gx8m3UFmumUdoKHoLJKIvyb6G6sdz+Y
-         7CfcOYjoVnUxcWWPz9QnpiJQvuXg7U97SwLf3+0jtl4Y6/PdO7qzx72BlysfQoblzUnp
-         6NkQ==
+        bh=h5rLhIEq75U03MGLc8NwKJClkt79/yVs2GfdeQB9qNM=;
+        b=O378YFuZ2JlgrvHv8vYAugiFLuR6iK25752b0oW9U4L0ERRcFgr6wf8o9d+nkQBfhd
+         1anCF/I1ALo0Nac4S3ivAdfFPVjIeBbPybnL2owThEQJNoyYYjddPL7vQZ4o5mozZpFB
+         D+MU2fOsSSFan2AXStPtnG5xDPgnMMcicon9yNwlReLcNvYRoqaAiMk/NQ/JA/69R7Li
+         mwTvXYbhgh7Jr7JRXNxcnBWJEnDiskpPlhbZ4EbOo5YRjISsnruNlqkVtc5RqCY0SR6j
+         kkRUHb5TH61X4sY/VUhPLJTAfoK9ApJnJpd52CIeXI9zlnaTQ49bbJeAe7cQ/9n94g5d
+         GMtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798524021; x=1799128821;
+        d=1e100.net; s=20260707; t=1798524023; x=1799128823;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RPooRXC2w9gaOO5FlVLgfktPUQvtdJ+zCD3Oe6DRVRU=;
-        b=cYF/mA9UygfbAIn0tqU89sM5sTUqsqrHjwfCVbYdIQkd5gRaBOCS/CN6NCDGAR4SoX
-         Si9BMSU9o6Ri3/SmEgguuKPT2g7pAjdsV/ZHsOqCCHiUCgHNM7Uyc2hoOk+n4n8Koprg
-         f7WXeDWDdDLLMz/i5d8pY8Cm79zPPu8uunueF+R4xmo+gxDIakerxQa8/tyl49/CXA9Q
-         xG9kn3l7y4YS1mywtciA7ytLeuNVixPKNc4ofgjgbT0KGIGC5ht/xyV5++tva7xmQr7J
-         263zu37GyeE3yWWXadauOGiOqRXNvvVvDP5P7plvURWYPyceq2SOPIsk/sb5OJ71pZcN
-         OZ7w==
-X-Forwarded-Encrypted: i=1; AL+hErGUO/ER2DUL6KAbd1apOY/VpRWaVcgpST8XD7FOlBX+Dvp6cWnjbc8SY3SK1qim5GGBnlE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHe0gshvhtOJc7MW+akIApdb5Q9DjEJ6JtmK3YsSE5ZWv92ZyZs
-	6UN2a8snFIkJzKVg3t++frSMshPVWJyXRBb0cR+eGkk2gbYzk4iOL6lC
-X-Gm-Gg: AZFdTZfmPw36HdxHvMvgevXCqisa8c6W/Y+sDY+C2v0JouZi8K+rQeMcOywFpHV1gvq
-	UIX2cLCRjY50d5pWu3kjClGePwkVpDBp5M0FlXwKj/rQnKpYTyS1onna9ksrIOZ87D3da13ReJm
-	hgPv8vAhGffCBFZb6A2W0qgqop+7+vqkWqjpgjZEImTeMnVNGGHFXZgYk7ACE2AieL+Gqoc9h5n
-	DkX20wroLcV54kz8I8cbtMwaT3LGIf8lsYo/MGQ7JPl+m7viS6PS0ijS5aNqMspQwMmlnb3pGnN
-	zmYFRs+wTMzo7PI6TnsSb6pL/xhGzWA8RsZ2/858GlNecS1rJHstFq+yRal4JL+zeGpdVYX9lbS
-	rAeo//7pvOw5V8TIngxQ+IbSRMs50P1TEwe3rtu06+IxxAH/iI/LPQ7nGU+1v8TJ/AC2pM5501l
-	HWLm0ySI//3I+2210VDIdBxeSq7qX5gPgBIYUILgrugliCMo7sOIpuotkIiZbJoBPgp+MtdRW1i
-	75k9quTg2boFIoD5Jk1IL5/z0NhuR8+mR476V+lqK6MduKYqmv0nToIKlXXiI1kuhn/s1WjYizB
-	Lr3mI0bovlSu40TWowQ6HOjQKzJjda5CHzy4g+agjcXP36I9BKAK0BOZCMYvsA+b2TQiqemsF4g
-	WAzLoNBF6ECc5ebngGSs1Ve0a0ZtD2lcTiqn9salQgv3s/a05vFaxMi8HflIBXWM6kHAUzwfYkj
-	Y/9wcZNVM7C14c
-X-Received: by 2002:a05:6820:a289:20b0:71a:f794:49ab with SMTP id 006d021491bc7-73ac7115187mr12537399eaf.61.1798524021623;
-        Mon, 28 Dec 2026 22:00:21 -0800 (PST)
+        bh=h5rLhIEq75U03MGLc8NwKJClkt79/yVs2GfdeQB9qNM=;
+        b=Opg67iRa33/AFBpFLWORMrakPrJ1NSq4yXyC2yFhQqTikKzXQ+i25wVtndnKZ7Qvha
+         jPUQF/qDty085hhJttLlBPGB/UAT4nxQus2FqP5V6mrTds3F1vfTa0gumIbusxtYKGWD
+         c8WfCrMc64Vs0G3Hi5Arr7OC1p8rSaRc2Pcpr339P1PrIgVDVEMFvGLQkYr74zh8UNEG
+         ZsulKfxCAJKDeW3BdfwRfocoPBz+McQgMI9bilFXxOcnG+HddICaqFeqSvhBoNFLp93t
+         +VRKAI3WBHIXAzuOZkBa4mBXn4Sn4QmoCtMoYUo/lLcvMkgy71K2ZMAZrqNw86wbgbXO
+         +Ajw==
+X-Forwarded-Encrypted: i=1; AL+hErG6qdST/NIyOWka2PuqXNNnnu6ucGOA6KKKy5mEw2YKWaResHmMDxfSQR8jE2DGfl0O5y0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEtazRm5hns1ltaMgm5YlDzIAlHTZwZFNj7IdBwffFa1TEtemBy
+	0JGDp9YGTo33yqO/1wnwmOx3O8vPuDOBQvuCk5zxaCL3l+eTRVV0KoON
+X-Gm-Gg: AZFdTZe5KGeHzndTwJarsrxVkSI+tWcU0JaiQv0jDlWRRXAHbWe6du4lwMZsd2jX5zx
+	TV3tHPlnZ/bmDQ7purd9tHKmGpTXNXH5Tfk+aQl3Kepw8O0BGU6J4pQK2WzxthpGTMxIOywYt7S
+	OmBwDKvrnTmxOV+pPo+zOjxYy+75bY0mahtOpXPrCBfMYvPB8oYa2d1EgmLkAriLh9YBP8vfB19
+	giVsSglPPTNKS9oej/iY3XfWfURD8gvRMgN0BoqpJpJaOn6rdJiSwOGhksUfnluWVAGiu0ifvFt
+	MReZPaJ4p1ZWYyP7K0AMEmJiFnr37iqu6oIFM0tolhyC6VuUvvWQEEeknRBZdovzZwExNgeudLz
+	ceT9SFemlzlctX8RCOlgLAuD7tTi/uU2HO23mWrCOF4J6putfjgtKGbG/i5IR4ZZl2ikX883piE
+	xo/V/7tgD8qt/3H4VcQf0JHaQxSsSukb05I0ebeetbXUw43SpvnEkqRoNDyQI8ipGi3nAJoCuPM
+	Q8oKWkuOkY280Q1IvV848xEcbXHWFP8MkBSTt+pmcvVGq926p0TGicLxjsuHDeTmSOXavapK3gQ
+	x9RMk4jhj2Q1aQmRv81iEtHf2jZGYNcxvG8yHhLxu1vaKnb0dC6dRZ4ifIhfefPCIkoE+1DxyTt
+	g9rAP/JRoG643X4x9BgZo7PoezmHdOZ1TBGnHtLEx84Np01FKNfwLKOE7+iWB+W84z2dnPL6aWE
+	2l6zqpwM/eERKFxVWv6rJ3DUgjqZQCLX99yQ==
+X-Received: by 2002:a05:6820:60a:b0:71a:f390:ae61 with SMTP id 006d021491bc7-73ac807b35bmr14619094eaf.86.1798524023373;
+        Mon, 28 Dec 2026 22:00:23 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm22719018eaf.2.2026.12.28.22.00.20
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm22719018eaf.2.2026.12.28.22.00.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:00:21 -0800 (PST)
+        Mon, 28 Dec 2026 22:00:22 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
@@ -89,9 +89,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 1/4] mfd: tc3589x: Free the interrupt on probe failure and remove
-Date: Tue, 29 Dec 2026 05:56:21 +0000
-Message-ID: <20261229060013.3907266-7-oss.patchbox@gmail.com>
+Subject: [PATCH 2/4] mfd: db8500-prcmu: Free the interrupt when the probe fails
+Date: Tue, 29 Dec 2026 05:56:22 +0000
+Message-ID: <20261229060013.3907266-8-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229060013.3907266-6-oss.patchbox@gmail.com>
 References: <20261229060013.3907266-6-oss.patchbox@gmail.com>
@@ -106,46 +106,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The conversion to devm_*() dropped the free_irq() calls but kept the
-unmanaged request_threaded_irq(). When adding the child devices fails,
-and on every unbind, the handler therefore stays installed while its
-struct tc3589x is freed.
+The PRCMU registers are mapped with devm_ioremap(), but the interrupt is
+requested without devm. When adding a child device fails, for example
+because the DT has no AB850x node, the registers are unmapped and the
+handler that reads them stays installed.
 
-Request the interrupt with devm_request_threaded_irq(). It prints an
-error itself, so drop the message.
+Request the interrupt with devm_request_threaded_irq(), so that it is
+freed before the registers are unmapped. It prints an error itself, so
+drop the message.
 
-Fixes: 1383e00f79a7 ("mfd: tc3589x: Use devm_*() functions")
+Fixes: 05ec260edeca ("mfd: db8500-prcmu: update resource passing")
 Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
-Tested: after an unbind, /proc/interrupts still lists the interrupt
-before, and no longer does with the patch.
+Compile-tested only (W=1, no new warnings). The driver only runs on a
+db8500 SoC, which QEMU does not have.
 
- drivers/mfd/tc3589x.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/mfd/db8500-prcmu.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/mfd/tc3589x.c b/drivers/mfd/tc3589x.c
-index ca506c157bde..ae9e72f4f455 100644
---- a/drivers/mfd/tc3589x.c
-+++ b/drivers/mfd/tc3589x.c
-@@ -409,13 +409,12 @@ static int tc3589x_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return ret;
+diff --git a/drivers/mfd/db8500-prcmu.c b/drivers/mfd/db8500-prcmu.c
+index 6672c55f2ebc..793da390ace0 100644
+--- a/drivers/mfd/db8500-prcmu.c
++++ b/drivers/mfd/db8500-prcmu.c
+@@ -3032,12 +3032,11 @@ static int db8500_prcmu_probe(struct platform_device *pdev)
+ 	if (irq <= 0)
+ 		return irq;
  
--	ret = request_threaded_irq(tc3589x->i2c->irq, NULL, tc3589x_irq,
--				   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
--				   "tc3589x", tc3589x);
--	if (ret) {
--		dev_err(tc3589x->dev, "failed to request IRQ: %d\n", ret);
-+	ret = devm_request_threaded_irq(&i2c->dev, tc3589x->i2c->irq, NULL,
-+					tc3589x_irq,
-+					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
-+					"tc3589x", tc3589x);
-+	if (ret)
- 		return ret;
+-	err = request_threaded_irq(irq, prcmu_irq_handler,
+-	        prcmu_irq_thread_fn, IRQF_NO_SUSPEND, "prcmu", NULL);
+-	if (err < 0) {
+-		pr_err("prcmu: Failed to allocate IRQ_DB8500_PRCMU1.\n");
++	err = devm_request_threaded_irq(&pdev->dev, irq, prcmu_irq_handler,
++					prcmu_irq_thread_fn, IRQF_NO_SUSPEND,
++					"prcmu", NULL);
++	if (err < 0)
+ 		return err;
 -	}
  
- 	ret = tc3589x_device_init(tc3589x);
- 	if (ret) {
+ 	db8500_irq_init(np);
+ 
 -- 
 2.56.1
 
