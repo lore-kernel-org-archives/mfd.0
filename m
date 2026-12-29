@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524020;
-	b=qpUaHdjjUQ772JtG0zxUhYygN1fsVHHG6fUiJI3y0IG7RSWRTQzmTtSZwmsdVnKEcIP3
-	 /j1DzLg366UUmCmTMY/ml2qXB5u/blzeUtoAMOpAcsmLEXCu1qKc74Nny/9qffXdYefxn
-	 zkuL/go6aja9C0Wtp8koohmKj4OQkbjvgti4ttz9fZWheaY3dIiJjk+J0EprfRidh2zDv
-	 t5HFN1Eu3QKMD6RNnwCMBY8cMyFQHsclDwhtKXYaAdiy6yXlpxXsApjvfrtx2bc3RzAc/
-	 QIkrMevSyOlBchWIHa2WeSBHvBuAonmG2QQre/ftzitdA1Hs4s4Weak9GC4ffLeNbuw==
+	t=1798524022;
+	b=iaMwbGoF88JJ0BrfpTqMTq974ZAW6UjMY+9DU3IlMZABXFw4NJwZS85AwpoQ3ltXf0Qe
+	 y+thBWL8Of4w5lKNleQC7CeM73ZGuFW0Qfw1qmABxsZyeAe8PusKfTo27OloHinSxclvT
+	 wizIR5/1lbcxeDptIGwMpr+adhK2CiU/5KIUo9ssRlZKzfwMt7PjypcDTgQ2yhIPHheP2
+	 ++1iigUJJQuDbGAVg3z9GsRbZir6omOWbfgrsA/rPzLridHjw9XCc5V/12dGOSai+2EJU
+	 GULKy+IRczv7OBh6aIiP7cnVnvBGe+YdqUl7XO+ByVTaR3A9B8Ek/1gJ8aF5m7V7ZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524022;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hBWuE1UTH0GlIqJFeLfL0x1eVBc3bUXvr9qN6iviy5M=;
-	b=GHN7t1u9bmCia2qClC8adCnDmhE/8xAW10CBAAl82Mv8LG1a5fn2LA3S+Q6V57df0kiH
-	 CQeug7wgtAZ4idAKuqroSPMQi+m/JMX5hR9/xkiY3u2MZo8m3VHrppSWinjOZINpqaKY3
-	 zyLho0+iEqYZ8qsyXIEAEv9pfzzETmI1ZzoOiDBy+uBKqUe3iL3qVWm0EhBCRsKaEyo6e
-	 l83dmRb01V4Vg0yY8KLDdNrDhzK0iW1TlOjLHouEm1EvenrDr/D+fIIfYx3cCCCldejf4
-	 7ZMm2aMJPUc1TpCac/rC/XjGUSVF7Dk9x/bUVKFi6RZXbYqWxhumn8IZqVtjwbxT4wA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RPooRXC2w9gaOO5FlVLgfktPUQvtdJ+zCD3Oe6DRVRU=;
+	b=1+ZqkrkqMcCIWcbbR9cf/LiECPa0yqSks8ze8eXOmvO41+DZXa6Q0/ZPfVKTArJBhs2c
+	 LC8EWKzpRqXkM011mJ4RUuVzPdmdS6MHcJYfV7lAZhyqlnjz7NpoL4RNSs7/H8KWFy5SN
+	 pAXz7+YlzojazU/ytvUPU9H+4skrJo2anIbCiSA4epKNzcx0qn2lp620xw6xb2ZuJ6bso
+	 rHdAB+via4D2rw0eF5MrGnw8Ed0U4x1Pb/vdb/y/HfUUM+kuNuD1sbWif+yUNvYYzdn6z
+	 S0JWSWFDK4vOYrXNpDAFI02fgVFarJQkv8LkoSuHkLtMtjV0QVwt7c6EnN89LRo5ufA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsK9Si7j;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQUZyWru;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7521D606A330
-	for <mfd@lists.linux.dev>; Tue, 29 Dec 2026 06:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7521D606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99AAE606A687
+	for <mfd@lists.linux.dev>; Tue, 29 Dec 2026 06:00:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99AAE606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsK9Si7j
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-73d0b393271so3360502eaf.1
-        for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 22:00:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KQUZyWru
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-732d3364b75so3356753eaf.3
+        for <mfd@lists.linux.dev>; Mon, 28 Dec 2026 22:00:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798524019; x=1799128819; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hBWuE1UTH0GlIqJFeLfL0x1eVBc3bUXvr9qN6iviy5M=;
-        b=QsK9Si7jznGPOn/lv7s0cK/GskWuIomr622AQfTJu/8ev5YVQ/9KTMedqZceqxx+tm
-         m+nH0RnWTR+mSZSk0kPxUqbPJAl9tNQutOgxtzvwPqJlypUvy+YFRe8oUntZdZK8scqu
-         qrpvxIrku8FFjupAXGcb++ZGB4Otb/VTbAaiOIsQg5ayecEiU3PSvYosnQzjOwvMAl3w
-         Y7YXhNoLpMsS1TeRYAjv1DxXkcDvl4hBY2GJ+aDtq1nqCBmBDyE2SdMElJLUJk1TIO3T
-         nHs5jvdm7e8i6tFG4ARD/i7FWS6ub4Jda1Nv0bkj8UNdpNuPDQyfgqkh2Tut3tR5qtAe
-         zn+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798524019; x=1799128819;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798524021; x=1799128821; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hBWuE1UTH0GlIqJFeLfL0x1eVBc3bUXvr9qN6iviy5M=;
-        b=oxL1CJJtgNDoEom2yZ5Tb+15QlG8eHvy7UQHkmsX7ozkgtwpzPGwN/x7Q728Jkz4Nv
-         5KSuwnorSBY5vCHCADolMlFgDIsoVbnY4GOvHKRbx92TsibrcPcyPUHHKxENNzlqVa5d
-         yNVq4VlxO3tiW7se/q4vfJSFXmD7fHh4kVG4Jvz7d3cHKbGMlPIUIs/Pi7tnAlAaVM5k
-         70R1r/ncAKG1uDLa6Dn+SHl5oZ7LV4RLDefNE2XB7cSr8VLehWNTe+o2ndW9cKWfSjjQ
-         XeLNl/+jJ/tEnGsoCo1E/yhnemkK105cXAf/j9xCzEd3phvw+STQk44fIYm588i05xFb
-         wFkA==
-X-Forwarded-Encrypted: i=1; AL+hErEZvyjWK3A9DSkwsW7rkhlYjdKl7HFmw9Do3UDwQsjc/nRTqPaQXzrLJvi6x8abrlx/2KE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEIx6o/wRLxALuV1ZJH2d1OEW9cMKNhZYDDOEr6a/ifSZ6yX+H9
-	3sl05EuE6MQfAsJK4grsWIHEnmv/fZr3W5hxeTIsQ82w9jxmSlF1P4Gn
-X-Gm-Gg: AZFdTZfh2/Ky0rspbqy7ckU/N8eMYET6Xk8erUZmTBqWz6dT3PzN1Ne+ZDlP+rCmPcL
-	E1IDznO1l7eECizZvm6NESBgLRM6XYmABXMz4bdA5FDnFqpyCIxywF9SlkIfC4ung5heORjaXg7
-	2p1rhv4AK21BwdMnO6qfyQxnX9+a1tCsB6+WE3GcdRkD0J/6sK/jI/nzsB+v7501eeoTawVTlrW
-	HBgDlNBtT6kmyYolsi5U77sCp6xLrgxFerZ4+kcCPEqQoZC2Jegkcpz+fz4NVklY9o4RxZxlNih
-	5ZmhhXfZ2UEbEJ9ch2sNzCuxgm0xwivP5ii0LxRioS12ZkCk4nzDVMtqqTAbJQr8c/eOs7hJdwF
-	5KaWN3THf6WRje6p2TfDVqyzlmZKX1WmDjqU7/dh6lE/QwItzCZkjergVWDVnBxXOpckJa3hzZ7
-	VA/Lt5aiBP65lOnJEfUC8PgvZbDlV3oajLd1my+kRihviH1Dx3OXy+FD89/71e3ftCIibcpsu1d
-	Z7taZ35+EhML0IAhN8Vfdfz1A2MyAmq31VIT/Q2/JU3guDYHAkMhhPr5QtClR5UNfsoUScB0R3f
-	LyMmZOgp2UZTthpvGxy+6CkyDg5JUqZyFpZ5UiWzda4QQT5FFQsaFpkFrAU3OuTqa+yPa1dCB1G
-	1Y/z9XNBOd2IhJX7ypjeDKHHoK/GQwoQU2e5gDSGwb2ntd2onwToFD/zRf2HWwC+lx1CQoa2bEn
-	Rnl+M4krJ9rbNz
-X-Received: by 2002:a05:6820:2906:b0:714:b1a7:fc04 with SMTP id 006d021491bc7-73ac8b1106fmr17490090eaf.86.1798524019400;
-        Mon, 28 Dec 2026 22:00:19 -0800 (PST)
+        bh=RPooRXC2w9gaOO5FlVLgfktPUQvtdJ+zCD3Oe6DRVRU=;
+        b=KQUZyWruV3z/aAP2FFa6foyUzmtWEqMwHYKQWg5LCm47M5cozLu4UAgcchLCdYNhf/
+         fH5Erd14fBTr4HOvLZLYt8WbSpMTIQNH0ncLNg5wvd+xiirJX5x8C4zqCd0iqHND/RF6
+         QQ9Lr2yUis5iz83IlEBsknz4pbeY7Ahud2G4s2Z+sL7xk7o1yybFI/6/XPbS3hk7zlFV
+         qHXMjlrZvXL2dQWe4FOqftkFpxbKlA2bOZt11gx8m3UFmumUdoKHoLJKIvyb6G6sdz+Y
+         7CfcOYjoVnUxcWWPz9QnpiJQvuXg7U97SwLf3+0jtl4Y6/PdO7qzx72BlysfQoblzUnp
+         6NkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798524021; x=1799128821;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RPooRXC2w9gaOO5FlVLgfktPUQvtdJ+zCD3Oe6DRVRU=;
+        b=cYF/mA9UygfbAIn0tqU89sM5sTUqsqrHjwfCVbYdIQkd5gRaBOCS/CN6NCDGAR4SoX
+         Si9BMSU9o6Ri3/SmEgguuKPT2g7pAjdsV/ZHsOqCCHiUCgHNM7Uyc2hoOk+n4n8Koprg
+         f7WXeDWDdDLLMz/i5d8pY8Cm79zPPu8uunueF+R4xmo+gxDIakerxQa8/tyl49/CXA9Q
+         xG9kn3l7y4YS1mywtciA7ytLeuNVixPKNc4ofgjgbT0KGIGC5ht/xyV5++tva7xmQr7J
+         263zu37GyeE3yWWXadauOGiOqRXNvvVvDP5P7plvURWYPyceq2SOPIsk/sb5OJ71pZcN
+         OZ7w==
+X-Forwarded-Encrypted: i=1; AL+hErGUO/ER2DUL6KAbd1apOY/VpRWaVcgpST8XD7FOlBX+Dvp6cWnjbc8SY3SK1qim5GGBnlE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHe0gshvhtOJc7MW+akIApdb5Q9DjEJ6JtmK3YsSE5ZWv92ZyZs
+	6UN2a8snFIkJzKVg3t++frSMshPVWJyXRBb0cR+eGkk2gbYzk4iOL6lC
+X-Gm-Gg: AZFdTZfmPw36HdxHvMvgevXCqisa8c6W/Y+sDY+C2v0JouZi8K+rQeMcOywFpHV1gvq
+	UIX2cLCRjY50d5pWu3kjClGePwkVpDBp5M0FlXwKj/rQnKpYTyS1onna9ksrIOZ87D3da13ReJm
+	hgPv8vAhGffCBFZb6A2W0qgqop+7+vqkWqjpgjZEImTeMnVNGGHFXZgYk7ACE2AieL+Gqoc9h5n
+	DkX20wroLcV54kz8I8cbtMwaT3LGIf8lsYo/MGQ7JPl+m7viS6PS0ijS5aNqMspQwMmlnb3pGnN
+	zmYFRs+wTMzo7PI6TnsSb6pL/xhGzWA8RsZ2/858GlNecS1rJHstFq+yRal4JL+zeGpdVYX9lbS
+	rAeo//7pvOw5V8TIngxQ+IbSRMs50P1TEwe3rtu06+IxxAH/iI/LPQ7nGU+1v8TJ/AC2pM5501l
+	HWLm0ySI//3I+2210VDIdBxeSq7qX5gPgBIYUILgrugliCMo7sOIpuotkIiZbJoBPgp+MtdRW1i
+	75k9quTg2boFIoD5Jk1IL5/z0NhuR8+mR476V+lqK6MduKYqmv0nToIKlXXiI1kuhn/s1WjYizB
+	Lr3mI0bovlSu40TWowQ6HOjQKzJjda5CHzy4g+agjcXP36I9BKAK0BOZCMYvsA+b2TQiqemsF4g
+	WAzLoNBF6ECc5ebngGSs1Ve0a0ZtD2lcTiqn9salQgv3s/a05vFaxMi8HflIBXWM6kHAUzwfYkj
+	Y/9wcZNVM7C14c
+X-Received: by 2002:a05:6820:a289:20b0:71a:f794:49ab with SMTP id 006d021491bc7-73ac7115187mr12537399eaf.61.1798524021623;
+        Mon, 28 Dec 2026 22:00:21 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm22719018eaf.2.2026.12.28.22.00.18
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm22719018eaf.2.2026.12.28.22.00.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:00:18 -0800 (PST)
+        Mon, 28 Dec 2026 22:00:21 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
@@ -88,10 +89,12 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 0/4] mfd: Do not leave handlers installed after a failed probe
-Date: Tue, 29 Dec 2026 05:56:20 +0000
-Message-ID: <20261229060013.3907266-6-oss.patchbox@gmail.com>
+Subject: [PATCH 1/4] mfd: tc3589x: Free the interrupt on probe failure and remove
+Date: Tue, 29 Dec 2026 05:56:21 +0000
+Message-ID: <20261229060013.3907266-7-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229060013.3907266-6-oss.patchbox@gmail.com>
+References: <20261229060013.3907266-6-oss.patchbox@gmail.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -103,35 +106,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Four MFD drivers return an error from probe() with a handler still
-installed: an interrupt handler (tc3589x, db8500-prcmu) or the power-off
-and restart handlers (ntxec, rn5t618). The handler then uses data that
-devm has already freed, or code of an unloaded module.
+The conversion to devm_*() dropped the free_irq() calls but kept the
+unmanaged request_threaded_irq(). When adding the child devices fails,
+and on every unbind, the handler therefore stays installed while its
+struct tc3589x is freed.
 
-The patches do not depend on each other.
+Request the interrupt with devm_request_threaded_irq(). It prints an
+error itself, so drop the message.
 
-An LLM helped write this letter and the reproduction tests, and run
-the tests.
+Fixes: 1383e00f79a7 ("mfd: tc3589x: Use devm_*() functions")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+Tested: after an unbind, /proc/interrupts still lists the interrupt
+before, and no longer does with the patch.
 
-Patches 1, 3 and 4 were tested on next-20261221 with KASAN, on the QEMU
-arm "virt" machine with test-only fake I2C devices. Patch 2 is
-compile-tested only, because the driver needs a db8500 SoC. Nothing was
-tested on real hardware.
+ drivers/mfd/tc3589x.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Yuho Choi (4):
-  mfd: tc3589x: Free the interrupt on probe failure and remove
-  mfd: db8500-prcmu: Free the interrupt when the probe fails
-  mfd: ntxec: Register the restart handler after the subdevices
-  mfd: rn5t618: Set up the IRQ before the power-off and restart handlers
-
- drivers/mfd/db8500-prcmu.c |  9 ++++-----
- drivers/mfd/ntxec.c        | 18 ++++++++++--------
- drivers/mfd/rn5t618.c      |  6 +++++-
- drivers/mfd/tc3589x.c      | 11 +++++------
- 4 files changed, 24 insertions(+), 20 deletions(-)
-
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+diff --git a/drivers/mfd/tc3589x.c b/drivers/mfd/tc3589x.c
+index ca506c157bde..ae9e72f4f455 100644
+--- a/drivers/mfd/tc3589x.c
++++ b/drivers/mfd/tc3589x.c
+@@ -409,13 +409,12 @@ static int tc3589x_probe(struct i2c_client *i2c)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = request_threaded_irq(tc3589x->i2c->irq, NULL, tc3589x_irq,
+-				   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+-				   "tc3589x", tc3589x);
+-	if (ret) {
+-		dev_err(tc3589x->dev, "failed to request IRQ: %d\n", ret);
++	ret = devm_request_threaded_irq(&i2c->dev, tc3589x->i2c->irq, NULL,
++					tc3589x_irq,
++					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
++					"tc3589x", tc3589x);
++	if (ret)
+ 		return ret;
+-	}
+ 
+ 	ret = tc3589x_device_init(tc3589x);
+ 	if (ret) {
 -- 
 2.56.1
 
