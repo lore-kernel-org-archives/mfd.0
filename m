@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620378;
-	b=p8aN5VQ7IK9J1kSYtfho14fRijz0k868E3b1jECUjgMHnCIXBBOmzk3mf6J5Usdpwx+0
-	 SvEy7/q2VJbf4Ipw2Mbch0tt3FLLvpxTllKGG+we9NXQ+GZiFOQwThg40En9tztcS/8wt
-	 U1QNn9KRN8PfUodC0KrnzUcDEjI5+lS5XIFt9XwxTnM6L8pVEf7hoHEx1cy1XKgiKQIkw
-	 66kMq8XFf7uwGy5GuzZG2fx6nRn6aXtV+u30WlHU+85j9YfDR+xb/+smd/5Yt+5nVOKJn
-	 O6+XVH+aAUEfYSctxLzTp+fdtlOOCDyruAnSPNewFLvSpMuRi4V5Yfq3zPfxet4hYgA==
+	t=1798620774;
+	b=b9TfmNNzse7ua76N4N6kgozavDVjCRldl7XrVD7gTF3Ze+k//IL/KjY0gx2HQuFa5uvj
+	 UypSUgoMaHOcUWAemjHs9p59SC5/SpHJSRj4F+kwx9PWqDgm2QBYgya5OG4FPsakyduFE
+	 LKeYObIeBprsZUbRFE2Me277ZCIlti59vEMo8upIowlSIJfdvwrLWJ4DTHZFzPFpf+eYj
+	 bJvPh4fjLW5taTzqF3kffnXShbeEtYgEmAzoFuk+QKkEvAl9ajAQXY3I1DMWpShx+bwWu
+	 hTC7EQEkc93qJYqP8/y+rTS7yhBbNwEUbfgTJISMi7bMcSbexYICOnFcDTJedza5XDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620378;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IN0XLpWz/d89dm5SZvVfbqenjzubuqnHcXDomuU2UNE=;
-	b=0yGm4OWyVSbhtI3mwcAeNZdBV86zCRfQLC0yUM274/la+NF7AxKZqWKPiKf+06sm85LX
-	 lR1MO891GixQPeTSdFvaZ4VB344DOzEyuJgwKs2kS7uf8in9bKONZPgg1dwBkoIq7AnRZ
-	 Dk4JYeV/+GklpQvsqRRLFKnHY2K38umEXtjl6bHZujARzgfUoLCUmBAILJcOf+xMTEUZN
-	 LGL9RBxkIVNpRj2wUMnQqEMkxMdWggJyhEWKeJWHkDRO9uq6D6d06KMXw1Ly5HH1vs8ei
-	 IfqrNiFYPQgaj4CrvB+SgNCRnZDlvlWcd/1L4mftO1N6E6yof6EdiUmh+njSgOxhYEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620774;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bKTvv2mos24lJwtg8HVS744gwyuSYudoKEi9iYtZw1Q=;
+	b=qxshsu9Qd0vZGLEGnVYwbMjV1BwsCxQhHqoFjYm/+jQIDCYxsko8ub2aoK0tNlHn4pW2
+	 aq/KY379NdmvwxR7XaSfue+9LEZiVmdJvG5NECKSCsbUMXPvUHos2IWH6ZMPnoZ52kIGW
+	 P9W+8+L79X/PPBmD4kD6BtWKPC/itK1NJtL1vXddkW+q7pvbZDxbNCY7D4mfqT2o0S5ZG
+	 Pqw+l9ksMDR5Q52/QwmA60187U6msC50tot4nV8M0ncYfPvnyoyXd5gec5qx51DJQ/vKN
+	 rojWck9d4fLnWPHoAiusliDF4Qsk/w6g5p+p4YwLYx9HN01HEKNn694KD/cn3E6wl2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=erikinkinen.fi;
-	spf=pass smtp.mailfrom=erikinkinen.fi;
-	arc=none smtp.remote-ip=172.234.120.78
-Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyO2cNbD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F46606A696
-	for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 08:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F46606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 76AD2200C7;
-	Wed, 30 Dec 2026 08:46:06 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	ChiYuan Huang <cy_huang@richtek.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	ChiaEn Wu <chiaen_wu@richtek.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 1/2] dt-bindings: mfd: mediatek: Make the MT6370 indicator optional
-Date: Wed, 30 Dec 2026 10:44:38 +0200
-Message-ID: <393d7461b7cdc2d3d85d5c48e870bc937ab79643.1798619643.git.erik.inkinen@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2463F606A31F
+	for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 08:52:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyO2cNbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97CAA1F000DA;
+	Wed, 30 Dec 2026 08:52:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798620773;
+	bh=bKTvv2mos24lJwtg8HVS744gwyuSYudoKEi9iYtZw1Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kyO2cNbDvBwY/mwdDGnRmP0z+IAnf+FZ2RGvUqmXAV6vwUDxZ/fTB9zLsku4ma7mZ
+	 Eox3x8NC/R/+qYDf8ufM7LX9NOtyB3DKsMSy6UHKX+MTiZE5BKr+Nd6SMQ0zCL4XSe
+	 YTvSQplMywdxBJUDPKQXvFRAHoCfu+VuDl1OkX9G5luP1N0nIZMDrlPYaQ5sSPENXm
+	 KyIByozuHBiGkEAiiTnYKA0LOm18ImJVLPVaahkDPj8eDA41oqErZLkEp4Wroz0r9g
+	 6LNRclHVhLJhE7Q5EY0cV3mXhclrLSdcwThALDg80TauTg0DPRKV1hPX+iwupiQMOE
+	 Kzud18VO71GcQ==
+Message-ID: <sashiko-outbox-292527@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erik Inkinen" <erik.inkinen@erikinkinen.fi>
+Cc: mfd@lists.linux.dev, lee@kernel.org
 In-Reply-To: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
 References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -62,29 +59,10 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 08:52:53 +0000
 
-The Volla Phone and Volla Phone X use the MT6370 flashlight outputs
-but have no LEDs connected to the indicator outputs. Requiring an
-indicator node makes both device trees fail validation.
+Sashiko has reviewed this 2-patch series and found no issues.
 
-Allow boards to omit the indicator node. Keep the existing constraints
-on the node when present and leave the flashlight requirement intact.
-
-Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
----
- Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
-index c9574b243046..abd498876f14 100644
---- a/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
-+++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
-@@ -104,7 +104,6 @@ required:
-   - regulators
-   - adc
-   - backlight
--  - indicator
-   - tcpc
-   - charger
-   - flashlight
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798619643.gi=
+t.erik.inkinen@erikinkinen.fi
