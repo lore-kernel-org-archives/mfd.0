@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659687;
-	b=of+B6evSQ4V6Q+PUJpQXgoKHQ154eRLKmaxvy2TJOTd7NVj4TPrMlq1m9OTY0jWabTfA
-	 rUf/0r3/SuBYR+LLRoSs0lAM8fE9ysXPs5NL5oKIC/6JMOmtaIqKGG5Hie8+cUZyXuTjX
-	 cb6hvaALnmsSVQXgnjskoqcPNe5QrZL0ZRSp9GPi4JHBIT5QEk/00Yx9ZSL05hB4QJ81K
-	 T0qBQ1w1ZehPgm38B8nbgJYF9wrYDvvceNgUXU29Dt8hlmYhhm9xAW72G0WKsStORR7W8
-	 XoInSUxIHDwnfGQjDpUck4ghat41JVfmi0faHt5tn8Rbc/y8FYlRUoj0LqvTtpehdTQ==
+	t=1798661012;
+	b=adGsxmo8Oxd4a4UVcNt+VlJ6e67u7kzAGjWNT7s5VwRFAazvsr4+OXib4WFqS1Ret5fR
+	 hYGjKFJ2KQyD+lUUguG4KVxjaOpt1AtCWLpmwkH165MLj/z7vs7xsXZRFqt5yY+n/O4fM
+	 102JsQf4UJd3T8xo4eNwl5ny+vhUO7MaCBw6I8WTzcqXCM9qvwCQ+jt4NMIym/EWJ/z1z
+	 bk6f78Yby/17YfAd0oqqOebKOkWC1lvCdudGH2xdgBTdaNTx26Ha7WtpVLLlr3DFShqQJ
+	 22ADg2tvIRJTkNfwmuYihG/0YJwSHrDaYYzM3oj6yFG60r9mNbnJ+Ha+eoWjK2dYkjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659687;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fuEq3FPSgoYTrf45/9sIjAK2ponL+OecGyaETGTb8u4=;
-	b=5TmcQezt/VGt95d38mLN8OicrxDlcQRdUDflH/cphltht4yjOs2+CGg5+rmyIeeUIMwl
-	 LOmLDT+2KrshBntxTYE3tLY8fPHgeuV8mRMHF82mWkdxvxDvEAi5yoaaddlWZtSqj7SM1
-	 Zv3nubvGM6456BcKogJkxL551L8/q+FVvq2D/x8iHSHVobuVcYUVzpH6QZWJwS0ErhBtE
-	 +G79aov5esaOBFJrikQIbC/PknVsCSSQ7X9vCcAzzEE5hlmbqlJZ8oSKK40uAs1qvRyIs
-	 l7Q3N+z9oBAUYSdWlshQnR3nNZBLQSD+W83+zcD82oHC+/mTgZN7eN3ng+cAn6L3zmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=LHBskznf9T96FpC7sZpuQJV8egByQU3WS3xFcegaXSs=;
+	b=nInFz3lTDVOYhlJ8/dZpUS1YqWOL+KmtxvMKG/O+DLiyD+zNnb9H9yPg71DsussD8QwG
+	 mnQ2hgtGmU38df704foRGsCNumScvegGUwq+uEX2Ed4hLAcL9ygcWC9Ln+oAJomE2az3+
+	 maUeB0YVu0KjpZD/VmHd5d8kWO0mZbJY96Z66Mow/TuV9kfu1CxKcyg4dO411w9wTrhP6
+	 5tcLrRhuy2LxxaMUF/lQ/PQPRW1AUDXdMa7m8dONZmOdF8MNOLZ9ehwpmCFqO97/JeM3q
+	 hZHwyh0ExzJ+Fd+3K46mR17JSbo6KW0BOLtv609Wd5bwwf0hglg0MlEwQUHHXXfANQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyIuw3Vq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=WftQsEqU;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B1CA606A68E
-	for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 19:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B3E0606A684
+	for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 20:03:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B3E0606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyIuw3Vq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11F31F000DC
-	for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 19:41:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659686;
-	bh=fuEq3FPSgoYTrf45/9sIjAK2ponL+OecGyaETGTb8u4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PyIuw3VqpGN8T28E8t+HcHJfAu9PwlEx+KfLil61qKxa39/gPdh6la894zUGeXw04
-	 3pCoWdYIbPxkE80mSK+7MNLYuvMEDpI9wl6UdRfXn9QW9Dx6M/d9KqtgAt8uDvj61p
-	 dk1MnNzw3lCp0Fzr8/Hc+Y1E8exGevSbu2tg0+6xwtdwovlt1C3/PCcYSpXP/ruhL9
-	 fIIp9mqmsS3wcPA2kSjBwalAkYfMghSEXS0yViM0d2Ifw3q3jZO8xeLrkXGhhTWiKD
-	 iuGmbKD7ruROCJgcpV6RvMj6uN+tTKrqFm1hwvccT/Jvg/FVEcuQrnDBcLFlDvYMOY
-	 LDY0OYjD5b6QA==
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so10512131a12.2
-        for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 11:41:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE3Z1RaMNDA7fiY3IzWUHBEodFHeja9Co8lNIJp3U7kHEHWnBpAX74e1iKWNDYHsVuGgQQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHlqUL7m9I+rpCPkxgMHnuX4BKai9++p/i7N5Rt4gXESQ54+1LM
-	0ACmUPU1TP27mTikhYHUf5hwJDVGYjWZL04jc+jsmnbG7XSi8pOKQebgj7pVtJdIcV5Jh6dlaZc
-	iFwItpg5kgozBG33cU7x28tWJZp1c9g==
-X-Received: by 2002:a05:6402:5106:b0:6b7:8ace:4be0 with SMTP id
- 4fb4d7f45d1cf-6d2fed37720mr14120749a12.15.1798659685409; Wed, 30 Dec 2026
- 11:41:25 -0800 (PST)
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=WftQsEqU
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id D438FE832E2;
+	Wed, 30 Dec 2026 21:03:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798661010;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LHBskznf9T96FpC7sZpuQJV8egByQU3WS3xFcegaXSs=;
+	b=WftQsEqUc4HE2twXtlsVWpjl1z4sP6zHq/wyMRcDPq0kT9bPco93+U9crVG4WNHfoNItU/
+	wkD0ADowbubtJU0fl3qA/XRS6ZHJzFKa+Ik/tzqRAR0nGRn/3BaiVim0pYYpXZ/w3raIq3
+	TFXz/gKLhct9GHSnxPsk0XyCocIfMXRS1LmjNDEKtj2u7Cp2TdNYhl5Z9WQqHht7AFA0n4
+	Y4LaLZmhXBRd2CcEoEbKQjlI29MHhnyiXwk8cul4i1U5R8dGXNTs2EpkhzWklE2Q+b+D2Z
+	t4r7H2zs9XK+r2CpMvg4gJ5zWuIU4TgfnwUVGlsxetxh2uVQIi/4xeyAYY6HTA==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id 8lG-y0JGP729; Wed, 30 Dec 2026 21:03:30 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 30 Dec 2026 21:03:29 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Lee Jones <lee@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Manuel Stocker <mensi@mensi.ch>,
+	Bevan Weiss <bevan.weiss@gmail.com>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-watchdog@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/5] dt-bindings: vendor-prefixes: Add Hasivo
+Date: Wed, 30 Dec 2026 21:03:04 +0100
+Message-ID: <20261230200308.1903379-2-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261230200308.1903379-1-github@szelinsky.de>
+References: <20261230200308.1903379-1-github@szelinsky.de>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,43 +87,29 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111-dtbs-hisi-v1-0-6c9f5f80716c@kernel.org> <6B0934D3.3020302@hisilicon.com>
-In-Reply-To: <6B0934D3.3020302@hisilicon.com>
-From: Rob Herring <robh@kernel.org>
-Date: Wed, 30 Dec 2026 13:41:12 -0600
-X-Gmail-Original-Message-ID: <CAL_JsqJ361PdokW76ZSACZKWYTYJ2_yLYTqu7Cx2iWDXAKyFUg@mail.gmail.com>
-X-Gm-Features: Aa3M54p902_7e0LTZmndDwxYEcGAKMHHbbgedjRA-lloEHDoXVMUTK7bKh5CGOU
-Message-ID: <CAL_JsqJ361PdokW76ZSACZKWYTYJ2_yLYTqu7Cx2iWDXAKyFUg@mail.gmail.com>
-Subject: Re: [PATCH 00/12] arm64: dts: hisilicon: DT warning fixes
-To: Wei Xu <xuwei5@hisilicon.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Lee Jones <lee@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guodong Xu <guodong.xu@linux.dev>, mfd@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 1:44=E2=80=AFAM Wei Xu <xuwei5@hisilicon.com> wrote=
-:
->
-> Hi Rob,
->
-> On 2026/11/12 3:40, Rob Herring (Arm) wrote:
-> > Another batch of DT schema warning fixes for HiSilicon platforms. This
-> > fixes most of the remaining warnings on HiSilicon platforms.
-> >
-> > It's best if the whole series is taken together.
-> >
-> > Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
->
-> Thanks!
-> Series applied except the patch 02.
-> Maybe I will send the PR in the next cycle since the patch 03 depends on =
-patch 02.
+Hasivo makes managed Ethernet switches, many of them with a Realtek
+RTL930x or RTL931x SoC. Add a prefix for its devices.
 
-Sigh. This should have gone into 7.5. Without patch 2 it just causes
-some warnings, but it's still far fewer than without the series. And
-IIRC, Lee picked up #2, so when everything is merged there aren't new
-warnings.
+Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Rob
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 3dbc42c2ade9..4726e348c852 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -742,6 +742,8 @@ patternProperties:
+     description: Haoyu Microelectronic Co. Ltd.
+   "^hardkernel,.*":
+     description: Hardkernel Co., Ltd
++  "^hasivo,.*":
++    description: Hasivo
+   "^hce,.*":
+     description: HCE Engineering SRL
+   "^headacoustics,.*":
+-- 
+2.43.0
+
