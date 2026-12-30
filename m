@@ -1,109 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627693;
-	b=zm0BSZ/v73zRMU/DvSsbHCY3LzCDVsT7Kh1DcEOqb3SSROz4yZsmj4mi+Frw1leZIRLs
-	 v9j409k2pBPWheRVmw4Iz3lBHmwy7fKzbpHGISGeqFsLM3D33G3TmVC7B9tqrwM27cfN9
-	 GXNjEr+KkX4Kf1abNtqCwaGRYaJskHOgsEcoekSWUCki0tnTfvIquHlg42lMFjXQPiuiN
-	 CIlbkY2G9CyJ5q9z8nD5kItoFdxC7WTEG9/IiK4u6+O6QJmmXf0XCKOVxy4XsLhZfX2Mb
-	 pi7dN32ZsExms7C/5apzrY54J6c5l3K3S2vfjCNzJ1TZoX1b5DHKaiwycYaCXXqcnoA==
+	t=1798631288;
+	b=YcIaQvmuDohEoYDMIBBrzZOsckbxTPavrhOluclMYgLYjJ9BTGD8mecOkYhAuJ4y7zuK
+	 pLM0fiJlxlo7YHTHjVUAVgGlz7XvCJxWy8TTFpN1lJCmS+Qf1yFYEbibTbX9+G5PI22QC
+	 pfO1ktz9bqPb26B1qRZkDLcDMCbBNMNxUolI/JXWlpx/Wqb9l1DskaDVUG0wG984T4OBY
+	 CjPzI6AqHH3vSaTz7+l00bYb3ZnVvf4s6iZnEh/nDqro9ZA+ewy0ewrCEFkDhJhVK634o
+	 xbIz6oQ5bg7Xu+ZrcfkaIKdh60GqT+DAcjYsJ8yyOv7+eR6MDWK5wp/ykqF0psJOlpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+05Xrm3CEx2qGjZLeEJdjoFgWRLL9GpKaAxu4hUDDv4=;
-	b=LOXRpNyUfDu8sGzFeZ5dJkh6tQ+2auU7U8tqpCn+7UTOpXbfu0is3npg9HoZrXpyWjnk
-	 5uBE9IAc2cv+3MHin3m9wvCilC+vOtwRp/s4PX0QKnPgPoiJ6GJsA87DK6WTedlprLbav
-	 YesKrgI8hFn8wzosKC22rmZXcQXqbOdnNR0czcLvjf6neBQsIdsU+y3mtZmkk9QcuEViO
-	 FOy8ZM7eX/dVTHmRleskWKksk4vsfkI5TkCBTWlW+X0IkWe5U0Mgg38Vyk9cM+rifJ5xl
-	 eaYf280NG9GQ/LeWrAHg9ZltR9JORbhHiIN87/yikfglMRk5CN2wxrrBrPbHhFycGeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631288;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:Mime-Version:Content-Transfer-Encoding:X-Mailer:
+	 References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=CrKbluZTeoU4i+/3LeuKDZyj7DqDK1fdFBIfmTAXzjQ=;
+	b=sDZ6mtS0/5BKnAIQEeeMSCVWmFUXCzalcQvOFWylRZXa+zxhw7VT7/jqoJQRSFovmZg0
+	 7hzPOqwDsGw9h+ZhbPBprxR5pKydBvXYibSLprVT2DYRhcrivh54OiipX3M1LzYSSOtkc
+	 CpPlCehoUaKhiNTwyVduGx9NJ9T7bQEZxWcSUvVq38YbNmdjFHd/Vk8Ym7d/5skHNpfr1
+	 aJ4lKxt3PcAp2LDpwCej48thB/Gu641CDUpWEwwNTQ+vDeo6/oSxToVcxOvp+d+/Kigrd
+	 P75DnCtceC1L8YlHS9pAF4PlPWmrEzWl5yZ3l+NCfsUaxwLqX/iS+rhRgPIAzVP8ZoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WldaF5au;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=sic8+ZwK;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC19F606A31F
-	for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 10:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC19F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129B5606A335;
+	Wed, 30 Dec 2026 11:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 129B5606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WldaF5au
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa42d64daso11877236eec.0
-        for <mfd@lists.linux.dev>; Wed, 30 Dec 2026 02:48:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798627692; x=1799232492; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+05Xrm3CEx2qGjZLeEJdjoFgWRLL9GpKaAxu4hUDDv4=;
-        b=WldaF5au2mpasGuSOW1uQqPj7jEAqrGeRxYVjBEGGti1gHoHJSJpXS5WvxM464FGEU
-         HK7jp8rk5EbM1mODp2kx53mXuRZqEAxgDkhUljWG5paTni41T4Sajdped1bHXuYzQjW+
-         grU+Xo4k1AE7JgfU6pmGj96VfsFsG7XfiXqZMxF0JMph1QxZLR0K/UaZSuuQN1m/FMlT
-         x5wmxXGXL6AtKFVrhOCWdwsAMkBqO1mTzat5bJeyr4U/TkTCaKepUfPVblrrKr9C5pM8
-         m3Hur7XdfYlTjZ276lOFRLZXbusFR1thHnh6VkwZgn9vLwSSLnJlRhexMTqknVry2Tko
-         vn5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627692; x=1799232492;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+05Xrm3CEx2qGjZLeEJdjoFgWRLL9GpKaAxu4hUDDv4=;
-        b=Pm4bVJWYgesaT4zzDaTv2T5MKR0sfuO4AwQ6j9XiKQoWDKCeyPYVeYGA7Pio6hrYzh
-         mxO6KOuSfcP4SftrTCTywtjGYpTJa8P+k+jXFK5SkQuzuRTiLdxqzSgSvyyKqL8E/Mc1
-         01w0Uao1JL9cRhCrZW/hQHznYh6xZfmg2BZCgQGUaSNFokWXMQU6nYK0jn9B8QlvavZq
-         UeJY0Jh9bTni7qDTTKbTq91dDC4p0GmwD5BpM85TFxVgseTSs9jdaMmdLGi9/q93H0Rn
-         F1brk0EXXZeQMXxuAxa8v9DCuToz6z3pl8fm1oafRwVN2dyw8dUQS7gVZkcQ88BYptwy
-         j6PQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1c4JbKdXzUfnWj64a90NcdK8P3IcWNjnOP+NoF1wTPVsJ6Itgy3+biEaQdtreh6fYNfQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFwuOxVumAz+7TPVpG/xC6PbWP/y0fika2J/jgn/KjPH+kue09f
-	G+ZIXkZNQzjlBX9XAzCJzCVa/7irJMlJAw2j2YTMgU8KX8vFNqIkK4wT
-X-Gm-Gg: AZFdTZfjUfF4OwMFTpGR0cjvve26b7cLguLXTRu2gU18bCxgL7/Wk6Aw/nJua0zVmLi
-	XDe5teP5fCowHUnG0gpOCOrGEd6k1Cl6Ip7lMiuBV76MIC5G332MwBu8cYpL1Ngq8d+ZneZ6bEO
-	85OxvXiJYcpqQ9Shj4K3nNd+ANQo1jcVIkq8KGup2b6FKwKzLVsYf1cCxCNoR0pIPgu2moWGGSj
-	eVcx8udgGQ4FhHEQyEixTYtkygNEDxgJul/QKodoxWC5lCBSlYItzjSNJlKShKVvRU7htP2QTkx
-	zLbY5L2ecYa4B0VCd1lgic0xEBXi7i9I/dV3PEPoQ+dH69Ea6gQ9HZ/SM83XfnR+cF2TW6pJD4h
-	CZWd09c/4oY633UnqBpYh9PM24yxzAQqB55qTJaa7dSc3s06hBl1wGab5SPItGeXoOpdJZWWPgI
-	Ug2M0/3saoCZIycRlHOFMcm6/qdmT7wXh42s/exlZo4srabxxC66eOPtFCdN+YvOLEyO3sgHSF9
-	haAC/J8UN/+Iiee9jh1fh9IWe357N89d7W1FsdUpH06JM7Covi0D1EtUBgiWPySRvAR31mFBSwE
-	yH6pPrHMQl91+YGQSYvT0JdlzQJYWqmcZT+Q0RuKJylwuo4FwzSMpVLi88EJ1VADnvogUT1QQGe
-	7IhKTkuhkHn8PZagS
-X-Received: by 2002:a05:701b:4506:20b0:1b7:7c3d:5521 with SMTP id a92af1059eb24-1c9b7f9c489mr25453010c88.15.1798627691699;
-        Wed, 30 Dec 2026 02:48:11 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm97859539c88.7.2026.12.30.02.48.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:48:11 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Jakob Unterwurzacher <jakobunt@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] Input: rk805-pwrkey - enable the wakeup interrupt during system suspend
-Date: Wed, 30 Dec 2026 16:18:03 +0530
-Message-ID: <20261230104757.11546e813e24-utsavbalar1231@gmail.com>
-In-Reply-To: <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
-References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de> <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-1-cb12621c1fb4@cherry.de> <avUGEQhSKlko0Fm9@google.com> <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=sic8+ZwK
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jzpH11VNQz8v0t;
+	Wed, 30 Dec 2026 12:47:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1798631277;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CrKbluZTeoU4i+/3LeuKDZyj7DqDK1fdFBIfmTAXzjQ=;
+	b=sic8+ZwK2DSlNWsCbLgopndS0FksbrCDl6g5pU5Szp4R/J3x1YsCWk/8h+ExlgKyoTlmSw
+	c+Slgc9TJx3yIPWdWDeepqxMWrdFdVfpDxyQdy4/cWHzB3MMNnUtH3g/y9x7vOw7L5pZg2
+	7JY4PlCK8eakMoGKAs1WTdufNCrI2K++u1jjwTY7Bo0rWaacIwRrEEW3BZl7vuLahogTOf
+	eiRMVj2h2H79m0BuKePu4cncF99xrAL+TkA9fjrkjfhsnlXrPq0m1OlZ75SyzH0ECrmcYC
+	Mv/oGyYfV5ZpEoKjSTBElaakE+I//H9weyf8kwsR4Biv4CjKfUpoqWgQ807qpg==
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 30 Dec 2026 19:47:43 +0800
+Message-Id: <DNY1KJN3AJ3Q.BZDSK6204H@mailbox.org>
+From: "Shuwei Wu" <shuwei.wu@mailbox.org>
+To: "Inochi Amaoto" <inochiama@gmail.com>, "Shuwei Wu"
+ <shuwei.wu@mailbox.org>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Chen Wang" <chen.wang@linux.dev>, "Mauro
+ Carvalho Chehab" <mchehab@kernel.org>, "Philipp Zabel"
+ <p.zabel@pengutronix.de>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>
+Cc: <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>,
+ <sophgo@lists.linux.dev>, <linux-media@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
+Subject: Re: [PATCH 2/7] dt-bindings: media: Add Sophgo SG2000 MIPI CSI-2
+ receiver
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -112,32 +76,280 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: aerc 0.21.0
+References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
+ <20261228-sg2000-camera-v1-2-f5e7c5b5377e@mailbox.org>
+ <azG7gB-h3DXsCGtY@inochi.infowork>
+In-Reply-To: <azG7gB-h3DXsCGtY@inochi.infowork>
+X-MBO-RS-ID: af99cd6fe6b9a085558
+X-MBO-RS-META: yycphxaqfd4kx8y7tqugkxaux7h4oxqh
 
-Hi Jakob,
+Hi Inochi,
 
-On Fri, Nov 20, 2026 at 02:42:57PM +0100, Jakob Unterwurzacher wrote:
-> With this, rk805-pwrkey can use dev_pm_set_wake_irq with no issues
-> (tested on RK3588-Tiger).
+On Mon Dec 28, 2026 at 9:32 AM CST, Inochi Amaoto wrote:
+> On Mon, Dec 28, 2026 at 09:24:57AM +0800, Shuwei Wu wrote:
+>> Add Devicetree binding for the Sophgo SG2000 dual-MAC MIPI CSI-2
+>> receiver sharing a six-lane D-PHY.
+>>=20
+>> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
+>> ---
+>>  .../bindings/media/sophgo,sg2000-csi2.yaml         | 220 ++++++++++++++=
++++++++
+>>  1 file changed, 220 insertions(+)
+>>=20
+>> diff --git a/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.=
+yaml b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
+>> new file mode 100644
+>> index 000000000000..ad99a71934d1
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
+>> @@ -0,0 +1,220 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/media/sophgo,sg2000-csi2.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Sophgo SG2000 MIPI CSI-2 receiver
+>> +
+>> +maintainers:
+>> +  - Shuwei Wu <shuwei.wu@mailbox.org>
+>> +
+>> +description:
+>> +  MIPI CSI-2 receiver for Sophgo SG2000 SoCs with two MACs sharing a
+>> +  six-lane D-PHY. It operates either in unified 1C4D mode on MAC 0 or
+>> +  in split 1C2D+1C2D mode across MAC 0 and MAC 1.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: sophgo,sg2000-csi2
+>> +
+>> +  reg:
+>> +    maxItems: 3
+>> +
+>> +  reg-names:
+>> +    items:
+>> +      - const: mac0
+>> +      - const: mac1
+>> +      - const: dphy
+>
+>
+> NAK on this design.
+>
+> The mac and the the phy must be spilt into separated devices.
+>
+> IIRC the mac can be also seperated. Using the same device abstraction
+> of the vendor code is discouraged. This will make the binding and
+> the driver unmaintainable for newer devices.
 
-Same here with the RK806 on I2C (PamirAI Lapis One, RK3576, v7.4 plus
-board patches). I use what Dmitry suggested:
+Thanks for pointing this out.
 
-	err = devm_pm_set_wake_irq(&pdev->dev, fall_irq);
+I will seperate them in the next version.
 
-Without it the power key does not wake the board from s2idle, with it
-two of two presses did. I have not tried deep sleep.
+>
+> Regards,
+> Inochi
+>
+>> +
+>> +  clocks:
+>> +    maxItems: 7
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: sys
+>> +      - const: be
+>> +      - const: mac0
+>> +      - const: mac1
+>> +      - const: rx0
+>> +      - const: rx1
+>> +      - const: cfg
+>> +
+>> +  resets:
+>> +    maxItems: 2
+>> +
+>> +  reset-names:
+>> +    items:
+>> +      - const: vip
+>> +      - const: cam0
+>> +
+>> +  sophgo,vip-syscon:
+>> +    $ref: /schemas/types.yaml#/definitions/phandle
+>> +    description:
+>> +      VIP system controller providing the per-MAC reset controls.
+>> +
+>> +  ports:
+>> +    $ref: /schemas/graph.yaml#/properties/ports
+>> +
+>> +    properties:
+>> +      port@0:
+>> +        $ref: /schemas/graph.yaml#/$defs/port-base
+>> +        unevaluatedProperties: false
+>> +        description: MIPI CSI-2 input port for MAC 0.
+>> +
+>> +        properties:
+>> +          endpoint:
+>> +            $ref: video-interfaces.yaml#
+>> +            unevaluatedProperties: false
+>> +
+>> +            properties:
+>> +              bus-type:
+>> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
+>> +
+>> +              clock-lanes:
+>> +                maximum: 5
+>> +
+>> +              data-lanes:
+>> +                oneOf:
+>> +                  - minItems: 1
+>> +                    maxItems: 2
+>> +                  - minItems: 4
+>> +                    maxItems: 4
+>> +                items:
+>> +                  maximum: 5
+>> +
+>> +              lane-polarities:
+>> +                oneOf:
+>> +                  - minItems: 2
+>> +                    maxItems: 3
+>> +                  - minItems: 5
+>> +                    maxItems: 5
+>> +
+>> +            required:
+>> +              - clock-lanes
+>> +              - data-lanes
+>> +
+>> +      port@1:
+>> +        $ref: /schemas/graph.yaml#/$defs/port-base
+>> +        unevaluatedProperties: false
+>> +        description: MIPI CSI-2 input port for MAC 1.
+>> +
+>> +        properties:
+>> +          endpoint:
+>> +            $ref: video-interfaces.yaml#
+>> +            unevaluatedProperties: false
+>> +
+>> +            properties:
+>> +              bus-type:
+>> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
+>> +
+>> +              clock-lanes:
+>> +                minimum: 3
+>> +                maximum: 5
+>> +
+>> +              data-lanes:
+>> +                minItems: 1
+>> +                maxItems: 2
+>> +                items:
+>> +                  minimum: 3
+>> +                  maximum: 5
+>> +
+>> +              lane-polarities:
+>> +                minItems: 2
+>> +                maxItems: 3
+>> +
+>> +            required:
+>> +              - clock-lanes
+>> +              - data-lanes
+>> +
+>> +      port@2:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: Video output from MAC 0 to ISP.
+>> +
+>> +      port@3:
+>> +        $ref: /schemas/graph.yaml#/properties/port
+>> +        description: Video output from MAC 1 to ISP.
+>> +
+>> +    required:
+>> +      - port@2
+>> +      - port@3
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - reg-names
+>> +  - clocks
+>> +  - clock-names
+>> +  - resets
+>> +  - reset-names
+>> +  - sophgo,vip-syscon
+>> +  - ports
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/clock/sophgo,cv1800.h>
+>> +    #include <dt-bindings/media/video-interfaces.h>
+>> +
+>> +    csi@a0c2000 {
+>> +        compatible =3D "sophgo,sg2000-csi2";
+>> +        reg =3D <0x0a0c2000 0x1000>,
+>> +              <0x0a0c4000 0x1000>,
+>> +              <0x0a0d0000 0x1000>;
+>> +        reg-names =3D "mac0", "mac1", "dphy";
+>> +        clocks =3D <&clk CLK_SRC_VIP_SYS_2>,
+>> +                 <&clk CLK_CSI_BE_VIP>,
+>> +                 <&clk CLK_CSI_MAC0_VIP>,
+>> +                 <&clk CLK_CSI_MAC1_VIP>,
+>> +                 <&clk CLK_CSI0_RX_VIP>,
+>> +                 <&clk CLK_CSI1_RX_VIP>,
+>> +                 <&clk CLK_CFG_REG_VIP>;
+>> +        clock-names =3D "sys", "be", "mac0", "mac1", "rx0", "rx1", "cfg=
+";
+>> +        resets =3D <&rst 6>, <&rst 99>;
+>> +        reset-names =3D "vip", "cam0";
+>> +        sophgo,vip-syscon =3D <&vip_sys>;
+>> +
+>> +        ports {
+>> +            #address-cells =3D <1>;
+>> +            #size-cells =3D <0>;
+>> +
+>> +            port@0 {
+>> +                reg =3D <0>;
+>> +
+>> +                endpoint {
+>> +                    bus-type =3D <MEDIA_BUS_TYPE_CSI2_DPHY>;
+>> +                    clock-lanes =3D <2>;
+>> +                    data-lanes =3D <0 1>;
+>> +                    remote-endpoint =3D <&sensor0_out>;
+>> +                };
+>> +            };
+>> +
+>> +            port@1 {
+>> +                reg =3D <1>;
+>> +
+>> +                endpoint {
+>> +                    bus-type =3D <MEDIA_BUS_TYPE_CSI2_DPHY>;
+>> +                    clock-lanes =3D <5>;
+>> +                    data-lanes =3D <3 4>;
+>> +                    remote-endpoint =3D <&sensor1_out>;
+>> +                };
+>> +            };
+>> +
+>> +            port@2 {
+>> +                reg =3D <2>;
+>> +
+>> +                endpoint {
+>> +                    remote-endpoint =3D <&isp_in0>;
+>> +                };
+>> +            };
+>> +
+>> +            port@3 {
+>> +                reg =3D <3>;
+>> +
+>> +                endpoint {
+>> +                    remote-endpoint =3D <&isp_in1>;
+>> +                };
+>> +            };
+>> +        };
+>> +    };
+>>=20
+>> --=20
+>> 2.55.0
+>>=20
 
-My tree also has IRQF_NO_SUSPEND on the i2c-rk3x interrupt, and I did not
-test without that.
-
-If v2 of the key patch still uses devm_pm_set_wake_irq(), feel free to add
-
-Tested-by: Utsav Balar <utsavbalar1231@gmail.com> # RK3576, RK806 on I2C
-
-Please keep me on Cc.
-
-Thanks,
-Utsav
+--=20
+Best regards,
+Shuwei Wu
