@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713032;
-	b=QY7Wvl04vSTgMMJsTwE9r95n0DeXuc/cGgPVS0HUw+F2YQ3CBxezAgWbhVJj1ZEVZlsc
-	 ru4CXTimcvhdk6Y2HCY9O2hsTehM8Dfh1ycvbmjBDSja00fyXuzNk1wu0EK/AinvnLAEw
-	 4gWjNAVrQ0PnAoiqyr4uaGYDE6YEt10Xq8H4pxFHh8IV13iGpmpUWbpUmlNpkVglfZVAW
-	 HGEnjemFo0ImBe2pql6qrReAPLGJkkLozpvUaZl6MQberGwNU90UkwNAB7UaoVnXR6VhL
-	 t4HxCM6SED0TgVKEfhngX/uEUoHiDmDiK8f0ckoQguwHwBdGHoIHShzRndyDNO0/tmw==
+	t=1798713253;
+	b=kjvSJB7tGATI7qlJJKW0fac6GzwW3jzJHRoUljsXjeZ9N2XA2IkcczFPf6JMN1ywTxHv
+	 bk1W7IdPqIE0AtMvCZs6acaLKyRZPpQ4bX9hgLl7Zr5fAgNF1Q3kPJt7FpJxCIxy9Txkp
+	 cbwCJrpdkfk9vottMB7FyE8CY5s8ZvKB8yZiiy98wjydxxX+JqzDkdhBVw5I8sMH0Tgj7
+	 Ow5potqJnNCFtqAVHYggaViSZWXRZyBqtpYahGS7bg1UTgk7jrOjrTruA/XJYR6CuTxne
+	 8bcLZVhd/0a8lnRQFJ3hlh5hsTi7o81d1Q6ahuCAKfPZ7o1WsRv7OMNmhxLh0jjTHTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713253;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Th1SSL6RREHOJdJLTgmKZX734+D0mOmU6wN/W1pMoRM=;
-	b=FRxJe9VI9IYkMWosteE+kHhBuAK+9LSv2SRZthCHK0urf1TPN2O8g+0WAzBA3MAOgqwT
-	 0UHxVNBAnlWLXP//fi/3/HXeW7RVx+eXl6y19HDoLhBvKH9g1dlj30MO+wBdkxVw0y4zB
-	 RCBUFJ+1wbx0uCZtcu3rdJIDo3IxKpWk+zzXy1tpSzKTPYImaoPp4tVEzlJCjAEJqhq9P
-	 lzfRRlBB7pujV6L6ZcFkr48MPFZ9tCgS+d4WXhVo3RDp+0l7zv90nOleZGks6dGqBb7ja
-	 YCIz/q5XxNB9YKYR2DraCOm4rkFTT9TINm+zGPvAb0viPO1WAvb9eHT59EBRO7HOc6A==
+	bh=yAQkE96J7VUbGSW75j3Wj5YDLyqfNbn14fQ9q6eAZpA=;
+	b=nsnE0Y/XA9Op5W9JeceTjxzo9LtCpd5dUhOdYPDrt5EytQlGN8TBGK5HiE9iX5Mj9un7
+	 IArSujkBt+m4PvNO6RAZiEcld2Gk+cX8zW6HHnWnCI7/rhmXUETIQVsMs2GtJwAg9aED8
+	 A9Z9gNV1QJOnzhHqMtvovWfF14/Vs4kkn8pc21cMsc7u/WICdZdrVFidveWUXMV58adEF
+	 JHHMZcy+X5TpZDr/j3dwwkW501V5V+GWDGSzdHjfCpsh0bPLxOkaobKjtT5fUdBfFwjLT
+	 eNiBX/GV0PGocyGP7uVKRknRpJogI9dtcQ1trNJixNVnzrUo/HLGl2En2HVXQISuLDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6MAMKuk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhPcbR5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04589606A31F;
-	Thu, 31 Dec 2026 10:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EAD606A31F;
+	Thu, 31 Dec 2026 10:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6MAMKuk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9EDB1F000DB;
-	Thu, 31 Dec 2026 10:30:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhPcbR5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BFBE1F000DA;
+	Thu, 31 Dec 2026 10:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798713031;
-	bh=Th1SSL6RREHOJdJLTgmKZX734+D0mOmU6wN/W1pMoRM=;
+	s=k20260515; t=1798713252;
+	bh=yAQkE96J7VUbGSW75j3Wj5YDLyqfNbn14fQ9q6eAZpA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K6MAMKuk+CZi03zE9jpSiVYS1Gk1VQ3A2IIxnPsitBYW0nOFACX2Z2TN7fH6/Z4h5
-	 LHoJ9PZcB9fKXRB+R1qszg3PzrOqRPx/9BEXA1WGLmu5Ary7rvYee/bJIcIUnsA8b5
-	 QvOkzZ40SdJfid6idDWpgfifqRKJZkpcpVoEkXgbJn8WpfjrlzqjHnt/ZJd/p7uVW9
-	 KD+zXUUqPuJjMWPPsWpkMx0Q75c6YTbdggYSzAhcvQEf5c9b9s3ra0YJS+R6kRzDca
-	 gV/fqtvINBTS2dXjUq5ljZM0eLRTOpZT1MxdM3uWhkR3ubD1D1S022luShd4WqgApt
-	 SXso74Liq93oQ==
-Date: Thu, 31 Dec 2026 11:30:28 +0100
+	b=BhPcbR5D67lk3VStvMJB0Pb3i0JftLA6waR4LBtXKXZGnD/e5Cxi3X+0UiAXaMqHO
+	 qy6Mgz5MHb5fflf6ja3r9j98wJacqizozWoipmPFEuDTs3NhAeubjOyS5b2re7+uHN
+	 CeglH2js9PSE1exLLXrexy4G4cD/bOUD7erfDHnaC8E2rwuqBInsT8geKA8zEoRN3c
+	 F+2hNbwam/8R90Hvp8WmJlUFPJX3B+AhrOOU4C0Cxmx+cTJ/PK/1y6xyIkqbhIsPPl
+	 PTkUg2ZhTMFgNiKiPtYeQZGYXo9wz9biDdoHOEHLjfADFLmTzVBhxLizit2Jt7Ic8w
+	 IK05+CXbPADAg==
+Date: Thu, 31 Dec 2026 11:34:08 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Ram Sargar <ram.sargar@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
@@ -49,10 +49,10 @@ Cc: devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
 	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>, 
 	Komal Bajaj <komal.bajaj@oss.qualcomm.com>, mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/8] dt-bindings: mailbox: qcom-ipcc: Add RTSS client IDs
-Message-ID: <20261231-nimble-amigurumi-cat-b6a736@quoll>
+Subject: Re: [PATCH 4/8] arm64: dts: qcom: lemans: Extend TCSR register range
+Message-ID: <20261231-peridot-butterfly-of-advance-f317e2@quoll>
 References: <20261230165239.3626774-1-ram.sargar@oss.qualcomm.com>
- <20261230165239.3626774-3-ram.sargar@oss.qualcomm.com>
+ <20261230165239.3626774-5-ram.sargar@oss.qualcomm.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -64,40 +64,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261230165239.3626774-3-ram.sargar@oss.qualcomm.com>
+In-Reply-To: <20261230165239.3626774-5-ram.sargar@oss.qualcomm.com>
 
-On Wed, Dec 30, 2026 at 10:22:33PM +0530, Ram Sargar wrote:
-> Add IPCC client IDs associated with the Real-Time
-> Subsystem (RTSS) cores on the lemans and monaco platforms.
+On Wed, Dec 30, 2026 at 10:22:35PM +0530, Ram Sargar wrote:
+> The TCSR hardware on lemans includes request and response
 
-git grep lemans gives me no bindings, just a few filenames. Are you sure
-that is how this platform is spelled? Although in cover letter I see
-"Lemans", so even that part is not right :/
+lemans or Lemans? SoC? Please write consistent text.
 
-
+> registers used for milestone communication between the HLOS
+> and other subsystems.
 > 
-> These identifiers represent the RTSS communication endpoints
-> exposed through the SoC IPCC hardware.
+> Extend the existing TCSR syscon register range from 0x30000
+> to 0x40000 bytes to cover these additional registers.
+
+Additional or simply missing? Then fixes tag....
 > 
 > Signed-off-by: Ram Sargar <ram.sargar@oss.qualcomm.com>
-> ---
->  include/dt-bindings/mailbox/qcom-ipcc.h | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/include/dt-bindings/mailbox/qcom-ipcc.h b/include/dt-bindings/mailbox/qcom-ipcc.h
-> index fd85a79381b3..b9f358a9b7ae 100644
-> --- a/include/dt-bindings/mailbox/qcom-ipcc.h
-> +++ b/include/dt-bindings/mailbox/qcom-ipcc.h
-> @@ -33,6 +33,10 @@
->  #define IPCC_CLIENT_NSP1		18
->  #define IPCC_CLIENT_TME			23
->  #define IPCC_CLIENT_WPSS		24
-> +#define IPCC_CLIENT_RTSS0		27
-> +#define IPCC_CLIENT_RTSS1		28
-> +#define IPCC_CLIENT_RTSS2		29
-> +#define IPCC_CLIENT_RTSS3		30
-
-Where is any user of these?
 
 Best regards,
 Krzysztof
