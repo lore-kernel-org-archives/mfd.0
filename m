@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798704620;
-	b=NFiG4y0BgcLIIjNyvJxE3e27xQY8JnETpSADKQ7UxdDvZtACr+Wz9WeDhjW+HxU0upMg
-	 3NoQohaSIZhLq1X0zUTpT2LikDE/kXjcEHChtPK6H86NyvQSLPw5N0xMtFW1vrz1vWe1t
-	 56wpBsAGxYztRsyVJezblhrKBpIEy84vtLTpBw5gUrqRJkp7EUyqOIfGa0dpuV+Kc66Gz
-	 w39I9ALIWkTm4L+tG9A0PGx+sKyl3T3H36hoaxWNz/2e59sKMqC2YYUvFFbsLP5NNrDv6
-	 wHLKhKC5PUXcbebHUgs7JwvPiahaxnrWiijcI7AtL28RMzzDNzm69cwhGd3soEmvYKA==
+	t=1798704849;
+	b=pwMvNxnIAFdP/eHwg5XE1cNMnTVQ5Un8DDPRKsQiELvzuInl1CeBGAILeEDjWqkG9+ly
+	 EVriSMTyY34/6F9jmmpP608KbbpZ5ayccprvW0kTycwEaBLkbfjuQKMlK62j4YGuaDUAw
+	 2BiyM60rJo1hSj2WuDhN3yKSxY8ZiU19uqEmbSXgkKXTt9mOdZLvy9HIaSURtcShxqcGQ
+	 eNZY2TO5shD4Gavk1Nb1CxUFrZG8yljMSzfttAGc6X4epjjeAk6QLvNwC3kqpAym+CiLr
+	 DQSxLtv9UErwmcVEzAB9DRJgZua+NrTmrF9D+7rx56YcKY+b3I9v8SlYT4wVpmypHsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798704620;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=RxpDRkDymeoVA3/ErkOBMA6AuEY8yah5UG1wSNjf+eE=;
-	b=IGo02nAvaVSIfxz8DGZVyspHVEDtjKVFTvD57rQ3fr5ZzRqb6jC7Q++e91UdOUzkkSv9
-	 Rm+WR7TM63P4BZ6hySx8liMvz3WJ8o3kohsh2RpPqmZqZwV4DEZLWgaB4nMOJty60WZZT
-	 61sGfl+GcLyTuvx7E4fOi6jDqtDQGgxYnSCu/QSn8H4NsVSFRDeraUZd0FgZZAvz/T4UB
-	 m8cEaFVpCvjnOXNZCUDbDTivMUemLSMCM5ECA6WBPft21fUkAoKWbpkMI12cOkuxyhHVW
-	 FOkI1ETEF1vujdSBtYXS+PyOuSYJstUpodNHn+XhvVbo34Pcw6QOeJfZoQUsRfSOWvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704849;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=YIYv5uL8yKE/d+Sj5bNpIT8XnPjQPOPdZkOyNq8NPgg=;
+	b=iqiax7EULbvoqDjXbuffPTn0yPEnEQNyFo8nUuT24YY+RmODkOVP7yzJdq4hm1tXZiCZ
+	 b+h3DTQlmeX0Ox42445PhJ6ykVpNQ+KB+dkMSNOdaPh0wsfsLF0ejdSRb/3ng5z0O8JcD
+	 MJ1CtIXaNHK54rL245JDWm+g9412vwQzTrSc2XsLWlNuod5/MBtoTipzWIPacXqHF3ZGj
+	 C8d1DRAknZIFaBQZCU8A7BHeQxXN0aOZ6I6dZH78B+EYj9Zxbd2oGnoRem3xqWSp+O3ss
+	 J6t8MPl3Nrp5rBjvSqFnhCNaiOjmf1Ddr60ONpFGbKmJpeno2s5bYTr2pl3XARVCJ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=VtUknQ1k;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=nPVKh7an;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D649606A683;
-	Thu, 31 Dec 2026 08:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D649606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7131606A685
+	for <mfd@lists.linux.dev>; Thu, 31 Dec 2026 08:14:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7131606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=VtUknQ1k
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4k0KPF2BlBzKn3q;
-	Thu, 31 Dec 2026 09:10:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798704609;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RxpDRkDymeoVA3/ErkOBMA6AuEY8yah5UG1wSNjf+eE=;
-	b=VtUknQ1k+DSbykkcLgGtkLmG6IZpev0TXIGFKvQHht5TH41ixjTsY12Xl6vAsEdB8lIR8g
-	CacBEKmlKAD9N5IqGKZkiTPu63Zyj3cnsKbICwExyHuTcKhPyE2625dYyuII7bS+mXz6sP
-	NOdWQxWH3lnVa/ZwLzkk4iDyzZZkXeJxkrfKX1CUyZsvwQNVPsPAJJXxbKSUcintIu7ic6
-	uzr+tvJ7GCXZI47A+79/cu6bl0PjHsur521QlvtJJ84eCiN4ZXcV0rH1RLZr7tRG9Wxl9L
-	ydlzUd2VBneGC6Ra/nw7S0HlEDSvp+gKpVjwYz5Nq/3WSvxw2B3y03WNynw4aA==
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=nPVKh7an
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so10435845a12.3
+        for <mfd@lists.linux.dev>; Thu, 31 Dec 2026 00:14:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1798704846; x=1799309646; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YIYv5uL8yKE/d+Sj5bNpIT8XnPjQPOPdZkOyNq8NPgg=;
+        b=nPVKh7an/YMr+Y/y+k/wOlbGLv13llwO8fXZ/Mglgm0E9bvFFtyMw3MQ6sncbaF+mx
+         XxxOpxiAbJor/TAzoKKqh7vJJa8y2TnJzKUH0g6jmLw1L2g9ljEj4q01GxMd4s8rGIbI
+         XK0UZTRzHO21plSLgFaWYF+gEYA2PuDmA6q9VWCdw/VsZw4A4azAqVnjl3S/ga/qK+C4
+         JZovNXeAdHirLCAdIJ1sDrDN0+0Hu8RwsHZy12NtaFppeHgfsEdt0scCMsWmMCM9eFZr
+         906xDjUuV93Tm4xgcDhIJq/nuoEefAFU8jfRh8HdqFkokZHxK1PjXLUYuNNHxiZkaG3L
+         dM8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798704846; x=1799309646;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YIYv5uL8yKE/d+Sj5bNpIT8XnPjQPOPdZkOyNq8NPgg=;
+        b=eagEL4zebITz5+4unZ4QOkwQzoqtTRcvHpavgRoIQuFUNhyxVZVTOfLiPopx/9Dhth
+         DEgQL5L9BBIBUPFkjptRQl2aDqVcWvcHIc5F2iY1Kw8AJSMpsUmEwJx9WGCK6FtxSfaw
+         /QGf+Yvf6QUuxOZ9+rELt4VfWuFLQI1zyz31y2cvqgQz7r6I/gGD7IvC71Iwgwwnwnr0
+         xQ+kOwzTYGGw4OKiwHsr3BEGjf3lDUxX6LXbw3IZZkYhvKZx0/+whBljIlUZfVqaDvcT
+         rjZYIJtAZL+0OMuGFolaBL4YoFaUz9C5ekoGN5Mx6xhcHMGpjm2B6e6BywknzA9PlcUD
+         2rXw==
+X-Forwarded-Encrypted: i=1; AL+hErHf8u6usKNYwulLx0VD55HTvkOM+Br4BJxIAcfq87qWhS4R+A5jhYcjCIX4QMheBFAWd+M=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEHlcQ2AJ8Zh+UhudJwe6XGG/ckonbDXmrZtgkBensIIrPsSnGI
+	9qCa7Iz6Q2c8FwLCSHoYD3M4ZCrdfZjBBGQSONodvQ/wB3HcGfiKEti5eZ+qN6qZnWU=
+X-Gm-Gg: AZFdTZeLtxEIoUES1vAuewzP2+agIVYyul2eYleZsAADfnsDmAxcoBugTT7RVbdHJdd
+	Nl8PMWf8WQ8sKkvUU+2YKz91xG+8RE9NL5TKv4BqsI9oOkT3Tvr+DyvdktaqkDN0RMb30yjrUJe
+	+vH/2d2FVKmSAoBFa+8GZVzrCb7nDAER1bcH8SNiE5CdowrYX5FGSaJ/KrVgnnHeL7xrrVfoXar
+	C6WFYNVbBBhYVjsGUJO1+gCK2KAQNIFrVJaLHe/5E689QvzILi8hv1c7N+lPg/+bGZ8vH/SOT3i
+	DgNyKYfENg1y0ay4MBLPM4UiMHr8P2AVYa+sc0Zi3KbJoAhawj1FkCfxFkK0zqq0pvFx7USJ/NP
+	QP9N/NS4zL6zE9sl1uxf/qV1H9tAUYBIiaVaaNUe4Rh738LVB0d9UzuwxhpMaiYSV3jy27HR4i1
+	GlJ9C6LJYUq6ImJJm54P0tnzGBUD3fOs7MQ/HAUPQj0taxrljlelatDHe7UIJcpiebgJGvQ1VnP
+	8Q6DziYqdtufMCE4M41oJTdm6Xc+jESeBpk1IIwOdFPBhIejiSOE8mZL8ByLNg+9TZlh+l3+NTr
+	XS7QX2InUce9kFXRMGCAPEPGCAfKiP4lRTlD6Eqfh+p43uvyajBkhvz3FcoZYizi2EHZ1HnUM+B
+	rshWE9MhxQJ58rmFMcMZz3Qc1eF1x8WqDE3LWLtZp5jaXaQtNjKb1fGLGaG1C+/mCiihWLmmW0W
+	rALCxsDXzR5Wztjnyl
+X-Received: by 2002:a05:6402:2343:b0:6d0:e305:8582 with SMTP id 4fb4d7f45d1cf-6d2ffabc00fmr13821922a12.12.1798704846122;
+        Thu, 31 Dec 2026 00:14:06 -0800 (PST)
+Received: from [192.168.178.182] (2001-1c00-e691-6100-6de1-3f75-7d2d-c7a9.cable.dynamic.v6.ziggo.nl. [2001:1c00:e691:6100:6de1:3f75:7d2d:c7a9])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm7944469a12.22.2026.12.31.00.14.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 00:14:05 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Subject: [PATCH v3 0/8] Pixelworks PX8618 bridge support
+Date: Thu, 31 Dec 2026 09:13:58 +0100
+Message-Id: <20261231-px8618-v3-0-6d62359c07c0@fairphone.com>
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,342 +93,106 @@ List-Subscribe: <mailto:mfd+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 31 Dec 2026 16:09:55 +0800
-Message-Id: <DNYRKBM9CSE1.1ZNQ6AUM2MFF4@mailbox.org>
-Cc: <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>,
- <sophgo@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
-Subject: Re: [PATCH 2/7] dt-bindings: media: Add Sophgo SG2000 MIPI CSI-2
- receiver
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Inochi Amaoto" <inochiama@gmail.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Chen Wang" <chen.wang@linux.dev>, "Mauro
- Carvalho Chehab" <mchehab@kernel.org>, "Philipp Zabel"
- <p.zabel@pengutronix.de>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>
-X-Mailer: aerc 0.21.0
-References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-2-f5e7c5b5377e@mailbox.org>
- <azG7gB-h3DXsCGtY@inochi.infowork> <DNY1KJN3AJ3Q.BZDSK6204H@mailbox.org>
- <azTwk1M-XmHQinjb@inochi.infowork>
-In-Reply-To: <azTwk1M-XmHQinjb@inochi.infowork>
-X-MBO-RS-ID: 4691026b548ee0e7eed
-X-MBO-RS-META: hc6ij53cbb3nzuj4gdcyygj4d1jsyoqc
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12OyQ6CMBRFf4V0bU0HKcPK/zAuaHlITaTYlgZD+
+ HfLEGNYvdzknnPfhBxYDQ6VyYQsBO206WLgpwSptuoegHUdM2KECcpojvsxF/EIWQNRoinIJUO
+ x3Fto9LiKbvctu0E+QfmF3hsW3kNc8FsNycoBVub10r5MOhg93lcEWhStdt7Yz/paoCtx/CJQT
+ DAokYoCKi6pujaVtn1rOjhH8aoJ7A9l7IeyiKYyJymrScZ5cUTnef4C6qE5hR4BAAA=
+X-Change-ID: 20261218-px8618-6bde0c6f9047
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798704844; l=3236;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=TVZYQlRvWqbWgFPXnilZXMQ5RCCcdPM2i9dm1CcB+JU=;
+ b=0AV8OOl7Wzu8RXAJw5OUxuEnZNQf5nAKVWapFNnblvYTNkRzm2LbBU0ksWibYrmP7yb/eX9lY
+ QhRNecGzh6qCwTbQiFa/TPWuuQtglcgenxcpq8AdZzhGFIZw3rk1m3v
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-Hi Inochi,
+The Pixelworks PX8618 IC sits between the SoC and the display panel. It
+can support lots of functionality for various kinds of 'display
+enhancements' and can be controlled via a one-wire protocol (via the
+'wakeup' GPIO) and via I2C for different functionality.
 
-On Wed Dec 30, 2026 at 7:57 PM CST, Inochi Amaoto wrote:
-> On Wed, Dec 30, 2026 at 07:47:43PM +0800, Shuwei Wu wrote:
->> Hi Inochi,
->>=20
->> On Mon Dec 28, 2026 at 9:32 AM CST, Inochi Amaoto wrote:
->> > On Mon, Dec 28, 2026 at 09:24:57AM +0800, Shuwei Wu wrote:
->> >> Add Devicetree binding for the Sophgo SG2000 dual-MAC MIPI CSI-2
->> >> receiver sharing a six-lane D-PHY.
->> >>=20
->> >> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> >> ---
->> >>  .../bindings/media/sophgo,sg2000-csi2.yaml         | 220 +++++++++++=
-++++++++++
->> >>  1 file changed, 220 insertions(+)
->> >>=20
->> >> diff --git a/Documentation/devicetree/bindings/media/sophgo,sg2000-cs=
-i2.yaml b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
->> >> new file mode 100644
->> >> index 000000000000..ad99a71934d1
->> >> --- /dev/null
->> >> +++ b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
->> >> @@ -0,0 +1,220 @@
->> >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> >> +%YAML 1.2
->> >> +---
->> >> +$id: http://devicetree.org/schemas/media/sophgo,sg2000-csi2.yaml#
->> >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> >> +
->> >> +title: Sophgo SG2000 MIPI CSI-2 receiver
->> >> +
->> >> +maintainers:
->> >> +  - Shuwei Wu <shuwei.wu@mailbox.org>
->> >> +
->> >> +description:
->> >> +  MIPI CSI-2 receiver for Sophgo SG2000 SoCs with two MACs sharing a
->> >> +  six-lane D-PHY. It operates either in unified 1C4D mode on MAC 0 o=
-r
->> >> +  in split 1C2D+1C2D mode across MAC 0 and MAC 1.
->> >> +
->> >> +properties:
->> >> +  compatible:
->> >> +    const: sophgo,sg2000-csi2
->> >> +
->> >> +  reg:
->> >> +    maxItems: 3
->> >> +
->> >> +  reg-names:
->> >> +    items:
->> >> +      - const: mac0
->> >> +      - const: mac1
->> >> +      - const: dphy
->> >
->> >
->> > NAK on this design.
->> >
->> > The mac and the the phy must be spilt into separated devices.
->> >
->> > IIRC the mac can be also seperated. Using the same device abstraction
->> > of the vendor code is discouraged. This will make the binding and
->> > the driver unmaintainable for newer devices.
->>=20
->> Thanks for pointing this out.
->>=20
->> I will seperate them in the next version.
->>=20
->
-> Before you do something further, I want to ensure whether you understand
-> the vendor codew fully? or just rewrite them with LLM?=20
->
-> Even for me, I  can hardly understand the vendor code because of limited
-> documents. If you just do the rewrite with LLM without any document.
-> Please stop doing this and try to submit the thing you can ensure.=20
->
-> My LLM scan told me that there are multiple behavior can not be ensured,
-> especially in the CSI device. So I am very curious about how do you
-> write this driver.
+The basic version of the driver makes sure the resources are managed and
+the chip gets enabled and disabled properly when the display panel is
+turned on and off, to make sure the IC doesn't use power unnecessarily
+while the panel is off. The chip gets kept in Analog Bypass (ABYP) mode
+without further configuration.
 
-I did use LLM to help read the vendor SDK and draft code, and I
-understand your concern.
+Worth mentioning, the bindings rightfully define it as a i2c device, but
+the current driver doesn't use any of the i2c functionality and is
+of type i2c_driver. Comments around this are welcome what I should do!
 
-I did not try to port the full vendor CIF and VI stack. The series only
-covers linear MIPI CSI-2 RAW capture and leaves out SubLVDS, HiSPi,
-parallel BT interfaces, HDR, and the ISP pipeline.
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+Changes in v3:
+- Use drm_bridge_add() instead of devm_drm_bridge_add() to avoid double
+  drm_bridge_remove() (Sashiko)
+- Pick up tags
+- Link to v2: https://patch.msgid.link/20261222-px8618-v2-0-5b8052d07339@fairphone.com
 
-For the CSI-2 and D-PHY driver, I checked the vendor code against
-chapter 19 of the SG2000 TRM v1.02 [1] and tested the undocumented parts
-on a Milk-V Duo S with an OV5647, such as the D-PHY HS settle timing.
-Since I only have this single 2-lane sensor on hand, I could not verify
-other modes like 4-lane or dual-camera on hardware.
+Changes in v2:
+- Move clkdiv clock-names to dts (caused dtb validation fail for boards
+  where clkdiv stayed disabled) (sashiko)
+- Remove | from description field in dt-bindings (Krzysztof)
+- Track enabled state in driver, handle failures in pre_enable (sashiko)
+- Handle readx_poll_timeout errors better (sashiko)
+- Add bridge-supply handles to simple-framebuffer so framebuffer stays
+  alive (sashiko)
+- Plenty drm_bridge_enter/drm_bridge_exit/devm_*_action resource
+  handling, following Luca Ceresoli's ti-sn65dsi83 changes (sashiko)
+- Also enable SPMI_PMIC_CLKDIV in defconfig (sashiko)
+- Pick up tags
+- Link to v1: https://patch.msgid.link/20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com
 
-I will hold off on v2 for now. Any guidance on how best to move forward
-would be much appreciated.
+---
+Luca Weiss (8):
+      dt-bindings: mfd: qcom,spmi-pmic: Add clock-controller to SPMI device types
+      arm64: dts: qcom: pmk8350: Add clkdiv node
+      dt-bindings: vendor-prefixes: Add Pixelworks
+      dt-bindings: display: bridge: Document Pixelworks PX8618
+      drm/bridge: Add Pixelworks PX8618 bridge driver
+      arm64: dts: qcom: sm7225-fairphone-fp4: Add Pixelworks PX8618 bridge
+      arm64: dts: qcom: qcm6490-fairphone-fp5: Add Pixelworks PX8618 bridge
+      arm64: defconfig: Enable Pixelworks PX8618 DRM bridge and SPMI CLKDIV
 
-[1] https://github.com/sophgo/sophgo-doc/releases/download/sg2000-trm-v1.02=
-/sg2000_trm_en_v1.02.pdf
+ .../bindings/display/bridge/pixelworks,px8618.yaml | 118 +++++++++++
+ .../devicetree/bindings/mfd/qcom,spmi-pmic.yaml    |   4 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ arch/arm64/boot/dts/qcom/pmk8350.dtsi              |  12 ++
+ arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts | 103 ++++++++-
+ arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts  | 104 +++++++++-
+ arch/arm64/configs/defconfig                       |   2 +
+ drivers/gpu/drm/bridge/Kconfig                     |   8 +
+ drivers/gpu/drm/bridge/Makefile                    |   1 +
+ drivers/gpu/drm/bridge/pixelworks-px8618.c         | 229 +++++++++++++++++++++
+ 10 files changed, 577 insertions(+), 6 deletions(-)
+---
+base-commit: eba5c636b018888a010252f6bc791be6ccb02796
+change-id: 20261218-px8618-6bde0c6f9047
 
->
-> Regards,
-> Inochi
->
->> >
->> > Regards,
->> > Inochi
->> >
->> >> +
->> >> +  clocks:
->> >> +    maxItems: 7
->> >> +
->> >> +  clock-names:
->> >> +    items:
->> >> +      - const: sys
->> >> +      - const: be
->> >> +      - const: mac0
->> >> +      - const: mac1
->> >> +      - const: rx0
->> >> +      - const: rx1
->> >> +      - const: cfg
->> >> +
->> >> +  resets:
->> >> +    maxItems: 2
->> >> +
->> >> +  reset-names:
->> >> +    items:
->> >> +      - const: vip
->> >> +      - const: cam0
->> >> +
->> >> +  sophgo,vip-syscon:
->> >> +    $ref: /schemas/types.yaml#/definitions/phandle
->> >> +    description:
->> >> +      VIP system controller providing the per-MAC reset controls.
->> >> +
->> >> +  ports:
->> >> +    $ref: /schemas/graph.yaml#/properties/ports
->> >> +
->> >> +    properties:
->> >> +      port@0:
->> >> +        $ref: /schemas/graph.yaml#/$defs/port-base
->> >> +        unevaluatedProperties: false
->> >> +        description: MIPI CSI-2 input port for MAC 0.
->> >> +
->> >> +        properties:
->> >> +          endpoint:
->> >> +            $ref: video-interfaces.yaml#
->> >> +            unevaluatedProperties: false
->> >> +
->> >> +            properties:
->> >> +              bus-type:
->> >> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
->> >> +
->> >> +              clock-lanes:
->> >> +                maximum: 5
->> >> +
->> >> +              data-lanes:
->> >> +                oneOf:
->> >> +                  - minItems: 1
->> >> +                    maxItems: 2
->> >> +                  - minItems: 4
->> >> +                    maxItems: 4
->> >> +                items:
->> >> +                  maximum: 5
->> >> +
->> >> +              lane-polarities:
->> >> +                oneOf:
->> >> +                  - minItems: 2
->> >> +                    maxItems: 3
->> >> +                  - minItems: 5
->> >> +                    maxItems: 5
->> >> +
->> >> +            required:
->> >> +              - clock-lanes
->> >> +              - data-lanes
->> >> +
->> >> +      port@1:
->> >> +        $ref: /schemas/graph.yaml#/$defs/port-base
->> >> +        unevaluatedProperties: false
->> >> +        description: MIPI CSI-2 input port for MAC 1.
->> >> +
->> >> +        properties:
->> >> +          endpoint:
->> >> +            $ref: video-interfaces.yaml#
->> >> +            unevaluatedProperties: false
->> >> +
->> >> +            properties:
->> >> +              bus-type:
->> >> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
->> >> +
->> >> +              clock-lanes:
->> >> +                minimum: 3
->> >> +                maximum: 5
->> >> +
->> >> +              data-lanes:
->> >> +                minItems: 1
->> >> +                maxItems: 2
->> >> +                items:
->> >> +                  minimum: 3
->> >> +                  maximum: 5
->> >> +
->> >> +              lane-polarities:
->> >> +                minItems: 2
->> >> +                maxItems: 3
->> >> +
->> >> +            required:
->> >> +              - clock-lanes
->> >> +              - data-lanes
->> >> +
->> >> +      port@2:
->> >> +        $ref: /schemas/graph.yaml#/properties/port
->> >> +        description: Video output from MAC 0 to ISP.
->> >> +
->> >> +      port@3:
->> >> +        $ref: /schemas/graph.yaml#/properties/port
->> >> +        description: Video output from MAC 1 to ISP.
->> >> +
->> >> +    required:
->> >> +      - port@2
->> >> +      - port@3
->> >> +
->> >> +required:
->> >> +  - compatible
->> >> +  - reg
->> >> +  - reg-names
->> >> +  - clocks
->> >> +  - clock-names
->> >> +  - resets
->> >> +  - reset-names
->> >> +  - sophgo,vip-syscon
->> >> +  - ports
->> >> +
->> >> +additionalProperties: false
->> >> +
->> >> +examples:
->> >> +  - |
->> >> +    #include <dt-bindings/clock/sophgo,cv1800.h>
->> >> +    #include <dt-bindings/media/video-interfaces.h>
->> >> +
->> >> +    csi@a0c2000 {
->> >> +        compatible =3D "sophgo,sg2000-csi2";
->> >> +        reg =3D <0x0a0c2000 0x1000>,
->> >> +              <0x0a0c4000 0x1000>,
->> >> +              <0x0a0d0000 0x1000>;
->> >> +        reg-names =3D "mac0", "mac1", "dphy";
->> >> +        clocks =3D <&clk CLK_SRC_VIP_SYS_2>,
->> >> +                 <&clk CLK_CSI_BE_VIP>,
->> >> +                 <&clk CLK_CSI_MAC0_VIP>,
->> >> +                 <&clk CLK_CSI_MAC1_VIP>,
->> >> +                 <&clk CLK_CSI0_RX_VIP>,
->> >> +                 <&clk CLK_CSI1_RX_VIP>,
->> >> +                 <&clk CLK_CFG_REG_VIP>;
->> >> +        clock-names =3D "sys", "be", "mac0", "mac1", "rx0", "rx1", "=
-cfg";
->> >> +        resets =3D <&rst 6>, <&rst 99>;
->> >> +        reset-names =3D "vip", "cam0";
->> >> +        sophgo,vip-syscon =3D <&vip_sys>;
->> >> +
->> >> +        ports {
->> >> +            #address-cells =3D <1>;
->> >> +            #size-cells =3D <0>;
->> >> +
->> >> +            port@0 {
->> >> +                reg =3D <0>;
->> >> +
->> >> +                endpoint {
->> >> +                    bus-type =3D <MEDIA_BUS_TYPE_CSI2_DPHY>;
->> >> +                    clock-lanes =3D <2>;
->> >> +                    data-lanes =3D <0 1>;
->> >> +                    remote-endpoint =3D <&sensor0_out>;
->> >> +                };
->> >> +            };
->> >> +
->> >> +            port@1 {
->> >> +                reg =3D <1>;
->> >> +
->> >> +                endpoint {
->> >> +                    bus-type =3D <MEDIA_BUS_TYPE_CSI2_DPHY>;
->> >> +                    clock-lanes =3D <5>;
->> >> +                    data-lanes =3D <3 4>;
->> >> +                    remote-endpoint =3D <&sensor1_out>;
->> >> +                };
->> >> +            };
->> >> +
->> >> +            port@2 {
->> >> +                reg =3D <2>;
->> >> +
->> >> +                endpoint {
->> >> +                    remote-endpoint =3D <&isp_in0>;
->> >> +                };
->> >> +            };
->> >> +
->> >> +            port@3 {
->> >> +                reg =3D <3>;
->> >> +
->> >> +                endpoint {
->> >> +                    remote-endpoint =3D <&isp_in1>;
->> >> +                };
->> >> +            };
->> >> +        };
->> >> +    };
->> >>=20
->> >> --=20
->> >> 2.55.0
->> >>=20
->>=20
->> --=20
->> Best regards,
->> Shuwei Wu
-
---=20
 Best regards,
-Shuwei Wu
+--  
+Luca Weiss <luca.weiss@fairphone.com>
+
