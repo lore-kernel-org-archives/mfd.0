@@ -1,82 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723960;
-	b=YiUKhKpxzqpxE0T6VkkLieJ22GRutrwAuC7m9DwXl4kkzac33ZAEbd9CrqwgIYeJYoGX
-	 u34V7Id5BuQCC4hFUs2Vn7jFsvJNQg7iVdEpEt2j7Ynh9iLCr4VEx3aQZyjkiNVQpiD+i
-	 o/eXwqQM0J6sNsBM2FGEJO26FmAhVlIFBG0P08LHOcKl/8Yp282SmV22zWfpMSb0f5G2G
-	 1lsXbOw3UJ3yxs/aGU2Rjhh+IfhbYQ77WTY/Qu2Q5F1b6NwmB1lbjIATfW5avbswzzS3x
-	 IyR5T9uiitfgjk8T9+nnSUwAI74eKubKHr+y+jxQFhdpMe9zK+sqod9DrP7y+EbhAyQ==
+	t=1798763729;
+	b=4XO+lNXyEHGHqANJA3duZcihQiNV3Lv0nmGsoHps+dUMPYgjYXuNz994mYuKRS7/6lbY
+	 dmakd7gya8fGdKM5T2OVYgELt6Ks+yHrvG/dsN6BXUhPxp7BPFFLykaA3z2MOZeLIgDmR
+	 +LOi2TMuVU3G98Et7X5oHPqLkBEq1dwh+g27YRw8FsQMUucFGuJiCo+Ef6Vk5u0Il+OFS
+	 Lo+Kaviwm9bW9o5ixUOawcZUUow3n1/jxekNQJq0dmeaV0jqtU6aKKJzNrVB44WuybDJu
+	 wcNf7BF4M/qy6yrppYzAe41umaGRl9rWjHh1zX3YpDmhOVGnyiahwJ27T57tuVQNfBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=fo+atS3wOVuwfTay9t1YdmZc/ifMXIDi8eXE/SszHL4=;
-	b=MNU50U9RI0uDFf9LIVdFTPjEWxDdt8Nq0PBb868AmzGT99EPeBQEFT1HBu9iEBApETuL
-	 zEhZMyfUXrJPSuxyhikPXIyxvzVhaPxOhs61jcSeLT4OYTW1gTIdsnG2C+JcFp/aImbGz
-	 vaFkhbSqN8cSvf/PmyZ217/o8IGbilfHxVTOU3Jt0+IkY0aFawEOqw7gzqaChP3UnEaN2
-	 LyCrnrpwjocUM8cu/ilp5BcMRNRhslosXmlgFmKznYntLfH65n1BuNGur2cbg1Md3SoXd
-	 H7ILSFnabt9YiUqh2b1lbzJFlHd+vHQKVGTD2oUVeuRgadNpxyT1TZHM+a3kg2m/95A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763729;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0kaEYghkmeXdb5yBB/0Qzk1KMxdyucrPRvECfQ+xErY=;
+	b=D/lfknDbGcLsEvsVSX3OH9Ezev9ZJLr7j5jP8hDXfJpoxLSzIqrLKL4nurIN6E9oN5m+
+	 uEQDE0P9RXNOYDxn43bk4ps3j8j04voMpBEhlH++GnnEEYzOYW13eaNms5mmyRExtuyjF
+	 1UZPLS2bNVmE4OjAQmUzpPHDc51DHT9BoYFwOVrXSZmXgA8CWyL7hf4tqKl8NJ6UQlf8Y
+	 pNjVjMyxwzdS5G3U10aTMT5JluA+hDoUOL9CaiGXdWrmxKvC1u8v0BNrY06ubRBie79Uy
+	 k3MGZWzqSd+3okW+77F2s1c/eOE/CwuySd+55s8sKN+RYdcIEWW8AGfA/XKy1p3Zw1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=PSXLujDW;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=enCI8NZx;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282E3606A687
-	for <mfd@lists.linux.dev>; Thu, 31 Dec 2026 13:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282E3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D70606A31F;
+	Fri,  1 Jan 2027 00:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D70606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=PSXLujDW
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 3985CE8351A;
-	Thu, 31 Dec 2026 14:32:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798723953;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fo+atS3wOVuwfTay9t1YdmZc/ifMXIDi8eXE/SszHL4=;
-	b=PSXLujDWwjuWk5Vd149OlgKGmmibt+KUNvA3oHDx+lSxRhWJz3b8RyaIJAycNwExXxyFhq
-	mba0Rj3fEteyIzmuI7zo6bNjKW7EakE3NzrszHj+fmaQn0M4Bj5FHmjhcAZdzISJqyjDpu
-	o72yLj7j7ogUTt++GzTRp2P1eRdIc3FEE/qlxzNDosRlgVXJPqM6edujWPHR4K1uGcK0HV
-	0ZNUyAeeiDdHv5ZFTzOwnQsiMbzs1S4V4rR/+8Bjas2uNtY4eRDKGILJ3Fc6e/0l+ngWk0
-	jJBQ1At5PkftZfUhty2UUgXqRWntEteJ25rEjFhJIQBm8W5fOO6XqlFVhneaKA==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id 2gdJ7-19iegJ; Thu, 31 Dec 2026 14:32:33 +0100 (CET)
-Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Thu, 31 Dec 2026 14:32:32 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Lee Jones <lee@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Manuel Stocker <mensi@mensi.ch>,
-	Bevan Weiss <bevan.weiss@gmail.com>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=enCI8NZx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
+	bh=0kaEYghkmeXdb5yBB/0Qzk1KMxdyucrPRvECfQ+xErY=; b=enCI8NZx7mQaUBIJkAY34YkSVI
+	8AgnEnMwC2jDIvl4KgAdgfpaqNTEi5c9fnGthho/7+38W68n3FGI3DxaZcQHQVhMdKxYVAim0xL6t
+	uwSGDF6LNYFsgkcAOV6NnvmwcaY0EjqNS36wIY8teQk+vT9KfGsVny4boDmUh0L+XgBS2GvmTumkG
+	d4SsQa+8196I6GfIofLpo1O9Xygae3mClNIDd+mQRFe4USVQyVwe1Bwqmzcr+0YnS3ra7AscjTmPc
+	Rt3mcJFzzNataBsXnr77EG/+p9FM/NQSIHQSfpXUQCnwegv550NY4XN+1cwTG87baJ2bHh8qbIp3d
+	/NphJ31A==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: lee@kernel.org
+Cc: heiko@sntech.de,
+	linux-rockchip@lists.infradead.org,
+	ejona86@gmail.com,
 	mfd@lists.linux.dev,
-	linux-watchdog@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] dt-bindings: mfd: Add Hasivo switch management MCU
-Date: Thu, 31 Dec 2026 14:32:29 +0100
-Message-ID: <20261231133229.2074049-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231-scallop-of-splendid-glamour-8c75bd@quoll>
-References: <20261231-scallop-of-splendid-glamour-8c75bd@quoll>
+	linux-arm-kernel@lists.infradead.org,
+	sallysocial-int@yahoo.com,
+	diederik@cknow-tech.com,
+	sebastian.reichel@collabora.com,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [PATCH v2] mfd: rk8xx: Move the poweroff handler before efi_power_off
+Date: Fri,  1 Jan 2027 01:35:06 +0100
+Message-ID: <20270101003506.929992-1-heiko@sntech.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -88,35 +68,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 11:42:09AM +0100, Krzysztof Kozlowski wrote:
-> > The functions have no resources of their own, so they get no child
->
-> Which functions?
+The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
+platforms released so far do not provide firmware-based poweroff
+functionality in trusted-firmware-a or any other firmware-parts.
 
-The watchdog, the temperature sensors and the fan control. I will name
-them in v2.
+On ARM64 platforms the EFI driver will always register its power-off
+handler if firmware simply reports that efi_runtime_services are
+available. Having basic EFI support i.e. from U-Boot helps of course
+for things like booting generic images.
 
-> > nodes. The MFD driver creates them.
->
-> Drop, not relevant here.
+So with the current status, if EFI is enabled in U-Boot, efi_power_off
+will run before the rk8xx-based power-off, preventing actual power-off
+spinning in the final empty psci_power_off call to TF-A.
 
-OK, I will drop it.
+In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
+acpi_power_off() when necessary") the EFI firmware-driver already solved
+a similar problem with acpi-power-off and simply set the EFI poweroff
+handler to SYS_OFF_PRIO_FIRMWARE + 1 .
 
-> git grep F1100WP-4SX-4XGT gave me zero for F1100WP-4SX-4XGT, so are you
-> sure we have such board DTS? What is your LLM describing here exactly?
+The somewhat new psci_hibernate_init() uses SYS_OFF_PRIO_FIRMWARE + 2,
+but as the commit adding it explains "This will allow hosting environments
+to determine that a guest is hibernated rather than just powered off".
 
-Thanks for the hint, my mistake. What I wanted to say: some Hasivo
-boards, like the F1100WP-4SX-4XGT, have only one MCU that is the
-watchdog and also drives the PoE LEDs, and this binding does not cover
-them. But that board is only supported in OpenWrt and does not use this
-binding, so the paragraph does not belong here. I will drop it in v2.
+As we're talking about real hardware here instead, this does not create
+issues now or in the future.
 
-And yes, I used an LLM to help write the commit messages. It speeds
-things up a lot, but it can also make you sloppy ;) Time to read more
-carefully...
+So while not the most classy solution, use the same mechanism to move
+in front of efi_power_off, by setting the rk8xx priority to
+SYS_OFF_PRIO_FIRMWARE + 3, to be in any case be before any PSCI calls.
 
-> Looks not relevant to this binding.
+The rk8xx poweroff handler is conditional on the system-power-controller
+property and if set we can be very certain that "we" are supposed to be
+in control of the system power-off.
 
-Agreed, it goes away with the paragraph.
+If future firmware variants want to do power-off-handling themself, we
+should simply expect that the devicetree handed to the kernel does not
+contain the system-power-controller property.
 
-Carlo
+Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
+Cc: stable@vger.kernel.org
+Cc: regressions@lists.linux.dev
+Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com/
+Tested-by: Sally Haj <sallysocial-int@yahoo.com>
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+---
+changes in v2:
+- add received tags
+- move to +3
+- explain how we don't conflict with the virtualization-specific
+  psci_hibernate_init
+
+ drivers/mfd/rk8xx-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+index 058cd4ed671a..a0d76cf1b7db 100644
+--- a/drivers/mfd/rk8xx-core.c
++++ b/drivers/mfd/rk8xx-core.c
+@@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
+ 	if (device_property_read_bool(dev, "system-power-controller") ||
+ 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
+ 		ret = devm_register_sys_off_handler(dev,
+-				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
++				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 3,
+ 				    &rk808_power_off, rk808);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret,
+-- 
+2.53.0
+
