@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763729;
-	b=4XO+lNXyEHGHqANJA3duZcihQiNV3Lv0nmGsoHps+dUMPYgjYXuNz994mYuKRS7/6lbY
-	 dmakd7gya8fGdKM5T2OVYgELt6Ks+yHrvG/dsN6BXUhPxp7BPFFLykaA3z2MOZeLIgDmR
-	 +LOi2TMuVU3G98Et7X5oHPqLkBEq1dwh+g27YRw8FsQMUucFGuJiCo+Ef6Vk5u0Il+OFS
-	 Lo+Kaviwm9bW9o5ixUOawcZUUow3n1/jxekNQJq0dmeaV0jqtU6aKKJzNrVB44WuybDJu
-	 wcNf7BF4M/qy6yrppYzAe41umaGRl9rWjHh1zX3YpDmhOVGnyiahwJ27T57tuVQNfBw==
+	t=1798764918;
+	b=1IcaA9bQLBCVshpZWD3AQfeuAJUIbWFKPTux7EUKjTwJS4hQd6BEp4ETxb0TPBtcMOS6
+	 vctH/RNBRljJ3TXN1DgIYY60WYM4yksxxtsMpqNoTG18Em2+xJis2ZXPMR/oHKOELlo/1
+	 G/kH8a/Yb03PrVfN/dk4gBfcoSY3YXj1l39qED1MCTTyknnxw/LhD4ZM6G9cn3BRpQ4MT
+	 PzbIcZh1Wzngo+xNSA2wapWOBjUwmWdHVGnOeEjXtKPB6v34C79HKjyLpjDQrx8nvvkF9
+	 w6JNWV5X+lwBSc3NWPRDRAuR/C2GP9I49eFyCFnAwqjCurMSLHN+ElIewRPDMQ8WQGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763729;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0kaEYghkmeXdb5yBB/0Qzk1KMxdyucrPRvECfQ+xErY=;
-	b=D/lfknDbGcLsEvsVSX3OH9Ezev9ZJLr7j5jP8hDXfJpoxLSzIqrLKL4nurIN6E9oN5m+
-	 uEQDE0P9RXNOYDxn43bk4ps3j8j04voMpBEhlH++GnnEEYzOYW13eaNms5mmyRExtuyjF
-	 1UZPLS2bNVmE4OjAQmUzpPHDc51DHT9BoYFwOVrXSZmXgA8CWyL7hf4tqKl8NJ6UQlf8Y
-	 pNjVjMyxwzdS5G3U10aTMT5JluA+hDoUOL9CaiGXdWrmxKvC1u8v0BNrY06ubRBie79Uy
-	 k3MGZWzqSd+3okW+77F2s1c/eOE/CwuySd+55s8sKN+RYdcIEWW8AGfA/XKy1p3Zw1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764918;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wZ/EizahkqpDiN5kwnzokb7Z7imX8Kb9g9K+bXBYMtg=;
+	b=tBb1jKoYX+w2knmQ0/Tf36T/blR+cXjZf54eYkOvcIcqg9LpyS11yCEfVyF2G+CoYWxX
+	 xSiCOUhMjapyvkztKugjQsL/9NVyuQQ8dDy6GWpQ1nIyjmunlc+VLgpqTLAz2o/t6CDrs
+	 NdqJnrd60ggqk6Whz4Q/0YqFjxpw/t8X1ilQrKnSCBAmCyWkS3LQbJ9JAPDsxtVOMgmvV
+	 GQ5g+GiGzcWVENieE8bReBypKcxjs8hv75OabIwLQuSh026wdcoYiNHrWAJGLe4EdIZuq
+	 +c+9DoqkMUUZTtG+By4XkqyrU2IWx2VyXtfupooD/IYzISdlOHvcqKId//qLws8J3ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=enCI8NZx;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJq0iReG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D70606A31F;
-	Fri,  1 Jan 2027 00:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D70606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03948606A31F
+	for <mfd@lists.linux.dev>; Fri,  1 Jan 2027 00:55:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=enCI8NZx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
-	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
-	bh=0kaEYghkmeXdb5yBB/0Qzk1KMxdyucrPRvECfQ+xErY=; b=enCI8NZx7mQaUBIJkAY34YkSVI
-	8AgnEnMwC2jDIvl4KgAdgfpaqNTEi5c9fnGthho/7+38W68n3FGI3DxaZcQHQVhMdKxYVAim0xL6t
-	uwSGDF6LNYFsgkcAOV6NnvmwcaY0EjqNS36wIY8teQk+vT9KfGsVny4boDmUh0L+XgBS2GvmTumkG
-	d4SsQa+8196I6GfIofLpo1O9Xygae3mClNIDd+mQRFe4USVQyVwe1Bwqmzcr+0YnS3ra7AscjTmPc
-	Rt3mcJFzzNataBsXnr77EG/+p9FM/NQSIHQSfpXUQCnwegv550NY4XN+1cwTG87baJ2bHh8qbIp3d
-	/NphJ31A==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: lee@kernel.org
-Cc: heiko@sntech.de,
-	linux-rockchip@lists.infradead.org,
-	ejona86@gmail.com,
-	mfd@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	sallysocial-int@yahoo.com,
-	diederik@cknow-tech.com,
-	sebastian.reichel@collabora.com,
-	stable@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: [PATCH v2] mfd: rk8xx: Move the poweroff handler before efi_power_off
-Date: Fri,  1 Jan 2027 01:35:06 +0100
-Message-ID: <20270101003506.929992-1-heiko@sntech.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJq0iReG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661C51F000CA;
+	Fri,  1 Jan 2027 00:55:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798764917;
+	bh=wZ/EizahkqpDiN5kwnzokb7Z7imX8Kb9g9K+bXBYMtg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XJq0iReGnp60MEEtag+5G7rOo/ox4AusJnw92lXTcZtONwXcZ2A0w1ZCr9pWY2u21
+	 LNaY3eIVNVVX5W3rdnIR7gbS+kvlviNMWz1iU+jOT6GJ6NECTdh+KcrW9AsBDprzZK
+	 Cd9SXXk0ZlfjHmQLFasgns8Iy/vGSVHqa9VnwVYjgrqebdcuKFVacn3BVph+HG4q4b
+	 3XyQeJXE2fIWfH+yW1SdRttnfpmEBknJTHop30vHs+wtGXIIvK8T6ARysdMipZpIWp
+	 iv4ADXQQvLQWPPAtbmDoVdxL+1GoGnUtU1/kNn40eEVgpEZSsQ4vvGPEnvTPUcJPWn
+	 RVR/4C1jADGGQ==
+Message-ID: <sashiko-outbox-294405@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mfd: rk8xx: Move the poweroff handler before
+ efi_power_off
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Heiko Stuebner" <heiko@sntech.de>
+Cc: mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20270101003506.929992-1-heiko@sntech.de>
+References: <20270101003506.929992-1-heiko@sntech.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -66,75 +60,58 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 00:55:16 +0000
 
-The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
-platforms released so far do not provide firmware-based poweroff
-functionality in trusted-firmware-a or any other firmware-parts.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mfd: rk8xx: IRQ-disabled SPI power-off hang on RK806 in
+  rk808_power_off()
+--
 
-On ARM64 platforms the EFI driver will always register its power-off
-handler if firmware simply reports that efi_runtime_services are
-available. Having basic EFI support i.e. from U-Boot helps of course
-for things like booting generic images.
+commit 2d634a66790a7f29dff3307eacf8abfbc4d6d1df
+Author: Heiko Stuebner <heiko@sntech.de>
 
-So with the current status, if EFI is enabled in U-Boot, efi_power_off
-will run before the rk8xx-based power-off, preventing actual power-off
-spinning in the final empty psci_power_off call to TF-A.
+mfd: rk8xx: Move the poweroff handler before efi_power_off
 
-In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
-acpi_power_off() when necessary") the EFI firmware-driver already solved
-a similar problem with acpi-power-off and simply set the EFI poweroff
-handler to SYS_OFF_PRIO_FIRMWARE + 1 .
+This commit raises the rk8xx power-off handler priority from
+SYS_OFF_PRIO_HIGH to SYS_OFF_PRIO_FIRMWARE + 3 so it runs before
+efi_power_off().
 
-The somewhat new psci_hibernate_init() uses SYS_OFF_PRIO_FIRMWARE + 2,
-but as the commit adding it explains "This will allow hosting environments
-to determine that a guest is hibernated rather than just powered off".
+> diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+> index d4dd36b71057d..91a51a1c68616 100644
+> --- a/drivers/mfd/rk8xx-core.c
+> +++ b/drivers/mfd/rk8xx-core.c
+> @@ -874,7 +874,7 @@ int rk8xx_probe(struct device *dev, int variant, unsi=
+gned int irq, struct regmap
+>  	if (device_property_read_bool(dev, "system-power-controller") ||
+>  	    device_property_read_bool(dev, "rockchip,system-power-controller"))=
+ {
+>  		ret =3D devm_register_sys_off_handler(dev,
+> -				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
+> +				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 3,
+>  				    &rk808_power_off, rk808);
+>  		if (ret)
+>  			return dev_err_probe(dev, ret,
 
-As we're talking about real hardware here instead, this does not create
-issues now or in the future.
+[Severity: High]
+Can raising rk808_power_off() ahead of efi_power_off() hang power-off on
+SPI-attached RK806 boards?
 
-So while not the most classy solution, use the same mechanism to move
-in front of efi_power_off, by setting the rk8xx priority to
-SYS_OFF_PRIO_FIRMWARE + 3, to be in any case be before any PSCI calls.
+On arm64, machine_power_off() calls local_irq_disable() and smp_send_stop()
+before the SYS_OFF_MODE_POWER_OFF chain runs.  For RK806_ID,
+rk808_power_off() updates volatile RK806_SYS_CFG3 via rk806_spi_bus_read()
+-> spi_write_then_read() -> spi_sync() -> rockchip_spi_transfer_one().
 
-The rk8xx poweroff handler is conditional on the system-power-controller
-property and if set we can be very certain that "we" are supposed to be
-in control of the system power-off.
+Unlike i2c-rk3x, spi-rockchip has no polling path:
+rockchip_spi_transfer_one() schedules an IRQ or DMA transfer, and
+spi_transfer_wait() blocks in wait_for_completion_timeout().  With IRQs
+disabled and CPUs stopped, rockchip_spi_isr() and timer ticks never run.
 
-If future firmware variants want to do power-off-handling themself, we
-should simply expect that the devicetree handed to the kernel does not
-contain the system-power-controller property.
+As a result, rk808_power_off() hangs indefinitely instead of setting
+DEV_OFF or falling through to efi_power_off(), regressing EFI-booted
+RK806-SPI boards such as RK3588 systems where EFI power-off previously
+worked.
 
-Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
-Cc: stable@vger.kernel.org
-Cc: regressions@lists.linux.dev
-Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com/
-Tested-by: Sally Haj <sallysocial-int@yahoo.com>
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Signed-off-by: Heiko Stuebner <heiko@sntech.de>
----
-changes in v2:
-- add received tags
-- move to +3
-- explain how we don't conflict with the virtualization-specific
-  psci_hibernate_init
-
- drivers/mfd/rk8xx-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
-index 058cd4ed671a..a0d76cf1b7db 100644
---- a/drivers/mfd/rk8xx-core.c
-+++ b/drivers/mfd/rk8xx-core.c
-@@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
- 	if (device_property_read_bool(dev, "system-power-controller") ||
- 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
- 		ret = devm_register_sys_off_handler(dev,
--				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
-+				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 3,
- 				    &rk808_power_off, rk808);
- 		if (ret)
- 			return dev_err_probe(dev, ret,
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101003506.9299=
+92-1-heiko@sntech.de?part=3D1
