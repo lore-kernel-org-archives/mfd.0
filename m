@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798883615;
-	b=Jzs7VznsipC+1c7E2JsN8hHNIpudqjEVemnHjI6jciW9/WkJU3gO3CUuLxunyWyNL/lk
-	 pBnrl7p999+mYg/JjXcgj3AgRP2YURykTnP+CxVYi3YdbR3BN0ZuWVxUVqZSg83UozxMh
-	 CAW3XsU4q9IoqkrmJqLMUf5IRveSkS2Ot73Q+9n+SKrPn7WwlKjqe5HfaAiio63PBvKow
-	 1NMGUq7B+544wA+YxbMLSots812r4T9jpYQCbFgw5W7GKd2jGkaZrH07xK8QEM+iQA3Up
-	 C37LFhCAlTY1xI79x0vzhzO3FuVXL+Dd6M3YSzNq9YuvrAKjjk05Afk+KJkNdXiOktA==
+	t=1798883623;
+	b=P/IdOC2THiqBEtXA1TkpXLQQKkvtDiGGBts/XYU4lEQASo4P3V0ocOg7BBcFoppxPJhV
+	 zWI2bS7DnVyKN7JC5vwuPn+NQlwdh2LTxny76KfnP1UgHq61cU98xeLejriIUH4FssA4x
+	 hfhDplwufv7HqpmgedQle2p5CWWunBfvhzNYOtP/0k7lN/HHZBTIgmyoda/40UYEKa2gD
+	 dEYFmNLqdH8zGsSqffs6R70ry2dIt9i+mzA47opzrxvnvYxbkT644hGLj/Bm4l7KehUnf
+	 vGY1L2itJXgvViKkd2j8kafA6L+0V/CDTnSs/nqrOnUlizlcgWMZwhwRzsoM7ku7jhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=lHtz1yabXGM7Lzl/zHVRgy+RR1L9MwPElbNlB3tEV3U=;
-	b=FZDzMws90a31TgXtb+Z2iWSJBayDztTMgnRLnl5fAeGt3nmhRck+1Ub9jj30LfTuJG6K
-	 2U8ZCrUCr18G0jY0SyXIW1SFT+rb+G7D0PSf1CA0T8rQM8eCJXIAtE6NfHikiA1FQN2Xe
-	 7uGRtTVhJduOPO2G0tb1xblVl6eelhVoYoegcD80P+BeJiPBz50VmBcNHpFhowYBz9SY9
-	 1xY5+Jq0AZCK8OHHiM1kTqjKxxJXB79LgeBzep9KlGGf7uMhYNsqbbM6ADADOyNgKPJwg
-	 CS+KlI29XCm4stcdR6Nwbo5gPl9fLtTdn5syWNBR+33uylEc3kgX20ddKCGyg1cLhtw==
+	bh=Nk5BdolngGMVQi0ofNoAQB2Fu3Eax6M/P+8hB+TjPvE=;
+	b=ff47ng5FCeT1XMBwqB8cALJE8uPbOeFM/sEuBjFiNjsvnPmEfhjF7HdinRPeBF98965a
+	 lh2LEWr+W6LBdxAiheosnXXGhDhPwIUF+bZdbHtryNkaINZA4H/iK3V7Lk2LnNedDdpRs
+	 ZAl1vCCUeDHIWsCtfPA8Fk8SWkpe2fYa/Ya10GPYWQitrczxxPui7qmbLIC35X+l+AXGl
+	 Z6sQaREcPeVgqzq/hPJOWAJdco9OoAyWN2dt99NpCBpI9jvtktYGimR05KQWa6igpQJPG
+	 jMOy0X/0gCFAc0S3jcMMwQHwfyyeJxxMjnntukaBa1K8u1/Mw7Oims2xawGb/hT3KGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IT23bQf2;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bs3rf4Cn;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F028606A683
-	for <mfd@lists.linux.dev>; Sat,  2 Jan 2027 09:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F028606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9DF606A688
+	for <mfd@lists.linux.dev>; Sat,  2 Jan 2027 09:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE9DF606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IT23bQf2
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso65197415e9.0
-        for <mfd@lists.linux.dev>; Sat, 02 Jan 2027 01:53:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bs3rf4Cn
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so6020440f8f.0
+        for <mfd@lists.linux.dev>; Sat, 02 Jan 2027 01:53:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798883614; x=1799488414; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798883621; x=1799488421; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lHtz1yabXGM7Lzl/zHVRgy+RR1L9MwPElbNlB3tEV3U=;
-        b=IT23bQf2m74ABo4sWlJIIQ7aLW6bV20EVOGtrD3PkKUS5bUrhNlFQ1b8hFi44yBMNM
-         QlRYgmOUb/392K6qt+s/KfWsc8+ubcWLygKWVBnlGWXxQLNqQv4ZLBL0QpxxPLp2sqqs
-         WVOFXWDpimv/9th+z5X8QqdC7SnCBzgSiRaFkn6uBBt1TD3V67t+OKpBXGxZ6LG5hkEY
-         S4bmm8Fa+Chqm6p7eZja/6064rQz0ZR8yz4+PZ/XoX3rGWz7F8IPH0pHjBJ/UcAP8tgC
-         /FjnlWuf8VafGUuqFQKlST2sHp6B+CEVlIMEv/W6iR+bF7JlME1TArjQjFMXQj77dUxH
-         fvhg==
+        bh=Nk5BdolngGMVQi0ofNoAQB2Fu3Eax6M/P+8hB+TjPvE=;
+        b=bs3rf4Cn+obAQVNu+BlNnje3jCY9vd8rOMrHmPjbuMgex9924za24ALyohWZ7cpeOM
+         B83K9jVmlJ/Amx0ThgRDokptSc2sbmdtpSQ/z9xJ/te83/NCbdq5a61YLwG/wp5Mu2Ni
+         hkphH+vaawqyw8k5j2rcb/ZpnRN/UayHM9/oiGgYSCRewhFNiAwCkpOGfPo5innzvhwm
+         4BnDHKlVInlqOl++0Mh1J9BXo+F16IMH+sD4UgdoniMvoiiD027cjr4mnTWoBsoS36L9
+         a6Nq8xbIu+0Y57ExAILUTiNhzR0BVsulXqhjn7yujCkUGcPqa1iDSWnSeeuMl5wqa1qh
+         fR8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798883614; x=1799488414;
+        d=1e100.net; s=20260707; t=1798883621; x=1799488421;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lHtz1yabXGM7Lzl/zHVRgy+RR1L9MwPElbNlB3tEV3U=;
-        b=ZnFakRF8xtN9q+DsYZD7CSDifcq9U2arxwnNXwJX4T+MqBEEByQnY/1lAWOb6mJhFi
-         r/2CinNkxwkh6qAuhEQprk5iMnc2nX2iZn7Ysk5QLX8A9/LS3rfG31DpvlpUfbvks2X4
-         Y2ky5xFlLq6LjPKEUdhTDqlZP6aFjr8dbDobvnUKYV6967572sYUsPpKEUyM7L5a86H2
-         rtD9QPaIENOrp1Mctjax3kOWu9kV77aogH84FZZcaq7M1VdJIUyyTHDsE3ZLbBnkvX9p
-         9RotFh3zhZ3tq+Npxxju1w0GklcaILN3yeZ/bNJ6WIW+ZymI2N/0++QTrEXbubWAGKao
-         zi5g==
-X-Forwarded-Encrypted: i=1; AL+hErGRWj/bMcff38sNdsZfHNCwyUoNmM16UGC2hwGdMTVfVb2/Xg5A2EqhBAjTvWILab7C+h4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFVAvzTcJiJPioSK0zCWDHzVZIv/CBbp9gIvU87o1hTT8FfPzkF
-	/SbcNd8VC2htqdbx98okr6Nl+xpTH5e0dVevgNiPs2SOId44HQ2IrJVi
-X-Gm-Gg: AZFdTZfJEhZaETx3vAxjbrlYhuhJgiOsdJABAGb8Z6rxnw9wIJWjgtbaj4tDvEcL/F0
-	7gjiPsmin4dfX4Icd5eeNyGdcIdHLDxTHBZ6gdGY3KurDP1UYc5JZSdNJpVjIFN8i3ro6kS7WQo
-	z6pYG+vtUfGprsK7wQUAKCInQWAH0GoCCvR7mzL2CsQ5z44J+DwFXC/vluLThS6QAzP0aeZjaV2
-	6yr1DZRI4gwZhvi9flKBO4dIni76UFDn6mBX9krRvZ/5z9irBQbW2cMgF63/Ex+vvE/jfKTxMuS
-	e0Ggp0LpKk53AbHJLkpB5zDMJxk0dHifRWlWruliRw2OuhWPPHRgMF0wrnwEtDsuH/DuB1t/O/6
-	ageNcgANFUHAghsTAq2N9n4VYgkYVx70fLkvFI4e35tCV+CLELjV+stuDfuJclG2HXx6enhAZlo
-	ZG+P5w48nALk+LJWvTbdOLjYLKLHv8ZE4kPauqatI2uNb3ySMdOZWA1vcmy3zL7dwyPLO2UhQRD
-	lW27C7M283FYSpL47t6a3yv9Vpi55S2YsI+pRBQNAqvrCrp/4yNzYQNxoSdeQNdvABUVcsmeI4N
-	22uhQSO+wJ67XVkPIqaRgl4yylDAMBUHgqm3dwz1zsOTi0Kh35g6+nxPa5znHMYGXqXBwcB8GJF
-	ODAp2Bg==
-X-Received: by 2002:a05:600c:34d3:b0:4bd:96c1:5643 with SMTP id 5b1f17b1804b1-4bdcf8b9583mr510822865e9.29.1798883614134;
-        Sat, 02 Jan 2027 01:53:34 -0800 (PST)
+        bh=Nk5BdolngGMVQi0ofNoAQB2Fu3Eax6M/P+8hB+TjPvE=;
+        b=POD+arPHOGalT4fKcGreUgRBoxFlShe2zbP8ge6jcQfthiDl4P71EwJz2yAVb0VF+N
+         2lUTjS93NqEtBDcpeQFyDac1g1ZSxppONkKcBTaqgE4WT7eNU1+rjMMTk1dgsaaoLukb
+         PtbSQU9ZxLI3T03YgsZ0DaYIAQBKkVe2lZ7rlAFKx5hGVUVOfeisrwgD9/Gt+NRpVgu6
+         CwNlDNPpjI+heHcZOKjDCGEeEkjC84OXb0RB1IiWjpDPFV4RO0anxUNft6v+0wnH98cu
+         G4pX9AWRcduJsgZufmikOEZGOLrU9qWkkXTdJRu1/q4yW2cPL00gYG3A+ubUOQAAJ7d+
+         JjHg==
+X-Forwarded-Encrypted: i=1; AL+hErFlJatsri29z3kbqqnWeRZ1pRM6jS+VgV5qY60mn8OrJx5auM8QETwODM+rvtbQ8FAC4tc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGjxcmCX4h6pINzwSOs4wV+e/mp607DU5lZ7lXKvOCfNHtrtRv8
+	G1d/g1k+6eed6t4z9HHgU/jEHqQHK2CtB4Mg/hmZVNVVc24Hglbp/n7H
+X-Gm-Gg: AZFdTZeLWtr0SJtQNK7BAnZQNLE4VAY+P5DkfI4o5ycpJWIu5OblqEbOQdG5RngtH3o
+	i6sL3Y7F5r7Tn/3y24eKhslLYcjpn7/7LAM39bW+THMDSfk5S0QCwJEw9PzDRJWlbMwnZdpwxeJ
+	JiBquadYW+Iev76GtZ4ai23Xd/zX7L6Ds1cpRNZaUxEmxzObYuVjG1woKSaEFz/PyYwIWatCETl
+	6we9zvEbEs8hLhOIjhLoT+QNVPB/nPvrH4oBMJ0EH/5QSkIsy1pmsbeXZLC46dSrgfdv8n/B6m7
+	Oc33eQ7fpN+vOYI+dQrQdKPv4okMmmaD6LO16aObVfTNFaA2q9KWobQjj7CZDYFLJE8UNvaSSvi
+	n5IpLvxifX0ZUiIdIUqzDEi9l7TmAmC2e65/wWOfMzY0J1qvz5KziHOOuWWisZ5R4IdAxAGY1Ko
+	4AnKE/AwnmQVf5WVzphZ6QvU3F20EjTsbGrBGCvmsOPMjfH01lLpEogRyvyTTxtIXpMlB6nIzW2
+	bzSwMAOIFJtf18JAcE96JSFADHuwQQqPeJXgZ+o51o4PWlRGo2lUrFuv2+YpGH+aeodYYUcK61C
+	ziDB46oTlR8Qg+4JdEzlTIWq3uhe2eb3kkaR0oLV+nUiBQTecy8yYThH40Vc
+X-Received: by 2002:a05:6000:2502:b0:4ef:debc:4051 with SMTP id ffacd0b85a97d-4f00dbfcfe1mr55369862f8f.25.1798883621226;
+        Sat, 02 Jan 2027 01:53:41 -0800 (PST)
 Received: from [192.168.0.2] ([197.250.82.197])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm84163133f8f.58.2027.01.02.01.53.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm84163133f8f.58.2027.01.02.01.53.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 01:53:32 -0800 (PST)
+        Sat, 02 Jan 2027 01:53:39 -0800 (PST)
 From: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
-Date: Sat, 02 Jan 2027 12:51:30 +0300
-Subject: [PATCH v3 4/6] dt-bindings: usb: dwc2: Add ZTE zx297520v3 usb
+Date: Sat, 02 Jan 2027 12:51:31 +0300
+Subject: [PATCH v3 5/6] ARM: dts: zte: Declare nodes to enable the board's
+ dwc2 controller
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270102-zx29usb-v3-4-2faf7ef5fd8f@gmail.com>
+Message-Id: <20270102-zx29usb-v3-5-2faf7ef5fd8f@gmail.com>
 References: <20270102-zx29usb-v3-0-2faf7ef5fd8f@gmail.com>
 In-Reply-To: <20270102-zx29usb-v3-0-2faf7ef5fd8f@gmail.com>
 To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>, 
@@ -111,48 +111,113 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org, 
  linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=955;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3053;
  i=stefandoesinger@gmail.com; h=from:subject:message-id;
- bh=ptM41UVbKo881XxUHfD+HDMny3+TyrzzHp7I+G6xmeU=;
- b=owEBiQJ2/ZANAwAIAT0TvMhUTxoiAcsmYgBrOMi1Xkut5c+HKUogSq4GOLRi06dystG/zGffC
- 6BcrC+2aOuJAk8EAAEIADkWIQRDFvS2qgVbJ5UyXWw9E7zIVE8aIgUCazjItRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQPRO8yFRPGiJHJBAAgiAus3YqaHI6rDldMj68etjiBnOA1M7
- N9Jby7xiugVJSfcaheKYJuaseKVe1YRkN8fHccOcVethcbyGi4bWdkxSAbxKRYEKxmwA440cL0z
- f197gDgL74V8iLMgtME92LCszDR2zClbrZjyLmgXSu7wxdbEk+pYuUj72NmVoepzyJ26TLZeb7N
- sd57HGJXGnEaY6wCgTxl0hzH47B+d2FXjJTeYP7r/E6Y9da/fgoJEj6VNuUb5GZJyFqn3hqQxKT
- +XZz0nFbS/YImkBfoF5xVSnNk28583NYZz1jUcTQiq2qyNU84lFxwNEWyzKPwBXERx8Fh2dX+xz
- bCX9/KDKCAZ3+xgRx8BEZTrrYJPTPYIKNTpaw4v4NSNPz8cue+Gyy9mix/kJrX3VFuaHV+Nk+/0
- zC/xGCCuORBFArZB6vpKcHMJ02STa4Xl8oZQY9DaXYrl2Z/WSJfHuwrkOjexlkpszoeQf/L/1uv
- PPF1prNjoflGYtn6KsFy/ml0ml2dXA1OmffMsb29Vx4uTCz3QNPZ/mnPWbVkqg0F4GGMYv0QkjD
- xjxfLPhq81o5w5/gcN7huBiPtupXgDntYM8UqLVII3lmTtTUwI2nqcTYbuvVm95SeYmeFzNRPKc
- pqBBmRvi5ociEG/myHw4IMk71SsBCFYUgGMhhu/Cn6d2iGl5/yn4=
+ bh=LK6lQreQEUcrJfKobXWcTnDq4XEKDQ9mVp/i/hW5zBY=;
+ b=owEBiQJ2/ZANAwAIAT0TvMhUTxoiAcsmYgBrOMi1X2iT8Cfk5lkN8h2FMmyxQjg4KSzvvbZqK
+ jUp9uVkMfiJAk8EAAEIADkWIQRDFvS2qgVbJ5UyXWw9E7zIVE8aIgUCazjItRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQPRO8yFRPGiILqg//QXV+zeOwd4mchF8l7p0kzP8SlXV+wKc
+ MdbGoxhwKWfkvetfcV8nJ0/non2HpqPIcaRitJzWSNJgpgZgEeGuTbIvOzSvHgIpuEtma4YI+gy
+ YcC1xClQsGJnAetgZH4LhySzfZdr9YpcCNoggott9P2BS84stiYkSNgJosfME7Md8W4Ty6e/RvK
+ 5cNNo5C1rP0BX4w8WKpMmEVxdr/QUAfRSroHZ5akYyNq9k0hcEod3D0R5Qm4vPJyvFC6Yp65S89
+ 8U8cwPLsuFtgJlqj1DrgTEkWg5c0H+KHqoM+tFNSrjauGnKT8pmD4TrhlsdK5LvgSd85kpyvp1c
+ isgIsJjd7H1c9XTd+o3Kdmo/4yaHYZ+mlDtrea20GHCQ5XWsIbn3p3PEuLAPLQ2ssMjqEtw+67x
+ 980PgnagtUa99Mi20230DiLuBals0cS8tFWU7tioZpkryguJSfBgbx8f6t8jDaqnTtcIqm/mxO0
+ /QYbzP1uiHBktyIDBltLPGTUPhz0+LwqXGwfZnBeNd7Lk71pQ9bSfqCBhebGCb+i/K25PQksAP1
+ xoJz2pGkTymvuhCwl9THmPFyU6v4xuZ43iSaqI3ARgGqHQqhCeKPp4gyhR1LysOM9XROGKC+IxT
+ 4UuiFnsfmeqjY3TLZvK9KoanGJPg78c+AK3fMWUlUzbbeoP3PrVo=
 X-Developer-Key: i=stefandoesinger@gmail.com; a=openpgp;
  fpr=4F9C2C8728019633893EBBB98CB81F9A72BBA155
 
-The zx297520v3 SoC uses a DWC2 USB controller. No particular quirks are
-known at this point, so the fallback will match to the dwc2 driver. This
-specific .compatible is added in line with the writing-bindings
-guidelines for possible future quirks.
+This adds the socsys syscon that provides the power control for the
+controller and the dwc2 controller itself.
+
+On all boards I have seen so far the USB connector can only operate in
+peripheral mode - including one device that actually has a USB A
+connector. DWC2 and the PHY can be programmed into host mode, but there
+is no VBUS power supply.
 
 Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
----
- Documentation/devicetree/bindings/usb/dwc2.yaml | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/dwc2.yaml b/Documentation/devicetree/bindings/usb/dwc2.yaml
-index 3b4763f476ea..74ca53bdcf4b 100644
---- a/Documentation/devicetree/bindings/usb/dwc2.yaml
-+++ b/Documentation/devicetree/bindings/usb/dwc2.yaml
-@@ -70,6 +70,9 @@ properties:
-           - const: snps,dwc2
-       - const: samsung,s3c6400-hsotg
-       - const: intel,socfpga-agilex-hsotg
-+      - items:
-+          - const: zte,zx297520v3-usb
-+          - const: snps,dwc2
+---
+
+Changes v3 (All Sashiko):
+
+* Add a zte,zx297520v3-usb .compatible for possible future quirks in
+line with the writing bindings guidelines. Since no quirks are known at
+this time no driver changes are needed, the fallback .compatible will
+match and work properly.
+
+* Enable USB per board. This is on the account of better understanding
+of HSIC's role (see next patch). I haven't seen it in actual hardware,
+but it is possible that there are versions of this board that are
+attached to a larger board and use HSIC instead of normal USB2.
+---
+ arch/arm/boot/dts/zte/zx297520v3-dlink-dwr932m.dts |  4 ++++
+ arch/arm/boot/dts/zte/zx297520v3.dtsi              | 25 ++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+
+diff --git a/arch/arm/boot/dts/zte/zx297520v3-dlink-dwr932m.dts b/arch/arm/boot/dts/zte/zx297520v3-dlink-dwr932m.dts
+index 1700f46aba86..5e9516ad3d0b 100644
+--- a/arch/arm/boot/dts/zte/zx297520v3-dlink-dwr932m.dts
++++ b/arch/arm/boot/dts/zte/zx297520v3-dlink-dwr932m.dts
+@@ -20,3 +20,7 @@ memory@20000000 {
+ &uart1 {
+ 	status = "okay";
+ };
++
++&usb {
++	status = "okay";
++};
+diff --git a/arch/arm/boot/dts/zte/zx297520v3.dtsi b/arch/arm/boot/dts/zte/zx297520v3.dtsi
+index ebac3cd137df..16c6e0dfb062 100644
+--- a/arch/arm/boot/dts/zte/zx297520v3.dtsi
++++ b/arch/arm/boot/dts/zte/zx297520v3.dtsi
+@@ -5,6 +5,8 @@
  
-   reg:
-     maxItems: 1
+ #include <dt-bindings/clock/zte,zx297520v3-clk.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/phy/zte,zx297520v3-topcrm.h>
++#include <dt-bindings/power/zte,zx297520v3-socsys.h>
+ #include <dt-bindings/reset/zte,zx297520v3-reset.h>
+ 
+ / {
+@@ -111,6 +113,13 @@ reboot {
+ 			};
+ 		};
+ 
++		socsys: syscon@140000 {
++			compatible = "zte,zx297520v3-socsys", "syscon";
++			reg = <0x00140000 0x400>;
++			#power-domain-cells = <1>;
++			#reset-cells = <1>;
++		};
++
+ 		matrixcrm: clock-controller@1306000 {
+ 			compatible = "zte,zx297520v3-matrixcrm";
+ 			reg = <0x01306000 0x400>;
+@@ -176,5 +185,21 @@ uart2: serial@140d000 {
+ 
+ 			status = "disabled";
+ 		};
++
++		usb: usb@1500000 {
++			compatible = "zte,zx297520v3-usb", "snps,dwc2";
++			reg = <0x01500000 0x40000>;
++			interrupts = <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&topcrm ZX297520V3_USB_WCLK>, <&topcrm ZX297520V3_USB_PCLK>;
++			clock-names = "otg", "utmi";
++			dr_mode = "peripheral";
++			resets = <&topcrm ZX297520V3_USB_RESET>;
++			reset-names = "dwc2";
++			power-domains = <&socsys ZX297520V3_PD_USB>;
++			phys = <&topcrm ZX297520V3_USB_PHY>;
++			phy-names = "usb2-phy";
++
++			status = "disabled";
++		};
+ 	};
+ };
 
 -- 
 2.56.1
