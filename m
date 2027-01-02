@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899324;
-	b=TpqImVzuy2TBiIf9CvFdri4nkE19xU/tw4lqoNsBd0xIquSIt0Gi8buNlyUUBMgEiC9M
-	 6hM5DIEO1fTcsFcRjr9zytgGdUJNqSv89dW1eG7TA2cfSsgUTVANIEe2Mwik5tm1YTpQH
-	 lzdQ6FBARr6OFQXiFhvMPWLNLfKoeSrzB35/MIXBz0g0ajagt1Ihjn/0lUbvG+zP2plzr
-	 7veTXtEW+QvFZvC691l7xtcrK5kIcflYIBgwkEIY07mxtNQ9bqLHKRh5NXX2761v+2kmn
-	 GPAiD8LHEuD3K0ssvqLVdlUyul7hlmAl7EWRFz/1FP/6LIUNSYUewXoGq0hfzrrwaaw==
+	t=1798913126;
+	b=SsGwkQ8LNUrJPtyv5Q5IJJKXqJz+ZJnPBmMwW9OOuf0DZzBaAcZT8zAZaBdt1MyPSO7y
+	 I/PI7Qz7kI+JDmyD7Sav+yJeqgj5aiB2H3ejeX3jWkwdw5g4Da3S8jPU6lh1/cosAS/J5
+	 JsrUzlcDIdL2bIcphtcGnlYPkDAUPBBUgebqmjVM63IunnJhoiMUgAPKCFeP7hDcGRM9J
+	 wTdhc6R/n/Rm2Ypn2dZ27gDLhAzTEYLnWaegxq29ZjB9c8rwge1S2qlu7br4pRIIfvMdF
+	 aiCTZaYvgmjWqipE2zwi6/urZt48pUgm1VwTYuvWWn91eetgtQ+Fta1hfJQemfM/Crw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899324;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iCHB0EsTGz9jXML0VZ1eVA/GOo6k3SCU1+qvr5xbAs4=;
-	b=HoY587GFhfj49Mhnxj7Ar/XiUMaZk9DdCXOkwSPJYEnmUnoulZ8dqOph6K8T6/B8LLnQ
-	 YbjGpmkDUUMSODPsZcxuOl8KY++AmOM+P6O0SmGZmS8p/8edYttFZYEZILuwztXgK59MF
-	 GlxH9p2ANdcTfpN/EL4y6jQzsa+jMiADxIwdaFjKW6OZValA/9L2V3zi0OwIV/uJaP7sX
-	 9VxkfqeC7fNVhh+lP/BJScaXDEmeqsJyjzmF9IjJdTDtwRdBgQ8x1pDnTHyPr7dt75FbF
-	 XXm9q8WQnIJK3gfigmoNGZ9RYcec5JHcAwlubyuzDTMLs7KYS7ly4YY7KQRAAbNCk5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798913126;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UPKMtY2soONwADbhvDFc29mnRU4C9TxwVK8BpBz8uyY=;
+	b=utMBYDyN6zOp9ln71zsTZACxoXIvsndBzOlmqTYub9SIjxKoy3dlwRh8z2yWoGZmWl0z
+	 NT6lEGw+iwrwmNe5woyaqLLnrndYwD/I6UW7943zbTJVI5CglpXlyWyvmjvy8yWAIURBr
+	 jJFLFnl8GK1KlimLrKPioGjRKdjldgChCexYWjr/za3j3M1qlS1FklkyHTQpIivsBSTmU
+	 A7xD2Ex/9rKE6W6Cabw15YiSyLco5XFEo4O0EAgb+UP6j7nrGH3bHvJ2HiQ4xre0abD68
+	 C7DwwV9Rx9cQpE8LrPvuirx/TtMgG3Z+hrQtLxMKLpLkUoicLA59URtdQFLTakoC9Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkwC1Nay;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkX3xApQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBF7606A31F;
-	Sat,  2 Jan 2027 14:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1442606A31F
+	for <mfd@lists.linux.dev>; Sat,  2 Jan 2027 18:05:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkwC1Nay
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81091F000CA;
-	Sat,  2 Jan 2027 14:15:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkX3xApQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD731F000D8
+	for <mfd@lists.linux.dev>; Sat,  2 Jan 2027 18:05:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798899324;
-	bh=iCHB0EsTGz9jXML0VZ1eVA/GOo6k3SCU1+qvr5xbAs4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CkwC1NayXLpbRj+77coSO7og1WwVHD4/vHL6UOHQ0lSVlbq7HcmJF7ciEB0t9I7Pr
-	 RABwXKqd+R5ege4W0aQoQcv3BKtodQgnHRCB9FhhRA+di4FPBQupwDDXrtrLPzNgXh
-	 mZRas/RLpurSqjqcEI7ZHI2EnV8zsSqbU4wktSUtEEawDHh3s1XEDPw/sljr6OwEa9
-	 aFFcxdWgINokLDuwPnCm50vyJa4zOmF6LeO2y/eXxWzEnAB5RN2KWZSjjWW/Sh9a6E
-	 JJi5iqFEEHpwc0rij19fdYYOuAf7E7u8Fq0kjXQ6yX6jCq+6q7mHkRBzuBPtdACAxZ
-	 K0pBjml+b5Ebw==
-Message-ID: <sashiko-outbox-295520@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/7] Add BCM47622 support to the BCMBCA PMB drivers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ho Jie Feng" <hjf3108@gmail.com>
-Cc: mfd@lists.linux.dev, linux-hwmon@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20270102140417.1204477-1-hjf3108@gmail.com>
-References: <20270102140417.1204477-1-hjf3108@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798913125;
+	bh=UPKMtY2soONwADbhvDFc29mnRU4C9TxwVK8BpBz8uyY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=SkX3xApQVHwD4g9pVJADaZrBgX1HSqB3mO55GQGJZV+pmQ38vRBfYO4DvZiNvO696
+	 /COz0+7vzUPvewMe4S80hB5Quj7bt2+mS0rwf0ph1IM0nh+Vp9td9C2R8SgPNPDExM
+	 7lY95ZBbnW68B0wU/T9cN6+Z6itR+QLOTTLZvCoWwQ8LOUW7Zd9GdPTDRMYC05QZYP
+	 T3/zwHTdprjpM2Pj/DUiocTWtJff00DpSjM2TmNuouAw+EjBpq8tazeBnhlZTOPtFg
+	 r5AUI59a1Oa8gunimBwmR5ZWt9yfftK/6bcQrinhGd/jSOrs1Cb52lwkA3DVxhiIKn
+	 gKpWCwr2PwG3A==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3c3a4fd22deso74949141fa.3
+        for <mfd@lists.linux.dev>; Sat, 02 Jan 2027 10:05:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGPOMMFNeu2QmQXfWBZEmclXVSHQB+sr49h4dcUtyrFcCwdi0kk2FjC1F5xtv5dYYq+xKY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEwewl5uxFlvRqEyVHbJG95P1n7BWP9tqd1jm+tYIY8g1HiFJeW
+	oZKlEdvbRiX2TAutPeaSmjlofpu1PYXXKc1GiWYVu0bL9U1eHfl+k/Kt9yW5UYkekdvsnyJFCit
+	kLJ9siW1246BEawyIyoGfQIBpzWCShIw=
+X-Received: by 2002:a05:651c:a1a6:b0:3cb:81c1:4f55 with SMTP id
+ 38308e7fff4ca-3cb81c17741mr39629721fa.13.1798913124249; Sat, 02 Jan 2027
+ 10:05:24 -0800 (PST)
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -59,16 +59,44 @@ List-Unsubscribe: <mailto:mfd+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:mfd+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 14:15:23 +0000
+References: <20270102140417.1204477-1-hjf3108@gmail.com> <20270102140417.1204477-2-hjf3108@gmail.com>
+In-Reply-To: <20270102140417.1204477-2-hjf3108@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 2 Jan 2027 19:05:10 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=Ewd5pK0wP3uSo+8Epzfh9+Zm1TycCEm2vU47hkaHLew@mail.gmail.com>
+X-Gm-Features: Aa3M54oqOiFjWUYaWoK6j9rxZ38dGEXd-ymxTDKR4IKbxXuteolkvJCE9pqV4Uc
+Message-ID: <CAD++jL=Ewd5pK0wP3uSo+8Epzfh9+Zm1TycCEm2vU47hkaHLew@mail.gmail.com>
+Subject: Re: [PATCH v2 1/7] dt-bindings: mfd: brcm,bcm6846-pmc: Add BCM47622
+To: Ho Jie Feng <hjf3108@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, "Rob Herring (Arm)" <robh@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko has finished reviewing this 7-patch series:
+On Sat, Jan 2, 2027 at 3:05=E2=80=AFPM Ho Jie Feng <hjf3108@gmail.com> wrot=
+e:
 
-- Patches 1 and 3-7: no issues found.
-- Patch 2 ("mfd: bcmbca-pmb: Add BCM47622 support"): 1 potential issue
-  (1 Low)
+> The BCM47622 has the same PMC3 Power Management Bus as the BCM6846.
+>
+> Add its compatibles, and BCM47622 specific data.
+>
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
-A detailed review has been sent as a separate reply to patch 2.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102140417.1204=
-477-1-hjf3108@gmail.com
+Yours,
+Linus Walleij
