@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798883597;
-	b=c5c9VVvMD5WoonItx/dLPnokdPi6SVWNzVvyVP5ATmQqZFa+e6vunFekQKRRxPMVJzZC
-	 gJOUDS1YcdrAdxsA/nSpLU/BwgQqecS89//fvyOR2V8jjj+fYF9ZxO4oWwmuq+8xOjOF8
-	 w+ksI9Cv8x2hac5HQ/izJGjNwWrBYGlGTCJFXfSUcWt/xu22LREWp/uxfaM6j6itfg/2H
-	 T4xaedXN1UCPAuYtqWT2TAhTDxStaCTIPe1qC3g02l4zS/Xw+QFesyW7n0PGVXK/cSRtm
-	 fU/9lJGrZ4sdY6/mAXaGFEv4sl7EhaCe48diGTanHNDKMkTj4pyDjaAr87JOfKZRWhQ==
+	t=1798883604;
+	b=vH0mZjUI8e5F9xKi6ifoD1vIDWAlH5CvrLDZiYSMTLNHy1LgNxWqRM5299i4yI33jT5a
+	 vB+y1LKIganowwRcT+vG+1vHYf42zJd/4zpLcFCICMBEJSawToxUS6KEuqJza3g0VHTK1
+	 cZ0GHb8a4YO7hUxefvphqX1vFqDS/oYIQrr6icR4pIpExrubYoOBCXlNiUgJMY7CKUT0w
+	 0amzCNCj7pF3upJYWme0XSDXRFyS60b8Mt4k5T21ohzkTWU44BdsQNQPzOXsYt6EvbG1s
+	 Lz8z8O7A6uVT4m8p0gYJNy1bPfcPDnPwgG72MJl4+uWCpX6UW5A282+cWEamYZvbAVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=TnwP+F08v9t4HnXKLEhbDxKUbOHOb47Ql0hlrXfnMk0=;
-	b=Gmbb0EZGiacKyGG2dQbZ1goC41t9SrUohnAiv0YYJ2ALXmMDvTMkmAwEoY70Vstr/1M4
-	 syUNeR9nhTQlc8Onx7XlHpuC3rJjnA3NLLDfFbQiQgTIWfESAc6LjQ5LcQpc/1l3VRM6E
-	 7dxrZEArDgYCq7bUKFoUmNCFelUqw6+AJsFDy2kkeorUH1Hsf0EMfBxUNQerngfjZOVjS
-	 oYETDkeWVROla3AUG2dpcFdOGRwIKYJb8R5lm3cr456CyKmAn3TSR7EPhlW/K239cUxXg
-	 yySBmy1tc0cASp5m6CQbKYpKyUjmr1DYQReAcn/SW935BUmWm5shzwAEj4e8or+Dq/g==
+	bh=2ul7MqQ/1e/1NS2cQbLiwqpmOSGZ9KvJ3NjN7w03knM=;
+	b=zkku8yBjVXyf7CSP37c3HvRoiI5aC5zaD24XpSS50hoLr6G59Z81z5NgqphDgJLhwB/m
+	 3l6Trz6Rp9chCBWL7bmchlnLXr/AD5PMYFqGEDuVMNsXBfYhlA0Yj1TLAH0pUPJ/9l4sg
+	 yGNfNtklRHnxbbzy/gate6GqyFUQOhkhX6GGZ4qMc5UP6qfgzX9OlMqtfT0vqeP4y3vMv
+	 Vmmhmh4Pphulyp0X4UgcceKqaphid5WCZTj2UuRPnc4NlbiL0XmSnAszCefX68wycjR1w
+	 U6LTV/jeNAY42oYVjKcNKjtjUpECkLLY/XKHi+UK1W5dooFDRSVsEhAxoYLSHvJsiyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQacV7r1;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Kj/a8g7k";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38246606A687
-	for <mfd@lists.linux.dev>; Sat,  2 Jan 2027 09:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38246606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6AD606A31F
+	for <mfd@lists.linux.dev>; Sat,  2 Jan 2027 09:53:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB6AD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQacV7r1
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso5938416f8f.3
-        for <mfd@lists.linux.dev>; Sat, 02 Jan 2027 01:53:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj/a8g7k
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so57425225e9.2
+        for <mfd@lists.linux.dev>; Sat, 02 Jan 2027 01:53:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798883595; x=1799488395; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798883602; x=1799488402; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TnwP+F08v9t4HnXKLEhbDxKUbOHOb47Ql0hlrXfnMk0=;
-        b=SQacV7r1kWDX8azPxWeayWK81qWEDhNRYqmgUXKsic0h8Te1Lf17LlsBGjCQtAGXp0
-         bUJBrbcIK06X8dNQijqDoWMZrfdQoN1v6C3avlk0VPmq/GGTXeQh94enmyuB5zB+H0Eo
-         6ZQky2exVLo9EXy0vC0sAAxwG7o1mraQwJaAm3uqrDKQXJ3QMZzycbQr2n49f0XvBjUs
-         I5K819JNxeGUuR5CqUljhH+L+ewCkrfG6XMZ9C793Hhr3TjyUkq7GEJD2tQzyTNz/Elk
-         yKv9Y8iPIgZoT1V6IVgYHkIiNI2ddQlopdEwzC7b9JfjBH1Cn4c6/X1GqoOCHt9SVfY2
-         xIvg==
+        bh=2ul7MqQ/1e/1NS2cQbLiwqpmOSGZ9KvJ3NjN7w03knM=;
+        b=Kj/a8g7kkK0juqxHVrouzjki9ynzV2BvAgAICOwhQMK6aXdPPOTjGmrahTn7Tbzqjd
+         5E3sVdwpUT66y/zmg1t1cHFTRx3P1o4sBho0rf8M4X9ovnCukp7G1q/vwIsCUg3UEz6r
+         2xuesIFr2HZTVxlgDnFLaMkNfnWl8iIr6qnXlzzszy3b+eD9X09VxyUjBW1cKUCRUyJ8
+         W+R/r7ka8oYIYf0P2pfzHu+5wC4QCGfuTvEG+udCSsFkzMULyJdhy5T1KvegfxoobgUX
+         ZZHcgQ2DmvyDDJHOIaZ4HQOBgouF55KTBxEmgpKmI3yPLqdUWzgZJJBq0sH7ByqmLoje
+         wNTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798883595; x=1799488395;
+        d=1e100.net; s=20260707; t=1798883602; x=1799488402;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TnwP+F08v9t4HnXKLEhbDxKUbOHOb47Ql0hlrXfnMk0=;
-        b=t1dY3A0zihPB591u1vSuXHUmleIfemczoKd6xYAi3rrhwOV8pDJYwGF4crHzBH1vBy
-         Dqdq7dhDq4qKRZJqXKaCOfgSjEsa+RxWIIl88uf4Vs2EMYvq8bPUCZGk8eUkDc1KAOMR
-         w7StI02uqQf4mXvNK1lF0CMcg9oAPC+VvEo56miQYkuxr7ho5CMCuVA3u0opom6x6uOe
-         UQJig5Ol+JRIQ2GxWbeRBu/uQacI5sSxtf8ddXnF08JYxhDduYpZpU2WHdiFnE9unWnG
-         tO5mml0xLXwpPd0JLa7423ERQFcPqaiWyLZYyxW0Fm6yC9cDOggjMB7/PDXyEJBB4oLe
-         T9fw==
-X-Forwarded-Encrypted: i=1; AL+hErF8edO8vxGXxecDBOgiaqPrUf6wup6MhjHOetS01Bm71QhHTG0yOgksxVvUSbURd4xgYEk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHZL3L9dhQlQvwgrjcxFl2qtxGaeM0gtjdhzBy1BVpW2g8I9rCt
-	W6BCv+RkxaE+lazmoXgzaabVUxrVmFvw0jBpLZiDkjVAjg14ov+MjKrn
-X-Gm-Gg: AZFdTZenJbmxwX1NfzVsfmWoVG0IYMHZ4/Igt4I/JggeeSyIB0C1TR69k+SDe8T5Pzg
-	WwTEOi1pN98Xloi+Is0YN08HQRfal1nboeY5sI4OFTPVjIiz+DbnlCe7AzQpXdieCMAcc6sL5K6
-	3kHB5jNqe5St5AUXr+trAJuHEpwZ8JGJw/9FMhaAAs6JKePta+IKFNU1NXfNbRzOXw2wyK6jISC
-	8auewxPTwhCBGXbMNxCdnuwKXAAKe8mdo0weKN7hBF1/bUw3TNUIiZcCGv9igi6gihHRh+DdzUi
-	X1QobhGJeb5UkgJ6zLBZqKpdfI6BZAJwdbXxP6zugiy3vD9jgRxkAGQSvz64srP0jjWEb2pdDlG
-	zF6R9cGoLxBmek7F6CI7oeQnHz/4fh0bg3L0KDwSF/ANXgpnldKhnc8ZcfF1uF9TX8JncBDhjAN
-	lvy6PiS/fvrYhds6B5u7g9NEHk+Qoa9bWKIwXgTEs0i5QRmk0PTU5ioyst0jkArem57V6RVxgg7
-	/9hkbnn3wkNXyoo/xvsM/VKzV2ZqF+SkLI4xN5Q67nsKn2ikDUHPXEMFPOdvFe7VQmcBtAaPM3y
-	IzbiHeARKSsrqE8ZdaQhNDiqUfpOL2PbZsLVoFnG8hx4q2Ia7ozJ36tneGPK
-X-Received: by 2002:a05:6000:4541:b0:4f1:6fe3:2066 with SMTP id ffacd0b85a97d-4f16fe3220dmr14010353f8f.22.1798883595418;
-        Sat, 02 Jan 2027 01:53:15 -0800 (PST)
+        bh=2ul7MqQ/1e/1NS2cQbLiwqpmOSGZ9KvJ3NjN7w03knM=;
+        b=QMBTrut9J9mhWIdXRoWUoWJT9ZO04s13EVeyJds9w48gj1/ZasOMm+JHVxgRzZOQVE
+         MvjC04AQgopxsNv6wEv+q9esedDGAHa5+4wt/hE7aTzozf8AWJBsugzid8p6Hrp96Zjj
+         48h5We3qdGLxQlMRJC8J9cxSRpxlYVncdWNGJVq4xIggAjyWEKuz2EdESU259N2Y9i9A
+         XMPW+eI+H/u2/UIvJOSQG1KTGXrodKn8A+KTDdhpN8gdxRmiH5+klVaheKG9BTtxa7tz
+         FmxAB8cVYDCJZGCPGm/HqZ+/xViy/dfkofR9LSLiqzoR84lq6c5G5MBLdNsDDjSDWOn5
+         3uWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFHbo1AYK9wV/m1YReL6Ka+Wkg4NwXGvBYLSwYM4pvva4M2yxIM8S/KZd4iVuVrcXOfypk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH6ooz2JfpGQx12vH8OhvCGmfnRp62swm3a+dYBk/sHMbinZaPm
+	G987djTJXJycWhVASlVnZh7Yio72VxeSyK8uEwmNi7q05QC41gQvbj5L
+X-Gm-Gg: AZFdTZfENgsbofLDtaof+g2dPcsf7LzwSFoTV3YCia0LVWDAjCwNpwnywGJfWslCuTS
+	e94C9JbmIPyCfcB1XYuGTF1vTBS9DVqD8o67fBEND8aiokM0ANAi+aZbZ0EDU9XOKq5bwY35Bl2
+	RPk6oFvW5vV1zYQo5lI9bGDEBBn0YPIkucfxy/Eul9ntNn4B19qaZ+XsRSnN9q/WRsxnz18gq6L
+	d1zOiO4KqnzTifUyA2KmiFyuDUWENogAlofYBVnafq2kKNINtV6nAUsmOi2bDPqtEfL6UZsRren
+	RB6zUgvgWGw29RBOWilMYAgi7oAIPgn1MrdfClNrevIIDh87bfK9LA6o0hpzixDB/M6ceQimDHQ
+	mvbCDBB92dXOcUrhlp4HhaMZhlmWI+R5naWFv9lHljgQc6827FrNfbLoUd2agSn5+O+lRaM0CHK
+	sPcGPz+bRagzSOuPoSSHCGql7ehIUeyYz/4xIW7qle+CwmIwh3En5uZwe062AqN3wl0g3Zc3DwY
+	KbJtf1veJiEyzG+mhp6RsR469ZJKwuB/qnxs8NlwAw+evcQO2GmaR1QRjRaoU+pmC0YdEbO/ax9
+	VjzZciMhHC1vYhw24BWl9PkJMdZqIdXgVkI4adAdoWIP+s+UovCFvH87yXnP
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr545223235e9.24.1798883602067;
+        Sat, 02 Jan 2027 01:53:22 -0800 (PST)
 Received: from [192.168.0.2] ([197.250.82.197])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm84163133f8f.58.2027.01.02.01.53.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm84163133f8f.58.2027.01.02.01.53.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 01:53:14 -0800 (PST)
+        Sat, 02 Jan 2027 01:53:20 -0800 (PST)
 From: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
-Date: Sat, 02 Jan 2027 12:51:27 +0300
-Subject: [PATCH v3 1/6] dt-bindings: soc: zte: Document zx297520v3 socsys
- controller
+Date: Sat, 02 Jan 2027 12:51:28 +0300
+Subject: [PATCH v3 2/6] pmdomain: zte: Add a zx297520v3 power domain driver
 X-Mailing-List: mfd@lists.linux.dev
 List-Id: <mfd.lists.linux.dev>
 List-Post: <mailto:mfd@lists.linux.dev>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270102-zx29usb-v3-1-2faf7ef5fd8f@gmail.com>
+Message-Id: <20270102-zx29usb-v3-2-2faf7ef5fd8f@gmail.com>
 References: <20270102-zx29usb-v3-0-2faf7ef5fd8f@gmail.com>
 In-Reply-To: <20270102-zx29usb-v3-0-2faf7ef5fd8f@gmail.com>
 To: =?utf-8?q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>, 
@@ -111,232 +110,403 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org, 
  linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8052;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12616;
  i=stefandoesinger@gmail.com; h=from:subject:message-id;
- bh=x4rY7JnopAxJSQSe3ATd8N7/CBBEx38mZGczJ03vQjI=;
- b=owEBiQJ2/ZANAwAIAT0TvMhUTxoiAcsmYgBrOMi1+XcXnAXwPbp+/Z8yEMMep3g1y1cCRFqqj
- eOqJg1x4ceJAk8EAAEIADkWIQRDFvS2qgVbJ5UyXWw9E7zIVE8aIgUCazjItRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQPRO8yFRPGiI6/g//QuwfcHREu/gcsGyHT/nrVZbEncW1vrA
- g4oIfbdd84/md1i7t3fa7FhWQeL7eDrO8lSXgPqe+ixLdpe1wfj2+XFM+HBYM7e8MmjQZxn+YQd
- shLBgyT7CGOnTtVrjEkD3/g2nDFgOS2VGyOgiij6QnpT5yxWQyqjhkILF02nPFfN4UuEHSK9NWA
- H8j4n46MTcgivcpOgvM54EhNk3ZSAxrXbkcFbczS11v7kF3PymIyyzXZ5HGUlj7gk86i1A/GiFS
- iJX6smw8FW9tpk28PcdDvtcUaITj+7P2XxizhNStt3HPnBGdXcrCSsXWRtKumlOuU6TjpdzgbSf
- alGzHVKh7PvOWMsYEe8Vt2iawTJhZYnDJTd4k+KNIPe1PSXrbcbI41mj59/k6NMlj67nccIAAZs
- sdXiQwI/SFz5T/Y7Ptun9UJRHxvumdyH6BWgHsN9/7d5N9t4UjQGBbt76cCD7rLGpxEwipAR/XM
- unEFkiR8tDoF3usKJLMl9J4BkwgQ8C3e/V29v/t9L1l83x2YVqsROE9+J3Dp7QWd6gn0BH5rafK
- w04cjijs3o2hSe093Dbb1oDkdzqqXmimeF9bNaPASG83NLesBqqudBWhj8wAQD2ESmEa/M42Wm1
- 5H9Gk0x48cRKv0T4OnyYyX0sRzOEGty1AjdqgNT2KZBQ/U1bF/F0=
+ bh=4sfKcPv9UClrhhJCh0K28gxP8ObacLPm0LKARFTr7s0=;
+ b=owEBiQJ2/ZANAwAIAT0TvMhUTxoiAcsmYgBrOMi1jM3eVzrWrqducZVdBovcgx/pioSJE7gY/
+ VtHQm+4uO2JAk8EAAEIADkWIQRDFvS2qgVbJ5UyXWw9E7zIVE8aIgUCazjItRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQPRO8yFRPGiLq+Q//c+rCl3ZMaolXuFxnCWER8qXW9ehSHcM
+ MwJmLb7uKfqDHIm/4FXvFBmAfVfx8oWG9T6KIZZX4ApSLR9PaYrlyRBT8StKZcYo6h5pCWigA1H
+ FB8M+Gpp5Ry4kZIJztTxyoB+VOdEMN+sLSZNK0D5uqVdxhFu7rYPRT9DLqddcQyQGQzr8uj+j9i
+ I0ChBApEduqzAHDCidy/sPXM4G2XqA1az/yy4SJ2Rp1fHdbGvTfBKTrqTuc8Izq3jrIIRcFDypD
+ n5Nz1y4RD+XDyteB7dPUgi5E7q2NPbakkGOdvPVvF59LVNuFJmSfLRcm/rPalTL2t0yGFwaGO80
+ hza/Y3S2K5xxcvyuFqCg66eUdupm9jjFPOqj84DFsRy96OJ0sRmMNsXSHv4fIOSTHXKH0MPmLLr
+ hAvSpGdd5E0LmI894L2YrRW+njmo2Ygc22iuVXJZxSWx5wOQ29dJOAYiXaAabPBeLGd3MM1nap8
+ sRDXcTer5uOrkJAFQfYPKs9N3vcNBB7JKKwam/l/3hGZokeVBHpwzNr+KyEZNRGdBItSWQH2ied
+ aqjJ5eKdAaa3FRlRFvu+TIo6LYOn8bLbNnB44sKYITITJUfLjBstZorpwIlmkMVl4rzu15Rhqw2
+ AiP/PZZs62+1aj02dw13yWJ1yMMNaPd9hx+sD6Yvnq4XfIju/wr8=
 X-Developer-Key: i=stefandoesinger@gmail.com; a=openpgp;
  fpr=4F9C2C8728019633893EBBB98CB81F9A72BBA155
 
-The best way to sum up this controller is probably "misc". ZTE probably
-put everything they didn't bother to put in its own mmio area here.
-Documentation in ZTE's sources is very sparse and even the blobs only
-touch a handful of registers.
+This controller has bits for USB, HSIC, EDCP (a cryptographic engine)
+and GSM. Not all of them work the way one might expect (see comments in
+the code), but they are there and can be set.
 
-The controller contains power controls, resets, DMA multiplexing,
-auxiliary USB phy controls, i2s controls, the proprietary DSP boot
-address and many others.
-
-For power controls I could confirm that the USB/HSIC and a GSM-related
-controls work. There are 5 bits mentioned in ZTE's kernel though and
-there is a second register that is used in a very similar fashion by the
-LTE blob.
-
-For the Ethernet PHY reset register there are 5 settable bits,
-but only one of them produces an understood effect. I am using
-reset-cells=1 because it is likely some of the other bits have an actual
-meaning.
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
+
 ---
+
+Changes v2->v3:
+- Bind directly to .compatible="zte,zx297520v3-socsys" for now to avoid
+the 1-device MFD driver. This also temporarily dodges the mfd parent /
+child devlink issues.
+
+It won't stay that way. Once I add support for Ethernet on this SoC, a
+sibling driver will drive the reset registers in socsys, so MFD will
+come back.
+
+- Remove unused "dev" field from struct zx29_pm_domain. With the custom
+device_link_add gone it won't be needed, even once transitioned back to
+an MFD child.
+
 Changes v1->v2:
-- Add include/dt-bindings/power/zte,zx297520v3-socsys.h to MAINTAINERS
-(Sashiko)
+- Remove an incorrect device_link_add that was a leftover from earlier
+experiments (Sashiko).
+- Remove the genpd attach link. Ulf Hansson considers this an issue
+that should be fixed in the pmdomain core rather than worked around in
+the driver.
 
-ZTE uses the name "SOC_SYS" in their downstream kernel. I am not
-particularly thrilled by that name, but couldn't come up with a better
-one yet. I am open to suggestions
-
-I do not want to commit to exposing the GSM related bits as power
-domains just yet, so no handle for them is defined in this binding. They
-are inside the RST/ISO/PWR registers just like their USB counterpart,
-but the PWR bit does nothing and the client driver will have to assert
-and deassert the reset to wake up the hardware. This is easier to do
-with a reset controller than a power domain. The ISO bit kinda works
-though, so I can't just pretend they are standalone resets.
-
-The hardware behind the GSM bits has a self-arming watchdog. After
-2.5ms it puts itself into a broken state and can only be recovered by
-asserting and deasserting the reset in socsys. Like almost everything on
-this board it is enabled on boot, so the client driver needs to assert
-and deassert the reset before touching it.
-
-How much documentation is appropriate in the binding .yaml? I want to
-document the identified registers *somewhere*, and since the yaml lives
-in Documentation/ I put it there. I do understand though if the Linux
-kernel doesn't want to be a backup SoC datasheet.
+For now this driver can only enable and disable the USB controller. I
+expect more LTE related power switches will be added later, but I don't
+want to commit to how I expose GSM and EDCP in the bindings just yet.
 ---
- .../bindings/soc/zte/zte,zx297520v3-socsys.yaml    | 100 +++++++++++++++++++++
- MAINTAINERS                                        |   2 +
- include/dt-bindings/power/zte,zx297520v3-socsys.h  |  11 +++
- include/dt-bindings/reset/zte,zx297520v3-reset.h   |   2 +
- 4 files changed, 115 insertions(+)
+ MAINTAINERS                                 |   1 +
+ drivers/pmdomain/Kconfig                    |   1 +
+ drivers/pmdomain/Makefile                   |   1 +
+ drivers/pmdomain/zte/Kconfig                |  17 ++
+ drivers/pmdomain/zte/Makefile               |   2 +
+ drivers/pmdomain/zte/zx297520v3-pm-domain.c | 269 ++++++++++++++++++++++++++++
+ 6 files changed, 291 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/zte/zte,zx297520v3-socsys.yaml b/Documentation/devicetree/bindings/soc/zte/zte,zx297520v3-socsys.yaml
-new file mode 100644
-index 000000000000..094409c72333
---- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/zte/zte,zx297520v3-socsys.yaml
-@@ -0,0 +1,100 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/zte/zte,zx297520v3-socsys.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: ZTE zx297520v3 SoC miscellaneous system controller
-+
-+maintainers:
-+  - Stefan Dösinger <stefandoesinger@gmail.com>
-+
-+description: |
-+  This controller contains registers controlling numerous components of the
-+  zx297520v3 board. It is poorly documented by sources available from ZTE.
-+  Information about it has mostly been deduced by experimental testing.
-+
-+  The device contains power controls for USB and at least parts of the GSM/LTE
-+  stack, a reset control for the Ethernet PHY, DMA multiplexing, I2S controls
-+  and additional (beyond power) USB PHY and controller flags. To round it out it
-+  also contains a flag to bring up the SoC's Cortex A53 CPU in arm64 instead of
-+  arm32 mode.
-+
-+  The "include/dt-bindings/reset/zte,zx297520v3-reset.h" header contains reset
-+  defines for this device. "dt-bindings/power/zte,zx297520v3-socsys.h" contains
-+  the power domain defines.
-+
-+  The following registers are mentioned in ZTE's kernel and U-Boot code dumps:
-+  0x0:
-+    Bit 23: Boot ROM and sram2 remap
-+  0x20:
-+    Bit 13: A USB control "USB PHY COMMONONN", but without noticeable effect
-+  0x40:
-+    A mailbox system to read DDR mode registers
-+  0x60:
-+    I2S configuration
-+  0x10c, 0x110, 0x114:
-+    Power domain controls: RST (Reset), ISO (Bus isolation) and POWERON. ZTE
-+    names devices "RAM", "DSP", "EDCP", "USB" and "HSIC".
-+  0x120:
-+    DMA channel multiplexing
-+  0x150:
-+    Ethernet PHY reset
-+
-+  The following registers are used in ZTE's power management and LTE blobs:
-+  0x14:
-+    Likely the ZSP rproc entrypoint
-+  0x180, 0x184, 0x188:
-+    Likely more power domain controls for LTE hardware
-+
-+  The following have been deduced by testing:
-+  0x20:
-+    USB PHY and DWC2 controller controls:
-+      Bit 0: Force PHY into USB 1 mode
-+      Bit 1: Unknown
-+      Bit 2: DWC2 controller endianness
-+      Bit 3: DWC2 DMA endianness
-+      Bits 7:4: PHY clock adjustments
-+      Bits 9:8: PHY electrical configuration. Setting them both to 1 allows
-+                operating in host mode.
-+  0x24:
-+    More USB controls of unknown nature
-+  0x2c:
-+    HSIC controls mirroring the USB controls in 0x20
-+  0xbc:
-+    A53 mode controls. Setting bit 0 enables arm64 mode, others have no observable effect
-+
-+properties:
-+  compatible:
-+    items:
-+      - const: zte,zx297520v3-socsys
-+      - const: syscon
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#power-domain-cells":
-+    const: 1
-+
-+  "#reset-cells":
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#power-domain-cells"
-+  - "#reset-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/power/zte,zx297520v3-socsys.h>
-+    #include <dt-bindings/reset/zte,zx297520v3-reset.h>
-+
-+    syscon@140000 {
-+        compatible = "zte,zx297520v3-socsys", "syscon";
-+        reg = <0x00140000 0x400>;
-+        #power-domain-cells = <1>;
-+        #reset-cells = <1>;
-+    };
 diff --git a/MAINTAINERS b/MAINTAINERS
-index a6474e59d1e5..59fa7f469530 100644
+index 59fa7f469530..ee18efbfd876 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -4062,12 +4062,14 @@ F:	Documentation/devicetree/bindings/arm/zte.yaml
- F:	Documentation/devicetree/bindings/clock/zte,zx297520v3-lspcrm.yaml
- F:	Documentation/devicetree/bindings/clock/zte,zx297520v3-matrixcrm.yaml
- F:	Documentation/devicetree/bindings/clock/zte,zx297520v3-topcrm.yaml
-+F:	Documentation/devicetree/bindings/soc/zte/zte,zx297520v3-socsys.yaml
- F:	arch/arm/boot/dts/zte/
+@@ -4067,6 +4067,7 @@ F:	arch/arm/boot/dts/zte/
  F:	arch/arm/mach-zte/
  F:	drivers/clk/zte/
  F:	drivers/mfd/zte-zx297520v3-crm.c
++F:	drivers/pmdomain/zte/
  F:	include/dt-bindings/clock/zte,zx297520v3-clk.h
  F:	include/dt-bindings/phy/zte,zx297520v3-topcrm.h
-+F:	include/dt-bindings/power/zte,zx297520v3-socsys.h
- F:	include/dt-bindings/reset/zte,zx297520v3-reset.h
+ F:	include/dt-bindings/power/zte,zx297520v3-socsys.h
+diff --git a/drivers/pmdomain/Kconfig b/drivers/pmdomain/Kconfig
+index 20aea5fe94b2..ffdc653d016d 100644
+--- a/drivers/pmdomain/Kconfig
++++ b/drivers/pmdomain/Kconfig
+@@ -22,5 +22,6 @@ source "drivers/pmdomain/tegra/Kconfig"
+ source "drivers/pmdomain/thead/Kconfig"
+ source "drivers/pmdomain/ti/Kconfig"
+ source "drivers/pmdomain/xilinx/Kconfig"
++source "drivers/pmdomain/zte/Kconfig"
  
- ARM/ZYNQ ARCHITECTURE
-diff --git a/include/dt-bindings/power/zte,zx297520v3-socsys.h b/include/dt-bindings/power/zte,zx297520v3-socsys.h
+ endmenu
+diff --git a/drivers/pmdomain/Makefile b/drivers/pmdomain/Makefile
+index 25238576f8a3..2966f589757d 100644
+--- a/drivers/pmdomain/Makefile
++++ b/drivers/pmdomain/Makefile
+@@ -20,4 +20,5 @@ obj-y					+= tegra/
+ obj-y					+= thead/
+ obj-y					+= ti/
+ obj-y					+= xilinx/
++obj-y					+= zte/
+ obj-y					+= core.o governor.o
+diff --git a/drivers/pmdomain/zte/Kconfig b/drivers/pmdomain/zte/Kconfig
 new file mode 100644
-index 000000000000..fb54e5deea2a
+index 000000000000..847299ae4e88
 --- /dev/null
-+++ b/include/dt-bindings/power/zte,zx297520v3-socsys.h
-@@ -0,0 +1,11 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++++ b/drivers/pmdomain/zte/Kconfig
+@@ -0,0 +1,17 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++config ZTE_ZX297520V3_PM_DOMAIN
++	tristate "ZTE zx297520v3 PM Domain"
++	depends on HAS_IOMEM
++	depends on PM
++	depends on ARCH_ZTE || COMPILE_TEST
++	default SOC_ZX297520V3
++	select PM_GENERIC_DOMAINS
++	select MFD_SYSCON
++	help
++	  Say y to enable the power domain driver for ZTE zx297520v3 boards.
++	  This driver is necessary to enable the USB hardware found on this
++	  SoC. Say y or m if you are building a kernel for a zx297520v3 based
++	  device and plan to use its USB capabilities.
++
++	  If built as a module, it will be called zx297520v3-pm-domain.
+diff --git a/drivers/pmdomain/zte/Makefile b/drivers/pmdomain/zte/Makefile
+new file mode 100644
+index 000000000000..8a4185f48ff3
+--- /dev/null
++++ b/drivers/pmdomain/zte/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_ZTE_ZX297520V3_PM_DOMAIN)	+= zx297520v3-pm-domain.o
+diff --git a/drivers/pmdomain/zte/zx297520v3-pm-domain.c b/drivers/pmdomain/zte/zx297520v3-pm-domain.c
+new file mode 100644
+index 000000000000..550cbb9d488f
+--- /dev/null
++++ b/drivers/pmdomain/zte/zx297520v3-pm-domain.c
+@@ -0,0 +1,269 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Copyright (C) Stefan Dösinger
++ * Copyright (C) 2026 Stefan Dösinger
++ *
++ * This driver controls power domain registers found on the ZTE zx297520v3 board. The USB and GSM
++ * controllers are controlled from here.
 + */
 +
-+#ifndef __DT_BINDINGS_POWER_ZTE_ZX297520V3_SOCSYS_H
-+#define __DT_BINDINGS_POWER_ZTE_ZX297520V3_SOCSYS_H
++#include <linux/delay.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/pm_domain.h>
++#include <linux/regmap.h>
 +
-+#define ZX297520V3_PD_USB	0
++static const struct {
++	const char *name;
++	u32 reg;
++	u32 mask;
++} power_domains[] = {
++	/* ZTE's kernel defines the following power controls in 0x10c-0x114:
++	 *
++	 * Name			Bit
++	 * GSM_RAM		0
++	 * GSM_DSP		1
++	 * EDCP			4
++	 * USB_CTRL		8
++	 * USB_HSIC		9
++	 *
++	 * But the names are wrong/misleading.
++	 *
++	 * For USB, bit 9 appears to control both HSIC and USB, except for the isolation register,
++	 * where setting either bit 8 or bit 9 zeroes both of their address space. So we expose
++	 * one power domain that controls both bits.
++	 *
++	 * Bit 1 isolates and resets the mmio area from 0xf4000000-0xf7000000. The device behind it
++	 * is an Infineon PMB887x GSM controller derivate. The power bit doesn't appear to turn it
++	 * off, and it remains unset by the stock firmware. The reset works and the driver for this
++	 * hardware needs to assert and deassert it to wake it up on boot. The isolation bit 1
++	 * works, but only once the GSM hardware is properly booted - if the GSM chip doesn't
++	 * respond, and isolation is enabled, attempts to access this area nevertheless stall the
++	 * bus.
++	 *
++	 * Bit 0 controls the TeakLite DSP on the PMB887x.
++	 *
++	 * The functionality of bit 4 is not understood yet. The "EDCP" hardware seems to be a
++	 * cryptographic engine implementing PDCP and some hash functions.
++	 */
 +
-+#endif /* __DT_BINDINGS_POWER_ZTE_ZX297520V3_SOCSYS_H */
-diff --git a/include/dt-bindings/reset/zte,zx297520v3-reset.h b/include/dt-bindings/reset/zte,zx297520v3-reset.h
-index b21d5901a7b9..7146e479695a 100644
---- a/include/dt-bindings/reset/zte,zx297520v3-reset.h
-+++ b/include/dt-bindings/reset/zte,zx297520v3-reset.h
-@@ -59,4 +59,6 @@
- #define ZX297520V3_TIMER_L11_RESET		16
- #define ZX297520V3_TDM_RESET			17
- 
-+#define ZX297520V3_ETH_PHY_RESET		0
++	{"usb",		0x10c,		BIT(8) | BIT(9)},
 +
- #endif /* __DT_BINDINGS_RESET_ZX297520V3_H */
++	/* There is a separate set of registers in 0x180 - 0x188 that accepts 4 bits (0, 1, 6, 7)
++	 * and is controlled by the cpko.ko blob in the same way as 0x10c-0x114 is controlled by
++	 * the USB driver: LTE on: Set *0x188=0xc3 and the others to 0. LTE off: Set 0x188 to 0 and
++	 * the others to 0xc3. It is therefore likely that up to 4 more devices can be powered on
++	 * and off in these registers.
++	 */
++};
++
++struct zx29_pm_domain {
++	struct generic_pm_domain	gpd;
++	struct regmap			*map;
++	unsigned int			domain;
++};
++
++#define REG_RST		0x0
++#define REG_ISO		0x4
++#define REG_PWR		0x8
++
++static inline struct zx29_pm_domain *to_zte_pm_domain(struct generic_pm_domain *domain)
++{
++	return container_of(domain, struct zx29_pm_domain, gpd);
++}
++
++static int zx29_pd_on(struct generic_pm_domain *domain)
++{
++	const struct zx29_pm_domain *zx29_pd = to_zte_pm_domain(domain);
++	u32 mask = power_domains[zx29_pd->domain].mask;
++	u32 reg = power_domains[zx29_pd->domain].reg;
++	int res;
++
++	dev_dbg(&domain->dev, "Power on\n");
++
++	res = regmap_set_bits(zx29_pd->map, reg + REG_PWR, mask);
++	if (res)
++		goto error;
++
++	/* The 10 microsecond delay is from ZTE's dwc2 USB driver integration */
++	udelay(10);
++
++	res = regmap_clear_bits(zx29_pd->map, reg + REG_RST, mask);
++	if (res)
++		goto error;
++
++	udelay(10);
++
++	res = regmap_clear_bits(zx29_pd->map, reg + REG_ISO, mask);
++	if (res)
++		goto error;
++
++	return 0;
++
++error:
++	/* Power the device off and isolate it from the bus (reads from an unpowered, unisolated
++	 * device can stall the CPU), but don't forcefully reset it.
++	 */
++	dev_err(&domain->dev, "%s: Power on failed: %d\n", domain->name, res);
++	regmap_set_bits(zx29_pd->map, reg + REG_ISO, mask);
++	regmap_clear_bits(zx29_pd->map, reg + REG_PWR, mask);
++	return res;
++}
++
++static int zx29_pd_off(struct generic_pm_domain *domain)
++{
++	const struct zx29_pm_domain *zx29_pd = to_zte_pm_domain(domain);
++	u32 mask = power_domains[zx29_pd->domain].mask;
++	u32 reg = power_domains[zx29_pd->domain].reg;
++	int res;
++
++	dev_dbg(&domain->dev, "Power off\n");
++
++	/* If isolation fails, abort. The device should still be operational as far as the pmdomain
++	 * settings are concerned. If isolation failed, asserting reset or powering it down leaves
++	 * the mmio space in a dangerous state: Attempting to access it will stall the CPU forever.
++	 *
++	 * If later steps fail, consider the device off. It won't work without removing isolation.
++	 */
++	res = regmap_set_bits(zx29_pd->map, reg + REG_ISO, mask);
++	if (res) {
++		dev_err(&domain->dev, "Bus isolation failed: %d\n", res);
++		return res;
++	}
++
++	res = regmap_set_bits(zx29_pd->map, reg + REG_RST, mask);
++	if (res)
++		dev_err(&domain->dev, "Device reset failed: %d\n", res);
++
++	res = regmap_clear_bits(zx29_pd->map, reg + REG_PWR, mask);
++	if (res)
++		dev_err(&domain->dev, "Power off failed: %d\n", res);
++
++	return 0;
++}
++
++static int zx29_pd_is_on(const struct zx29_pm_domain *zx29_pd)
++{
++	u32 mask = power_domains[zx29_pd->domain].mask;
++	u32 reg = power_domains[zx29_pd->domain].reg;
++	int res;
++	unsigned int val;
++
++	/* To consider a domain on, PWR must be set and RST and ISO cleared */
++	res = regmap_test_bits(zx29_pd->map, reg + REG_PWR, mask);
++	if (res < 0)
++		return res;
++	if (!res)
++		return 0;
++
++	res = regmap_read(zx29_pd->map, reg + REG_ISO, &val);
++	if (res < 0)
++		return res;
++	if (val & mask)
++		return 0;
++
++	res = regmap_read(zx29_pd->map, reg + REG_RST, &val);
++	if (res < 0)
++		return res;
++	if (val & mask)
++		return 0;
++
++	return 1;
++}
++
++static void zx29_pd_release_provider(void *data)
++{
++	struct device_node *of_node = data;
++
++	of_genpd_del_provider(of_node);
++}
++
++static void zx29_pd_remove_domain(void *data)
++{
++	struct generic_pm_domain *genpd = data;
++
++	pm_genpd_remove(genpd);
++}
++
++static int zx29_pd_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *of_node = dev->of_node;
++	struct genpd_onecell_data *zx29_pd_data;
++	struct generic_pm_domain **domains;
++	struct zx29_pm_domain *zx29_pd;
++	struct regmap *map;
++	unsigned int i;
++	int res;
++
++	map = device_node_to_regmap(of_node);
++	if (IS_ERR(map))
++		return dev_err_probe(dev, PTR_ERR(map), "Cannot get regmap\n");
++
++	zx29_pd = devm_kcalloc(dev, ARRAY_SIZE(power_domains), sizeof(*zx29_pd), GFP_KERNEL);
++	if (!zx29_pd)
++		return -ENOMEM;
++
++	domains = devm_kcalloc(dev, ARRAY_SIZE(power_domains), sizeof(*domains), GFP_KERNEL);
++	if (!domains)
++		return -ENOMEM;
++
++	zx29_pd_data = devm_kzalloc(dev, sizeof(*zx29_pd_data), GFP_KERNEL);
++	if (!zx29_pd_data)
++		return -ENOMEM;
++
++	for (i = 0; i < ARRAY_SIZE(power_domains); i++) {
++		zx29_pd[i].gpd.name = power_domains[i].name;
++		zx29_pd[i].gpd.power_off = zx29_pd_off;
++		zx29_pd[i].gpd.power_on = zx29_pd_on;
++
++		zx29_pd[i].map = map;
++		zx29_pd[i].domain = i;
++
++		domains[i] = &zx29_pd[i].gpd;
++
++		res = zx29_pd_is_on(&zx29_pd[i]);
++		if (res < 0)
++			return dev_err_probe(dev, res, "failed to read initial pmdomain state\n");
++
++		dev_dbg(dev, "%s: %s\n", power_domains[i].name, res ? "on" : "off");
++
++		res = pm_genpd_init(&zx29_pd[i].gpd, NULL, !res);
++		if (res)
++			return dev_err_probe(dev, res, "failed to init power domain\n");
++		res = devm_add_action_or_reset(dev, zx29_pd_remove_domain, &zx29_pd[i].gpd);
++		if (res)
++			return dev_err_probe(dev, res, "failed to add pm_genpd release callback\n");
++	}
++
++	zx29_pd_data->domains = domains;
++	zx29_pd_data->num_domains = ARRAY_SIZE(power_domains);
++
++	res = of_genpd_add_provider_onecell(of_node, zx29_pd_data);
++	if (res)
++		return dev_err_probe(dev, res, "Cannot register power domains\n");
++
++	dev_dbg(dev, "zx297520v3 power domain initialized.\n");
++
++	return devm_add_action_or_reset(dev, zx29_pd_release_provider, of_node);
++}
++
++static const struct of_device_id of_match_zx297520v3_pmdomain[] = {
++	{ .compatible = "zte,zx297520v3-socsys" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, of_match_zx297520v3_pmdomain);
++
++static struct platform_driver zx297520_pd = {
++	.probe = zx29_pd_probe,
++	.driver = {
++		.name = "zx297520v3-power-domain",
++		.of_match_table = of_match_zx297520v3_pmdomain,
++	},
++};
++module_platform_driver(zx297520_pd);
++
++MODULE_AUTHOR("Stefan Dösinger <stefandoesinger@gmail.com>");
++MODULE_DESCRIPTION("ZTE zx297520v3 power domain driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
